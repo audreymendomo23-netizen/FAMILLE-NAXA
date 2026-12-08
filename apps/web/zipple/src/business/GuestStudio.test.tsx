@@ -442,7 +442,8 @@ test("dashboard presentation distinguishes confirmed specialist roles without ch
  assert.equal(dashboardPresentation(base,"staff","restaurant",null,false).title,base.title);
  assert.equal(dashboardPresentation(base,"staff","restaurant",{...ctx,roles:["security","stock"]},false).title,"Mes métiers");
  assert.equal(dashboardPresentation(base,"staff","restaurant",{...ctx,roles:["unknown","__proto__"]},false).title,base.title);
- assert.equal(dashboardPresentation(base,"staff","snack_bar",{...ctx,roles:["security"]},true).title,"Security workspace");
+ assert.equal(dashboardPresentation(base,"staff","snack_bar",{...ctx,space:"snack_bar",roles:["security"]},true).title,"Security workspace");
+ assert.equal(dashboardPresentation(base,"staff","snack_bar",{...ctx,roles:["security"]},false).title,base.title);
  assert.equal(dashboardPresentation(experienceProfile("staff",["cashier"],false),"staff","restaurant",ctx,false).tone,"cash");
  assert.equal(dashboardPresentation(experienceProfile("promoteur",[],false),"promoteur","restaurant",{...ctx,siteCount:2},false).intro,"Pilotez vos établissements autorisés.");
  assert.equal(experienceAccess("staff",[],"restaurant",emptyCapabilities,"cash",false,false),false);
