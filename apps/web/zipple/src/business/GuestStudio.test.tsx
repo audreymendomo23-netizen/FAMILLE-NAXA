@@ -83,3 +83,18 @@ test("role navigation excludes unassigned tasks and snack delivery",()=>{
  assert.equal(experienceAccess("staff",[],"restaurant",emptyCapabilities,"team",false,false),false);
  assert.equal(experienceAccess("staff",[],"restaurant",emptyCapabilities,"profile",true,false),true);
 });
+
+import {PersonalActions,SupportWidget} from "./AccountExperience";
+test("all professional sessions retain independent profile entry and support without claiming live connection",()=>{
+ for(const role of ["promoteur","manager","staff"]){
+  assert.equal(experienceAccess(role,[],"snack_bar",emptyCapabilities,"profile",true,false),true);
+  const html=renderToStaticMarkup(<ExperienceHeading profile={experienceProfile(role,[],false)} mode="Snack-Bar" online={true} en={false} busy={false} onRefresh={()=>{}} onProfile={()=>{}}/>);
+  assert.match(html,/Mon profil/);
+ }
+ const nav=renderToStaticMarkup(<ExperienceNavigation profile={experienceProfile("staff",[],false)} destinations={[{id:"home",label:"Accueil"},{id:"profile",label:"Profil"}]} groups={[{title:"Personnel",ids:["profile"]}]} active="home" onNavigate={()=>{}} en={false}/>);
+ assert.doesNotMatch(nav,/>Profil<\/button>/);
+ const personal=renderToStaticMarkup(<PersonalActions en={false} largeText={true} onLargeText={()=>{}} onNavigate={()=>{}} onLogout={()=>{}}/>);
+ assert.match(personal,/Agrandir le texte/);assert.match(personal,/FAQ et historique/);assert.match(personal,/Déconnexion/);
+ const widget=renderToStaticMarkup(<SupportWidget en={false} onOpen={()=>{}}/>);
+ assert.match(widget,/Assistance NAXA/);assert.match(widget,/aria-expanded="false"/);
+});
