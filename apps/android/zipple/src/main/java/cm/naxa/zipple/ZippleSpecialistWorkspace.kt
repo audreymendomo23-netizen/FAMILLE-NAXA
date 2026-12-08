@@ -11,7 +11,7 @@ import org.json.JSONObject
 
 @Composable internal fun ZippleSpecialistWorkspace(api:ZippleBusiness,session:Session,site:String,en:Boolean,online:Boolean){
  val t:(String,String)->String={a,b->if(en)b else a}
- val roleLabels=mapOf("stock" to t("Gestionnaire de stock","Stock manager"),"plonge" to t("Plonge","Dishwashing"),"security" to t("Sécurité","Security"))
+ val roleLabels=mapOf("stock" to t("Gestionnaire de stock","Stock manager"),"plonge" to t("Plonge","Dishwashing"),"security" to t("Sécurité","Security"),"accountant" to t("Comptable","Accountant"),"sales" to t("Commercial","Salesperson"))
  val scope=rememberCoroutineScope()
  var data by remember(session.member,site,session.token){mutableStateOf<JSONObject?>(null)}
  var error by remember{mutableStateOf(false)}
@@ -38,12 +38,12 @@ import org.json.JSONObject
    require(result==true);refresh++
   }catch(c:CancellationException){throw c}catch(_:Exception){data=null;error=true}finally{busy=false}}
  }
- if(session.role=="manager"){ZippleSpecialistCounts(api,session,site,en,true);return}
+ if(session.role=="manager"){ZippleSpecialistCounts(api,session,site,en,true);ZippleSalesRead(api,session,site,en,true);return}
  if(session.role=="promoteur"){
   OutlinedCard(Modifier.fillMaxWidth()){
    Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
     Text(t("Affectations métier","Business assignments"),style=MaterialTheme.typography.titleLarge)
-    Text(t("Aucun droit de caisse ni de finances n'est attribué.","No checkout or finance rights are assigned."))
+    Text(t("Aucun droit d’encaissement. Le comptable dispose de lectures financières dédiées.","No collection rights. Accountants have dedicated financial read access."))
     if(d.optBoolean("can_grant")){
      d.rows("members").forEach{m->val id=m.optString("id");OutlinedButton(enabled=!busy,onClick={member=id}){Text((if(member==id)"✓ " else "")+m.optString("label"))}}
      roleLabels.filterKeys{it!="plonge"||d.optString("space")=="restaurant"}.forEach{(r,label)->OutlinedButton(enabled=!busy,onClick={role=r}){Text((if(role==r)"✓ " else "")+label)}}
@@ -51,6 +51,8 @@ import org.json.JSONObject
     }
     d.rows("grants").forEach{g->val id=g.optString("member_id");val r=g.optString("role");if(r in roleLabels){Text((d.rows("members").firstOrNull{it.optString("id")==id}?.optString("label")?:id)+" · "+roleLabels[r]);OutlinedButton(enabled=!busy,onClick={grant(id,r,false)}){Text(t("Retirer cette affectation","Revoke assignment"))}}}
     ZippleSpecialistCounts(api,session,site,en,true)
+    ZippleSalesRead(api,session,site,en,true)
+    ZippleFinanceRead(api,session,site,en,true)
     Text(t("Mes établissements autorisés","My authorized sites"),style=MaterialTheme.typography.titleMedium)
     d.rows("sites").forEach{s->Text(s.optString("name")+" · "+when(s.optString("space")){"restaurant"->"Restaurant-Bar";"snack_bar"->"Snack-Bar";else->t("À configurer","Not configured")})}
    }
@@ -62,7 +64,7 @@ import org.json.JSONObject
    OutlinedCard(Modifier.fillMaxWidth()){
     Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
      Text(roleLabels.getValue(r),style=MaterialTheme.typography.titleLarge)
-     if(r=="stock"){
+     if(r=="accountant"){ZippleFinanceRead(api,session,site,en)}else if(r=="sales"){ZippleSalesRead(api,session,site,en,false)}else if(r=="stock"){
       if(d.rows("stock").isEmpty())Text(t("Aucun article enregistré.","No stock items recorded."))
       d.rows("stock").forEach{x->Text(x.optString("name"),style=MaterialTheme.typography.titleMedium);Text((x.optLong("available_milli")/1000.0).toString()+" "+x.optString("unit")+" · "+if(x.optLong("available_milli")<=x.optLong("reorder_milli"))t("Au seuil","At threshold")else t("Disponible","Available"))}
       ZippleSpecialistCounts(api,session,site,en,false)
