@@ -7,6 +7,7 @@ on:
       - 'apps/android/zipple/**'
       - 'docs/apps/zipple/n2-n5/refonte-own-preferences*'
       - 'docs/apps/zipple/n2-n5/refonte-table-collaboration*'
+      - 'docs/apps/zipple/n2-n5/refonte-collaboration-settlement*'
       - 'docs/apps/zipple/n2-n5/business-gateway*.mjs'
       - '.github/workflows/zipple-refonte-guest-studio.yml'
   workflow_dispatch:
@@ -118,3 +119,32 @@ jobs:
           psql -v ON_ERROR_STOP=1 -c "alter table public.zp_tables add column kind text not null default 'table' check(kind in ('table','pickup'))"
           psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-table-collaboration.sql
           psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-table-collaboration.test.sql
+
+      - name: Real collaboration settlement using existing migration chain
+        run: |
+          psql -v ON_ERROR_STOP=1 -c 'create database zipple_collab_cash'
+          export PGDATABASE=zipple_collab_cash
+          psql -v ON_ERROR_STOP=1 -c 'create schema auth; create table auth.users(id uuid primary key);'
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n1/backend/schema.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/schema.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/operations.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/inventory-finance.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/procurement.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/customer-service.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/transfers.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/containers.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/pilotage.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk1-boundary.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk2-core.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk2-formulas.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk2-group-pay.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk2-choices-pricing.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk2-queue.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk2-operational-roles.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-cash.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-prepared-transfer.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-ledger.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-credit.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-table-collaboration.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-collaboration-settlement.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-collaboration-settlement.test.sql
