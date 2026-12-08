@@ -22,6 +22,19 @@ class NativeConnectedRecipeTest {
  private fun stage(name:String){android.util.Log.i("GRILLAD_RECIPE_STAGE",name)}
  @Test fun realNativeLoginPinRolesAndDurableFifo(){
   check(BuildConfig.DEBUG&&BuildConfig.GRILLAD_LOCAL_RECIPE&&BuildConfig.GRILLAD_API_URL=="http://127.0.0.1:4182/functions/v1/grillad")
+  // B3 media contract: real Android bitmap encoding, bounds, white alpha background, invalid input.
+  val original=android.graphics.Bitmap.createBitmap(128,64,android.graphics.Bitmap.Config.ARGB_8888)
+  val bytes=java.io.ByteArrayOutputStream().also{check(original.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it))}.toByteArray()
+  original.recycle()
+  for(logo in listOf(true,false)){
+   val encoded=normalizeGrilladMenuMedia(bytes,logo)
+   assertTrue(encoded.startsWith("data:image/jpeg;base64,")&&encoded.length<=340000)
+   val raw=android.util.Base64.decode(encoded.substringAfter(","),android.util.Base64.DEFAULT)
+   val bitmap=checkNotNull(android.graphics.BitmapFactory.decodeByteArray(raw,0,raw.size))
+   try{assertEquals(if(logo)384 else 768,bitmap.width);assertEquals(if(logo)384 else 432,bitmap.height);assertTrue(android.graphics.Color.red(bitmap.getPixel(0,0))>=240)}finally{bitmap.recycle()}
+  }
+  assertTrue(runCatching{normalizeGrilladMenuMedia(byteArrayOf(1,2,3),true)}.isFailure)
+  stage("MENU_MEDIA_ENCODING_PASS")
   val context=InstrumentationRegistry.getInstrumentation().targetContext
   val accounts=JSONObject(File(context.filesDir,"grillad-recipe-accounts.json").readText())
   ui.onNodeWithText("English",substring=false).performClick()
@@ -36,6 +49,20 @@ class NativeConnectedRecipeTest {
   ui.activityRule.scenario.onActivity{it.onBackPressedDispatcher.onBackPressed()}
   ui.onNodeWithTag("grillad.auth.photo.compact").assertExists()
   stage("PHOTO_TRANSITION_PASS")
+  // B4 first reception gate: verify real activity rotation before authenticating.
+  try{
+   ui.activityRule.scenario.onActivity{it.requestedOrientation=android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE}
+   ui.waitUntil(20000){context.resources.configuration.orientation==android.content.res.Configuration.ORIENTATION_LANDSCAPE}
+   ui.onNodeWithText("Accès professionnel GRILLAD",substring=false).assertExists()
+   ui.onNodeWithText("Se connecter",substring=false).performScrollTo().assertIsDisplayed()
+   assertTrue(ui.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().size>=2)
+  }finally{
+   ui.activityRule.scenario.onActivity{it.requestedOrientation=android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT}
+  }
+  ui.waitUntil(20000){context.resources.configuration.orientation==android.content.res.Configuration.ORIENTATION_PORTRAIT}
+  ui.onNodeWithText("Accès professionnel GRILLAD",substring=false).assertExists()
+  ui.onNodeWithText("Se connecter",substring=false).performScrollTo().assertIsDisplayed()
+  stage("AUTH_ROTATION_PASS")
   val seller=accounts.getJSONObject("seller")
   ui.onAllNodes(hasSetTextAction())[0].performTextInput(seller.getString("phone"))
   ui.onAllNodes(hasSetTextAction())[1].performTextInput(seller.getString("password"))
