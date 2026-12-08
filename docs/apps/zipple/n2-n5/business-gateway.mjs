@@ -80,8 +80,8 @@ function parsePayerSms(raw, channel) {
     payer_tail: null, merchant_tail: match[2].slice(-9), occurred_at: paymentSmsProviderTime(match[3]),
   };
 }
-const collaborationActions=new Set(["collaboration_bill","collaboration_collect","guest_collaboration_admission","guest_collaboration_select","collaboration_activate","collaboration_approve"]);
-const publicActions=new Set(["guest_collaboration_admission","guest_collaboration_select","guest_open","guest_menu","guest_order_create","guest_order_read","guest_receipt","guest_feedback","guest_served","guest_post_feedback","guest_support_read","guest_support_create","guest_loyalty_attach","guest_delivery_payment"]);
+const collaborationActions=new Set(["guest_collaboration_bill","collaboration_bill","collaboration_collect","guest_collaboration_admission","guest_collaboration_select","collaboration_activate","collaboration_approve"]);
+const publicActions=new Set(["guest_collaboration_bill","guest_collaboration_admission","guest_collaboration_select","guest_open","guest_menu","guest_order_create","guest_order_read","guest_receipt","guest_feedback","guest_served","guest_post_feedback","guest_support_read","guest_support_create","guest_loyalty_attach","guest_delivery_payment"]);
 // Accept only bounded JPEG avatar bytes; clients re-encode to a square, stripping source metadata.
 // Never accept an external URL, SVG, caller-selected member, or arbitrary image format.
 function profilePhoto(v){
@@ -147,6 +147,12 @@ export function createBusinessGateway({rpc,origins,allowGuestOpen=false,allowCol
     }
     const bearer=req.headers.get("authorization")??"";if(!bearer.startsWith("Guest ")||!hex.test(bearer.slice(6)))return result(401,{error:"DENIED"});
     const p_guest_hash=await digest(bearer.slice(6));let value;
+    if(action==="guest_collaboration_bill"){
+     if(!allowGuestOpen||!allowCollaborationCandidate)return result(403,{error:"DENIED"});
+     if(Object.keys(b).sort().join(",")!=="app_id")invalid();
+     const data=await rpc("zp_collaboration_guest_bill",{p_guest_hash});
+     if(data==null)return result(403,{error:"DENIED"});return result(200,{data});
+    }
     if(action==="guest_collaboration_admission"||action==="guest_collaboration_select"){
      if(!allowGuestOpen||!allowCollaborationCandidate)return result(403,{error:"DENIED"});
      const expected=action==="guest_collaboration_select"&&b.mode!==undefined?"app_id,mode":"app_id";if(Object.keys(b).sort().join(",")!==expected)invalid();
