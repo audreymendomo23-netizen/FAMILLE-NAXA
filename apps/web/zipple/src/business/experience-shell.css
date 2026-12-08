@@ -14,3 +14,31 @@
 @keyframes zp-content-in{from{opacity:.75;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media(max-width:780px){.zipple-business-layout>.zp-experience-nav{position:static;max-height:none;overflow:visible;display:grid;grid-template-columns:minmax(0,1fr);padding:0 0 14px}.zp-priority-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.zp-priority-nav h3{grid-column:1/-1}.zp-experience-actions{width:100%}}
 @media(prefers-reduced-motion:reduce){.zipple-business-content{animation:none}}
+
+/* Living Experience — shared visual system; no fabricated KPI or expanded access. */
+.business-workspace .zp-experience-heading{min-height:174px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;background:#142744}
+.zp-experience-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.55}
+.zp-experience-heading:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#142744f7 8%,#142744e8 43%,#1427449c 100%);pointer-events:none}
+.zp-experience-copy{min-width:0;max-width:34rem}
+.zp-experience-heading .zp-experience-copy p{font-size:.95rem;line-height:1.5;margin:0}
+.zp-experience-heading:after{display:none}
+.zp-experience-actions{justify-content:flex-end}
+.zp-home-actions{min-width:0;margin-block:6px 20px}
+.zp-home-actions h3{margin:0 0 12px;font-size:1.05rem}
+.zp-bento-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.zp-bento-grid .zp-action-card{position:relative;display:flex;flex-direction:column;text-align:start;align-items:flex-start;justify-content:center;gap:9px;padding:20px 42px 20px 18px;min-height:124px;border:1px solid var(--border);border-radius:18px;background:var(--panel);color:var(--ink);overflow-wrap:anywhere;box-shadow:0 3px 14px #1427440c;transition:transform .18s ease,box-shadow .18s ease}
+.zp-bento-grid .zp-action-card[data-primary=true]{grid-column:1/-1;min-height:145px;background:linear-gradient(120deg,#192e4a,#2a4965);color:#fff;border-color:transparent}
+.zp-action-card strong{font-size:clamp(1rem,2.4vw,1.35rem);line-height:1.25}
+.zp-action-card span:not(.zp-action-arrow){font-size:.86rem;line-height:1.5;color:inherit}
+.zp-action-card .zp-action-kicker,.zp-specialist-card .zp-action-kicker{font-size:.72rem;font-weight:700;letter-spacing:.055em;text-transform:uppercase}
+.zp-action-card[data-primary=true] .zp-action-kicker{color:#ffd0a3}
+.zp-action-arrow{position:absolute;right:16px;top:16px;font-size:1.15rem;line-height:1}
+.zp-polished-home .zipple-home-status{padding:12px 14px;border:1px solid var(--border);border-radius:14px;margin:0 0 16px;background:var(--panel);line-height:1.5}
+.zp-polished-home .business-panel{min-width:0;border-radius:18px}
+.zp-specialist-home{display:grid;gap:14px}.zp-specialist-card{min-width:0;border:1px solid var(--border);border-radius:18px;padding:clamp(12px,3vw,20px);display:grid;gap:10px}.zp-specialist-card header{border-bottom:1px solid var(--border);padding-bottom:8px}.zp-specialist-card h3{margin:5px 0 0}
+.business-workspace :is(button,input,select,textarea,summary):focus-visible{outline:3px solid #d47731;outline-offset:3px}
+.business-workspace .zp-experience-nav :is(button,summary){min-height:44px}
+@media(hover:hover){.zp-action-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px #1427441c}}
+@media(max-width:780px){.business-workspace .zp-experience-heading{flex-direction:column;align-items:flex-start;min-height:180px;gap:12px}.zp-experience-actions{justify-content:flex-start}.zp-bento-grid .zp-action-card{padding:16px 30px 16px 14px;min-height:118px}.zp-bento-grid .zp-action-card[data-primary=true]{min-height:130px}}
+@media(max-width:380px){.zp-bento-grid{grid-template-columns:minmax(0,1fr)}.zp-bento-grid .zp-action-card{min-height:100px}}
+@media(prefers-reduced-motion:reduce){.zp-bento-grid .zp-action-card{transition:none;transform:none!important}}

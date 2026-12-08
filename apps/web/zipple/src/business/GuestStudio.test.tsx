@@ -387,3 +387,6 @@ test("supervised cash review requires explicit action, no automatic refund or re
  const v=renderToStaticMarkup(<CollaborativeReview call={async()=>{throw Error("no call during render")}} en={false} disabled={false}/>);
  assert.match(v,/Contrôle des règlements en attente/);assert.match(v,/ne rembourse pas/);assert.doesNotMatch(v,/Libérer sans encaissement/);
 });
+
+import {ExperienceHome} from "./ExperienceShell";
+test("polished home presents at most three authorized actions and accessible empty state",()=>{const actions=[{id:"cash",title:"Caisse",desc:"Encaisser"},{id:"orders",title:"Commandes",desc:"Servir"},{id:"attendance",title:"Pointage",desc:"Présence"},{id:"other",title:"Ne pas afficher",desc:"Other"}];const v=renderToStaticMarkup(<ExperienceHome actions={actions} en={false} onNavigate={()=>{}}/>);assert.match(v,/À portée de main/);assert.match(v,/Caisse/);assert.match(v,/Commandes/);assert.doesNotMatch(v,/Ne pas afficher/);assert.match(renderToStaticMarkup(<ExperienceHome actions={[]} en={false} onNavigate={()=>{}}/>),/espaces attribués/)});

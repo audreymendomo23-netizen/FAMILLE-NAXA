@@ -38,8 +38,9 @@ export function SpecialistWorkspace({base,token,site,role,online,en}:{base:strin
   <h3>{t("Mes établissements autorisés","My authorized sites")}</h3>{data.sites.map((s:any)=><p key={s.id}>{s.name} · {s.space==="snack_bar"?"Snack-Bar":s.space==="restaurant"?"Restaurant-Bar":t("À configurer","Not configured")}</p>)}
  </section>;
  const assigned=specialistRoles(data);if(!assigned.length)return null;
- return <section className="business-panel" aria-label={t("Mes affectations métier","My business assignments")}>
- {assigned.map(r=><section key={site+":"+token+":"+data.space+":"+r}><h3>{name(r)}</h3>
+ return <section className="business-panel zp-specialist-home" aria-label={t("Mes affectations métier","My business assignments")}>
+ <h2>{t("Mes espaces métier","My specialist workspaces")}</h2>
+ {assigned.map(r=><section className="zp-specialist-card" key={site+":"+token+":"+data.space+":"+r}><header><span className="zp-action-kicker">{t("Mon activité","My assignment")}</span><h3>{name(r)}</h3></header>
  {r==="accountant"?<FinanceRead call={call} en={en}/>:r==="sales"?<SalesRead call={call} en={en} manage={false}/>:r==="stock"?<>{data.stock.length===0&&<p>{t("Aucun article enregistré.","No stock items recorded.")}</p>}{data.stock.map((x:any)=><div key={x.id}><strong>{x.name}</strong><p>{Number(x.available_milli)/1000} {x.unit} · {Number(x.available_milli)<=Number(x.reorder_milli)?t("Au seuil","At threshold"):t("Disponible","Available")}</p></div>)}<SpecialistCounts call={call} en={en} manage={false}/><SpecialistReceipts call={call} en={en} manage={false}/></>:<>{data.tasks.filter((x:any)=>r==="security"?x.category==="safety":["plonge","cleaning"].includes(x.category)).map((x:any)=><SpecialistTask key={x.id+":"+x.state} task={x} role={r} call={call} en={en} onChange={()=>R(v=>v+1)}/>)}<p>{t("Consultez également vos tâches et consignes dans les espaces personnels.","See your personal workspaces for assignments and instructions.")}</p></>}
  </section>)}
  <button type="button" onClick={()=>R(x=>x+1)}>{t("Actualiser","Refresh")}</button></section>

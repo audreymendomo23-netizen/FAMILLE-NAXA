@@ -66,9 +66,16 @@ export function ExperienceNavigation({profile,destinations,groups,active,onNavig
   {other.length>0&&<details className="zp-nav-category" open={other.some(d=>d.id===active)||undefined}><summary>{en?"Other destinations":"Autres destinations"}</summary><div>{other.map(button)}</div></details>}
  </nav>
 }
+// Presentation only: do not manufacture a destination or operational metric.
+export function ExperienceHome({actions,en,onNavigate}:{actions:{id:string;title:string;desc:string}[];en:boolean;onNavigate:(id:string)=>void}){
+ return <section className="zp-home-actions" aria-label={en?"Your essential actions":"Vos actions essentielles"}>
+ <h3>{en?"Your essentials":"Vos essentiels"}</h3>
+ {actions.length===0?<p>{en?"Your assigned workspaces are available in the menu.":"Vos espaces attribués sont disponibles dans le menu."}</p>:<div className="zipple-home-grid zp-bento-grid">{actions.slice(0,3).map((x,i)=><button type="button" className="zipple-home-card zp-action-card" data-primary={i===0} key={x.id} onClick={()=>onNavigate(x.id)}><span className="zp-action-kicker">{i===0?(en?"Start here":"À portée de main"):(en?"Quick access":"Accès rapide")}</span><strong>{x.title}</strong><span>{x.desc}</span><span className="zp-action-arrow" aria-hidden="true">↗</span></button>)}</div>}
+ </section>
+}
 export function ExperienceHeading({profile,mode,online,en,onRefresh,busy,onProfile,photo}:{profile:ReturnType<typeof experienceProfile>;mode:string;online:boolean;en:boolean;onRefresh:()=>void;busy:boolean;onProfile?:()=>void;photo?:string|null}){
  return <header className="zipple-workspace-heading zp-experience-heading">
- <div><span className="zp-experience-eyebrow" data-testid="zipple-site-mode">{mode}</span><h2>{profile.title}</h2><p>{profile.intro}</p></div>
+ <img className="zp-experience-photo" src="/zipple-restaurant-bar.webp" alt="" aria-hidden="true" decoding="async"/><div className="zp-experience-copy"><span className="zp-experience-eyebrow" data-testid="zipple-site-mode">{mode}</span><h2>{profile.title}</h2><p>{profile.intro}</p></div>
  <div className="zp-experience-actions">{onProfile&&<button type="button" className="zp-profile-entry" aria-label={en?"My profile":"Mon profil"} onClick={onProfile}>{photo?<img className="zp-avatar-small" src={"data:image/jpeg;base64,"+photo} alt="" width={32} height={32}/>:<span aria-hidden="true">●</span>} {en?"My profile":"Mon profil"}</button>}<span className="zp-connection" data-online={online}>{online?(en?"Connected":"Connecté"):(en?"Offline":"Hors connexion")}</span><button type="button" disabled={busy||!online} onClick={onRefresh}>{en?"Refresh":"Actualiser"}</button></div>
  </header>
 }
