@@ -177,7 +177,7 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
     LaunchedEffect(supportRequest){if(supportRequest>0&&"tickets" in allowedIds)navigate("tickets")}
     var backProgress by remember(session.member,site,tab){mutableFloatStateOf(0f)}
     PredictiveBackHandler(enabled=!drawerState.isOpen&&tab!="home"){ events ->
-        try { events.collect { event -> backProgress=event.progress.coerceIn(0f,1f) }; navigate("home") }
+        try { events.collect { event -> backProgress=if(android.animation.ValueAnimator.areAnimatorsEnabled())event.progress.coerceIn(0f,1f) else 0f }; navigate("home") }
         catch(c:CancellationException){throw c}
         finally {backProgress=0f}
     }
