@@ -1,6 +1,6 @@
 {
-  "requested": 78,
-  "downloaded": 78,
+  "requested": 83,
+  "downloaded": 83,
   "errors": [],
   "previous_expansion": {
     "reviewed": 41,
@@ -68,5 +68,20 @@
     "alias_reused": "Salade",
     "covered_labels": 81,
     "remaining": 34
+  },
+  "bulk2_p3": {
+    "source_run": 48084357889,
+    "artifact": 16177738017,
+    "reviewed": 10,
+    "accepted": 5,
+    "excluded": [
+      "p2-bobolo-2",
+      "p2-fish-2",
+      "p2-plantain-1",
+      "p2-sausage-2",
+      "p2-soda-1"
+    ],
+    "covered_labels": 86,
+    "remaining": 29
   }
 }

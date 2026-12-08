@@ -1184,6 +1184,81 @@
       "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
       "sha256": "03e6fffcfa663c576021552cc7496f2431ffab06b71cd7ca1460966ccb8e21e9",
       "bytes": 69958
+    },
+    {
+      "id": "p2-bobolo-1",
+      "file": "Bobolo dans un restaurant africain à Lyon (2019).jpg",
+      "author": "Sebleouf",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Bobolo"
+      ],
+      "path": "/zipple-dining/p2-bobolo-1-dbe72dffa447a692.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Bobolo_dans_un_restaurant_africain_%C3%A0_Lyon_%282019%29.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "dbe72dffa447a692ca6810190e1ed837d0b1afe20008236548ed9d36c453467c",
+      "bytes": 37272
+    },
+    {
+      "id": "p2-plantain-2",
+      "file": "Fried ripe plantain.jpg",
+      "author": "TessiDon",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Plantains mûrs"
+      ],
+      "path": "/zipple-dining/p2-plantain-2-12f8d915819fe41e.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Fried_ripe_plantain.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "12f8d915819fe41e32ab55ca8f3e6a7362f6faf9bd391579d3dc10a9409e99a0",
+      "bytes": 209138
+    },
+    {
+      "id": "p2-sausage-1",
+      "file": "Sausages on a Grill.jpg",
+      "author": "Adrian Scottow from London, England",
+      "license": "CC-BY-SA-2.0",
+      "aliases": [
+        "Saucisses grillées"
+      ],
+      "path": "/zipple-dining/p2-sausage-1-c027df962bdc0889.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Sausages_on_a_Grill.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "c027df962bdc0889bc448a49767b86374f891ea29168ba4b06438f327b020a37",
+      "bytes": 59078
+    },
+    {
+      "id": "p2-fish-1",
+      "file": "Fish Sarciado.jpg",
+      "author": "Raymund Macaalay",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Poisson en sauce"
+      ],
+      "path": "/zipple-dining/p2-fish-1-d4d736249168fde8.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Fish_Sarciado.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "d4d736249168fde8a57d5e342c1a8410ec80266635f493469da2cc1e1fa692f2",
+      "bytes": 83136
+    },
+    {
+      "id": "p2-soda-2",
+      "file": "Drink-341489.jpg",
+      "author": "Mitaukano",
+      "license": "CC0-1.0",
+      "aliases": [
+        "Soda"
+      ],
+      "path": "/zipple-dining/p2-soda-2-9e477eeccd3baa00.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Drink-341489.jpg",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "9e477eeccd3baa0081bdb5b8190a82d5fb585cb11b9aa6886b49f06eeb380ae8",
+      "bytes": 37430
     }
   ]
 }
