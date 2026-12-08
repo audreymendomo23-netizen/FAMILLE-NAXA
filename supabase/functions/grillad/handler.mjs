@@ -200,6 +200,8 @@ const c=ctx.result;const parsed=parsePromoteurPaymentSms(body.sms,c.channel,leve
   if(body.action==='workspace')return upstream(await post('/rest/v1/rpc/grillad_workspace',{},token));
   if(!uuid.test(body.org)||!uuid.test(body.site))return reply(400,{error:'SCOPE'});
   const scope={p_org:body.org,p_site:body.site};
+  if(body.action==='variant_read'&&uuid.test(body.item))return upstream(await post('/rest/v1/rpc/grillad_variant_read',{...scope,p_item:body.item},token));
+  if(body.action==='variant_write'&&uuid.test(body.item)&&Number.isSafeInteger(body.revision)&&body.revision>=0&&body.attributes&&typeof body.attributes==='object'&&!Array.isArray(body.attributes)&&JSON.stringify(body.attributes).length<=2048)return upstream(await post('/rest/v1/rpc/grillad_variant_write',{...scope,p_item:body.item,p_revision:body.revision,p_attributes:body.attributes},token));
   if(body.action==='menu_public_toggle'&&typeof body.enabled==='boolean')return upstream(await post('/rest/v1/rpc/grillad_menu_public_toggle',{...scope,p_enabled:body.enabled},token));
   if(body.action==='menu_design_read')return upstream(await post('/rest/v1/rpc/grillad_menu_design_read',scope,token));
   if(body.action==='menu_design_write'&&Number.isSafeInteger(body.revision)&&body.revision>=0&&typeof body.publish==='boolean'&&body.design&&typeof body.design==='object'&&!Array.isArray(body.design)&&JSON.stringify(body.design).length<=690000)return upstream(await post('/rest/v1/rpc/grillad_menu_design_write',{...scope,p_revision:body.revision,p_design:body.design,p_publish:body.publish},token));

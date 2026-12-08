@@ -1,7 +1,7 @@
 import React,{useMemo,useState,useEffect,useRef} from 'react';
 import {ClassicMenu,MenuReferencePhoto} from './ClassicMenu';
 import {GrilladBuilder} from './GrilladBuilder';
-import {basketStillAvailable} from './grill-builder.mjs';
+import {basketStillAvailable,variantOrderLine} from './grill-builder.mjs';
 import {client} from './connected-api.mjs';
 import {resumeKey,readDurableResume,saveDurableResume,clearDurableResume} from './connect-resume.mjs';
 const money=(v:number)=>new Intl.NumberFormat('fr-CM').format(v)+' F';
@@ -12,7 +12,7 @@ export function ConnectCustomer({url,publicKey,qr,partner}:{url:string;publicKey
  async function guard(fn:()=>Promise<void>){if(lock.current)return;lock.current=true;Busy(true);ErrorText('');try{await fn()}catch{if(alive.current)ErrorText('Partenaire indisponible ou confirmation incertaine. Vérifiez la même commande.')}finally{lock.current=false;if(alive.current)Busy(false)}}
  async function load(){const x=await api({action:'connect_catalog',qr});if(alive.current){Items(Array.isArray(x.items)?x.items:[]);Loaded(true)}}
  useEffect(()=>{alive.current=true;storageKey.current='';void guard(async()=>{const key=await resumeKey(partner?qr+'_'+partner.id:qr);const saved=await readDurableResume(key);storageKey.current=key;if(saved?.state==='pending'){Pending({action:'connect_submit',qr,order:saved.order,lines:saved.lines});await load()}else if(saved?.state==='confirmed'){const result=await api({action:'connect_status',qr,order:saved.order});if(alive.current)Order(result)}else await load()});return()=>{alive.current=false}},[qr,partner?.id]);
- const lines=items.filter(x=>(basket[x.id]??0)>0).map(x=>({item:x.id,qty:basket[x.id]}));const basketValid=basketStillAvailable(items,basket);const total=items.reduce((n,x)=>n+(basket[x.id]??0)*x.price,0);
+ const lines=items.filter(x=>(basket[x.id]??0)>0).map(x=>variantOrderLine(x,basket[x.id]));const basketValid=basketStillAvailable(items,basket);const total=items.reduce((n,x)=>n+(basket[x.id]??0)*x.price,0);
  function change(id:string,delta:number){Basket(prev=>({...prev,[id]:Math.max(0,Math.min(1000,(prev[id]??0)+delta))}))}
  async function submit(req:any){await guard(async()=>{if(!storageKey.current)throw Error('Stockage indisponible');const reservation=await saveDurableResume(storageKey.current,{state:'pending',order:req.order,lines:req.lines});Pending(req);const result=await api(reservation.state==='confirmed'?{action:'connect_status',qr,order:req.order}:req);await saveDurableResume(storageKey.current,{state:'confirmed',order:req.order});if(alive.current){Order(result);Pending(null);Basket({})}})}
  return <div className="app"><header><strong className="brand">GrillaD Connect</strong></header><main><h1>{partner?.name??'Grillades'}</h1><div className="banner">Votre commande de grillades est indépendante du bar ZIPPLE. Le règlement des grillades se fait séparément auprès du vendeur GRILLAD. Aucun paiement en ligne ici.</div>{error&&<p role="status">{error}</p>}

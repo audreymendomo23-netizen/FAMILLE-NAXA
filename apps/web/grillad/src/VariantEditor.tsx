@@ -1,0 +1,8 @@
+import React,{useState,useEffect} from 'react';
+import {variantKeys,variantLabels} from './grill-builder.mjs';
+export function VariantEditor({item,request}:{item:string;request:(body:any)=>Promise<any>}){
+ const [open,O]=useState(false),[revision,R]=useState<number|null>(null),[attrs,A]=useState<Record<string,string>>({}),[busy,B]=useState(false),[message,M]=useState('');
+ useEffect(()=>{if(!open)return;let live=true;R(null);M('');request({action:'variant_read',item}).then(v=>{if(live){R(v.revision);A(v.attributes??{})}}).catch(()=>{if(live)M('Configuration indisponible.')});return()=>{live=false}},[open,item]);
+ async function save(){if(revision===null||busy)return;B(true);M('');try{const attributes=Object.fromEntries(variantKeys.filter(k=>attrs[k]?.trim()).map(k=>[k,attrs[k].trim()]));const v=await request({action:'variant_write',item,revision,attributes});if(v.revision!==revision+1)throw Error('revision');R(v.revision);A(v.attributes);M('Préparation enregistrée.')}catch{R(null);M('Enregistrement non confirmé. Rouvrez la configuration.')}finally{B(false)}}
+ return <section><button type="button" className="quiet" aria-expanded={open} onClick={()=>O(!open)}>Configurer la composition</button>{open&&<><p>Décrivez cette préparation vendable. Chaque combinaison conserve le prix et le stock de son propre article.</p>{variantKeys.map(k=><label key={k}>{variantLabels[k]}<input disabled={revision===null||busy} value={attrs[k]??''} maxLength={60} onChange={e=>A({...attrs,[k]:e.target.value})}/></label>)}<button type="button" disabled={revision===null||busy} onClick={()=>void save()}>Enregistrer la composition</button>{message&&<p role="status">{message}</p>}</>}</section>
+}
