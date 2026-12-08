@@ -459,7 +459,10 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
     android.util.Log.e("LoyableQualification",diagnostic)
     throw AssertionError(diagnostic,e)
    }
-   rule.onNodeWithTag("living-route-1",useUnmergedTree=true).assertIsDisplayed()
+   // The whole long scrollable column need not fit inside the viewport.
+   // Prove the active route with its visible heading, then the actual form with its visible field.
+   rule.onNodeWithTag("living-route-1",useUnmergedTree=true).assertExists()
+   rule.onNodeWithTag("living-route-heading-1",useUnmergedTree=true).performScrollTo().assertIsDisplayed()
    val field=rule.onNode(propertyField,useUnmergedTree=true)
    field.performScrollTo().assertIsDisplayed().performTextReplacement("Brouillon synthétique non enregistré")
    rule.onNodeWithText("Native dashboard site").performScrollTo().performClick()
