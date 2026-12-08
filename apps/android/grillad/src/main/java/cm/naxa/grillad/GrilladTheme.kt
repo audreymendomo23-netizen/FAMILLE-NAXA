@@ -40,7 +40,7 @@ import androidx.compose.ui.unit.dp
   }
  }
 }
-@Composable internal fun GrilladMetric(label:String,value:String,modifier:Modifier=Modifier){OutlinedCard(modifier){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){Text(label,style=MaterialTheme.typography.labelMedium);Text(value,style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.SemiBold)}}}
+@Composable internal fun GrilladMetric(label:String,value:String,modifier:Modifier=Modifier){Card(modifier,colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.surfaceContainerLow)){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){Text(label,style=MaterialTheme.typography.labelMedium);Text(value,style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.SemiBold)}}}
 
 @Composable internal fun GrilladAuthHero(subtitle:String,photoDescription:String="Grillade sur braises"){
  Card(Modifier.fillMaxWidth(),colors=CardDefaults.cardColors(containerColor=Color(0xFF1F1F1F),contentColor=Color(0xFFF7F5EF)),shape=RoundedCornerShape(26.dp)){
@@ -80,32 +80,42 @@ import androidx.compose.ui.unit.dp
 @Composable internal fun GrilladAdaptiveMetrics(metrics:List<Pair<String,String>>){
  BoxWithConstraints(Modifier.fillMaxWidth()){
   val fontScale=androidx.compose.ui.platform.LocalDensity.current.fontScale
-  val columns=if(maxWidth>=360.dp&&fontScale<=1.2f)2 else 1
+  val columns=when{fontScale>1.2f->1;maxWidth>=720.dp->4;maxWidth>=540.dp->3;maxWidth>=360.dp->2;else->1}
   Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
    metrics.chunked(columns).forEach{group->
     Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
      group.forEach{(label,value)->GrilladMetric(label,value,Modifier.weight(1f))}
-     if(group.size<columns)Spacer(Modifier.weight(1f))
+     repeat(columns-group.size){Spacer(Modifier.weight(1f))}
     }
    }
   }
  }
 }
 
-/** Rounded vector navigation glyphs. Theme driven; no new dependency or bitmap. */
-@Composable internal fun GrilladBetaTabIcon(destination:String){
- val color=LocalContentColor.current
- Canvas(Modifier.size(24.dp)){
-  val unit=size.width/24f
-  fun line(x:Float,y:Float,a:Float,b:Float){drawLine(color,androidx.compose.ui.geometry.Offset(x*unit,y*unit),androidx.compose.ui.geometry.Offset(a*unit,b*unit),strokeWidth=2f*unit,cap=StrokeCap.Round)}
-  fun ring(x:Float,y:Float,r:Float){drawCircle(color,r*unit,androidx.compose.ui.geometry.Offset(x*unit,y*unit),style=Stroke(2f*unit))}
-  fun path(vararg coords:Float){val p=Path();p.moveTo(coords[0]*unit,coords[1]*unit);for(i in 2 until coords.size step 2)p.lineTo(coords[i]*unit,coords[i+1]*unit);drawPath(p,color,style=Stroke(width=2f*unit,cap=StrokeCap.Round,join=androidx.compose.ui.graphics.StrokeJoin.Round))}
-  when(destination){
-   "Accueil"->{path(3f,10f,12f,3f,21f,10f);path(5f,9f,5f,21f,10f,21f,10f,15f,14f,15f,14f,21f,19f,21f,19f,9f)}
-   "Vente"->{path(2f,4f,5f,4f,8f,16f,19f,16f,22f,7f,6f,7f);ring(9f,20f,1f);ring(18f,20f,1f)}
-   "Préparations"->{path(5f,7f,19f,7f,19f,21f,5f,21f,5f,7f);path(9f,7f,9f,3f,15f,3f,15f,7f);line(9f,12f,15f,12f);line(9f,16f,15f,16f)}
-   "Activité"->{path(4f,4f,4f,20f,21f,20f);line(9f,16f,9f,12f);line(14f,16f,14f,7f);line(19f,16f,19f,10f)}
-   else->{ring(9f,8f,3f);ring(18f,9f,2f);path(3f,20f,3f,17f,6f,14f,12f,14f,15f,17f,15f,20f);path(17f,15f,20f,16f,21f,19f)}
-  }
+/** Official Material Symbols Rounded, static weight 400, bundled for offline use. */
+@Composable internal fun GrilladBetaTabIcon(destination:String,description:String?=null){
+ val res=when(destination){
+  "Accueil"->R.drawable.grillad_symbol_home
+  "Vente","Ventes"->R.drawable.grillad_symbol_shopping_cart
+  "Préparations"->R.drawable.grillad_symbol_skillet
+  "Activité","Rapports","Prévisions","Point journalier"->R.drawable.grillad_symbol_monitoring
+  "Équipe"->R.drawable.grillad_symbol_group
+  "Notifications"->R.drawable.grillad_symbol_notifications
+  "Vidéosurveillance"->R.drawable.grillad_symbol_videocam
+  "ZIPPLE Connect"->R.drawable.grillad_symbol_link
+  "Abonnement","Caisse","Dépenses","Achats"->R.drawable.grillad_symbol_credit_card
+  "Profil"->R.drawable.grillad_symbol_person
+  "Assistance"->R.drawable.grillad_symbol_support_agent
+  "Paramètres"->R.drawable.grillad_symbol_settings
+  "Sauvegarde"->R.drawable.grillad_symbol_backup
+  "Parrainage"->R.drawable.grillad_symbol_person_add
+  "Horaires de service"->R.drawable.grillad_symbol_schedule
+  "Points de vente","Catalogue"->R.drawable.grillad_symbol_storefront
+  "Politique de présence"->R.drawable.grillad_symbol_verified_user
+  "Actions"->R.drawable.grillad_symbol_more_vert
+  "Menu"->R.drawable.grillad_symbol_menu
+  "Alerte"->R.drawable.grillad_symbol_warning
+  else->R.drawable.grillad_symbol_info
  }
+ Icon(painterResource(res),contentDescription=description,modifier=Modifier.size(24.dp))
 }
