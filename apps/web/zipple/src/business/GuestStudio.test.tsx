@@ -44,7 +44,7 @@ test("original demo order remains usable",async()=>{
  assert.equal(result.data.total_xaf,3500);
 });
 
-import {ExperienceHeading,ExperienceNavigation,experienceProfile} from "./ExperienceShell";
+import {ExperienceHeading,ExperienceNavigation,experienceProfile,experienceAccess,emptyCapabilities} from "./ExperienceShell";
 test("professional navigation prioritizes only existing destinations",()=>{
  const profile=experienceProfile("staff",["cashier"],false);
  const html=renderToStaticMarkup(<ExperienceNavigation profile={profile} destinations={[{id:"orders",label:"Commandes"},{id:"cash",label:"Caisse"},{id:"profile",label:"Profil"},{id:"attendance",label:"Pointage"},{id:"station",label:"Préparation"}]} groups={[{title:"Service",ids:["orders","cash","station"]}]} active="cash" onNavigate={()=>{}} en={false}/>);
@@ -60,4 +60,26 @@ test("professional navigation prioritizes only existing destinations",()=>{
 test("professional heading reflects authorized role and offline state",()=>{
  const html=renderToStaticMarkup(<ExperienceHeading profile={experienceProfile("manager",[],false)} mode="Snack-Bar" online={false} en={false} busy={false} onRefresh={()=>{}}/>);
  assert.match(html,/Espace responsable/);assert.match(html,/Snack-Bar/);assert.match(html,/Hors connexion/);assert.match(html,/disabled/);
+});
+
+test("role navigation excludes unassigned tasks and snack delivery",()=>{
+ const access=(roles:string[],space:string,cap:typeof emptyCapabilities,id:string)=>experienceAccess("staff",roles,space,cap,id,false,false);
+ assert.equal(access([],"restaurant",emptyCapabilities,"home"),true);
+ assert.equal(access([],"restaurant",emptyCapabilities,"attendance"),true);
+ for(const id of ["orders","cash","station","missions","catalog","erp","billing","unknown"])assert.equal(access([],"restaurant",emptyCapabilities,id),false,id);
+ assert.equal(access(["cashier"],"restaurant",emptyCapabilities,"cash"),true);
+ assert.equal(access(["cashier"],"restaurant",emptyCapabilities,"tables"),false);
+ assert.equal(access(["server"],"restaurant",emptyCapabilities,"cash"),false);
+ assert.equal(access(["server"],"restaurant",emptyCapabilities,"tables"),true);
+ assert.equal(access(["floor"],"restaurant",emptyCapabilities,"floor"),true);
+ const bar={station:true,courier:false,posts:["bar"]};
+ assert.equal(access([],"restaurant",bar,"station"),true);
+ assert.equal(experienceProfile("staff",[],false,bar).title,"Espace bar");
+ const courier={station:false,courier:true,posts:[]};
+ assert.equal(access([],"restaurant",courier,"missions"),true);
+ assert.equal(access([],"snack_bar",courier,"missions"),false);
+ assert.equal(experienceAccess("manager",[],"snack_bar",courier,"delivery",false,true),false);
+ assert.equal(experienceProfile("staff",[],false,courier).title,"Espace livreur");
+ assert.equal(experienceAccess("staff",[],"restaurant",emptyCapabilities,"team",false,false),false);
+ assert.equal(experienceAccess("staff",[],"restaurant",emptyCapabilities,"profile",true,false),true);
 });
