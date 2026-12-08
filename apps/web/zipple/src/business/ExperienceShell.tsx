@@ -45,6 +45,16 @@ export function experienceProfile(role:string,roles:string[],en:boolean,cap:Expe
  if(cap.courier)return {title:t("Espace livreur","Courier workspace"),intro:t("Retrouvez vos missions attribuées","Follow your assigned missions"),priority:["home","missions","attendance","notifications"]};
  return {title:t("Mon espace professionnel","My workspace"),intro:t("Retrouvez vos tâches et votre équipe","Your tasks and team"),priority:["home","attendance","notifications","planning"]};
 }
+// Focus changes presentation only; the complete set of authorized destinations stays reachable.
+export function experienceFocuses(role:string,roles:string[],cap:ExperienceCapabilities,en:boolean){
+ if(role!=="staff")return [];
+ const result:{id:string;profile:ReturnType<typeof experienceProfile>}[]=[];
+ if(roles.includes("server")||roles.includes("floor"))result.push({id:"service",profile:experienceProfile(role,roles.filter(r=>r==="server"||r==="floor"),en)});
+ if(roles.includes("cashier"))result.push({id:"cash",profile:experienceProfile(role,["cashier"],en)});
+ if(cap.station)result.push({id:"station",profile:experienceProfile(role,[],en,{...cap,courier:false})});
+ if(cap.courier)result.push({id:"courier",profile:experienceProfile(role,[],en,{station:false,courier:true,posts:[]})});
+ return result;
+}
 export function ExperienceNavigation({profile,destinations,groups,active,onNavigate,en}:{profile:ReturnType<typeof experienceProfile>;destinations:Destination[];groups:ExperienceGroup[];active:string;onNavigate:(id:string)=>void;en:boolean}){
  const quick=profile.priority.filter(id=>id!=="profile").flatMap(id=>destinations.filter(d=>d.id===id)).slice(0,4);
  const rest=groups.map(g=>({...g,entries:destinations.filter(d=>d.id!=="profile"&&g.ids.includes(d.id)&&!quick.some(q=>q.id===d.id))})).filter(g=>g.entries.length);
