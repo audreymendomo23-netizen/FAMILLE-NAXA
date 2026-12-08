@@ -62,7 +62,10 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
     val canTable=canManage||(operationalRoles!=null&&(0 until operationalRoles.length()).any{operationalRoles.optString(it) in setOf("floor","server")})
     val canWrite=canManage&&!busy&&online&&session.permits(site)
     val canCash=canManage||(operationalRoles!=null&&(0 until operationalRoles.length()).any{operationalRoles.optString(it)=="cashier"})
-    Text(tr("Gestion ZIPPLE","ZIPPLE management"),style=MaterialTheme.typography.titleLarge)
+    val isSnack=snapshot?.optJSONObject("mode")?.optString("space")=="snack_bar"
+    val knownMode=snapshot?.optJSONObject("mode")!=null
+    val title=when { session.role=="promoteur"->tr("Espace promoteur","Owner workspace"); session.role=="manager"->tr("Espace responsable","Manager workspace"); canServe&&!canCash->tr("Espace service","Service workspace"); canCash&&!canServe->tr("Espace caisse","Cashier workspace"); else->tr("Mon espace professionnel","My workspace") }
+    Text(title,style=MaterialTheme.typography.titleLarge)
     FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
         OutlinedButton(onClick={navigate("orders")}){Text(tr("Commandes","Orders"))}
         OutlinedButton(onClick={navigate("stock");run{loadErp()}}){Text(tr("Stock","Stock"))}
@@ -72,8 +75,8 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
         OutlinedButton(enabled=!busy,onClick={run{if(tab=="stock")loadErp() else load()}}){Text(tr("Actualiser","Refresh"))}
     }
     FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
-        OutlinedButton(onClick={navigate("tables");run{load()}}){Text(tr("Tables","Tables"))}
-        OutlinedButton(onClick={navigate("cash");run{load()}}){Text(tr("Caisse","Cash"))}
+        if(canTable)OutlinedButton(onClick={navigate("tables");run{load()}}){Text(tr("Tables","Tables"))}
+        if(canCash)OutlinedButton(onClick={navigate("cash");run{load()}}){Text(tr("Caisse","Cash"))}
     }
     FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
         OutlinedButton(onClick={navigate("erp_write")}){Text(tr("Opérations stock","Stock operations"))}
@@ -90,13 +93,13 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
     if(canManage)OutlinedButton(onClick={navigate("offline_review")}){Text(tr("Revue hors connexion","Offline review"))}
     OutlinedButton(onClick={navigate("attendance")}){Text(tr("Pointage","Attendance"))}
     for(page in portalPages.filter{!it.manager||canManage})OutlinedButton(onClick={navigate(page.id)}){Text(if(en)page.en else page.fr)}
-    OutlinedButton(onClick={navigate("missions")}){Text(if(en)"Delivery missions" else "Missions livraison")}
+    if(knownMode&&!isSnack)OutlinedButton(onClick={navigate("missions")}){Text(if(en)"Delivery missions" else "Missions livraison")}
     if(canManage)for(page in commercePages)OutlinedButton(onClick={navigate(page.id)}){Text(if(en)page.en else page.fr)}
     when(tab){
-        "missions"->{key(session.member,site,tab){ZippleMissionWorkspace(api,session,site,en)}}
+        "missions"->{if(knownMode&&!isSnack)key(session.member,site,tab){ZippleMissionWorkspace(api,session,site,en)}}
         "loyalty","delivery","connections"->{if(canManage)key(session.member,site,tab){ZippleCommerceWorkspace(api,session,site,en,tab)}}
         "hr","profile","tickets","notifications","team","planning","objectives","training","incidents","intelligence"->{key(session.member,site,tab){ZipplePortalWorkspace(api,session,site,en,tab,onLanguage){next->when(next){"station"->navigate("stations");"erp"->if(canManage)navigate("bulk3");"cash"->if(canCash)navigate("cash");"crm","billing"->if(canManage)navigate(next);else->if(portalPages.any{it.id==next&&(!it.manager||canManage)})navigate(next)}}}}
-        "split"->{key(session.member,site){ZippleNativeSplitBill(api,session,site,en)}}
+        "split"->{if(canCash)key(session.member,site){ZippleNativeSplitBill(api,session,site,en)}}
         "stations"->{key(session.member,site){ZippleNativeStations(api,session,site,en)}}
         "floor"->{if(canFloor)key(session.member,site){ZippleNativeFloor(api,session,site,en,snapshot?.optJSONObject("mode")?.optString("space")=="restaurant",canFloor,canManage)}}
         "table_bill"->{if(canTable||canCash)key(session.member,site){ZippleNativeTableBill(api,session,site,en,canFloor||canCash,canCash)}}
