@@ -1,0 +1,50 @@
+name: LOYABLE Identity V2 — real local Auth rotation
+on:
+  push:
+    branches: [work/my-naxa-loyable-identity-v2-20261208]
+    paths:
+      - 'docs/naxa-control/integration/client-access-reset/**'
+      - '.github/workflows/loyable-v2-real-auth.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  real-auth:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: supabase/setup-cli@v2
+        with:
+          version: 2.122.1
+      - name: Start disposable local provider
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/loyable-v2-local"
+          cd "$RUNNER_TEMP/loyable-v2-local"
+          supabase init
+          supabase start
+          supabase status -o env > "$RUNNER_TEMP/loyable-v2-local.env"
+          chmod 600 "$RUNNER_TEMP/loyable-v2-local.env"
+      - name: Test native rotation against local Auth and actual SQL
+        run: |
+          set -euo pipefail
+          set -a; source "$RUNNER_TEMP/loyable-v2-local.env"; set +a
+          [[ "$API_URL" == http://127.0.0.1:54321 ]]
+          [[ "$DB_URL" == postgresql://postgres:*@127.0.0.1:54322/postgres ]]
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "create schema naxa_control_private;"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f supabase/local-tests/naxa_control_loyable_native_fixture.sql
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f docs/naxa-control/integration/client-access-reset/activation-v2-loyable-store.sql
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "create table public.ly_auth_devices(id uuid primary key,account_id uuid not null references public.ly_auth_accounts(id),revoked boolean not null default false,remember_device boolean not null default false);"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f docs/naxa-control/integration/client-access-reset/activation-v2-loyable-native.sql
+          node docs/naxa-control/integration/client-access-reset/loyable-v2-real-auth.mjs
+      - name: Clean local provider
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/loyable-v2-local" && supabase stop --no-backup
+          rm -f "$RUNNER_TEMP/loyable-v2-local.env"
