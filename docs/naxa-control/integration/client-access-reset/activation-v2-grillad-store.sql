@@ -41,7 +41,7 @@ begin
  select * into a from naxa_control_private.client_login_aliases where app_code='grillad' and user_id=p_user for update;
  if not found then return false;end if;
  perform pg_advisory_xact_lock(hashtextextended('grillad-first-use:'||a.provision_id::text,0));
- if exists(select 1 from naxa_control_private.client_access_reset where app_code='grillad' and provision_id=a.provision_id) or not exists(select 1 from naxa_control_private.alias_native_identity('grillad',a.native_login) n where n.user_id=a.user_id and n.provision_id=a.provision_id) or grillad_private.first_use_context(a.user_id,a.provision_id)->>'state' is distinct from 'pending' or not exists(select 1 from auth.users u where u.id=p_user and u.raw_app_meta_data->'must_change_password'='true'::jsonb) then return false;end if;
+ if exists(select 1 from auth.sessions where user_id=a.user_id) or exists(select 1 from naxa_control_private.client_access_reset where app_code='grillad' and provision_id=a.provision_id) or not exists(select 1 from naxa_control_private.alias_native_identity('grillad',a.native_login) n where n.user_id=a.user_id and n.provision_id=a.provision_id) or grillad_private.first_use_context(a.user_id,a.provision_id)->>'state' is distinct from 'pending' or not exists(select 1 from auth.users u where u.id=p_user and u.raw_app_meta_data->'must_change_password'='true'::jsonb) then return false;end if;
  select * into r from naxa_control_private.activation_v2 where app_code='grillad' and user_id=p_user for update;
  if found then
   if r.state not in ('issued','setup') or r.identifier<>a.public_login or r.invite_until<=t or (r.failures>=5 and (r.blocked_until is null or r.blocked_until>t)) then return false;end if;
@@ -74,7 +74,7 @@ begin
  select * into r from naxa_control_private.activation_v2 where app_code='grillad' and ticket_digest=p_ticket for update;
  if not found or r.state<>'setup' or r.ticket_until<=t or r.invite_until<=t then return null;end if;
  perform pg_advisory_xact_lock(hashtextextended('grillad-first-use:'||r.provision_id::text,0));
- if grillad_private.first_use_context(r.user_id,r.provision_id)->>'state' is distinct from 'pending' or exists(select 1 from naxa_control_private.client_access_reset where app_code='grillad' and provision_id=r.provision_id) then return null;end if;
+ if exists(select 1 from auth.sessions where user_id=r.user_id) or grillad_private.first_use_context(r.user_id,r.provision_id)->>'state' is distinct from 'pending' or exists(select 1 from naxa_control_private.client_access_reset where app_code='grillad' and provision_id=r.provision_id) then return null;end if;
  if exists(select 1 from naxa_control_private.client_login_aliases a where a.app_code='grillad' and a.public_login=login and a.user_id<>r.user_id) or exists(select 1 from naxa_control_private.activation_v2_alias_reservations a where a.app_code='grillad' and a.public_login=login) then return jsonb_build_object('ok',false,'error','IDENTIFIER_UNAVAILABLE');end if;
  if login<>r.identifier then insert into naxa_control_private.activation_v2_alias_reservations values('grillad',login,r.user_id,false);end if;
  update naxa_control_private.activation_v2 set state='rotating',ticket_digest=null,ticket_until=null,operation=op,next_identifier=login where app_code=r.app_code and user_id=r.user_id;
