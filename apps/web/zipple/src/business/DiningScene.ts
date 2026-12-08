@@ -1,28 +1,28 @@
 // A bounded local WebGL stage: generic geometry, actual venue photos as flat textures.
 // No inferred food models, no external URLs, no render loop or order mutations.
 import {illustrativeModel,makeModel,modelIsFood,type ModelKey} from "./DiningModels";
-export type SceneCard={id:string;name:string;photo:string|null;model?:ModelKey|null};
+export type SceneCard={id:string;name:string;photo:string|null;cutout?:string|null;model?:ModelKey|null};
 type V=[number,number,number];type C=[number,number,number];
-const shaderVS=`attribute vec3 aPosition;attribute vec2 aUV;attribute vec3 aNormal;uniform float uAngle;uniform float uZoom;uniform float uAspect;varying vec2 vUV;varying vec3 vNormal;varying vec3 vWorld;void main(){float c=cos(uAngle),s=sin(uAngle);vec3 p=vec3(c*aPosition.x+s*aPosition.z,aPosition.y,-s*aPosition.x+c*aPosition.z);vNormal=vec3(c*aNormal.x+s*aNormal.z,aNormal.y,-s*aNormal.x+c*aNormal.z);vWorld=aPosition;float y=.88*p.y-.475*p.z;float z=.475*p.y+.88*p.z;float d=6.4-z;gl_Position=vec4(p.x*3.0*uZoom/uAspect,(y-.55)*3.0*uZoom,d*.75-1.0,d);vUV=aUV;}`;
-const shaderFS=`precision mediump float;uniform sampler2D uTex;uniform vec3 uColor;uniform float uPhoto;uniform float uGloss;uniform float uGrain;varying vec2 vUV;varying vec3 vNormal;varying vec3 vWorld;float hash(vec3 p){return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453);}void main(){vec3 n=normalize(vNormal);vec3 l=normalize(vec3(-.55,.95,.65));float diffuse=abs(dot(n,l));float rim=pow(max(0.,1.-abs(n.z)),3.);float highlight=pow(max(0.,abs(dot(n,normalize(l+vec3(0.,.35,1.))))),22.)*uGloss;float noise=(hash(floor(vWorld*92.))-.5)*uGrain;vec3 base=max(vec3(.01),uColor+noise);vec3 lit=base*(.52+.48*diffuse)+vec3(1.,.91,.72)*highlight*.35+rim*.035;gl_FragColor=vec4(mix(lit,texture2D(uTex,vUV).rgb,uPhoto),1.0);}`;
+const shaderVS=`attribute vec3 aPosition;attribute vec2 aUV;attribute vec3 aNormal;uniform float uAngle;uniform float uZoom;uniform float uAspect;uniform float uLift;varying vec2 vUV;varying vec3 vNormal;varying vec3 vWorld;void main(){float c=cos(uAngle),s=sin(uAngle);vec3 p=vec3(c*aPosition.x+s*aPosition.z,aPosition.y+uLift,-s*aPosition.x+c*aPosition.z);vNormal=vec3(c*aNormal.x+s*aNormal.z,aNormal.y,-s*aNormal.x+c*aNormal.z);vWorld=aPosition;float y=.88*p.y-.475*p.z;float z=.475*p.y+.88*p.z;float d=6.4-z;gl_Position=vec4(p.x*3.0*uZoom/uAspect,(y-.55)*3.0*uZoom,d*.75-1.0,d);vUV=aUV;}`;
+const shaderFS=`precision mediump float;uniform sampler2D uTex;uniform vec3 uColor;uniform float uPhoto;uniform float uGloss;uniform float uGrain;varying vec2 vUV;varying vec3 vNormal;varying vec3 vWorld;float hash(vec3 p){return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453);}void main(){vec3 n=normalize(vNormal);vec3 l=normalize(vec3(-.55,.95,.65));float diffuse=abs(dot(n,l));float rim=pow(max(0.,1.-abs(n.z)),3.);float highlight=pow(max(0.,abs(dot(n,normalize(l+vec3(0.,.35,1.))))),22.)*uGloss;float noise=(hash(floor(vWorld*92.))-.5)*uGrain;vec3 base=max(vec3(.01),uColor+noise);vec3 lit=base*(.52+.48*diffuse)+vec3(1.,.91,.72)*highlight*.35+rim*.035;vec4 tex=texture2D(uTex,vUV);if(uPhoto>.5&&tex.a<.12)discard;gl_FragColor=vec4(mix(lit,tex.rgb,uPhoto),mix(1.,tex.a,uPhoto));}`;
 export function sceneSlots(count:number,mode:string):V[]{
  const n=Math.min(6,Math.max(0,count));return Array.from({length:n},(_,i)=>mode==="chef"||mode==="grill"?[Math.cos(i*2*Math.PI/n)*1.05,.49,Math.sin(i*2*Math.PI/n)*.78] as V:[(i%3-1)*1.12,.45+Math.floor(i/3)*1.05,-.45] as V);
 }
 export function createDiningScene(canvas:HTMLCanvasElement,mode:string,cards:SceneCard[],onLost:()=>void){
  const gl=canvas.getContext("webgl",{alpha:false,antialias:true,depth:true,preserveDrawingBuffer:false,powerPreference:"low-power"});
  if(!gl)throw Error("WEBGL_UNAVAILABLE");
- let disposed=false,angle=0,zoom=1;
+ let disposed=false,angle=0,zoom=1,lift=0,frame=0;const reduced=typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches;
  const shaders:WebGLShader[]=[],textures:WebGLTexture[]=[],buffers:WebGLBuffer[]=[],images:HTMLImageElement[]=[];let program:WebGLProgram|null=null;
- const destroy=()=>{if(disposed)return;disposed=true;canvas.removeEventListener("webglcontextlost",lost);for(const img of images){img.onload=null;img.onerror=null}for(const t of textures)gl.deleteTexture(t);for(const b of buffers)gl.deleteBuffer(b);for(const s of shaders)gl.deleteShader(s);if(program)gl.deleteProgram(program);};
+ const destroy=()=>{if(disposed)return;disposed=true;cancelAnimationFrame(frame);canvas.removeEventListener("webglcontextlost",lost);for(const img of images){img.onload=null;img.onerror=null}for(const t of textures)gl.deleteTexture(t);for(const b of buffers)gl.deleteBuffer(b);for(const s of shaders)gl.deleteShader(s);if(program)gl.deleteProgram(program);};
  const lost=(event:Event)=>{event.preventDefault();destroy();onLost()};
  canvas.addEventListener("webglcontextlost",lost);
  try{
  function compile(type:number,source:string){const sh=gl.createShader(type);if(!sh)throw Error("SHADER");shaders.push(sh);gl.shaderSource(sh,source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error("SHADER");return sh;}
  program=gl.createProgram();if(!program)throw Error("PROGRAM");gl.attachShader(program,compile(gl.VERTEX_SHADER,shaderVS));gl.attachShader(program,compile(gl.FRAGMENT_SHADER,shaderFS));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error("PROGRAM");gl.useProgram(program);
  const position=gl.getAttribLocation(program,"aPosition"),uv=gl.getAttribLocation(program,"aUV"),normal=gl.getAttribLocation(program,"aNormal");
- const uAngle=gl.getUniformLocation(program,"uAngle"),uZoom=gl.getUniformLocation(program,"uZoom"),uAspect=gl.getUniformLocation(program,"uAspect"),uColor=gl.getUniformLocation(program,"uColor"),uPhoto=gl.getUniformLocation(program,"uPhoto"),uTex=gl.getUniformLocation(program,"uTex"),uGloss=gl.getUniformLocation(program,"uGloss"),uGrain=gl.getUniformLocation(program,"uGrain");
+ const uAngle=gl.getUniformLocation(program,"uAngle"),uZoom=gl.getUniformLocation(program,"uZoom"),uAspect=gl.getUniformLocation(program,"uAspect"),uColor=gl.getUniformLocation(program,"uColor"),uPhoto=gl.getUniformLocation(program,"uPhoto"),uTex=gl.getUniformLocation(program,"uTex"),uGloss=gl.getUniformLocation(program,"uGloss"),uGrain=gl.getUniformLocation(program,"uGrain"),uLift=gl.getUniformLocation(program,"uLift");
  const buffer=gl.createBuffer();if(!buffer)throw Error("BUFFER");buffers.push(buffer);gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.enableVertexAttribArray(position);gl.enableVertexAttribArray(uv);gl.enableVertexAttribArray(normal);
- gl.vertexAttribPointer(position,3,gl.FLOAT,false,32,0);gl.vertexAttribPointer(uv,2,gl.FLOAT,false,32,12);gl.vertexAttribPointer(normal,3,gl.FLOAT,false,32,20);gl.uniform1i(uTex,0);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
+ gl.vertexAttribPointer(position,3,gl.FLOAT,false,32,0);gl.vertexAttribPointer(uv,2,gl.FLOAT,false,32,12);gl.vertexAttribPointer(normal,3,gl.FLOAT,false,32,20);gl.uniform1i(uTex,0);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
  const blank=gl.createTexture();if(!blank)throw Error("TEXTURE");textures.push(blank);gl.bindTexture(gl.TEXTURE_2D,blank);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([255,255,255,255]));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
  const photos=new Map<string,WebGLTexture>();
  const meshCache=new Map<number[],Float32Array>();
@@ -36,16 +36,17 @@ export function createDiningScene(canvas:HTMLCanvasElement,mode:string,cards:Sce
  const slots=sceneSlots(cards.length,mode);
  const models=cards.slice(0,6).map((c,i)=>{const k=c.model??illustrativeModel(c.name);const [x,y,z]=slots[i];return k?makeModel(k,x,mode==="chef"?.10:mode==="grill"?.26:y-.20,z):[]});
  function render(){
-  if(disposed||gl.isContextLost())return;const w=Math.min(960,Math.max(240,canvas.clientWidth||480)),h=Math.round(w*.66);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
-  gl.viewport(0,0,w,h);gl.clearColor(.075,.11,.16,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform1f(uAngle,angle*Math.PI/180);gl.uniform1f(uZoom,zoom);gl.uniform1f(uAspect,w/h);
+  if(disposed||gl.isContextLost())return;const w=Math.min(720,Math.max(240,canvas.clientWidth||480)),h=Math.round(w*.66);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+  gl.viewport(0,0,w,h);gl.clearColor(.075,.11,.16,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform1f(uAngle,angle*Math.PI/180);gl.uniform1f(uZoom,zoom);gl.uniform1f(uAspect,w/h);gl.uniform1f(uLift,0);
   box(0,-.19,0,4.1,.25,2.9,[.24,.17,.12]);
   if(mode==="chef"){disc(1.65,.02,[.56,.57,.58]);disc(1.58,.06,[.94,.91,.85]);disc(1.23,.08,[.77,.76,.70])}
   else if(mode==="grill"){box(0,.08,0,3.4,.24,2.2,[.18,.18,.19]);for(let i=0;i<13;i++)box(-1.5+i*.25,.23,0,.09,.07,2,[.53,.51,.48])}
   else{const cold=mode==="cold"||mode==="juice",color:C=cold?[.33,.48,.58]:[.39,.23,.14];box(0,1,-.92,3.65,2.15,.14,color);for(const y of [.18,1.23,2.18])box(0,y,-.4,3.65,.09,1.12,color);for(const x of [-1.8,1.8])box(x,1,-.4,.12,2.22,1.12,color)}
-  slots.forEach(([x,y,z],i)=>{const c=cards[i];const tex=photos.get(c.id);if(models[i]?.length){for(const mesh of models[i])draw(mesh.v,mesh.color,undefined,mesh.gloss,mesh.grain);return}if(!tex)return;box(x,y-.08,z,1,.08,.66,[.28,.29,.29]);quad([x-.51,y,z],[x+.51,y,z],[x+.51,y+.61,z],[x-.51,y+.61,z],[1,1,1],tex)})
+  gl.uniform1f(uLift,lift);slots.forEach(([x,y,z],i)=>{const c=cards[i];const tex=photos.get(c.id);if(models[i]?.length){for(const mesh of models[i])draw(mesh.v,mesh.color,undefined,mesh.gloss,mesh.grain);return}if(!tex)return;box(x,y-.08,z,1,.08,.66,[.28,.29,.29]);quad([x-.51,y,z],[x+.51,y,z],[x+.51,y+.61,z],[x-.51,y+.61,z],[1,1,1],tex)})
  }
- for(const card of cards.slice(0,6)){if(!card.photo||photos.has(card.id))continue;const img=new Image();images.push(img);img.onload=()=>{if(disposed)return;const t=gl.createTexture();if(!t)return;textures.push(t);gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);photos.set(card.id,t);render()};img.src="data:image/jpeg;base64,"+card.photo}
- render();
+ for(const card of cards.slice(0,6)){if(!(card.cutout||card.photo)||photos.has(card.id))continue;const img=new Image();images.push(img);img.onload=()=>{if(disposed)return;const t=gl.createTexture();if(!t)return;textures.push(t);gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);photos.set(card.id,t);render()};img.src=card.cutout?"data:image/png;base64,"+card.cutout:"data:image/jpeg;base64,"+card.photo}
+ function animateArrival(){if(reduced||!cards.length){render();return}const start=performance.now();const tick=(now:number)=>{if(disposed)return;const p=Math.min(1,(now-start)/280);lift=.25*(1-p)**3;render();if(p<1)frame=requestAnimationFrame(tick);else{lift=0;frame=0}};frame=requestAnimationFrame(tick)}
+ animateArrival();
  return {draw:(a:number,z:number)=>{angle=a;zoom=z;render()},dispose:destroy};
  }catch(e){destroy();throw e}
 }

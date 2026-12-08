@@ -405,3 +405,6 @@ test("immersive stage uses only supplied ids and bounded geometry; missing image
 
 import {illustrativeModel,makeModel} from "./DiningModels";
 test("original procedural models are bounded, finite and never guess a branded reference",()=>{assert.equal(illustrativeModel("Ndolé"),"ndole");assert.equal(illustrativeModel("Poisson braisé"),"fish");assert.equal(illustrativeModel("Whisky"),"whisky");assert.equal(illustrativeModel("Whisky marque inconnue"),null);for(const k of ["ndole","eru","mbongo","koki","kondre","poulet-dg","fish","chicken","pork","soya","beef","shrimp","plantain","rice","miondo","manioc","fries","sauce","wine","champagne","whisky","beer","juice","water","soda"] as const){const meshes=makeModel(k);assert.ok(meshes.length>0);assert.ok(meshes.reduce((s,m)=>s+m.v.length/5,0)<60000);assert.ok(meshes.every(m=>m.v.length%15===0&&m.v.every(Number.isFinite)));}});
+
+import {pngCutout} from "./VenueDesign";
+test("cutout media rejects opaque JPEG and arbitrary input; explicit PNG signature only",()=>{assert.equal(pngCutout("/9j/abcd"),false);assert.equal(pngCutout("data:image/png;base64,abc"),false);assert.equal(pngCutout(null),false);});

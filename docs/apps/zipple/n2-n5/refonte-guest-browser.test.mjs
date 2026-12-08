@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {mkdir,readFile} from "node:fs/promises";
 import {chromium} from "playwright";
 const base="http://127.0.0.1:4173";
-const browser=await chromium.launch({headless:true});
+const browser=await chromium.launch({headless:true,args:["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]});
 await mkdir("zipple-browser-proof",{recursive:true});
 try{
  for(const width of [320,360,412,768,1024,1440]){
@@ -31,7 +31,7 @@ try{
    await studio.getByRole("button",{name:/Plantains/}).click();
    await studio.getByRole("button",{name:/Sauce maison/}).click();
    assert.equal(await studio.getByRole("button",{name:/Frites/}).isDisabled(),true);
-   if(width===412){const immersive=studio.getByRole("region",{name:"Vue immersive"});await immersive.getByRole("button",{name:"Explorer en 3D",exact:true}).click();await page.waitForFunction(()=>!!document.querySelector("canvas[data-render-ready=true]")||document.body.innerText.includes("Vue 3D indisponible"));if(await immersive.locator("canvas[data-render-ready=true]").count()){await immersive.getByRole("button",{name:"Tourner à droite"}).click();await page.screenshot({path:"zipple-browser-proof/studio-webgl-412.png",fullPage:true});await immersive.getByRole("button",{name:"Vue photo",exact:true}).click()}await page.screenshot({path:"zipple-browser-proof/studio-photo-fallback-412.png",fullPage:true});}
+   if(width===412){const immersive=studio.getByRole("region",{name:"Vue immersive"});await immersive.getByRole("button",{name:"Explorer en 3D",exact:true}).click();await immersive.locator("canvas[data-render-ready=true]").waitFor();const canvas=immersive.locator("canvas");const initial=await canvas.screenshot();await immersive.getByRole("button",{name:"Tourner à droite"}).click();await page.waitForTimeout(100);const rotated=await canvas.screenshot();assert.notDeepEqual(initial,rotated,"rotation must change rendered pixels");assert.ok(await canvas.evaluate(c=>c.width<=720));await page.screenshot({path:"zipple-browser-proof/studio-webgl-412.png",fullPage:true});await canvas.evaluate(c=>{const gl=c.getContext("webgl");const ext=gl?.getExtension("WEBGL_lose_context");if(!ext)throw Error("NO_LOSS_EXTENSION");ext.loseContext()});await immersive.getByText("Vue 3D indisponible sur cet appareil.",{exact:false}).waitFor();assert.equal(await immersive.getByRole("button",{name:"Vue photo",exact:true}).getAttribute("aria-pressed"),"true");await page.screenshot({path:"zipple-browser-proof/studio-photo-fallback-412.png",fullPage:true});}
    const total=page.locator(".zp-guest-total");
    assert.match((await total.innerText()).replace(/\s/g,""),/9400FCFA/);
    await experiences.getByRole("button",{name:/Toute la carte/}).click();

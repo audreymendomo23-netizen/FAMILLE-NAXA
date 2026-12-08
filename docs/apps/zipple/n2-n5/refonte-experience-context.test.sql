@@ -34,6 +34,7 @@ begin
  if v->>'revision'<>'0' then raise exception 'DESIGN_DEFAULT';end if;
  v:=public.zp_site_design_write(repeat('a',64),s,0,'settings','#112233','#AABBCC','visual',null,null);
  if v->>'style'<>'visual' or v->>'revision'<>'1' then raise exception 'DESIGN_SAVE';end if;
+ begin perform public.zp_site_design_write(repeat('a',64),s,1,'cutout',null,null,null,'bm90IGEgcG5n','82000000-0000-0000-0000-000000000001');raise exception 'CUTOUT_INVALID_ACCEPTED';exception when others then if sqlerrm<>'INVALID_INPUT' then raise;end if;end;
  if public.zp_site_design_read(repeat('a',64),'42000000-0000-0000-0000-000000000002')->>'revision'<>'0' then raise exception 'CROSS_SITE_DESIGN';end if;
  if public.zp_guest_design(repeat(md5('1:1'),2))->>'primary_color'<>'#112233' then raise exception 'GUEST_DESIGN';end if;
  begin perform public.zp_site_design_write(repeat('b',64),s,1,'settings','#112233','#AABBCC','express',null,null);raise exception 'STAFF_DESIGN_WRITE';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
