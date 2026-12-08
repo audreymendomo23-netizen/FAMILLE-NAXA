@@ -208,3 +208,34 @@ test('C04 P2 stock import segmentation preserves records and transport limits be
  assert.throws(()=>planStockCsv('boutique',[header,records[0]].join('\n'),normalize,{...scope,site_id:'wrong'}),{message:'INVALID_IMPORT_SCOPE'});
  assert.throws(()=>planStockCsv('boutique',[header,...records,records[0]].join('\n'),normalize,scope),{message:'CSV_1_A_1000_ENREGISTREMENTS'});
 });
+
+
+test('C05 P2 consigned containers conserve full and empty stock, reservations, transit and quarantine',async()=>{
+ const {planConsignedLeg,consignedLegBalance}=await import('../../apps/server/bootik/distribution-workflow.mjs');
+ for(const family of ['gas_cylinders','beverages'])for(const state of ['full','empty']){
+  const container={family,brand:'Marque test',capacity:family==='gas_cylinders'?'12.5 kg':'65 cl',ownerRef:'owner-1',packagingRef:'pack-1',state};
+  const origin={balanceId:state==='full'?'supplier-full':'retailer-empty',container,onHand:20,reserved:2,quarantine:1};
+  const target={balanceId:state==='full'?'retailer-full':'supplier-empty',container,onHand:3,reserved:0,quarantine:0};
+  const leg={container,accepted:10,reserved:0,shipped:0,received:0,released:0};
+  let current={leg,source:origin,destination:target};
+  const step=(action,quantity,damagedQuantity=0)=>{current=planConsignedLeg({...current,action,quantity,damagedQuantity});return current};
+  assert.equal(step('reserve',8).source.reserved,10);
+  assert.equal(step('ship',6).balance.inTransit,6);
+  assert.equal(step('receive',4,1).destination.quarantine,1);
+  assert.equal(step('release',2).source.reserved,2);
+  assert.equal(step('cancel-unallocated',2).balance.released,4);
+  assert.throws(()=>planConsignedLeg({...current,action:'receive',quantity:3}),{message:'CONTAINER_OVERRECEIPT'});
+  const done=step('receive',2);
+  assert.deepEqual(done.balance,{unallocated:0,reserved:0,inTransit:0,received:6,released:4,complete:true});
+  assert.equal(done.source.onHand,14);assert.equal(done.destination.onHand,9);
+  assert.equal(done.source.onHand+done.destination.onHand,23);
+  assert.equal(origin.onHand,20);assert.equal(target.onHand,3);assert.equal(leg.reserved,0);
+  for(const field of ['brand','capacity','ownerRef','packagingRef','state']){
+   const mismatched={...target,container:{...container,[field]:field==='state'?(state==='full'?'empty':'full'):'different'}};
+   assert.throws(()=>planConsignedLeg({action:'reserve',quantity:1,leg,source:origin,destination:mismatched}),{message:'CONTAINER_MAPPING_REQUIRED'});
+  }
+  assert.throws(()=>planConsignedLeg({action:'reserve',quantity:1.5,leg,source:origin,destination:target}),{message:'INVALID_CONTAINER_COUNT'});
+  assert.throws(()=>planConsignedLeg({action:'reserve',quantity:10,leg,source:{...origin,onHand:9},destination:target}),{message:'CONTAINER_STOCK_INSUFFICIENT'});
+  assert.throws(()=>consignedLegBalance({...leg,shipped:2,received:3}),{message:'INVALID_CONTAINER_LEG'});
+ }
+});
