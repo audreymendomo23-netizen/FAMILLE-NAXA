@@ -296,3 +296,21 @@ test('F02 P1 Web stock import validates all segments, retains batch identity and
  fail=false;assert.equal(await applyStockSegments(repeated,server),61);assert.equal(writes,3);
  await assert.rejects(applyStockSegments(plan,async()=>({batch_id:plan.segments[0].batch_id,report:[]})),{message:'INVALID_RECEIPT'});
 });
+
+
+test('F02 P3 consignment catalog identity is importable for all compatible BOOTIK profiles',async()=>{
+ const {previewCsv}=await import('../../apps/server/bootik/stock-import.mjs');
+ const {profileStockFocus}=await import('../../apps/web/bootik/src/account-catalog.mjs');
+ const {profiles}=await import('../../apps/web/bootik/src/domain.mjs');
+ assert.equal(profiles.length,22);
+ assert.deepEqual(new Set(profiles.map(([code])=>code)),new Set(Object.keys(profileColumns)));
+ assert.ok(profiles.every(([code])=>profileStockFocus(code)));
+ for(const profile of ['boutique','superette','alimentation','cave','supermarche','boissons_brasseries']){
+  const rows=previewCsv(profile,'nom;sku;unite;prix_fcfa;marque;contenance;type_contenant;etat_contenant;proprietaire\nVide;VIDE-1;bouteille;0;TEST;65 cl;bouteille;vide;OWNER-1',(kind,p)=>p);
+  assert.equal(rows[0].status,'create');assert.equal(rows[0].data.attributes.proprietaire,'OWNER-1');assert.equal(rows[0].data.attributes.etat_contenant,'vide');
+ }
+ for(const profile of ['depot_gaz','gaz_energie']){
+  const rows=previewCsv(profile,'nom;sku;unite;prix_fcfa;marque;capacite;etat_bouteille;proprietaire\nVide;VIDE-1;bouteille;0;TEST;12 kg;vide;OWNER-1',(kind,p)=>p);
+  assert.equal(rows[0].status,'create');assert.equal(rows[0].data.attributes.proprietaire,'OWNER-1');assert.equal(rows[0].data.attributes.etat_bouteille,'vide');
+ }
+});
