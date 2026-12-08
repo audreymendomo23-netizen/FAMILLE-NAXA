@@ -23,7 +23,7 @@ begin
  if not found then raise exception 'DENIED';end if;
  perform 1 from public.zp_site_modes where site_id=p_site and org_id=m.org_id for update;
  select * into a from public.zp_collaboration_admission where challenge=p_challenge and table_session_id=p_session and org_id=m.org_id and site_id=p_site;
- if a.guest_id is null then raise exception 'DENIED';end if;
+ if a.guest_id is null or exists(select 1 from public.zp_collaboration_revocations where guest_id=a.guest_id) then raise exception 'DENIED';end if;
  select * into e from public.zp_collaboration_recovery_events where member_id=m.id and request_id=p_request;
  if e.request_id is not null then
   if (e.site_id,e.table_session_id,e.replacement_guest_id,e.reason) is distinct from (p_site,p_session,a.guest_id,why) then raise exception 'IDEMPOTENCY_CONFLICT';end if;

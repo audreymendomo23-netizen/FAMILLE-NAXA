@@ -23,7 +23,7 @@ select ('82000000-0000-0000-0000-'||lpad(n::text,12,'0'))::uuid,'22000000-0000-0
 from (values(1,5000),(2,3000),(3,7000))v(n,price);
 set local role service_role;
 do $$
-declare a text:=repeat('a',64);s uuid:='42000000-0000-0000-0000-000000000001';ts uuid:='62000000-0000-0000-0000-000000000001';other uuid:='62000000-0000-0000-0000-000000000002';cash uuid;item uuid:='82000000-0000-0000-0000-000000000001';oid uuid;gid uuid;rid uuid;outflow uuid;req uuid:=gen_random_uuid();refund_req uuid:=gen_random_uuid();recover_req uuid:=gen_random_uuid();released_req uuid:=gen_random_uuid();h1 text:=repeat(md5('1:1'),2);h2 text:=repeat(md5('1:2'),2);h3 text:=repeat(md5('1:3'),2);ch uuid;ch3 uuid;v jsonb;
+declare a text:=repeat('a',64);s uuid:='42000000-0000-0000-0000-000000000001';ts uuid:='62000000-0000-0000-0000-000000000001';other uuid:='62000000-0000-0000-0000-000000000002';cash uuid;item uuid:='82000000-0000-0000-0000-000000000001';oid uuid;gid uuid;rid uuid;outflow uuid;req uuid:=gen_random_uuid();refund_req uuid:=gen_random_uuid();recover_req uuid:=gen_random_uuid();released_req uuid:=gen_random_uuid();h1 text:=repeat(md5('1:1'),2);h2 text:=repeat(md5('1:2'),2);h3 text:=repeat(md5('1:3'),2);ch uuid;ch3 uuid;v jsonb;guest uuid;
 begin
  cash:=public.zp_open_cash(a,s,0);
  perform public.zp_collaboration_activate(a,s,ts);
@@ -81,6 +81,17 @@ begin
  begin perform public.zp_cash_outflow_record(a,s,cash,gen_random_uuid(),'refund',rid,'cash',4001,'FIXTURE-OVER','Fixture refund');raise exception 'OVER_REFUND';exception when others then if sqlerrm<>'REFUND_EXCEEDS_ORIGINAL_METHOD' then raise;end if;end;
  v:=public.zp_collaboration_guest_bill(h2);
  if v->'groups'->0->>'refunded_xaf'<>'1000' or v->'own_orders'->0->'receipt'->>'refunded_xaf'<>'1000' then raise exception 'REFUND_PROJECTION';end if;
+ select id into guest from public.zp_guest_sessions where token_hash=h2;
+ if jsonb_array_length(public.zp_collaboration_participants(a,s,ts)->'participants')<>2 then raise exception 'PARTICIPANT_LIST';end if;
+ begin perform public.zp_collaboration_revoke(repeat('b',64),s,ts,guest,'Device withdrawn');raise exception 'STAFF_REVOCATION';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
+ perform public.zp_collaboration_revoke(a,s,ts,guest,'Device withdrawn');
+ perform public.zp_collaboration_revoke(a,s,ts,guest,'Device withdrawn');
+ if (select count(*) from public.zp_collaboration_revocations where guest_id=guest)<>1 then raise exception 'REVOCATION_DUPLICATE';end if;
+ begin perform public.zp_collaboration_guest_admission(h2);raise exception 'REVOKED_ADMISSION';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
+ begin perform public.zp_collaboration_select_admitted(h2);raise exception 'REVOKED_SELECTION';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
+ begin perform public.zp_collaboration_guest_bill(h2);raise exception 'REVOKED_GROUP_READ';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
+ begin perform public.zp_create_order(null,h2,s,'table',ts,gen_random_uuid(),jsonb_build_array(jsonb_build_object('item_id',item,'qty',1)));raise exception 'REVOKED_ORDER';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
+ if public.zp_guest_receipt(h2,oid)->>'available' is distinct from 'true' then raise exception 'REVOKED_OWN_RECEIPT_LOST';end if;
  if public.zp_cash_expected(cash)<>4000 then raise exception 'CASH_NET';end if;
  if (select available_qty from public.zp_menu_items where id=item)<>99 then raise exception 'REFUND_STOCK_REGRESSION';end if;
  update public.zp_table_sessions set closed_at=now() where id=ts;

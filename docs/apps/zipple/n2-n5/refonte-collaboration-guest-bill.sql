@@ -11,6 +11,7 @@ begin
  if g.id is null or public.zp_operational_plan(g.org_id) is null then raise exception 'DENIED';end if;
  if not exists(select 1 from public.zp_collaboration_activation where table_session_id=g.table_session_id and org_id=g.org_id and site_id=g.site_id) then return jsonb_build_object('enabled',false);end if;
  if not exists(select 1 from public.zp_collaboration_admission where guest_id=g.id and table_session_id=g.table_session_id and org_id=g.org_id and site_id=g.site_id and approved_at is not null) then raise exception 'DENIED';end if;
+ if exists(select 1 from public.zp_collaboration_revocations where guest_id=g.id) then raise exception 'DENIED';end if;
  select * into c from public.zp_table_collaboration where table_session_id=g.table_session_id and org_id=g.org_id and site_id=g.site_id;
  if c.table_session_id is null then return jsonb_build_object('enabled',true,'mode',null);end if;
  select closed_at is not null into closed from public.zp_table_sessions where id=g.table_session_id;
