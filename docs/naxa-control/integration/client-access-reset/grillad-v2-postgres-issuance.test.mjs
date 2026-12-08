@@ -6,7 +6,7 @@ import {webcrypto,createHmac,randomUUID} from 'node:crypto';
 import {createGrilladIssueSqlTransport} from '../../../../supabase/functions/naxa-control-client-provision/identity-v2-runtime.mjs';
 import {createGrilladV2Lifecycle} from './grillad-v2-lifecycle.mjs';
 import {createGrilladV2SourceLimiter} from './grillad-v2-source-limiter.mjs';
-import {createGrilladV2HttpGateway} from './grillad-v2-http-gateway.mjs';
+import {createGrilladActivationSqlTransport,createGrilladActivationRuntime} from '../../../../supabase/functions/naxa-control-client-provision/identity-v2-activation-runtime.mjs';
 const actor=randomUUID(),session=randomUUID(),requestId=randomUUID(),userId=randomUUID(),app=randomUUID(),plan=randomUUID();
 const nativeLogin='gr-'+requestId.replaceAll('-','').slice(0,20);
 const key=new Uint8Array(32).fill(29); // synthetic test key, never a production credential
@@ -25,6 +25,14 @@ const {prepare,issueBound}=createGrilladIssueSqlTransport({query:async(statement
  const value=sql("set role naxa_grillad_v2_issuer; "+input+";",vars);
  return [{value:statement.includes('gr_v2_prepare_scoped')?(value?JSON.parse(value):null):value==='t'}];
 }});
+const activationQuery=async(statement,params)=>{
+ assert.match(statement,/^select naxa_control_private\.(activation_v2_(exchange|reserve|review)|gr_v2_(rotation_context|finish_verified|take_source))\(/);
+ const vars=Object.fromEntries(params.map((value,i)=>['p'+(i+1),value]));
+ const input=statement.replace(/\$(\d+)/g,(_,n)=>":'p"+n+"'");
+ const value=sql("set role naxa_grillad_v2_activator; "+input+";",vars);
+ return [{value:/activation_v2_reserve|gr_v2_rotation_context/.test(statement)?(value?JSON.parse(value):null):value==='t'}];
+};
+const activationTransport=createGrilladActivationSqlTransport({query:activationQuery});
 test('real PostgreSQL lifecycle: native provision, organization binding, HMAC, exchange and verified finish with synthetic Auth',async()=>{
  const ctx={actor,session,requestId,userId,app,plan,nativeLogin};
  sql(`
@@ -50,25 +58,18 @@ test('real PostgreSQL lifecycle: native provision, organization binding, HMAC, e
  let simulatedPassword;
  const trusted=Object.freeze({}),exhausted=Object.freeze({});
  const sourceA=randomUUID(),sourceB=randomUUID();
- const limiter=createGrilladV2SourceLimiter({key,crypto:webcrypto,resolveTrustedSource:ctx=>ctx===trusted?sourceA:ctx===exhausted?sourceB:null,transport:{takeSource:x=>sql("select naxa_control_private.activation_v2_take_source(:'app',:'digest');",x)==='t'}});
+ const limiter=createGrilladV2SourceLimiter({key,crypto:webcrypto,resolveTrustedSource:ctx=>ctx===trusted?sourceA:ctx===exhausted?sourceB:null,transport:activationTransport});
  const provider={
   read:async id=>{calls.push('read');return readUser(id);},
   change:async(id,pw,meta)=>{calls.push('change');assert.equal(id,userId);simulatedPassword=pw;sql("update auth.users set raw_app_meta_data=:'meta'::jsonb where id=:'id';",{id,meta:JSON.stringify(meta)});},
   verifyAndRevoke:async(email,pw)=>{calls.push('proof');assert.equal(email,readUser(userId).email);assert.equal(pw,simulatedPassword);return readUser(userId);}
  };
- const transport={
-  prepare,issueBound,
-  exchange:x=>sql("select naxa_control_private.activation_v2_exchange(:'identifier',:'codeDigest',:'ticketDigest');",x)==='t',
-  reserve:x=>{const v=sql("select naxa_control_private.activation_v2_reserve(:'ticketDigest',:'identifier');",x);return v?JSON.parse(v):null;},
-  rotationContext:(operation,user,request)=>{const v=sql("select naxa_control_private.gr_v2_rotation_context(:'operation',:'user',:'request');",{operation,user,request});return v?JSON.parse(v):null;},
-  finishVerified:operation=>sql("select naxa_control_private.gr_v2_finish_verified(:'operation');",{operation})==='t',
-  review:operation=>sql("select naxa_control_private.activation_v2_review(:'operation');",{operation})==='t'
- };
+ const transport={prepare,issueBound,...activationTransport};
  const adapter=createGrilladV2Lifecycle({transport,provider,key,crypto:webcrypto,passwordAllowed:async()=>true,allowAttempt:limiter});
  // Compose the actual HTTP boundary, persistent source budget and real SQL lifecycle.
  // Request/Response are local; the Auth provider remains synthetic and no route is deployed.
  const origin='https://fixture.invalid';
- const gateway=createGrilladV2HttpGateway({lifecycle:adapter,origins:[origin],resolveTrustedContext:c=>c===trusted||c===exhausted?c:null,allowCompletion:limiter});
+ const gateway=createGrilladActivationRuntime({query:activationQuery,provider,key,crypto:webcrypto,passwordAllowed:async()=>true,origins:[origin],resolveTrustedContext:c=>c===trusted||c===exhausted?c:null,resolveTrustedSource:c=>c===trusted?sourceA:c===exhausted?sourceB:null});
  const http=(body,context=trusted,extraHeaders={})=>gateway(new Request(origin+'/identity-v2',{method:'POST',headers:{origin,'content-type':'application/json',...extraHeaders},body:JSON.stringify(body)}),context);
  const staff={id:actor,session};
  const request={requestId,familyName:'Méndomo',native:{userId,organizationId,nativeLogin}};
