@@ -725,7 +725,8 @@
       "author": "GeoTrinity",
       "license": "CC-BY-SA-3.0",
       "aliases": [
-        "Salade composée"
+        "Salade composée",
+        "Salade"
       ],
       "path": "/zipple-dining/mixed-salad-b4764c422b12a632.webp",
       "source": "https://commons.wikimedia.org/wiki/File:Mixed-Salad-German-Cuisine.JPG",
@@ -958,6 +959,231 @@
       "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
       "sha256": "af4644ce8b4ef6bacba7422ca76a10e16377a28c6120a50b228cf8e9088c77bf",
       "bytes": 102706
+    },
+    {
+      "id": "p1-14-1",
+      "file": "Bâton de manioc.jpg",
+      "author": "Giovanni DAMANDJI",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Bâton de manioc"
+      ],
+      "path": "/zipple-dining/p1-14-1-ab1bc51ddfc41409.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:B%C3%A2ton_de_manioc.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "ab1bc51ddfc41409ce3618e9d332b504a4273d1d915cf6eda64dd6b90aeccb0b",
+      "bytes": 172214
+    },
+    {
+      "id": "p1-22-1",
+      "file": "Phoenix chicken spaghetti dish Old Spaghetti Factory restaurant.JPG",
+      "author": "Tomwsulcer",
+      "license": "CC0-1.0",
+      "aliases": [
+        "Spaghetti"
+      ],
+      "path": "/zipple-dining/p1-22-1-286a5704391c3e20.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Phoenix_chicken_spaghetti_dish_Old_Spaghetti_Factory_restaurant.JPG",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "286a5704391c3e20a9ebf7b343de89f500ea8dc77c33f684201bd4b2c3642194",
+      "bytes": 77922
+    },
+    {
+      "id": "p1-42-2",
+      "file": "Glass of rosé wine Margate Kent England.jpg",
+      "author": "Acabashi",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Vin rosé"
+      ],
+      "path": "/zipple-dining/p1-42-2-0182da92fa0c4cc8.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Glass_of_ros%C3%A9_wine_Margate_Kent_England.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "0182da92fa0c4cc8bb63a39c4d0d79e2552ce33e1bca860556c616f4bf167f0b",
+      "bytes": 35122
+    },
+    {
+      "id": "p1-03-2",
+      "file": "Fufu accompagné d'une sauce arachide au poulet.JPG",
+      "author": "Edem228",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Sauce arachide"
+      ],
+      "path": "/zipple-dining/p1-03-2-8739778d5b79b29c.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Fufu_accompagn%C3%A9_d%27une_sauce_arachide_au_poulet.JPG",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "8739778d5b79b29c8f27ab1325eb34f86b24a09c8888a91163a21bf00afaaec9",
+      "bytes": 99294
+    },
+    {
+      "id": "p1-15-2",
+      "file": "Water fufu and eru 03.jpg",
+      "author": "Kondah",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Water fufu"
+      ],
+      "path": "/zipple-dining/p1-15-2-0b1fb6dc4f0af701.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Water_fufu_and_eru_03.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "0b1fb6dc4f0af701b208534fea7df092af579be12a7591489d6c72cdfd8e94c0",
+      "bytes": 71634
+    },
+    {
+      "id": "p1-43-2",
+      "file": "Cognac glass.jpg",
+      "author": "Didier Descouens",
+      "license": "CC-BY-SA-3.0",
+      "aliases": [
+        "Cognac"
+      ],
+      "path": "/zipple-dining/p1-43-2-1646a99041cb97e0.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Cognac_glass.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "1646a99041cb97e0ca7445941f692f508a6f8133687cbb8d6e71f8386ba400ff",
+      "bytes": 43116
+    },
+    {
+      "id": "p1-47-1",
+      "file": "Peppermint liqueur in a glass.jpg",
+      "author": "JIP",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Liqueur"
+      ],
+      "path": "/zipple-dining/p1-47-1-be4545367269774e.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Peppermint_liqueur_in_a_glass.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "be4545367269774e911810e1511707450dc357eef5b623cd02820d1a459992da",
+      "bytes": 48994
+    },
+    {
+      "id": "p1-17-1",
+      "file": "Bouillie d'igname.JPG",
+      "author": "Marckandy",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Ignames"
+      ],
+      "path": "/zipple-dining/p1-17-1-9d07f8a26901ccfb.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Bouillie_d%27igname.JPG",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "9d07f8a26901ccfb65036125781b462480c1947a456a88e39905ad7d4f626b2c",
+      "bytes": 86182
+    },
+    {
+      "id": "p1-21-1",
+      "file": "Hamburger with beef bacon.jpg",
+      "author": "عمرو",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Hamburger"
+      ],
+      "path": "/zipple-dining/p1-21-1-1e71b563839097c6.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Hamburger_with_beef_bacon.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "1e71b563839097c69ac855f980d9dc17deb21f3c207949a3857eaf2486713ed7",
+      "bytes": 91270
+    },
+    {
+      "id": "p1-25-1",
+      "file": "Glass of cold mineral water.jpg",
+      "author": "Arria Belli (Arria Belli)",
+      "license": "CC-BY-SA-2.0",
+      "aliases": [
+        "Eau minérale"
+      ],
+      "path": "/zipple-dining/p1-25-1-bae06ae2d0bfbf98.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Glass_of_cold_mineral_water.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "bae06ae2d0bfbf984e5d68fc3b15a7ef2432761da1c711f909aff37489ec5d0a",
+      "bytes": 40854
+    },
+    {
+      "id": "p1-29-2",
+      "file": "Tea cup (Unsplash).jpg",
+      "author": "Sylwia Bartyzel sylwiabartyzel",
+      "license": "CC0-1.0",
+      "aliases": [
+        "Thé"
+      ],
+      "path": "/zipple-dining/p1-29-2-0981aaa3491321eb.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Tea_cup_%28Unsplash%29.jpg",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "0981aaa3491321ebca606d00f6cbf74eccd7e7a15c57f8ea4817667f47e73a82",
+      "bytes": 23524
+    },
+    {
+      "id": "p1-41-1",
+      "file": "Carafe et verres de vin blanc.jpg",
+      "author": "Benjamin Gonzales",
+      "license": "CC-BY-2.0",
+      "aliases": [
+        "Vin blanc"
+      ],
+      "path": "/zipple-dining/p1-41-1-39a88253d8ed043b.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Carafe_et_verres_de_vin_blanc.jpg",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "39a88253d8ed043b8e6f7753aced76c5e1fd0018c45a815013c7f863d3f1bf7f",
+      "bytes": 27806
+    },
+    {
+      "id": "p1-16-1",
+      "file": "Cooked cocoyam.jpg",
+      "author": "Roenashy",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Macabo"
+      ],
+      "path": "/zipple-dining/p1-16-1-c147044a7883fc4e.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Cooked_cocoyam.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "c147044a7883fc4e375fbf21ad27d18df5c4883cca5cc3947a0b48e2288b1ee1",
+      "bytes": 38312
+    },
+    {
+      "id": "p1-24-1",
+      "file": "Crème glacée framboise & crème chantilly.jpg",
+      "author": "Arnaud 25",
+      "license": "CC-BY-SA-3.0",
+      "aliases": [
+        "Glace"
+      ],
+      "path": "/zipple-dining/p1-24-1-148aee88983c0957.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Cr%C3%A8me_glac%C3%A9e_framboise_%26_cr%C3%A8me_chantilly.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "148aee88983c09576649c6f638a9b4364047831e33aa378d09833bc7e2fa7409",
+      "bytes": 66236
+    },
+    {
+      "id": "p1-44-1",
+      "file": "Rhum.JPG",
+      "author": "Aurelieh974",
+      "license": "CC-BY-SA-3.0",
+      "aliases": [
+        "Rhum"
+      ],
+      "path": "/zipple-dining/p1-44-1-03e6fffcfa663c57.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Rhum.JPG",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "03e6fffcfa663c576021552cc7496f2431ffab06b71cd7ca1460966ccb8e21e9",
+      "bytes": 69958
     }
   ]
 }

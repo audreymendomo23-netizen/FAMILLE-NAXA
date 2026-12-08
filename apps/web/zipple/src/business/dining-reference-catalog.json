@@ -444,7 +444,8 @@
       "author": "GeoTrinity",
       "license": "CC-BY-SA-3.0",
       "aliases": [
-        "Salade composée"
+        "Salade composée",
+        "Salade"
       ]
     },
     {
@@ -580,6 +581,141 @@
       "license": "CC-BY-SA-2.0",
       "aliases": [
         "Cocktail"
+      ]
+    },
+    {
+      "id": "p1-14-1",
+      "file": "Bâton de manioc.jpg",
+      "author": "Giovanni DAMANDJI",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Bâton de manioc"
+      ]
+    },
+    {
+      "id": "p1-22-1",
+      "file": "Phoenix chicken spaghetti dish Old Spaghetti Factory restaurant.JPG",
+      "author": "Tomwsulcer",
+      "license": "CC0-1.0",
+      "aliases": [
+        "Spaghetti"
+      ]
+    },
+    {
+      "id": "p1-42-2",
+      "file": "Glass of rosé wine Margate Kent England.jpg",
+      "author": "Acabashi",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Vin rosé"
+      ]
+    },
+    {
+      "id": "p1-03-2",
+      "file": "Fufu accompagné d'une sauce arachide au poulet.JPG",
+      "author": "Edem228",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Sauce arachide"
+      ]
+    },
+    {
+      "id": "p1-15-2",
+      "file": "Water fufu and eru 03.jpg",
+      "author": "Kondah",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Water fufu"
+      ]
+    },
+    {
+      "id": "p1-43-2",
+      "file": "Cognac glass.jpg",
+      "author": "Didier Descouens",
+      "license": "CC-BY-SA-3.0",
+      "aliases": [
+        "Cognac"
+      ]
+    },
+    {
+      "id": "p1-47-1",
+      "file": "Peppermint liqueur in a glass.jpg",
+      "author": "JIP",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Liqueur"
+      ]
+    },
+    {
+      "id": "p1-17-1",
+      "file": "Bouillie d'igname.JPG",
+      "author": "Marckandy",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Ignames"
+      ]
+    },
+    {
+      "id": "p1-21-1",
+      "file": "Hamburger with beef bacon.jpg",
+      "author": "عمرو",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Hamburger"
+      ]
+    },
+    {
+      "id": "p1-25-1",
+      "file": "Glass of cold mineral water.jpg",
+      "author": "Arria Belli (Arria Belli)",
+      "license": "CC-BY-SA-2.0",
+      "aliases": [
+        "Eau minérale"
+      ]
+    },
+    {
+      "id": "p1-29-2",
+      "file": "Tea cup (Unsplash).jpg",
+      "author": "Sylwia Bartyzel sylwiabartyzel",
+      "license": "CC0-1.0",
+      "aliases": [
+        "Thé"
+      ]
+    },
+    {
+      "id": "p1-41-1",
+      "file": "Carafe et verres de vin blanc.jpg",
+      "author": "Benjamin Gonzales",
+      "license": "CC-BY-2.0",
+      "aliases": [
+        "Vin blanc"
+      ]
+    },
+    {
+      "id": "p1-16-1",
+      "file": "Cooked cocoyam.jpg",
+      "author": "Roenashy",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Macabo"
+      ]
+    },
+    {
+      "id": "p1-24-1",
+      "file": "Crème glacée framboise & crème chantilly.jpg",
+      "author": "Arnaud 25",
+      "license": "CC-BY-SA-3.0",
+      "aliases": [
+        "Glace"
+      ]
+    },
+    {
+      "id": "p1-44-1",
+      "file": "Rhum.JPG",
+      "author": "Aurelieh974",
+      "license": "CC-BY-SA-3.0",
+      "aliases": [
+        "Rhum"
       ]
     }
   ],
