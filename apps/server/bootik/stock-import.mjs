@@ -13,7 +13,7 @@ export const profileColumns={
  hygiene_entretien:['marque','format','gamme','conditionnement'],beaute_soins:['marque','format','gamme','conditionnement'],
  importateur_marques:['marque','origine','reference_import','conditionnement'],agro_intrants:['origine','famille','condition_conservation','fiche_technique']
 };
-const common=['nom','sku','unite','prix_fcfa','code_barres','lot','peremption','emplacement','minimum','cible','quantite_initiale'];
+const common=['nom','sku','unite','prix_fcfa','code_barres','lot','peremption','emplacement','minimum','cible','quantite_initiale','valeur_stock_ouverture_fcfa'];
 export function template(profile){const cols=Object.hasOwn(profileColumns,profile)?profileColumns[profile]:null;if(!cols)throw Error('UNKNOWN_PROFILE');return '\uFEFF'+[...common,...cols].join(';')+'\r\n'}
 export function parseCsv(source,maxLength=10000){
  if(typeof source!=='string'||source.length>maxLength||source.includes('\u0000'))throw Error('INVALID_CSV');
@@ -46,7 +46,13 @@ export function previewCsv(profile,source,normalizeMaster){
   const data=normalizeMaster('item',{name:p.nom,sku:p.sku,unit:p.unite,price_fcfa:decimal(p.prix_fcfa,true),barcode:p.code_barres,lot_code:p.lot,expiry,location:p.emplacement,minimum_quantity:decimal(p.minimum),target_quantity:decimal(p.cible)});
   if(seenSku.has(data.sku)||(data.barcode&&seenBar.has(data.barcode)))throw Error('DOUBLON_FICHIER');
   seenSku.add(data.sku);if(data.barcode)seenBar.add(data.barcode);
-  return {row:i+2,status:'create',data:{...data,attributes,is_serialized:serialized},quantity};
+  const openingValue=p.valeur_stock_ouverture_fcfa;
+  let opening_value_fcfa;
+  if(openingValue!==undefined&&openingValue!==''){
+   if(!/^[0-9]{1,16}$/.test(openingValue)||!Number.isSafeInteger(Number(openingValue))||quantity<=0)throw Error('VALEUR_OUVERTURE_INVALIDE');
+   opening_value_fcfa=Number(openingValue);
+  }
+  return {row:i+2,status:'create',data:{...data,attributes,is_serialized:serialized},quantity,...(opening_value_fcfa===undefined?{}:{opening_value_fcfa})};
  }catch(e){return {row:i+2,status:'reject',reason:e.message||'LIGNE_INVALIDE'}}});
 }
 
