@@ -139,3 +139,41 @@ test("home shortcuts are limited to three authorized role priorities and exclude
  assert.deepEqual(homeDestinations(experienceProfile("staff",[],false,{station:false,courier:true,posts:[]}),available),["missions","attendance","notifications"]);
  assert.deepEqual(homeDestinations({priority:["home","profile","cash","cash","erp","orders","station"]},["home","profile","orders","station"]),["orders","station"]);
 });
+
+import {menuCategories,visibleMenuItems} from "./guest-menu-view.mjs";
+import {readFileSync as readRegressionSource} from "node:fs";
+test("table bill capability stays available without granting floor management",()=>{
+ for(const role of ["server","cashier"]){
+  assert.equal(experienceAccess("staff",[role],"restaurant",emptyCapabilities,"floor",false,false),true);
+  assert.equal(experienceAccess("staff",[role],"snack_bar",emptyCapabilities,"floor",false,false),true);
+  assert.equal(experienceAccess("staff",[role],"restaurant",emptyCapabilities,"erp",false,false),false);
+ }
+ assert.equal(experienceAccess("staff",[],"restaurant",emptyCapabilities,"floor",false,false),false);
+});
+test("station and attendance routes cannot be swallowed by the sales snapshot prerequisite",()=>{
+ const source=readRegressionSource("apps/web/zipple/src/business/Workspace.tsx","utf8");
+ const gate=source.indexOf(":!data?<p>");
+ for(const module of ["station","attendance"]){
+  const needle=':tab==="'+module+'"?<';
+  assert.ok(gate>0&&source.indexOf(needle)>0&&source.indexOf(needle)<gate,module);
+  assert.equal(source.split(needle).length,2,module);
+ }
+});
+test("native role controls use scoped cashier/order grants without relaxing manager operations",()=>{
+ const source=readRegressionSource("apps/android/zipple/src/main/java/cm/naxa/zipple/ZippleBusinessWorkspace.kt","utf8");
+ assert.match(source,/val canCashWrite=canCash&&snapshot/);
+ assert.match(source,/val canOrderWrite=\(canServe\|\|canCash\)&&snapshot/);
+ const cash=source.slice(source.indexOf('"cash"->{'),source.indexOf('"billing"->{'));
+ assert.match(cash,/enabled=canCashWrite/);assert.doesNotMatch(cash,/enabled=canWrite/);
+ const orders=source.slice(source.indexOf("val current=snapshot"));
+ assert.match(orders,/enabled=canOrderWrite/);
+ assert.match(source,/val canWrite=canManage/);
+});
+test("public menu filtering preserves every catalog item including sold-out and uncategorized items",()=>{
+ const items=[{id:"a",name:"Poulet",category:"Plats"},{id:"b",name:"Jus",category:"Boissons",available:false},{id:"c",name:"Eau"},{id:"d",name:"Riz",category:"Plats",variant:"Grande portion"}];
+ assert.deepEqual(menuCategories(items),["Boissons","Plats"]);
+ assert.deepEqual(visibleMenuItems(items,"",""),items);
+ assert.deepEqual(visibleMenuItems(items,"","Boissons").map(i=>i.id),["b"]);
+ assert.deepEqual(visibleMenuItems(items,"grande","Plats").map(i=>i.id),["d"]);
+ assert.equal(items.length,4);
+});
