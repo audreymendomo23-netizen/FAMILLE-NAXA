@@ -138,14 +138,12 @@ end $function$;
 -- V2-only initial allocation, sharing the legacy namespace and lock, preserving existing aliases.
 -- Internal candidate only: no callable API or service_role grant.
 create function naxa_control_private.gr_v2_prepare_issue(p_actor uuid,p_session uuid,p_request uuid,p_user uuid,p_native text,p_stem text)
-returns jsonb language plpgsql security definer set search_path=pg_catalog as $
+returns jsonb language plpgsql security definer set search_path=pg_catalog as $grv2$
 declare candidate text; existing text; idx int;
 begin
  if not coalesce(naxa_control_private.native_client_admin(p_actor,p_session),false) or p_request is null or p_user is null
  or p_native is distinct from 'gr-'||left(replace(p_request::text,'-',''),20)
- or p_stem is null or length(p_stem) not between 2 and 40 or p_stem !~ '^[A-Z]+(-[A-Z]+)*
-commit;
- then return null;end if;
+ or p_stem is null or length(p_stem) not between 2 and 40 or p_stem !~ '^[A-Z]+(-[A-Z]+)*$' then return null;end if;
  perform pg_advisory_xact_lock(hashtextextended('control-public-login:grillad',0));
  perform pg_advisory_xact_lock(hashtextextended('grillad-first-use:'||p_request::text,0));
  if not exists(select 1 from naxa_control_private.alias_native_identity('grillad',p_native) n where n.user_id=p_user and n.provision_id=p_request)
@@ -157,25 +155,23 @@ commit;
  if found then return jsonb_build_object('identifier',existing,'user_id',p_user,'provision_id',p_request,'native_login',p_native);end if;
  for idx in 1..999999 loop
   candidate:='GR-'||p_stem||case when idx=1 then '' else idx::text end;
-  if candidate ~ '^GR-[0-9A-F]{20}
-commit;
- or length(candidate)>49
+  if candidate ~ '^GR-[0-9A-F]{20}$' or length(candidate)>49
    or exists(select 1 from naxa_control_private.activation_v2_alias_reservations r where r.app_code='grillad' and r.public_login=candidate) then continue;end if;
   insert into naxa_control_private.client_login_aliases(app_code,public_login,native_login,user_id,provision_id,assigned_by)
   values('grillad',candidate,p_native,p_user,p_request,p_actor) on conflict(app_code,public_login) do nothing;
   if found then return jsonb_build_object('identifier',candidate,'user_id',p_user,'provision_id',p_request,'native_login',p_native);end if;
  end loop;
  return null;
-end $;
+end $grv2$;
 -- Bind the HMAC to the exact alias and native provision resolved during preparation.
 create function naxa_control_private.gr_v2_issue_bound(p_actor uuid,p_session uuid,p_request uuid,p_user uuid,p_identifier text,p_digest text)
-returns boolean language plpgsql security definer set search_path=pg_catalog as $
+returns boolean language plpgsql security definer set search_path=pg_catalog as $grv2$
 begin
  if not coalesce(naxa_control_private.native_client_admin(p_actor,p_session),false) then return false;end if;
  perform pg_advisory_xact_lock(hashtextextended('control-public-login:grillad',0));
  if not exists(select 1 from naxa_control_private.client_login_aliases a where a.app_code='grillad' and a.user_id=p_user and a.provision_id=p_request and a.public_login=p_identifier and a.native_login='gr-'||left(replace(p_request::text,'-',''),20)) then return false;end if;
  return naxa_control_private.activation_v2_issue(p_actor,p_session,p_user,p_digest);
-end $;
+end $grv2$;
 revoke all on function naxa_control_private.gr_v2_prepare_issue(uuid,uuid,uuid,uuid,text,text),naxa_control_private.gr_v2_issue_bound(uuid,uuid,uuid,uuid,text,text) from public,anon,authenticated,service_role;
 -- No external RPC or service grants until native gate and role isolation pass.
 commit;
