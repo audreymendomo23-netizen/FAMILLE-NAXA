@@ -18,7 +18,7 @@ jobs:
           persist-credentials: false
       - name: Verify public release and entry routes without deployment credentials
         env:
-          CANDIDATE: 237087afd9d0c8f07cb935147e4b21d7c7600059
+          CANDIDATE: 9d8afceecd3c4c4b18a69a942ede7160c332e5eb
           GH_TOKEN: ${{ github.token }}
         run: |
           python - <<'PY'
@@ -33,7 +33,7 @@ jobs:
               with urllib.request.urlopen(req, timeout=20) as r:
                   assert urllib.parse.urlsplit(r.geturl()).netloc == urllib.parse.urlsplit(url).netloc, "Unexpected response host"
                   return r.read()
-          api = "https://api.github.com/repos/" + os.environ["GITHUB_REPOSITORY"] + "/actions/runs/47332435658"
+          api = "https://api.github.com/repos/" + os.environ["GITHUB_REPOSITORY"] + "/actions/runs/47859011796"
           h = {"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json"}
           run = json.loads(get(api,h))
           assert run["head_sha"] == candidate and run["conclusion"] == "success", "Candidate qualification missing"
@@ -47,7 +47,12 @@ jobs:
           print("Observed profile:", release.get("profile"))
           assert subprocess.run(["git","merge-base","--is-ancestor",served,"HEAD"]).returncode==0, "Served SHA not on audited branch history"
           changed = subprocess.check_output(["git","diff","--name-only",candidate,served],text=True).splitlines()
-          assert all(p.startswith(("docs/",".github/workflows/")) for p in changed), "Served source is not equivalent to the qualified candidate"
+          material = [p for p in changed if not p.startswith(("docs/",".github/workflows/"))]
+          print("Candidate SHA:", candidate)
+          print("Material differences:", len(material))
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+              f.write("Observed production SHA: "+served+"\n\nCandidate SHA: "+candidate+"\n\nMaterial differences: "+str(len(material))+"\n\n")
+          assert not material, "Served source is not equivalent to the qualified candidate"
           assert release.get("profile")=="loyable-staff", "Unexpected production profile"
           for k in ("staff_default","staff_governance","financial_reads","inventory","native_clients"):
               assert release.get(k) is True, "Required release flag missing: "+k
