@@ -19,3 +19,13 @@ export async function downloadGuestReceipt(r:Receipt,en:boolean){
  y+=4;line(t("Merci pour votre visite. Justificatif de paiement, non une facture fiscale.","Thank you for your visit. Payment receipt, not a tax invoice."));
  pdf.save("zipple-recu-"+r.receipt_id+".pdf");
 }
+
+/** Informational group summary, not an individual payer attestation or tax invoice. */
+export async function downloadGroupSummary(g:{group_id:string;paid_xaf:number;refunded_xaf:number;settled_at:string;method:string},en:boolean){
+ if(!/^[0-9a-f-]{36}$/i.test(g?.group_id??"")||!Number.isSafeInteger(g.paid_xaf)||g.paid_xaf<=0||!Number.isSafeInteger(g.refunded_xaf)||g.refunded_xaf<0||g.refunded_xaf>g.paid_xaf||!Number.isFinite(Date.parse(g.settled_at)))throw Error("UNCONFIRMED");
+ const {jsPDF}=await import("jspdf");const pdf=new jsPDF({unit:"mm",format:"a4"});
+ const t=(fr:string,eng:string)=>en?eng:fr;
+ const lines=[t("ZIPPLE - Récapitulatif de règlement commun","ZIPPLE - Group payment summary"),g.group_id,new Date(g.settled_at).toLocaleString(en?"en-CM":"fr-CM",{timeZone:"Africa/Douala"}),t("Montant encaissé : ","Amount collected: ")+g.paid_xaf+" FCFA",t("Remboursements : ","Refunds: ")+g.refunded_xaf+" FCFA",t("Net encaissé : ","Net collected: ")+(g.paid_xaf-g.refunded_xaf)+" FCFA",t("Ce document ne prouve pas qui a payé. Il ne remplace ni le reçu individuel ni la facture fiscale.","This document does not establish who paid. It replaces neither an individual receipt nor a tax invoice.")];
+ let y=18;for(const line of lines){for(const part of pdf.splitTextToSize(line,174)){pdf.text(part,18,y);y+=8}}
+ pdf.save("zipple-recapitulatif-"+g.group_id+".pdf");
+}
