@@ -16,7 +16,7 @@ export function experienceAccess(role:string,roles:string[],space:string|undefin
  case "home":case "attendance":return true;
  case "orders":return manager||service||cash;
  case "tables":case "support":return manager||service;
- case "floor":return manager||roles.includes("floor");
+ case "floor":return manager||service||cash; // existing bill capability; reservations still require floor
  case "cash":return manager||cash;
  case "station":return manager||cap.station;
  case "catalog":case "erp":case "crm":case "pilotage":case "billing":return manager;
