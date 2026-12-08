@@ -109,3 +109,24 @@ test("MTN payer declaration accepts supported French and English forms without r
     });
   }
 });
+
+test("own preferences gateway derives scope from bearer, refuses guest and injected identity",async()=>{
+ const calls=[];const handler=createBusinessGateway({origins:[origin],rpc:async(name,args)=>{calls.push({name,args});return {photo:null,large_text:false}}});
+ assert.equal((await handler(request("own_preferences",{operation:"get"}))).status,200);
+ assert.deepEqual(calls[0],{name:"zp_own_preferences",args:{p_access:digest,p_site:site,p_op:"get",p_photo:null,p_large_text:null}});
+ assert.equal((await handler(request("own_preferences",{operation:"set_accessibility",large_text:true}))).status,200);
+ assert.equal(calls[1].args.p_large_text,true);
+ assert.equal((await handler(request("own_preferences",{operation:"delete_photo"}))).status,200);
+ for(const body of [{operation:"get",member_id:randomUUID()},{operation:"get",org_id:randomUUID()},{operation:"set_accessibility",large_text:"true"},{operation:"put_photo",photo:"data:image/svg+xml;base64,AAAA"},{operation:"put_photo",photo:"A".repeat(349532)},{operation:"delete_photo",photo:"AAAA"}])assert.equal((await handler(request("own_preferences",body))).status,400);
+ assert.equal((await handler(request("own_preferences",{operation:"get"},"Guest "+raw))).status,401);
+ assert.equal(calls.length,3);
+});
+test("avatar structural validation rejects wrong dimensions and metadata",async()=>{
+ const calls=[];const handler=createBusinessGateway({origins:[origin],rpc:async(name,args)=>{calls.push(args);return {photo:args.p_photo,large_text:false}}});
+ // Structural gateway fixture only; not a decoded photograph.
+ const jpeg=(w=384,metadata=false)=>Buffer.from([255,216,...(metadata?[255,225,0,4,0,0]:[]),255,192,0,11,8,1,128,w>>8,w&255,1,1,17,0,255,218,0,8,1,1,0,0,63,0,0,255,217]).toString("base64");
+ assert.equal((await handler(request("own_preferences",{operation:"put_photo",photo:jpeg()}))).status,200);
+ assert.equal((await handler(request("own_preferences",{operation:"put_photo",photo:jpeg(500)}))).status,400);
+ assert.equal((await handler(request("own_preferences",{operation:"put_photo",photo:jpeg(384,true)}))).status,400);
+ assert.equal(calls.length,1);
+});
