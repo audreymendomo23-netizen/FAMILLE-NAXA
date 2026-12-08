@@ -478,3 +478,11 @@ test("Android Nav3 candidate uses the real workspace host and avoids duplicate b
  const landscape=fitScenePhoto(1600,900,1.02,.61);assert.ok(Math.abs(landscape[0]/landscape[1]-1600/900)<1e-9);assert.ok(landscape[0]<=1.02&&landscape[1]<=.61);
  assert.equal(localReferenceTexture("/assets/dining-reference/ndole-51979e71bbe46a6b.webp"),true);for(const path of ["https://evil.test/a.webp","//evil.test/a.webp","/assets/dining-reference/../a.webp","/assets/dining-reference/ndole-51979e71bbe46a6b.webp?x=1"])assert.equal(localReferenceTexture(path),false,path);
  });
+
+import {decodeDiningScan,scanSourceFor} from "./DiningScanMesh";
+test("scan review decoder is bounded and never maps an ingredient to a prepared dish",()=>{
+ const bytes=new ArrayBuffer(3000),view=new DataView(bytes);view.setInt16(0,16383,true);view.setInt16(2,32767,true);view.setInt16(6,16383,true);
+ const v=decodeDiningScan(bytes,100);assert.equal(v.length,1500);assert.equal(v[1],1);assert.ok(v[0]>.49&&v[0]<.51);
+ assert.throws(()=>decodeDiningScan(bytes,99));assert.throws(()=>decodeDiningScan(bytes,20001));view.setInt16(0,32767,true);assert.throws(()=>decodeDiningScan(bytes,100));
+ assert.equal(scanSourceFor("Croissant"),"3DPastry001");assert.equal(scanSourceFor("Mangue"),"3DMango001");assert.equal(scanSourceFor("Jus de mangue"),null);assert.equal(scanSourceFor("Ndolé"),null);assert.equal(scanSourceFor("Croissant au chocolat"),null);
+});
