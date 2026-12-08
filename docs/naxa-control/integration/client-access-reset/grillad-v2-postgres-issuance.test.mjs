@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {webcrypto,createHmac,randomUUID} from 'node:crypto';
+import {createGrilladIssueSqlTransport} from '../../../../supabase/functions/naxa-control-client-provision/identity-v2-runtime.mjs';
 import {createGrilladV2Lifecycle} from './grillad-v2-lifecycle.mjs';
 import {createGrilladV2SourceLimiter} from './grillad-v2-source-limiter.mjs';
 import {createGrilladV2HttpGateway} from './grillad-v2-http-gateway.mjs';
@@ -16,8 +17,14 @@ function sql(query,vars={}){
  for(const [k,v] of Object.entries(vars))args.push('-v',k+'='+v);
  return execFileSync('psql',args.concat(['-f','-']),{input:query,encoding:'utf8'}).trim();
 }
-function prepare(x){const v=sql("select naxa_control_private.gr_v2_prepare_scoped(:'actor'::uuid,:'session'::uuid,:'requestId'::uuid,:'userId'::uuid,:'organizationId'::uuid,:'nativeLogin',:'stem');",x);return v?JSON.parse(v):null;}
-function issueBound(x){return sql("select naxa_control_private.gr_v2_issue_scoped(:'actor'::uuid,:'session'::uuid,:'requestId'::uuid,:'userId'::uuid,:'organizationId'::uuid,:'identifier',:'digest');",x)==='t';}
+const {prepare,issueBound}=createGrilladIssueSqlTransport({query:async(statement,params)=>{
+ // Only the fixed production statements, translated to psql variables for isolated CI.
+ assert.match(statement,/^select naxa_control_private\.gr_v2_(prepare|issue)_scoped\(/);
+ const vars=Object.fromEntries(params.map((value,i)=>['p'+(i+1),value]));
+ const input=statement.replace(/\$(\d+)/g,(_,n)=>":'p"+n+"'");
+ const value=sql("set role naxa_grillad_v2_issuer; "+input+";",vars);
+ return [{value:statement.includes('gr_v2_prepare_scoped')?(value?JSON.parse(value):null):value==='t'}];
+}});
 test('real PostgreSQL lifecycle: native provision, organization binding, HMAC, exchange and verified finish with synthetic Auth',async()=>{
  const ctx={actor,session,requestId,userId,app,plan,nativeLogin};
  sql(`
