@@ -79,6 +79,16 @@ result=$?
 set -e
 adb logcat -d -s GRILLAD_RECIPE_STAGE:I || true
 grep -E '^GRILLAD_LOCAL_HTTP [a-z_]+ [1-5][0-9]{2}$' "$RUNNER_TEMP/grillad-android-gateway.log" | tail -n 80 || true
+# Preserve only the pre-auth, known-name visual evidence even if a later business gate fails.
+if has_stage AUTH_ROTATION_PASS && has_stage AUTH_LARGE_FONT_PASS; then
+ mkdir -p "$RUNNER_TEMP/grillad-visual-reception"
+ for name in grillad-auth-landscape.png grillad-auth-portrait.png grillad-auth-large-font.png; do
+  destination="$RUNNER_TEMP/grillad-visual-reception/$name"
+  if ! adb exec-out run-as cm.naxa.grillad cat "files/$name" > "$destination" || ! test -s "$destination"; then
+   rm -f "$destination"
+  fi
+ done
+fi
 [ "$result" = 0 ] || exit 1
 grep -Eq 'OK \(1 test\)' "$RUNNER_TEMP/grillad-native-instrumentation.log"
 has_stage MENU_MEDIA_ENCODING_PASS
@@ -86,9 +96,8 @@ has_stage MENU_PDF_QR_PASS
 has_stage AUTH_ROTATION_PASS
 has_stage AUTH_LARGE_FONT_PASS
 has_stage WORKSPACE_ADAPTIVE_PASS
-mkdir -p "$RUNNER_TEMP/grillad-visual-reception"
+has_stage REGISTERED_DEVICE_REUSE_PASS
 for name in grillad-auth-landscape.png grillad-auth-portrait.png grillad-auth-large-font.png; do
- adb exec-out run-as cm.naxa.grillad cat "files/$name" > "$RUNNER_TEMP/grillad-visual-reception/$name"
  test -s "$RUNNER_TEMP/grillad-visual-reception/$name"
 done
 has_stage OFFLINE_UI_SYNC_PASS
