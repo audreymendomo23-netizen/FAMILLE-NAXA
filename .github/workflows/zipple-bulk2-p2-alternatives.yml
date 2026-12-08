@@ -1,0 +1,43 @@
+name: ZIPPLE Bulk 2 P2 — targeted alternative review assets
+on:
+  push:
+    branches: [work/zipple-refonte-experiences-metier-20261208]
+    paths: ['.github/workflows/zipple-bulk2-p2-alternatives.yml','docs/apps/zipple/R04_P2_ALTERNATIVE_PHOTO_CANDIDATES_20261208.json']
+permissions:
+  contents: read
+jobs:
+  acquire:
+    if: github.ref == 'refs/heads/work/zipple-refonte-experiences-metier-20261208'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0
+      - run: |
+          python - <<'PY'
+          import json,pathlib,runpy,time
+          root=pathlib.Path('.').resolve()
+          m=runpy.run_path(str(root/'scripts/zipple/build-dining-reference.py'))
+          entries=json.loads((root/'docs/apps/zipple/R04_P2_ALTERNATIVE_PHOTO_CANDIDATES_20261208.json').read_text())['references']
+          out=root/'zipple-p2-alternatives';pack=out/'candidate-pack';pack.mkdir(parents=True,exist_ok=True)
+          fetch=m['fetch'];fetch.__globals__['OUT']=pack
+          records=[];errors=[]
+          for entry in entries:
+              try:records.append(fetch(entry))
+              except Exception as e:errors.append({'id':entry['id'],'error':str(e)[:180]})
+              time.sleep(.7)
+          (pack/'index.json').write_text(json.dumps({'version':1,'references':records},ensure_ascii=False,indent=2))
+          (out/'audit.json').write_text(json.dumps({'requested':len(entries),'downloaded':len(records),'errors':errors,'published':0},ensure_ascii=False,indent=2))
+          print('review only',len(records),'of',len(entries),'downloaded')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zipple-bulk2-p2-alternatives
+          path: zipple-p2-alternatives/
+          if-no-files-found: error
+          retention-days: 14
