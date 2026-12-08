@@ -9,7 +9,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 
-private data class GrilladReference(val res:Int,val credit:String)
+internal data class GrilladReference(val res:Int,val credit:String)
 private val grilladReferencePhotos=mapOf(
  "Poisson braisé" to GrilladReference(R.drawable.grillad_menu_fish,"GuillaumeG · CC-BY-SA-3.0"),
  "Soya" to GrilladReference(R.drawable.grillad_menu_soya,"Black Lyn · CC-BY-SA-4.0"),
@@ -20,8 +20,9 @@ private val grilladReferencePhotos=mapOf(
  "Travers de porc" to GrilladReference(R.drawable.grillad_menu_pork_ribs,"Gunawan Kartapranata · CC-BY-SA-3.0"),
  "Omelette" to GrilladReference(R.drawable.grillad_menu_omelette,"Gaurav Dhwaj Khadka · CC-BY-SA-4.0")
 )
+internal fun grilladReference(name:String)=grilladReferencePhotos.entries.firstOrNull{grilladSearchKey(it.key)==grilladSearchKey(name)}?.value
 @Composable internal fun GrilladMenuPhoto(name:String,tr:(String)->String){
- val ref=grilladReferencePhotos.entries.firstOrNull{grilladSearchKey(it.key)==grilladSearchKey(name)}?.value
+ val ref=grilladReference(name)
  Column(Modifier.width(88.dp),horizontalAlignment=Alignment.CenterHorizontally){
   if(ref!=null){
    Image(painterResource(ref.res),contentDescription=name+" · Photo illustrative",modifier=Modifier.fillMaxWidth().aspectRatio(1.25f),contentScale=ContentScale.Fit)

@@ -1,0 +1,96 @@
+package cm.naxa.grillad
+
+import android.content.Context
+import android.graphics.BitmapFactory
+import android.graphics.Paint
+import android.graphics.RectF
+import android.graphics.Typeface
+import android.graphics.pdf.PdfDocument
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import org.json.JSONObject
+
+private data class MenuLine(val name:String,val family:String,val price:Long,val available:Boolean)
+private data class MenuDocument(val title:String,val site:String,val items:List<MenuLine>,val photos:Boolean,val accent:Int)
+private fun menuLines(items:List<JSONObject>)=items.mapNotNull{
+ val family=it.optString("family");val price=it.optLong("price",-1);val name=it.optString("name")
+ if(family !in families||price<=0||name.isBlank()||!it.optBoolean("active",true))null
+ else MenuLine(name,family,price,it.optLong("remaining",0)>0)
+}
+@Composable internal fun GrilladClassicMenu(site:String,items:List<JSONObject>,enabled:Boolean,tr:(String)->String){
+ val context=LocalContext.current
+ var open by remember{mutableStateOf(false)};var title by remember{mutableStateOf("Carte des grillades")}
+ var photos by remember{mutableStateOf(true)};var accent by remember{mutableIntStateOf(0xFFC2410C.toInt())}
+ var pending by remember{mutableStateOf<MenuDocument?>(null)};var result by remember{mutableStateOf("")}
+ val launcher=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")){uri->
+  val doc=pending;pending=null
+  if(uri!=null&&doc!=null)result=try{writeClassicMenu(context,uri,doc);"Carte PDF enregistrée"}catch(_:Exception){"Export PDF impossible"}
+ }
+ OutlinedButton({open=!open},enabled=enabled,modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){Text(if(open)"Fermer la carte classique"else"Voir la carte classique")}
+ if(open){
+  val lines=menuLines(items)
+  GrilladRecord{
+   Text("Aperçu local — aucune publication ni modification du prix.",style=MaterialTheme.typography.bodySmall)
+   OutlinedTextField(title,{title=it.take(80)},modifier=Modifier.fillMaxWidth(),label={Text("Titre de la carte")})
+   Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){listOf(0xFFC2410C.toInt() to "Braise",0xFF251A12.toInt() to "Charbon",0xFF775A18.toInt() to "Doré").forEach{(color,label)->FilterChip(selected=accent==color,onClick={accent=color},label={Text(label)})}}
+   Row{Checkbox(photos,{photos=it});Text("Photos de référence",modifier=Modifier.padding(top=12.dp))}
+   Text(title.ifBlank{"Carte des grillades"},style=MaterialTheme.typography.headlineSmall)
+   Text(site)
+   if(lines.isEmpty())Text("Aucun article à afficher.")
+   families.forEach{family->val group=lines.filter{it.family==family};if(group.isNotEmpty()){
+    GrilladSectionTitle(tr(family),compact=true)
+    group.forEach{line->Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
+     if(photos)GrilladMenuPhoto(line.name,tr)
+     Column(Modifier.weight(1f)){Text(line.name,style=MaterialTheme.typography.titleMedium);Text(line.price.toString()+" FCFA");Text(if(line.available)"Disponible" else "Indisponible",style=MaterialTheme.typography.bodySmall)}
+    }}
+   }}
+   Text("Prix et disponibilités à la date d’export. Confirmation du vendeur requise. QR public uniquement depuis un lien partenaire autorisé.",style=MaterialTheme.typography.bodySmall)
+   Button({pending=MenuDocument(title.ifBlank{"Carte des grillades"},site,lines,photos,accent);launcher.launch("grillad-carte.pdf")},enabled=enabled&&lines.isNotEmpty(),modifier=Modifier.fillMaxWidth().heightIn(min=52.dp)){Text("Exporter la carte PDF")}
+   if(result.isNotEmpty())Text(result)
+  }
+ }
+}
+private fun writeClassicMenu(context:Context,uri:Uri,doc:MenuDocument){
+ val pdf=PdfDocument()
+ val paint=Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
+ var pageNumber=0
+ var page:PdfDocument.Page?=null
+ var y=0f
+ fun line(text:String,x:Float,baseline:Float,size:Float=12f,bold:Boolean=false,color:Int=0xFF251A12.toInt()){
+  paint.color=color;paint.textSize=size;paint.typeface=Typeface.create("sans-serif",if(bold)Typeface.BOLD else Typeface.NORMAL)
+  page!!.canvas.drawText(text.replace(Regex("[\\r\\n\\t]")," "),x,baseline,paint)
+ }
+ fun next(){page?.let{pdf.finishPage(it)};pageNumber++;page=pdf.startPage(PdfDocument.PageInfo.Builder(595,842,pageNumber).create());line("GRILLAD",40f,42f,14f,true,doc.accent);line(doc.title.take(68),40f,66f,18f,true);line(doc.site.take(80),40f,85f);paint.color=doc.accent;page!!.canvas.drawRect(40f,96f,555f,99f,paint);y=122f}
+ try{
+  next()
+  families.forEach{family->val group=doc.items.filter{it.family==family};if(group.isNotEmpty()){
+   if(y>700)next();line(family,40f,y,15f,true,doc.accent);y+=24
+   group.forEach{item->
+    val ref=if(doc.photos)grilladReference(item.name)else null
+    val rowHeight=if(ref!=null)94f else 58f
+    if(y+rowHeight>785)next()
+    var left=40f
+    if(ref!=null){val bm=BitmapFactory.decodeResource(context.resources,ref.res)
+     if(bm!=null){try{val ratio=minOf(100f/bm.width,65f/bm.height);val w=bm.width*ratio;val h=bm.height*ratio;page!!.canvas.drawBitmap(bm,null,RectF(40f,y,40f+w,y+h),paint)}finally{bm.recycle()}}
+     line(ref.credit.take(65),40f,y+78,7f);left=155f
+    }
+    item.name.chunked(40).take(4).forEachIndexed{i,s->line(s,left,y+14+i*13,11f,true)}
+    line(item.price.toString()+" FCFA",left,y+if(ref!=null)68 else 44,12f,true)
+    line(if(item.available)"Disponible"else"Indisponible",440f,y+14,10f)
+    y+=rowHeight;paint.color=0xFFE0DDDA.toInt();page!!.canvas.drawRect(40f,y-4,555f,y-3,paint)
+   }
+  }}
+  if(y+55>790)next()
+  line("Prix et disponibilités à la date d’export ; confirmation du vendeur requise.",40f,y+16,10f)
+  line(java.time.ZonedDateTime.now(java.time.ZoneId.of("Africa/Douala")).toLocalDateTime().toString(),40f,y+32,10f)
+  page?.let{pdf.finishPage(it)};page=null
+  context.contentResolver.openOutputStream(uri)?.use{pdf.writeTo(it)}?:error("Fichier indisponible")
+ }finally{page?.let{runCatching{pdf.finishPage(it)}};pdf.close()}
+}
