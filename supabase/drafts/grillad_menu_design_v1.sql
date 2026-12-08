@@ -67,7 +67,7 @@ grant execute on function grillad_private.menu_design_read(uuid,uuid),grillad_pr
 grant execute on function grillad_private.menu_design_public(text),public.grillad_menu_design_public(text) to service_role;
 -- Autonomous public menu is deliberately read-only; no partner/order/payment credentials.
 create function grillad_private.menu_public_toggle(p_org uuid,p_site uuid,p_enabled boolean) returns jsonb
-language plpgsql security definer set search_path=pg_catalog as $
+language plpgsql security definer set search_path=pg_catalog as $$
 begin
  if grillad_private.scope(p_org,p_site)<>'owner' then raise exception 'GRILLAD_ROLE' using errcode='42501';end if;
  if p_enabled is null then raise exception 'MENU_INVALID' using errcode='22023';end if;
@@ -76,9 +76,9 @@ begin
  where org=p_org and site=p_site and published is not null;
  if not found then raise exception 'MENU_NOT_PUBLISHED' using errcode='22023';end if;
  return grillad_private.menu_design_read(p_org,p_site);
-end $;
+end $$;
 create function grillad_private.menu_public_read(p_slug uuid) returns jsonb
-language plpgsql stable security definer set search_path=pg_catalog as $
+language plpgsql stable security definer set search_path=pg_catalog as $$
 declare m grillad_private.menu_design%rowtype;site_name text;items jsonb;
 begin
  select d.* into m from grillad_private.menu_design d
@@ -93,7 +93,7 @@ begin
  select coalesce(jsonb_agg(jsonb_build_object('id',i.id,'name',i.name,'family',i.family,'price',i.price,'available',i.prepared-i.sold-i.connect_reserved>0) order by i.family,i.name),'[]'::jsonb)
  into items from grillad_private.items i where i.org=m.org and i.site=m.site and i.active;
  return jsonb_build_object('site_name',site_name,'revision',m.published_revision,'design',m.published,'items',items);
-end $;
+end $$;
 create function public.grillad_menu_public_toggle(p_org uuid,p_site uuid,p_enabled boolean) returns jsonb language sql security invoker set search_path=pg_catalog as $$select grillad_private.menu_public_toggle(p_org,p_site,p_enabled)$$;
 create function public.grillad_menu_public_read(p_slug uuid) returns jsonb language sql stable security invoker set search_path=pg_catalog as $$select grillad_private.menu_public_read(p_slug)$$;
 revoke all on function grillad_private.menu_public_toggle(uuid,uuid,boolean),grillad_private.menu_public_read(uuid),public.grillad_menu_public_toggle(uuid,uuid,boolean),public.grillad_menu_public_read(uuid) from public,anon,authenticated;
