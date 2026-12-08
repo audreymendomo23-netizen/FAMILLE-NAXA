@@ -136,8 +136,8 @@ begin
  into items from grillad_private.items i where i.org=m.org and i.site=m.site and i.active;
  return jsonb_build_object('site_name',site_name,'revision',m.published_revision,'design',m.published,'items',items);
 end $;
-create function public.grillad_menu_public_toggle(p_org uuid,p_site uuid,p_enabled boolean) returns jsonb language sql security invoker set search_path=pg_catalog as $select grillad_private.menu_public_toggle(p_org,p_site,p_enabled)$;
-create function public.grillad_menu_public_read(p_slug uuid) returns jsonb language sql stable security invoker set search_path=pg_catalog as $select grillad_private.menu_public_read(p_slug)$;
+create function public.grillad_menu_public_toggle(p_org uuid,p_site uuid,p_enabled boolean) returns jsonb language sql security invoker set search_path=pg_catalog as $$select grillad_private.menu_public_toggle(p_org,p_site,p_enabled)$$;
+create function public.grillad_menu_public_read(p_slug uuid) returns jsonb language sql stable security invoker set search_path=pg_catalog as $$select grillad_private.menu_public_read(p_slug)$$;
 revoke all on function grillad_private.menu_public_toggle(uuid,uuid,boolean),grillad_private.menu_public_read(uuid),public.grillad_menu_public_toggle(uuid,uuid,boolean),public.grillad_menu_public_read(uuid) from public,anon,authenticated;
 grant execute on function grillad_private.menu_public_toggle(uuid,uuid,boolean),public.grillad_menu_public_toggle(uuid,uuid,boolean) to authenticated;
 grant execute on function grillad_private.menu_public_read(uuid),public.grillad_menu_public_read(uuid) to service_role;
