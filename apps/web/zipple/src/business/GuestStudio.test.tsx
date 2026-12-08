@@ -424,3 +424,12 @@ test("reference manifest retries transient errors and caches only a validated pa
  const p=load();assert.equal(load(),p);
  assert.equal((await p)[0].id,"ndole");assert.equal((await load())[0].id,"ndole");assert.equal(calls,3);
 });
+
+test("ALPHA navigation deduplicates authorized destinations across priority and secondary groups",()=>{
+ const profile=experienceProfile("staff",["server"],false);
+ const html=renderToStaticMarkup(<ExperienceNavigation profile={profile} destinations={[{id:"home",label:"Accueil"},{id:"orders",label:"Commandes"},{id:"orders",label:"Commandes"},{id:"planning",label:"Planning"},{id:"profile",label:"Mon profil"}]} groups={[{title:"Équipe",ids:["planning"]},{title:"Autres",ids:["planning"]}]} active="orders" onNavigate={()=>{}} en={false}/>);
+ assert.equal((html.match(/>Commandes<\/button>/g)??[]).length,1);
+ assert.equal((html.match(/>Planning<\/button>/g)??[]).length,1);
+ assert.equal((html.match(/aria-current="page"/g)??[]).length,1);
+ assert.doesNotMatch(html,/Mon profil|Autres destinations/);
+});
