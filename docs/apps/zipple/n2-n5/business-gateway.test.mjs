@@ -188,3 +188,18 @@ test("guest collaborative bill is gated and only accepts the authenticated guest
  assert.equal((await on(guest({},"Bearer "+raw))).status,401);
  assert.equal(calls.length,1);
 });
+
+test("recovery and committed history require candidate opt-in and exact professional scope",async()=>{
+ const calls=[];const rpc=async(name,args)=>{calls.push({name,args});return name==="zp_collaboration_recover"?true:{collections:[]}};
+ const off=createBusinessGateway({rpc,origins:[origin]});
+ assert.equal((await off(request("collaboration_collection_history"))).status,403);
+ const on=createBusinessGateway({rpc,origins:[origin],allowCollaborationCandidate:true});
+ assert.equal((await on(request("collaboration_collection_history"))).status,200);
+ assert.deepEqual(calls[0],{name:"zp_collaboration_collection_history",args:{p_access:digest,p_site:site}});
+ const body={table_session_id:site,challenge:site,request_id:site,reason:"Lost device"};
+ assert.equal((await on(request("collaboration_recover",body))).status,200);
+ assert.deepEqual(calls[1],{name:"zp_collaboration_recover",args:{p_access:digest,p_site:site,p_session:site,p_challenge:site,p_request:site,p_reason:"Lost device"}});
+ assert.equal((await on(request("collaboration_recover",{...body,guest_id:site}))).status,400);
+ assert.equal((await on(request("collaboration_collection_history",{member_id:site}))).status,400);
+ assert.equal(calls.length,2);
+});
