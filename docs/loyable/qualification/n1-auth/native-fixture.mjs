@@ -21,6 +21,10 @@ await post("/rest/v1/ly_auth_personal_tenants",{account_id:propertyTenant.id,per
 await post("/rest/v1/ly_auth_tenant_memberships",{id:propertyMembership,tenant_id:propertyTenant.id,landlord_org_id:propertyOwner.org,site_id:propertySite,created_by:propertyOwner.id,state:"active"});
 await post("/rest/v1/ly_bill_subscription",{org_id:propertyOwner.org,room_count:0,paid_rooms:0,valid_until:new Date(Date.now()+3600000).toISOString()});
 
+// Dedicated dashboard owner prevents cross-journey account/device mutation.
+const dashboardOwner=await member("owner","LY-NATIVEDASH","Native dashboard owner fixture"),dashboardSite=crypto.randomUUID();
+await post("/rest/v1/ly_auth_sites",{id:dashboardSite,org_id:dashboardOwner.org,name:"Native dashboard site"});
+await post("/rest/v1/ly_bill_subscription",{org_id:dashboardOwner.org,room_count:1,paid_rooms:1,valid_until:new Date(Date.now()+3600000).toISOString()});
 const architectureOwner=await member("owner","LY-NATIVEARC","Native architecture fixture"),arcSite=crypto.randomUUID(),arcOther=crypto.randomUUID();
 await post("/rest/v1/ly_auth_sites",[{id:arcSite,org_id:architectureOwner.org,name:"ARC site"},{id:arcOther,org_id:architectureOwner.org,name:"ARC private site"}]);
 await post("/rest/v1/ly_bill_subscription",{org_id:architectureOwner.org,room_count:0,paid_rooms:0,valid_until:new Date(Date.now()+3600000).toISOString()});
@@ -36,5 +40,5 @@ const server=createServer({key:await readFile(process.env.LOYABLE_TEST_TLS_KEY),
  }catch{res.statusCode=400;res.end()}
 });
 await new Promise((ok,fail)=>{server.once("error",fail);server.listen(4444,"127.0.0.1",ok)});
-await writeFile(process.env.LOYABLE_NATIVE_FIXTURE,JSON.stringify({anon,architecture:{owner:architectureOwner,manager:arcManager,associate:arcAssociate,site:arcSite,other:arcOther},property:{login:propertyOwner.login,password:propertyOwner.password,site:propertySite,emptySite,membership:propertyMembership,tenantLogin:propertyTenant.login,tenantPassword:propertyTenant.password},billing:{login:billOwner.login,password:billOwner.password},operator:{login:operator.login,password:operator.password},landlord:{login:landlord.login,password:landlord.password},recovery:{login:recovery.login,password:recovery.password}}),{mode:0o600});
+await writeFile(process.env.LOYABLE_NATIVE_FIXTURE,JSON.stringify({anon,dashboardOwner,architecture:{owner:architectureOwner,manager:arcManager,associate:arcAssociate,site:arcSite,other:arcOther},property:{login:propertyOwner.login,password:propertyOwner.password,site:propertySite,emptySite,membership:propertyMembership,tenantLogin:propertyTenant.login,tenantPassword:propertyTenant.password},billing:{login:billOwner.login,password:billOwner.password},operator:{login:operator.login,password:operator.password},landlord:{login:landlord.login,password:landlord.password},recovery:{login:recovery.login,password:recovery.password}}),{mode:0o600});
 console.log("LOYABLE_NATIVE_FIXTURE_READY");
