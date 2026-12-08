@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {webcrypto,createHmac,createHash,randomUUID,randomBytes} from 'node:crypto';
 import {createGrilladV2Lifecycle} from './grillad-v2-lifecycle.mjs';
+import {createGrilladV2SourceLimiter} from './grillad-v2-source-limiter.mjs';
 import {createGrilladV2AuthProvider} from './grillad-v2-auth-provider.mjs';
 const base=process.env.API_URL,db=process.env.DB_URL,anon=process.env.ANON_KEY,service=process.env.SERVICE_ROLE_KEY;
 assert.equal(base,'http://127.0.0.1:54321');
@@ -42,7 +43,9 @@ function issueBound(x){return sql("select naxa_control_private.gr_v2_issue_scope
  commit;
  `,ctx);
  const organizationId=sql("select result->>'org' from naxa_control_private.client_provision_requests where id=:'requestId';",ctx);
- let allow=false;
+ const trusted=Object.freeze({}),exhausted=Object.freeze({});
+ const sourceA=randomUUID(),sourceB=randomUUID();
+ const limiter=createGrilladV2SourceLimiter({key,crypto:webcrypto,resolveTrustedSource:ctx=>ctx===trusted?sourceA:ctx===exhausted?sourceB:null,transport:{takeSource:x=>sql("select naxa_control_private.activation_v2_take_source(:'app',:'digest');",x)==='t'}});
  const calls=[];
  const authProvider=createGrilladV2AuthProvider({url:'https://fixture.invalid',anon,service,fetcher:(u,opts)=>{const target=new URL(u);assert.equal(target.origin,'https://fixture.invalid');return fetch(base+target.pathname+target.search,opts);}});
  const provider={read:async(...a)=>{calls.push('read');return authProvider.read(...a);},change:async(...a)=>{calls.push('change');return authProvider.change(...a);},verifyAndRevoke:async(...a)=>{calls.push('proof');return authProvider.verifyAndRevoke(...a);}};
@@ -54,7 +57,7 @@ function issueBound(x){return sql("select naxa_control_private.gr_v2_issue_scope
   finishVerified:operation=>sql("select naxa_control_private.gr_v2_finish_verified(:'operation');",{operation})==='t',
   review:operation=>sql("select naxa_control_private.activation_v2_review(:'operation');",{operation})==='t'
  };
- const adapter=createGrilladV2Lifecycle({transport,provider,key,crypto:webcrypto,passwordAllowed:async()=>true,allowAttempt:async(context,login)=>allow&&context==='trusted-test-context'&&login==='GR-MENDOMO'});
+ const adapter=createGrilladV2Lifecycle({transport,provider,key,crypto:webcrypto,passwordAllowed:async()=>true,allowAttempt:limiter});
  const staff={id:actor,session};
  const request={requestId,familyName:'Méndomo',native:{userId,organizationId,nativeLogin}};
  assert.equal((await adapter.issue(staff,{...request,native:{...request.native,organizationId:randomUUID()}})).ok,false);
@@ -64,11 +67,13 @@ function issueBound(x){return sql("select naxa_control_private.gr_v2_issue_scope
  const digest=createHmac('sha256',key).update(JSON.stringify(['activation-code-v2','grillad',issued.identifier,issued.code])).digest('hex');
  assert.equal(sql("select code_digest from naxa_control_private.activation_v2 where user_id=:'userId' and state='issued';",ctx),digest);
  assert.equal(issueBound({...ctx,organizationId:randomUUID(),identifier:issued.identifier,digest}),false);
- const input={identifier:issued.identifier,code:issued.code,rateContext:'trusted-test-context'};
- assert.equal((await adapter.begin(input)).ok,false);
+ const input={identifier:issued.identifier,code:issued.code,rateContext:trusted};
+ assert.equal((await adapter.begin({...input,rateContext:{}})).ok,false);
+ for(let i=0;i<20;i++)assert.equal((await adapter.begin({identifier:'GR-ABSENT'+i,code:issued.code,rateContext:exhausted})).ok,false);
+ assert.equal((await adapter.begin({...input,rateContext:exhausted})).ok,false);
  assert.equal(sql("select state from naxa_control_private.activation_v2 where user_id=:'userId';",ctx),'issued');
- allow=true;
- assert.equal((await adapter.begin({...input,rateContext:'untrusted'})).ok,false);
+ const budgetDigest=createHmac('sha256',key).update(JSON.stringify(['activation-source-v2','grillad',sourceB])).digest('hex');
+ assert.equal(sql("select attempts from naxa_control_private.activation_v2_source_budget where source_digest=:'digest';",{digest:budgetDigest}),'20');
  const setup=await adapter.begin(input);
  assert.equal(setup.ok,true);assert.match(setup.ticket,/^[a-f0-9]{64}$/);
  assert.equal((await adapter.begin(input)).ok,false);
