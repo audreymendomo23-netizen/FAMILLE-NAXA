@@ -151,6 +151,28 @@ test('real PostgreSQL scoped API: login, trial, catalog, sale, consent, revoke, 
  const mixed=csv+'\nProduit nouveau;IMP-2;unit;500;000124;2;Epicerie';
  assert.equal((await call('stock-import-apply',{activity_id:v,csv:mixed,batch_id:randomUUID()})).status,400);
  assert.equal(Number((await one("select count(*) from bootik.bk_catalog_items where organization_id=$1 and sku='IMP-2'",[o])).count),0);
+
+ // C04/P3: explicit historical opening value, not a new purchase or sale.
+ const openingCsv='nom;sku;unite;prix_fcfa;quantite_initiale;valeur_stock_ouverture_fcfa\nStock historique;IMP-OPEN;unit;500;4;600';
+ const openingRequest={activity_id:v,csv:openingCsv,batch_id:randomUUID()};
+ const openingPreview=await call('stock-import-preview',{activity_id:v,csv:openingCsv});
+ assert.equal(openingPreview.body.result.rows[0].opening_value_fcfa,600);
+ const openingResult=await call('stock-import-apply',openingRequest);assert.equal(openingResult.status,200);
+ const openingItem=openingResult.body.result.report[0].item_id;
+ const openingBalance=await one('select id,quantity_on_hand,unit_cost_fcfa from bootik.bk_inventory_balances where item_id=$1',[openingItem]);
+ assert.equal(Number(openingBalance.quantity_on_hand),4);assert.equal(Number(openingBalance.unit_cost_fcfa),150);
+ const openingReceipt=await one('select kind,landed_cost_fcfa from bootik.bk_stock_event_receipts where balance_id=$1',[openingBalance.id]);
+ assert.equal(openingReceipt.kind,'opening');assert.equal(Number(openingReceipt.landed_cost_fcfa),600);
+ const openingReplay=await call('stock-import-apply',openingRequest);assert.equal(openingReplay.status,200);assert.deepEqual(openingReplay.body.result,openingResult.body.result);
+ assert.equal(Number((await one('select count(*) from bootik.bk_inventory_movements where item_id=$1',[openingItem])).count),1);
+ assert.equal((await call('stock-import-apply',{...openingRequest,csv:openingCsv.replace(';600',';601')})).status,400);
+ const legacyBalance=await one('select unit_cost_fcfa from bootik.bk_inventory_balances where item_id=$1',[ir.body.result.report[0].item_id]);assert.equal(legacyBalance.unit_cost_fcfa,null);
+ for(const value of ['-1','1.5','9007199254740992']){
+  const bad=await call('stock-import-preview',{activity_id:v,csv:openingCsv.replace(';600',';'+value)});
+  assert.equal(bad.body.result.rows[0].reason,'VALEUR_OUVERTURE_INVALIDE');
+ }
+ const zero=await call('stock-import-preview',{activity_id:v,csv:openingCsv.replace(';4;600',';0;600')});
+ assert.equal(zero.body.result.rows[0].reason,'VALEUR_OUVERTURE_INVALIDE');
  // FEFO over multiple lots: early first, later second, no partial sale on insufficient stock.
  const fresh=await call('master-create',{...newItem,request_id:randomUUID(),sku:'FEFO-1',barcode:'',lot_code:'FIRST',expiry:'2098-01-01'});assert.equal(fresh.status,200);
  const product=fresh.body.result.entity_id;
