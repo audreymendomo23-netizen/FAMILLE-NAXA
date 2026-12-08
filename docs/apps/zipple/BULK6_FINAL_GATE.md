@@ -22,6 +22,9 @@ Le succès CI ne suffit pas à la clôture commerciale. Vérifier les logs/artef
 - Offline professionnel après redémarrage avec stockage privé protégé, révocation, rapprochement réel et idempotence serveur ; ne jamais confirmer une décision distante hors connexion.
 - Collaboration : annulation/remboursement et comptabilité détaillée, concurrence et reprise réseau réelles, absence de double effet ; aucun paiement réel implicitement autorisé.
 - Médiathèque : droits, exactitude et libellés restants, scènes et performances GPU sur appareil réel.
-- GRILLAD : le lien actuel transmet un QR de table brut dans le fragment externe. Ne pas activer ce pont tant que l'autorisation partenaire, consentement, isolation, expiration et révocation ne sont pas prouvés ; aucun changement d'autre application dans cette passe.
+- GRILLAD : transmission du QR brut supprimée côté ZIPPLE ; le pont est suspendu même si l'ancien flag est activé. Ne pas restaurer sans ticket serveur dédié, limité, expirant, révocable, consentement et autorisation partenaire prouvés. Aucun changement GRILLAD.
 
 Décision initiale : NO GO commercial jusqu'à vérification de chaque gate. Si runner indisponible, résultat inconnu ou artefact manquant, conserver NON CERTIFIÉ et ne pas déployer, fusionner ou migrer. Traiter uniquement les écarts existants dans cette passe finale.
+
+## Levée des réserves P3 — contre-audit complémentaire
+- Le RPC historique group_pay pouvait contourner une intention de caisse durable en appelant directement zp_record_group_sale. Deux triggers candidats protègent les insertions de groupes : refus d'une intention concurrente/libérée ou mutée ; contrôle différé du lien de règlement au commit, pour qu'un ancien RPC ne puisse pas enregistrer les fonds sans journal. Recettes SQL et Edge renforcées, dont même ID et autre ID, aucun reçu sur refus. À valider sur stack réelle ; aucune migration hébergée.

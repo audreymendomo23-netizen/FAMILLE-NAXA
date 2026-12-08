@@ -66,7 +66,16 @@ begin
  begin perform public.zp_collaboration_collect(a,s,cash,ts,req,'bank',5000,'BANK-FIXTURE',array[oid]);raise exception 'INTENT_DIRECT_MUTATION';exception when others then if sqlerrm<>'IDEMPOTENCY_CONFLICT' then raise;end if;end;
  begin perform public.zp_collaboration_intent_resume(repeat('b',64),s,req);raise exception 'FOREIGN_RESUME';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
  delete from public.zp_operational_grants where site_id=s and member_id='32000000-0000-0000-0000-000000000002' and role='cashier';
+ begin perform public.zp_record_group_sale(a,s,cash,ts,array[oid],gen_random_uuid(),'cash',5000,null);raise exception 'LEGACY_OTHER_INTENT';exception when others then if sqlerrm<>'COLLABORATION_REVIEW_REQUIRED' then raise;end if;end;
+ begin
+  perform public.zp_record_group_sale(a,s,cash,ts,array[oid],req,'cash',5000,null);
+  set constraints public.zp_collaboration_intent_commit_guard immediate;
+  raise exception 'LEGACY_ORPHAN_COMMIT';
+ exception when others then if sqlerrm<>'COLLABORATION_REVIEW_REQUIRED' then raise;end if;end;
+ if exists(select 1 from public.zp_cash_receipts where order_id=oid) then raise exception 'LEGACY_RECEIPT_LEAK';end if;
  gid:=public.zp_collaboration_intent_resume(a,s,req);
+ set constraints public.zp_collaboration_intent_commit_guard immediate;
+ set constraints public.zp_collaboration_intent_commit_guard deferred;
  begin perform public.zp_collaboration_review_release(a,s,'32000000-0000-0000-0000-000000000001',req,true,'Verified no funds retained');raise exception 'CONFIRMED_RELEASE';exception when others then if sqlerrm<>'COLLABORATION_REVIEW_REQUIRED' then raise;end if;end;
  if gid is distinct from public.zp_collaboration_intent_resume(a,s,req) or jsonb_array_length(public.zp_collaboration_intent_list(a,s)->'pending')<>0 then raise exception 'RESUME_DUPLICATE';end if;
  v:=public.zp_collaboration_collection_history(a,s);

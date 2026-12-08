@@ -90,6 +90,10 @@ for(const space of ["restaurant","snack_bar"])for(const mode of ["M1","M2","M3"]
   ok(await pro("collaboration_intent_prepare",collect),"durable payment intent");
   const competing={...collect,request_id:id()};
   const conflict=await pro("collaboration_intent_prepare",competing);refused(conflict,"second unresolved intent",409);assert.equal(conflict.body.error,"COLLABORATION_REVIEW_REQUIRED");
+  for(const candidate of [competing,collect]){
+   const legacy=await pro("group_pay",candidate);refused(legacy,"legacy group path cannot bypass durable intent",409);assert.equal(legacy.body.error,"COLLABORATION_REVIEW_REQUIRED");
+  }
+  assert.equal(Number(await scalar("select count(*) v from zp_cash_receipts where order_id=any($1::uuid[])",[[first.id,other.id]])),0,"no money written by rejected legacy group");
   const group=ok(await pro("collaboration_intent_resume",{request_id:collect.request_id}),"resume settlement");
   assert.equal(ok(await pro("collaboration_collect",collect),"idempotent settlement"),group);
   const status=ok(await pro("collaboration_collection_status",{request_id:collect.request_id}),"confirmed settlement");

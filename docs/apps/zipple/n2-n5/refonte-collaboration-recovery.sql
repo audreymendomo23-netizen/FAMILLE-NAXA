@@ -260,4 +260,37 @@ begin
  from public.zp_collaboration_intent_releases r where r.member_id=m.id and r.org_id=m.org_id and r.site_id=p_site and r.request_id=p_request;
  return coalesce(v,jsonb_build_object('status','unknown'));
 end $f$;
+
+-- Protect all group-payment paths, including the historical group_pay RPC.
+-- Existing payment and intent RPCs serialize on site mode; do not add a table lock here.
+create function public.zp_collaboration_intent_group_guard() returns trigger
+language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare i public.zp_collaboration_intents;
+begin
+ if not exists(select 1 from public.zp_collaboration_activation a where a.org_id=new.org_id and a.site_id=new.site_id and a.table_session_id=new.table_session_id) then return new;end if;
+ select * into i from public.zp_collaboration_intents x where x.member_id=new.member_id and x.request_id=new.request_id;
+ if i.request_id is not null then
+  if exists(select 1 from public.zp_collaboration_intent_releases r where r.member_id=i.member_id and r.request_id=i.request_id) then raise exception 'COLLABORATION_INTENT_RELEASED';end if;
+  if (i.org_id,i.site_id,i.table_session_id,i.cash_id,i.order_ids,i.method,i.amount_xaf,i.reference) is distinct from (new.org_id,new.site_id,new.table_session_id,new.cash_id,new.order_ids,new.method,new.amount_xaf,new.reference) then raise exception 'IDEMPOTENCY_CONFLICT';end if;
+ end if;
+ if exists(select 1 from public.zp_collaboration_intents x where x.org_id=new.org_id and x.site_id=new.site_id and x.table_session_id=new.table_session_id
+ and (x.member_id,x.request_id) is distinct from (new.member_id,new.request_id)
+ and not exists(select 1 from public.zp_collaboration_collections c where c.member_id=x.member_id and c.request_id=x.request_id)
+ and not exists(select 1 from public.zp_collaboration_intent_releases r where r.member_id=x.member_id and r.request_id=x.request_id)) then raise exception 'COLLABORATION_REVIEW_REQUIRED';end if;
+ return new;
+end $f$;
+create trigger zp_collaboration_intent_group_guard before insert on public.zp_payment_groups for each row execute function public.zp_collaboration_intent_group_guard();
+-- A matching durable intent must be linked to its group within the same transaction.
+-- The collaboration RPC inserts the link after group creation. The old RPC cannot
+-- silently commit the money without the link, even with the identical request ID.
+create function public.zp_collaboration_intent_commit_guard() returns trigger
+language plpgsql security invoker set search_path=pg_catalog,public as $f$
+begin
+ if exists(select 1 from public.zp_collaboration_intents i where i.member_id=new.member_id and i.request_id=new.request_id and i.org_id=new.org_id and i.site_id=new.site_id and i.table_session_id=new.table_session_id)
+ and not exists(select 1 from public.zp_collaboration_collections c where c.member_id=new.member_id and c.request_id=new.request_id and c.org_id=new.org_id and c.site_id=new.site_id and c.table_session_id=new.table_session_id and c.group_id=new.id) then raise exception 'COLLABORATION_REVIEW_REQUIRED';end if;
+ return new;
+end $f$;
+create constraint trigger zp_collaboration_intent_commit_guard after insert on public.zp_payment_groups deferrable initially deferred for each row execute function public.zp_collaboration_intent_commit_guard();
+revoke all on function public.zp_collaboration_intent_group_guard(),public.zp_collaboration_intent_commit_guard() from public,anon,authenticated;
+grant execute on function public.zp_collaboration_intent_group_guard(),public.zp_collaboration_intent_commit_guard() to service_role;
 commit;

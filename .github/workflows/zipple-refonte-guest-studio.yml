@@ -11,6 +11,7 @@ on:
       - 'docs/apps/zipple/n2-n5/refonte-own-preferences*'
       - 'docs/apps/zipple/n2-n5/refonte-experience-context*'
       - 'docs/apps/zipple/n2-n5/refonte-guest-browser.test.mjs'
+      - 'docs/apps/zipple/n2-n5/refonte-partner-boundary.test.mjs'
       - 'docs/apps/zipple/n2-n5/refonte-table-collaboration*'
       - 'docs/apps/zipple/n2-n5/refonte-collaboration-settlement*'
       - 'docs/apps/zipple/n2-n5/refonte-collaboration-admission*'
@@ -39,6 +40,7 @@ jobs:
         run: |
           node -e 'require("esbuild").buildSync({entryPoints:["apps/web/zipple/src/business/GuestStudio.test.tsx"],bundle:true,platform:"node",format:"cjs",loader:{".css":"empty"},outfile:"/tmp/zipple-guest-studio.cjs"})'
           node --test /tmp/zipple-guest-studio.cjs
+          node --test docs/apps/zipple/n2-n5/refonte-partner-boundary.test.mjs
       - name: Verify approved pinned reference photography (offline)
         run: |
           python3 - <<'PY'
