@@ -295,3 +295,14 @@ test("supervised intent release is opt-in and requires explicit no-funds attesta
  assert.equal((await on(request("collaboration_review_list"))).status,200);
  assert.deepEqual(calls.map(x=>x.name),["zp_collaboration_review_release","zp_collaboration_review_list"]);
 });
+
+test("collaborative participant list and revocation are candidate-only and strict",async()=>{
+ const calls=[];const rpc=async(name,args)=>{calls.push({name,args});return true};
+ const off=createBusinessGateway({rpc,origins:[origin]});const on=createBusinessGateway({rpc,origins:[origin],allowCollaborationCandidate:true});
+ const body={table_session_id:site,guest_id:site,reason:"Device withdrawn"};
+ assert.equal((await off(request("collaboration_revoke",body))).status,403);
+ assert.equal((await on(request("collaboration_revoke",{...body,reason:"a"}))).status,400);
+ assert.equal((await on(request("collaboration_revoke",body))).status,200);
+ assert.equal((await on(request("collaboration_participants",{table_session_id:site}))).status,200);
+ assert.deepEqual(calls.map(x=>x.name),["zp_collaboration_revoke","zp_collaboration_participants"]);
+});

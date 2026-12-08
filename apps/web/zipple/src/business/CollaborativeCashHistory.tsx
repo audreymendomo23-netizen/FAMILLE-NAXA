@@ -16,7 +16,7 @@ export function CollaborativeCashHistory({call,en,disabled}:{call:Call;en:boolea
  }
  async function lookupTracking(){
   if(disabled||lock.current||!validTracking.test(tracking.trim()))return;lock.current=true;const id=++sequence.current;B(true);L(null);
-  try{const request=tracking.trim().toLowerCase();const r=await call("collaboration_collection_status",{request_id:request});if(id!==sequence.current)return;if(r?.status==="unknown")L({status:"unknown"});else if(r?.status==="confirmed"&&r.request_id===request&&validTracking.test(r.group_id)&&Number.isSafeInteger(r.amount_xaf)&&r.amount_xaf>0)L(r);else throw Error("UNCONFIRMED")}
+  try{const request=tracking.trim().toLowerCase();const r=await call("collaboration_collection_status",{request_id:request});if(id!==sequence.current)return;if(r?.status==="unknown")L({status:"unknown"});else if(r?.status==="released"&&r.request_id===request)L({status:"released"});else if(r?.status==="confirmed"&&r.request_id===request&&validTracking.test(r.group_id)&&Number.isSafeInteger(r.amount_xaf)&&r.amount_xaf>0)L(r);else throw Error("UNCONFIRMED")}
   catch{if(id===sequence.current)L({status:"unknown"})}finally{if(id===sequence.current){lock.current=false;B(false)}}
  }
  async function loadIntents(){
@@ -41,7 +41,7 @@ export function CollaborativeCashHistory({call,en,disabled}:{call:Call;en:boolea
  {notice&&<p role="status">{notice==="confirmed"?t("Règlement confirmé.","Payment confirmed."):t("Résultat non confirmé ; vérifiez avec votre responsable, sans percevoir à nouveau.","Result unconfirmed; review with your manager without collecting again.")}</p>}
  <label>{t("Référence de suivi du règlement","Payment tracking reference")}<input disabled={disabled||busy} value={tracking} onChange={e=>{Track(e.target.value.slice(0,36));L(null)}} autoComplete="off"/></label>
  <button type="button" disabled={disabled||busy||!validTracking.test(tracking.trim())} onClick={()=>void lookupTracking()}>{t("Vérifier ce règlement","Verify this payment")}</button>
- {lookup&&<p role="status">{lookup.status==="confirmed"?t("Règlement confirmé : ","Payment confirmed: ")+new Intl.NumberFormat("fr-CM").format(lookup.amount_xaf)+" FCFA · "+lookup.group_id:t("Résultat non confirmé. Ne percevez pas une seconde fois sans vérification.","Result unconfirmed. Do not collect again without verification.")}</p>}
+ {lookup&&<p role="status">{lookup.status==="confirmed"?t("Règlement confirmé : ","Payment confirmed: ")+new Intl.NumberFormat("fr-CM").format(lookup.amount_xaf)+" FCFA · "+lookup.group_id:lookup.status==="released"?t("Intention libérée par le responsable, sans encaissement enregistré. Ne réutilisez pas cette référence.","Intent released by manager, no collection recorded. Do not reuse this reference."):t("Résultat non confirmé. Ne percevez pas une seconde fois sans vérification.","Result unconfirmed. Do not collect again without verification.")}</p>}
  {error&&<p role="status">{t("Historique non confirmé. Réessayez en ligne.","History unconfirmed. Retry online.")}</p>}
  {!disabled&&rows?.length===0&&<p>{t("Aucun règlement confirmé dans cet historique.","No confirmed payment in this history.")}</p>}
  {!disabled&&rows?.map(r=><div key={r.group_id}><strong>{r.table_label} · {new Intl.NumberFormat("fr-CM").format(r.amount_xaf)} FCFA</strong><p>{new Date(r.settled_at).toLocaleString(en?"en-CM":"fr-CM",{timeZone:"Africa/Douala"})}</p><p>{t("Référence de confirmation","Confirmation ID")} : <code style={{overflowWrap:"anywhere"}}>{r.group_id}</code></p></div>)}

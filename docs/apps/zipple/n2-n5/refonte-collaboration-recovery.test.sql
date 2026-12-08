@@ -50,6 +50,7 @@ begin
  begin perform public.zp_collaboration_review_release(a,s,'32000000-0000-0000-0000-000000000001',released_req,false,'Verified no funds retained');raise exception 'FALSE_ATTESTATION';exception when others then if sqlerrm<>'INVALID_INPUT' then raise;end if;end;
  perform public.zp_collaboration_review_release(a,s,'32000000-0000-0000-0000-000000000001',released_req,true,'Verified no funds retained');
  perform public.zp_collaboration_review_release(a,s,'32000000-0000-0000-0000-000000000001',released_req,true,'Verified no funds retained');
+ if public.zp_collaboration_collection_status(a,s,released_req)->>'status' is distinct from 'released' or public.zp_collaboration_collection_status(a,s,released_req) ? 'group_id' then raise exception 'RELEASED_STATUS';end if;
  if jsonb_array_length(public.zp_collaboration_review_list(a,s)->'released')<>1 or jsonb_array_length(public.zp_collaboration_intent_list(a,s)->'pending')<>0 or exists(select 1 from public.zp_cash_receipts where order_id=oid) then raise exception 'RELEASE_HISTORY_OR_MONEY';end if;
  begin perform public.zp_collaboration_intent_resume(a,s,released_req);raise exception 'RELEASED_RESUME';exception when others then if sqlerrm<>'COLLABORATION_INTENT_RELEASED' then raise;end if;end;
  begin perform public.zp_collaboration_intent_prepare(a,s,cash,ts,released_req,'cash',5000,null,array[oid]);raise exception 'RELEASED_PREPARE';exception when others then if sqlerrm<>'COLLABORATION_INTENT_RELEASED' then raise;end if;end;
@@ -98,6 +99,7 @@ begin
  perform public.zp_close_cash(a,s,cash,4000);
  if public.zp_collaboration_collection_history(a,s)->'collections'->0->>'group_id'<>gid::text then raise exception 'CLOSED_HISTORY';end if;
  if public.zp_collaboration_collection_status(a,s,req)->>'group_id' is distinct from gid::text then raise exception 'CLOSED_STATUS';end if;
+ if public.zp_collaboration_collection_status(a,s,released_req)->>'status' is distinct from 'released' then raise exception 'CLOSED_RELEASE_STATUS';end if;
  if public.zp_collaboration_intent_resume(a,s,req) is distinct from gid then raise exception 'CLOSED_INTENT_RETRY';end if;
  if public.zp_collaboration_collect(a,s,cash,ts,req,'cash',5000,null,array[oid]) is distinct from gid then raise exception 'CLOSED_RETRY';end if;
 end$$;
