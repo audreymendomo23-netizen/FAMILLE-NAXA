@@ -56,10 +56,12 @@ export function experienceFocuses(role:string,roles:string[],cap:ExperienceCapab
  return result;
 }
 export function ExperienceNavigation({profile,destinations,groups,active,onNavigate,en}:{profile:ReturnType<typeof experienceProfile>;destinations:Destination[];groups:ExperienceGroup[];active:string;onNavigate:(id:string)=>void;en:boolean}){
- const quick=profile.priority.filter(id=>id!=="profile").flatMap(id=>destinations.filter(d=>d.id===id)).slice(0,4);
- const rest=groups.map(g=>({...g,entries:destinations.filter(d=>d.id!=="profile"&&g.ids.includes(d.id)&&!quick.some(q=>q.id===d.id))})).filter(g=>g.entries.length);
- const other=destinations.filter(d=>d.id!=="profile"&&!quick.some(q=>q.id===d.id)&&!rest.some(g=>g.entries.some(e=>e.id===d.id)));
- const button=(d:Destination)=><button type="button" key={d.id} aria-pressed={active===d.id} onClick={()=>onNavigate(d.id)}>{d.label}</button>;
+ const unique=[...new Map(destinations.map(d=>[d.id,d])).values()];
+ const quick=[...new Set(profile.priority)].filter(id=>id!=="profile").flatMap(id=>unique.filter(d=>d.id===id)).slice(0,4);
+ const assigned=new Set(quick.map(d=>d.id));assigned.add("profile");
+ const rest=groups.map(g=>{const entries=unique.filter(d=>!assigned.has(d.id)&&g.ids.includes(d.id));entries.forEach(d=>assigned.add(d.id));return {...g,entries}}).filter(g=>g.entries.length);
+ const other=unique.filter(d=>!assigned.has(d.id));
+ const button=(d:Destination)=><button type="button" key={d.id} aria-pressed={active===d.id} aria-current={active===d.id?"page":undefined} onClick={()=>onNavigate(d.id)}>{d.label}</button>;
  return <nav className="business-tabs zp-experience-nav" aria-label={en?"Workspace navigation":"Navigation métier"}>
   {quick.length>0&&<section className="zp-priority-nav"><h3>{en?"Your essentials":"Vos essentiels"}</h3>{quick.map(button)}</section>}
   {rest.map(g=><details key={g.title} open={g.entries.some(d=>d.id===active)||undefined} className="zp-nav-category"><summary>{g.title}<span>{g.entries.length}</span></summary><div>{g.entries.map(button)}</div></details>)}
