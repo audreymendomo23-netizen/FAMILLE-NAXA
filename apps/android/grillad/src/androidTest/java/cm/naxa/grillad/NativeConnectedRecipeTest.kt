@@ -36,6 +36,30 @@ class NativeConnectedRecipeTest {
   assertTrue(runCatching{normalizeGrilladMenuMedia(byteArrayOf(1,2,3),true)}.isFailure)
   stage("MENU_MEDIA_ENCODING_PASS")
   val context=InstrumentationRegistry.getInstrumentation().targetContext
+  // Real PDF bytes, rasterized with Android PdfRenderer; the QR must decode to the published URL.
+  val pdf=File(context.cacheDir,"grillad-menu-recipe.pdf")
+  val menuUrl="https://grillad.pages.dev/#menu=12345678-1234-1234-1234-123456789abc"
+  try{
+   writeClassicMenu(context,android.net.Uri.fromFile(pdf),MenuDocument("Carte de recette","Point de test",listOf(MenuLine("Poisson braisé","Poisson",3500,true)),false,0xFFC2410C.toInt(),null,null,menuUrl))
+   assertTrue(pdf.length()>0)
+   android.graphics.pdf.PdfRenderer(android.os.ParcelFileDescriptor.open(pdf,android.os.ParcelFileDescriptor.MODE_READ_ONLY)).use{renderer->
+     assertEquals(1,renderer.pageCount)
+     renderer.openPage(0).use{page->
+      val bitmap=android.graphics.Bitmap.createBitmap(page.width*2,page.height*2,android.graphics.Bitmap.Config.ARGB_8888)
+      try{
+       bitmap.eraseColor(android.graphics.Color.WHITE)
+       page.render(bitmap,null,null,android.graphics.pdf.PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+       val pixels=IntArray(bitmap.width*bitmap.height)
+       bitmap.getPixels(pixels,0,bitmap.width,0,0,bitmap.width,bitmap.height)
+       val source=com.google.zxing.RGBLuminanceSource(bitmap.width,bitmap.height,pixels)
+       val binary=com.google.zxing.BinaryBitmap(com.google.zxing.common.HybridBinarizer(source))
+       val result=com.google.zxing.qrcode.QRCodeReader().decode(binary,mapOf(com.google.zxing.DecodeHintType.TRY_HARDER to true))
+       assertEquals(menuUrl,result.text)
+      }finally{bitmap.recycle()}
+     }
+    }
+  }finally{pdf.delete()}
+  stage("MENU_PDF_QR_PASS")
   val accounts=JSONObject(File(context.filesDir,"grillad-recipe-accounts.json").readText())
   ui.onNodeWithText("English",substring=false).performClick()
   ui.onNodeWithText("GRILLAD professional access",substring=false).assertExists()
