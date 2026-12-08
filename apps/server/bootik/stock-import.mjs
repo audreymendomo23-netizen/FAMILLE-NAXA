@@ -90,3 +90,52 @@ export function previewPartnerCsv(kind,source,normalizeMaster){
   }catch(e){return {record,status:'reject',reason:e.message||'LIGNE_INVALIDE'}}
  });
 }
+
+
+// C04/P2: pure preparation for existing atomic stock-import-apply segments.
+// No DB writes, no automatic confirmation, no new API permissions.
+export const STOCK_IMPORT_PLAN_VERSION=1;
+export function planStockCsv(profile,source,normalizeMaster,scope){
+ const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+ if(!scope||!uuid.test(String(scope.site_id??''))||!uuid.test(String(scope.activity_id??'')))throw Error('INVALID_IMPORT_SCOPE');
+ if(!Object.hasOwn(profileColumns,profile))throw Error('UNKNOWN_PROFILE');
+ const rows=parseCsv(source,250000);
+ if(rows.length<2||rows.length>1001)throw Error('CSV_1_A_1000_ENREGISTREMENTS');
+ const header=rows.shift();
+ const encode=row=>row.map(value=>'"'+value.replace(/"/g,'""')+'"').join(';');
+ const head=encode(header);
+ const encoder=new TextEncoder();
+ // Measure the real operation envelope, including JSON escaping and UTF-8 bytes.
+ // Placeholder is the exact length of a UUID; caller must persist a real batch ID before sending.
+ const fits=csv=>csv.length<=10000&&encoder.encode(JSON.stringify({
+  app_id:'BOOTIK',site_id:scope.site_id,action:'stock-import-apply',
+  payload:{activity_id:scope.activity_id,batch_id:'00000000-0000-0000-0000-000000000000',csv}
+ })).length<=16384;
+ const segments=[];let pending=[],offset=1;
+ const finish=()=>{if(!pending.length)return;const csv=[head,...pending].join('\r\n');
+  segments.push({first_record:offset,last_record:offset+pending.length-1,csv});offset+=pending.length;pending=[]};
+ for(const row of rows){
+  const line=encode(row);
+  if(!fits([head,line].join('\r\n')))throw Error('IMPORT_RECORD_TOO_LARGE');
+  if(pending.length===30||!fits([head,...pending,line].join('\r\n')))finish();
+  pending.push(line);
+ }
+ finish();
+ const issues=[],sku=new Map(),barcode=new Map();
+ for(const segment of segments){
+  const preview=previewCsv(profile,segment.csv,normalizeMaster);
+  for(const item of preview){
+   const record=segment.first_record+item.row-2;
+   if(item.status!=='create'){issues.push({record,reason:item.reason});continue}
+   for(const [value,seen] of [[item.data.sku,sku],[item.data.barcode,barcode]]){
+    if(!value)continue;
+    if(seen.has(value)){issues.push({record,reason:'DOUBLON_FICHIER'});issues.push({record:seen.get(value),reason:'DOUBLON_FICHIER'})}
+    else seen.set(value,record);
+   }
+  }
+ }
+ const uniqueIssues=Array.from(new Map(issues.map(issue=>[JSON.stringify(issue),issue])).values()).sort((a,b)=>a.record-b.record);
+ return {version:STOCK_IMPORT_PLAN_VERSION,profile,record_count:rows.length,
+  site_id:scope.site_id,activity_id:scope.activity_id,
+  issues:uniqueIssues,segments:uniqueIssues.length?[]:segments};
+}
