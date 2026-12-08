@@ -1,3 +1,4 @@
+import {SpecialistCounts,SpecialistTask} from "./SpecialistOperations";
 import React,{useEffect,useState,useRef} from "react";
 import {businessRequest} from "./client";
 const roles=["stock","plonge","security"] as const;
@@ -9,6 +10,7 @@ export function SpecialistWorkspace({base,token,site,role,online,en}:{base:strin
  const live=useRef(0),locked=useRef(false);
  const t=(a:string,b:string)=>en?b:a;
  const name=(r:SpecialistRole)=>labels[r][en?1:0];
+ const call=async(action:string,body:Record<string,unknown>={})=>{if(!online)throw Error("OFFLINE");return (await businessRequest(base,action,{...body,site_id:site},token)).data};
  useEffect(()=>{const id=++live.current;D(null);E(false);B(false);locked.current=false;M("");
   if(!online)return;
   async function load(){try{const v=(await businessRequest(base,"specialist_workspace",{site_id:site},token)).data;if(!v||!Array.isArray(v.roles)||!Array.isArray(v.stock)||!Array.isArray(v.tasks)||!Array.isArray(v.members)||!Array.isArray(v.grants)||!Array.isArray(v.sites))throw Error("UNCONFIRMED");if(id===live.current){D(v);E(false)}}catch{if(id===live.current){D(null);E(true)}}}
@@ -23,17 +25,19 @@ export function SpecialistWorkspace({base,token,site,role,online,en}:{base:strin
  }
  if(!online)return null;
  if(!data)return error?<p role="status">{t("Affectations spécialisées non confirmées.","Specialist assignments unconfirmed.")} <button type="button" onClick={()=>R(x=>x+1)}>{t("Actualiser","Refresh")}</button></p>:null;
+ if(role==="manager")return <SpecialistCounts call={call} en={en} manage/>;
  if(role==="promoteur")return <section className="business-panel" aria-label={t("Affectations et établissements","Assignments and sites")}>
   <h3>{t("Affectations métier","Business assignments")}</h3>
   <p>{t("Les délégations ci-dessous ne donnent accès ni à la caisse ni aux finances.","These delegations do not grant checkout or finance access.")}</p>
   {data.can_grant&&<><label>{t("Employé","Employee")}<select value={member} disabled={busy} onChange={e=>M(e.target.value)}><option value="">—</option>{data.members.map((m:any)=><option key={m.id} value={m.id}>{m.label}</option>)}</select></label><label>{t("Métier","Assignment")}<select value={selected} disabled={busy} onChange={e=>S(e.target.value as SpecialistRole)}>{roles.filter(r=>r!=="plonge"||data.space==="restaurant").map(r=><option key={r} value={r}>{name(r)}</option>)}</select></label><button type="button" disabled={busy||!data.members.some((m:any)=>m.id===member)||selected==="plonge"&&data.space!=="restaurant"} onClick={()=>void grant(member,selected,true)}>{t("Attribuer","Assign")}</button></>}
   {data.grants.filter((g:any)=>roles.includes(g.role)).map((g:any)=><div key={g.member_id+g.role}><strong>{data.members.find((m:any)=>m.id===g.member_id)?.label??g.member_id} · {name(g.role)}</strong><button type="button" disabled={busy} onClick={()=>void grant(g.member_id,g.role,false)}>{t("Retirer cette affectation","Revoke assignment")}</button></div>)}
+  <SpecialistCounts call={call} en={en} manage/>
   <h3>{t("Mes établissements autorisés","My authorized sites")}</h3>{data.sites.map((s:any)=><p key={s.id}>{s.name} · {s.space==="snack_bar"?"Snack-Bar":s.space==="restaurant"?"Restaurant-Bar":t("À configurer","Not configured")}</p>)}
  </section>;
  const assigned=specialistRoles(data);if(!assigned.length)return null;
  return <section className="business-panel" aria-label={t("Mes affectations métier","My business assignments")}>
  {assigned.map(r=><section key={r}><h3>{name(r)}</h3>
- {r==="stock"?<>{data.stock.length===0&&<p>{t("Aucun article enregistré.","No stock items recorded.")}</p>}{data.stock.map((x:any)=><div key={x.id}><strong>{x.name}</strong><p>{Number(x.available_milli)/1000} {x.unit} · {Number(x.available_milli)<=Number(x.reorder_milli)?t("Au seuil","At threshold"):t("Disponible","Available")}</p></div>)}</>:<>{data.tasks.filter((x:any)=>r==="security"?x.category==="safety":["plonge","cleaning"].includes(x.category)).map((x:any)=><div key={x.id}><strong>{x.title}</strong><p>{x.detail}</p></div>)}<p>{t("Consultez également vos tâches et consignes dans les espaces personnels.","See your personal workspaces for assignments and instructions.")}</p></>}
+ {r==="stock"?<>{data.stock.length===0&&<p>{t("Aucun article enregistré.","No stock items recorded.")}</p>}{data.stock.map((x:any)=><div key={x.id}><strong>{x.name}</strong><p>{Number(x.available_milli)/1000} {x.unit} · {Number(x.available_milli)<=Number(x.reorder_milli)?t("Au seuil","At threshold"):t("Disponible","Available")}</p></div>)}<SpecialistCounts call={call} en={en} manage={false}/></>:<>{data.tasks.filter((x:any)=>r==="security"?x.category==="safety":["plonge","cleaning"].includes(x.category)).map((x:any)=><SpecialistTask key={x.id+":"+x.state} task={x} role={r} call={call} en={en} onChange={()=>R(v=>v+1)}/>)}<p>{t("Consultez également vos tâches et consignes dans les espaces personnels.","See your personal workspaces for assignments and instructions.")}</p></>}
  </section>)}
  <button type="button" onClick={()=>R(x=>x+1)}>{t("Actualiser","Refresh")}</button></section>
 }

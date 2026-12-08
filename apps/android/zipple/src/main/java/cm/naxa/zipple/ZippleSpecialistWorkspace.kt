@@ -38,6 +38,7 @@ import org.json.JSONObject
    require(result==true);refresh++
   }catch(c:CancellationException){throw c}catch(_:Exception){data=null;error=true}finally{busy=false}}
  }
+ if(session.role=="manager"){ZippleSpecialistCounts(api,session,site,en,true);return}
  if(session.role=="promoteur"){
   OutlinedCard(Modifier.fillMaxWidth()){
    Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
@@ -49,6 +50,7 @@ import org.json.JSONObject
      Button(enabled=!busy&&d.rows("members").any{it.optString("id")==member}&&(role!="plonge"||d.optString("space")=="restaurant"),onClick={grant(member,role,true)}){Text(t("Attribuer","Assign"))}
     }
     d.rows("grants").forEach{g->val id=g.optString("member_id");val r=g.optString("role");if(r in roleLabels){Text((d.rows("members").firstOrNull{it.optString("id")==id}?.optString("label")?:id)+" · "+roleLabels[r]);OutlinedButton(enabled=!busy,onClick={grant(id,r,false)}){Text(t("Retirer cette affectation","Revoke assignment"))}}}
+    ZippleSpecialistCounts(api,session,site,en,true)
     Text(t("Mes établissements autorisés","My authorized sites"),style=MaterialTheme.typography.titleMedium)
     d.rows("sites").forEach{s->Text(s.optString("name")+" · "+when(s.optString("space")){"restaurant"->"Restaurant-Bar";"snack_bar"->"Snack-Bar";else->t("À configurer","Not configured")})}
    }
@@ -63,8 +65,9 @@ import org.json.JSONObject
      if(r=="stock"){
       if(d.rows("stock").isEmpty())Text(t("Aucun article enregistré.","No stock items recorded."))
       d.rows("stock").forEach{x->Text(x.optString("name"),style=MaterialTheme.typography.titleMedium);Text((x.optLong("available_milli")/1000.0).toString()+" "+x.optString("unit")+" · "+if(x.optLong("available_milli")<=x.optLong("reorder_milli"))t("Au seuil","At threshold")else t("Disponible","Available"))}
+      ZippleSpecialistCounts(api,session,site,en,false)
      }else{
-      d.rows("tasks").filter{x->if(r=="security")x.optString("category")=="safety" else x.optString("category") in listOf("cleaning","plonge")}.forEach{x->Text(x.optString("title"),style=MaterialTheme.typography.titleMedium);Text(x.optString("detail"))}
+      d.rows("tasks").filter{x->if(r=="security")x.optString("category")=="safety" else x.optString("category") in listOf("cleaning","plonge")}.forEach{x->key(x.optString("id"),x.optString("state")){ZippleSpecialistTask(api,session,site,x,r,en){refresh++}}}
       Text(t("Consultez vos tâches et consignes dans les espaces personnels.","See your personal workspaces for assignments and instructions."))
      }
      TextButton(onClick={refresh++}){Text(t("Actualiser","Refresh"))}

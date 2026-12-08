@@ -361,3 +361,13 @@ test("candidate collection writes intention before settlement and exposes manual
  assert.match(history,/Retrouver mes opérations en attente/);
  assert.doesNotMatch(history,/Reprendre la même confirmation/);
 });
+
+import {countMilli,SpecialistCounts,SpecialistTask} from "./SpecialistOperations";
+test("physical count conversion and supervised controls are explicit",()=>{
+ for(const [s,n] of [["0",0],["1,25",1250],["0.001",1],["1000000",1000000000]] as const)assert.equal(countMilli(s),n);
+ for(const s of ["","-1","1e3","0.0001","1000000.001","1.2.3"])assert.equal(countMilli(s),null);
+ const call=async()=>{throw Error("no call during render")};
+ assert.match(renderToStaticMarkup(<SpecialistCounts call={call} en={false} manage={false}/>),/Mes comptages physiques/);
+ assert.match(renderToStaticMarkup(<SpecialistCounts call={call} en={false} manage/>),/Inventaires à contrôler/);
+ assert.match(renderToStaticMarkup(<SpecialistTask task={{id:"task",state:"open",title:"Ronde",detail:"Fixture"}} role="security" call={call} en={false} onChange={()=>{}}/>),/Commencer/);
+});
