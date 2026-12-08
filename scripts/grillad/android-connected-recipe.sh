@@ -79,5 +79,7 @@ adb logcat -d -s GRILLAD_RECIPE_STAGE:I || true
 grep -E '^GRILLAD_LOCAL_HTTP [a-z_]+ [1-5][0-9]{2}$' "$RUNNER_TEMP/grillad-android-gateway.log" | tail -n 80 || true
 [ "$result" = 0 ] || exit 1
 grep -Eq 'OK \(1 test\)' "$RUNNER_TEMP/grillad-native-instrumentation.log"
+has_stage MENU_MEDIA_ENCODING_PASS
+has_stage AUTH_ROTATION_PASS
 has_stage OFFLINE_UI_SYNC_PASS
 wait "$watcher"
