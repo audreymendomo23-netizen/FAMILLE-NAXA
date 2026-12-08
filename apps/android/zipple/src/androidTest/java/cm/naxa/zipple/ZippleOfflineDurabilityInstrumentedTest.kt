@@ -51,4 +51,22 @@ class ZippleOfflineDurabilityInstrumentedTest {
    assertTrue(runCatching{ZippleOrderDraftPolicy.decode(ZippleOrderDraftPolicy.encode(row).replace("\"version\":1","\"token\":\"secret\",\"version\":1"),now)}.isFailure)
   }finally{vault.clearOrderDraft(scope)}
  }
+ @Test fun syntheticV1RowsAreQuarantinedWithoutDestruction()=runBlocking {
+  val context=InstrumentationRegistry.getInstrumentation().targetContext
+  val name="zipple-legacy-"+UUID.randomUUID()+".db"
+  try{
+   context.openOrCreateDatabase(name,0,null).use{legacy->
+    legacy.execSQL("CREATE TABLE offline_events (eventId TEXT NOT NULL PRIMARY KEY, payloadJson TEXT NOT NULL, state TEXT NOT NULL)")
+    legacy.execSQL("INSERT INTO offline_events VALUES ('legacy-id','{}','queued')")
+    legacy.version=1
+   }
+   Room.databaseBuilder(context,OfflineQueueDb::class.java,name).addMigrations(OfflineQueueDb.MIGRATION_1_2).build().use{db->
+    assertTrue(db.events().queued("org","member","site").isEmpty())
+    db.openHelper.readableDatabase.query("SELECT eventId,state FROM offline_events_unscoped_legacy").use{cursor->
+     assertTrue(cursor.moveToFirst());assertEquals("legacy-id",cursor.getString(0));assertEquals("queued",cursor.getString(1));assertFalse(cursor.moveToNext())
+    }
+    assertTrue(db.events().enqueue(OfflineEvent(eventId="new-id",organizationId="org",memberId="member",siteId="site",aggregateType="erp_produce",payloadJson="{}",deviceSequence=2,createdAtEpochMs=2)))
+   }
+  }finally{context.deleteDatabase(name)}
+ }
 }
