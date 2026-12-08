@@ -1047,4 +1047,107 @@ begin
 end $bk_network$;
 revoke all on function bootik.bk_network_links(uuid,uuid,uuid,uuid,uuid) from public,anon,authenticated,service_role;
 
+
+-- D14: bilateral invitation, no public directory or implicit stock exposure.
+create table bootik.bk_network_invitations(
+ id uuid primary key, code uuid not null unique default gen_random_uuid(), app_id uuid not null,
+ issuer_org uuid not null, issuer_activity uuid not null, issuer_site uuid not null, issuer_actor uuid not null,
+ family text not null check(length(family) between 1 and 80),
+ created_at timestamptz not null default clock_timestamp(), expires_at timestamptz not null default (clock_timestamp()+interval '72 hours'),
+ state text not null default 'issued' check(state in ('issued','claimed','accepted','declined')),
+ claimant_org uuid, claimant_activity uuid, claimant_site uuid, claimant_actor uuid, claimed_at timestamptz,
+ decision_at timestamptz, decision_actor uuid, link_id uuid references bootik.bk_trade_links(id),
+ foreign key(issuer_activity,issuer_site,issuer_org,app_id) references bootik.bk_activity_locations(activity_id,location_id,organization_id,app_id),
+ foreign key(issuer_org,app_id,issuer_actor) references bootik.bk_members(organization_id,app_id,user_id),
+ foreign key(claimant_activity,claimant_site,claimant_org,app_id) references bootik.bk_activity_locations(activity_id,location_id,organization_id,app_id),
+ foreign key(claimant_org,app_id,claimant_actor) references bootik.bk_members(organization_id,app_id,user_id),
+ check((claimant_org is null and claimant_activity is null and claimant_site is null and claimant_actor is null and claimed_at is null) or
+ (claimant_org is not null and claimant_activity is not null and claimant_site is not null and claimant_actor is not null and claimed_at is not null and claimant_org<>issuer_org)),
+ check(state not in ('claimed','accepted') or claimed_at is not null),
+ check((state='accepted')=(link_id is not null)),
+ check((state in ('accepted','declined'))=(decision_at is not null and decision_actor is not null))
+);
+alter table bootik.bk_network_invitations enable row level security;
+alter table bootik.bk_network_invitations force row level security;
+revoke all on bootik.bk_network_invitations from public,anon,authenticated,service_role;
+create index bk_network_invite_issuer on bootik.bk_network_invitations(app_id,issuer_org,issuer_activity,created_at);
+create index bk_network_invite_claimant on bootik.bk_network_invitations(app_id,claimant_org,claimant_activity,created_at);
+create function bootik.bk_network_invitation(p_org uuid,p_app uuid,p_actor uuid,p_site uuid,p_activity uuid,p_data jsonb)
+returns jsonb language plpgsql security definer set search_path=pg_catalog,bootik as $bk_invite$
+declare u text; k text:=p_data->>'kind'; profile text; inv bootik.bk_network_invitations%rowtype; other_profile text; other_u text; rule_id uuid; link uuid; own_issuer boolean; own_claimant boolean; answer jsonb;
+begin
+ u:=bootik.bk_assert_business_scope(p_org,p_app,p_actor,p_site,p_activity,'partners');
+ if not exists(select 1 from bootik.bk_members where organization_id=p_org and app_id=p_app and user_id=p_actor and role='promoteur' and active) then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+ select profile_code into profile from bootik.bk_activities where id=p_activity and organization_id=p_org and app_id=p_app and status='active';
+ if k='list' then
+  with rows as (
+   select i.id,case when i.issuer_org=p_org then 'issued_by_me' else 'claimed_by_me' end as direction,
+    case when i.state in ('issued','claimed') and i.expires_at<=now() then 'expired' else i.state end as state,
+    case when i.issuer_org=p_org and i.state='issued' and i.expires_at>now() then i.code end as code,
+    i.family,i.expires_at,i.link_id,
+    case when i.issuer_org=p_org then c.display_name else b.display_name end as partner_name
+   from bootik.bk_network_invitations i
+   join bootik.bk_activities b on (b.id,b.organization_id,b.app_id)=(i.issuer_activity,i.issuer_org,i.app_id)
+   left join bootik.bk_activities c on (c.id,c.organization_id,c.app_id)=(i.claimant_activity,i.claimant_org,i.app_id)
+   where i.app_id=p_app and ((i.issuer_org=p_org and i.issuer_activity=p_activity) or (i.claimant_org=p_org and i.claimant_activity=p_activity))
+   order by i.created_at desc,i.id limit 101
+  ), shown as (select * from rows limit 100), families as (
+   select distinct product_family_code as family from bootik.bk_profile_compatibility_rules
+   where active and not requires_manual_qualification and ((u='retailer' and retailer_profile_code=profile) or (u='distributor' and distributor_profile_code=profile))
+  )
+  select jsonb_build_object('items',coalesce((select jsonb_agg(to_jsonb(shown)) from shown),'[]'::jsonb),'families',coalesce((select jsonb_agg(family order by family) from families),'[]'::jsonb),'truncated',(select count(*)>100 from rows)) into answer;
+  return answer;
+ elsif k='issue' then
+  if not exists(select 1 from bootik.bk_profile_compatibility_rules r where r.active and not r.requires_manual_qualification and r.product_family_code=p_data->>'family' and ((u='retailer' and r.retailer_profile_code=profile) or (u='distributor' and r.distributor_profile_code=profile))) then raise exception 'BOOTIK_INVITE_INVALID';end if;
+  perform pg_advisory_xact_lock(hashtextextended(p_activity::text||':network-invitation',0));
+  select * into inv from bootik.bk_network_invitations where id=(p_data->>'request_id')::uuid;
+  if found then
+   if (inv.app_id,inv.issuer_org,inv.issuer_activity,inv.issuer_actor,inv.family) is distinct from (p_app,p_org,p_activity,p_actor,p_data->>'family') then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+  else
+   if (select count(*) from bootik.bk_network_invitations where app_id=p_app and issuer_org=p_org and issuer_activity=p_activity and state in ('issued','claimed') and expires_at>now())>=20 then raise exception 'BOOTIK_INVITE_LIMIT';end if;
+   insert into bootik.bk_network_invitations(id,app_id,issuer_org,issuer_activity,issuer_site,issuer_actor,family)
+    values((p_data->>'request_id')::uuid,p_app,p_org,p_activity,p_site,p_actor,p_data->>'family') returning * into inv;
+  end if;
+  return jsonb_build_object('id',inv.id,'state',case when inv.expires_at<=now() and inv.state in ('issued','claimed') then 'expired' else inv.state end,'code',case when inv.state='issued' and inv.expires_at>now() then inv.code end,'expires_at',inv.expires_at);
+ elsif k='claim' then
+  select * into inv from bootik.bk_network_invitations where app_id=p_app and code=(p_data->>'code')::uuid for update;
+ else
+  select * into inv from bootik.bk_network_invitations where app_id=p_app and id=(p_data->>'invitation_id')::uuid for update;
+ end if;
+ if not found then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+ own_issuer:=inv.issuer_org=p_org and inv.issuer_activity=p_activity;
+ own_claimant:=coalesce(inv.claimant_org=p_org and inv.claimant_activity=p_activity,false);
+ if k='claim' then
+  if own_claimant and inv.state in ('claimed','accepted') then return jsonb_build_object('id',inv.id,'state',inv.state,'link_id',inv.link_id);end if;
+  if inv.issuer_org=p_org or inv.state<>'issued' or inv.expires_at<=now() then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+  other_u:=bootik.bk_assert_business_scope(inv.issuer_org,p_app,inv.issuer_actor,inv.issuer_site,inv.issuer_activity,'partners');
+  if not exists(select 1 from bootik.bk_members where organization_id=inv.issuer_org and app_id=p_app and user_id=inv.issuer_actor and role='promoteur' and active) then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+  select profile_code into other_profile from bootik.bk_activities where id=inv.issuer_activity and organization_id=inv.issuer_org and app_id=p_app;
+  if u=other_u or not exists(select 1 from bootik.bk_profile_compatibility_rules r where r.active and not r.requires_manual_qualification and r.product_family_code=inv.family and r.retailer_profile_code=case when u='retailer' then profile else other_profile end and r.distributor_profile_code=case when u='distributor' then profile else other_profile end) then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+  update bootik.bk_network_invitations set state='claimed',claimant_org=p_org,claimant_activity=p_activity,claimant_site=p_site,claimant_actor=p_actor,claimed_at=clock_timestamp() where id=inv.id returning * into inv;
+ elsif k='approve' then
+  if not own_issuer then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+  if inv.state='accepted' then return jsonb_build_object('id',inv.id,'state',inv.state,'link_id',inv.link_id);end if;
+  if inv.state<>'claimed' or inv.expires_at<=now() then raise exception 'BOOTIK_INVITE_INVALID';end if;
+  other_u:=bootik.bk_assert_business_scope(inv.claimant_org,p_app,inv.claimant_actor,inv.claimant_site,inv.claimant_activity,'partners');
+  if not exists(select 1 from bootik.bk_members where organization_id=inv.claimant_org and app_id=p_app and user_id=inv.claimant_actor and role='promoteur' and active) then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+  select profile_code into other_profile from bootik.bk_activities where id=inv.claimant_activity and organization_id=inv.claimant_org and app_id=p_app;
+  select r.id into rule_id from bootik.bk_profile_compatibility_rules r where r.active and not r.requires_manual_qualification and r.product_family_code=inv.family and r.retailer_profile_code=case when u='retailer' then profile else other_profile end and r.distributor_profile_code=case when u='distributor' then profile else other_profile end;
+  if u=other_u or rule_id is null then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+  insert into bootik.bk_trade_links(app_id,buyer_organization_id,buyer_activity_id,seller_organization_id,seller_activity_id,compatibility_rule_id,status,activated_at)
+   values(p_app,case when u='retailer' then p_org else inv.claimant_org end,case when u='retailer' then p_activity else inv.claimant_activity end,case when u='distributor' then p_org else inv.claimant_org end,case when u='distributor' then p_activity else inv.claimant_activity end,rule_id,'active',clock_timestamp())
+   on conflict(buyer_activity_id,seller_activity_id) do nothing returning id into link;
+  if link is null then raise exception 'BOOTIK_NETWORK_RELATION_EXISTS';end if;
+  update bootik.bk_network_invitations set state='accepted',decision_at=clock_timestamp(),decision_actor=p_actor,link_id=link where id=inv.id returning * into inv;
+ elsif k='decline' then
+  if not (own_issuer or own_claimant) then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+  if inv.state='declined' then return jsonb_build_object('id',inv.id,'state',inv.state);end if;
+  if inv.state not in ('issued','claimed') or inv.expires_at<=now() then raise exception 'BOOTIK_INVITE_INVALID';end if;
+  update bootik.bk_network_invitations set state='declined',decision_at=clock_timestamp(),decision_actor=p_actor where id=inv.id returning * into inv;
+ else raise exception 'BOOTIK_INVITE_INVALID';
+ end if;
+ return jsonb_build_object('id',inv.id,'state',inv.state,'link_id',inv.link_id);
+end $bk_invite$;
+revoke all on function bootik.bk_network_invitation(uuid,uuid,uuid,uuid,uuid,jsonb) from public,anon,authenticated,service_role;
+
 commit;

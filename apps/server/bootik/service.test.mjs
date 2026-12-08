@@ -805,6 +805,38 @@ test('real PostgreSQL scoped API: login, trial, catalog, sale, consent, revoke, 
  await one("update bootik.bk_trade_links set status='suspended' where id=$1",[netLink]);
  assert.equal((await netCall(netA,'network-links',{activity_id:netActivity})).body.result.items.length,0);
 
+ // D14: separate distributor, buyer invitation -> seller claim -> buyer validates.
+ const sellerOrg=randomUUID(),sellerUser=randomUUID(),sellerSite=randomUUID(),sellerAct=randomUUID(),sellerSalt=randomBytes(16).toString('hex'),sellerIdentifier='invite-'+sellerUser;
+ await one('insert into auth.users(id) values($1)',[sellerUser]);
+ await one('insert into bootik.bk_organizations(organization_id,app_id,display_name) values($1,$2,$3)',[sellerOrg,a,'Invite distributor']);
+ await one('insert into bootik.bk_locations(id,organization_id,app_id,display_name) values($1,$2,$3,$4)',[sellerSite,sellerOrg,a,'Seller site']);
+ await one('insert into bootik.bk_members values($1,$2,$3,$4,true)',[sellerOrg,a,sellerUser,'promoteur']);
+ await one('insert into bootik.bk_member_sites(organization_id,app_id,user_id,location_id) values($1,$2,$3,$4)',[sellerOrg,a,sellerUser,sellerSite]);
+ await one('insert into bootik.bk_credentials values($1,$2,$3,$4,$5,$6)',[sellerOrg,a,sellerUser,sellerIdentifier,sellerSalt,await verifier('invite-test-only',sellerSalt)]);
+ await one("insert into bootik.bk_activities(id,app_id,organization_id,universe_code,profile_code,display_name,status) values($1,$2,$3,'distributor','alimentaire_fmcg','Invite distributor','active')",[sellerAct,a,sellerOrg]);
+ await one('insert into bootik.bk_activity_locations(app_id,organization_id,activity_id,location_id) values($1,$2,$3,$4)',[a,sellerOrg,sellerAct,sellerSite]);
+ const sellerLogin=await handle('login',{app_id:'BOOTIK',installation_id:randomUUID(),platform:'test',identifier:sellerIdentifier,password:'invite-test-only'},null,'invite-seller');assert.equal(sellerLogin.status,200);
+ const sellerCall=(action,payload)=>handle('operation',{app_id:'BOOTIK',site_id:sellerSite,action,payload},sellerLogin.body.access_token);
+ assert.equal((await sellerCall('trial',{universe:'distributor',plan:'access'})).status,200);
+ const buyerInvite=p=>netCall(netA,'network-invitation',{activity_id:netActivity,...p}),sellerInvite=p=>sellerCall('network-invitation',{activity_id:sellerAct,...p});
+ const issued={kind:'issue',family:'dry_food',request_id:randomUUID()};
+ const invite=await buyerInvite(issued);assert.equal(invite.status,200);const invitation=invite.body.result;assert.equal(invitation.state,'issued');assert.equal((await buyerInvite(issued)).body.result.code,invitation.code);
+ assert.equal((await buyerInvite({kind:'claim',code:invitation.code})).status,403);
+ assert.equal((await buyerInvite({kind:'approve',invitation_id:invitation.id})).status,400);
+ assert.equal((await sellerInvite({kind:'claim',code:invitation.code})).body.result.state,'claimed');
+ assert.equal((await sellerInvite({kind:'claim',code:invitation.code})).body.result.state,'claimed');
+ assert.equal((await sellerInvite({kind:'approve',invitation_id:invitation.id})).status,403);
+ assert.equal((await sellerCall('network-links',{activity_id:sellerAct})).body.result.items.length,0);
+ const listing=await buyerInvite({kind:'list'});assert.equal(listing.body.result.items[0].partner_name,'Invite distributor');assert.equal(listing.body.result.items[0].code,null);
+ const accepted=await buyerInvite({kind:'approve',invitation_id:invitation.id});assert.equal(accepted.status,200);assert.equal(accepted.body.result.state,'accepted');
+ assert.equal((await buyerInvite({kind:'approve',invitation_id:invitation.id})).body.result.link_id,accepted.body.result.link_id);
+ assert.equal((await sellerCall('network-links',{activity_id:sellerAct})).body.result.items[0].id,accepted.body.result.link_id);
+ assert.equal((await netCall(netA,'network-links',{activity_id:netActivity})).body.result.items[0].id,accepted.body.result.link_id);
+ const expired=(await buyerInvite({...issued,request_id:randomUUID()})).body.result;await one("update bootik.bk_network_invitations set expires_at=now()-interval '1 second' where id=$1",[expired.id]);assert.equal((await sellerInvite({kind:'claim',code:expired.code})).status,403);
+ const declined=(await buyerInvite({...issued,request_id:randomUUID()})).body.result;assert.equal((await buyerInvite({kind:'decline',invitation_id:declined.id})).body.result.state,'declined');assert.equal((await sellerInvite({kind:'claim',code:declined.code})).status,403);
+ await assert.rejects(db.query('select * from bootik.bk_network_invitations'));
+
+
 
  }finally{await provisionDb.end();await securityDb.end();await refundDb.end();await paymentDb.end();await db.end();await admin.end()}
 });

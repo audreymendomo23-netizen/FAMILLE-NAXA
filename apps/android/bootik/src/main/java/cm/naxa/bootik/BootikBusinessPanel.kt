@@ -56,6 +56,7 @@ import java.util.UUID
  Text("Mon réseau de distribution",style=MaterialTheme.typography.titleMedium)
  Button(enabled=!busy,onClick={run{network=null;network=call("network-links")}}){Text("Actualiser les partenaires du réseau")}
  network?.let{n->val items=n.getJSONArray("items");Text("${items.length()} relation(s) active(s)");if(items.length()==0)Text("Aucun partenaire actif pour cette activité.");for(i in 0 until items.length()){val x=items.getJSONObject(i);Text(x.getString("partner_name")+" · "+x.getString("partner_profile")+" · "+x.getString("product_family_code"))};if(n.optBoolean("truncated"))Text("200 premières relations")}
+ if(session.role=="promoteur")BootikNetworkInvitations(api,session,site,activity)
  Text("Agenda CRM — clients et fournisseurs",style=MaterialTheme.typography.titleMedium)
  Button(enabled=!busy,onClick={run{val a=call("partners");val t=call("followup-list");partners=listOf("customers" to "customer","suppliers" to "supplier").flatMap{(k,kind)->val rows=a.getJSONArray(k);(0 until rows.length()).map{val x=rows.getJSONObject(it);Triple(kind,x.getString("id"),x.getString("display_name"))}};tasks=t}}){Text("Charger le suivi CRM")}
  partners.forEach{(kind,id,label)->Row{RadioButton(partner==(kind to id),{partner=kind to id},enabled=!busy);Text((if(kind=="customer")"Client : " else "Fournisseur : ")+label)}}

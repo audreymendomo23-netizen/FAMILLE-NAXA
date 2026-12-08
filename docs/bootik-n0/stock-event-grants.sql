@@ -71,3 +71,6 @@ grant select,insert on bootik.bk_cash_payment_references to bootik_runtime;
 
 -- Only the scoped function; no direct grant on trade links or compatibility rules.
 grant execute on function bootik.bk_network_links(uuid,uuid,uuid,uuid,uuid) to bootik_runtime;
+
+-- D14: restricted operation only, no table grants.
+grant execute on function bootik.bk_network_invitation(uuid,uuid,uuid,uuid,uuid,jsonb) to bootik_runtime;
