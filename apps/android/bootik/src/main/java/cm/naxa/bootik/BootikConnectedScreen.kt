@@ -47,7 +47,7 @@ import org.json.JSONObject
  var unlocked by remember{mutableStateOf<String?>(null)}
  var pin by remember{mutableStateOf("")};var confirmation by remember{mutableStateOf("")}
  var universe by remember{mutableStateOf("retailer")};var plan by remember{mutableStateOf("access")}
- var changing by remember{mutableStateOf(false)};var currentPw by remember{mutableStateOf("")};var newPw by remember{mutableStateOf("")};var confirmPw by remember{mutableStateOf("")}
+ var setupIdentifier by remember{mutableStateOf("")};var changing by remember{mutableStateOf(false)};var currentPw by remember{mutableStateOf("")};var newPw by remember{mutableStateOf("")};var confirmPw by remember{mutableStateOf("")}
  var biometricSignal by remember{mutableStateOf<CancellationSignal?>(null)}
  val memberKey=session?.let{it.organization+":"+it.member}
  DisposableEffect(context){
@@ -86,12 +86,12 @@ import org.json.JSONObject
  TextButton(enabled=!busy&&identifier.isNotBlank(),onClick={task{api.recovery(identifier);message="Demande transmise"}}){Text(tr("Mot de passe oublié","Forgot password?","A yejjitii finnde maa?"))}
  TextButton(enabled=!busy,onClick=onBack){Text("Brouillons locaux")}
  }else if(current.requirePasswordChange||changing){
- Text("Changer le mot de passe")
+ Text(if(current.requirePasswordChange)"Configurer mon accès" else "Changer le mot de passe")
  Text("8 à 64 caractères, sans composition imposée (72 octets maximum) ; les sessions seront révoquées.")
- OutlinedTextField(currentPw,{currentPw=it},label={Text("Mot de passe actuel")},visualTransformation=PasswordVisualTransformation(),enabled=!busy)
+ if(current.requirePasswordChange)OutlinedTextField(setupIdentifier,{setupIdentifier=it},label={Text("Nouvel identifiant (BK-NOM)")},enabled=!busy) else OutlinedTextField(currentPw,{currentPw=it},label={Text("Mot de passe actuel")},visualTransformation=PasswordVisualTransformation(),enabled=!busy)
  OutlinedTextField(newPw,{newPw=it},label={Text("Nouveau mot de passe")},visualTransformation=PasswordVisualTransformation(),enabled=!busy)
  OutlinedTextField(confirmPw,{confirmPw=it},label={Text("Confirmer le nouveau mot de passe")},visualTransformation=PasswordVisualTransformation(),enabled=!busy)
- Button(enabled=!busy&&currentPw.isNotBlank()&&validBootikPassword(newPw)&&newPw==confirmPw&&newPw!=currentPw,onClick={task{try{api.changePassword(current,currentPw,newPw);vault.clear();savedToken=null;session=null;unlocked=null;site="";changing=false;message="Mot de passe changé. Reconnectez-vous."}finally{currentPw="";newPw="";confirmPw=""}}}){Text("Confirmer le changement")}
+ Button(enabled=!busy&&validBootikPassword(newPw)&&newPw==confirmPw&&(if(current.requirePasswordChange)canonicalBootikSetupIdentifier(setupIdentifier)!=null else currentPw.isNotBlank()&&newPw!=currentPw),onClick={task{try{if(current.requirePasswordChange)api.completeSetup(current,setupIdentifier,newPw,confirmPw) else api.changePassword(current,currentPw,newPw);vault.clear();savedToken=null;session=null;unlocked=null;site="";changing=false;message="Mot de passe changé. Reconnectez-vous."}finally{currentPw="";newPw="";confirmPw=""}}}){Text("Confirmer le changement")}
  TextButton(enabled=!busy,onClick={changing=false;currentPw="";newPw="";confirmPw="";signOut(current)}){Text("Se déconnecter")}
  }else if(memberKey!=null && unlocked!=memberKey){
  val configured=pinManager.isConfigured(memberKey)

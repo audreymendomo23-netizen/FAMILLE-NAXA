@@ -148,3 +148,5 @@ test('C02 P1: Family V2 password policy matches server and Web; provisional sess
  const raw={...s,access_token:'x'.repeat(64),role:'staff',sites:[{id:'s',name:'Site'}],require_password_change:true,refresh_token:'y'.repeat(64)};
  assert.throws(()=>web.parseSession(raw),{message:'INVALID_SETUP_SESSION'});
 });
+
+test('C02 P2 native setup identifier matches Family namespace and rejects wrong prefix',async()=>{const w=await import('../../apps/web/bootik/src/session.mjs');const b=await import('../../apps/server/bootik/service.mjs');for(const [v,want] of [[' bk-mendomo2 ','BK-MENDOMO2'],['ＢＫ－ＮＯＭ','BK-NOM'],['LY-NOM',null],['BK-A',null],['BK-A--B',null],['BK-A B',null]]){assert.equal(w.canonicalSetupIdentifier(v),want);assert.equal(b.canonicalSetupIdentifier(v),want)}});

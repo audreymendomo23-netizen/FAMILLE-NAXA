@@ -122,3 +122,12 @@ create policy bk_runtime_legal on bootik.bk_legal_acceptances to bootik_runtime 
 grant select,insert on bootik.bk_onboarding,bootik.bk_legal_acceptances to bootik_runtime;
 grant update(tour_at) on bootik.bk_onboarding to bootik_runtime;
 grant execute on function bootik.bk_onboarding_step(uuid,uuid,uuid,text) to bootik_runtime;
+
+-- C02/P2: no direct client access; central provisioning can only check retired aliases.
+create policy bk_security_retired on bootik.bk_retired_identifiers to bootik_security_runtime using(true) with check(true);
+create policy bk_provision_retired on bootik.bk_retired_identifiers for select to bootik_provision_runtime using(true);
+grant select,insert on bootik.bk_retired_identifiers to bootik_security_runtime;
+grant select on bootik.bk_retired_identifiers to bootik_provision_runtime;
+grant execute on function bootik.bk_guard_identifier() to bootik_security_runtime,bootik_provision_runtime;
+grant update(identifier) on bootik.bk_credentials to bootik_security_runtime;
+grant execute on function bootik.bk_complete_setup(uuid,uuid,uuid,text,bigint,text,text,text) to bootik_security_runtime;

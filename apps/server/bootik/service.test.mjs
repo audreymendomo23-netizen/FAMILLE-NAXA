@@ -568,12 +568,21 @@ test('real PostgreSQL scoped API: login, trial, catalog, sale, consent, revoke, 
  assert.equal((await asStaff(tempSession.body.access_token,'catalog',{})).status,403);
  assert.equal((await handle('change-password',{app_id:'BOOTIK',current_password:'wrong',new_password:'nouveau8'},tempSession.body.access_token)).status,401);
  for(const invalid of ['short','        ','é'.repeat(37),'a'.repeat(65),temporary])assert.equal((await handle('change-password',{app_id:'BOOTIK',current_password:temporary,new_password:invalid},tempSession.body.access_token)).status,400);
- assert.equal((await handle('change-password',{app_id:'BOOTIK',current_password:temporary,new_password:'nouveau8'},tempSession.body.access_token)).status,204);
+ const setup={app_id:'BOOTIK',identifier:'BK-'+staffId.replaceAll('-',''),password:'nouveau8',confirmation:'nouveau8'};
+ assert.equal((await handle('change-password',{...setup,current_password:temporary},tempSession.body.access_token)).status,400);
+ assert.equal((await handle('change-password',{...setup,confirmation:'different'},tempSession.body.access_token)).status,400);
+ assert.equal((await handle('change-password',{...setup,identifier:'LY-WRONG'},tempSession.body.access_token)).status,400);
+ assert.equal((await handle('change-password',setup,tempSession.body.access_token)).status,204);
+ assert.equal((await handle('change-password',setup,tempSession.body.access_token)).status,401);
+ assert.equal((await handle('login',{app_id:'BOOTIK',installation_id:randomUUID(),platform:'test',identifier:staffIdentifier,password:'nouveau8'},null,'temp-test')).status,401);
+ assert.ok((await one('select identifier from bootik.bk_retired_identifiers where identifier=$1',[staffIdentifier])).identifier);
+ await assert.rejects(db.query('select * from bootik.bk_retired_identifiers'));
+
  assert.equal((await handle('change-password',{app_id:'BOOTIK',current_password:temporary,new_password:'autrepass'},tempSession.body.access_token)).status,401);
  assert.equal((await asStaff(tempSession.body.access_token,'catalog',{})).status,401);
- const changed=await handle('login',{app_id:'BOOTIK',installation_id:randomUUID(),platform:'test',identifier:staffIdentifier,password:'nouveau8'},null,'temp-test');assert.equal(changed.status,200);assert.equal(changed.body.require_password_change,false);assert.equal((await asStaff(changed.body.access_token,'catalog',{})).status,200);
+ const changed=await handle('login',{app_id:'BOOTIK',installation_id:randomUUID(),platform:'test',identifier:setup.identifier,password:'nouveau8'},null,'temp-test');assert.equal(changed.status,200);assert.equal(changed.body.require_password_change,false);assert.equal((await handle('change-password',setup,changed.body.access_token)).status,403);assert.equal((await asStaff(changed.body.access_token,'catalog',{})).status,200);
  const disable={kind:'member-disable',request_id:randomUUID(),member_id:staffId,reason:'Fin affectation'};
- assert.equal((await call('admin-action',disable)).status,200);assert.equal((await handle('login',{app_id:'BOOTIK',installation_id:randomUUID(),platform:'test',identifier:staffIdentifier,password:'nouveau8'},null,'temp-test')).status,401);
+ assert.equal((await call('admin-action',disable)).status,200);assert.equal((await handle('login',{app_id:'BOOTIK',installation_id:randomUUID(),platform:'test',identifier:setup.identifier,password:'nouveau8'},null,'temp-test')).status,401);
  assert.ok((await call('security-audit',{})).body.result.events.some(x=>x.action==='member-role'));
  assert.equal(Number((await one("select count(*) from bootik.bk_security_audit where organization_id=$1 and action='member-role'",[o])).count),1);
  await assert.rejects(db.query('delete from bootik.bk_security_audit where organization_id=$1',[o]));await assert.rejects(securityDb.query('delete from bootik.bk_security_audit where organization_id=$1',[o]));await assert.rejects(db.query('update bootik.bk_members set role=$1 where organization_id=$2',['promoteur',o]));await assert.rejects(db.query('select bootik.bk_admin_action($1,$2,$3,$4,$5,$6::jsonb)',[o,a,u,s,randomUUID(),'{}']));await assert.rejects(securityDb.query('select * from bootik.bk_credentials'));
@@ -853,10 +862,10 @@ test('real PostgreSQL scoped API: login, trial, catalog, sale, consent, revoke, 
  const finance=await netCall(netA,'finance-state',{activity_id:netActivity,sites:[netA,netB],days:30});assert.equal(finance.status,200);
  assert.equal(BigInt(ledgerA.debit_fcfa)+BigInt(ledgerB.debit_fcfa),BigInt(finance.body.result.total_debit_fcfa));
  assert.equal(BigInt(ledgerA.credit_fcfa)+BigInt(ledgerB.credit_fcfa),BigInt(finance.body.result.total_credit_fcfa));
- await one('delete from bootik.bk_member_sites where organization_id=$1 and app_id=$2 and user_id=$3 and location_id=$4',[netOrg,a,netOwner,netB]);
+ await one("update bootik.bk_member_sites set valid_until=now()-interval '1 second' where organization_id=$1 and app_id=$2 and user_id=$3 and location_id=$4",[netOrg,a,netOwner,netB]);
  assert.equal((await netCall(netB,'site-summary',{universe:'retailer',days:30})).status,403);
  assert.equal((await netCall(netA,'finance-state',{activity_id:netActivity,sites:[netA,netB],days:30})).status,403);
- await one('insert into bootik.bk_member_sites(organization_id,app_id,user_id,location_id) values($1,$2,$3,$4)',[netOrg,a,netOwner,netB]);
+ await one('update bootik.bk_member_sites set valid_until=null where organization_id=$1 and app_id=$2 and user_id=$3 and location_id=$4',[netOrg,a,netOwner,netB]);
  await one('delete from bootik.bk_paid_periods where id=$1',[netPremium]);
  assert.equal((await netCall(netA,'site-summary',{universe:'retailer',days:7})).body.result.consolidation,null);
 

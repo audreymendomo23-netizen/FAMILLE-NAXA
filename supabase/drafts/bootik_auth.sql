@@ -55,7 +55,7 @@ begin
  update bootik.bk_sessions set revoked_at=coalesce(revoked_at,clock_timestamp()) where organization_id=p_org and app_id=p_app and user_id=p_user and installation_id=p_install and revoked_at is null;
  select coalesce((select max_member_sessions from bootik.bk_security_settings where organization_id=p_org and app_id=p_app),2) into lim;
  if (select count(*) from bootik.bk_sessions s where s.organization_id=p_org and s.app_id=p_app and s.user_id=p_user and s.revoked_at is null and (s.expires_at>now() or s.refresh_expires_at>now()))>=lim then raise exception 'BOOTIK_DEVICE_LIMIT';end if;
- insert into bootik.bk_sessions as s(token_hash,organization_id,app_id,user_id,expires_at,refresh_hash,refresh_expires_at,installation_id,platform) values(p_hash,p_org,p_app,p_user,now()+interval '15 minutes',p_refresh,case when p_refresh is null then null else now()+interval '30 days' end,p_install,p_platform) returning s.expires_at,s.device_session_id into v_exp,v_id;
+ insert into bootik.bk_sessions as s(token_hash,organization_id,app_id,user_id,expires_at,refresh_hash,refresh_expires_at,installation_id,platform) values(p_hash,p_org,p_app,p_user,now()+case when exists(select 1 from bootik.bk_password_controls where organization_id=p_org and app_id=p_app and user_id=p_user and requires_change) then interval '5 minutes' else interval '15 minutes' end,p_refresh,case when p_refresh is null then null else now()+interval '30 days' end,p_install,p_platform) returning s.expires_at,s.device_session_id into v_exp,v_id;
  insert into bootik.bk_security_audit(organization_id,app_id,actor,action,target) values(p_org,p_app,p_user,'session-open',v_id);
  return query select v_exp,v_id;
 end $$;
@@ -429,5 +429,44 @@ begin
  else raise exception 'BOOTIK_INVALID_STEP';end if;
 end $$;
 revoke all on function bootik.bk_onboarding_step(uuid,uuid,uuid,text) from public,anon,authenticated;
+
+-- C02/P2: aliases are globally unique inside the native BOOTIK credential store.
+-- Preserve historical aliases and prevent reuse even by a subsequent central provision.
+create unique index bk_credentials_identifier_ci on bootik.bk_credentials(lower(identifier));
+create table bootik.bk_retired_identifiers(
+ identifier text primary key check(identifier=lower(identifier)),retired_at timestamptz not null default clock_timestamp()
+);
+alter table bootik.bk_retired_identifiers enable row level security;
+alter table bootik.bk_retired_identifiers force row level security;
+revoke all on bootik.bk_retired_identifiers from public,anon,authenticated;
+create function bootik.bk_guard_identifier() returns trigger language plpgsql security invoker set search_path=pg_catalog,bootik as $
+begin
+ if TG_OP='UPDATE' then
+  if lower(new.identifier)=lower(old.identifier) then return new;end if;
+ end if;
+ perform pg_advisory_xact_lock(hashtextextended('bootik:identifier-registry:v2',0));
+ if exists(select 1 from bootik.bk_retired_identifiers where identifier=lower(new.identifier)) then raise exception 'BOOTIK_IDENTIFIER_RESERVED' using errcode='23505';end if;
+ if TG_OP='UPDATE' then
+  insert into bootik.bk_retired_identifiers(identifier) values(lower(old.identifier)) on conflict do nothing;
+ end if;
+ return new;
+end $;
+revoke all on function bootik.bk_guard_identifier() from public,anon,authenticated;
+create trigger bk_guard_identifier before insert or update of identifier on bootik.bk_credentials for each row execute function bootik.bk_guard_identifier();
+create function bootik.bk_complete_setup(p_org uuid,p_app uuid,p_actor uuid,p_token_hash text,p_version bigint,p_identifier text,p_salt text,p_hash text)
+returns boolean language plpgsql security invoker set search_path=pg_catalog,bootik as $
+begin
+ if p_identifier is null or p_identifier<>lower(p_identifier) or p_identifier !~ '^bk-[a-z0-9]+(-[a-z0-9]+)*
+ or length(p_identifier) not between 5 and 49 then raise exception 'BOOTIK_IDENTIFIER_INVALID';end if;
+ perform pg_advisory_xact_lock(hashtextextended(p_org::text||':session:'||p_actor::text,0));
+ if not exists(select 1 from bootik.bk_password_controls where organization_id=p_org and app_id=p_app and user_id=p_actor and version=p_version and requires_change) then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+ -- The authenticated restricted session, password version and revocation are checked by the native rotation.
+ if not bootik.bk_change_password(p_org,p_app,p_actor,p_token_hash,p_version,p_salt,p_hash) then return false;end if;
+ update bootik.bk_credentials set identifier=p_identifier where organization_id=p_org and app_id=p_app and user_id=p_actor;
+ if not found then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+ insert into bootik.bk_security_audit(organization_id,app_id,actor,action,target,details) values(p_org,p_app,p_actor,'identity-setup-v2',p_actor,jsonb_build_object('sessions_revoked',true));
+ return true;
+end $;
+revoke all on function bootik.bk_complete_setup(uuid,uuid,uuid,text,bigint,text,text,text) from public,anon,authenticated;
 
 commit;

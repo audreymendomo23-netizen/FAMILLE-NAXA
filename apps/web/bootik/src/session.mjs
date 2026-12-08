@@ -1,3 +1,4 @@
+export function canonicalSetupIdentifier(value){if(typeof value!=='string')return null;const v=value.trim().normalize('NFKC').toUpperCase();return /^BK-[A-Z0-9]+(?:-[A-Z0-9]+)*$/.test(v)&&v.length>=5&&v.length<=49?v:null}
 export const validPersonalPasswordV2=value=>typeof value==='string'&&Array.from(value).length>=8&&Array.from(value).length<=64&&new TextEncoder().encode(value).length<=72&&/\S/u.test(value);
 const professionalFunctions=new Set(["director","site_manager","stock_manager","buyer","cashier","accountant","auditor","delivery","territory_manager","sales","picker","collection","crm"]);
 export function verifiedFunction(j){return j?.role!=='promoteur'&&professionalFunctions.has(j?.function_code)?j.function_code:null}
@@ -31,5 +32,5 @@ export async function authorizedRequest(base,action,body,token,fetcher=fetch){
  const url=new URL(base.replace(/\/$/,"")+"/"+action);if(url.username||url.password)throw Error("INVALID_API");
  const headers={"Content-Type":"application/json",...(token?{"Authorization":"Bearer "+token}:{})};
  const res=await fetcher(url,{method:"POST",headers,body:JSON.stringify({...body,app_id:"BOOTIK"}),cache:"no-store",redirect:"error"});
- if(!res.ok)throw Error("REQUEST_REJECTED");return res.status===204?{}:res.json();
+ if(res.status===409&&action==='change-password')throw Error('Identifiant indisponible');if(!res.ok)throw Error("REQUEST_REJECTED");return res.status===204?{}:res.json();
 }

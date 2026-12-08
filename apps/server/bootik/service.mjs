@@ -8,6 +8,7 @@ const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const validId=x=>typeof x==='string'&&uuid.test(x);
 // Same personal-password rule as the Family Identity V2 candidate (3632bdbafc); legacy setup transport is unchanged.
 export const validPersonalPasswordV2=value=>typeof value==='string'&&Array.from(value).length>=8&&Array.from(value).length<=64&&new TextEncoder().encode(value).length<=72&&/\S/u.test(value);
+export function canonicalSetupIdentifier(value){if(typeof value!=='string')return null;const v=value.trim().normalize('NFKC').toUpperCase();return /^BK-[A-Z0-9]+(?:-[A-Z0-9]+)*$/.test(v)&&v.length>=5&&v.length<=49?v:null}
 const allowed=new Set(['retailer','distributor']);
 const plans=new Set(['access','premium']);
 const kinds=new Set(['ticket','camera','alert','audio','video','screen']);
@@ -127,6 +128,14 @@ export function createBootikService(db,{now=Date.now,securityDb=null,provisionDb
   }
   const s=await identity(token);if(!s)return reject(401);
   if(route==='change-password'){
+   if(Object.hasOwn(body,'identifier')||Object.hasOwn(body,'confirmation')||Object.hasOwn(body,'password')){
+    if(!securityDb)return reject(503);if(!s.requires_change)return reject(403);
+    if(Object.keys(body).sort().join(',')!=='app_id,confirmation,identifier,password')return reject();
+    const identifier=canonicalSetupIdentifier(body.identifier);if(!identifier||!validPersonalPasswordV2(body.password)||body.password!==body.confirmation)return reject();
+    const row=await first('select c.salt_hex,c.verifier_hex,pc.version from bootik.bk_credentials c join bootik.bk_password_controls pc using(organization_id,app_id,user_id) where c.organization_id=$1 and c.app_id=$2 and c.user_id=$3 and pc.requires_change',[s.organization_id,s.app_id,s.user_id]);if(!row)return reject(403);
+    if(timingSafeEqual(Buffer.from(await verifier(body.password,row.salt_hex),'hex'),Buffer.from(row.verifier_hex,'hex')))return reject();
+    const salt=randomBytes(16).toString('hex');try{const result=await securityDb.query('select bootik.bk_complete_setup($1,$2,$3,$4,$5,$6,$7,$8) as changed',[s.organization_id,s.app_id,s.user_id,digest(token),row.version,identifier.toLowerCase(),salt,await verifier(body.password,salt)]);return result.rows[0]?.changed?{status:204,body:{}}:reject();}catch(e){if(e?.code==='23505')return {status:409,body:{error:'IDENTIFIER_UNAVAILABLE'}};throw e}
+   }
    if(!securityDb)return reject(503);if(typeof body.current_password!=='string'||body.current_password.length<1||body.current_password.length>256||!validPersonalPasswordV2(body.new_password)||body.new_password===body.current_password)return reject();
    const row=await first('select c.salt_hex,c.verifier_hex,coalesce(pc.version,0) as version from bootik.bk_credentials c left join bootik.bk_password_controls pc using(organization_id,app_id,user_id) where c.organization_id=$1 and c.app_id=$2 and c.user_id=$3',[s.organization_id,s.app_id,s.user_id]);if(!row||!timingSafeEqual(Buffer.from(await verifier(body.current_password,row.salt_hex),'hex'),Buffer.from(row.verifier_hex,'hex')))return reject(401);
    const salt=randomBytes(16).toString('hex');const result=await securityDb.query('select bootik.bk_change_password($1,$2,$3,$4,$5,$6,$7) as changed',[s.organization_id,s.app_id,s.user_id,digest(token),row.version,salt,await verifier(body.new_password,salt)]);if(!result.rows[0]?.changed)return reject();return {status:204,body:{}};

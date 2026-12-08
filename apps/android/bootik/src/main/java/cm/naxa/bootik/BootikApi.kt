@@ -13,6 +13,7 @@ data class BootikSession(val token:String,val member:String,val organization:Str
  fun permitsOffline(site:String,now:Long=System.currentTimeMillis())=!requirePasswordChange&&lease(now,true)&&sites.any{it.id==site}
 }
 fun validBootikPassword(value:String):Boolean = value.codePointCount(0,value.length) in 8..64 && value.toByteArray(Charsets.UTF_8).size<=72 && value.any{!it.toString().matches(Regex("[\\u0009-\\u000D\\u0020\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"))}
+fun canonicalBootikSetupIdentifier(value:String):String? {val v=java.text.Normalizer.normalize(value.trim(),java.text.Normalizer.Form.NFKC).uppercase(java.util.Locale.ROOT);return v.takeIf{it.length in 5..49&&it.matches(Regex("BK-[A-Z0-9]+(?:-[A-Z0-9]+)*"))}}
 object BootikAccess {
  fun valid(app:String,member:String,org:String,role:String,sites:List<String>,expiry:Long,now:Long)=
  app=="BOOTIK" && member.isNotBlank() && org.isNotBlank() && role in setOf("promoteur","manager","staff") && sites.isNotEmpty() && sites.all{it.isNotBlank()} && sites.distinct().size==sites.size && expiry>now
@@ -29,6 +30,7 @@ class BootikApi(private val endpoint:String,private val installationId:String=ja
    token?.let{conn.setRequestProperty("Authorization","Bearer "+it)}
    body.put("app_id","BOOTIK")
    conn.outputStream.use{it.write(body.toString().toByteArray(Charsets.UTF_8))}
+   if(action=="change-password"&&conn.responseCode==409)error("Identifiant indisponible")
    check(conn.responseCode in 200..299){"Requête refusée"}
    if(conn.responseCode==204) JSONObject() else JSONObject(conn.inputStream.bufferedReader().use{it.readText()})
   } finally {conn.disconnect()}
@@ -49,6 +51,7 @@ class BootikApi(private val endpoint:String,private val installationId:String=ja
  suspend fun onboarding(session:BootikSession)=request("onboarding-state",JSONObject(),session.token)
  suspend fun onboardingStep(session:BootikSession,payload:JSONObject)=request("onboarding-step",payload,session.token)
  suspend fun changePassword(session:BootikSession,current:String,next:String){require(validBootikPassword(next)&&current.isNotBlank()&&current!=next);request("change-password",JSONObject().put("current_password",current).put("new_password",next),session.token)}
+ suspend fun completeSetup(session:BootikSession,identifier:String,password:String,confirmation:String){require(session.requirePasswordChange&&canonicalBootikSetupIdentifier(identifier)!=null&&validBootikPassword(password)&&password==confirmation);request("change-password",JSONObject().put("identifier",identifier).put("password",password).put("confirmation",confirmation),session.token)}
  suspend fun recovery(identifier:String){require(identifier.isNotBlank());request("recovery",JSONObject().put("identifier",identifier.trim()))}
  suspend fun logout(session:BootikSession){request("logout",JSONObject().put("refresh_token",session.refreshToken),session.token)}
  suspend fun forget(token:String){request("logout",JSONObject().put("refresh_token",token))}
