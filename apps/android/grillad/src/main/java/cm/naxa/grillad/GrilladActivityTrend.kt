@@ -20,7 +20,7 @@ internal fun grilladActivitySeries(daily:List<JSONObject>):List<Pair<String,Doub
 
 @Composable internal fun GrilladActivityTrend(daily:List<JSONObject>,tr:(String)->String){
  val points=grilladActivitySeries(daily)
- OutlinedCard(Modifier.fillMaxWidth()){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
+ OutlinedCard(Modifier.fillMaxWidth().grilladScrollReveal()){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
   GrilladSectionTitle(tr("Évolution du chiffre d’affaires"),compact=true)
   Text(tr("Services clôturés"),style=MaterialTheme.typography.bodySmall)
   if(points.isEmpty()){Text(tr("Aucune synthèse de service disponible."));return@Column}

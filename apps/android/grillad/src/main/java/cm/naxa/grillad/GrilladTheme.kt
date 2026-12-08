@@ -43,7 +43,7 @@ import androidx.compose.ui.unit.dp
  val c=MaterialTheme.colorScheme
  val dark=c.surface.luminance()<0.5f
  val progressColor=if(dark)Color(0xFFFF9A36)else Color(0xFFC2410C)
- OutlinedCard(Modifier.fillMaxWidth(),colors=CardDefaults.outlinedCardColors(containerColor=c.surface,contentColor=c.onSurface),border=BorderStroke(1.dp,c.outlineVariant),shape=RoundedCornerShape(24.dp)){
+ OutlinedCard(Modifier.fillMaxWidth().grilladScrollReveal(),colors=CardDefaults.outlinedCardColors(containerColor=c.surface,contentColor=c.onSurface),border=BorderStroke(1.dp,c.outlineVariant),shape=RoundedCornerShape(24.dp)){
   Box(Modifier.fillMaxWidth().height(5.dp).background(Brush.horizontalGradient(listOf(Color(0xFFFF6A00),Color(0xFFFFCC36)))))
   Column(Modifier.fillMaxWidth().padding(20.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
    Text(tr("Chiffre d’affaires"),style=MaterialTheme.typography.labelLarge)
@@ -53,7 +53,7 @@ import androidx.compose.ui.unit.dp
   }
  }
 }
-@Composable internal fun GrilladMetric(label:String,value:String,modifier:Modifier=Modifier){OutlinedCard(modifier,colors=CardDefaults.outlinedCardColors(containerColor=MaterialTheme.colorScheme.surface),border=BorderStroke(1.dp,MaterialTheme.colorScheme.outlineVariant)){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){Text(label,style=MaterialTheme.typography.labelMedium);Text(value,style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.SemiBold)}}}
+@Composable internal fun GrilladMetric(label:String,value:String,modifier:Modifier=Modifier){OutlinedCard(modifier.grilladScrollReveal(),colors=CardDefaults.outlinedCardColors(containerColor=MaterialTheme.colorScheme.surface),border=BorderStroke(1.dp,MaterialTheme.colorScheme.outlineVariant)){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){Text(label,style=MaterialTheme.typography.labelMedium);Text(value,style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.SemiBold)}}}
 
 @Composable internal fun GrilladAuthHero(subtitle:String,photoDescription:String="Grillade sur braises"){
  val c=MaterialTheme.colorScheme
@@ -61,18 +61,13 @@ import androidx.compose.ui.unit.dp
   Column(Modifier.padding(24.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
    GrilladBrandMark(light=c.surface.luminance()<0.5f)
    Text(subtitle,style=MaterialTheme.typography.titleMedium)
-   Box(Modifier.fillMaxWidth().aspectRatio(4f/3f).clip(RoundedCornerShape(14.dp))){
-    Image(painter=painterResource(R.drawable.grillad_auth_braise),contentDescription=photoDescription,modifier=Modifier.matchParentSize(),contentScale=ContentScale.Fit)
-    val context=LocalContext.current
-    val motion=android.provider.Settings.Global.getFloat(context.contentResolver,android.provider.Settings.Global.ANIMATOR_DURATION_SCALE,1f)>0f
-    if(motion&&LocalWindowInfo.current.isWindowFocused)GrilladAuthSteam(Modifier.matchParentSize())
-   }
+   GrilladAuthPhoto(photoDescription)
   }
  }
 }
 
 // Three low-opacity wisps drawn independently of the original bitmap.
-@Composable private fun GrilladAuthSteam(modifier:Modifier){
+@Composable internal fun GrilladAuthSteam(modifier:Modifier){
  val transition=rememberInfiniteTransition(label="atelier-steam")
  val phase by transition.animateFloat(initialValue=0f,targetValue=1f,animationSpec=infiniteRepeatable(animation=tween(5800,easing=LinearEasing)),label="steam-phase")
  Canvas(modifier){
