@@ -1082,9 +1082,22 @@ test('real PostgreSQL scoped API: login, trial, catalog, sale, consent, revoke, 
  assert.equal((await buyerTrade(d18('ship-return',{return_id}))).body.result.state,'return_shipped');
  assert.equal((await sellerTrade(d18('receive-return',{return_id}))).body.result.state,'return_received');
  assert.equal(Number((await one('select quantity_damaged from bootik.bk_inventory_balances where id=$1',[sellerBalance])).quantity_damaged),1);
+ const dueView=(await buyerTrade({kind:'list'})).body.result.orders.find(x=>x.id===order4);
+ assert.equal(Number(dueView.outstanding_fcfa),100);assert.equal(Number(dueView.overpayment_fcfa),0);
  assert.equal((await sellerTrade(d18('record-settlement',{amount_fcfa:'101',method:'cash',reference:'D18 receipt'}))).status,400);
  const payment=d18('record-settlement',{amount_fcfa:'100',method:'cash',reference:'D18 receipt'});assert.equal((await sellerTrade(payment)).body.result.state,'settlement_recorded');assert.equal((await sellerTrade(payment)).body.result.state,'settlement_recorded');
  const view=(await buyerTrade({kind:'list'})).body.result.orders.find(x=>x.id===order4);assert.equal(Number(view.net_amount_fcfa),100);assert.equal(Number(view.declared_paid_fcfa),100);assert.equal(view.batch_id,cart.request_id);
+ assert.equal(Number(view.outstanding_fcfa),0);assert.equal(Number(view.overpayment_fcfa),0);
+ const secondReturn=d18('request-return',{quantity:'1',note:'Retour après règlement'});assert.equal((await buyerTrade(secondReturn)).body.result.state,'return_requested');
+ const secondReturnId=secondReturn.request_id;
+ assert.equal((await sellerTrade(d18('approve-return',{return_id:secondReturnId}))).body.result.state,'return_approved');
+ assert.equal((await buyerTrade(d18('ship-return',{return_id:secondReturnId}))).body.result.state,'return_shipped');
+ assert.equal((await sellerTrade(d18('receive-return',{return_id:secondReturnId}))).body.result.state,'return_received');
+ const overpaid=(await buyerTrade({kind:'list'})).body.result.orders.find(x=>x.id===order4);
+ assert.equal(Number(overpaid.net_amount_fcfa),0);assert.equal(Number(overpaid.declared_paid_fcfa),100);
+ assert.equal(Number(overpaid.outstanding_fcfa),0);assert.equal(Number(overpaid.overpayment_fcfa),100);
+ assert.equal(Number((await one('select count(*) from bootik.bk_trade_settlements where order_id=$1',[order4])).count),1);
+
  await assert.rejects(db.query('select * from bootik.bk_trade_returns'));await assert.rejects(db.query('select * from bootik.bk_trade_settlements'));
  }
  }
