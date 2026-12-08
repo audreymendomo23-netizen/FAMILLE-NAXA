@@ -7,13 +7,16 @@
     "aliases": [
       "Poisson braisé"
     ],
-    "path": "/grillad-menu/fish-b66fadfa39c1407f.webp",
+    "path": "/grillad-menu/fish-eaf33cf901c2b8aa.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Poisson_plantain_miondo.JPG",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
-    "sha256": "b66fadfa39c1407fac7268916c53d502d7834ec27f5741e1177574a8a7bc216e",
-    "bytes": 83548,
-    "resource": "grillad_menu_fish"
+    "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP; automatic background removal / détourage automatique",
+    "sha256": "eaf33cf901c2b8aa127d567dd27696532f65f80202d6ff5d8fa20da5d80e9c57",
+    "bytes": 139688,
+    "resource": "grillad_menu_fish",
+    "original_sha256": "b66fadfa39c1407fac7268916c53d502d7834ec27f5741e1177574a8a7bc216e",
+    "original_path": "/grillad-menu/fish-b66fadfa39c1407f.webp",
+    "cutout": true
   },
   {
     "id": "soya",
@@ -24,13 +27,16 @@
       "Soya",
       "Brochettes de bœuf"
     ],
-    "path": "/grillad-menu/soya-a4c50ce6e9777485.webp",
+    "path": "/grillad-menu/soya-7463fff0374a8e55.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Flame-kissed_soya_skewers%2C_golden_dodo.jpg",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
-    "sha256": "a4c50ce6e977748591921a674b52c00a86eb70d25b40b667fbe2b9e39042f52d",
-    "bytes": 69310,
-    "resource": "grillad_menu_soya"
+    "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP; automatic background removal / détourage automatique",
+    "sha256": "7463fff0374a8e55a9a8b54149593b9febcf3b01cedc6d9cf620e1b324c66d3e",
+    "bytes": 171686,
+    "resource": "grillad_menu_soya",
+    "original_sha256": "a4c50ce6e977748591921a674b52c00a86eb70d25b40b667fbe2b9e39042f52d",
+    "original_path": "/grillad-menu/soya-a4c50ce6e9777485.webp",
+    "cutout": true
   },
   {
     "id": "chicken",
@@ -40,13 +46,16 @@
     "aliases": [
       "Poulet braisé"
     ],
-    "path": "/grillad-menu/chicken-8c9b8586d67d6101.webp",
+    "path": "/grillad-menu/chicken-f89d31a86eb74c59.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Poulet_brais%C3%A9%2C_frites_et_bi%C3%A8res..JPG",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
-    "sha256": "8c9b8586d67d61019ca7dcbef37cebd636e8e48f7a5ff79db1d57538cab0edfb",
-    "bytes": 66638,
-    "resource": "grillad_menu_chicken"
+    "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP; automatic background removal / détourage automatique",
+    "sha256": "f89d31a86eb74c59a31cea4fcb5b89288c8a18b414af104d7798d1fa55399d0a",
+    "bytes": 122782,
+    "resource": "grillad_menu_chicken",
+    "original_sha256": "8c9b8586d67d61019ca7dcbef37cebd636e8e48f7a5ff79db1d57538cab0edfb",
+    "original_path": "/grillad-menu/chicken-8c9b8586d67d6101.webp",
+    "cutout": true
   },
   {
     "id": "grilled-pork",
@@ -88,13 +97,16 @@
     "aliases": [
       "Travers de porc"
     ],
-    "path": "/grillad-menu/pork-ribs-1d822140470c09a8.webp",
+    "path": "/grillad-menu/pork-ribs-87550c3b59699747.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Balinese_Roasted_Pork_Ribs_-_Iga_Babi_Panggang_Bali.JPG",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
-    "sha256": "1d822140470c09a8563a2329115edb6597510e8a9c6399e475fe399ec393a51f",
-    "bytes": 188048,
-    "resource": "grillad_menu_pork_ribs"
+    "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP; automatic background removal / détourage automatique",
+    "sha256": "87550c3b59699747a0c93fcaecb578384039840d2aeee232eb7aed7ead97876f",
+    "bytes": 158208,
+    "resource": "grillad_menu_pork_ribs",
+    "original_sha256": "1d822140470c09a8563a2329115edb6597510e8a9c6399e475fe399ec393a51f",
+    "original_path": "/grillad-menu/pork-ribs-1d822140470c09a8.webp",
+    "cutout": true
   },
   {
     "id": "omelette",
