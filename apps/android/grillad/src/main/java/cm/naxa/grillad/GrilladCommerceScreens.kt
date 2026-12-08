@@ -1,0 +1,109 @@
+package cm.naxa.grillad
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.dp
+import org.json.JSONObject
+import java.text.Normalizer
+import java.util.Locale
+
+internal fun grilladSearchKey(value:String):String=Normalizer.normalize(value.trim(),Normalizer.Form.NFD)
+ .replace(Regex("\\p{M}+"),"").lowercase(Locale.ROOT)
+internal fun grilladMatchesItem(name:String,family:String,query:String,filter:String?):Boolean=
+ (filter==null||family==filter)&&grilladSearchKey(name+" "+family).contains(grilladSearchKey(query))
+internal fun grilladItemColumns(width:Float,fontScale:Float):Int=when{
+ fontScale>1.2f->1
+ width>=800f->3
+ width>=480f->2
+ else->1
+}
+
+@Composable internal fun GrilladHomePhoto(tr:(String)->String){
+ val c=MaterialTheme.colorScheme
+ OutlinedCard(Modifier.fillMaxWidth().grilladScrollReveal(),border=BorderStroke(1.dp,c.outlineVariant),colors=CardDefaults.outlinedCardColors(containerColor=c.surface)){
+  Image(painterResource(R.drawable.grillad_atelier_service),contentDescription=null,modifier=Modifier.fillMaxWidth().aspectRatio(2.8f),contentScale=ContentScale.Crop)
+  Column(Modifier.padding(14.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
+   Text(tr("Votre activité, en un coup d’œil"),style=MaterialTheme.typography.titleLarge)
+   Text(tr("Vendez, préparez et suivez votre service."),style=MaterialTheme.typography.bodyMedium,color=c.onSurfaceVariant)
+  }
+ }
+}
+@Composable internal fun GrilladQuickActions(manager:Boolean,enabled:Boolean,tr:(String)->String,onNavigate:(String)->Unit){
+ val actions=if(manager)listOf("Préparations","Catalogue","Caisse","Rapports")else listOf("Préparations","Équipe")
+ GrilladSectionTitle(tr("Accès rapides"),compact=true)
+ BoxWithConstraints(Modifier.fillMaxWidth()){
+  val columns=if(maxWidth>=340.dp&&LocalDensity.current.fontScale<=1.2f)2 else 1
+  Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
+   actions.chunked(columns).forEach{group->Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
+    group.forEach{dest->OutlinedButton({onNavigate(dest)},enabled=enabled,modifier=Modifier.weight(1f).heightIn(min=56.dp),shape=MaterialTheme.shapes.large){GrilladBetaTabIcon(dest);Spacer(Modifier.width(6.dp));Text(tr(dest),Modifier.weight(1f))}}
+    repeat(columns-group.size){Spacer(Modifier.weight(1f))}
+   }}
+  }
+ }
+}
+@Composable internal fun GrilladItemPicker(items:List<JSONObject>,selected:String,enabled:Boolean,tr:(String)->String,onSelect:(String)->Unit){
+ var query by remember{mutableStateOf("")}
+ var filter by remember{mutableStateOf<String?>(null)}
+ val shown=items.filter{grilladMatchesItem(it.optString("name"),it.optString("family"),query,filter)}
+ val chosen=items.firstOrNull{it.optString("id")==selected}
+ Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(8.dp)){
+  GrilladSectionTitle(tr("Choisir un article"),compact=true)
+  OutlinedTextField(query,{query=it},modifier=Modifier.fillMaxWidth().testTag("grillad.commerce.search"),singleLine=true,label={Text(tr("Rechercher un article"))},trailingIcon={if(query.isNotEmpty())TextButton({query=""}){Text(tr("Effacer"))}})
+  Row(Modifier.horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(6.dp)){
+   FilterChip(filter==null,{filter=null},label={Text(tr("Tous"))})
+   families.forEach{f->FilterChip(filter==f,{filter=f},label={Text(tr(f))})}
+  }
+  if(chosen!=null)GrilladInfoCard(tr("Article sélectionné"),chosen.optString("name")+" · "+chosen.optString("price")+" F",Modifier.fillMaxWidth(),emphasized=true)
+  if(shown.isEmpty())Text(tr(if(items.isEmpty())"Aucun article disponible."else"Aucun résultat."),style=MaterialTheme.typography.bodyMedium)
+  BoxWithConstraints(Modifier.fillMaxWidth()){
+   val columns=grilladItemColumns(maxWidth.value,LocalDensity.current.fontScale)
+   Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
+    shown.chunked(columns).forEach{group->Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
+     group.forEach{item->key(item.optString("id")){GrilladProductCard(item,selected==item.optString("id"),enabled,tr,{onSelect(item.optString("id"))},Modifier.weight(1f))}}
+     repeat(columns-group.size){Spacer(Modifier.weight(1f))}
+    }}
+   }
+  }
+ }
+}
+@Composable private fun GrilladProductCard(item:JSONObject,selected:Boolean,enabled:Boolean,tr:(String)->String,onSelect:()->Unit,modifier:Modifier=Modifier){
+ val c=MaterialTheme.colorScheme
+ val interaction=remember{MutableInteractionSource()}
+ Surface(modifier.grilladScrollReveal().grilladPressMotion(interaction).selectable(selected=selected,enabled=enabled,role=Role.RadioButton,interactionSource=interaction,indication=androidx.compose.foundation.LocalIndication.current,onClick=onSelect).testTag("grillad.commerce.item."+item.optString("id")),shape=MaterialTheme.shapes.large,color=if(selected)c.primaryContainer else c.surface,border=BorderStroke(1.dp,if(selected)c.primary else c.outlineVariant)){
+  Row(Modifier.fillMaxWidth().heightIn(min=72.dp).padding(12.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(10.dp)){
+   Surface(shape=MaterialTheme.shapes.medium,color=if(selected)c.surface else c.surfaceContainerHigh){Box(Modifier.size(44.dp),contentAlignment=Alignment.Center){GrilladBetaTabIcon("Préparations")}}
+   Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(4.dp)){
+    Text(item.optString("name"),style=MaterialTheme.typography.titleMedium,color=if(selected)c.onPrimaryContainer else c.onSurface)
+    Text(tr(item.optString("family")),style=MaterialTheme.typography.bodySmall,color=if(selected)c.onPrimaryContainer else c.onSurfaceVariant)
+    Text(item.optString("price")+" F · "+item.optString("remaining")+" "+tr("disponibles"),style=MaterialTheme.typography.labelLarge,color=if(selected)c.onPrimaryContainer else c.onSurface)
+   }
+   RadioButton(selected=selected,onClick=null,enabled=enabled)
+  }
+ }
+}
+@Composable internal fun GrilladQuantityInput(value:String,onChange:(String)->Unit,enabled:Boolean,tr:(String)->String,allowSigned:Boolean=false){
+ val quantity=value.toLongOrNull()
+ Column(verticalArrangement=Arrangement.spacedBy(6.dp)){
+  Text(tr("Quantité"),style=MaterialTheme.typography.titleMedium)
+  Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){
+   OutlinedButton({onChange(((quantity?:0L)-1L).coerceAtLeast(0L).toString())},enabled=enabled&&quantity!=null&&quantity>0,modifier=Modifier.sizeIn(minWidth=48.dp,minHeight=48.dp)){Text("−")}
+   OutlinedTextField(value,onChange,modifier=Modifier.weight(1f),singleLine=true,label={Text(tr("Quantité"))},enabled=enabled,keyboardOptions=androidx.compose.foundation.text.KeyboardOptions(keyboardType=if(allowSigned)androidx.compose.ui.text.input.KeyboardType.Text else androidx.compose.ui.text.input.KeyboardType.Number))
+   OutlinedButton({onChange(((quantity?:0L)+1L).toString())},enabled=enabled&&(quantity?:0L)<1000000,modifier=Modifier.sizeIn(minWidth=48.dp,minHeight=48.dp)){Text("+")}
+  }
+ }
+}
