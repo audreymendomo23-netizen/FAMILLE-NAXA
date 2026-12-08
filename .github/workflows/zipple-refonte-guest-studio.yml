@@ -6,6 +6,7 @@ on:
       - 'apps/web/zipple/**'
       - 'apps/android/zipple/**'
       - 'docs/apps/zipple/n2-n5/refonte-own-preferences*'
+      - 'docs/apps/zipple/n2-n5/refonte-table-collaboration*'
       - 'docs/apps/zipple/n2-n5/business-gateway*.mjs'
       - '.github/workflows/zipple-refonte-guest-studio.yml'
   workflow_dispatch:
@@ -109,3 +110,11 @@ jobs:
           psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-own-preferences.sql
       - name: Real SQL profile isolation and persistence
         run: psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-own-preferences.test.sql
+
+      - name: Table collaboration candidate on isolated schema
+        run: |
+          # Base schema plus the exact table-kind column introduced by bulk2-core.sql.
+          # This focused test is not the full production migration chain or payment recipe.
+          psql -v ON_ERROR_STOP=1 -c "alter table public.zp_tables add column kind text not null default 'table' check(kind in ('table','pickup'))"
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-table-collaboration.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-table-collaboration.test.sql
