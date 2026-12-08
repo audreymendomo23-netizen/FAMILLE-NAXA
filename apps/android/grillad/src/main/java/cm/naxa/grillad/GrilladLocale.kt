@@ -402,5 +402,7 @@ internal fun grilladLabel(key:String,locale:String):String=if(locale!="en"&&loca
  "Poisson" -> if(locale=="en")"Fish" else key
  "Brochettes" -> if(locale=="en")"Skewers" else key
  "Omelettes" -> if(locale=="en")"Omelettes" else key
+ "Nouveau prix (FCFA)" -> if(locale=="en")"New price (FCFA)" else key
+ "Quantité de correction (+/−)" -> if(locale=="en")"Adjustment quantity (+/−)" else key
  else -> key
 }

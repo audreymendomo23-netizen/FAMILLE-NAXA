@@ -57,13 +57,15 @@ internal fun grilladItemColumns(width:Float,fontScale:Float):Int=when{
  }
 }
 @Composable internal fun GrilladItemPicker(items:List<JSONObject>,selected:String,enabled:Boolean,tr:(String)->String,onSelect:(String)->Unit){
+ val keyboard=androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
+ val focus=androidx.compose.ui.platform.LocalFocusManager.current
  var query by remember{mutableStateOf("")}
  var filter by remember{mutableStateOf<String?>(null)}
  val shown=items.filter{grilladMatchesItem(it.optString("name"),it.optString("family"),query,filter)}
  val chosen=items.firstOrNull{it.optString("id")==selected}
  Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(8.dp)){
   GrilladSectionTitle(tr("Choisir un article"),compact=true)
-  OutlinedTextField(query,{query=it},modifier=Modifier.fillMaxWidth().testTag("grillad.commerce.search"),singleLine=true,label={Text(tr("Rechercher un article"))},trailingIcon={if(query.isNotEmpty())TextButton({query=""}){Text(tr("Effacer"))}})
+  OutlinedTextField(query,{query=it},modifier=Modifier.fillMaxWidth().testTag("grillad.commerce.search"),singleLine=true,label={Text(tr("Rechercher un article"))},trailingIcon={if(query.isNotEmpty())TextButton({query="";focus.clearFocus();keyboard?.hide()}){Text(tr("Effacer"))}})
   Row(Modifier.horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(6.dp)){
    FilterChip(filter==null,{filter=null},label={Text(tr("Tous"))})
    families.forEach{f->FilterChip(filter==f,{filter=f},label={Text(tr(f))})}
