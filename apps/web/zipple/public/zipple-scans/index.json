@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "source_run": 48103257800,
+  "artifact": 16188165193,
+  "scans": [
+    {
+      "asset": "3DPastry001",
+      "aliases": [
+        "Croissant"
+      ],
+      "source": "https://ambientcg.com/view?id=3DPastry001",
+      "author": "ambientCG",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "status": "approved",
+      "source_archive_sha256": "bc9d93ac097c882bd3c366b81031842c2045ad25513968cf49e7c58f2c2f27f4",
+      "mesh": "3DPastry001-b34a74cf9caa8598.mesh",
+      "mesh_sha256": "b34a74cf9caa85985bd0117e383e3ed580a1eff5678b935edff100e987252d4b",
+      "mesh_bytes": 15000,
+      "texture": "3DPastry001-58ab510102ce22b4.webp",
+      "texture_sha256": "58ab510102ce22b43c9d4d19fd6c4f1e15ad2f66c7411f2402760f71709d7cf8",
+      "texture_bytes": 49472,
+      "triangles": 500,
+      "bounds": [
+        1.0,
+        0.36791,
+        0.53384
+      ],
+      "format": "zipple-i16-xyzuv-le-v1",
+      "modifications": "Normalized OBJ positions, quantized UVs, 768px WebP color atlas; source orientation preserved",
+      "review": "Two-angle textured geometry render, exact identity, binary integrity checked"
+    },
+    {
+      "asset": "3DApple002",
+      "aliases": [
+        "Pomme"
+      ],
+      "source": "https://ambientcg.com/view?id=3DApple002",
+      "author": "ambientCG",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "status": "approved",
+      "source_archive_sha256": "f8f2300a511873b2546c7bb60f96e00ad041d34301a00c5144149d1e7d4e0121",
+      "mesh": "3DApple002-830561c9cc4ac421.mesh",
+      "mesh_sha256": "830561c9cc4ac421ae12463716d20d9bdab2838e1c2a1b4cc7b1e8553699efa7",
+      "mesh_bytes": 29940,
+      "texture": "3DApple002-8c115b9386f0372b.webp",
+      "texture_sha256": "8c115b9386f0372b1ade2bb7d0efa42532a9a48942be1202e13ba6bc37d36c71",
+      "texture_bytes": 30414,
+      "triangles": 998,
+      "bounds": [
+        1.0,
+        0.97186,
+        0.99533
+      ],
+      "format": "zipple-i16-xyzuv-le-v1",
+      "modifications": "Normalized OBJ positions, quantized UVs, 768px WebP color atlas; source orientation preserved",
+      "review": "Two-angle textured geometry render, exact identity, binary integrity checked"
+    },
+    {
+      "asset": "3DMango001",
+      "aliases": [
+        "Mangue"
+      ],
+      "source": "https://ambientcg.com/view?id=3DMango001",
+      "author": "ambientCG",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "status": "approved",
+      "source_archive_sha256": "eeee770cce9350c206df715f021e9624f71d0bc6d3c7b9c9cb06797a6ed0877a",
+      "mesh": "3DMango001-f99052122c93de5f.mesh",
+      "mesh_sha256": "f99052122c93de5f0b4348c8bd0ff0da7f459469e524d607e988b8cfd441fbe0",
+      "mesh_bytes": 29940,
+      "texture": "3DMango001-b5181c4ce306c376.webp",
+      "texture_sha256": "b5181c4ce306c37604740e6b48c26452146db4f6bc9e9260e5dbb2d3a7a335cc",
+      "texture_bytes": 31486,
+      "triangles": 998,
+      "bounds": [
+        0.80025,
+        0.88607,
+        1.0
+      ],
+      "format": "zipple-i16-xyzuv-le-v1",
+      "modifications": "Normalized OBJ positions, quantized UVs, 768px WebP color atlas; source orientation preserved",
+      "review": "Two-angle textured geometry render, exact identity, binary integrity checked"
+    },
+    {
+      "asset": "3DLemon001",
+      "aliases": [
+        "Citron"
+      ],
+      "source": "https://ambientcg.com/view?id=3DLemon001",
+      "author": "ambientCG",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "status": "approved",
+      "source_archive_sha256": "7ac78d684f38c89b617fa1605330267e7aabbfaf0b59646aae5393e33fad98e5",
+      "mesh": "3DLemon001-219544c3eb8283ef.mesh",
+      "mesh_sha256": "219544c3eb8283ef789f1039ae8cc3e9f21f1623302dde25d9bc52a4f24413d6",
+      "mesh_bytes": 15000,
+      "texture": "3DLemon001-19237f13cb9f0a4c.webp",
+      "texture_sha256": "19237f13cb9f0a4cdd0aed123d151badba2927fea855aa26992f5a05c092380d",
+      "texture_bytes": 17096,
+      "triangles": 500,
+      "bounds": [
+        1.0,
+        0.82995,
+        0.82795
+      ],
+      "format": "zipple-i16-xyzuv-le-v1",
+      "modifications": "Normalized OBJ positions, quantized UVs, 768px WebP color atlas; source orientation preserved",
+      "review": "Two-angle textured geometry render, exact identity, binary integrity checked"
+    }
+  ]
+}
