@@ -1,9 +1,9 @@
 // Original procedural, unbranded illustration library. No photos, external meshes or recipes.
 // Only exact normalized labels select an illustrative model; never infer food ingredients.
 export type Vec=[number,number,number];export type RGB=[number,number,number];
-export type ModelKey="ndole"|"eru"|"mbongo"|"koki"|"kondre"|"poulet-dg"|"fish"|"chicken"|"pork"|"soya"|"beef"|"shrimp"|"plantain"|"rice"|"miondo"|"manioc"|"fries"|"sauce"|"wine"|"champagne"|"whisky"|"beer"|"juice"|"water"|"soda";
+export type ModelKey="ndole"|"eru"|"mbongo"|"koki"|"kondre"|"poulet-dg"|"fish"|"chicken"|"pork"|"soya"|"beef"|"shrimp"|"plantain"|"rice"|"miondo"|"manioc"|"fries"|"sauce"|"wine"|"champagne"|"whisky"|"beer"|"juice"|"water"|"soda"|"lettuce"|"cabbage"|"tomato"|"cucumber"|"carrot"|"avocado"|"egg"|"corn"|"cheese"|"olive"|"tuna"|"dressing";
 export type Mesh={v:number[];color:RGB;gloss:number;grain:number};
-const aliases:Record<ModelKey,string[]>={ndole:["ndole","ndole a la camerounaise"],eru:["eru","okok"],mbongo:["mbongo tchobi","mbongo"],koki:["koki"],kondre:["kondre"],"poulet-dg":["poulet dg"],fish:["poisson braise","poisson grille","poisson"],chicken:["poulet braise","poulet grille","poulet"],pork:["porc braise","porc grille"],soya:["soya","brochettes de boeuf","brochette de boeuf"],beef:["boeuf","viande de boeuf"],shrimp:["crevettes","crevette"],plantain:["plantains","plantains murs","plantain mur","plantains frits","plantains verts"],rice:["riz","riz blanc"],miondo:["miondo"],manioc:["baton de manioc","manioc","bobolo"],fries:["frites"],sauce:["sauce maison","piment","sauce pimentee"],wine:["vin","vin rouge","vin blanc","vin rose"],champagne:["champagne"],whisky:["whisky","whiskey"],beer:["biere"],juice:["jus de gingembre","jus naturel","jus d ananas","jus d ananas naturel","folere","jus de mangue","jus de bissap"],water:["eau","eau minerale"],soda:["soda","boisson gazeuse"]};
+const aliases:Record<ModelKey,string[]>={ndole:["ndole","ndole a la camerounaise"],eru:["eru","okok"],mbongo:["mbongo tchobi","mbongo"],koki:["koki"],kondre:["kondre"],"poulet-dg":["poulet dg"],fish:["poisson braise","poisson grille","poisson"],chicken:["poulet braise","poulet grille","poulet"],pork:["porc braise","porc grille"],soya:["soya","brochettes de boeuf","brochette de boeuf"],beef:["boeuf","viande de boeuf"],shrimp:["crevettes","crevette"],plantain:["plantains","plantains murs","plantain mur","plantains frits","plantains verts"],rice:["riz","riz blanc"],miondo:["miondo"],manioc:["baton de manioc","manioc","bobolo"],fries:["frites"],sauce:["sauce maison","piment","sauce pimentee"],wine:["vin","vin rouge","vin blanc","vin rose"],champagne:["champagne"],whisky:["whisky","whiskey"],beer:["biere"],juice:["jus de gingembre","jus naturel","jus d ananas","jus d ananas naturel","folere","jus de mangue","jus de bissap"],water:["eau","eau minerale"],soda:["soda","boisson gazeuse"],lettuce:["laitue","lettuce"],cabbage:["chou","cabbage"],tomato:["tomate","tomates","tomato"],cucumber:["concombre","concombres","cucumber"],carrot:["carotte","carottes","carrot"],avocado:["avocat","avocado"],egg:["oeuf","œuf","egg"],corn:["mais","corn"],cheese:["fromage","cheese"],olive:["olive","olives"],tuna:["thon","tuna"],dressing:["vinaigrette","mayonnaise"]};
 const norm=(s:string)=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 export function illustrativeModel(name:string):ModelKey|null{const n=norm(name);return (Object.keys(aliases) as ModelKey[]).find(k=>aliases[k].includes(n))??null}
 export function containerModel(family:string|null):ModelKey|null{switch(family){case"wine":return "wine";case"spirits":return "whisky";case"juice":return "juice";case"cold":return null;default:return null}}
@@ -21,7 +21,7 @@ function ellipsoid(x:number,y:number,z:number,sx:number,sy:number,sz:number,colo
  return {v,color,gloss,grain};
 }
 const greens:RGB[]=[[.19,.27,.09],[.26,.36,.12],[.32,.38,.14],[.12,.21,.07]],brown:RGB[]=[[.42,.19,.08],[.55,.29,.12],[.32,.13,.06]],gold:RGB[]=[[.89,.55,.16],[.73,.40,.07],[.98,.73,.28]];
-const foods=new Set<ModelKey>(["ndole","eru","mbongo","koki","kondre","poulet-dg","fish","chicken","pork","soya","beef","shrimp","plantain","rice","miondo","manioc","fries","sauce"]);
+const foods=new Set<ModelKey>(["ndole","eru","mbongo","koki","kondre","poulet-dg","fish","chicken","pork","soya","beef","shrimp","plantain","rice","miondo","manioc","fries","sauce","lettuce","cabbage","tomato","cucumber","carrot","avocado","egg","corn","cheese","olive","tuna","dressing"]);
 export function modelIsFood(k:ModelKey){return foods.has(k)}
 export function makeModel(k:ModelKey,x=0,y=0,z=0):Mesh[]{
  const out:Mesh[]=[];const e=(dx:number,dy:number,dz:number,sx:number,sy:number,sz:number,color:RGB,seed=0,grain=.35,gloss=.15,tilt=0)=>out.push(ellipsoid(x+dx,y+dy,z+dz,sx,sy,sz,color,seed,grain,gloss,tilt));
@@ -36,6 +36,24 @@ export function makeModel(k:ModelKey,x=0,y=0,z=0):Mesh[]{
  case"rice":e(0,.10,0,.36,.16,.31,[.9,.86,.72],1,.25,.1);swirl(30,[[.98,.95,.85],[.88,.84,.74]],.07,.026,.025);break;
  case"miondo":case"manioc":for(let i=0;i<4;i++)e((i-1.5)*.17,.07,0,k==="miondo"?.075:.13,.07,.35,[.91,.86,.66],i,.18,.28,-.2);break;
  case"fries":for(let i=0;i<10;i++)e((i%5-2)*.15,.05+Math.floor(i/5)*.06,(i%3-1)*.12,.20,.04,.04,gold[i%3],i,.35,.22,i*.67);break;
+ case"lettuce":case"cabbage":{
+  const color:RGB=k==="lettuce"?[.31,.56,.16]:[.61,.72,.35];
+  for(let j=0;j<7;j++){const a=j*2.39996,r=.22*Math.sqrt((j+.5)/7);const v:number[]=[];
+   const p=(u:number,w:number):Vec=>[x+r*Math.cos(a)+u*Math.cos(a)-w*Math.sin(a),y+.06+.14*(u*u/.13)+.025*Math.sin(23*w+j),z+r*Math.sin(a)+u*Math.sin(a)+w*Math.cos(a)];
+   for(let i=0;i<8;i++){const u=-.18+i*.045,U=u+.045;const w=.12*(.45+.55*Math.sin((i+.5)*Math.PI/8));quad(v,p(u,-w),p(U,-w),p(U,0),p(u,0));quad(v,p(u,0),p(U,0),p(U,w),p(u,w))}
+   out.push({v,color:color.map(q=>q*(.85+.025*j)) as RGB,gloss:.22,grain:.18})
+  }break;
+ }
+ case"tomato":for(let i=0;i<4;i++){e((i%2-.5)*.25,.07,Math.floor(i/2)*.22-.11,.16,.065,.14,[.83,.12,.07],i,.16,.42,i*.5);e((i%2-.5)*.25,.12,Math.floor(i/2)*.22-.11,.10,.012,.085,[.96,.40,.19],i,.3,.18)}break;
+ case"cucumber":for(let i=0;i<4;i++){e((i-1.5)*.15,.065,(i%2)*.16-.08,.13,.052,.13,[.15,.39,.10],i,.16,.25);e((i-1.5)*.15,.106,(i%2)*.16-.08,.105,.018,.105,[.73,.83,.43],i,.20,.18)}break;
+ case"carrot":for(let i=0;i<6;i++)e((i%3-1)*.15,.05+Math.floor(i/3)*.04,(i%2-.5)*.20,.13,.035,.045,[.91,.39,.045],i,.18,.28,i*.9);break;
+ case"avocado":for(let i=0;i<4;i++)e((i-1.5)*.12,.08,(i%2)*.06,.075,.06,.21,[.60,.76,.24],i,.12,.30,-.3);break;
+ case"egg":for(const i of [-1,1]){e(i*.16,.075,0,.16,.075,.20,[.96,.93,.84],i,.05,.18);e(i*.16,.132,0,.075,.025,.085,[.95,.65,.12],i,.12,.18)}break;
+ case"corn":for(let i=0;i<10;i++)e((i%5-2)*.076,.045+Math.floor(i/5)*.03,(i%3-1)*.085,.046,.04,.048,[.94,.68,.09],i,.12,.36);break;
+ case"cheese":for(let i=0;i<5;i++)e((i%3-1)*.13,.05,(i%2-.5)*.18,.10,.045,.09,[.96,.85,.52],i,.12,.12,i*.3);break;
+ case"olive":for(let i=0;i<5;i++)e((i%3-1)*.13,.06,(i%2-.5)*.18,.07,.06,.055,[.31,.36,.11],i,.08,.52);break;
+ case"tuna":for(let i=0;i<5;i++)e((i%3-1)*.15,.065,(i%2-.5)*.18,.11,.055,.09,[.61,.40,.31],i,.42,.12,i*.4);break;
+ case"dressing":out.push(lathe(x,y,z,[[0,0],[.16,0],[.20,.06],[.21,.14],[.19,.16],[0,.16]],[.77,.66,.32],.5,.08));break;
  case"sauce":out.push(lathe(x,y,z,[[0,0],[.20,0],[.23,.07],[.25,.17],[.23,.19],[0,.19]],[.64,.19,.075],.6,.2));break;
  default:{
  const glass=k==="juice",clear=k==="water",wine=k==="wine"||k==="champagne",spirit=k==="whisky",beer=k==="beer";
