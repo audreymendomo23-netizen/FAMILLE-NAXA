@@ -4,7 +4,7 @@ from pathlib import Path
 from PIL import Image
 root=Path(__file__).resolve().parents[2]
 source=Path(sys.argv[1])
-approved={"fish":"eaf33cf901c2b8aa127d567dd27696532f65f80202d6ff5d8fa20da5d80e9c57","soya":"7463fff0374a8e55a9a8b54149593b9febcf3b01cedc6d9cf620e1b324c66d3e","chicken":"f89d31a86eb74c59a31cea4fcb5b89288c8a18b414af104d7798d1fa55399d0a","pork-ribs":"87550c3b59699747a0c93fcaecb578384039840d2aeee232eb7ead97876f"}
+approved={"fish":"eaf33cf901c2b8aa127d567dd27696532f65f80202d6ff5d8fa20da5d80e9c57","soya":"7463fff0374a8e55a9a8b54149593b9febcf3b01cedc6d9cf620e1b324c66d3e","chicken":"f89d31a86eb74c59a31cea4fcb5b89288c8a18b414af104d7798d1fa55399d0a","pork-ribs":"87550c3b59699747a0c93fcaecb578384039840d2aeee232eb7aed7ead97876f"}
 credit=root/'apps/android/grillad/src/main/assets/licenses/grillad-menu-photo-credits.json'
 web=root/'apps/web/grillad/src/classic-menu.mjs'
 rows=json.loads(credit.read_text())
@@ -14,7 +14,7 @@ for row in rows:
     if ident not in approved: continue
     ref=report[ident]
     data=(source/(ident+'.webp')).read_bytes()
-    assert hashlib.sha256(data).hexdigest()==approved[ident]==ref['candidate_sha256']
+    assert hashlib.sha256(data).hexdigest()==approved[ident]==ref['candidate_sha256'], ident
     original=row.get('original_sha256',row['sha256'])
     assert ref['source_sha256']==original
     im=Image.open(source/(ident+'.webp'))
