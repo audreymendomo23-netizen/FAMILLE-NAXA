@@ -1,0 +1,21 @@
+/* Adaptation of LOYABLE's suspended lamp: 267ms extinction, 100ms hold, 233ms recovery, 333ms daylight, 700ms cord. */
+.zp-hanging-lamp{position:relative;width:64px!important;min-width:64px!important;height:82px;border:0!important;background:transparent!important;padding:0!important;overflow:visible;z-index:10002;align-self:flex-start}
+.zp-lamp-pendulum{display:flex;flex-direction:column;align-items:center;position:absolute;top:0;left:32px;transform-origin:0 0;pointer-events:none}
+.zp-lamp-cord{display:block;width:1.5px;height:43px;background:#77716a;transform-origin:top}
+.zp-lamp-socket{display:block;width:7px;height:8px;background:#77716a;border-radius:2px}
+.zp-lamp-bulb{display:block;width:14px;height:17px;border-radius:44% 44% 50% 50%;background:#454545}
+[data-lit=true] .zp-lamp-bulb{background:#ffe1a0;box-shadow:0 0 18px 7px #ffd88180}
+.zp-hanging-lamp[data-phase=off] .zp-lamp-pendulum,.zp-hanging-lamp[data-phase=on] .zp-lamp-pendulum{animation:zp-lamp-pull 700ms ease-in-out both}
+.zp-theme-veil{position:fixed;inset:0;background:#000;pointer-events:none;z-index:10001}
+.zp-theme-veil[data-phase=off]{animation:zp-light-out 600ms linear both}
+.zp-theme-veil[data-phase=on]{animation:zp-light-in 333ms ease-out both}
+@keyframes zp-lamp-pull{0%,100%{transform:rotate(0)}19%{transform:rotate(-17deg) scaleY(.43)}29%{transform:rotate(-20deg) scaleY(.58)}62%{transform:rotate(-6deg)}}
+@keyframes zp-light-out{0%{opacity:0}44.5%,61.16%{opacity:1}100%{opacity:0}}
+@keyframes zp-light-in{from{opacity:.48}to{opacity:0}}
+.zp-login-hero{display:grid;gap:10px;min-width:0}.zp-login-hero img{display:block;width:100%;height:auto;aspect-ratio:16/7;object-fit:cover;border-radius:16px}
+.zp-login-phrase{margin:4px 0 12px;animation:zp-phrase-in .6s ease both;min-height:2.8em;text-align:center;font-size:clamp(1.1rem,3vw,1.5rem)}
+@keyframes zp-phrase-in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+main[data-view=login]>article{max-width:510px;background:var(--panel);border-radius:22px}
+main[data-view=login] .brand{max-width:220px}
+.zp-account-panel{padding:12px;border:1px solid var(--border);border-radius:14px;margin-bottom:12px}.zp-account-panel summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}.zp-account-panel>section{gap:10px}
+@media(prefers-reduced-motion:reduce){.zp-theme-veil{display:none}.zp-lamp-pendulum,.zp-login-phrase{animation:none!important}}
