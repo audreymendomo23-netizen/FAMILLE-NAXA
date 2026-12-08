@@ -1,0 +1,15 @@
+/* Scoped public guest composer; no assets or network dependency. */
+.zp-guest-studio{padding:14px;gap:14px;border:1px solid #e2d8ca;border-radius:20px;background:#fffaf3;color:#142744;overflow:hidden}
+.zp-studio-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;position:static}
+.zp-studio-heading h3{margin:4px 0;font-size:1.1rem}.zp-studio-heading span,.zp-studio-preview small{font-size:.78rem;color:#536278}
+.zp-studio-heading strong{color:#a43b08;text-align:right;flex-shrink:0}
+.zp-studio-preview{display:grid;justify-items:center;gap:8px;background:#f0e6d8;border-radius:16px;padding:12px;text-align:center}
+.zp-studio-plate{display:grid;place-items:center;width:88px;height:88px;border-radius:50%;background:radial-gradient(circle,#fff 0 48%,#e3d9cd 49% 53%,#fff 54% 69%,#c8b8a5 70% 72%,transparent 73%);box-shadow:0 8px 16px #43352520;color:#a43b08;font-size:1.8rem}
+.zp-studio-layers{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.zp-studio-layers span{padding:6px 10px;border-radius:20px;background:#fff;color:#142744;animation:zp-studio-in .22s ease-out}.zp-studio-layers [data-available=false]{text-decoration:line-through}
+.zp-studio-group{min-width:0;margin:0;padding:0;border:0}.zp-studio-group legend{font-weight:700;margin-bottom:8px}
+.zp-studio-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px}
+.zp-guest-studio .zp-studio-options button{display:grid;text-align:left;gap:5px;background:#fff;color:#142744;border:1px solid #a4b9c9;border-radius:12px;min-height:58px;padding:10px;overflow-wrap:anywhere}
+.zp-guest-studio .zp-studio-options button[aria-pressed=true]{border:2px solid #a43b08;background:#ffead9;box-shadow:0 0 0 1px #a43b08}
+.zp-guest-studio .zp-studio-options button:disabled{opacity:.55;cursor:not-allowed}.zp-studio-options small{font-weight:500}.zp-guest-studio p{margin:0;font-size:.9rem}.zp-guest-studio summary{cursor:pointer}
+@keyframes zp-studio-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.zp-guest-studio *{animation:none!important;transition:none!important}}
