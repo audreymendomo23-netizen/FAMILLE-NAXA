@@ -4,6 +4,7 @@ on:
     branches: [work/zipple-refonte-experiences-metier-20261208]
     paths:
       - 'apps/web/zipple/**'
+      - 'apps/android/zipple/**'
       - '.github/workflows/zipple-refonte-guest-studio.yml'
   workflow_dispatch:
 permissions:
@@ -30,3 +31,37 @@ jobs:
         env:
           VITE_ZIPPLE_API_URL: https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-n1
           VITE_ZIPPLE_BUSINESS_API_URL: https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-business
+
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - uses: android-actions/setup-android@v4
+      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Build and test Android candidate (no deployment)
+        run: bash docs/apps/zipple/n1/gradle-ci-retry.sh --no-daemon --init-script docs/apps/zipple/n1/zipple-zxing-mirror.init.gradle :zipple:testDebugUnitTest :zipple:assembleDebug -PZIPPLE_API_URL=https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-n1 -PZIPPLE_BUSINESS_API_URL=https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-business
+      - name: Verify APK
+        run: |
+          set -euo pipefail
+          apk=apps/android/zipple/build/outputs/apk/debug/zipple-debug.apk
+          test -s "$apk"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$apk"
+          mkdir download
+          cp "$apk" download/ZIPPLE-refonte-debug.apk
+          (cd download && sha256sum ZIPPLE-refonte-debug.apk > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zipple-refonte-android-candidate
+          path: download/
+          if-no-files-found: error
+          retention-days: 7
