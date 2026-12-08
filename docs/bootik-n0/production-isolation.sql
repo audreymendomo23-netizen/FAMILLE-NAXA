@@ -17,6 +17,9 @@ begin
  end loop;
  if not has_function_privilege('bootik_provision_runtime','bootik.bk_family_provision(uuid,uuid,jsonb,text,text)','EXECUTE') or has_function_privilege('bootik_runtime','bootik.bk_family_provision(uuid,uuid,jsonb,text,text)','EXECUTE') or has_function_privilege('bootik_security_runtime','bootik.bk_family_provision(uuid,uuid,jsonb,text,text)','EXECUTE') then raise exception 'BOOTIK_PROVISION_ROLE_SCOPE';end if;
  if has_table_privilege('bootik_provision_runtime','bootik.bk_credentials','SELECT') or has_column_privilege('bootik_provision_runtime','bootik.bk_credentials','verifier_hex','SELECT') then raise exception 'BOOTIK_CREDENTIAL_READ';end if;
+
+ if not has_function_privilege('bootik_runtime','bootik.bk_reserve_activation_attempt(uuid,uuid,uuid,bigint)','EXECUTE') or has_function_privilege('bootik_runtime','bootik.bk_complete_setup(uuid,uuid,uuid,text,bigint,text,text,text)','EXECUTE') or not has_function_privilege('bootik_security_runtime','bootik.bk_complete_setup(uuid,uuid,uuid,text,bigint,text,text,text)','EXECUTE') then raise exception 'BOOTIK_IDENTITY_ROLE_SCOPE';end if;
+ if has_any_column_privilege('bootik_runtime','bootik.bk_retired_identifiers','INSERT,UPDATE') or has_any_column_privilege('bootik_provision_runtime','bootik.bk_retired_identifiers','INSERT,UPDATE') or has_column_privilege('bootik_security_runtime','bootik.bk_credentials','verifier_hex','SELECT') then raise exception 'BOOTIK_ALIAS_ROLE_SCOPE';end if;
  if exists(select 1 from bootik.bk_members) or exists(select 1 from bootik.bk_credentials) or exists(select 1 from bootik.bk_family_provision_events) then raise exception 'BOOTIK_UNEXPECTED_CUSTOMERS';end if;
 end $check$;
 select 'BOOTIK_PRODUCTION_CANDIDATE_ISOLATION_PASS' as proof;
