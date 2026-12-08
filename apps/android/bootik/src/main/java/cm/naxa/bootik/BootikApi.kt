@@ -9,6 +9,8 @@ import org.json.JSONObject
 data class BootikSite(val id:String,val name:String)
 data class BootikSession(val token:String,val member:String,val organization:String,val role:String,val sites:List<BootikSite>,val expiresAt:Long,val refreshToken:String?=null,val requirePasswordChange:Boolean=false,val serverNow:Long=0,val offlineUntil:Long=expiresAt,val observedWall:Long=0,val observedElapsed:Long=0,val scopeStamp:String="legacy",val functionCode:String?=null) {
  private fun lease(now:Long,offline:Boolean):Boolean{if(serverNow==0L)return expiresAt>now;val elapsed=android.os.SystemClock.elapsedRealtime()-observedElapsed;return elapsed>=0&&now+5000>=observedWall+elapsed&&serverNow+elapsed<minOf(expiresAt,if(offline)offlineUntil else expiresAt)}
+ // Configuration may stay alive until its lease expires, but may never access ERP or offline.
+ fun sessionStillValid(now:Long=System.currentTimeMillis())=lease(now,false)
  fun permits(site:String,now:Long=System.currentTimeMillis())=!requirePasswordChange&&lease(now,false)&&sites.any{it.id==site}
  fun permitsOffline(site:String,now:Long=System.currentTimeMillis())=!requirePasswordChange&&lease(now,true)&&sites.any{it.id==site}
 }

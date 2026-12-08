@@ -1,5 +1,7 @@
 package cm.naxa.bootik
 import androidx.compose.foundation.layout.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import kotlinx.coroutines.launch
@@ -37,10 +39,10 @@ import java.util.UUID
  Button(enabled=!busy,onClick={run{overview=call("business-overview",JSONObject().put("days",days))}}){Text("Actualiser le pilotage métier")}
  overview?.let{o->
   Text(if(o.getString("universe")=="retailer")"Détaillants" else "Distributeurs")
-  Text("Ventes enregistrées : "+o.getString("revenue_fcfa")+" FCFA · "+o.getString("sales_lines")+" lignes")
-  Text("Marge brute : "+(if(o.isNull("gross_margin_fcfa"))"Indéterminée (coûts manquants)" else o.getString("gross_margin_fcfa")+" FCFA")+" — hors charges et retours non raccordés")
-  Text("Commandes ouvertes : "+o.getString("open_purchase_orders")+" · Dette fournisseurs : "+o.getString("supplier_payable_fcfa")+" FCFA")
-  Text("Alertes stock : "+o.getString("low_stock_count")+" (200 premières au maximum)")
+  BootikMetricCard("Ventes enregistrées",o.getString("revenue_fcfa")+" FCFA",o.getString("sales_lines")+" lignes")
+  BootikMetricCard("Marge brute",if(o.isNull("gross_margin_fcfa"))"Indéterminée (coûts manquants)" else o.getString("gross_margin_fcfa")+" FCFA","Hors charges et retours non raccordés")
+  BootikMetricCard("Commandes ouvertes",o.getString("open_purchase_orders"),"Dette fournisseurs : "+o.getString("supplier_payable_fcfa")+" FCFA")
+  BootikMetricCard("Alertes stock",o.getString("low_stock_count"),"200 premières au maximum")
   val a=o.getJSONArray("replenishment");for(i in 0 until a.length()){val x=a.getJSONObject(i);Text(x.getString("name")+" · disponible "+x.getString("available")+" "+x.getString("unit")+" · commandes ouvertes "+x.getString("open_purchase_quantity")+" · suggestion "+x.getString("suggested_quantity"))}
   Text("Suggestion indicative. Aucun achat transmis automatiquement.")
  overview?.let{o->Text("Conseils de gestion — règles locales");if(o.isNull("gross_margin_fcfa"))Text("Compléter les coûts d’achat avant toute décision de marge.");if(o.optString("supplier_payable_fcfa").toBigIntegerOrNull()?.signum()==1)Text("Examiner les échéances fournisseurs.");if(o.optInt("low_stock_count")>0)Text("Vérifier les alertes et propositions de réapprovisionnement.");if(o.optInt("open_purchase_orders")>0)Text("Contrôler les réceptions des commandes ouvertes.");if(o.optInt("sales_lines")==0)Text("Aucune ligne de vente : vérifier la période et les opérations en attente.");Text("Aucun modèle IA connecté ni décision automatique.")}
@@ -67,3 +69,5 @@ import java.util.UUID
  if(state=="completed")Text("Résultat : "+x.optString("outcome")) else{OutlinedTextField(outcome,{if(it.length<=500)outcome=it},label={Text("Résultat du suivi")},enabled=!busy);Button(enabled=!busy&&outcome.trim().length>=3,onClick={run{send(JSONObject().put("kind","complete").put("task_id",id).put("note",outcome.trim()))}}){Text("Clôturer le suivi CRM")}}}}}
  Text(message);Text("Agenda interne : aucun SMS, WhatsApp ni encaissement déclenché.")
 }
+
+@Composable private fun BootikMetricCard(label:String,value:String,detail:String){Card(Modifier.fillMaxWidth(),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.surfaceVariant)){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){Text(label,style=MaterialTheme.typography.labelLarge);Text(value,style=MaterialTheme.typography.headlineSmall);Text(detail,style=MaterialTheme.typography.bodySmall)}}}

@@ -9,6 +9,13 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.platform.testTag
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.animation.animateColorAsState
 
 internal data class BootikNavItem(val id:String,val label:String)
 internal object BootikWorkspacePolicy {
@@ -26,15 +33,47 @@ internal object BootikWorkspacePolicy {
  fun safe(role:String,id:String)=if(routes(role).any{it.id==id})id else "overview"
  fun title(role:String)=when(role){"promoteur"->"Pilotage de votre entreprise";"manager"->"Gestion de votre site";else->"Votre espace de travail"}
 }
-@OptIn(ExperimentalLayoutApi::class)
+// Stable Material3 implementation of RC experience; no experimental dependency added.
+internal fun compactRouteLabel(item:BootikNavItem)=when(item.id){"overview"->"Accueil";"cash"->"Caisse";"stock"->"Stocks";"catalog"->"Catalogue";"purchases"->"Achats";"customers"->"Clients";"finance"->"Finances";"team"->if(item.label=="Mon pointage")"Pointage" else "Équipe";"billing"->"Droits";"security"->"Sécurité";"profile"->"Profil";else->item.label}
 @Composable internal fun BootikWorkspaceNav(role:String,route:String,onSelect:(String)->Unit,functionCode:String?=null){
  val primary=BootikWorkspacePolicy.primary(role,functionCode)
- val secondary=BootikWorkspacePolicy.secondary(role,functionCode)
- var expanded by remember{mutableStateOf(false)}
- Text("Rubriques principales",style=MaterialTheme.typography.titleMedium)
- FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
-  primary.forEach{item->val choice=Modifier.semantics{selected=route==item.id};if(route==item.id)Button(onClick={onSelect(item.id)},modifier=choice){Text(item.label)}else OutlinedButton(onClick={onSelect(item.id)},modifier=choice){Text(item.label)}}
-  if(secondary.isNotEmpty())Box{OutlinedButton(onClick={expanded=true},modifier=Modifier.semantics{selected=secondary.any{it.id==route}}){Text("Autres rubriques")};DropdownMenu(expanded=expanded,onDismissRequest={expanded=false}){secondary.forEach{item->DropdownMenuItem(text={Text(item.label)},onClick={expanded=false;onSelect(item.id)},modifier=Modifier.semantics{selected=route==item.id})}}}
+ NavigationBar(modifier=Modifier.fillMaxWidth().testTag("workspace-primary-navigation"),windowInsets=WindowInsets(0,0,0,0)){
+  primary.forEach{item->NavigationBarItem(selected=route==item.id,onClick={onSelect(item.id)},icon={
+   val glyph=when(item.id){"overview"->"⌂";"cash"->"▣";"stock"->"▤";"catalog"->"▦";"purchases"->"↓";"customers"->"◎";"finance"->"∑";"team"->"◉";else->"•"}
+   Text(glyph,style=MaterialTheme.typography.titleLarge,modifier=Modifier.clearAndSetSemantics{})
+  },label={Text(compactRouteLabel(item),maxLines=1,overflow=TextOverflow.Ellipsis)},alwaysShowLabel=true,modifier=Modifier.testTag("route-"+item.id).semantics{contentDescription=item.label})}
+ }
+}
+@Composable internal fun BootikSecondaryDrawer(role:String,route:String,functionCode:String?,onSelect:(String)->Unit){
+ ModalDrawerSheet(modifier=Modifier.widthIn(max=320.dp)){
+  Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
+   Text("BOOTIK",style=MaterialTheme.typography.headlineSmall)
+   Text("Autres rubriques",style=MaterialTheme.typography.titleMedium)
+   BootikWorkspacePolicy.secondary(role,functionCode).forEach{item->NavigationDrawerItem(label={Text(item.label)},selected=route==item.id,onClick={onSelect(item.id)},modifier=Modifier.testTag("drawer-"+item.id))}
+  }
+ }
+}
+@Composable internal fun BootikWorkspaceHeader(session:BootikSession,site:String,online:Boolean,route:String,onMenu:()->Unit){
+ val indicator by animateColorAsState(if(online)MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.errorContainer,label="network-indicator")
+ Surface(color=MaterialTheme.colorScheme.surface,tonalElevation=2.dp){
+  Column(Modifier.fillMaxWidth().padding(horizontal=16.dp,vertical=8.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
+   Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
+    Column(Modifier.weight(1f)){Text("BOOTIK",style=MaterialTheme.typography.titleLarge);Text(session.sites.firstOrNull{it.id==site}?.name.orEmpty(),style=MaterialTheme.typography.bodySmall,maxLines=2,overflow=TextOverflow.Ellipsis)}
+    TextButton(onClick=onMenu,modifier=Modifier.testTag("workspace-drawer-open").semantics{selected=BootikWorkspacePolicy.secondary(session.role,session.functionCode).any{it.id==route}}){Text("Autres rubriques")}
+   }
+   Surface(color=indicator,shape=MaterialTheme.shapes.small){Text(if(online)"Réseau disponible" else "Hors connexion",modifier=Modifier.padding(horizontal=12.dp,vertical=6.dp),color=if(online)MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onErrorContainer,style=MaterialTheme.typography.labelMedium)}
+  }
+ }
+}
+@OptIn(ExperimentalLayoutApi::class)
+@Composable internal fun BootikRoleDashboard(session:BootikSession,site:String,onSelect:(String)->Unit){
+ Card(Modifier.fillMaxWidth(),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.primaryContainer)){
+  Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){
+   Text(BootikWorkspacePolicy.title(session.role),style=MaterialTheme.typography.titleLarge)
+   Text(BootikAccountCatalog.memberLabel(session.functionCode.orEmpty(),session.role),style=MaterialTheme.typography.titleMedium)
+   Text(session.sites.firstOrNull{it.id==site}?.name.orEmpty(),style=MaterialTheme.typography.bodyMedium)
+   FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){BootikWorkspacePolicy.quick(session.role,session.functionCode).forEach{item->OutlinedButton(onClick={onSelect(item.id)}){Text(item.label)}}}
+  }
  }
 }
 // Keep the existing composable state and its in-flight requests when switching

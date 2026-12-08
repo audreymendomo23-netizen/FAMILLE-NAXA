@@ -30,4 +30,21 @@ class BootikWorkspaceSectionTest {
   rule.onNodeWithText("Changer de rubrique").performClick()
   rule.onNodeWithText("Brouillon 1").assertIsDisplayed()
  }
+ @Test fun fourPrimaryDestinationsAndSecondarySelectionAreReachable(){
+  rule.setContent{
+   var route by remember{mutableStateOf("overview")}
+   Column{
+    BootikWorkspaceNav("staff",route,{route=it},"cashier")
+    Text("Destination "+route)
+    BootikSecondaryDrawer("staff",route,"cashier"){route=it}
+   }
+  }
+  rule.onNodeWithTag("route-overview").assertIsSelected()
+  rule.onNodeWithTag("route-cash").performClick()
+  rule.onNodeWithTag("route-cash").assertIsSelected()
+  rule.onNodeWithText("Destination cash").assertExists()
+  rule.onNodeWithTag("drawer-profile").performScrollTo().performClick()
+  rule.onNodeWithTag("drawer-profile").assertIsSelected()
+  rule.onNodeWithText("Destination profile").assertExists()
+ }
 }

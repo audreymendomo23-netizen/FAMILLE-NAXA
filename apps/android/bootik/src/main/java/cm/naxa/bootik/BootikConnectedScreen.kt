@@ -19,6 +19,9 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import kotlinx.coroutines.launch
@@ -62,13 +65,25 @@ import org.json.JSONObject
  fun signOut(s:BootikSession){task{try{api.logout(s);message="Session révoquée"}finally{vault.clear();savedToken=null;session=null;unlocked=null;site="";password="";pin="";confirmation=""}}}
  val scroll=rememberScrollState()
  val focus=LocalFocusManager.current
- Column(Modifier.fillMaxSize().safeDrawingPadding().imePadding().verticalScroll(scroll).padding(horizontal=12.dp,vertical=16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){
- Text(if(session!=null&&firstUseDone&&unlocked==memberKey)"BOOTIK • Espace professionnel" else "BOOTIK • Connexion et services",style=MaterialTheme.typography.headlineSmall)
- if(!networkOnline)Text("Hors connexion : les opérations admissibles sont mises en attente locale. Consultez Stock et achats pour les synchroniser après reconnexion. Aucun paiement externe confirmé.",color=MaterialTheme.colorScheme.error,style=MaterialTheme.typography.bodyMedium,modifier=Modifier.testTag("network-offline"))
  val current=session
+ val workspaceReady=current!=null&&!current.requirePasswordChange&&!changing&&firstUseDone&&unlocked==memberKey&&memberKey!=null
+ var route by remember(current?.organization,current?.member,site){mutableStateOf("overview")}
+ val drawer=rememberDrawerState(DrawerValue.Closed)
+ fun selectRoute(next:String){val role=current?.role?:return;focus.clearFocus();route=BootikWorkspacePolicy.safe(role,next);scope.launch{drawer.close();scroll.scrollTo(0)}}
+ LaunchedEffect(workspaceReady){if(!workspaceReady)drawer.close()}
+ BackHandler(enabled=workspaceReady&&(route!="overview"||drawer.isOpen)){if(drawer.isOpen)scope.launch{drawer.close()}else selectRoute("overview")}
+ ModalNavigationDrawer(drawerState=drawer,gesturesEnabled=workspaceReady,drawerContent={
+  if(workspaceReady&&current!=null)BootikSecondaryDrawer(current.role,route,current.functionCode,::selectRoute)
+ }){
+ Surface(Modifier.fillMaxSize(),color=MaterialTheme.colorScheme.background){
+ Column(Modifier.fillMaxSize().safeDrawingPadding().imePadding()){
+ if(workspaceReady&&current!=null)BootikWorkspaceHeader(current,site,networkOnline,route){scope.launch{drawer.open()}}
+ Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(scroll).padding(horizontal=16.dp,vertical=16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
+ if(!workspaceReady)Text("BOOTIK • Connexion et services",style=MaterialTheme.typography.headlineSmall)
+ if(!networkOnline)Text("Hors connexion : les opérations admissibles sont mises en attente locale. Consultez Stock et achats pour les synchroniser après reconnexion. Aucun paiement externe confirmé.",color=MaterialTheme.colorScheme.error,style=MaterialTheme.typography.bodyMedium,modifier=Modifier.testTag("network-offline"))
  LaunchedEffect(current?.token){
   if(current!=null){
-   while(current.permits(current.sites.first().id))kotlinx.coroutines.delay(1000)
+   while(current.sessionStillValid())kotlinx.coroutines.delay(1000)
    if(session?.token==current.token){unlocked=null;session=null;site="";pin="";confirmation="";biometricSignal?.cancel();message="Session expirée ou horloge modifiée. Reconnectez-vous."}
   }
  }
@@ -115,17 +130,11 @@ import org.json.JSONObject
  }else if(!firstUseDone){
  key(current.token){BootikFirstUse(api,current,{firstUseDone=true},{signOut(current)})}
  }else{
- var route by remember(current.organization,current.member,site){mutableStateOf("overview")}
- fun selectRoute(next:String){focus.clearFocus();route=BootikWorkspacePolicy.safe(current.role,next);scope.launch{scroll.scrollTo(0)}}
- BackHandler(enabled=route!="overview"){selectRoute("overview")}
- BootikWorkspaceNav(current.role,route,::selectRoute,current.functionCode)
- Text(BootikWorkspacePolicy.routes(current.role).firstOrNull{it.id==route}?.label?:"Accueil",style=MaterialTheme.typography.headlineSmall)
+ Text(BootikWorkspacePolicy.routes(current.role).firstOrNull{it.id==route}?.label?:"Accueil",style=MaterialTheme.typography.headlineSmall,modifier=Modifier.semantics{heading()})
  var requestId by remember(site){mutableStateOf("")}
  var consent by remember(site){mutableStateOf(false)}
  BootikWorkspaceSection(route=="overview"){
- Text(BootikWorkspacePolicy.title(current.role),style=MaterialTheme.typography.titleLarge)
- Text(BootikAccountCatalog.memberLabel(current.functionCode.orEmpty(),current.role),style=MaterialTheme.typography.titleMedium)
- FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){BootikWorkspacePolicy.quick(current.role,current.functionCode).forEach{item->OutlinedButton(onClick={selectRoute(item.id)}){Text(item.label)}}}
+ BootikRoleDashboard(current,site,::selectRoute)
  if(current.role=="promoteur")BootikOrganizationMode(api,current,site,busy||requestId.isNotBlank(),::selectRoute){id->site=id;message=""}
  var activityRows by remember(current.organization,current.member,site){mutableStateOf<List<JSONObject>?>(null)}
  Button(enabled=!busy,onClick={task{val rows=api.operation(current,site,"activities",JSONObject()).getJSONArray("activities");activityRows=(0 until rows.length()).map{rows.getJSONObject(it)}}}){Text("Afficher mes activités")}
@@ -179,5 +188,9 @@ import org.json.JSONObject
  }
  }
  Text(message)
+ }
+ if(workspaceReady&&current!=null)BootikWorkspaceNav(current.role,route,::selectRoute,current.functionCode)
+ }
+ }
  }
 }

@@ -20,7 +20,7 @@ export function workspaceHome(role,functionCode=null){if(!Object.hasOwn(headings
 export function activityGroups(rows,profiles){if(!Array.isArray(rows))throw Error('INVALID_ACTIVITIES');const known=new Map(profiles);const groups={retailer:[],distributor:[]};for(const row of rows){if(!row||typeof row.id!=='string'||!row.id||typeof row.display_name!=='string'||!known.has(row.profile_code)||!Object.hasOwn(groups,row.universe_code))continue;const expected=profiles.findIndex(([code])=>code===row.profile_code)<14?'retailer':'distributor';if(row.universe_code!==expected)continue;groups[expected].push({id:row.id,name:row.display_name,profile:known.get(row.profile_code),code:row.profile_code});}return groups}
 
 // Reorder presentation only; maintain the exact historic route set, including secondary destinations.
-export function orderedWorkspaceRoutes(role,functionCode=null){const original=routeIds(role);if(role==='promoteur'||!Object.hasOwn(professionalQuick,functionCode))return original;const preferred=['overview',...workspaceHome(role,functionCode).quick];return [...new Set([...preferred.filter(id=>original.includes(id)),...original])];}
+export function orderedWorkspaceRoutes(role,functionCode=null){const original=routeIds(role);if(!original.length||role==='promoteur'||!Object.hasOwn(professionalQuick,functionCode))return original;const preferred=['overview',...workspaceHome(role,functionCode).quick];return [...new Set([...preferred.filter(id=>original.includes(id)),...original])];}
 
  // C03/P1: all authorized presentation routes remain available in every viewport.
  export const workspaceGroupOrder=Object.freeze(['Accueil','Activité professionnelle','Abonnement et droits','Compte et sécurité','Aide']);

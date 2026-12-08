@@ -2,6 +2,7 @@ package cm.naxa.bootik
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -13,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -54,6 +56,7 @@ import kotlinx.coroutines.launch
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         val database = Room.databaseBuilder(
             applicationContext,
             BootikLocalDatabase::class.java,
@@ -72,7 +75,7 @@ class MainActivity : ComponentActivity() {
                 var startup by remember { mutableStateOf(savedInstanceState==null) }
                 androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
                     if (connected) BootikConnectedScreen(api,database.scoped()) { startup=false;connected = false }
-                    else Column { Button(onClick = { connected = true }) { Text("Connexion BOOTIK") }; BootikSetupScreen(database = database) }
+                    else Column(Modifier.safeDrawingPadding()) { Button(onClick = { connected = true }) { Text("Connexion BOOTIK") }; BootikSetupScreen(database = database) }
                     if(startup) BootikStartup { startup=false }
                 }
             }
