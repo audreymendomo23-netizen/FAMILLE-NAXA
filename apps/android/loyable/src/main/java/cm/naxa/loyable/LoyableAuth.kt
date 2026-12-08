@@ -20,9 +20,19 @@ internal class LoyableAuth(private val context:Context,private val endpoint:Stri
  private val prefs=context.getSharedPreferences("loyable_installation",Context.MODE_PRIVATE)
  private val installation=prefs.getString("id",null)?:UUID.randomUUID().toString().also{check(prefs.edit().putString("id",it).commit())}
  private fun device()=JSONObject().put("installation_id",installation).put("platform","android").put("label",android.os.Build.MODEL)
+ fun beginActivation(identifier:String,code:String):JSONObject{
+  val id=canonicalActivationLogin(identifier)
+  require(id!=null&&code.matches(Regex("[0-9]{6}")))
+  return request("activation_begin",JSONObject().put("identifier",id).put("code",code))
+ }
+ fun completeActivation(ticket:String,identifier:String,password:String,confirmation:String):JSONObject{
+  val id=canonicalActivationLogin(identifier)
+  require(ticket.matches(Regex("[a-f0-9]{64}"))&&id!=null&&validActivationPassword(password)&&password==confirmation)
+  return request("activation_complete",JSONObject().put("ticket",ticket).put("fields",JSONObject().put("identifier",id).put("password",password).put("confirmation",confirmation)))
+ }
  fun login(identifier:String,password:String,remember:Boolean):NativeSession{
-  require(identifier.trim().uppercase().matches(Regex("LY-[A-Z0-9]{4,12}"))&&password.isNotBlank())
-  return parse(request("login",JSONObject().put("identifier",identifier.trim().uppercase()).put("password",password).put("remember_device",remember)))
+  require(canonicalActivationLogin(identifier)!=null&&password.isNotBlank())
+  return parse(request("login",JSONObject().put("identifier",canonicalActivationLogin(identifier)).put("password",password).put("remember_device",remember)))
  }
  fun refresh(token:String):NativeSession{require(validRefresh(token));return parse(request("refresh",JSONObject().put("refresh_token",token).put("remember_device",true)))}
  fun recovery(identifier:String,note:String){require(identifier.isNotBlank());check(request("request_recovery",JSONObject().put("identifier",identifier.trim().uppercase()).put("request_note",note.take(500))).optBoolean("accepted"))}
