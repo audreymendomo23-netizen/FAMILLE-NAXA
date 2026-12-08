@@ -38,10 +38,30 @@ jobs:
         run: |
           node -e 'require("esbuild").buildSync({entryPoints:["apps/web/zipple/src/business/GuestStudio.test.tsx"],bundle:true,platform:"node",format:"cjs",loader:{".css":"empty"},outfile:"/tmp/zipple-guest-studio.cjs"})'
           node --test /tmp/zipple-guest-studio.cjs
-      - name: Collect approved reference photography (strict source audit)
+      - name: Verify approved pinned reference photography (offline)
         run: |
-          python3 -m pip install --break-system-packages Pillow==11.3.0
-          python3 scripts/zipple/build-dining-reference.py --strict
+          python3 - <<'PY'
+          import json, pathlib, re, hashlib
+          root = pathlib.Path('apps/web/zipple')
+          out = root / 'public/zipple-dining'
+          approved = json.loads((root/'src/business/dining-reference-catalog.json').read_text())['references']
+          rows = json.loads((out/'index.json').read_text())['references']
+          expected = {r['id']:r for r in approved}
+          assert len(rows) == len(expected) == len(approved)
+          assert {r['id'] for r in rows} == set(expected)
+          for row in rows:
+              item = expected[row['id']]
+              assert all(row[k] == item[k] for k in ('file','author','license','aliases'))
+              sha = row['sha256']
+              assert re.fullmatch(r'[0-9a-f]{64}', sha)
+              name = row['id'] + '-' + sha[:16] + '.webp'
+              assert row['path'] == '/zipple-dining/' + name
+              data = (out/name).read_bytes()
+              assert 0 < len(data) == row['bytes'] <= 350000
+              assert hashlib.sha256(data).hexdigest() == sha
+              assert data[:4] == b'RIFF' and data[8:12] == b'WEBP'
+          print(f'{len(rows)} approved local photos verified')
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
