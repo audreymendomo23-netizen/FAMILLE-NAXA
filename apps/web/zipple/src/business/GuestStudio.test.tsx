@@ -191,3 +191,15 @@ test("multiple assignments offer independent focus without granting new permissi
  assert.deepEqual(experienceFocuses("manager",roles,cap,false),[]);
  assert.deepEqual(experienceFocuses("staff",["cashier"],emptyCapabilities,false).map(x=>x.id),["cash"]);
 });
+
+import {CollaborationAdmission,collaborationModes} from "./CollaborationAdmission";
+test("candidate QR explicitly preserves historical path and waits for server admission",()=>{
+ assert.deepEqual(collaborationModes.map(m=>m.id),["M1","M2","M3"]);
+ const html=renderToStaticMarkup(<CollaborationAdmission call={async()=>{throw Error("no network in render")}} online={true} en={false} onOrderAllowed={()=>{}}/>);
+ assert.match(html,/Vérification de la table/);
+ assert.doesNotMatch(html,/Commander pour tout le groupe/);
+ const source=readRegressionSource("apps/web/zipple/src/business/GuestWorkspace.tsx","utf8");
+ assert.match(source,/collaborationCandidate=false/);
+ assert.match(source,/collaborationCandidate&&!demo&&menu\?\.channel==="table"/);
+ assert.match(source,/collaboration&&!admittedOrder&&!pending/);
+});
