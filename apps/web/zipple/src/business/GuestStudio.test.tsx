@@ -266,7 +266,8 @@ test("organizer recovery is restricted to management and retains the normal admi
  assert.match(web,/canRecover=false/);
  assert.match(web,/if\(!canRecover\|\|disabled/);
  assert.match(web,/recovery\.current=\{table_session_id:sessionId,challenge:challenge\.trim\(\),request_id:crypto\.randomUUID\(\),reason:reason\.trim\(\)\}/);
- assert.ok(web.indexOf('await call("collaboration_approve",{table_session_id:sessionId,challenge:body.challenge})')<web.indexOf('await call("collaboration_recover",body)'));
+ assert.doesNotMatch(web,/await call\("collaboration_approve",\{table_session_id:sessionId,challenge:body.challenge\}\)/);
+ assert.match(web,/await call\("collaboration_recover",body\)/);
  assert.match(web,/Avant toute commande uniquement/);
  const parent=readRegressionSource("apps/web/zipple/src/business/Workspace.tsx","utf8");
  assert.match(parent,/canRecover=\{canManage\}/);
