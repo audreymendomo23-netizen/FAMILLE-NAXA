@@ -365,5 +365,8 @@ internal fun grilladLabel(key:String,locale:String):String=if(locale!="en"&&loca
  "Cette semaine" -> if(locale=="en")"This week" else key
  "Ce mois" -> if(locale=="en")"This month" else key
  "Cette année" -> if(locale=="en")"This year" else key
+ "Couleurs" -> if(locale=="en")"Colors" else key
+ "Couleurs du téléphone" -> if(locale=="en")"Phone colors" else key
+ "Couleurs GRILLAD" -> if(locale=="en")"GRILLAD colors" else key
  else -> key
 }

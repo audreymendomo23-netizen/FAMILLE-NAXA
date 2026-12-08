@@ -2,6 +2,8 @@ package cm.naxa.grillad
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.animation.core.*
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
@@ -21,9 +23,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 // Android Beta: system Material You takes precedence; original palette is the pre-31 fallback.
 @Composable internal fun GrilladTheme(dark:Boolean,content:@Composable ()->Unit){
- val fallback=if(dark)darkColorScheme(primary=Color(0xFFFFBA8B),onPrimary=Color(0xFF2B170C),primaryContainer=Color(0xFF633014),onPrimaryContainer=Color(0xFFFFDBC4),secondary=Color(0xFFE5BEA7),onSecondary=Color(0xFF422A1E),secondaryContainer=Color(0xFF583E31),onSecondaryContainer=Color(0xFFFFDBC4),tertiary=Color(0xFFEBC26F),onTertiary=Color(0xFF3E2E09),outline=Color(0xFFAA9180),outlineVariant=Color(0xFF514438),background=Color(0xFF151210),onBackground=Color(0xFFFFF1E7),surface=Color(0xFF241E1A),onSurface=Color(0xFFFFF1E7),surfaceTint=Color(0xFFFFBA8B),surfaceContainerLowest=Color(0xFF151210),surfaceContainerLow=Color(0xFF211A16),surfaceContainer=Color(0xFF2B221C),surfaceContainerHigh=Color(0xFF342922),surfaceContainerHighest=Color(0xFF40332A),surfaceBright=Color(0xFF40332A),surfaceDim=Color(0xFF151210),surfaceVariant=Color(0xFF39291F),onSurfaceVariant=Color(0xFFF0D8C8),error=Color(0xFFFFB4AB),onError=Color(0xFF410002),errorContainer=Color(0xFF93000A),onErrorContainer=Color(0xFFFFDAD6))else lightColorScheme(primary=Color(0xFFB83E18),onPrimary=Color.White,primaryContainer=Color(0xFFFFDBCB),onPrimaryContainer=Color(0xFF411100),secondary=Color(0xFF775849),onSecondary=Color.White,secondaryContainer=Color(0xFFFFDBCB),onSecondaryContainer=Color(0xFF2B160C),tertiary=Color(0xFF775A18),onTertiary=Color.White,outline=Color(0xFF85736A),outlineVariant=Color(0xFFD8C3B8),background=Color(0xFFF7F5EF),onBackground=Color(0xFF1F1F1F),surface=Color.White,onSurface=Color(0xFF1F1F1F),surfaceTint=Color(0xFFB83E18),surfaceContainerLowest=Color.White,surfaceContainerLow=Color(0xFFFDF2E9),surfaceContainer=Color(0xFFF7E9DF),surfaceContainerHigh=Color(0xFFF1E0D4),surfaceContainerHighest=Color(0xFFECD7C8),surfaceBright=Color(0xFFFFF8F3),surfaceDim=Color(0xFFE3D5CA),surfaceVariant=Color(0xFFF3E5D9),onSurfaceVariant=Color(0xFF4A3428),error=Color(0xFFC62828),onError=Color.White,errorContainer=Color(0xFFFFDAD6),onErrorContainer=Color(0xFF410002))
+ val fallback=if(dark)GrilladEmberDark else GrilladEmberLight
  val context=LocalContext.current
- val scheme=if(android.os.Build.VERSION.SDK_INT>=31){if(dark)dynamicDarkColorScheme(context)else dynamicLightColorScheme(context)}else fallback
+ val dynamic=grilladDynamicPalette()
+ val scheme=if(dynamic&&android.os.Build.VERSION.SDK_INT>=31){if(dark)dynamicDarkColorScheme(context)else dynamicLightColorScheme(context)}else fallback
  val typography=androidx.compose.runtime.remember{grilladTypography()}
  MaterialTheme(colorScheme=scheme,typography=typography,shapes=Shapes(extraSmall=RoundedCornerShape(8.dp),small=RoundedCornerShape(12.dp),medium=RoundedCornerShape(16.dp),large=RoundedCornerShape(22.dp),extraLarge=RoundedCornerShape(28.dp)),content=content)
 }
@@ -32,11 +35,11 @@ import androidx.compose.ui.unit.dp
  val motion=android.provider.Settings.Global.getFloat(context.contentResolver,android.provider.Settings.Global.ANIMATOR_DURATION_SCALE,1f)>0f
  val ratio=if(target>0)(ca.toDouble()/target).coerceIn(0.0,1.0).toFloat()else 0f
  val animated by animateFloatAsState(targetValue=ratio,animationSpec=if(motion)spring(dampingRatio=Spring.DampingRatioNoBouncy,stiffness=Spring.StiffnessLow)else snap(),label="grillad-target")
- Card(Modifier.fillMaxWidth(),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.primaryContainer,contentColor=MaterialTheme.colorScheme.onPrimaryContainer),shape=RoundedCornerShape(24.dp)){
-  Column(Modifier.padding(20.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
+ Card(Modifier.fillMaxWidth(),colors=CardDefaults.cardColors(containerColor=Color(0xFFFF6A00),contentColor=Color(0xFF291200)),shape=RoundedCornerShape(24.dp)){
+  Column(Modifier.fillMaxWidth().background(Brush.horizontalGradient(listOf(Color(0xFFFF6A00),Color(0xFFFFCC36)))).padding(20.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
    Text(tr("Chiffre d’affaires"),style=MaterialTheme.typography.labelLarge)
    Text("${ca} F",style=MaterialTheme.typography.headlineLarge,fontWeight=FontWeight.Bold)
-   if(target>0){Text(tr("Objectif")+" : $target F");LinearProgressIndicator(progress={animated.coerceIn(0f,1f)},modifier=Modifier.fillMaxWidth(),color=MaterialTheme.colorScheme.primary,trackColor=MaterialTheme.colorScheme.surfaceVariant)}
+   if(target>0){Text(tr("Objectif")+" : $target F");LinearProgressIndicator(progress={animated.coerceIn(0f,1f)},modifier=Modifier.fillMaxWidth(),color=Color(0xFF291200),trackColor=Color(0xFF291200).copy(alpha=.18f))}
    else Text(tr("Objectif non défini"),style=MaterialTheme.typography.bodySmall)
   }
  }
@@ -44,7 +47,7 @@ import androidx.compose.ui.unit.dp
 @Composable internal fun GrilladMetric(label:String,value:String,modifier:Modifier=Modifier){Card(modifier,colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.surfaceContainerLow)){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){Text(label,style=MaterialTheme.typography.labelMedium);Text(value,style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.SemiBold)}}}
 
 @Composable internal fun GrilladAuthHero(subtitle:String,photoDescription:String="Grillade sur braises"){
- Card(Modifier.fillMaxWidth(),colors=CardDefaults.cardColors(containerColor=Color(0xFF1F1F1F),contentColor=Color(0xFFF7F5EF)),shape=RoundedCornerShape(26.dp)){
+ Card(Modifier.fillMaxWidth(),colors=CardDefaults.cardColors(containerColor=Color(0xFF32150A),contentColor=Color(0xFFFFF3E8)),shape=RoundedCornerShape(26.dp)){
   Column(Modifier.padding(24.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
    GrilladBrandMark(light=true)
    Text(subtitle,style=MaterialTheme.typography.titleMedium)

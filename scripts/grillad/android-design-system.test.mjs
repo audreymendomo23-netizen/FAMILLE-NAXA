@@ -22,7 +22,13 @@ test('official rounded vector resources and license are bundled locally',()=>{
 });
 test('confirmed fallback text and container pairs meet WCAG AA contrast',()=>{
  function lum(hex){const [r,g,b]=hex.match(/../g).map(s=>parseInt(s,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b}
- for(const [a,b] of [['B83E18','FFFFFF'],['FFBA8B','2B170C'],['FFDBCB','411100'],['633014','FFDBC4'],['FDF2E9','1F1F1F'],['211A16','FFF1E7'],['FFDAD6','410002'],['93000A','FFDAD6']]){
+ for(const [a,b] of [["FF6A00","291200"],["FF9A36","291200"],["FFC400","2D2100"],["C92C19","FFFFFF"],["FF7566","360900"],["FFE0C2","451B00"],["FFF0AA","302300"],["783000","FFE0C2"],["5C4500","FFF0AA"],["FFF4E8","251A12"],["2C1B12","FFF3E8"],["FF6A00","291200"],["FFCC36","291200"]]){
   const v=[lum(a),lum(b)].sort((x,y)=>y-x);assert.ok((v[0]+.05)/(v[1]+.05)>=4.5,a+' / '+b);
  }
+});
+
+test('vivid palette stays selectable and system colors stay default',()=>{
+ const palette=read('java/cm/naxa/grillad/GrilladPalette.kt').toString();const theme=read('java/cm/naxa/grillad/GrilladTheme.kt').toString();
+ assert.match(palette,/getBoolean\(PALETTE_KEY,true\)/);assert.match(theme,/if\(dynamic&&android.os.Build.VERSION.SDK_INT>=31\)/);
+ for(const color of ['FF6A00','FFC400','C92C19','FF9A36','FF7566'])assert.ok(palette.includes('0xFF'+color));
 });

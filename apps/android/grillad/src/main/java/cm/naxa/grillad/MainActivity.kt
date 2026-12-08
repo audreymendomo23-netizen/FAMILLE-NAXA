@@ -61,7 +61,7 @@ class MainActivity:FragmentActivity(){
     "Vidéosurveillance"->Text("NAXA SECURITY non raccordée. Aucun flux vidéo réel.")
     "ZIPPLE Connect"->Text("Partenariat Snack-Bar non raccordé. Aucun QR ou paiement réel.")
     "Abonnement"->{listOf("ACCESS","PREMIUM").forEach{p->Text("$p : ${planPrice(p,false)} F/mois · ${planPrice(p,true)} F/an");Button({act{require(p!="ACCESS"||ledger.sites.size==1){"Sites supplémentaires présents"};ledger.plan=p}}){Text("Tester $p")}};Text("Aucun achat ou abonnement réel.")}
-    "Profil"->{Text("Promoteur fictif ; authentification réelle à raccorder.");Text("Apparence",style=MaterialTheme.typography.titleMedium);listOf("Système","Clair","Sombre").forEach{m->OutlinedButton({onAppearance(m)},Modifier.fillMaxWidth().heightIn(min=48.dp)){Text(if(appearance==m)"✓ $m" else m)}}}
+    "Profil"->{Text("Promoteur fictif ; authentification réelle à raccorder.");Text("Apparence",style=MaterialTheme.typography.titleMedium);GrilladPaletteChoices();listOf("Système","Clair","Sombre").forEach{m->OutlinedButton({onAppearance(m)},Modifier.fillMaxWidth().heightIn(min=48.dp)){Text(if(appearance==m)"✓ $m" else m)}}}
     "Aide"->Text("Catalogue → caisse → préparations → ventes. Support en ligne non raccordé.")
    }
   }
