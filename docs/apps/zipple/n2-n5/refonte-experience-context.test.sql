@@ -30,6 +30,13 @@ begin
  v:=public.zp_experience_context(repeat('b',64),'42000000-0000-0000-0000-000000000002');
  if v->>'configured' is distinct from 'false' or v->'space' is distinct from 'null'::jsonb then raise exception 'UNCONFIGURED_CONTEXT';end if;
  if public.zp_workspace_snapshot(repeat('b',64),'42000000-0000-0000-0000-000000000002','profile')->'profile'->>'role' is distinct from 'staff' then raise exception 'PROFILE_REGRESSION';end if;
+ v:=public.zp_site_design_read(repeat('a',64),s);
+ if v->>'revision'<>'0' then raise exception 'DESIGN_DEFAULT';end if;
+ v:=public.zp_site_design_write(repeat('a',64),s,0,'settings','#112233','#AABBCC','visual',null,null);
+ if v->>'style'<>'visual' or v->>'revision'<>'1' then raise exception 'DESIGN_SAVE';end if;
+ if public.zp_guest_design(repeat(md5('1:1'),2))->>'primary_color'<>'#112233' then raise exception 'GUEST_DESIGN';end if;
+ begin perform public.zp_site_design_write(repeat('b',64),s,1,'settings','#112233','#AABBCC','express',null,null);raise exception 'STAFF_DESIGN_WRITE';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
+ begin perform public.zp_site_design_write(repeat('a',64),s,0,'settings','#112233','#AABBCC','express',null,null);raise exception 'STALE_DESIGN_WRITE';exception when others then if sqlerrm<>'STALE_DESIGN' then raise;end if;end;
  v:=public.zp_experience_context(repeat('b',64),s);
  if v->>'space'<>'restaurant' or v->>'role'<>'staff' or v->>'business_access'<>'true' or v->'operation_roles'<>'[]'::jsonb then raise exception 'CONTEXT_WRONG';end if;
  begin perform public.zp_business_snapshot(repeat('b',64),s);raise exception 'ORDER_PERMISSION_ELEVATED';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
