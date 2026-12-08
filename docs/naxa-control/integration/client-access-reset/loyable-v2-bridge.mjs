@@ -25,7 +25,7 @@ export function createLoyableV2Bridge({rpc,url,anon,service,key,passwordAllowed,
  return {
   async issue(actor,request){return activation.issue({app:'loyable',actor,request})},
   async begin(fields,rateContext){return activation.begin({app:'loyable',identifier:fields.identifier,code:fields.code,rateContext})},
-  async complete(ticket,fields){return activation.complete({app:'loyable',ticket,fields})},
+  async complete(ticket,fields,rateContext){if(await allowAttempt(rateContext,'activation-complete')!==true)return {ok:false,error:'ACTIVATION_DENIED'};return activation.complete({app:'loyable',ticket,fields})},
   async resolve(identifier){const login=canonicalPersonalLogin('loyable',identifier);if(!login)return null;const account=await rpc('ly_v2_gateway_resolve',{p_identifier:login});return uuid.test(account??'')?account:null}
  };
 }
