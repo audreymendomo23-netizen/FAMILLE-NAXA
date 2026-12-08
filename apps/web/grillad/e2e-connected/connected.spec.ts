@@ -22,3 +22,36 @@ test('QR grillades public: distinct basket and replay of same order',async({page
  await page.context().route('https://grillad-fixture.supabase.co/functions/v1/grillad',async route=>{const req=route.request();const headers={'Access-Control-Allow-Origin':'http://127.0.0.1:4181','Access-Control-Allow-Headers':'authorization,apikey,content-type','Access-Control-Allow-Methods':'POST,OPTIONS'};if(req.method()==='OPTIONS'){await route.fulfill({status:204,headers});return}const b=req.postDataJSON();expect(b.qr).toBe(qr);let result:any;if(b.action==='connect_catalog')result={items:[{id:item,name:'Poulet test',family:'Poulet',price:1000,available:true}]};else if(b.action==='connect_submit'){expect(b.lines).toEqual([{item,qty:2}]);attempts++;if(attempts===1){orderId=b.order;await route.fulfill({status:503,headers,json:{error:'SERVICE_UNAVAILABLE'}});return}expect(b.order).toBe(orderId);result={id:orderId,status:'submitted',total:2000}}else if(b.action==='connect_status'){expect(b.order).toBe(orderId);result={id:orderId,status:'ready',total:2000}}else throw Error('Unexpected action');await route.fulfill({status:200,headers,json:{result}})});
  await page.goto('/#connect='+qr);await expect(page.getByRole('heading',{name:'Grillades'})).toBeVisible();await page.getByRole('button',{name:'Ajouter Poulet test'}).click();await page.getByRole('button',{name:'Ajouter Poulet test'}).click();await page.getByRole('button',{name:'Envoyer la commande'}).click();await expect(page.getByText(/Confirmation incertaine. Ne créez/)).toBeVisible();await page.reload();await expect(page.getByText(/Confirmation incertaine. Ne créez/)).toBeVisible();const reopened=await page.context().newPage();await page.close();await reopened.goto('/#connect='+qr);await expect(reopened.getByText(/Confirmation incertaine. Ne créez/)).toBeVisible();await reopened.getByRole('button',{name:'Vérifier la même commande'}).click();await expect(reopened.getByRole('heading',{name:'Commande transmise'})).toBeVisible();await reopened.getByRole('button',{name:'Actualiser le statut'}).click();await expect(reopened.getByRole('heading',{name:'Prête'})).toBeVisible();expect(attempts).toBe(2);
 });
+
+test('configured public fish composition retains exact SKU and revision after an unrelated receipt and reload',async({page})=>{
+ const qr='fixture_grillad_variant_token_12345678901234567890',attributes={type:'Tilapia',portion:'Entier',cuisson:'Braisé',assaisonnement:'Doux'};
+ const expected=[{item,qty:1,variant_revision:3,attributes}];let order='',attempts=0;
+ await page.context().route('https://grillad-fixture.supabase.co/functions/v1/grillad',async route=>{
+  const req=route.request(),headers={'Access-Control-Allow-Origin':'http://127.0.0.1:4181','Access-Control-Allow-Headers':'authorization,apikey,content-type','Access-Control-Allow-Methods':'POST,OPTIONS'};
+  if(req.method()==='OPTIONS'){await route.fulfill({status:204,headers});return}
+  const b=req.postDataJSON();expect(b.qr).toBe(qr);let result:any;
+  if(b.action==='connect_catalog')result={items:[{id:item,name:'Tilapia entier braisé',family:'Poisson',price:3500,available:true,variant_revision:3,attributes}]};
+  else if(b.action==='connect_submit'){
+   expect(b.lines).toEqual(expected);attempts++;
+   if(attempts===1){order=b.order;result={id:org,status:'submitted',total:3500}}
+   else{expect(b.order).toBe(order);result={id:order,status:'submitted',total:3500}}
+  }else if(b.action==='connect_status'){expect(b.order).toBe(order);result={id:order,status:'ready',total:3500}}
+  else throw Error('Unexpected action '+b.action);
+  await route.fulfill({status:200,headers,json:{result}});
+ });
+ await page.goto('/#connect='+qr);
+ await page.getByRole('button',{name:'Composer avec le Grill Builder'}).click();
+ await page.getByRole('button',{name:'Tilapia',exact:true}).click();
+ await page.getByRole('button',{name:/Tilapia entier braisé/}).filter({hasText:'FCFA'}).click();
+ await page.getByRole('button',{name:'Ajouter cette composition au panier'}).click();
+ await page.getByRole('button',{name:'Envoyer la commande'}).click();
+ await expect(page.getByText(/Confirmation incertaine. Ne créez/)).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Commande transmise'})).toHaveCount(0);
+ await page.reload();
+ await expect(page.getByText(/Confirmation incertaine. Ne créez/)).toBeVisible();
+ await page.getByRole('button',{name:'Vérifier la même commande'}).click();
+ await expect(page.getByRole('heading',{name:'Commande transmise'})).toBeVisible();
+ await page.getByRole('button',{name:'Actualiser le statut'}).click();
+ await expect(page.getByRole('heading',{name:'Prête'})).toBeVisible();
+ expect(attempts).toBe(2);
+});
