@@ -119,7 +119,7 @@ begin
   perform public.zp_sales_assign(repeat('a',64),s,'32000000-0000-0000-0000-000000000002',cust,false);
   if jsonb_array_length(public.zp_sales_workspace(repeat('b',64),s)->'customers')<>0 then raise exception 'SALES_REVOKED';end if;
  end;
-end$;
+end$$;
 reset role;
 do $$begin if has_function_privilege('anon','public.zp_experience_context(text,uuid)','EXECUTE') then raise exception 'PUBLIC_SCOPE';end if;end$$;
 rollback;
