@@ -101,11 +101,11 @@ do $test$ declare o uuid:=current_setting('grillad.test.org')::uuid;s uuid:=curr
  begin perform public.grillad_connect_pair_check(repeat('c',64),repeat('9',64));raise exception 'unpaired table accepted';exception when insufficient_privilege then null;end;
  if not public.grillad_connect_pair_set(e,repeat('9',64),op,repeat('8',64),true) then raise exception 'pair registration';end if;
  v:=public.grillad_connect_pair_check(repeat('c',64),repeat('9',64));if v->>'approved'<>'true' then raise exception 'paired QR';end if;
- if public.grillad_menu_design_public(repeat('c',64))->'design'->>'title'<>'Carte test' then raise exception 'draft leaked into public menu';end if;
- if public.grillad_menu_public_read(current_setting('grillad.test.public_menu_slug')::uuid)->'design'->>'title'<>'Carte test' then raise exception 'public classic menu';end if;
+ if public.grillad_menu_design_public(repeat('c',64))->'design'->>'title' is distinct from 'Carte test' then raise exception 'draft leaked into public menu';end if;
+ if public.grillad_menu_public_read(current_setting('grillad.test.public_menu_slug')::uuid)->'design'->>'title' is distinct from 'Carte test' then raise exception 'public classic menu';end if;
  begin perform public.grillad_menu_public_read(gen_random_uuid());raise exception 'invalid public slug';exception when insufficient_privilege then null;end;
  if jsonb_array_length(public.grillad_market_list(repeat('9',64))->'partners')<>1 then raise exception 'market directory missing';end if;
- if public.grillad_market_request(repeat('9',64),e,'design',null,null)->'design'->>'title'<>'Carte test' then raise exception 'market design';end if;
+ if public.grillad_market_request(repeat('9',64),e,'design',null,null)->'design'->>'title' is distinct from 'Carte test' then raise exception 'market design';end if;
  begin perform public.grillad_market_request(repeat('7',64),e,'catalog',null,null);raise exception 'other table accessed partner';exception when insufficient_privilege then null;end;
  begin perform public.grillad_market_request(repeat('9',64),gen_random_uuid(),'catalog',null,null);raise exception 'other partner accessed';exception when insufficient_privilege then null;end;
 
@@ -263,6 +263,19 @@ do $test$ declare scopes jsonb:=public.grillad_renewal_workspace();begin
   perform public.grillad_central_provision(gen_random_uuid(),auth.uid(),auth.uid(),'+237699000021','Test central alias','Site alias','grillad_premium_month');
   raise exception 'direct native provisioning allowed';
  exception when insufficient_privilege then null;end;
+end $test$;
+reset role;
+set role authenticated;
+select set_config('request.jwt.claim.sub','c1000000-0000-0000-0000-000000000001',true);
+select set_config('request.jwt.claims','{"session_id":"c1000000-0000-0000-0000-000000000011"}',true);
+do $test$ declare o uuid:=current_setting('grillad.test.org')::uuid;s uuid:=current_setting('grillad.test.site')::uuid;v jsonb;begin
+ v:=public.grillad_menu_public_toggle(o,s,false);
+ if v->>'public_slug' is not null then raise exception 'public menu revocation failed';end if;
+end $test$;
+reset role;
+set role service_role;
+do $test$ begin
+ begin perform public.grillad_menu_public_read(current_setting('grillad.test.public_menu_slug')::uuid);raise exception 'revoked public slug accepted';exception when insufficient_privilege then null;end;
 end $test$;
 reset role;
 rollback;
