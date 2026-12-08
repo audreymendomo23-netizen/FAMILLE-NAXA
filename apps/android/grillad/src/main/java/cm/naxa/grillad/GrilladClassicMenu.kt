@@ -24,7 +24,7 @@ import androidx.compose.ui.layout.ContentScale
 import android.util.Base64
 
 private data class MenuLine(val name:String,val family:String,val price:Long,val available:Boolean)
-private data class MenuDocument(val title:String,val site:String,val items:List<MenuLine>,val photos:Boolean,val accent:Int)
+private data class MenuDocument(val title:String,val site:String,val items:List<MenuLine>,val photos:Boolean,val accent:Int,val logo:String?,val cover:String?,val publicUrl:String?)
 private fun menuLines(items:List<JSONObject>)=items.mapNotNull{
  val family=it.optString("family");val price=it.optLong("price",-1);val name=it.optString("name")
  if(family !in families||price<=0||name.isBlank()||!it.optBoolean("active",true))null
@@ -35,15 +35,19 @@ private fun menuLines(items:List<JSONObject>)=items.mapNotNull{
  var open by remember{mutableStateOf(false)};var title by remember{mutableStateOf("Carte des grillades")}
  var photos by remember{mutableStateOf(true)};var accent by remember{mutableIntStateOf(0xFFC2410C.toInt())}
  val scope=rememberCoroutineScope()
- var revision by remember{mutableStateOf<Long?>(null)};var published by remember{mutableStateOf<Long?>(null)}
+ var revision by remember{mutableStateOf<Long?>(null)};var published by remember{mutableStateOf<Long?>(null)};var slug by remember{mutableStateOf<String?>(null)};var savedDesign by remember{mutableStateOf<JSONObject?>(null)}
  var logo by remember{mutableStateOf<String?>(null)};var cover by remember{mutableStateOf<String?>(null)}
  var saving by remember{mutableStateOf(false)};var status by remember{mutableStateOf("")}
  fun applyServer(v:JSONObject,load:Boolean){
   revision=v.optLong("revision",-1).takeIf{it>=0}
   published=if(v.isNull("published_revision"))null else v.optLong("published_revision")
+  slug=v.optString("public_slug").takeIf{it.matches(Regex("[a-fA-F0-9-]{36}"))};savedDesign=v.optJSONObject("draft")
   if(load)v.optJSONObject("draft")?.let{d->title=d.optString("title","Carte des grillades");photos=d.optBoolean("photos",true);accent=runCatching{android.graphics.Color.parseColor(d.optString("accent"))}.getOrDefault(0xFFC2410C.toInt());logo=if(d.isNull("logo"))null else d.optString("logo");cover=if(d.isNull("cover"))null else d.optString("cover")}
  }
  LaunchedEffect(open){if(open){revision=null;status="";try{applyServer(request(obj("action" to "menu_design_read")),true)}catch(e:CancellationException){throw e}catch(_:Exception){status="Serveur indisponible : aperçu local uniquement."}}}
+ fun currentDesign()=obj("title" to title.trim().ifBlank{"Carte des grillades"},"accent" to String.format(java.util.Locale.ROOT,"#%06X",accent and 0xFFFFFF),"photos" to photos,"logo" to (logo?:JSONObject.NULL),"cover" to (cover?:JSONObject.NULL))
+ val directLink=slug?.let{"https://grillad.pages.dev/#menu="+it}
+ val matchesPublication=revision!=null&&revision==published&&savedDesign?.let{d->val current=currentDesign();d.optString("title")==current.optString("title")&&d.optString("accent").equals(current.optString("accent"),ignoreCase=true)&&d.optBoolean("photos")==photos&&d.optString("logo")==current.optString("logo")&&d.optString("cover")==current.optString("cover")}==true
  var pending by remember{mutableStateOf<MenuDocument?>(null)};var result by remember{mutableStateOf("")}
  val launcher=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")){uri->
   val doc=pending;pending=null
@@ -63,12 +67,17 @@ private fun menuLines(items:List<JSONObject>)=items.mapNotNull{
      val expected=revision?:return@OutlinedButton
      saving=true;status=""
      scope.launch{try{
-      val design=obj("title" to title.trim().ifBlank{"Carte des grillades"},"accent" to String.format(java.util.Locale.ROOT,"#%06X",accent and 0xFFFFFF),"photos" to photos,"logo" to logo,"cover" to cover)
+      val design=currentDesign()
       val v=request(obj("action" to "menu_design_write","revision" to expected,"publish" to publish,"design" to design))
       check(v.optLong("revision")==expected+1);applyServer(v,false);status=if(publish)"Design publié." else "Brouillon enregistré."
      }catch(e:CancellationException){throw e}catch(_:Exception){revision=null;status="Enregistrement non confirmé. Rouvrez la carte."}finally{saving=false}}
     },enabled=enabled&&!saving,modifier=Modifier.fillMaxWidth()){Text(if(publish)"Publier le design" else "Enregistrer le brouillon")}}
    }
+   if(owner&&published!=null){
+    OutlinedButton({saving=true;scope.launch{try{val v=request(obj("action" to "menu_public_toggle","enabled" to (slug==null)));applyServer(v,false);status=if(slug!=null)"Lien public activé." else "Lien révoqué."}catch(e:CancellationException){throw e}catch(_:Exception){status="Modification du lien non confirmée."}finally{saving=false}}},enabled=enabled&&!saving,modifier=Modifier.fillMaxWidth()){Text(if(slug==null)"Activer le lien public autonome" else "Révoquer le lien public")}
+   }
+   if(directLink!=null)OutlinedButton({context.startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT,directLink),"Partager la carte"))},enabled=!saving,modifier=Modifier.fillMaxWidth()){Text("Partager la carte publiée")}
+   if(directLink!=null&&!matchesPublication)Text("Le QR du menu publié n’est ajouté au PDF que lorsque l’aperçu correspond à la version publiée.",style=MaterialTheme.typography.bodySmall)
    if(status.isNotBlank())Text(status)
    listOf(cover to false,logo to true).forEach{(src,isLogo)->if(src!=null){val bm=remember(src){runCatching{val bytes=Base64.decode(src.substringAfter(","),Base64.DEFAULT);BitmapFactory.decodeByteArray(bytes,0,bytes.size)?.asImageBitmap()}.getOrNull()};if(bm!=null)Image(bm,contentDescription=if(isLogo)"Logo de l’établissement" else "Couverture de la carte",modifier=if(isLogo)Modifier.size(80.dp) else Modifier.fillMaxWidth().height(140.dp),contentScale=ContentScale.Fit)}}
    Text(title.ifBlank{"Carte des grillades"},style=MaterialTheme.typography.headlineSmall)
@@ -82,7 +91,7 @@ private fun menuLines(items:List<JSONObject>)=items.mapNotNull{
     }}
    }}
    Text("Prix et disponibilités à la date d’export. Confirmation du vendeur requise. QR public uniquement depuis un lien partenaire autorisé.",style=MaterialTheme.typography.bodySmall)
-   Button({pending=MenuDocument(title.ifBlank{"Carte des grillades"},site,lines,photos,accent);launcher.launch("grillad-carte.pdf")},enabled=enabled&&lines.isNotEmpty(),modifier=Modifier.fillMaxWidth().heightIn(min=52.dp)){Text("Exporter la carte PDF")}
+   Button({pending=MenuDocument(title.ifBlank{"Carte des grillades"},site,lines,photos,accent,logo,cover,directLink.takeIf{matchesPublication});launcher.launch("grillad-carte.pdf")},enabled=enabled&&lines.isNotEmpty(),modifier=Modifier.fillMaxWidth().heightIn(min=52.dp)){Text("Exporter la carte PDF")}
    if(result.isNotEmpty())Text(result)
   }
  }
@@ -100,6 +109,10 @@ private fun writeClassicMenu(context:Context,uri:Uri,doc:MenuDocument){
  fun next(){page?.let{pdf.finishPage(it)};pageNumber++;page=pdf.startPage(PdfDocument.PageInfo.Builder(595,842,pageNumber).create());line("GRILLAD",40f,42f,14f,true,doc.accent);line(doc.title.take(68),40f,66f,18f,true);line(doc.site.take(80),40f,85f);paint.color=doc.accent;page!!.canvas.drawRect(40f,96f,555f,99f,paint);y=122f}
  try{
   next()
+  listOf(doc.cover to false,doc.logo to true).forEach{(src,logo)->if(src!=null){
+   val bitmap=runCatching{val bytes=Base64.decode(src.substringAfter(","),Base64.DEFAULT);BitmapFactory.decodeByteArray(bytes,0,bytes.size)}.getOrNull()
+   if(bitmap!=null){try{val ratio=minOf((if(logo)90f else 515f)/bitmap.width,(if(logo)75f else 140f)/bitmap.height);val w=bitmap.width*ratio;val h=bitmap.height*ratio;page!!.canvas.drawBitmap(bitmap,null,RectF(40f,y,40f+w,y+h),paint);y+=h+12f}finally{bitmap.recycle()}}
+  }}
   families.forEach{family->val group=doc.items.filter{it.family==family};if(group.isNotEmpty()){
    if(y>700)next();line(family,40f,y,15f,true,doc.accent);y+=24
    group.forEach{item->
@@ -118,6 +131,15 @@ private fun writeClassicMenu(context:Context,uri:Uri,doc:MenuDocument){
    }
   }}
   if(doc.photos){val credits=doc.items.mapNotNull{grilladReference(it.name)}.distinctBy{it.res};if(credits.isNotEmpty()){if(y+45>785)next();line("Crédits photographiques — références illustratives",40f,y,12f,true);y+=22f;credits.forEach{ref->listOf(ref.credit,ref.source,ref.licenseUrl,"Redimensionnement / WebP").flatMap{it.chunked(100)}.forEach{s->if(y>780)next();line(s,40f,y,8f);y+=12f};y+=8f}}}
+  doc.publicUrl?.let{url->
+   if(y+165>785)next()
+   val matrix=com.google.zxing.qrcode.QRCodeWriter().encode(url,com.google.zxing.BarcodeFormat.QR_CODE,128,128,mapOf(com.google.zxing.EncodeHintType.MARGIN to 4,com.google.zxing.EncodeHintType.ERROR_CORRECTION to com.google.zxing.qrcode.decoder.ErrorCorrectionLevel.M))
+   val size=128f;val step=size/matrix.width
+   paint.color=android.graphics.Color.WHITE;page!!.canvas.drawRect(40f,y,40f+size,y+size,paint)
+   paint.color=android.graphics.Color.BLACK
+   for(row in 0 until matrix.height)for(col in 0 until matrix.width)if(matrix[col,row])page!!.canvas.drawRect(40f+col*step,y+row*step,40f+(col+1)*step,y+(row+1)*step,paint)
+   y+=size+12f;line("Scannez pour consulter la carte publiée actualisée.",40f,y,10f);y+=15f
+  }
   if(y+55>790)next()
   line("Prix et disponibilités à la date d’export ; confirmation du vendeur requise.",40f,y+16,10f)
   line(java.time.ZonedDateTime.now(java.time.ZoneId.of("Africa/Douala")).toLocalDateTime().toString(),40f,y+32,10f)
