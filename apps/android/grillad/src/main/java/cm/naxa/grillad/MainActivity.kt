@@ -36,7 +36,7 @@ class MainActivity:FragmentActivity(){
  fun go(p:String){page=p;message=""}
  fun act(f:()->Unit){try{f();revision++;message="Opération démo enregistrée"}catch(e:Exception){message=e.message?:"Opération refusée"}}
  val current=remember(revision,site){ledger.items.filter{it.site==site}};val r=remember(revision,site){ledger.report(site,dayKey())}
- ModalNavigationDrawer(drawerState=drawer,drawerContent={ModalDrawerSheet{Column(Modifier.fillMaxHeight().verticalScroll(rememberScrollState()).padding(12.dp)){GrilladBrandMark();secondary.forEach{p->NavigationDrawerItem(label={Text(p)},selected=page==p,onClick={go(p);scope.launch{drawer.close()}})}}}}){
+ ModalNavigationDrawer(drawerState=drawer,drawerContent={ModalDrawerSheet(drawerContainerColor=MaterialTheme.colorScheme.surface){Column(Modifier.fillMaxHeight().verticalScroll(rememberScrollState()).padding(12.dp)){GrilladBrandMark();secondary.forEach{p->NavigationDrawerItem(label={Text(p)},selected=page==p,onClick={go(p);scope.launch{drawer.close()}})}}}}){
  Scaffold(containerColor=MaterialTheme.colorScheme.background,bottomBar={
   NavigationBar(containerColor=MaterialTheme.colorScheme.surface){groups.entries.forEach{g->NavigationBarItem(selected=group==g.key,onClick={go(g.value.first())},icon={GrilladBetaTabIcon(g.key)},label={Text(g.key,maxLines=2)},alwaysShowLabel=true)}}
  }){insets->

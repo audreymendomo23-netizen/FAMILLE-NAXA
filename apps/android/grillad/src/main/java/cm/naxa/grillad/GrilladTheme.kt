@@ -31,7 +31,9 @@ import androidx.compose.ui.unit.dp
  val baseScheme=if(dynamic&&android.os.Build.VERSION.SDK_INT>=31){if(dark)dynamicDarkColorScheme(context)else dynamicLightColorScheme(context)}else fallback
  val scheme=if(dark)baseScheme else grilladWhiteSurfaces(baseScheme)
  val typography=androidx.compose.runtime.remember{grilladTypography()}
- MaterialTheme(colorScheme=scheme,typography=typography,shapes=Shapes(extraSmall=RoundedCornerShape(8.dp),small=RoundedCornerShape(12.dp),medium=RoundedCornerShape(16.dp),large=RoundedCornerShape(22.dp),extraLarge=RoundedCornerShape(28.dp)),content=content)
+ MaterialTheme(colorScheme=scheme,typography=typography,shapes=Shapes(extraSmall=RoundedCornerShape(8.dp),small=RoundedCornerShape(12.dp),medium=RoundedCornerShape(16.dp),large=RoundedCornerShape(22.dp),extraLarge=RoundedCornerShape(28.dp))){
+  Surface(Modifier.fillMaxSize(),color=scheme.background,contentColor=scheme.onBackground,content=content)
+ }
 }
 @Composable internal fun GrilladHero(ca:Long,target:Long,tr:(String)->String={it}){
  val context=LocalContext.current

@@ -118,7 +118,7 @@ internal fun bounds(period:String):Pair<String,String>{val d=LocalDate.parse(day
  val backAllowed=!busy&&!contextualMenu&&!drawerState.isOpen
  fun backPage(){if(backAllowed)history=grilladBack(history,navPolicy)}
  ModalNavigationDrawer(drawerState=drawerState,gesturesEnabled=!busy,drawerContent={
-  ModalDrawerSheet{Column(Modifier.fillMaxHeight().verticalScroll(rememberScrollState()).padding(16.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
+  ModalDrawerSheet(drawerContainerColor=MaterialTheme.colorScheme.surface){Column(Modifier.fillMaxHeight().verticalScroll(rememberScrollState()).padding(16.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
    GrilladBrandMark();secondary.forEach{p->NavigationDrawerItem(modifier=Modifier.testTag("grillad.navigation.drawer."+p),label={Text(tr(p))},icon={GrilladBetaTabIcon(p)},selected=page==p,onClick={if(!busy){navigate(p);scope.launch{drawerState.close()}}})}
    if(drawerState.isOpen){
    HorizontalDivider()
@@ -129,9 +129,9 @@ internal fun bounds(period:String):Pair<String,String>{val d=LocalDate.parse(day
  }){
  BoxWithConstraints(Modifier.fillMaxSize()){
  val rail=grilladUsesRail(maxWidth.value,androidx.compose.ui.platform.LocalDensity.current.fontScale)
- Scaffold(bottomBar={if(!rail)NavigationBar{groups.forEach{(g,p)->NavigationBarItem(selected=group==g,onClick={navigate(p.first())},enabled=!busy,modifier=Modifier.testTag("grillad.navigation.tab."+g).semantics{contentDescription=tr(g)},icon={GrilladBetaTabIcon(g)},label={Text(tr(g),maxLines=2,textAlign=androidx.compose.ui.text.style.TextAlign.Center)})}}}){insets->
+ Scaffold(bottomBar={if(!rail)NavigationBar(containerColor=MaterialTheme.colorScheme.surface){groups.forEach{(g,p)->NavigationBarItem(selected=group==g,onClick={navigate(p.first())},enabled=!busy,modifier=Modifier.testTag("grillad.navigation.tab."+g).semantics{contentDescription=tr(g)},icon={GrilladBetaTabIcon(g)},label={Text(tr(g),maxLines=2,textAlign=androidx.compose.ui.text.style.TextAlign.Center)})}}}){insets->
  Row(Modifier.fillMaxSize().padding(insets)){
- if(rail)NavigationRail(Modifier.fillMaxHeight().testTag("grillad.navigation.rail")){groups.forEach{(g,p)->NavigationRailItem(selected=group==g,onClick={navigate(p.first())},enabled=!busy,modifier=Modifier.testTag("grillad.navigation.tab."+g).semantics{contentDescription=tr(g)},icon={GrilladBetaTabIcon(g)},label={Text(tr(g),maxLines=2,textAlign=androidx.compose.ui.text.style.TextAlign.Center)})}}
+ if(rail)NavigationRail(Modifier.fillMaxHeight().testTag("grillad.navigation.rail"),containerColor=MaterialTheme.colorScheme.surface){groups.forEach{(g,p)->NavigationRailItem(selected=group==g,onClick={navigate(p.first())},enabled=!busy,modifier=Modifier.testTag("grillad.navigation.tab."+g).semantics{contentDescription=tr(g)},icon={GrilladBetaTabIcon(g)},label={Text(tr(g),maxLines=2,textAlign=androidx.compose.ui.text.style.TextAlign.Center)})}}
 
  Column(Modifier.weight(1f).fillMaxHeight().imePadding().padding(horizontal=12.dp,vertical=8.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(8.dp),verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){TextButton({scope.launch{drawerState.open()}},enabled=!busy,modifier=Modifier.heightIn(min=48.dp).testTag("grillad.navigation.menu")){GrilladBetaTabIcon("Menu",tr("Menu"))};GrilladBrandMark(compact=true);if(motion&&(appearance=="Sombre"||(appearance=="Système"&&androidx.compose.foundation.isSystemInDarkTheme()))){val animations=android.provider.Settings.Global.getFloat(context.contentResolver,android.provider.Settings.Global.ANIMATOR_DURATION_SCALE,1f)>0f;GrilladNightGuide(animated=animations)}}
