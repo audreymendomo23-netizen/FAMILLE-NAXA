@@ -289,7 +289,7 @@ test("Android ALPHA keeps Material You primary and a role-scoped responsive home
  assert.match(native,/val primary=projection.primary.mapNotNull/);
  assert.match(native,/val essentials=primary\.filter/);
  assert.match(native,/if\(maxWidth<320.dp\)/);
- assert.match(native,/when\(zippleSafeRoute\(route,projection.allowed\).id\)/);
+ assert.match(native,/when\(zippleSafeRoute\(renderRoute,projection.allowed\).id\)/);
  assert.match(policy,/requested.takeIf \{ it in allowed \} \?: ZippleRoute.HOME/);
  assert.match(native,/secondary\.forEach/);
 });
@@ -314,7 +314,7 @@ test("Android bounded drawer and bottom navigation preserve site and account con
  assert.match(native,/ModalNavigationDrawer\(drawerState=drawerState/);
  assert.match(native,/NavigationBarItem\(selected=tab==d.id,onClick=d.action/);
  assert.match(native,/accountControls\(\)/);
- assert.match(native,/PredictiveBackHandler\(enabled=zippleShouldHandleBack\(route,drawerState.isOpen\)\)/);
+ assert.match(native,/PredictiveBackHandler\(enabled=!ZIPPLE_NAV3_HOST&&zippleShouldHandleBack\(route,drawerState.isOpen\)\)/);
  const policy=readRegressionSource("apps/android/zipple/src/main/java/cm/naxa/zipple/ZippleNavigationPolicy.kt","utf8");
  assert.match(policy,/!drawerOpen && route != ZippleRoute.HOME/);
 });
@@ -461,4 +461,14 @@ test("reviewed Bulk 2 photos map exact labels, not an unknown dish or drink bran
  for(const [label,id] of Object.entries(expected))assert.equal(referenceId(label),id,label);
  assert.ok(referenceCandidates.filter(x=>referenceId(x)!==null).length>=81);
  for(const label of ["33 Export","Castel Beer","Beaufort","Mützig","Guinness","Isenbeck","Doppel Munich","TOP","D'jino","Malta Guinness","Vimto","Sauce maison"])assert.equal(referenceId(label),null,label);
+});
+
+test("Android Nav3 candidate uses the real workspace host and avoids duplicate back handlers",()=>{
+ const native=readRegressionSource("apps/android/zipple/src/main/java/cm/naxa/zipple/ZippleBusinessWorkspace.kt","utf8");
+ const host=readRegressionSource("docs/apps/zipple/n2-n5/ZippleRouteHostNav3.kt","utf8");
+ assert.match(native,/ZippleRouteHost\(effectiveRoute,projection.allowed,drawerState.isOpen/);
+ assert.match(host,/NavDisplay\(/);
+ assert.match(host,/key==latestRoute && key in latestAllowed/);
+ assert.match(host,/zippleCanCommitBack\(safe,latestRoute,latestAllowed,latestDrawer\)/);
+ assert.match(host,/safe==ZippleRoute.HOME\|\|drawerOpen/);
 });
