@@ -101,6 +101,14 @@ jobs:
           node docs/loyable/qualification/n1-auth/native-fixture.mjs > "$RUNNER_TEMP/loyable-native.log" 2>&1 &
           for i in $(seq 1 30); do test -s "$LOYABLE_NATIVE_FIXTURE" && curl -fsS --cacert "$LOYABLE_TEST_TLS_CERT" https://localhost:4444/ready && break; sleep 1; done
           test -s "$LOYABLE_NATIVE_FIXTURE"
+      - name: Ensure video qualification tool is installed
+        run: |
+          set -euo pipefail
+          if ! command -v ffprobe >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          ffprobe -version
       - name: Check remaining disk before emulator installation
         run: |
           df -h "$ANDROID_HOME"
