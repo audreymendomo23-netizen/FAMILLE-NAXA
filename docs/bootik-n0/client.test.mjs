@@ -314,3 +314,30 @@ test('F02 P3 consignment catalog identity is importable for all compatible BOOTI
   assert.equal(rows[0].status,'create');assert.equal(rows[0].data.attributes.proprietaire,'OWNER-1');assert.equal(rows[0].data.attributes.etat_bouteille,'vide');
  }
 });
+
+test('consignment journal survives remount, blocks changed actions and isolates scopes',async()=>{
+ const {consignmentJournal,validConsignmentReceipt,recoveredConsignmentReceipt}=await import('../../apps/web/bootik/src/consignment-recovery.mjs');
+ const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
+ const map=new Map(),storage={getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};
+ const s={organization_id:id(1),member_id:id(2),scope_stamp:'scope-one'};
+ const action={kind:'consign-request',link_id:id(3),balance_id:id(4),quantity:'4'};
+ const first=await consignmentJournal(s,id(5),id(6),storage),requestId=await first.reserve(action);
+ const second=await consignmentJournal(s,id(5),id(6),storage);
+ assert.equal(await second.reserve(action),requestId);
+ await assert.rejects(second.reserve({...action,quantity:'5'}),{message:'RETRY_PREVIOUS_FIRST'});
+ assert.ok(!JSON.stringify([...map]).includes(action.link_id));
+ for(const [scope,site,activity] of [[{...s,member_id:id(9)},id(5),id(6)],[{...s,scope_stamp:'changed'},id(5),id(6)],[s,id(9),id(6)],[s,id(5),id(9)]]){
+  assert.equal((await consignmentJournal(scope,site,activity,storage)).read(),null);
+ }
+ assert.equal(recoveredConsignmentReceipt({request_id:requestId,confirmed:false},requestId),null);
+ assert.equal(second.read().id,requestId);
+ const receipt={id:requestId,state:'requested',quantity:4,shipped:0,received:0,damaged:0,in_transit:0,financial_effect:false};
+ assert.equal(validConsignmentReceipt(receipt),true);
+ assert.equal(validConsignmentReceipt({...receipt,financial_effect:true}),false);
+ assert.equal(validConsignmentReceipt({...receipt,received:1}),false);
+ assert.throws(()=>recoveredConsignmentReceipt({request_id:id(9),confirmed:true,receipt},requestId));
+ assert.deepEqual(recoveredConsignmentReceipt({request_id:requestId,confirmed:true,receipt},requestId),receipt);
+ second.clear(requestId);assert.equal(first.read(),null);
+ const unavailable=await consignmentJournal(s,id(5),id(6),{...storage,setItem:()=>{throw Error('blocked')}});
+ await assert.rejects(unavailable.reserve(action),{message:'blocked'});
+});
