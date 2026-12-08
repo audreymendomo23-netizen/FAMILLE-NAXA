@@ -3,10 +3,12 @@ begin;
 insert into auth.users(id) values('12000000-0000-0000-0000-000000000001'),('12000000-0000-0000-0000-000000000002');
 insert into public.zp_organizations(id,name) values('22000000-0000-0000-0000-000000000001','Settlement fixture');
 insert into public.zp_sites(id,org_id,name) values('42000000-0000-0000-0000-000000000001','22000000-0000-0000-0000-000000000001','Fixture');
+insert into public.zp_sites(id,org_id,name) values('42000000-0000-0000-0000-000000000002','22000000-0000-0000-0000-000000000001','Unconfigured fixture');
 insert into public.zp_members(id,org_id,auth_user_id,login_id,auth_alias,role_code) values
 ('32000000-0000-0000-0000-000000000001','22000000-0000-0000-0000-000000000001','12000000-0000-0000-0000-000000000001','ZP-COLLAB-OWNER','collab-owner@example.test','promoteur'),
 ('32000000-0000-0000-0000-000000000002','22000000-0000-0000-0000-000000000001','12000000-0000-0000-0000-000000000002','ZP-COLLAB-STAFF','collab-staff@example.test','staff');
 insert into public.zp_site_scopes(member_id,org_id,site_id) select id,org_id,'42000000-0000-0000-0000-000000000001' from public.zp_members where id::text like '32000000-%';
+insert into public.zp_site_scopes(member_id,org_id,site_id) select id,org_id,'42000000-0000-0000-0000-000000000002' from public.zp_members where id::text like '32000000-%';
 insert into public.zp_sessions(member_id,access_hash,access_until) values
 ('32000000-0000-0000-0000-000000000001',repeat('a',64),now()+interval '1 hour'),
 ('32000000-0000-0000-0000-000000000002',repeat('b',64),now()+interval '1 hour');
@@ -25,11 +27,15 @@ set local role service_role;
 do $$
 declare s uuid:='42000000-0000-0000-0000-000000000001';v jsonb;
 begin
+ v:=public.zp_experience_context(repeat('b',64),'42000000-0000-0000-0000-000000000002');
+ if v->>'configured' is distinct from 'false' or v->'space' is distinct from 'null'::jsonb then raise exception 'UNCONFIGURED_CONTEXT';end if;
+ if public.zp_workspace_snapshot(repeat('b',64),'42000000-0000-0000-0000-000000000002','profile')->'profile'->>'role' is distinct from 'staff' then raise exception 'PROFILE_REGRESSION';end if;
  v:=public.zp_experience_context(repeat('b',64),s);
  if v->>'space'<>'restaurant' or v->>'role'<>'staff' or v->>'business_access'<>'true' or v->'operation_roles'<>'[]'::jsonb then raise exception 'CONTEXT_WRONG';end if;
  begin perform public.zp_business_snapshot(repeat('b',64),s);raise exception 'ORDER_PERMISSION_ELEVATED';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
  insert into public.zp_operational_grants(org_id,site_id,member_id,role,granted_by) values('22000000-0000-0000-0000-000000000001',s,'32000000-0000-0000-0000-000000000002','cashier','32000000-0000-0000-0000-000000000001');
  if public.zp_experience_context(repeat('b',64),s)->'operation_roles'<>'["cashier"]'::jsonb then raise exception 'GRANT_NOT_REFLECTED';end if;
+ if public.zp_can_operate('32000000-0000-0000-0000-000000000002',s,'stock') or public.zp_can_operate('32000000-0000-0000-0000-000000000002',s,'security') or public.zp_can_operate('32000000-0000-0000-0000-000000000002',s,'plonge') then raise exception 'UNPROVEN_SPECIALIZED_GRANT';end if;
  begin perform public.zp_experience_context(repeat('b',64),gen_random_uuid());raise exception 'FOREIGN_SITE';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
  if public.zp_experience_context(repeat('a',64),s)->>'role'<>'promoteur' then raise exception 'OWNER_CONTEXT';end if;
  update public.zp_site_modes set space='snack_bar',bar_enabled=false,delivery_enabled=false where site_id=s;

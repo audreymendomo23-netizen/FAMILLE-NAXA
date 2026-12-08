@@ -313,7 +313,7 @@ test("Android bounded drawer and bottom navigation preserve site and account con
  assert.match(native,/BackHandler\(enabled=!drawerState.isOpen&&tab!="home"\)/);
 });
 
-import {ActivityChoice,ActivityGate,localExperienceCandidate,verifiedActivity} from "./ActivityGate";
+import {ActivityChoice,ActivityGate,localExperienceCandidate,verifiedActivity,personalContextAction} from "./ActivityGate";
 test("activity preference never creates a role or activates hosted candidate",()=>{
  const restaurant={configured:true,space:"restaurant",role:"staff",business_access:true};
  assert.equal(verifiedActivity(restaurant,"staff"),"restaurant");
@@ -330,4 +330,17 @@ test("activity preference never creates a role or activates hosted candidate",()
  const args={base:"",token:"test",site:"test",role:"staff",online:true,activity:null,onActivity:()=>{},en:false};
  assert.doesNotMatch(renderToStaticMarkup(<ActivityGate {...args} enabled={true}><p>PROTECTED_WORKSPACE</p></ActivityGate>),/PROTECTED_WORKSPACE/);
  assert.match(renderToStaticMarkup(<ActivityGate {...args} enabled={false}><p>PROTECTED_WORKSPACE</p></ActivityGate>),/PROTECTED_WORKSPACE/);
+});
+
+test("unverified business context does not hide independent profile or authorize business routes",()=>{
+ const args={base:"",token:"test",site:"test",role:"staff",online:true,activity:null,onActivity:()=>{},en:false};
+ const html=renderToStaticMarkup(<ActivityGate {...args} enabled><p>PROTECTED_WORKSPACE</p></ActivityGate>);
+ assert.match(html,/Mon profil/);assert.doesNotMatch(html,/PROTECTED_WORKSPACE/);
+ assert.equal(personalContextAction("workspace_snapshot",{page:"profile"}),true);
+ assert.equal(personalContextAction("workspace_write",{operation:"profile_save"}),true);
+ assert.equal(personalContextAction("own_preferences",{}),true);
+ assert.equal(personalContextAction("own_history",{}),true);
+ for(const action of ["snapshot","erp_snapshot","cash_record","order_create","experience_context"])assert.equal(personalContextAction(action,{}),false);
+ assert.equal(personalContextAction("workspace_snapshot",{page:"team"}),false);
+ assert.equal(personalContextAction("workspace_write",{operation:"team_save"}),false);
 });

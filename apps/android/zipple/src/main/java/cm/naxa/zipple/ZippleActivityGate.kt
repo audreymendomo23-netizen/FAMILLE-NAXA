@@ -23,11 +23,12 @@ internal fun verifiedZippleActivity(data:JSONObject?,role:String):String?{
   }
  }
 }
-@Composable internal fun ZippleActivityGate(enabled:Boolean,api:ZippleBusiness,session:Session,site:String,online:Boolean,activity:String,onActivity:(String)->Unit,en:Boolean,accountControls:@Composable ()->Unit,content:@Composable ()->Unit){
+@Composable internal fun ZippleActivityGate(enabled:Boolean,api:ZippleBusiness,session:Session,site:String,online:Boolean,activity:String,onActivity:(String)->Unit,en:Boolean,accountControls:@Composable ()->Unit,onLanguage:(Boolean)->Unit,content:@Composable ()->Unit){
  if(!enabled){content();return}
  var verified by remember(session.member,site,session.token){mutableStateOf<String?>(null)}
  var failed by remember(session.member,site,session.token){mutableStateOf(false)}
  var attempt by remember(session.member,site,session.token){mutableIntStateOf(0)}
+ var profileOpen by remember(session.member,site,session.token){mutableStateOf(false)}
  LaunchedEffect(session.token,site,online,attempt){
   if(!online)return@LaunchedEffect
   failed=false
@@ -44,6 +45,20 @@ internal fun verifiedZippleActivity(data:JSONObject?,role:String):String?{
    else->if(en)"Verifying your authorized site…" else "Vérification de votre établissement…"
   })
   if(failed&&online)OutlinedButton(onClick={attempt++}){Text(if(en)"Retry verification" else "Réessayer la vérification")}
+  OutlinedButton(onClick={profileOpen=!profileOpen}){Text(if(en)"My profile" else "Mon profil")}
+  if(profileOpen)ZippleIndependentProfile(api,session,site,en,online,onLanguage)
   accountControls()
  }
+}
+
+@Composable private fun ZippleIndependentProfile(api:ZippleBusiness,session:Session,site:String,en:Boolean,online:Boolean,onLanguage:(Boolean)->Unit){
+ val prefs=remember(session.member,site,session.token){ZippleOwnPreferencesState()}
+ LaunchedEffect(session.member,site,session.token,online){
+  prefs.photo=null;prefs.ready=false;prefs.failed=false
+  if(online){prefs.busy=true;try{prefs.photo=zippleOwnPreferences(api,session,site,"get");prefs.ready=true}
+   catch(c:CancellationException){throw c}catch(_:Exception){prefs.failed=true}finally{prefs.busy=false}}
+ }
+ ZippleProfilePhoto(api,session,site,en,prefs,online)
+ ZipplePortalWorkspace(api,session,site,en,"profile",onLanguage)
+ ZipplePersonalHistory(api,session,site,en,online)
 }
