@@ -8,6 +8,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 
 @Composable internal fun GrilladSectionTitle(title:String,modifier:Modifier=Modifier,compact:Boolean=false){
@@ -48,7 +51,7 @@ import androidx.compose.ui.unit.dp
 /** Stable semantic roles; status is never communicated by colour alone. */
 @Composable internal fun GrilladStatusBanner(message:String,warning:Boolean=false,modifier:Modifier=Modifier){
  val c=MaterialTheme.colorScheme
- Surface(modifier.fillMaxWidth(),shape=MaterialTheme.shapes.medium,color=if(warning)c.errorContainer else c.secondaryContainer,contentColor=if(warning)c.onErrorContainer else c.onSecondaryContainer){
+ Surface(modifier.fillMaxWidth().semantics{liveRegion=LiveRegionMode.Polite},shape=MaterialTheme.shapes.medium,color=if(warning)c.errorContainer else c.secondaryContainer,contentColor=if(warning)c.onErrorContainer else c.onSecondaryContainer){
   Row(Modifier.padding(12.dp),horizontalArrangement=Arrangement.spacedBy(10.dp),verticalAlignment=Alignment.CenterVertically){
    GrilladBetaTabIcon(if(warning)"Alerte" else "Information")
    Text(message,Modifier.weight(1f),style=MaterialTheme.typography.bodyMedium)

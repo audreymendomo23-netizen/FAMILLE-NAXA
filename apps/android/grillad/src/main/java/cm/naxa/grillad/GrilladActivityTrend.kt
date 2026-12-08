@@ -21,11 +21,11 @@ internal fun grilladActivitySeries(daily:List<JSONObject>):List<Pair<String,Doub
 @Composable internal fun GrilladActivityTrend(daily:List<JSONObject>,tr:(String)->String){
  val points=grilladActivitySeries(daily)
  OutlinedCard(Modifier.fillMaxWidth()){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
-  Text(tr("Évolution du chiffre d’affaires"),style=MaterialTheme.typography.titleMedium)
+  GrilladSectionTitle(tr("Évolution du chiffre d’affaires"),compact=true)
   Text(tr("Services clôturés"),style=MaterialTheme.typography.bodySmall)
   if(points.isEmpty()){Text(tr("Aucune synthèse de service disponible."));return@Column}
   val context=LocalContext.current
-  val motion=android.provider.Settings.Global.getFloat(context.contentResolver,android.provider.Settings.Global.ANIMATOR_DURATION_SCALE,1f)>0f
+  val motion=android.animation.ValueAnimator.areAnimatorsEnabled()&&androidx.compose.ui.platform.LocalWindowInfo.current.isWindowFocused
   val progress=remember{Animatable(1f)}
   LaunchedEffect(points,motion){if(motion){progress.snapTo(0f);progress.animateTo(1f,tween(650))}else progress.snapTo(1f)}
   val line=MaterialTheme.colorScheme.primary

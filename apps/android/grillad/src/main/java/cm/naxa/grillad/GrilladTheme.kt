@@ -24,18 +24,19 @@ import androidx.compose.ui.unit.dp
  val fallback=if(dark)darkColorScheme(primary=Color(0xFFFFBA8B),onPrimary=Color(0xFF2B170C),primaryContainer=Color(0xFF633014),onPrimaryContainer=Color(0xFFFFDBC4),secondary=Color(0xFFE5BEA7),onSecondary=Color(0xFF422A1E),secondaryContainer=Color(0xFF583E31),onSecondaryContainer=Color(0xFFFFDBC4),tertiary=Color(0xFFEBC26F),onTertiary=Color(0xFF3E2E09),outline=Color(0xFFAA9180),outlineVariant=Color(0xFF514438),background=Color(0xFF151210),onBackground=Color(0xFFFFF1E7),surface=Color(0xFF241E1A),onSurface=Color(0xFFFFF1E7),surfaceVariant=Color(0xFF39291F),onSurfaceVariant=Color(0xFFF0D8C8),error=Color(0xFFFFB4AB),onError=Color(0xFF410002))else lightColorScheme(primary=Color(0xFFB83E18),onPrimary=Color.White,primaryContainer=Color(0xFFFFDBCB),onPrimaryContainer=Color(0xFF411100),secondary=Color(0xFF775849),onSecondary=Color.White,secondaryContainer=Color(0xFFFFDBCB),onSecondaryContainer=Color(0xFF2B160C),tertiary=Color(0xFF775A18),onTertiary=Color.White,outline=Color(0xFF85736A),outlineVariant=Color(0xFFD8C3B8),background=Color(0xFFF7F5EF),onBackground=Color(0xFF1F1F1F),surface=Color.White,onSurface=Color(0xFF1F1F1F),surfaceVariant=Color(0xFFF3E5D9),onSurfaceVariant=Color(0xFF4A3428),error=Color(0xFFC62828),onError=Color.White)
  val context=LocalContext.current
  val scheme=if(android.os.Build.VERSION.SDK_INT>=31){if(dark)dynamicDarkColorScheme(context)else dynamicLightColorScheme(context)}else fallback
- MaterialTheme(colorScheme=scheme,typography=grilladTypography(),shapes=Shapes(extraSmall=RoundedCornerShape(8.dp),small=RoundedCornerShape(12.dp),medium=RoundedCornerShape(16.dp),large=RoundedCornerShape(22.dp),extraLarge=RoundedCornerShape(28.dp)),content=content)
+ val typography=androidx.compose.runtime.remember{grilladTypography()}
+ MaterialTheme(colorScheme=scheme,typography=typography,shapes=Shapes(extraSmall=RoundedCornerShape(8.dp),small=RoundedCornerShape(12.dp),medium=RoundedCornerShape(16.dp),large=RoundedCornerShape(22.dp),extraLarge=RoundedCornerShape(28.dp)),content=content)
 }
 @Composable internal fun GrilladHero(ca:Long,target:Long,tr:(String)->String={it}){
  val context=LocalContext.current
  val motion=android.provider.Settings.Global.getFloat(context.contentResolver,android.provider.Settings.Global.ANIMATOR_DURATION_SCALE,1f)>0f
  val ratio=if(target>0)(ca.toDouble()/target).coerceIn(0.0,1.0).toFloat()else 0f
- val animated by animateFloatAsState(targetValue=ratio,animationSpec=if(motion)tween(450,easing=FastOutSlowInEasing)else snap(),label="grillad-target")
+ val animated by animateFloatAsState(targetValue=ratio,animationSpec=if(motion)spring(dampingRatio=Spring.DampingRatioNoBouncy,stiffness=Spring.StiffnessLow)else snap(),label="grillad-target")
  Card(Modifier.fillMaxWidth(),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.primaryContainer,contentColor=MaterialTheme.colorScheme.onPrimaryContainer),shape=RoundedCornerShape(24.dp)){
   Column(Modifier.padding(20.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
    Text(tr("Chiffre d’affaires"),style=MaterialTheme.typography.labelLarge)
    Text("${ca} F",style=MaterialTheme.typography.headlineLarge,fontWeight=FontWeight.Bold)
-   if(target>0){Text(tr("Objectif")+" : $target F");LinearProgressIndicator(progress={animated},modifier=Modifier.fillMaxWidth(),color=MaterialTheme.colorScheme.primary,trackColor=MaterialTheme.colorScheme.surfaceVariant)}
+   if(target>0){Text(tr("Objectif")+" : $target F");LinearProgressIndicator(progress={animated.coerceIn(0f,1f)},modifier=Modifier.fillMaxWidth(),color=MaterialTheme.colorScheme.primary,trackColor=MaterialTheme.colorScheme.surfaceVariant)}
    else Text(tr("Objectif non défini"),style=MaterialTheme.typography.bodySmall)
   }
  }
@@ -76,7 +77,7 @@ import androidx.compose.ui.unit.dp
  }
 }
 
-/** One column on narrow or large-text screens; two columns when the content can fit. */
+/** One to four columns according to available content width and text scale. */
 @Composable internal fun GrilladAdaptiveMetrics(metrics:List<Pair<String,String>>){
  BoxWithConstraints(Modifier.fillMaxWidth()){
   val fontScale=androidx.compose.ui.platform.LocalDensity.current.fontScale
