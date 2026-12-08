@@ -20,9 +20,7 @@ begin
   or jsonb_typeof(p->'accent')<>'string' or p->>'accent' !~ '^#[0-9A-Fa-f]{6}$'
   or jsonb_typeof(p->'photos')<>'boolean' then raise exception 'MENU_INVALID' using errcode='22023';end if;
  foreach k in array array['logo','cover'] loop
-  if jsonb_typeof(p->k)='null' then continue;end if;
-  v:=p->>k;
-  if jsonb_typeof(p->k)<>'string' or length(v)>340000 or v !~ '^data:image/jpeg;base64,/9j/[A-Za-z0-9+/]+={0,2} then raise exception 'MENU_IMAGE_INVALID' using errcode='22023';end if;
+  if jsonb_typeof(p->k)<>'string' or length(v)>340000 or v !~ '^data:image/jpeg;base64,/9j/[A-Za-z0-9+/]+={0,2}$' or mod(length(split_part(v,',',2)),4)<>0 then raise exception 'MENU_IMAGE_INVALID' using errcode='22023';end if;
  end loop;
  return p;
 end $$;
@@ -131,7 +129,7 @@ begin
  join famille_core.organizations o on o.id=d.org and o.status='active'
  join famille_core.applications a on a.code='grillad' and a.status='active'
  join famille_core.organization_apps oa on oa.organization_id=d.org and oa.app_id=a.id and oa.status='active'
- where d.public_slug=p_slug and d.published is not null and exists(select 1 from famille_core.subscriptions s join famille_core.plans p on p.id=s.plan_id and p.app_id=s.app_id where s.organization_id=d.org and s.app_id=a.id and p.status='active' and ((s.status='active' and (s.starts_at is null or s.starts_at<=now()) and (s.ends_at is null or s.ends_at>=now())) or (s.status='past_due' and s.grace_until>=now())) and ((p.code='grillad_access_month' and p.amount_fcfa=2000 and p.billing_period='monthly') or (p.code='grillad_access_year' and p.amount_fcfa=24000 and p.billing_period='yearly') or (p.code='grillad_premium_month' and p.amount_fcfa=6000 and p.billing_period='monthly') or (p.code='grillad_premium_year' and p.amount_fcfa=60000 and p.billing_period='yearly')));
+ where d.public_slug=p_slug and d.published is not null and (select count(*) from famille_core.subscriptions s join famille_core.plans p on p.id=s.plan_id and p.app_id=s.app_id where s.organization_id=d.org and s.app_id=a.id and p.status='active' and ((s.status='active' and (s.starts_at is null or s.starts_at<=now()) and (s.ends_at is null or s.ends_at>=now())) or (s.status='past_due' and s.grace_until>=now())) and ((p.code='grillad_access_month' and p.amount_fcfa=2000 and p.billing_period='monthly' and (select count(*) from grillad_private.enabled_sites es where es.org=d.org and es.enabled)=1) or (p.code='grillad_access_year' and p.amount_fcfa=24000 and p.billing_period='yearly' and (select count(*) from grillad_private.enabled_sites es where es.org=d.org and es.enabled)=1) or (p.code='grillad_premium_month' and p.amount_fcfa=6000 and p.billing_period='monthly') or (p.code='grillad_premium_year' and p.amount_fcfa=60000 and p.billing_period='yearly')))=1;
  if not found then raise exception 'MENU_UNAVAILABLE' using errcode='42501';end if;
  select name into site_name from famille_core.locations where id=m.site and organization_id=m.org;
  select coalesce(jsonb_agg(jsonb_build_object('id',i.id,'name',i.name,'family',i.family,'price',i.price,'available',i.prepared-i.sold-i.connect_reserved>0) order by i.family,i.name),'[]'::jsonb)
