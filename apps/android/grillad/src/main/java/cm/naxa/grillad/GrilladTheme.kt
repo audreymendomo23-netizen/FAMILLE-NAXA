@@ -62,3 +62,19 @@ import androidx.compose.ui.unit.dp
   }
  }
 }
+
+/** One column on narrow or large-text screens; two columns when the content can fit. */
+@Composable internal fun GrilladAdaptiveMetrics(metrics:List<Pair<String,String>>){
+ BoxWithConstraints(Modifier.fillMaxWidth()){
+  val fontScale=androidx.compose.ui.platform.LocalDensity.current.fontScale
+  val columns=if(maxWidth>=360.dp&&fontScale<=1.2f)2 else 1
+  Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
+   metrics.chunked(columns).forEach{group->
+    Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
+     group.forEach{(label,value)->GrilladMetric(label,value,Modifier.weight(1f))}
+     if(group.size<columns)Spacer(Modifier.weight(1f))
+    }
+   }
+  }
+ }
+}
