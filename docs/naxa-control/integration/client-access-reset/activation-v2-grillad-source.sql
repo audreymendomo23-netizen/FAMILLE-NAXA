@@ -15,7 +15,7 @@ create function naxa_control_private.activation_v2_take_source(p_app text,p_sour
 returns boolean language plpgsql security definer set search_path=pg_catalog as $budget$
 declare t timestamptz:=clock_timestamp(); n int;
 begin
- if p_app is distinct from 'grillad' or p_source is null or p_source !~ '^[a-f0-9]{64}$' then return false;end if;
+ if p_app is null or p_app not in ('grillad','naxa-services') or p_source is null or p_source !~ '^[a-f0-9]{64}$' then return false;end if;
  insert into naxa_control_private.activation_v2_source_budget as b(app_code,source_digest,window_until,attempts)
  values(p_app,p_source,t+interval '10 minutes',1)
  on conflict(app_code,source_digest) do update set
