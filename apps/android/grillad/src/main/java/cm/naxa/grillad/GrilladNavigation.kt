@@ -18,9 +18,9 @@ internal class GrilladNavigationPolicy(role:String?){
   "Accueil" to listOf("Accueil"),"Vente" to listOf("Ventes","Catalogue"),
   "Préparations" to listOf("Préparations"),"Activité" to listOf("Caisse","Dépenses","Achats","Rapports","Prévisions","Point journalier")
  )else linkedMapOf("Accueil" to listOf("Accueil"),"Vente" to listOf("Ventes"),"Préparations" to listOf("Préparations"),"Équipe" to listOf("Équipe"))
- val drawer:List<String> = (if(manager)listOf("Équipe","Notifications","Vidéosurveillance","ZIPPLE Connect","Abonnement","Profil","Assistance","Paramètres") else listOf("Notifications","Profil","Assistance","Paramètres"))+
-  if(owner)listOf("Sauvegarde","Parrainage","Politique de présence","Points de vente","Horaires de service")else emptyList()
- val allowed:Set<String> = (groups.values.flatten()+drawer).toSet()
+ val drawer:List<String> = if(manager)listOf("Équipe","Notifications","Vidéosurveillance","ZIPPLE Connect","Abonnement","Profil","Assistance","Paramètres") else listOf("Notifications","Profil","Assistance","Paramètres")
+ val settings:List<String> = if(owner)listOf("Sauvegarde","Parrainage","Politique de présence","Points de vente","Horaires de service")else emptyList()
+ val allowed:Set<String> = (groups.values.flatten()+drawer+settings).toSet()
  fun permits(page:String)=page in allowed&&GrilladDestination.from(page)!=null
  fun group(page:String)=groups.entries.firstOrNull{page in it.value}?.key
  fun parent(page:String):String = when(page){
