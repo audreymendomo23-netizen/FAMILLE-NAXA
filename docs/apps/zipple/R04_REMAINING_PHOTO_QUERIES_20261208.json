@@ -1,0 +1,406 @@
+{
+  "scope": "Bulk 2 pass 1: search terms, not approved aliases or images",
+  "brand_policy": "Reference only; do not download or publish brand images pending exact packaging and rights verification.",
+  "queries": [
+    {
+      "label": "Nkui",
+      "terms": [
+        "Nkui Cameroon food",
+        "Nkui Bamiléké"
+      ],
+      "policy": "candidate-only"
+    },
+    {
+      "label": "Kouakoukou",
+      "terms": [
+        "Kouakoukou",
+        "Kwakuku macabo Cameroon"
+      ],
+      "policy": "candidate-only"
+    },
+    {
+      "label": "Ebolo",
+      "terms": [
+        "Ebolo Cameroon food",
+        "Ebolo plat camerounais"
+      ],
+      "policy": "candidate-only"
+    },
+    {
+      "label": "Sauce arachide",
+      "terms": [
+        "Sauce arachide plat",
+        "Groundnut sauce West Africa"
+      ],
+      "policy": "candidate-only"
+    },
+    {
+      "label": "Pèpè soupe",
+      "terms": [
+        "Pepper soup Cameroon",
+        "Pepe soup fish"
+      ],
+      "policy": "candidate-only"
+    },
+    {
+      "label": "Ragoût de chèvre",
+      "terms": [
+        "Goat stew Cameroon",
+        "Goat meat stew Africa"
+      ],
+      "policy": "candidate-only"
+    },
+    {
+      "label": "Macabo malaxé",
+      "terms": [
+        "Macabo malaxé Cameroun",
+        "Macabo malaxe plat"
+      ],
+      "policy": "candidate-only"
+    },
+    {
+      "label": "Banane malaxée",
+      "terms": [
+        "Banane malaxée Cameroun",
+        "Tapsi banana Cameroon"
+      ],
+      "policy": "candidate-only"
+    },
+    {
+      "label": "Capitaine braisé",
+      "terms": [
+        "Capitaine braisé poisson",
+        "Capitaine grillé Cameroun"
+      ],
+      "policy": "candidate-only"
+    },
+    {
+      "label": "Gésiers",
+      "terms": [
+        "Gésiers grillés",
+        "Grilled chicken gizzards"
+      ],
+      "policy": "candidate-only"
+    },
+    {
+      "label": "Saucisses grillées",
+      "terms": [
+        "Saucisses grillées",
+        "Grilled sausages"
+      ],
+      "policy": "candidate-only"
+    },
+    {
+      "label": "Plantains mûrs",
+      "terms": [
+        "Plantains mûrs frits",
+        "Fried ripe plantains"
+      ],
+      "policy": "candidate-only"
+    },
+    {
+      "label": "Plantains verts",
+      "terms": [
+        "Plantain vert cuit",
+        "Cooked green plantains"
+      ],
+      "policy": "candidate-only"
+    },
+    {
+      "label": "Bobolo",
+      "terms": [
+        "Bobolo Cameroun",
+        "Bobolo cassava food"
+      ],
+      "policy": "candidate-only"
+    },
+    {
+      "label": "Bâton de manioc",
+      "terms": [
+        "Bâton de manioc cuit",
+        "Cassava stick Cameroon bobolo"
+      ],
+      "policy": "candidate-only"
+    },
+    {
+      "label": "Water fufu",
+      "terms": [
+        "Water fufu Cameroon",
+        "Wata fufu"
+      ],
+      "policy": "candidate-only"
+    },
+    {
+      "label": "Macabo",
+      "terms": [
+        "Macabo cuit",
+        "Cooked cocoyam"
+      ],
+      "policy": "candidate-only"
+    },
+    {
+      "label": "Ignames",
+      "terms": [
+        "Igname bouillie",
+        "Boiled yam dish"
+      ],
+      "policy": "candidate-only"
+    },
+    {
+      "label": "Salade",
+      "terms": [
+        "Salade verte assiette",
+        "Green salad bowl"
+      ],
+      "policy": "candidate-only"
+    },
+    {
+      "label": "Piment",
+      "terms": [
+        "Sauce piment africaine",
+        "African hot pepper sauce"
+      ],
+      "policy": "candidate-only"
+    },
+    {
+      "label": "Sauce maison",
+      "terms": [
+        "Sauce maison restaurant",
+        "Homemade sauce bowl"
+      ],
+      "policy": "venue-specific-review"
+    },
+    {
+      "label": "Hamburger",
+      "terms": [
+        "Hamburger food",
+        "Beef hamburger"
+      ],
+      "policy": "candidate-only"
+    },
+    {
+      "label": "Spaghetti",
+      "terms": [
+        "Spaghetti dish",
+        "Spaghetti pasta plate"
+      ],
+      "policy": "candidate-only"
+    },
+    {
+      "label": "Poisson en sauce",
+      "terms": [
+        "Poisson en sauce plat",
+        "Fish stew dish"
+      ],
+      "policy": "candidate-only"
+    },
+    {
+      "label": "Glace",
+      "terms": [
+        "Crème glacée dessert",
+        "Ice cream scoop dessert"
+      ],
+      "policy": "candidate-only"
+    },
+    {
+      "label": "Eau minérale",
+      "terms": [
+        "Eau minérale verre bouteille",
+        "Mineral water glass"
+      ],
+      "policy": "candidate-only"
+    },
+    {
+      "label": "Soda",
+      "terms": [
+        "Soda soft drink glass",
+        "Carbonated soft drink glass"
+      ],
+      "policy": "candidate-only"
+    },
+    {
+      "label": "Boisson maltée",
+      "terms": [
+        "Non alcoholic malt drink",
+        "Malt beverage glass"
+      ],
+      "policy": "candidate-only"
+    },
+    {
+      "label": "Boisson énergisante",
+      "terms": [
+        "Energy drink glass",
+        "Boisson énergisante verre"
+      ],
+      "policy": "candidate-only"
+    },
+    {
+      "label": "Thé",
+      "terms": [
+        "Cup of tea beverage",
+        "Tasse de thé"
+      ],
+      "policy": "candidate-only"
+    },
+    {
+      "label": "33 Export",
+      "terms": [
+        "33 Export Cameroon beer",
+        "33 Export bottle Cameroon"
+      ],
+      "policy": "brand-rights-review"
+    },
+    {
+      "label": "Castel Beer",
+      "terms": [
+        "Castel Beer Cameroon bottle",
+        "Castel beer bottle"
+      ],
+      "policy": "brand-rights-review"
+    },
+    {
+      "label": "Beaufort",
+      "terms": [
+        "Beaufort lager Cameroon bottle",
+        "Beaufort beer Cameroon"
+      ],
+      "policy": "brand-rights-review"
+    },
+    {
+      "label": "Mützig",
+      "terms": [
+        "Mützig Cameroon beer bottle",
+        "Mutzig beer Cameroon"
+      ],
+      "policy": "brand-rights-review"
+    },
+    {
+      "label": "Guinness",
+      "terms": [
+        "Guinness Cameroon bottle",
+        "Guinness Foreign Extra Stout Cameroon"
+      ],
+      "policy": "brand-rights-review"
+    },
+    {
+      "label": "Isenbeck",
+      "terms": [
+        "Isenbeck Cameroon bottle",
+        "Isenbeck beer Cameroon"
+      ],
+      "policy": "brand-rights-review"
+    },
+    {
+      "label": "Doppel Munich",
+      "terms": [
+        "Doppel Munich Cameroon beer",
+        "Doppel Munich bottle"
+      ],
+      "policy": "brand-rights-review"
+    },
+    {
+      "label": "TOP",
+      "terms": [
+        "TOP soda Cameroon bottle",
+        "Top boissons Cameroun"
+      ],
+      "policy": "brand-rights-review"
+    },
+    {
+      "label": "D'jino",
+      "terms": [
+        "D'jino Cameroon bottle",
+        "Djino soda Cameroon"
+      ],
+      "policy": "brand-rights-review"
+    },
+    {
+      "label": "Malta Guinness",
+      "terms": [
+        "Malta Guinness Cameroon bottle",
+        "Malta Guinness bottle"
+      ],
+      "policy": "brand-rights-review"
+    },
+    {
+      "label": "Vimto",
+      "terms": [
+        "Vimto Cameroon bottle",
+        "Vimto soft drink bottle"
+      ],
+      "policy": "brand-rights-review"
+    },
+    {
+      "label": "Vin blanc",
+      "terms": [
+        "White wine glass",
+        "Verre de vin blanc"
+      ],
+      "policy": "candidate-only"
+    },
+    {
+      "label": "Vin rosé",
+      "terms": [
+        "Rosé wine glass",
+        "Verre de vin rosé"
+      ],
+      "policy": "candidate-only"
+    },
+    {
+      "label": "Cognac",
+      "terms": [
+        "Cognac glass drink",
+        "Verre de cognac"
+      ],
+      "policy": "candidate-only"
+    },
+    {
+      "label": "Rhum",
+      "terms": [
+        "Rum glass drink",
+        "Verre de rhum"
+      ],
+      "policy": "candidate-only"
+    },
+    {
+      "label": "Gin",
+      "terms": [
+        "Gin spirit glass",
+        "Verre de gin"
+      ],
+      "policy": "candidate-only"
+    },
+    {
+      "label": "Vodka",
+      "terms": [
+        "Vodka glass drink",
+        "Verre de vodka"
+      ],
+      "policy": "candidate-only"
+    },
+    {
+      "label": "Liqueur",
+      "terms": [
+        "Liqueur glass beverage",
+        "Verre de liqueur"
+      ],
+      "policy": "candidate-only"
+    },
+    {
+      "label": "Apéritif",
+      "terms": [
+        "Aperitif drink glass",
+        "Apéritif boisson verre"
+      ],
+      "policy": "candidate-only"
+    },
+    {
+      "label": "Digestif",
+      "terms": [
+        "Digestif drink glass",
+        "Digestif boisson verre"
+      ],
+      "policy": "candidate-only"
+    }
+  ]
+}
