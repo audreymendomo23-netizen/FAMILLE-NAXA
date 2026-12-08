@@ -242,3 +242,18 @@ test("specialist delegation is isolated from existing operational grants",async(
  assert.equal((await on(request("specialist_workspace",{member_id:site}))).status,400);
  assert.equal(calls.length,2);
 });
+
+test("durable collaboration intention routes preserve exact scope and candidate guard",async()=>{
+ const calls=[];const rpc=async(name,args)=>{calls.push({name,args});return true};
+ const off=createBusinessGateway({rpc,origins:[origin]});
+ const on=createBusinessGateway({rpc,origins:[origin],allowCollaborationCandidate:true});
+ const body={table_session_id:site,cash_id:site,method:"cash",reference:null,amount_xaf:15000,order_ids:[site],request_id:site};
+ assert.equal((await off(request("collaboration_intent_prepare",body))).status,403);
+ assert.equal((await on(request("collaboration_intent_prepare",body))).status,200);
+ assert.equal((await on(request("collaboration_intent_resume",{request_id:site}))).status,200);
+ assert.equal((await on(request("collaboration_intent_list"))).status,200);
+ assert.deepEqual(calls.map(c=>c.name),["zp_collaboration_intent_prepare","zp_collaboration_intent_resume","zp_collaboration_intent_list"]);
+ assert.equal((await on(request("collaboration_intent_resume",{request_id:site,amount_xaf:1}))).status,400);
+ assert.equal((await on(request("collaboration_intent_list",{member_id:site}))).status,400);
+ assert.equal(calls.length,3);
+});

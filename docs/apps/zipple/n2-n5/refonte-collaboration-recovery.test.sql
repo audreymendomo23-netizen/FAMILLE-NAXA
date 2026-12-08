@@ -44,7 +44,15 @@ begin
  ch3:=(public.zp_collaboration_guest_admission(h3)->>'challenge')::uuid;
  begin perform public.zp_collaboration_recover_atomic(a,s,ts,ch3,gen_random_uuid(),'Lost device');raise exception 'OWNERSHIP_TRANSFER';exception when others then if sqlerrm<>'COLLABORATION_RECOVERY_REVIEW' then raise;end if;end;
  if exists(select 1 from public.zp_collaboration_admission where challenge=ch3 and approved_at is not null) then raise exception 'ORPHAN_APPROVAL';end if;
- gid:=public.zp_collaboration_collect(a,s,cash,ts,req,'cash',5000,null,array[oid]);
+ if not public.zp_collaboration_intent_prepare(a,s,cash,ts,req,'cash',5000,null,array[oid]) then raise exception 'PREPARE_FAILED';end if;
+ if not public.zp_collaboration_intent_prepare(a,s,cash,ts,req,'cash',5000,null,array[oid]) then raise exception 'PREPARE_RETRY';end if;
+ if jsonb_array_length(public.zp_collaboration_intent_list(a,s)->'pending')<>1 or public.zp_collaboration_collection_status(a,s,req)->>'status'<>'unknown' then raise exception 'INTENT_NOT_DURABLE';end if;
+ if exists(select 1 from public.zp_cash_receipts where order_id=oid) then raise exception 'PREMATURE_RECEIPT';end if;
+ begin perform public.zp_collaboration_intent_prepare(a,s,cash,ts,req,'cash',5001,null,array[oid]);raise exception 'INTENT_MUTATION';exception when others then if sqlerrm<>'IDEMPOTENCY_CONFLICT' then raise;end if;end;
+ begin perform public.zp_collaboration_intent_prepare(a,s,cash,ts,gen_random_uuid(),'cash',5000,null,array[oid]);raise exception 'SECOND_INTENT';exception when others then if sqlerrm<>'COLLABORATION_REVIEW_REQUIRED' then raise;end if;end;
+ begin perform public.zp_collaboration_intent_resume(repeat('b',64),s,req);raise exception 'FOREIGN_RESUME';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
+ gid:=public.zp_collaboration_intent_resume(a,s,req);
+ if gid is distinct from public.zp_collaboration_intent_resume(a,s,req) or jsonb_array_length(public.zp_collaboration_intent_list(a,s)->'pending')<>0 then raise exception 'RESUME_DUPLICATE';end if;
  v:=public.zp_collaboration_collection_history(a,s);
  if jsonb_array_length(v->'collections')<>1 or v->'collections'->0->>'group_id'<>gid::text or v->'collections'->0->>'request_id'<>req::text then raise exception 'HISTORY_MISSING';end if;
  begin perform public.zp_collaboration_collection_history(repeat('b',64),s);raise exception 'UNGRANTED_HISTORY';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
@@ -64,6 +72,7 @@ begin
  perform public.zp_close_cash(a,s,cash,4000);
  if public.zp_collaboration_collection_history(a,s)->'collections'->0->>'group_id'<>gid::text then raise exception 'CLOSED_HISTORY';end if;
  if public.zp_collaboration_collection_status(a,s,req)->>'group_id' is distinct from gid::text then raise exception 'CLOSED_STATUS';end if;
+ if public.zp_collaboration_intent_resume(a,s,req) is distinct from gid then raise exception 'CLOSED_INTENT_RETRY';end if;
  if public.zp_collaboration_collect(a,s,cash,ts,req,'cash',5000,null,array[oid]) is distinct from gid then raise exception 'CLOSED_RETRY';end if;
 end$$;
 reset role;

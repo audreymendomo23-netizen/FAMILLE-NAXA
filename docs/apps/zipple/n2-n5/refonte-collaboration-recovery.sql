@@ -83,4 +83,70 @@ begin
 end $f$;
 revoke all on function public.zp_collaboration_collection_status(text,uuid,uuid) from public,anon,authenticated;
 grant execute on function public.zp_collaboration_collection_status(text,uuid,uuid) to service_role;
+-- Durable intention journal for already-received collaborative payments. No new monetary engine.
+create table public.zp_collaboration_intents(
+ member_id uuid not null,request_id uuid not null,org_id uuid not null,site_id uuid not null,table_session_id uuid not null,cash_id uuid not null,
+ order_ids uuid[] not null,method text not null check(method in ('cash','mtn_momo','orange_money','bank','card')),amount_xaf bigint not null check(amount_xaf>0),reference text,
+ created_at timestamptz not null default now(),
+ primary key(member_id,request_id),
+ foreign key(member_id,org_id) references public.zp_members(id,org_id),
+ foreign key(table_session_id,org_id,site_id) references public.zp_table_sessions(id,org_id,site_id),
+ foreign key(cash_id,org_id,site_id) references public.zp_cash_sessions(id,org_id,site_id)
+);
+alter table public.zp_collaboration_intents enable row level security;
+revoke all on public.zp_collaboration_intents from public,anon,authenticated;
+grant select,insert on public.zp_collaboration_intents to service_role;
+create function public.zp_collaboration_intent_prepare(p_access text,p_site uuid,p_cash uuid,p_session uuid,p_request uuid,p_method text,p_amount bigint,p_ref text,p_expected_orders uuid[]) returns boolean
+language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare m public.zp_members;i public.zp_collaboration_intents;q jsonb;ids uuid[];quoted uuid[];
+begin
+ m:=public.zp_business_actor(p_access,p_site);
+ if not public.zp_can_operate(m.id,p_site,'cash') or p_request is null then raise exception 'DENIED';end if;
+ if p_method is null or p_method not in ('cash','mtn_momo','orange_money','bank','card') or p_amount is null or p_amount<=0 or p_expected_orders is null or cardinality(p_expected_orders) not between 1 and 50 then raise exception 'INVALID_GROUP';end if;
+ select array_agg(distinct x order by x) into ids from unnest(p_expected_orders)x;
+ if cardinality(ids)<>cardinality(p_expected_orders) or array_position(ids,null) is not null then raise exception 'INVALID_GROUP';end if;
+ p_ref:=case when p_method='cash' then null else trim(p_ref) end;
+ if p_method<>'cash' and (p_ref is null or length(p_ref) not between 4 and 160) then raise exception 'INVALID_GROUP';end if;
+ -- Serialize requests for this cashier, then verify the immutable retry payload.
+ perform pg_advisory_xact_lock(hashtextextended(m.id::text||':zipple-collaboration-intent',0));
+ select * into i from public.zp_collaboration_intents where member_id=m.id and request_id=p_request;
+ if i.request_id is not null then
+  if (i.site_id,i.cash_id,i.table_session_id,i.order_ids,i.method,i.amount_xaf,i.reference) is distinct from (p_site,p_cash,p_session,ids,p_method,p_amount,p_ref) then raise exception 'IDEMPOTENCY_CONFLICT';end if;
+  return true;
+ end if;
+ if exists(select 1 from public.zp_collaboration_intents x where x.member_id=m.id and x.org_id=m.org_id and x.site_id=p_site and x.table_session_id=p_session and not exists(select 1 from public.zp_collaboration_collections c where c.member_id=x.member_id and c.request_id=x.request_id)) then raise exception 'COLLABORATION_REVIEW_REQUIRED';end if;
+ if not exists(select 1 from public.zp_cash_sessions where id=p_cash and org_id=m.org_id and site_id=p_site and closed_at is null) then raise exception 'DENIED';end if;
+ q:=public.zp_collaboration_bill(p_access,p_site,p_session);
+ select array_agg(value::uuid order by value::uuid) into quoted from jsonb_array_elements_text(q->'group_order_ids');
+ if q->>'group_ready' is distinct from 'true' or q->>'can_collect' is distinct from 'true' or (q->>'group_due_xaf')::bigint is distinct from p_amount or quoted is distinct from ids then raise exception 'SALE_NOT_SETTLEABLE';end if;
+ insert into public.zp_collaboration_intents(member_id,request_id,org_id,site_id,table_session_id,cash_id,order_ids,method,amount_xaf,reference)
+ values(m.id,p_request,m.org_id,p_site,p_session,p_cash,ids,p_method,p_amount,p_ref);
+ return true;
+end $f$;
+create function public.zp_collaboration_intent_resume(p_access text,p_site uuid,p_request uuid) returns uuid
+language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare m public.zp_members;i public.zp_collaboration_intents;
+begin
+ m:=public.zp_business_actor(p_access,p_site);
+ if not public.zp_can_operate(m.id,p_site,'cash') then raise exception 'DENIED';end if;
+ select * into i from public.zp_collaboration_intents where member_id=m.id and request_id=p_request and org_id=m.org_id and site_id=p_site;
+ if i.request_id is null then raise exception 'DENIED';end if;
+ -- Existing group settlement verifies live quote, locks table, and ensures idempotence.
+ return public.zp_collaboration_collect(p_access,p_site,i.cash_id,i.table_session_id,i.request_id,i.method,i.amount_xaf,i.reference,i.order_ids);
+end $f$;
+create function public.zp_collaboration_intent_list(p_access text,p_site uuid) returns jsonb
+language plpgsql stable security invoker set search_path=pg_catalog,public as $f$
+declare m public.zp_members;rows jsonb;
+begin
+ m:=public.zp_business_actor(p_access,p_site);
+ if not public.zp_can_operate(m.id,p_site,'cash') then raise exception 'DENIED';end if;
+ select coalesce(jsonb_agg(to_jsonb(x) order by x.created_at desc,x.request_id),'[]'::jsonb) into rows from (
+ select i.request_id,i.table_session_id,i.amount_xaf,i.method,i.created_at
+ from public.zp_collaboration_intents i where i.member_id=m.id and i.org_id=m.org_id and i.site_id=p_site
+ and not exists(select 1 from public.zp_collaboration_collections c where c.member_id=i.member_id and c.request_id=i.request_id)
+ order by i.created_at desc,i.request_id limit 100)x;
+ return jsonb_build_object('pending',rows);
+end $f$;
+revoke all on function public.zp_collaboration_intent_prepare(text,uuid,uuid,uuid,uuid,text,bigint,text,uuid[]),public.zp_collaboration_intent_resume(text,uuid,uuid),public.zp_collaboration_intent_list(text,uuid) from public,anon,authenticated;
+grant execute on function public.zp_collaboration_intent_prepare(text,uuid,uuid,uuid,uuid,text,bigint,text,uuid[]),public.zp_collaboration_intent_resume(text,uuid,uuid),public.zp_collaboration_intent_list(text,uuid) to service_role;
 commit;
