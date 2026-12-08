@@ -341,3 +341,17 @@ test('consignment journal survives remount, blocks changed actions and isolates 
  const unavailable=await consignmentJournal(s,id(5),id(6),{...storage,setItem:()=>{throw Error('blocked')}});
  await assert.rejects(unavailable.reserve(action),{message:'blocked'});
 });
+
+test('F03 release readiness cannot promote stale, queued or incomplete qualification evidence',async()=>{
+ const {evaluateReleaseReadiness}=await import('./release-readiness.mjs');
+ const sha='a'.repeat(40);
+ const run={id:1,head_sha:sha,head_branch:'work/bootik-n0-20261126',path:'.github/workflows/bootik-n0.yml',status:'completed',conclusion:'success'};
+ const jobs=['contracts','web','android','android-device'].map(name=>({name,status:'completed',conclusion:'success'}));
+ const artifacts=['bootik-debug-test-apks','bootik-web-qualification-build','bootik-instrumentation-report'].map(name=>({name,expired:false,size_in_bytes:10,workflow_run:{id:1,head_sha:sha}}));
+ const hosted_controls=['all_tables_force_rls','consignment_table_and_function','identity_v2_activation','identity_v2_retired_identifiers','network_execute_scope','network_function_contract','network_invitation','network_settlements','network_table_client_isolation','network_trade','runtime_roles_no_elevated_privileges','schema_present','stock_import_opening_value'].map(control=>({control,passed:true}));
+ const e={candidate_sha:sha,run,jobs,artifacts,hosted_controls};
+ const review=evaluateReleaseReadiness(e);assert.equal(review.state,'ELIGIBLE_FOR_MANUAL_REVIEW');assert.equal(review.publication_authorized,false);
+ for(const bad of [{...e,candidate_sha:'b'.repeat(40)},{...e,run:{...run,status:'queued',conclusion:null}},{...e,jobs:jobs.slice(0,3)},{...e,artifacts:[{...artifacts[0],expired:true},...artifacts.slice(1)]},{...e,hosted_controls:[{...hosted_controls[0],passed:false},...hosted_controls.slice(1)]},{...e,hosted_controls:[hosted_controls[0],...hosted_controls.slice(0,12)]}]){
+  const result=evaluateReleaseReadiness(bad);assert.equal(result.state,'NO_GO');assert.equal(result.publication_authorized,false);
+ }
+});
