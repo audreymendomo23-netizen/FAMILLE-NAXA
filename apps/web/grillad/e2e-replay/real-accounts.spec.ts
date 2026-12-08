@@ -16,10 +16,10 @@ type Session={user_id:string,access:string,sites:{org:string,site:string,role:st
 const day=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Douala',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 async function login(page:Page,role:'OWNER'|'SELLER'):Promise<Session>{
  const fixture=fixtures?.[role.toLowerCase()];
- const phone=isolated?fixture?.phone:process.env['GRILLAD_HOSTED_REPLAY_'+role+'_PHONE'],password=isolated?fixture?.password:process.env['GRILLAD_HOSTED_REPLAY_'+role+'_PASSWORD'];
- if(!phone||!password)throw Error('BLOCKED: authorized Replay accounts missing');
+ const identifier=isolated?fixture?.phone:process.env['GRILLAD_HOSTED_REPLAY_'+role+'_IDENTIFIER'],password=isolated?fixture?.password:process.env['GRILLAD_HOSTED_REPLAY_'+role+'_PASSWORD'];
+ if(!identifier||!password||(!isolated&&!/^gr-[0-9a-f]{20}$/i.test(identifier)))throw Error('BLOCKED: authorized Replay accounts missing');
  await page.goto('/');
- await page.getByLabel('Identifiant ou téléphone').fill(phone);
+ await page.getByLabel('Identifiant ou téléphone').fill(identifier);
  await page.getByLabel('Mot de passe',{exact:true}).fill(password);
  const response=page.waitForResponse(r=>r.url()===endpoint&&r.request().method()==='POST'&&r.request().postDataJSON()?.action==='login');
  await page.getByRole('button',{name:'Se connecter'}).click();
