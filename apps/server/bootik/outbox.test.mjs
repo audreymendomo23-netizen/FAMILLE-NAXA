@@ -40,3 +40,29 @@ test('business draft survives network failure, deduplicates and requires the exa
  assert.throws(()=>businessReceipt(e,{...real,result:{checkout_id:other}}));assert.throws(()=>businessReceipt(e,{...real,result:{checkout_id:id,approval_state:'pending'}}));assert.throws(()=>businessReceipt(e,{...real,site_id:'other'}));
  await flush(scope,async actual=>businessReceipt(actual,real),()=>true);assert.equal((await scoped(scope.orgId,scope.memberId,scope.siteId))[0].state,'acknowledged');assert.equal(await pendingBusiness(e),false);
 });
+
+
+test('C06 P1 concurrent flush drains events queued after the first snapshot without double sends',async()=>{
+ const scope={orgId:'convergence-org',memberId:'convergence-member',siteId:'convergence-site'};
+ const make=(eventId,sequence)=>({...scope,eventId,sequence,aggregateType:'sale',payload:'{}',state:'queued'});
+ const first=make('convergence-first',1),second=make('convergence-second',2);
+ const receipt=e=>({app_id:'BOOTIK',organization_id:e.orgId,member_id:e.memberId,site_id:e.siteId,event_id:e.eventId,action:'sync-sale',state:'acknowledged',result:{sale_id:e.eventId}});
+ let enter,release;const entered=new Promise(r=>{enter=r}),gate=new Promise(r=>{release=r});const sent=[];
+ await enqueue(first);
+ const a=flush(scope,async e=>{sent.push(e.eventId);enter();await gate;return receipt(e)},()=>true);
+ await entered;await enqueue(second);
+ const b=flush(scope,async e=>{sent.push(e.eventId);return receipt(e)},()=>true);
+ release();
+ assert.deepEqual(await Promise.all([a,b]),[1,1]);
+ assert.deepEqual(sent,[first.eventId,second.eventId]);
+ assert.ok((await scoped(scope.orgId,scope.memberId,scope.siteId)).every(e=>e.state==='acknowledged'));
+ const third=make('convergence-third',3);await enqueue(third);
+ let started,finish;const pending=new Promise(r=>{started=r}),hold=new Promise(r=>{finish=r});let authorized=true;
+ const failing=flush(scope,async()=>{started();await hold;throw Error('NETWORK_LOST')},()=>true);
+ await pending;
+ const revoked=flush(scope,async()=>assert.fail('revoked caller must not send'),()=>authorized);
+ authorized=false;finish();
+ await assert.rejects(failing,{message:'NETWORK_LOST'});assert.equal(await revoked,0);
+ assert.equal((await scoped(scope.orgId,scope.memberId,scope.siteId)).find(e=>e.eventId===third.eventId).state,'queued');
+ assert.equal(await flush(scope,async e=>receipt(e),()=>true),1);
+});
