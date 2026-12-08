@@ -16,10 +16,12 @@ export async function flush(scope:FlushScope,send:(e:Event)=>Promise<any>,stillA
  const k=JSON.stringify([scope.orgId,scope.memberId,scope.siteId]);
  if(!stillAuthorized())return 0;
  const previous=activeFlushes.get(k);
- if(previous){await previous;return 0}
  const run=()=>flushScoped(scope,send,stillAuthorized);
  const locks=typeof navigator!=="undefined"?navigator.locks:undefined;
- const task=Promise.resolve().then(()=>locks?locks.request("bootik-outbox:"+k,run):run());
+ // A new trigger must read the queue again after the preceding flush, even if
+ // that flush failed or captured a snapshot before the new event was enqueued.
+ // Each caller still rechecks its own authorization after waiting.
+ const task=(previous?previous.catch(()=>0):Promise.resolve(0)).then(()=>stillAuthorized()?(locks?locks.request("bootik-outbox:"+k,run):run()):0);
  activeFlushes.set(k,task);
  try{return await task}finally{if(activeFlushes.get(k)===task)activeFlushes.delete(k)}
 }
