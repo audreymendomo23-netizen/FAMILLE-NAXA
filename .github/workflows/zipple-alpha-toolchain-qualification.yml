@@ -121,13 +121,9 @@ jobs:
           disable-animations: true
           script: |
             mkdir -p /tmp/zipple-emulator-proof
-            app=$(find /tmp/zipple-alpha-apks -name 'zipple-debug.apk' -print -quit)
-            test=$(find /tmp/zipple-alpha-apks -name 'zipple-debug-androidTest.apk' -print -quit)
-            test -n "$app" && test -n "$test"
-            adb install "$app"
-            adb install "$test"
-            adb shell am instrument -w -r -e class cm.naxa.zipple.ZippleRouteHostInstrumentedTest cm.naxa.zipple.test/androidx.test.runner.AndroidJUnitRunner | tee /tmp/zipple-emulator-proof/instrumentation.txt
-            grep -E 'OK \(3 tests\)' /tmp/zipple-emulator-proof/instrumentation.txt
+            bash -euo pipefail -c 'app=$(find /tmp/zipple-alpha-apks -name zipple-debug.apk -print -quit); testapk=$(find /tmp/zipple-alpha-apks -name zipple-debug-androidTest.apk -print -quit); test -f "$app"; test -f "$testapk"; adb install "$app"; adb install "$testapk"'
+            bash -euo pipefail -c 'adb shell am instrument -w -r -e class cm.naxa.zipple.ZippleOfflineIntentInstrumentedTest,cm.naxa.zipple.ZippleOfflineDurabilityInstrumentedTest cm.naxa.zipple.test/androidx.test.runner.AndroidJUnitRunner | tee /tmp/zipple-emulator-proof/offline-instrumentation.txt; grep -F "OK (3 tests)" /tmp/zipple-emulator-proof/offline-instrumentation.txt'
+            bash -euo pipefail -c 'adb shell am instrument -w -r -e class cm.naxa.zipple.ZippleRouteHostInstrumentedTest cm.naxa.zipple.test/androidx.test.runner.AndroidJUnitRunner | tee /tmp/zipple-emulator-proof/navigation-instrumentation.txt; grep -F "OK (3 tests)" /tmp/zipple-emulator-proof/navigation-instrumentation.txt'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
