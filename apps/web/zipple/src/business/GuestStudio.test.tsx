@@ -398,3 +398,7 @@ test("grill universe works for restaurants and snack bars only when published",(
 
 import {parseDesign,ink,menuQrLink} from "./VenueDesign";
 test("venue branding validates colors and QR never embeds private access token",()=>{const d=parseDesign({site_name:"Fixture",revision:1,primary_color:"#FFFFFF",accent_color:"#000000",style:"express",logo:null,cover:null});assert.equal(ink(d.primary_color),"#111111");assert.equal(ink("#000000"),"#ffffff");assert.throws(()=>parseDesign({...d,primary_color:"url(x)"}));assert.equal(menuQrLink("guest-secret","https://zipple.pages.dev"),null);assert.equal(menuQrLink("a".repeat(64),"https://zipple.pages.dev"),"https://zipple.pages.dev/#table="+"a".repeat(64));});
+
+import {ImmersivePreview,sceneItems} from "./ImmersivePreview";
+import {sceneSlots} from "./DiningScene";
+test("immersive stage uses only supplied ids and bounded geometry; missing images remain explicit",()=>{assert.equal(sceneItems(Array.from({length:12},(_,i)=>({id:String(i),name:"Item "+i}))).length,6);assert.equal(sceneItems([{id:"a",name:"A"},{id:"a",name:"duplicate"}]).length,1);assert.equal(sceneSlots(20,"chef").length,6);const html=renderToStaticMarkup(<ImmersivePreview mode="grill" items={[{id:"x",name:"Poisson braisé",available:true}]} en={false}/>);assert.match(html,/Photo non disponible/);assert.match(html,/Explorer en 3D/);assert.doesNotMatch(html,/data:image/)});

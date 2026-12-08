@@ -31,6 +31,7 @@ try{
    await studio.getByRole("button",{name:/Plantains/}).click();
    await studio.getByRole("button",{name:/Sauce maison/}).click();
    assert.equal(await studio.getByRole("button",{name:/Frites/}).isDisabled(),true);
+   if(width===412){const immersive=studio.getByRole("region",{name:"Vue immersive"});await immersive.getByRole("button",{name:"Explorer en 3D",exact:true}).click();await page.waitForFunction(()=>!!document.querySelector("canvas[data-render-ready=true]")||document.body.innerText.includes("Vue 3D indisponible"));if(await immersive.locator("canvas[data-render-ready=true]").count()){await immersive.getByRole("button",{name:"Tourner à droite"}).click();await page.screenshot({path:"zipple-browser-proof/studio-webgl-412.png",fullPage:true});await immersive.getByRole("button",{name:"Vue photo",exact:true}).click()}await page.screenshot({path:"zipple-browser-proof/studio-photo-fallback-412.png",fullPage:true});}
    const total=page.locator(".zp-guest-total");
    assert.match((await total.innerText()).replace(/\s/g,""),/9400FCFA/);
    await experiences.getByRole("button",{name:/Toute la carte/}).click();
