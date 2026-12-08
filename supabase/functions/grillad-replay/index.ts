@@ -8,7 +8,7 @@ const canonicalIdentifier=(value:unknown)=>typeof value==='string'?value.trim().
 const readActions=new Set(['snapshot','attendance_status','notice_feed','daily_list','connect_list','pilotage_status','security_list','prediction']);
 Deno.serve(async(req)=>{
  const origin=req.headers.get('origin');
- const headers:Record<string,string>={'Content-Type':'application/json','Cache-Control':'no-store','Vary':'Origin','Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'authorization, apikey, content-type'};
+ const headers:Record<string,string>={'Content-Type':'application/json','Cache-Control':'no-store','X-Grillad-Replay-Identity':'central-identifier-v1','Vary':'Origin','Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'authorization, apikey, content-type'};
  if(origin===browserOrigin)headers['Access-Control-Allow-Origin']=browserOrigin;
  const reply=(status:number,error:string)=>new Response(JSON.stringify({error}),{status,headers});
  if(origin&&origin!==browserOrigin)return reply(403,'ORIGIN_DENIED');
