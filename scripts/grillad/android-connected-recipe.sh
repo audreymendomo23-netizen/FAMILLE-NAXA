@@ -26,9 +26,12 @@ watch_transport() {
    # pooled HTTP connections must not survive the simulated network outage.
    kill "$pid"
    adb reverse --remove tcp:4182
-   if curl --silent --max-time 1 -o /dev/null http://127.0.0.1:4182/functions/v1/grillad; then
-    echo 'BLOCKED: gateway still reachable'; return 1
-   fi
+   local stopped=0
+   for attempt in $(seq 1 10); do
+    if ! curl --silent --max-time 1 -o /dev/null http://127.0.0.1:4182/functions/v1/grillad; then stopped=1; break; fi
+    sleep 1
+   done
+   [ "$stopped" = 1 ] || { echo 'BLOCKED: gateway still reachable'; return 1; }
    echo 'GRILLAD_TEST_TRANSPORT_OFFLINE'
    found=1
    break
