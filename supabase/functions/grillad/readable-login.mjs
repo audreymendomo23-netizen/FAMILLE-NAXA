@@ -4,6 +4,9 @@ export function readableLogin(value){
  const lower=value.trim().toLowerCase();
  if(/^gr-[0-9a-f]{20}$/.test(lower))return null;
  const canonical=value.trim().toUpperCase();
+ // V2 aliases may end in an attached numeric sequence, and may be personalized.
+ // Preserve the legacy namespace and internal UUID-derived aliases.
+ if(/^GR-[A-Z0-9]+(?:-[A-Z0-9]+)*$/.test(canonical)&&canonical.slice(3).length>=2&&canonical.slice(3).length<=46&&/[0-9]/.test(canonical.slice(3)))return canonical;
  const m=/^GR-([A-Z]+(?:-[A-Z]+)*)(?:-([2-9]|[1-9][0-9]{1,5}))?$/.exec(canonical);
  return m&&m[1].length>=2&&m[1].length<=40?canonical:null;
 }
