@@ -129,7 +129,7 @@ import org.json.JSONObject
  if(current.role=="promoteur")BootikOrganizationMode(api,current,site,busy||requestId.isNotBlank(),::selectRoute){id->site=id;message=""}
  var activityRows by remember(current.organization,current.member,site){mutableStateOf<List<JSONObject>?>(null)}
  Button(enabled=!busy,onClick={task{val rows=api.operation(current,site,"activities",JSONObject()).getJSONArray("activities");activityRows=(0 until rows.length()).map{rows.getJSONObject(it)}}}){Text("Afficher mes activités")}
- activityRows?.let{rows->for((u,label) in listOf("retailer" to "Détaillants","distributor" to "Distributeurs")){val scoped=rows.filter{it.optString("universe_code")==u};if(scoped.isNotEmpty()){Text(label,style=MaterialTheme.typography.titleMedium);scoped.forEach{row->Text(row.optString("display_name"));BootikAccountCatalog.stockFocus(row.optString("profile_code"))?.let{Text("Suivi stock métier : "+it,style=MaterialTheme.typography.bodySmall)}}}}}
+ activityRows?.let{rows->for((u,label) in listOf("retailer" to "Détaillants","distributor" to "Distributeurs")){val scoped=rows.filter{it.optString("universe_code")==u};if(scoped.isNotEmpty()){Text(label,style=MaterialTheme.typography.titleMedium);scoped.filter{BootikProfilePresentation.recognized(it.optString("profile_code"),u)}.forEach{row->BootikActivityCard(row.optString("display_name"),row.optString("profile_code"))}}}}
  Text("Site actif")
  current.sites.forEach{s->Row{RadioButton(selected=site==s.id,onClick={site=s.id;message=""},enabled=!busy&&requestId.isBlank());Text(s.name)}}
  }

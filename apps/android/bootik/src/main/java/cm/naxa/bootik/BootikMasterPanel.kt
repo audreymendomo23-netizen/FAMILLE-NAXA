@@ -8,7 +8,7 @@ import org.json.JSONObject
 import java.util.UUID
 @Composable fun BootikMasterPanel(api:BootikApi,session:BootikSession,site:String,screen:String="overview"){
  val scope=rememberCoroutineScope()
- var activities by remember{mutableStateOf<List<Pair<String,String>>>(emptyList())};var activity by remember{mutableStateOf("")}
+ var activities by remember{mutableStateOf<List<Pair<String,String>>>(emptyList())};var activityRecords by remember{mutableStateOf<List<JSONObject>>(emptyList())};var activity by remember{mutableStateOf("")}
  var kind by remember{mutableStateOf("item")};var name by remember{mutableStateOf("")};var sku by remember{mutableStateOf("")};var unit by remember{mutableStateOf("unit")};var price by remember{mutableStateOf("")};var barcode by remember{mutableStateOf("")}
  var phone by remember{mutableStateOf("")};var email by remember{mutableStateOf("")};var whatsapp by remember{mutableStateOf("")};var terms by remember{mutableStateOf("0")}
  var partners by remember{mutableStateOf<List<String>>(emptyList())};var dashboard by remember{mutableStateOf("")};var message by remember{mutableStateOf("")};var busy by remember{mutableStateOf(false)}
@@ -17,8 +17,10 @@ import java.util.UUID
  fun task(block:suspend()->Unit){if(busy)return;busy=true;message="";scope.launch{try{block()}catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception){message="Opération non confirmée. Vérifiez les droits et la connexion."}finally{busy=false}}}
  BootikWorkspaceSection(screen in setOf("overview","catalog","finance","customers","cash","team","purchases","stock")){
  Text("Activité professionnelle",style=MaterialTheme.typography.titleMedium)
- Button(enabled=!busy,onClick={task{val rows=api.operation(session,site,"activities",JSONObject()).getJSONArray("activities");activities=(0 until rows.length()).map{val j=rows.getJSONObject(it);val u=when(j.optString("universe_code")){"retailer"->"Détaillants";"distributor"->"Distributeurs";else->"Univers non renseigné"};j.getString("id") to (j.getString("display_name")+" • "+u+" • "+j.getString("profile_code"))};activity="";partners=emptyList()}}){Text("Charger les activités autorisées")}
+ Button(enabled=!busy,onClick={task{val rows=api.operation(session,site,"activities",JSONObject()).getJSONArray("activities");activityRecords=(0 until rows.length()).map{rows.getJSONObject(it)};activities=activityRecords.map{j->val u=when(j.optString("universe_code")){"retailer"->"Détaillants";"distributor"->"Distributeurs";else->"Univers non renseigné"};j.getString("id") to (j.getString("display_name")+" • "+u+" • "+BootikProfilePresentation.label(j.getString("profile_code")))};activity="";partners=emptyList()}}){Text("Charger les activités autorisées")}
  activities.forEach{(id,label)->Row{RadioButton(activity==id,{activity=id;partners=emptyList()},enabled=!busy);Text(label)}}
+ if(screen=="overview")for((u,label) in listOf("retailer" to "Détaillants","distributor" to "Distributeurs")){val scoped=activityRecords.filter{it.optString("universe_code")==u&&BootikProfilePresentation.recognized(it.optString("profile_code"),u)};if(scoped.isNotEmpty()){Text(label,style=MaterialTheme.typography.titleMedium);scoped.forEach{r->val id=r.getString("id");BootikActivityCard(r.getString("display_name"),r.getString("profile_code"),activity==id,{activity=id;partners=emptyList()},!busy)}}}
+ activityRecords.firstOrNull{it.optString("id")==activity}?.let{r->Text("Activité sélectionnée : "+r.getString("display_name")+" · "+BootikProfilePresentation.label(r.getString("profile_code")),style=MaterialTheme.typography.titleSmall)}
  }
  BootikWorkspaceSection(screen=="catalog"){
  Text("Catalogue et tiers",style=MaterialTheme.typography.titleMedium)

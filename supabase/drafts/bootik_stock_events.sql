@@ -1021,7 +1021,7 @@ revoke all on function bootik.bk_purchase_group_scope(uuid,uuid,uuid,uuid,uuid,t
 -- Restricted read surface for an existing, active bilateral network relationship.
 -- No directory, invitation, order, prices, counterpart inventory or cross-tenant grants.
 create function bootik.bk_network_links(p_org uuid,p_app uuid,p_actor uuid,p_site uuid,p_activity uuid)
-returns jsonb language plpgsql stable security definer set search_path=pg_catalog,bootik as $
+returns jsonb language plpgsql stable security definer set search_path=pg_catalog,bootik as $bk_network$
 declare u text; answer jsonb;
 begin
  u:=bootik.bk_assert_business_scope(p_org,p_app,p_actor,p_site,p_activity,'partners');
@@ -1044,7 +1044,7 @@ begin
   'items',coalesce((select jsonb_agg(to_jsonb(shown) order by id) from shown),'[]'::jsonb),
   'truncated',(select count(*)>200 from permitted)) into answer;
  return answer;
-end $;
+end $bk_network$;
 revoke all on function bootik.bk_network_links(uuid,uuid,uuid,uuid,uuid) from public,anon,authenticated,service_role;
 
 commit;

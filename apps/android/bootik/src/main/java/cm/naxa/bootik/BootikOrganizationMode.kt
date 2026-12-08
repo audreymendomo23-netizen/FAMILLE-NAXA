@@ -22,11 +22,12 @@ internal object BootikOrganizationPolicy {
  val prefs=remember(context){context.getSharedPreferences("bootik_organization_mode",0)}
  val preferenceKey=android.net.Uri.encode(session.organization)+":"+android.net.Uri.encode(session.member)
  var selected by remember(session.organization,session.member,session.token){mutableStateOf(runCatching{prefs.getString(preferenceKey,"").orEmpty()}.getOrDefault("").takeIf{v->BootikOrganizationPolicy.choices(session.role).any{it.id==v}}.orEmpty())}
+ var editing by remember(session.organization,session.member,session.token){mutableStateOf(selected.isBlank())}
  val routes=BootikWorkspacePolicy.routes(session.role)
  Text("Comment travaillez-vous ?",style=MaterialTheme.typography.titleMedium)
- Text("Choisissez votre mode de travail, sans modifier votre compte, abonnement ou droits.")
- BootikOrganizationPolicy.choices(session.role).forEach{m->
-  Card(Modifier.fillMaxWidth()){Column(Modifier.padding(12.dp)){Row{RadioButton(selected==m.id,{selected=m.id;runCatching{prefs.edit().putString(preferenceKey,m.id).apply()}});Text(m.title,style=MaterialTheme.typography.titleSmall)};Text(m.description)}}
+ if(!editing&&selected.isNotBlank()){BootikOrganizationPolicy.choices(session.role).firstOrNull{it.id==selected}?.let{m->Card(Modifier.fillMaxWidth(),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.primaryContainer)){Column(Modifier.padding(16.dp)){Text(m.title,style=MaterialTheme.typography.titleMedium);Text(m.description);TextButton(onClick={editing=true}){Text("Modifier le mode")}}}}}else Text("Choisissez votre mode de travail, sans modifier votre compte, abonnement ou droits.")
+ if(editing||selected.isBlank())BootikOrganizationPolicy.choices(session.role).forEach{m->
+  Card(Modifier.fillMaxWidth()){Column(Modifier.padding(12.dp)){Row{RadioButton(selected==m.id,{selected=m.id;editing=false;runCatching{prefs.edit().putString(preferenceKey,m.id).apply()}});Text(m.title,style=MaterialTheme.typography.titleSmall)};Text(m.description)}}
  }
  BootikOrganizationPolicy.resolve(session.role,selected,routes.map{it.id})?.let{m->
   FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){m.quick.forEach{id->OutlinedButton(onClick={onRoute(id)}){Text(routes.first{it.id==id}.label)}}}
