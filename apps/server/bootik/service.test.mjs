@@ -793,6 +793,32 @@ test('real PostgreSQL scoped API: login, trial, catalog, sale, consent, revoke, 
  const estimate=actualForecast.body.result.items.find(x=>x.item_id===netItem);assert.equal(estimate.status,'estimate');assert.equal(Number(estimate.daily_demand),2);assert.equal(Number(estimate.days_to_stockout),2);assert.equal(estimate.at_risk,true);assert.equal(Number(estimate.suggested_before_inbound),12);
  assert.equal((await netCall(s,'stock-forecast',{activity_id:netActivity,days:7,lead_days:3})).status,403);
  assert.equal((await netCall(netB,'stock-forecast',{activity_id:netActivity,days:7,lead_days:3})).body.result.items.length,0);
+ // Independent C01 fixture: never alter D14-D18 network test balances.
+ {
+ const netOrg=randomUUID(),netOwner=randomUUID(),netA=randomUUID(),netB=randomUUID(),netActivity=randomUUID(),netItem=randomUUID(),netBalA=randomUUID(),netBalB=randomUUID(),netIdentifier='network-test-'+netOwner,netSalt=randomBytes(16).toString('hex');
+ await one('insert into auth.users(id) values($1)',[netOwner]);
+ await one('insert into bootik.bk_organizations(organization_id,app_id,display_name) values($1,$2,$3)',[netOrg,a,'Network test']);
+ await one('insert into bootik.bk_locations(id,organization_id,app_id,display_name) values($1,$2,$3,$4),($5,$2,$3,$6)',[netA,netOrg,a,'Network A',netB,'Network B']);
+ await one('insert into bootik.bk_members(organization_id,app_id,user_id,role,active) values($1,$2,$3,$4,true)',[netOrg,a,netOwner,'promoteur']);
+ await one('insert into bootik.bk_member_sites(organization_id,app_id,user_id,location_id) values($1,$2,$3,$4),($1,$2,$3,$5)',[netOrg,a,netOwner,netA,netB]);
+ await one('insert into bootik.bk_credentials values($1,$2,$3,$4,$5,$6)',[netOrg,a,netOwner,netIdentifier,netSalt,await verifier('network-test-only',netSalt)]);
+ await one("insert into bootik.bk_activities(id,app_id,organization_id,universe_code,profile_code,display_name,status) values($1,$2,$3,'retailer','boutique','Network retail','active')",[netActivity,a,netOrg]);
+ await one('insert into bootik.bk_activity_locations(app_id,organization_id,activity_id,location_id) values($1,$2,$3,$4),($1,$2,$3,$5)',[a,netOrg,netActivity,netA,netB]);
+ await one("insert into bootik.bk_catalog_items(id,app_id,organization_id,activity_id,sku,display_name,base_unit_code) values($1,$2,$3,$4,'NETWORK-SKU','Network product','unit')",[netItem,a,netOrg,netActivity]);
+ await one("insert into bootik.bk_item_units(app_id,organization_id,activity_id,item_id,unit_code,unit_role,to_base_factor) values($1,$2,$3,$4,'unit','base',1)",[a,netOrg,netActivity,netItem]);
+ await one('insert into bootik.bk_inventory_balances(id,app_id,organization_id,activity_id,location_id,item_id,quantity_on_hand) values($1,$2,$3,$4,$5,$6,4),($7,$2,$3,$4,$8,$6,10)',[netBalA,a,netOrg,netActivity,netA,netItem,netBalB,netB]);
+ await one('insert into bootik.bk_sale_prices values($1,$2,$3,$4,500)',[netItem,netOrg,netActivity,a]);
+ await one('insert into bootik.bk_reorder_policies(app_id,organization_id,activity_id,location_id,item_id,minimum_quantity,target_quantity,safety_quantity) values($1,$2,$3,$4,$5,2,10,2)',[a,netOrg,netActivity,netA,netItem]);
+ // Synthetic ledger history ONLY in the isolated PostgreSQL fixture, not a production mutation.
+ const netSale=async(site,balance,q,daysAgo)=>one("insert into bootik.bk_sales(organization_id,app_id,activity_id,location_id,actor,idempotency_key,balance_id,quantity,unit_price_fcfa,total_fcfa,created_at) values($1,$2,$3,$4,$5,$6,$7,$8,500,$8::numeric*500,(((now() at time zone 'Africa/Douala')::date-$9::int)::timestamp at time zone 'Africa/Douala'))",[netOrg,a,netActivity,site,netOwner,randomUUID(),balance,q,daysAgo]);
+ await netSale(netA,netBalA,1,8);await netSale(netA,netBalA,14,2);await netSale(netB,netBalB,3,2);
+ const netLogin=await handle('login',{app_id:'BOOTIK',installation_id:randomUUID(),platform:'test',identifier:netIdentifier,password:'network-test-only'},null,'network-test');assert.equal(netLogin.status,200);
+ const netCall=(site,action,payload)=>handle('operation',{app_id:'BOOTIK',site_id:site,action,payload},netLogin.body.access_token);
+ assert.equal((await netCall(netA,'trial',{universe:'retailer',plan:'access'})).status,200);
+ const netS1=await netCall(netA,'site-summary',{universe:'retailer',days:7});assert.equal(netS1.status,200);assert.equal(netS1.body.result.revenue_fcfa,'7000');
+ const netS2=await netCall(netB,'site-summary',{universe:'retailer',days:7});assert.equal(netS2.status,200);assert.equal(netS2.body.result.revenue_fcfa,'1500');
+ assert.equal((await netCall(s,'site-summary',{universe:'retailer',days:7})).status,403);
+ assert.equal((await netCall(netA,'site-summary',{universe:'distributor',days:7})).status,403);
  // C01/P1: ACCESS retains sales; PREMIUM adds scoped operational/ledger metrics.
  assert.equal(netS1.body.result.consolidation,null);
  const netPremium=randomUUID();
@@ -809,9 +835,31 @@ test('real PostgreSQL scoped API: login, trial, catalog, sale, consent, revoke, 
  assert.equal((await netCall(netA,'transfer-receive',{transfer_id:netTransfer,receipt_id:randomUUID(),quantity:1,reason:'C01 wrong site'})).status,403);
  assert.equal((await netCall(netB,'transfer-receive',{transfer_id:netTransfer,receipt_id:randomUUID(),quantity:1,reason:'C01 partial receipt'})).status,200);
  const netPartial=await netCall(netA,'site-summary',{universe:'retailer',days:7});assert.equal(Number(netPartial.body.result.consolidation.inventory.transit_value_fcfa),100);
+
+ // C01/P2: real posted ledger; use existing financial write contract and compare finance-state.
+ const cashAccount=randomUUID(),revenueAccount=randomUUID(),expenseAccount=randomUUID();
+ for(const [id,code,label,category] of [[cashAccount,'C01-CASH','Caisse C01','cash'],[revenueAccount,'C01-REV','Produits C01','revenue'],[expenseAccount,'C01-EXP','Charges C01','expense']]){
+  assert.equal((await netCall(netA,'finance-account-create',{activity_id:netActivity,request_id:id,code,label,category})).status,200);
+ }
+ const post=async(site,amount,dr,cr)=>netCall(site,'finance-post',{activity_id:netActivity,request_id:randomUUID(),journal:'general',label:'Écriture C01',source_kind:'manual',lines:[{account_id:dr,debit_fcfa:amount,credit_fcfa:'0'},{account_id:cr,debit_fcfa:'0',credit_fcfa:amount}]});
+ assert.equal((await post(netA,'1000',cashAccount,revenueAccount)).status,200);
+ assert.equal((await post(netB,'200',expenseAccount,cashAccount)).status,200);
+ const ledgerA=(await netCall(netA,'site-summary',{universe:'retailer',days:30})).body.result.consolidation.ledger;
+ const ledgerB=(await netCall(netB,'site-summary',{universe:'retailer',days:30})).body.result.consolidation.ledger;
+ assert.equal(ledgerA.debit_fcfa,'1000');assert.equal(ledgerA.credit_fcfa,'1000');assert.equal(ledgerA.revenue_fcfa,'1000');assert.equal(ledgerA.expense_fcfa,'0');
+ assert.equal(ledgerB.debit_fcfa,'200');assert.equal(ledgerB.credit_fcfa,'200');assert.equal(ledgerB.expense_fcfa,'200');assert.equal(ledgerB.unmatched_lines,'0');
+ const finance=await netCall(netA,'finance-state',{activity_id:netActivity,sites:[netA,netB],days:30});assert.equal(finance.status,200);
+ assert.equal(BigInt(ledgerA.debit_fcfa)+BigInt(ledgerB.debit_fcfa),BigInt(finance.body.result.total_debit_fcfa));
+ assert.equal(BigInt(ledgerA.credit_fcfa)+BigInt(ledgerB.credit_fcfa),BigInt(finance.body.result.total_credit_fcfa));
+ await one('delete from bootik.bk_member_sites where organization_id=$1 and app_id=$2 and user_id=$3 and location_id=$4',[netOrg,a,netOwner,netB]);
+ assert.equal((await netCall(netB,'site-summary',{universe:'retailer',days:30})).status,403);
+ assert.equal((await netCall(netA,'finance-state',{activity_id:netActivity,sites:[netA,netB],days:30})).status,403);
+ await one('insert into bootik.bk_member_sites(organization_id,app_id,user_id,location_id) values($1,$2,$3,$4)',[netOrg,a,netOwner,netB]);
  await one('delete from bootik.bk_paid_periods where id=$1',[netPremium]);
  assert.equal((await netCall(netA,'site-summary',{universe:'retailer',days:7})).body.result.consolidation,null);
 
+
+ }
 
  // Read-only B2B: active compatible relation only; no direct table or foreign activity access.
  const netRule=await one("select id from bootik.bk_profile_compatibility_rules where retailer_profile_code='boutique' and distributor_profile_code='alimentaire_fmcg' and product_family_code='dry_food'");

@@ -122,3 +122,17 @@ test('C01 advanced consolidation is exact, scope complete and never turns unknow
  const unknown={...r,consolidation:{posted_entries:'2',inventory:{...inventory,unknown_cost_balances:'1',physical_value_fcfa:null}}};
  assert.equal(summarizeConsolidation([{site:'a',result:unknown}],['a'],'retailer',7).inventory.physical_value_fcfa,null);
 });
+
+test('C01 P2 ledger reconciles exact posted amounts and refuses imbalance, partial and different periods',async()=>{
+ const {summarizeLedger}=await import('../../apps/web/bootik/src/multisite-summary.mjs');
+ const ledger={start_date:'2026-12-02',end_date:'2026-12-08',debit_fcfa:'9007199254740993',credit_fcfa:'9007199254740993',revenue_fcfa:'9007199254740993',expense_fcfa:'0',unmatched_lines:'0'};
+ const r={universe:'retailer',days:7,as_of:'2026-12-08T10:00:00Z',revenue_fcfa:'1',sales_lines:'1',activity_count:1,consolidation:{ledger}};
+ const other={...r,consolidation:{ledger:{...ledger,debit_fcfa:'200',credit_fcfa:'200',revenue_fcfa:'0',expense_fcfa:'200'}}};
+ const rows=[{site:'a',result:r},{site:'b',result:other}];
+ assert.equal(summarizeLedger(rows,['a','b'],'retailer',7).posted_result_fcfa,'9007199254740793');
+ for(const delta of [{credit_fcfa:'0'},{unmatched_lines:'1'},{end_date:'2026-12-09'}]){
+  assert.equal(summarizeLedger([rows[0],{site:'b',result:{...other,consolidation:{ledger:{...other.consolidation.ledger,...delta}}}}],['a','b'],'retailer',7),null);
+ }
+ assert.equal(summarizeLedger([rows[0],{site:'b',result:null}],['a','b'],'retailer',7),null);
+ assert.equal(summarizeLedger(rows,['a','c'],'retailer',7),null);
+});
