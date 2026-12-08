@@ -1418,4 +1418,124 @@ begin
 end $bk_trade$;
 revoke all on function bootik.bk_network_trade(uuid,uuid,uuid,uuid,uuid,jsonb) from public,anon,authenticated,service_role;
 
+
+-- F02/P2: physical return of empty containers. No sale, monetary credit, deposit refund
+-- or implicit ownership transfer. Explicit bilateral acceptance; stock stays in transit
+-- until the receiving promoter acknowledges it. Reuse the existing B2B scope/receipt ledger.
+create table bootik.bk_consignment_returns(
+ id uuid primary key,link_id uuid not null references bootik.bk_trade_links(id),
+ source_site uuid not null,source_balance uuid not null references bootik.bk_inventory_balances(id),
+ destination_site uuid,destination_balance uuid references bootik.bk_inventory_balances(id),
+ identity jsonb not null,quantity bigint not null check(quantity between 1 and 1000000000),
+ shipped bigint not null default 0,received bigint not null default 0,damaged bigint not null default 0,
+ state text not null check(state in ('requested','accepted','in_transit','received','cancelled')),
+ created_at timestamptz not null default clock_timestamp(),
+ check(damaged>=0 and damaged<=received and received>=0 and received<=shipped and shipped<=quantity),
+ check((destination_site is null)=(destination_balance is null))
+);
+alter table bootik.bk_consignment_returns enable row level security;
+alter table bootik.bk_consignment_returns force row level security;
+revoke all on bootik.bk_consignment_returns from public,anon,authenticated,service_role;
+-- Require explicit stable physical identity on both catalogs; never infer from name/barcode.
+create function bootik.bk_empty_container_identity(p_item uuid,p_family text)
+returns jsonb language sql stable security invoker set search_path=pg_catalog,bootik as $identity$
+ select jsonb_build_object('family',p_family,'brand',btrim(attributes->>'marque'),
+ 'capacity',btrim(case when p_family='gas_cylinders' then attributes->>'capacite' else attributes->>'contenance' end),
+ 'owner',btrim(attributes->>'proprietaire'),'packaging',btrim(case when p_family='gas_cylinders' then 'bouteille' else attributes->>'type_contenant' end),
+ 'unit',base_unit_code,'state','empty')
+ from bootik.bk_catalog_items
+ where id=p_item and status='active' and not is_serialized
+ and p_family in ('gas_cylinders','beverages')
+ and lower(btrim(case when p_family='gas_cylinders' then attributes->>'etat_bouteille' else attributes->>'etat_contenant' end)) in ('vide','empty')
+ and length(btrim(attributes->>'marque')) between 1 and 160
+ and length(btrim(attributes->>'proprietaire')) between 1 and 160
+ and length(btrim(case when p_family='gas_cylinders' then attributes->>'capacite' else attributes->>'contenance' end)) between 1 and 160
+ and (p_family='gas_cylinders' or length(btrim(attributes->>'type_contenant')) between 1 and 160)
+ and lower(base_unit_code) in ('unit','unite','unité','piece','pièce','bouteille','casier')
+ and exists(select 1 from bootik.bk_item_units n where n.item_id=p_item and n.unit_code=base_unit_code and n.to_base_factor=1)
+$identity$;
+revoke all on function bootik.bk_empty_container_identity(uuid,text) from public,anon,authenticated,service_role;
+create function bootik.bk_consignment_return(p_org uuid,p_app uuid,p_actor uuid,p_site uuid,p_activity uuid,p jsonb)
+returns jsonb language plpgsql security definer set search_path=pg_catalog,bootik as $consign$
+declare u text;k text:=p->>'kind';req uuid;l bootik.bk_trade_links%rowtype;t bootik.bk_consignment_returns%rowtype;
+ old bootik.bk_trade_action_receipts%rowtype;b bootik.bk_inventory_balances%rowtype;
+ family text;physical jsonb;q bigint;bad bigint:=0;answer jsonb;movement text;delta numeric;
+begin
+ u:=bootik.bk_assert_business_scope(p_org,p_app,p_actor,p_site,p_activity,'partners');
+ if not exists(select 1 from bootik.bk_members where organization_id=p_org and app_id=p_app and user_id=p_actor and role='promoteur' and active)
+ or not bootik.bk_has_capability(p_org,p_app,u,'stock') then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+ if k='consign-list' then
+  return jsonb_build_object('returns',coalesce((select jsonb_agg(to_jsonb(x)) from (
+   select t.id,t.link_id,t.identity,t.quantity,t.shipped,t.received,t.damaged,t.state,t.created_at
+   from bootik.bk_consignment_returns t join bootik.bk_trade_links l on l.id=t.link_id
+   where l.app_id=p_app and (
+    (u='retailer' and l.buyer_organization_id=p_org and l.buyer_activity_id=p_activity and t.source_site=p_site
+     and exists(select 1 from bootik.bk_inventory_balances v where v.id=t.source_balance and bootik.bk_resource_catalog(p_org,p_app,p_actor,p_site,p_activity,v.storage_location_id)))
+    or (u='distributor' and l.seller_organization_id=p_org and l.seller_activity_id=p_activity
+     and ((t.destination_site is null and t.state='requested' and l.status='active')
+      or (t.destination_site=p_site and exists(select 1 from bootik.bk_inventory_balances v where v.id=t.destination_balance and bootik.bk_resource_catalog(p_org,p_app,p_actor,p_site,p_activity,v.storage_location_id))))))
+   order by t.created_at desc,t.id limit 200) x),'[]'::jsonb));
+ end if;
+ req:=(p->>'request_id')::uuid;if req is null then raise exception 'BOOTIK_CONSIGN_INVALID';end if;
+ perform pg_advisory_xact_lock(hashtextextended(req::text||':trade-action',0));
+ select * into old from bootik.bk_trade_action_receipts where id=req;
+ if found then
+  if (old.organization_id,old.app_id,old.actor,old.site,old.activity,old.payload) is distinct from (p_org,p_app,p_actor,p_site,p_activity,p) then raise exception 'BOOTIK_IDEMPOTENCY_CONFLICT';end if;
+  return old.result;
+ end if;
+ if k='consign-request' and u='retailer' then
+  select * into l from bootik.bk_trade_links where id=(p->>'link_id')::uuid and app_id=p_app and buyer_organization_id=p_org and buyer_activity_id=p_activity and status='active' for update;
+  if not found then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+ else
+  select x.* into t from bootik.bk_consignment_returns x join bootik.bk_trade_links v on v.id=x.link_id
+   where x.id=(p->>'return_id')::uuid and v.app_id=p_app and ((u='retailer' and v.buyer_organization_id=p_org and v.buyer_activity_id=p_activity and x.source_site=p_site)
+   or (u='distributor' and v.seller_organization_id=p_org and v.seller_activity_id=p_activity and (x.destination_site=p_site or (x.destination_site is null and k='consign-accept')))) for update of x;
+  if not found then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+  select * into l from bootik.bk_trade_links where id=t.link_id;
+ end if;
+ select r.product_family_code into family from bootik.bk_profile_compatibility_rules r join bootik.bk_activities a on a.id=l.buyer_activity_id and a.organization_id=l.buyer_organization_id and a.app_id=p_app
+ join bootik.bk_activities s on s.id=l.seller_activity_id and s.organization_id=l.seller_organization_id and s.app_id=p_app
+ where r.id=l.compatibility_rule_id and r.active and not r.requires_manual_qualification and r.retailer_profile_code=a.profile_code and r.distributor_profile_code=s.profile_code and a.status='active' and s.status='active';
+ if family is null or family not in ('gas_cylinders','beverages') then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+ if k in ('consign-request','consign-accept') and (l.status<>'active' or not bootik.bk_has_entitlement(l.buyer_organization_id,p_app,'retailer') or not bootik.bk_has_entitlement(l.seller_organization_id,p_app,'distributor')) then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+ if k in ('consign-request','consign-ship','consign-receive') then
+  if coalesce(p->>'quantity','') !~ '^[0-9]{1,10}$' then raise exception 'BOOTIK_CONSIGN_INVALID';end if;
+  q:=(p->>'quantity')::bigint;if q<1 or q>1000000000 then raise exception 'BOOTIK_CONSIGN_INVALID';end if;
+ end if;
+ if k='consign-receive' then
+  if coalesce(p->>'damaged_quantity','0') !~ '^[0-9]{1,10}$' then raise exception 'BOOTIK_CONSIGN_INVALID';end if;
+  bad:=coalesce(p->>'damaged_quantity','0')::bigint;if bad>q then raise exception 'BOOTIK_CONSIGN_INVALID';end if;
+ end if;
+ select * into b from bootik.bk_inventory_balances where id=case when k in ('consign-request','consign-accept') then (p->>'balance_id')::uuid when u='retailer' then t.source_balance else t.destination_balance end
+ and organization_id=p_org and app_id=p_app and activity_id=p_activity and location_id=p_site and lot_id is null for update;
+ if not found or not bootik.bk_resource_catalog(p_org,p_app,p_actor,p_site,p_activity,b.storage_location_id) then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+ physical:=bootik.bk_empty_container_identity(b.item_id,family);
+ if physical is null or (k<>'consign-request' and physical is distinct from t.identity) then raise exception 'BOOTIK_CONSIGN_MAPPING_REQUIRED';end if;
+ if k='consign-request' and u='retailer' then
+  if b.quantity_on_hand-b.quantity_reserved-b.quantity_damaged<q then raise exception 'BOOTIK_STOCK_INSUFFICIENT';end if;
+  insert into bootik.bk_consignment_returns(id,link_id,source_site,source_balance,identity,quantity,state) values(req,l.id,p_site,b.id,physical,q,'requested') returning * into t;
+ elsif k='consign-accept' and u='distributor' and t.state='requested' then
+  update bootik.bk_consignment_returns set destination_site=p_site,destination_balance=b.id,state='accepted' where id=t.id returning * into t;
+ elsif k='consign-cancel' and u='retailer' and t.state in ('requested','accepted') and t.shipped=0 then
+  update bootik.bk_consignment_returns set state='cancelled' where id=t.id returning * into t;
+ elsif k='consign-ship' and u='retailer' and t.state in ('accepted','in_transit') then
+  if t.shipped+q>t.quantity or b.quantity_on_hand-b.quantity_reserved-b.quantity_damaged<q then raise exception 'BOOTIK_STOCK_INSUFFICIENT';end if;
+  update bootik.bk_inventory_balances set quantity_on_hand=quantity_on_hand-q,updated_at=clock_timestamp() where id=b.id;
+  update bootik.bk_consignment_returns set shipped=shipped+q,state='in_transit' where id=t.id returning * into t;movement:='transfer_out';delta:=-q;
+ elsif k='consign-receive' and u='distributor' and t.state='in_transit' then
+  if t.received+q>t.shipped then raise exception 'BOOTIK_CONSIGN_OVERRECEIPT';end if;
+  -- Physical reconciliation only. No agreed monetary valuation: cost is unknown.
+  update bootik.bk_inventory_balances set quantity_on_hand=quantity_on_hand+q,quantity_damaged=quantity_damaged+bad,unit_cost_fcfa=null,updated_at=clock_timestamp() where id=b.id;
+  update bootik.bk_consignment_returns set received=received+q,damaged=damaged+bad,state=case when received+q=quantity then 'received' else 'in_transit' end where id=t.id returning * into t;movement:='transfer_in';delta:=q;
+ else raise exception 'BOOTIK_CONSIGN_INVALID';end if;
+ if movement is not null then
+  insert into bootik.bk_inventory_movements(app_id,organization_id,activity_id,location_id,item_id,movement_code,quantity_delta,unit_code,source_reference,idempotency_key,actor_user_id,reason)
+  values(p_app,p_org,p_activity,p_site,b.item_id,movement,delta,physical->>'unit',t.id::text,'consign:'||req::text,p_actor,'Retour physique de contenants vides');
+ end if;
+ answer:=jsonb_build_object('id',t.id,'state',t.state,'quantity',t.quantity,'shipped',t.shipped,'received',t.received,'damaged',t.damaged,'in_transit',t.shipped-t.received,'financial_effect',false);
+ insert into bootik.bk_trade_action_receipts(id,organization_id,app_id,actor,site,activity,payload,result) values(req,p_org,p_app,p_actor,p_site,p_activity,p,answer);
+ return answer;
+end $consign$;
+revoke all on function bootik.bk_consignment_return(uuid,uuid,uuid,uuid,uuid,jsonb) from public,anon,authenticated,service_role;
+
 commit;
