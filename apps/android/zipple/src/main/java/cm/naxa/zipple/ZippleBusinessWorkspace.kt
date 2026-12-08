@@ -21,7 +21,7 @@ internal fun JSONObject.rows(key:String):List<JSONObject> {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Boolean,onLanguage:(Boolean)->Unit={}){
+fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Boolean,supportRequest:Int=0,onLogout:(()->Unit)?=null,onLanguage:(Boolean)->Unit={}){
     val tr:(String,String)->String={fr,eng->if(en)eng else fr}
     val scope=rememberCoroutineScope()
     var snapshot by remember { mutableStateOf<JSONObject?>(null) }
@@ -131,12 +131,12 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
         assignedCourier->listOf("home","missions","attendance","profile")
         else->listOf("home","attendance","profile","notifications")
     }
-    val primary=priority.mapNotNull{id->destinations.firstOrNull{it.id==id}}
-    val secondary=destinations.filter{d->primary.none{it.id==d.id}}
+    val primary=priority.filter{it!="profile"}.mapNotNull{id->destinations.firstOrNull{it.id==id}}
+    val secondary=destinations.filter{d->d.id!="profile"&&primary.none{it.id==d.id}}
     Card(colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.primaryContainer),modifier=Modifier.fillMaxWidth()){
         Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
             Text(if(isSnack)"Snack-Bar" else if(knownMode)"Restaurant-Bar" else "ZIPPLE",style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onPrimaryContainer)
-            Text(title,style=MaterialTheme.typography.headlineSmall,color=MaterialTheme.colorScheme.onPrimaryContainer)
+            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){Text(title,style=MaterialTheme.typography.headlineSmall,color=MaterialTheme.colorScheme.onPrimaryContainer,modifier=Modifier.weight(1f));TextButton(onClick={navigate("profile")}){Text(tr("Mon profil","My profile"))}}
             Text(if(online)tr("Connecté","Connected")else tr("Hors connexion","Offline"),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onPrimaryContainer)
         }
     }
@@ -153,13 +153,23 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
             secondary.forEach{d->if(tab==d.id)Button(onClick=d.action){Text(d.label)}else OutlinedButton(onClick=d.action){Text(d.label)}}
         }
     }
+    LaunchedEffect(supportRequest){if(supportRequest>0)navigate("tickets")}
     val allowedIds=destinations.map{it.id}
     LaunchedEffect(tab,allowedIds){if(tab !in allowedIds)navigate("home")}
     when(if(tab in allowedIds)tab else "home"){
         "home"->{Text(tr("Bienvenue dans votre espace","Welcome to your workspace"),style=MaterialTheme.typography.titleLarge);Text(tr("Retrouvez vos tâches dans les espaces autorisés.","Find your tasks in your assigned workspaces."));primary.filter{it.id!="home"}.forEach{d->OutlinedButton(onClick=d.action,modifier=Modifier.fillMaxWidth()){Text(d.label)}}}
         "missions"->{if(knownMode&&!isSnack)key(session.member,site,tab){ZippleMissionWorkspace(api,session,site,en)}}
         "loyalty","delivery","connections"->{if(canManage)key(session.member,site,tab){ZippleCommerceWorkspace(api,session,site,en,tab)}}
-        "hr","profile","tickets","notifications","team","planning","objectives","training","incidents","intelligence"->{key(session.member,site,tab){ZipplePortalWorkspace(api,session,site,en,tab,onLanguage){next->when(next){"station"->navigate("stations");"erp"->if(canManage)navigate("bulk3");"cash"->if(canCash)navigate("cash");"crm","billing"->if(canManage)navigate(next);else->if(portalPages.any{it.id==next&&(!it.manager||canManage)})navigate(next)}}}}
+        "profile"->{key(session.member,site,tab){
+            ZipplePortalWorkspace(api,session,site,en,tab,onLanguage){next->if(next in allowedIds)navigate(next)}
+            Text(tr("Préférences et assistance","Preferences and help"),style=MaterialTheme.typography.titleMedium)
+            val context=androidx.compose.ui.platform.LocalContext.current
+            OutlinedButton(onClick={try{context.startActivity(android.content.Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS))}catch(_:android.content.ActivityNotFoundException){message=tr("Ouvrez les paramètres d’accessibilité Android.","Open Android accessibility settings.")}}){Text(tr("Accessibilité de l’appareil","Device accessibility"))}
+            OutlinedButton(onClick={navigate("tickets")}){Text(tr("FAQ et historique de mes demandes","FAQ and support history"))}
+            OutlinedButton(onClick={navigate("notifications")}){Text(tr("Mes notifications","My notifications"))}
+            if(onLogout!=null)TextButton(onClick=onLogout){Text(tr("Déconnexion","Sign out"))}
+        }}
+        "hr","tickets","notifications","team","planning","objectives","training","incidents","intelligence"->{key(session.member,site,tab){ZipplePortalWorkspace(api,session,site,en,tab,onLanguage){next->when(next){"station"->navigate("stations");"erp"->if(canManage)navigate("bulk3");"cash"->if(canCash)navigate("cash");"crm","billing"->if(canManage)navigate(next);else->if(portalPages.any{it.id==next&&(!it.manager||canManage)})navigate(next)}}}}
         "split"->{if(canCash)key(session.member,site){ZippleNativeSplitBill(api,session,site,en)}}
         "stations"->{key(session.member,site){ZippleNativeStations(api,session,site,en)}}
         "floor"->{if(canFloor)key(session.member,site){ZippleNativeFloor(api,session,site,en,snapshot?.optJSONObject("mode")?.optString("space")=="restaurant",canFloor,canManage)}}
