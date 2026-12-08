@@ -17,7 +17,7 @@ import androidx.compose.ui.unit.dp
 
 /** Shared photo between compact and expanded states, without duplicating authentication forms. */
 @OptIn(ExperimentalSharedTransitionApi::class)
-@Composable internal fun GrilladAuthPhoto(description:String){
+@Composable internal fun GrilladAuthPhoto(description:String,tr:(String)->String={it}){
  var expanded by remember{mutableStateOf(false)}
  val motion=android.animation.ValueAnimator.areAnimatorsEnabled()&&LocalWindowInfo.current.isWindowFocused
  androidx.activity.compose.BackHandler(enabled=expanded){expanded=false}
@@ -28,7 +28,7 @@ import androidx.compose.ui.unit.dp
   },label="grillad-auth-photo"){detail->
    Box(Modifier.fillMaxWidth().aspectRatio(if(detail)1f else 4f/3f).clip(MaterialTheme.shapes.medium)){
     val photoModifier=Modifier.matchParentSize().then(if(motion)Modifier.sharedElement(rememberSharedContentState("grillad-braise"),animatedVisibilityScope=this@AnimatedContent)else Modifier)
-    Image(painterResource(R.drawable.grillad_auth_braise),description,photoModifier.clickable(onClickLabel=if(detail)"Fermer la photo"else"Agrandir la photo"){expanded=!detail}.testTag(if(detail)"grillad.auth.photo.expanded"else"grillad.auth.photo.compact"),contentScale=ContentScale.Fit)
+    Image(painterResource(R.drawable.grillad_auth_braise),description,photoModifier.clickable(onClickLabel=tr(if(detail)"Fermer la photo"else"Agrandir la photo")){expanded=!detail}.testTag(if(detail)"grillad.auth.photo.expanded"else"grillad.auth.photo.compact"),contentScale=ContentScale.Fit)
     if(motion&&!detail)GrilladAuthSteam(Modifier.matchParentSize())
    }
   }

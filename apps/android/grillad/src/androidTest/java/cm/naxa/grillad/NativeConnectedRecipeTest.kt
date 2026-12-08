@@ -31,6 +31,11 @@ class NativeConnectedRecipeTest {
   ui.onNodeWithText("Naatu",substring=false).assertExists()
   ui.onNodeWithText("Français",substring=false).performClick()
   ui.onNodeWithText("Accès professionnel GRILLAD",substring=false).assertExists()
+  ui.onNodeWithTag("grillad.auth.photo.compact").performScrollTo().performClick()
+  ui.onNodeWithTag("grillad.auth.photo.expanded").assertExists()
+  ui.activityRule.scenario.onActivity{it.onBackPressedDispatcher.onBackPressed()}
+  ui.onNodeWithTag("grillad.auth.photo.compact").assertExists()
+  stage("PHOTO_TRANSITION_PASS")
   val seller=accounts.getJSONObject("seller")
   ui.onAllNodes(hasSetTextAction())[0].performTextInput(seller.getString("phone"))
   ui.onAllNodes(hasSetTextAction())[1].performTextInput(seller.getString("password"))

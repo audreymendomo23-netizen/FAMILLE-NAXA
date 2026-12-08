@@ -55,13 +55,13 @@ import androidx.compose.ui.unit.dp
 }
 @Composable internal fun GrilladMetric(label:String,value:String,modifier:Modifier=Modifier){OutlinedCard(modifier.grilladScrollReveal(),colors=CardDefaults.outlinedCardColors(containerColor=MaterialTheme.colorScheme.surface),border=BorderStroke(1.dp,MaterialTheme.colorScheme.outlineVariant)){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){Text(label,style=MaterialTheme.typography.labelMedium);Text(value,style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.SemiBold)}}}
 
-@Composable internal fun GrilladAuthHero(subtitle:String,photoDescription:String="Grillade sur braises"){
+@Composable internal fun GrilladAuthHero(subtitle:String,photoDescription:String="Grillade sur braises",tr:(String)->String={it}){
  val c=MaterialTheme.colorScheme
  OutlinedCard(Modifier.fillMaxWidth(),colors=CardDefaults.outlinedCardColors(containerColor=c.surface,contentColor=c.onSurface),border=BorderStroke(1.dp,c.outlineVariant),shape=RoundedCornerShape(26.dp)){
   Column(Modifier.padding(24.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
    GrilladBrandMark(light=c.surface.luminance()<0.5f)
    Text(subtitle,style=MaterialTheme.typography.titleMedium)
-   GrilladAuthPhoto(photoDescription)
+   GrilladAuthPhoto(photoDescription,tr)
   }
  }
 }

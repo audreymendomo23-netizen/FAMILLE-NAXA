@@ -53,4 +53,10 @@ class GrilladNavigationTest {
   assertTrue(grilladUsesRail(600f,1f));assertTrue(grilladUsesRail(1024f,1.2f))
   assertFalse(grilladUsesRail(840f,1.5f))
  }
+ @Test fun scrollRevealNeverHidesOrMovesTheContent(){
+  assertEquals(.86f,grilladScrollOpacity(-1f),.001f)
+  assertEquals(.93f,grilladScrollOpacity(.5f),.001f)
+  assertEquals(1f,grilladScrollOpacity(1f),.001f)
+  assertEquals(1f,grilladScrollOpacity(2f),.001f)
+ }
 }

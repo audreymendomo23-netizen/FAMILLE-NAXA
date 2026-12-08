@@ -368,5 +368,7 @@ internal fun grilladLabel(key:String,locale:String):String=if(locale!="en"&&loca
  "Couleurs" -> if(locale=="en")"Colors" else key
  "Couleurs du téléphone" -> if(locale=="en")"Phone colors" else key
  "Couleurs GRILLAD" -> if(locale=="en")"GRILLAD colors" else key
+ "Fermer la photo" -> if(locale=="en")"Close photo" else key
+ "Agrandir la photo" -> if(locale=="en")"Enlarge photo" else key
  else -> key
 }
