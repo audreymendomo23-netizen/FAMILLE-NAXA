@@ -107,14 +107,17 @@ begin
  if cardinality(ids)<>cardinality(p_expected_orders) or array_position(ids,null) is not null then raise exception 'INVALID_GROUP';end if;
  p_ref:=case when p_method='cash' then null else trim(p_ref) end;
  if p_method<>'cash' and (p_ref is null or length(p_ref) not between 4 and 160) then raise exception 'INVALID_GROUP';end if;
- -- Serialize requests for this cashier, then verify the immutable retry payload.
+ -- Match settlement lock order: table, site, then per-member idempotence.
+ perform 1 from public.zp_table_sessions where id=p_session and org_id=m.org_id and site_id=p_site for update;
+ if not found then raise exception 'DENIED';end if;
+ perform 1 from public.zp_site_modes where site_id=p_site and org_id=m.org_id for update;
  perform pg_advisory_xact_lock(hashtextextended(m.id::text||':zipple-collaboration-intent',0));
  select * into i from public.zp_collaboration_intents where member_id=m.id and request_id=p_request;
  if i.request_id is not null then
   if (i.site_id,i.cash_id,i.table_session_id,i.order_ids,i.method,i.amount_xaf,i.reference) is distinct from (p_site,p_cash,p_session,ids,p_method,p_amount,p_ref) then raise exception 'IDEMPOTENCY_CONFLICT';end if;
   return true;
  end if;
- if exists(select 1 from public.zp_collaboration_intents x where x.member_id=m.id and x.org_id=m.org_id and x.site_id=p_site and x.table_session_id=p_session and not exists(select 1 from public.zp_collaboration_collections c where c.member_id=x.member_id and c.request_id=x.request_id)) then raise exception 'COLLABORATION_REVIEW_REQUIRED';end if;
+ if exists(select 1 from public.zp_collaboration_intents x where x.org_id=m.org_id and x.site_id=p_site and x.table_session_id=p_session and not exists(select 1 from public.zp_collaboration_collections c where c.member_id=x.member_id and c.request_id=x.request_id)) then raise exception 'COLLABORATION_REVIEW_REQUIRED';end if;
  if not exists(select 1 from public.zp_cash_sessions where id=p_cash and org_id=m.org_id and site_id=p_site and closed_at is null) then raise exception 'DENIED';end if;
  q:=public.zp_collaboration_bill(p_access,p_site,p_session);
  select array_agg(value::uuid order by value::uuid) into quoted from jsonb_array_elements_text(q->'group_order_ids');
@@ -149,4 +152,44 @@ begin
 end $f$;
 revoke all on function public.zp_collaboration_intent_prepare(text,uuid,uuid,uuid,uuid,text,bigint,text,uuid[]),public.zp_collaboration_intent_resume(text,uuid,uuid),public.zp_collaboration_intent_list(text,uuid) from public,anon,authenticated;
 grant execute on function public.zp_collaboration_intent_prepare(text,uuid,uuid,uuid,uuid,text,bigint,text,uuid[]),public.zp_collaboration_intent_resume(text,uuid,uuid),public.zp_collaboration_intent_list(text,uuid) to service_role;
+-- Installed only after the durable intent table exists. Historical settlement and exact committed retries remain intact.
+create or replace function public.zp_collaboration_collect(p_access text,p_site uuid,p_cash uuid,p_session uuid,p_request uuid,p_method text,p_amount bigint,p_ref text,p_expected_orders uuid[] default null) returns uuid
+language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare m public.zp_members;c public.zp_table_collaboration;q jsonb;ids uuid[];gid uuid;prior public.zp_collaboration_collections;g public.zp_payment_groups;expected uuid[];intent public.zp_collaboration_intents;normalized_ref text;
+begin
+ m:=public.zp_business_actor(p_access,p_site);
+ if not public.zp_can_operate(m.id,p_site,'cash') or p_request is null then raise exception 'DENIED';end if;
+ if p_expected_orders is not null then
+  select array_agg(distinct x order by x) into expected from unnest(p_expected_orders) x;
+  if cardinality(p_expected_orders) not between 1 and 50 or cardinality(expected)<>cardinality(p_expected_orders) or array_position(expected,null) is not null then raise exception 'INVALID_GROUP';end if;
+ end if;
+ -- Follow existing table->site lock order; serialize quote and existing group settlement.
+ perform 1 from public.zp_table_sessions where id=p_session and org_id=m.org_id and site_id=p_site for update;
+ if not found then raise exception 'DENIED';end if;
+ perform 1 from public.zp_site_modes where site_id=p_site and org_id=m.org_id for update;
+ select * into c from public.zp_table_collaboration where table_session_id=p_session and org_id=m.org_id and site_id=p_site;
+ if c.table_session_id is null or c.mode='M2' then raise exception 'COLLABORATION_GROUP_DENIED';end if;
+ select * into prior from public.zp_collaboration_collections where member_id=m.id and request_id=p_request;
+ if prior.group_id is not null then
+  if (prior.site_id,prior.table_session_id) is distinct from (p_site,p_session) then raise exception 'IDEMPOTENCY_CONFLICT';end if;
+  select * into g from public.zp_payment_groups where id=prior.group_id and org_id=m.org_id and site_id=p_site;
+  if expected is not null and expected is distinct from g.order_ids then raise exception 'IDEMPOTENCY_CONFLICT';end if;
+  return public.zp_record_group_sale(p_access,p_site,p_cash,p_session,g.order_ids,p_request,p_method,p_amount,p_ref);
+ end if;
+ -- Every candidate collection path honors the same outstanding intent, including the direct legacy endpoint.
+ if exists(select 1 from public.zp_collaboration_intents i where i.org_id=m.org_id and i.site_id=p_site and i.table_session_id=p_session and (i.member_id,i.request_id) is distinct from (m.id,p_request) and not exists(select 1 from public.zp_collaboration_collections x where x.member_id=i.member_id and x.request_id=i.request_id)) then raise exception 'COLLABORATION_REVIEW_REQUIRED';end if;
+ select * into intent from public.zp_collaboration_intents where member_id=m.id and request_id=p_request;
+ if intent.request_id is not null then
+  normalized_ref:=case when p_method='cash' then null else trim(p_ref) end;
+  if (intent.site_id,intent.table_session_id,intent.cash_id,intent.method,intent.amount_xaf,intent.reference,intent.order_ids) is distinct from (p_site,p_session,p_cash,p_method,p_amount,normalized_ref,expected) then raise exception 'IDEMPOTENCY_CONFLICT';end if;
+ end if;
+ if exists(select 1 from public.zp_payment_groups where member_id=m.id and request_id=p_request) then raise exception 'IDEMPOTENCY_CONFLICT';end if;
+ q:=public.zp_collaboration_bill(p_access,p_site,p_session);
+ if q->>'group_ready'<>'true' or (q->>'group_due_xaf')::bigint is distinct from p_amount then raise exception 'SALE_NOT_SETTLEABLE';end if;
+ select array_agg(value::uuid order by value::uuid) into ids from jsonb_array_elements_text(q->'group_order_ids');
+ if expected is not null and expected is distinct from ids then raise exception 'COLLABORATION_QUOTE_CHANGED';end if;
+ gid:=public.zp_record_group_sale(p_access,p_site,p_cash,p_session,ids,p_request,p_method,p_amount,p_ref);
+ insert into public.zp_collaboration_collections(member_id,request_id,org_id,site_id,table_session_id,group_id) values(m.id,p_request,m.org_id,p_site,p_session,gid);
+ return gid;
+end $f$;
 commit;

@@ -50,7 +50,12 @@ begin
  if exists(select 1 from public.zp_cash_receipts where order_id=oid) then raise exception 'PREMATURE_RECEIPT';end if;
  begin perform public.zp_collaboration_intent_prepare(a,s,cash,ts,req,'cash',5001,null,array[oid]);raise exception 'INTENT_MUTATION';exception when others then if sqlerrm<>'IDEMPOTENCY_CONFLICT' then raise;end if;end;
  begin perform public.zp_collaboration_intent_prepare(a,s,cash,ts,gen_random_uuid(),'cash',5000,null,array[oid]);raise exception 'SECOND_INTENT';exception when others then if sqlerrm<>'COLLABORATION_REVIEW_REQUIRED' then raise;end if;end;
+ insert into public.zp_operational_grants(org_id,site_id,member_id,role,granted_by) values('22000000-0000-0000-0000-000000000001',s,'32000000-0000-0000-0000-000000000002','cashier','32000000-0000-0000-0000-000000000001');
+ begin perform public.zp_collaboration_intent_prepare(repeat('b',64),s,cash,ts,gen_random_uuid(),'cash',5000,null,array[oid]);raise exception 'OTHER_CASHIER_INTENT';exception when others then if sqlerrm<>'COLLABORATION_REVIEW_REQUIRED' then raise;end if;end;
+ begin perform public.zp_collaboration_collect(repeat('b',64),s,cash,ts,gen_random_uuid(),'cash',5000,null,array[oid]);raise exception 'OTHER_CASHIER_DIRECT';exception when others then if sqlerrm<>'COLLABORATION_REVIEW_REQUIRED' then raise;end if;end;
+ begin perform public.zp_collaboration_collect(a,s,cash,ts,req,'bank',5000,'BANK-FIXTURE',array[oid]);raise exception 'INTENT_DIRECT_MUTATION';exception when others then if sqlerrm<>'IDEMPOTENCY_CONFLICT' then raise;end if;end;
  begin perform public.zp_collaboration_intent_resume(repeat('b',64),s,req);raise exception 'FOREIGN_RESUME';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
+ delete from public.zp_operational_grants where site_id=s and member_id='32000000-0000-0000-0000-000000000002' and role='cashier';
  gid:=public.zp_collaboration_intent_resume(a,s,req);
  if gid is distinct from public.zp_collaboration_intent_resume(a,s,req) or jsonb_array_length(public.zp_collaboration_intent_list(a,s)->'pending')<>0 then raise exception 'RESUME_DUPLICATE';end if;
  v:=public.zp_collaboration_collection_history(a,s);
