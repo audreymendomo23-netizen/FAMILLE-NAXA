@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import {mkdir,readFile} from "node:fs/promises";
 import {chromium} from "playwright";
+import {qualifyDashboards} from "./refonte-dashboard-interactive.test.mjs";
 const base="http://127.0.0.1:4173";
 const browser=await chromium.launch({headless:true,args:["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]});
 await mkdir("zipple-browser-proof",{recursive:true});
@@ -120,4 +121,5 @@ try{
   await page.screenshot({path:"zipple-browser-proof/offline-pwa-shell.png",fullPage:true});
   console.log("ZIPPLE_PWA_CACHED_SHELL_OFFLINE_PASS");
  }finally{await pwa.close()}
+ await qualifyDashboards(browser,base);
 }finally{await browser.close()}
