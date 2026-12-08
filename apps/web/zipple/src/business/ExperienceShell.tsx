@@ -2,15 +2,42 @@ import React from "react";
 import "./experience-shell.css";
 export type Destination={id:string;label:string};
 export type ExperienceGroup={title:string;ids:string[]};
-export function experienceProfile(role:string,roles:string[],en:boolean){
+export type ExperienceCapabilities={station:boolean;courier:boolean;posts:string[]};
+export const emptyCapabilities:ExperienceCapabilities={station:false,courier:false,posts:[]};
+export function experienceAccess(role:string,roles:string[],space:string|undefined,cap:ExperienceCapabilities,id:string,portalAllowed:boolean,commerceAllowed:boolean){
+ const manager=role==="promoteur"||role==="manager";
+ const service=roles.includes("server")||roles.includes("floor"),cash=roles.includes("cashier");
+ if(id==="delivery"||id==="missions")return space==="restaurant"&&(manager||(id==="missions"&&role==="staff"&&cap.courier));
+ if(portalAllowed)return manager||role==="staff";
+ if(commerceAllowed)return manager;
+ if(role!=="staff"&&!manager)return false;
+ switch(id){
+ case "home":case "attendance":return true;
+ case "orders":return manager||service||cash;
+ case "tables":case "support":return manager||service;
+ case "floor":return manager||roles.includes("floor");
+ case "cash":return manager||cash;
+ case "station":return manager||cap.station;
+ case "catalog":case "erp":case "crm":case "pilotage":case "billing":return manager;
+ default:return false;
+ }
+}
+export function experienceProfile(role:string,roles:string[],en:boolean,cap:ExperienceCapabilities=emptyCapabilities){
  const t=(fr:string,eng:string)=>en?eng:fr;
  const service=roles.includes("server")||roles.includes("floor"),cash=roles.includes("cashier");
  if(role==="promoteur")return {title:t("Espace promoteur","Owner workspace"),intro:t("Pilotez votre activité","Manage your business"),priority:["home","pilotage","orders","erp"]};
  if(role==="manager")return {title:t("Espace responsable","Manager workspace"),intro:t("Organisez votre service","Organize your service"),priority:["home","orders","team","pilotage"]};
- if(service&&cash)return {title:t("Service et caisse","Service and checkout"),intro:t("Retrouvez vos tâches du service","Your service tasks"),priority:["orders","tables","cash","support"]};
- if(service)return {title:t("Espace service","Service workspace"),intro:t("Suivez vos tables et commandes","Follow your tables and orders"),priority:["orders","tables","floor","support"]};
- if(cash)return {title:t("Espace caisse","Checkout workspace"),intro:t("Retrouvez vos encaissements et ventes","Your payments and sales"),priority:["cash","orders","profile","attendance"]};
- return {title:t("Mon espace professionnel","My workspace"),intro:t("Retrouvez vos tâches et votre équipe","Your tasks and team"),priority:["station","missions","attendance","profile"]};
+ if(service&&cash)return {title:t("Service et caisse","Service and checkout"),intro:t("Retrouvez vos tâches du service","Your service tasks"),priority:["home","orders","tables","cash"]};
+ if(service)return {title:t("Espace service","Service workspace"),intro:t("Suivez vos tables et commandes","Follow your tables and orders"),priority:["home","orders","tables","support"]};
+ if(cash)return {title:t("Espace caisse","Checkout workspace"),intro:t("Retrouvez vos encaissements et ventes","Your payments and sales"),priority:["home","cash","orders","attendance"]};
+ if(cap.station&&cap.courier)return {title:t("Préparation et livraison","Preparation and delivery"),intro:t("Retrouvez vos tâches attribuées","Your assigned tasks"),priority:["home","station","missions","attendance"]};
+ if(cap.station){
+  const kitchen=cap.posts.includes("kitchen"),bar=cap.posts.includes("bar"),snack=cap.posts.includes("snack");
+  const title=kitchen&&!bar&&!snack?t("Espace cuisine","Kitchen workspace"):bar&&!kitchen&&!snack?t("Espace bar","Bar workspace"):snack&&!kitchen&&!bar?t("Préparation Snack-Bar","Snack preparation"):t("Espace préparation","Preparation workspace");
+  return {title,intro:t("Suivez les préparations de vos postes","Follow your assigned stations"),priority:["home","station","attendance","profile"]};
+ }
+ if(cap.courier)return {title:t("Espace livreur","Courier workspace"),intro:t("Retrouvez vos missions attribuées","Follow your assigned missions"),priority:["home","missions","attendance","profile"]};
+ return {title:t("Mon espace professionnel","My workspace"),intro:t("Retrouvez vos tâches et votre équipe","Your tasks and team"),priority:["home","attendance","profile","notifications"]};
 }
 export function ExperienceNavigation({profile,destinations,groups,active,onNavigate,en}:{profile:ReturnType<typeof experienceProfile>;destinations:Destination[];groups:ExperienceGroup[];active:string;onNavigate:(id:string)=>void;en:boolean}){
  const quick=profile.priority.flatMap(id=>destinations.filter(d=>d.id===id)).slice(0,4);
