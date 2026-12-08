@@ -1,5 +1,30 @@
 # Continuité ZIPPLE — 26 novembre 2026
 
+## MANDAT FONDATEUR PRIORITAIRE — REFONTE DES EXPÉRIENCES MÉTIER — 08/12/2026
+**Lecture obligatoire avant toute intervention ZIPPLE. Statut : OUVERT — non-conformité commerciale bloquante à corriger.**
+Références : [Cahier de refonte V1.0](../../cahiers-des-charges/ZIPPLE_REFONTE_EXPERIENCES_V1_0.md) ; [Cahier V2.0 et addendum normatif](../../cahiers-des-charges/ZIPPLE_V2_0.md).
+Rôle de clôture : **Principal ERP Product Architect — Role-Based Experience & Business Architecture**, avec spécialistes seniors selon R01–R09. Capitaliser sur l'existant, travailler en BULKs parallèles compatibles, préserver le mandat Android ALPHA ci-dessous. Pas de modification des autres applications.
+- Cause : le fondateur constate en production un espace métier trop générique ; audit code release 5ce5edc15ad6609aa091693ab684f84e8fbf7b6f, Android ZippleBusinessWorkspace (boutons non filtrés initialement), Web BusinessWorkspace (filtrage partiel, menu commun). Pas de certification des versions servies ni de recette complète à ce stade.
+- Cible : sélection Restaurant-Bar/Snack-Bar au démarrage, comptes et contextes autorisés, 11 profils R + 7 profils S + 2 espaces Client QR sans compte, dashboards et navigations propres. Multi-architecture = consolidation habilitée y compris sites Snack du réseau, pas rôle autonome Snack. Conserver rôles complémentaires V2.0 et droits/offres existants. Aucun accès livraison externe Snack.
+- QR table : M1 chacun commande, addition commune ; M2 chacun commande et paie sa propre addition ; M3 un participant autorisé commande et paie pour tous. Session multi-participants, ventilation, protection concurrence/idempotence, reçus confirmés, conservation compta/stock, tests multi-téléphones. Réutiliser QR, GuestWorkspace, addition table et fractionnement existants.
+- Finition : LOYABLE comme benchmark, identité ZIPPLE gastronomique, logos authentiques, design system, illustrations, animations, menus ciblés, aucun jargon, parité Web/PWA/Android et offline sans fausse confirmation.
+- Aucun déploiement/migration/APK production autorisé par la seule décision documentaire. Conserver preuves historiques ; ne jamais les présenter comme qualification de cette refonte.
+
+| BULK refonte | Statut initial | Mandat de sortie |
+|---|---|---|
+| R01 Audit et cartographie | OUVERT (audit code initial) | Inventaire révision servie et écarts par profil |
+| R02 IAM et activité | OUVERT | Affectations + autorisations + routage |
+| R03 Espaces métier | OUVERT | 18 expériences pro, pas de menu générique |
+| R04 UI/UX et motion | OUVERT | Design system, finition commerciale contextualisée |
+| R05 QR et collaboration | OUVERT | 2 expériences QR, 3 modes, sessions concurrentes |
+| R06 Addition, paiements | OUVERT | Allocations, reçus, écritures exactes |
+| R07 Parité et offline | OUVERT | Web/PWA/Android, reprise et responsive |
+| R08 Qualification | OUVERT | 20 contextes, 6 parcours QR, tests négatifs et E2E |
+| R09 Continuité et release | OUVERT | CI/captures/SHA, publication uniquement qualifiée et autorisée |
+
+**Prochaine action :** R01 + R04 + audit R05/R06 simultanés ; R02 avant raccordement R03 ; aucun statut vert sans preuve. Contrôler branches actives et éviter toute régression des autres chantiers ZIPPLE. Les choix d'architecture détaillés sont dans le cahier de refonte. 
+
+
 ## POLITIQUE ANDROID — CANAL ALPHA — Innovation — ZIPPLE
 
 **Mandat fondateur — 07/12/2026 — lecture obligatoire par toute IA avant toute action.**
