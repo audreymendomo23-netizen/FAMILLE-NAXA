@@ -413,3 +413,5 @@ test("real transparent PNG fixture passes the frontend signature check",()=>asse
 
 import {referenceId,approvedReferences,referenceCandidates} from "./DiningReferences";
 test("reference catalog is distinct from commerce; exact matching and provenance enforced",()=>{assert.equal(referenceId("Ndolé"),"ndole");assert.equal(referenceId("Ndolé royal de la maison"),null);assert.equal(referenceId("Whisky marque"),null);assert.ok(referenceCandidates.length>=90);assert.deepEqual(approvedReferences({references:[{id:"ndole",path:"https://untrusted.test/a.jpg"}]}),[]);});
+
+test("reference packs never substitute branded beverages with generic glasses",()=>{assert.equal(referenceId("Whisky"),"whisky-glass");assert.equal(referenceId("Johnnie Walker Black Label"),null);assert.equal(referenceId("Castel Beer"),null);assert.equal(referenceId("Champagne"),"champagne-glass");});

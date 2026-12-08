@@ -1,4 +1,4 @@
-import React,{useEffect,useState} from "react";
+import React,{useEffect,useRef,useState} from "react";
 import catalog from "./dining-reference-catalog.json";
 export type ReferencePhoto={id:string;file:string;author:string;license:string;aliases:string[];path:string;source:string;license_url:string;modifications:string};
 const norm=(s:string)=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
@@ -12,3 +12,5 @@ let pending:Promise<ReferencePhoto[]>|null=null;
 export function loadReferences(){return pending??(pending=fetch("/assets/dining-reference/index.json",{credentials:"omit"}).then(r=>r.ok?r.json():null).then(approvedReferences).catch(()=>{pending=null;return []}))}
 export function ReferenceCredit({reference,en}:{reference:ReferencePhoto;en:boolean}){return <small className="zp-reference-credit">{en?"Illustrative reference photo, not this venue’s actual dish.":"Photo de référence illustrative, non contractuelle."} <a href={reference.source} target="_blank" rel="noreferrer">{reference.author} · Wikimedia Commons</a> · <a href={reference.license_url} target="_blank" rel="noreferrer">{reference.license}</a> · {en?"Resized / WebP":"Redimensionnée / WebP"}</small>}
 export function useDiningReferences(names:string[],enabled:boolean){const [rows,S]=useState<ReferencePhoto[]>([]);const wanted=names.map(referenceId).filter(Boolean).join("|");useEffect(()=>{let live=true;if(enabled&&wanted)loadReferences().then(r=>{if(live)S(r)});return()=>{live=false}},[enabled,wanted]);return (name:string)=>rows.find(x=>x.id===referenceId(name))}
+
+export function ReferenceMenuPhoto({name,en}:{name:string;en:boolean}){const ref=useRef<HTMLDivElement|null>(null),[seen,S]=useState(false),[broken,B]=useState(false);useEffect(()=>{const n=ref.current;if(!n)return;if(typeof IntersectionObserver==="undefined"){S(true);return}const io=new IntersectionObserver(v=>{if(v.some(e=>e.isIntersecting)){S(true);io.disconnect()}},{rootMargin:"100px"});io.observe(n);return()=>io.disconnect()},[]);const find=useDiningReferences([name],seen);const row=find(name);return <div ref={ref}>{row&&!broken&&<><img className="zp-product-photo" src={row.path} loading="lazy" decoding="async" alt={name} onError={()=>B(true)}/><ReferenceCredit reference={row} en={en}/></>}</div>}

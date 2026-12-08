@@ -27,7 +27,7 @@ def fetch(entry):
     query=urllib.parse.urlencode({"action":"query","titles":"File:"+entry["file"],"prop":"imageinfo","iiprop":"url|extmetadata|mime|sha1","iiurlwidth":960,"format":"json","formatversion":2})
     page=json.loads(get("https://commons.wikimedia.org/w/api.php?"+query,512000))["query"]["pages"][0]
     info=page["imageinfo"][0]; meta=info["extmetadata"]
-    lic=clean(meta.get("LicenseShortName",{}).get("value","")).upper().replace(" ","-")
+    lic=clean(meta.get("LicenseShortName",{}).get("value","")).upper().replace(" ","-"); lic=lic.replace("CC-ZERO","CC0-1.0")
     if lic=="CC0":lic="CC0-1.0"
     author=clean(meta.get("Artist",{}).get("value",""))
     if lic!=entry["license"] or entry["author"].casefold() not in author.casefold(): raise ValueError("license or author changed")

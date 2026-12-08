@@ -119,6 +119,62 @@
         "Bissap",
         "Jus de bissap"
       ]
+    },
+    {
+      "id": "soya",
+      "file": "Flame-kissed soya skewers, golden dodo.jpg",
+      "author": "Black Lyn",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Soya",
+        "Brochettes de bœuf"
+      ]
+    },
+    {
+      "id": "chicken",
+      "file": "Poulet braisé, frites et bières..JPG",
+      "author": "Vickyndende",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Poulet braisé"
+      ]
+    },
+    {
+      "id": "ginger",
+      "file": "Ginger Juice.jpg",
+      "author": "Kkekana",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Jus de gingembre"
+      ]
+    },
+    {
+      "id": "whisky-glass",
+      "file": "Glass of malt whisky.jpg",
+      "author": "Serial Number 54129",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Whisky",
+        "Whisky au verre"
+      ]
+    },
+    {
+      "id": "red-wine",
+      "file": "Bottle and glass of red wine.jpg",
+      "author": "congerdesign",
+      "license": "CC0-1.0",
+      "aliases": [
+        "Vin rouge"
+      ]
+    },
+    {
+      "id": "champagne-glass",
+      "file": "Champagne glasses.JPG",
+      "author": "Antonio Borrillo",
+      "license": "CC0-1.0",
+      "aliases": [
+        "Champagne"
+      ]
     }
   ],
   "candidates": {
