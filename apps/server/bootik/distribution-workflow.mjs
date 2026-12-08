@@ -76,3 +76,49 @@ export function planConsignedLeg({action,quantity,damagedQuantity=0,leg,source,d
  if(a.onHand+b.onHand+before.inTransit!==from.onHand+to.onHand+after.inTransit)throw Error('CONTAINER_CONSERVATION_FAILED');
  return {leg:next,source:{...source,...from},destination:{...destination,...to},balance:after};
 }
+
+
+// C05/P3: candidate adapter for native ZIPPLE purchase/stock contracts, not a public endpoint.
+// All context, consent and mappings MUST be loaded by an authenticated server, not supplied by clients.
+// No direct writes to ZIPPLE tables, no token forwarding, no automatic payment or stock receipt.
+const bridgeUuid=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
+const bridgeIds=(...v)=>v.every(bridgeUuid);
+export function planZipplePurchase({buyer,seller,relationship,order,mappings}){
+ if(!buyer||!seller||!relationship||!order||!Array.isArray(mappings))throw Error('BRIDGE_CONTEXT_REQUIRED');
+ if(buyer.app!=='ZIPPLE'||seller.app!=='BOOTIK'||buyer.configured!==true||buyer.business_access!==true||
+    !(buyer.space==='snack_bar'||(buyer.space==='restaurant'&&buyer.bar_enabled===true))||
+    seller.profile!=='boissons_brasseries'||seller.universe!=='distributor'||
+    seller.stockAccess!==true||buyer.purchaseAccess!==true||
+    !bridgeIds(buyer.organizationId,buyer.siteId,buyer.memberId,seller.organizationId,seller.siteId,seller.activityId,relationship.id)||
+    !bridgeIds(relationship.buyerOrganizationId,relationship.buyerSiteId,relationship.sellerOrganizationId,relationship.sellerSiteId,relationship.sellerActivityId)||
+    relationship.buyerOrganizationId!==buyer.organizationId||relationship.buyerSiteId!==buyer.siteId||
+    relationship.sellerOrganizationId!==seller.organizationId||relationship.sellerSiteId!==seller.siteId||relationship.sellerActivityId!==seller.activityId||
+    relationship.active!==true||relationship.buyerConsent!==true||relationship.sellerConsent!==true||relationship.family!=='beverages')throw Error('BRIDGE_SCOPE_DENIED');
+ if(!bridgeIds(order.id,order.requestId)||order.buyerOrganizationId!==buyer.organizationId||order.buyerSiteId!==buyer.siteId||
+    !Array.isArray(order.lines)||order.lines.length<1||order.lines.length>20)throw Error('BRIDGE_ORDER_INVALID');
+ const seen=new Set();const lines=order.lines.map(line=>{
+  if(!line||!bridgeUuid(line.ingredientId)||seen.has(line.ingredientId)||
+     !Number.isSafeInteger(line.qtyMilli)||line.qtyMilli<1||line.qtyMilli>1000000000||
+     !Number.isSafeInteger(line.totalXaf)||line.totalXaf<1||line.totalXaf>2147483647)throw Error('BRIDGE_ORDER_INVALID');
+  seen.add(line.ingredientId);
+  const matching=mappings.filter(m=>m&&m.ingredientId===line.ingredientId&&m.relationshipId===relationship.id&&m.active===true);
+  if(matching.length!==1)throw Error('BRIDGE_MAPPING_REQUIRED');
+  const m=matching[0];
+  if(!bridgeIds(m.bootikBalanceId,m.bootikItemId)||m.buyerSiteId!==buyer.siteId||m.sellerSiteId!==seller.siteId||
+     m.sellerActivityId!==seller.activityId||m.family!=='beverages'||
+     typeof m.zippleUnit!=='string'||!m.zippleUnit||typeof m.bootikBaseUnit!=='string'||!m.bootikBaseUnit||
+     line.unit!==m.zippleUnit||!Number.isSafeInteger(m.zippleMilliPerBootikUnit)||m.zippleMilliPerBootikUnit<1||
+     !Number.isSafeInteger(m.priceFcfa)||m.priceFcfa<0||m.priceFcfa>999999999999)throw Error('BRIDGE_MAPPING_REQUIRED');
+  const milli=BigInt(line.qtyMilli),ratio=BigInt(m.zippleMilliPerBootikUnit);
+  // Full packages/containers only, with an exact agreed price; never round fractions.
+  if(milli%ratio!==0n)throw Error('BRIDGE_FRACTIONAL_PACKAGE');
+  const quantity=milli/ratio,total=quantity*BigInt(m.priceFcfa);
+  if(quantity<1n||quantity>999999999n||total!==BigInt(line.totalXaf))throw Error('BRIDGE_PRICE_MISMATCH');
+  return {ingredientId:line.ingredientId,bootikBalanceId:m.bootikBalanceId,bootikItemId:m.bootikItemId,
+   quantity:quantity.toString(),unit:m.bootikBaseUnit,price_fcfa:String(m.priceFcfa),total_fcfa:total.toString(),zipple_qty_milli:line.qtyMilli};
+ });
+ if(new Set(lines.map(l=>l.bootikBalanceId)).size!==lines.length)throw Error('BRIDGE_MAPPING_REQUIRED');
+ return {version:1,buyerApp:'ZIPPLE',sellerApp:'BOOTIK',relationshipId:relationship.id,sourceOrderId:order.id,requestId:order.requestId,
+  buyerOrganizationId:buyer.organizationId,buyerSiteId:buyer.siteId,sellerOrganizationId:seller.organizationId,sellerSiteId:seller.siteId,sellerActivityId:seller.activityId,
+  state:'requires_supplier_approval',lines};
+}
