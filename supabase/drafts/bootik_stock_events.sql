@@ -1392,7 +1392,7 @@ begin
   elsif k in ('ship','receive') and o.status in ('confirmed','partially_shipped','shipped','partially_delivered') then
    if p->>'quantity' is null or p->>'quantity' !~ '^[0-9]{1,9}([.][0-9]{1,6})?$' then raise exception 'BOOTIK_TRADE_INVALID';end if;
    q:=(p->>'quantity')::numeric;
-   if q<=0 or (lower(item.base_unit_code) in ('unit','unite','unité','piece','pièce','bouteille','carton','pack','sac','casier','palette') and q<>trunc(q)) then raise exception 'BOOTIK_TRADE_INVALID';end if;
+   if q<=0 or q*f.unit_price_fcfa<>round(q*f.unit_price_fcfa) or (lower(item.base_unit_code) in ('unit','unite','unité','piece','pièce','bouteille','carton','pack','sac','casier','palette') and q<>trunc(q)) then raise exception 'BOOTIK_TRADE_INVALID';end if;
    if k='ship' and u='distributor' then
     if f.shipped+q>f.quantity-f.cancelled_quantity or b.quantity_reserved<q or b.quantity_on_hand-b.quantity_damaged<q then raise exception 'BOOTIK_STOCK_INSUFFICIENT';end if;
     update bootik.bk_inventory_balances set quantity_reserved=quantity_reserved-q,quantity_on_hand=quantity_on_hand-q,updated_at=clock_timestamp() where id=b.id;
