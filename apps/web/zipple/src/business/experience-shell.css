@@ -51,3 +51,9 @@
 @media(max-width:780px){.zp-priority-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.zp-priority-nav h3{grid-column:1/-1}.zp-experience-actions{display:flex;flex-wrap:wrap}.zp-experience-actions button{flex:0 1 auto}.zp-nav-category summary{display:list-item;align-content:center}}
 @media(max-width:340px){.zp-priority-nav{grid-template-columns:minmax(0,1fr)}}
 @media(forced-colors:active){.zp-experience-nav button[aria-current=page]{border:2px solid Highlight}}
+
+/* Assignment-specific hierarchy, independent of business permissions. */
+.zp-specialist-card{border-inline-start:4px solid #426c94;min-width:0;overflow-wrap:anywhere;background:var(--panel)}
+.zp-specialist-card[data-assignment=stock]{border-inline-start-color:#1c826f}.zp-specialist-card[data-assignment=plonge]{border-inline-start-color:#4979b5}.zp-specialist-card[data-assignment=security]{border-inline-start-color:#8c5e35}.zp-specialist-card[data-assignment=accountant]{border-inline-start-color:#52738b}.zp-specialist-card[data-assignment=sales]{border-inline-start-color:#a43b08}
+.zp-specialist-card header{display:grid;gap:4px}.zp-specialist-card h3{font-size:clamp(1.15rem,2.4vw,1.6rem);line-height:1.25}.zp-specialist-card :is(input,select,textarea,button){max-width:100%;min-width:0;min-height:44px}.zp-specialist-card label{overflow-wrap:anywhere}.zp-specialist-card :is(table,pre){max-width:100%;overflow:auto}.zp-specialist-home{grid-template-columns:minmax(0,1fr)}
+@media(min-width:1100px){.zp-specialist-home:has(>.zp-specialist-card:nth-of-type(2)){grid-template-columns:repeat(2,minmax(0,1fr))}.zp-specialist-home>h3{grid-column:1/-1}}
