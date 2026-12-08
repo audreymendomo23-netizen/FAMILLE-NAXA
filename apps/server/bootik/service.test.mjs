@@ -1169,6 +1169,11 @@ test('real PostgreSQL scoped API: login, trial, catalog, sale, consent, revoke, 
   assert.equal((await recv(accept)).body.result.state,'accepted');
   const ship=act('consign-ship',{quantity:'4'});assert.equal((await send(ship)).body.result.in_transit,4);assert.equal((await send(ship)).body.result.in_transit,4);
   assert.notEqual((await recv(act('consign-receive',{quantity:'5'}))).status,200);
+  await one('update bootik.bk_inventory_balances set unit_cost_fcfa=100 where id=$1',[destBalance]);
+  assert.notEqual((await recv(act('consign-receive',{quantity:'1'}))).status,200);
+  const preserved=await one('select quantity_on_hand,unit_cost_fcfa from bootik.bk_inventory_balances where id=$1',[destBalance]);
+  assert.equal(Number(preserved.quantity_on_hand),2);assert.equal(Number(preserved.unit_cost_fcfa),100);
+  await one('update bootik.bk_inventory_balances set unit_cost_fcfa=null where id=$1',[destBalance]);
   const receipt=act('consign-receive',{quantity:'2',damaged_quantity:'1'});assert.equal((await recv(receipt)).body.result.in_transit,2);assert.equal((await recv(receipt)).body.result.in_transit,2);
   const done=await recv(act('consign-receive',{quantity:'2'}));assert.equal(done.body.result.state,'received');assert.equal(done.body.result.financial_effect,false);
   const source=await one('select quantity_on_hand from bootik.bk_inventory_balances where id=$1',[sourceBalance]),dest=await one('select quantity_on_hand,quantity_damaged from bootik.bk_inventory_balances where id=$1',[destBalance]);
