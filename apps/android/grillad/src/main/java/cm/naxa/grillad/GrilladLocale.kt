@@ -404,5 +404,29 @@ internal fun grilladLabel(key:String,locale:String):String=if(locale!="en"&&loca
  "Omelettes" -> if(locale=="en")"Omelettes" else key
  "Nouveau prix (FCFA)" -> if(locale=="en")"New price (FCFA)" else key
  "Quantité de correction (+/−)" -> if(locale=="en")"Adjustment quantity (+/−)" else key
+ "Messages reçus" -> if(locale=="en")"Received messages" else key
+ "Cet appareil" -> if(locale=="en")"This device" else key
+ "Vendeurs" -> if(locale=="en")"Sellers" else key
+ "Sécurité du point de vente" -> if(locale=="en")"Site security" else key
+ "Accès aux caméras autorisées du point actif." -> if(locale=="en")"Access authorized cameras for the active site." else key
+ "Partenaires actifs" -> if(locale=="en")"Active partners" else key
+ "Commandes reçues" -> if(locale=="en")"Received orders" else key
+ "Commandes partenaires" -> if(locale=="en")"Partner orders" else key
+ "Aucune commande reçue." -> if(locale=="en")"No orders received." else key
+ "Accepter" -> if(locale=="en")"Accept" else key
+ "Refuser" -> if(locale=="en")"Decline" else key
+ "Préparer" -> if(locale=="en")"Prepare" else key
+ "Marquer prête" -> if(locale=="en")"Mark ready" else key
+ "Confirmer la remise" -> if(locale=="en")"Confirm handover" else key
+ "Formules" -> if(locale=="en")"Plans" else key
+ "Assistance GRILLAD" -> if(locale=="en")"GRILLAD support" else key
+ "Consultez vos demandes et contactez le support." -> if(locale=="en")"View requests and contact support." else key
+ "Informations personnelles" -> if(locale=="en")"Personal details" else key
+ "Sécurité de l’accès" -> if(locale=="en")"Access security" else key
+ "Gestion du point de vente" -> if(locale=="en")"Site management" else key
+ "Sauvegarde des données" -> if(locale=="en")"Data backup" else key
+ "Votre réseau de parrainage" -> if(locale=="en")"Referral network" else key
+ "Règles de présence" -> if(locale=="en")"Attendance rules" else key
+ "Configuration du service" -> if(locale=="en")"Service configuration" else key
  else -> key
 }
