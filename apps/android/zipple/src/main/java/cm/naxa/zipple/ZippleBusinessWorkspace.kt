@@ -193,10 +193,10 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
     val entrance=remember(session.member,site,session.token,effectiveRoute){Animatable(0f)}
     val backMotion=remember(session.member,site,session.token,effectiveRoute){Animatable(0f)}
     LaunchedEffect(entrance){
-        if(android.animation.ValueAnimator.areAnimatorsEnabled())entrance.animateTo(1f,tween(180))
+        if(!ZIPPLE_NAV3_HOST&&android.animation.ValueAnimator.areAnimatorsEnabled())entrance.animateTo(1f,tween(180))
         else entrance.snapTo(1f)
     }
-    PredictiveBackHandler(enabled=zippleShouldHandleBack(route,drawerState.isOpen)){ events ->
+    PredictiveBackHandler(enabled=!ZIPPLE_NAV3_HOST&&zippleShouldHandleBack(route,drawerState.isOpen)){ events ->
         val start=currentRoute
         try {
             backMotion.snapTo(0f)
@@ -239,9 +239,10 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
             },
             floatingActionButton={if(onHelp!=null)SmallFloatingActionButton(onClick=onHelp){Text(tr("Aide","Help"),modifier=Modifier.padding(horizontal=8.dp))}}
         ){insets->
-            val workspaceScroll=remember(effectiveRoute,session.member,site,session.token){androidx.compose.foundation.ScrollState(0)}
-            val routeLabel=destinations.firstOrNull{it.id==effectiveRoute.id}?.label?:tr("Accueil","Home")
-            Column(Modifier.fillMaxSize().padding(insets).graphicsLayer { val frame=zippleMotionFrame(entrance.value,backMotion.value,android.animation.ValueAnimator.areAnimatorsEnabled());alpha=frame.alpha;scaleX=frame.scale;scaleY=frame.scale;translationY=frame.offsetDp.dp.toPx() }.semantics { paneTitle=routeLabel }.verticalScroll(workspaceScroll).padding(horizontal=12.dp).padding(bottom=if(onHelp!=null)80.dp else 16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
+            ZippleRouteHost(effectiveRoute,projection.allowed,drawerState.isOpen,{navigate("home")}){renderRoute->
+            val workspaceScroll=remember(renderRoute,session.member,site,session.token){androidx.compose.foundation.ScrollState(0)}
+            val routeLabel=destinations.firstOrNull{it.id==renderRoute.id}?.label?:tr("Accueil","Home")
+            Column(Modifier.fillMaxSize().padding(insets).graphicsLayer { val frame=zippleMotionFrame(entrance.value,backMotion.value,!ZIPPLE_NAV3_HOST&&android.animation.ValueAnimator.areAnimatorsEnabled());alpha=frame.alpha;scaleX=frame.scale;scaleY=frame.scale;translationY=frame.offsetDp.dp.toPx() }.semantics { paneTitle=routeLabel }.verticalScroll(workspaceScroll).padding(horizontal=12.dp).padding(bottom=if(onHelp!=null)80.dp else 16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
     Card(colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.primaryContainer),modifier=Modifier.fillMaxWidth()){
         Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
             if(tab=="home")Image(painterResource(zippleHeroPhoto()),null,Modifier.fillMaxWidth().heightIn(min=84.dp,max=144.dp).aspectRatio(3f).clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp)),contentScale=ContentScale.Crop)
@@ -259,7 +260,7 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
         }
     }
 
-    when(zippleSafeRoute(route,projection.allowed).id){
+    when(zippleSafeRoute(renderRoute,projection.allowed).id){
         "home"->{
             val specialistFirst=experienceCandidate&&!canManage&&!canServe&&!canCash&&!assignedStation&&!assignedCourier
             if(specialistFirst)ZippleSpecialistWorkspace(api,session,site,en,online){dashboardContext=it}
@@ -474,6 +475,7 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
         }
     }
     if(message.isNotBlank())Text(message)
+            }
             }
         }
     }
