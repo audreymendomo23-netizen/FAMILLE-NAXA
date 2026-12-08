@@ -39,3 +39,6 @@ internal fun grilladBack(history:List<String>,policy:GrilladNavigationPolicy):Li
  val safe=history.filter(policy::permits).ifEmpty{listOf("Accueil")}
  return if(safe.size>1)safe.dropLast(1) else listOf("Accueil")
 }
+
+/** Keep the bottom bar on narrow windows and at large font scales; no device-type guess. */
+internal fun grilladUsesRail(widthDp:Float,fontScale:Float):Boolean=widthDp>=600f&&fontScale<=1.3f
