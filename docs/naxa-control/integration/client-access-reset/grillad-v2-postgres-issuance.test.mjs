@@ -5,6 +5,7 @@ import {execFileSync} from 'node:child_process';
 import {webcrypto,createHmac,randomUUID} from 'node:crypto';
 import {createGrilladV2Lifecycle} from './grillad-v2-lifecycle.mjs';
 import {createGrilladV2SourceLimiter} from './grillad-v2-source-limiter.mjs';
+import {createGrilladV2HttpGateway} from './grillad-v2-http-gateway.mjs';
 const actor=randomUUID(),session=randomUUID(),requestId=randomUUID(),userId=randomUUID(),app=randomUUID(),plan=randomUUID();
 const nativeLogin='gr-'+requestId.replaceAll('-','').slice(0,20);
 const key=new Uint8Array(32).fill(29); // synthetic test key, never a production credential
@@ -57,6 +58,11 @@ test('real PostgreSQL lifecycle: native provision, organization binding, HMAC, e
   review:operation=>sql("select naxa_control_private.activation_v2_review(:'operation');",{operation})==='t'
  };
  const adapter=createGrilladV2Lifecycle({transport,provider,key,crypto:webcrypto,passwordAllowed:async()=>true,allowAttempt:limiter});
+ // Compose the actual HTTP boundary, persistent source budget and real SQL lifecycle.
+ // Request/Response are local; the Auth provider remains synthetic and no route is deployed.
+ const origin='https://fixture.invalid';
+ const gateway=createGrilladV2HttpGateway({lifecycle:adapter,origins:[origin],resolveTrustedContext:c=>c===trusted||c===exhausted?c:null,allowCompletion:limiter});
+ const http=(body,context=trusted,extraHeaders={})=>gateway(new Request(origin+'/identity-v2',{method:'POST',headers:{origin,'content-type':'application/json',...extraHeaders},body:JSON.stringify(body)}),context);
  const staff={id:actor,session};
  const request={requestId,familyName:'Méndomo',native:{userId,organizationId,nativeLogin}};
  assert.equal((await adapter.issue(staff,{...request,native:{...request.native,organizationId:randomUUID()}})).ok,false);
@@ -73,15 +79,28 @@ test('real PostgreSQL lifecycle: native provision, organization binding, HMAC, e
  assert.equal(sql("select state from naxa_control_private.activation_v2 where user_id=:'userId';",ctx),'issued');
  const budgetDigest=createHmac('sha256',key).update(JSON.stringify(['activation-source-v2','grillad',sourceB])).digest('hex');
  assert.equal(sql("select attempts from naxa_control_private.activation_v2_source_budget where source_digest=:'digest';",{digest:budgetDigest}),'20');
- const setup=await adapter.begin(input);
- assert.equal(setup.ok,true);assert.match(setup.ticket,/^[a-f0-9]{64}$/);
+ const beginBody={action:'begin',identifier:issued.identifier,code:issued.code};
+ assert.equal((await http(beginBody,{}, {'x-forwarded-for':'198.51.100.1'})).status,400);
+ assert.equal((await http(beginBody,exhausted)).status,400);
+ const response=await http(beginBody);
+ assert.equal(response.status,200);assert.equal(response.headers.get('cache-control'),'no-store');
+ const setup=await response.json();
+ assert.equal(setup.ok,true);assert.match(setup.ticket,/^[a-f0-9]{64}$/);assert.equal(setup.expiresIn,300);
  assert.equal((await adapter.begin(input)).ok,false);
  const fields={identifier:'GR-DEFINITIF',password:'motdepasse',confirmation:'motdepasse'};
- assert.equal((await adapter.complete({ticket:setup.ticket,fields:{...fields,old_password:'000000'}})).ok,false);
+ const completeBody={action:'complete',ticket:setup.ticket,fields};
+ assert.equal((await http(completeBody,exhausted)).status,400);
+ assert.equal((await http(completeBody,{})).status,400);
+ assert.equal((await http({...completeBody,fields:{...fields,old_password:'000000'}})).status,400);
  assert.deepEqual(calls,[]);
- assert.deepEqual(await adapter.complete({ticket:setup.ticket,fields}),{ok:true,identifier:'GR-DEFINITIF'});
+ assert.equal(sql("select state from naxa_control_private.activation_v2 where user_id=:'userId';",ctx),'setup');
+ const completed=await http(completeBody);
+ assert.equal(completed.status,200);
+ assert.deepEqual(await completed.json(),{ok:true,identifier:'GR-DEFINITIF'});
  assert.deepEqual(calls,['read','change','proof']);
  assert.equal((await adapter.complete({ticket:setup.ticket,fields})).ok,false);
+ assert.equal((await http(completeBody)).status,400);
+ assert.deepEqual(calls,['read','change','proof']);
  assert.equal(sql("select state from naxa_control_private.activation_v2 where user_id=:'userId';",ctx),'complete');
  assert.equal(sql("select public.naxa_control_resolve_client_login_alias('grillad','GR-MENDOMO');"),'');
  assert.equal(sql("select public.naxa_control_resolve_client_login_alias('grillad','GR-DEFINITIF');"),nativeLogin);
