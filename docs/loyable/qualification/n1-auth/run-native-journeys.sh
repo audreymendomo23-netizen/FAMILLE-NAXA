@@ -9,6 +9,7 @@ if [[ "${LOYABLE_NAV3_PROJECT:-}" == "1" ]]; then gradle_args+=(-p "$PWD/apps/an
 if test -f "$RUNNER_TEMP/loyable-central-alternate"; then gradle_args+=(-I "$PWD/docs/loyable/qualification/n1-auth/central-alternate.init.gradle"); fi
 result=0
 gradle "${gradle_args[@]}" :loyable:connectedDebugAndroidTest "-Pandroid.testInstrumentationRunnerArguments.class=cm.naxa.loyable.RealNativeJourneysTest,cm.naxa.loyable.OfflineResponsiveTest" "-Pandroid.testInstrumentationRunnerArguments.loyableFixture=$fixture" "-Pandroid.testInstrumentationRunnerArguments.loyableCert=$cert" || result=$?
+adb logcat -d -s LoyableQualification:E "*:S" || true
 python3 - <<'PY'
 import glob,xml.etree.ElementTree as ET
 files=glob.glob('apps/android/loyable/build/outputs/androidTest-results/connected/**/*.xml',recursive=True)
