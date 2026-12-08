@@ -162,3 +162,22 @@ test('C03 P1 grouped navigation preserves every historical route exactly once fo
   for(const g of groups)assert.ok(g.ids.every(id=>workspaceGroup(id)===g.label));
  }
 });
+
+test('C04 P1: stock CSV accepts only the 22 declared profiles and preserves their specialized columns',async()=>{
+ const {previewCsv}=await import('../../apps/server/bootik/stock-import.mjs');
+ const normalize=(kind,data)=>{assert.equal(kind,'item');return data};
+ for(const profile of Object.keys(profileColumns)){
+  const field=profileColumns[profile][0];
+  const value='Profil '+profile;
+  const result=previewCsv(profile,'nom;sku;unite;prix_fcfa;code_barres;quantite_initiale;'+field+'\nProduit;SKU01;unit;100;00001;2;'+value,normalize);
+  assert.equal(result.length,1,profile);
+  assert.equal(result[0].status,'create',profile);
+  assert.equal(result[0].data.barcode,'00001',profile);
+  assert.equal(result[0].data.attributes[field],value,profile);
+  assert.equal(result[0].quantity,2,profile);
+ }
+ for(const profile of ['constructor','__proto__','toString','unknown']){
+  assert.throws(()=>template(profile),{message:'UNKNOWN_PROFILE'});
+  assert.throws(()=>previewCsv(profile,'nom;sku;unite;prix_fcfa\nA;X;unit;1',normalize),{message:'CSV_1_A_30_LIGNES'});
+ }
+});
