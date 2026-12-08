@@ -46,7 +46,7 @@ export function createClientProvisionHandler({url,anon,service,fetcher=fetch,ena
    if(c.aal==='aal1'){const policy=await rpc('password_status',{},token);if(!['legacy','ready'].includes(policy?.state)||policy?.mfa_required!==false)throw Error('DENIED');}
    if((await rpc('dashboard',{p_app:null},token))?.role!=='administrator')throw Error('DENIED');
    const raw=await req.text();if(raw.length>10000)throw Error('INPUT');const b=JSON.parse(raw);
-   if(b.action==='capabilities')return reply(200,{ok:true,applications:[...active].map(code=>({code,...(code==='grillad'?{identity:grilladAlias?'alias':'phone'}:{})}))});
+   if(b.action==='capabilities')return reply(200,{ok:true,applications:[...active].map(code=>({code,...(code==='grillad'?{identity:grilladAlias?'alias':'phone'}:{}),...(code==='grillad'&&grilladAlias&&typeof identityV2Adapters.grillad?.issue==='function'?{identity_version:2}:{})}))});
    if(!active.has(b.app)||!uuid.test(b.request_id??''))throw Error('INPUT');
    const v2=b.identity_version===2;
    const adapter=Object.hasOwn(identityV2Adapters,b.app)?identityV2Adapters[b.app]:null;
