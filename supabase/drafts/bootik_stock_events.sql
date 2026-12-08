@@ -1524,7 +1524,8 @@ begin
   update bootik.bk_consignment_returns set shipped=shipped+q,state='in_transit' where id=t.id returning * into t;movement:='transfer_out';delta:=-q;
  elsif k='consign-receive' and u='distributor' and t.state='in_transit' then
   if t.received+q>t.shipped then raise exception 'BOOTIK_CONSIGN_OVERRECEIPT';end if;
-  -- Physical reconciliation only. No agreed monetary valuation: cost is unknown.
+  -- No monetary valuation agreed. Never invalidate a previously known stock value.
+  if b.quantity_on_hand>0 and b.unit_cost_fcfa is not null then raise exception 'BOOTIK_CONSIGN_VALUATION_REVIEW_REQUIRED';end if;
   update bootik.bk_inventory_balances set quantity_on_hand=quantity_on_hand+q,quantity_damaged=quantity_damaged+bad,unit_cost_fcfa=null,updated_at=clock_timestamp() where id=b.id;
   update bootik.bk_consignment_returns set received=received+q,damaged=damaged+bad,state=case when received+q=quantity then 'received' else 'in_transit' end where id=t.id returning * into t;movement:='transfer_in';delta:=q;
  else raise exception 'BOOTIK_CONSIGN_INVALID';end if;
