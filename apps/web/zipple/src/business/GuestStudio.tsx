@@ -3,12 +3,12 @@ import {ReferenceMenuPhoto} from "./DiningReferences";
 import {ImmersivePreview,type SceneMedia} from "./ImmersivePreview";
 import {OrderChoices,choicesValid,choiceDelta,type ChoiceMap} from "./OrderChoices";
 import "./guest-studio.css";
-type Props={itemId?:string;media?:SceneMedia;itemName:string;groups:any[];selected:ChoiceMap;onChange:(value:ChoiceMap)=>void;en:boolean;disabled:boolean;snack:boolean;bar?:boolean;classic?:boolean;price:number};
+type Props={itemId?:string;media?:SceneMedia;itemName:string;groups:any[];selected:ChoiceMap;onChange:(value:ChoiceMap)=>void;en:boolean;disabled:boolean;snack:boolean;grill?:boolean;bar?:boolean;classic?:boolean;price:number};
 const money=(n:number)=>new Intl.NumberFormat("fr-CM").format(n)+" FCFA";
-export function GuestStudio({itemId,media,itemName,groups,selected,onChange,en,disabled,snack,bar=false,classic=false,price}:Props){
+export function GuestStudio({itemId,media,itemName,groups,selected,onChange,en,disabled,snack,grill=snack,bar=false,classic=false,price}:Props){
  const t=(fr:string,english:string)=>en?english:fr;
  const [plateView,SetPlateView]=useState<"compose"|"inspect">("compose");
- if(!groups.length)return null;
+ if(!groups.length&&(!snack&&!bar||classic))return null;
  if(classic)return <OrderChoices groups={groups} selected={selected} onChange={onChange} itemName={itemName} disabled={disabled} en={en}/>;
  const chosen=groups.flatMap(g=>{const option=g.options.find((o:any)=>o.component_id===selected[g.id]);return option?[{group:g.id,groupName:g.name,required:!!g.required,id:option.component_id,name:option.name,available:option.available,delta:option.delta_xaf??0}]:[]});
  const missing=groups.filter(g=>g.required&&!g.options.some((o:any)=>o.component_id===selected[g.id]&&o.available));
@@ -18,7 +18,7 @@ export function GuestStudio({itemId,media,itemName,groups,selected,onChange,en,d
  const required=groups.filter(g=>g.required).length;
  const availableChoices=chosen.filter(c=>c.available);
  return <section className="zp-guest-studio" data-studio={bar?"bar":snack?"snack":"chef"} aria-label={t("Composer "+itemName,"Customize "+itemName)}>
-  <header className="zp-studio-heading"><div><span>{bar?t("Comptoir virtuel","Virtual bar"):snack?t("Votre grillade · Snack Builder","Your grill · Snack Builder"):t("Atelier du chef","Chef's studio")}</span><h3>{itemName}</h3></div><strong>{money(price+choiceDelta(groups,selected))}</strong></header>
+  <header className="zp-studio-heading"><div><span>{bar?t("Comptoir virtuel","Virtual bar"):snack?(grill?t("Votre grillade · Grill Builder","Your grill · Grill Builder"):t("Votre snack · Snack Builder","Your snack · Snack Builder")):t("Atelier du chef","Chef's studio")}</span><h3>{itemName}</h3></div><strong>{money(price+choiceDelta(groups,selected))}</strong></header>
   <div className="zp-studio-preview" aria-live="polite">
    <span>{t("Votre composition","Your selection")}</span>
    {chef&&<div className="zp-chef-workbench" aria-label={t("Dressage de l’assiette","Plate composition")}>
@@ -30,8 +30,13 @@ export function GuestStudio({itemId,media,itemName,groups,selected,onChange,en,d
     </div>}
     <small>{t("Photos de référence indicatives ; la présentation et les portions dépendent de l’établissement.","Reference photographs only; presentation and portions depend on the venue.")}</small>
    </div>}
-   <ImmersivePreview mode={bar?"bar":snack?"grill":"chef"} items={[{id:itemId??"preview-base",name:itemName},...chosen.filter(c=>c.available).map(c=>({id:c.id,name:c.name}))]} media={media} en={en}/>
-   {chef&&availableChoices.length>5&&<small>{t("La scène affiche au maximum cinq accompagnements ; tous les choix restent dans votre commande.","The scene shows at most five sides; every choice remains in your order.")}</small>}
+   {!chef&&<div className="zp-counter-workbench" data-workbench={bar?"bar":grill?"grill":"snack"}>
+     <div className="zp-chef-progress"><strong>{bar?t("Votre boisson","Your drink"):grill?t("Votre grillade","Your grill"):t("Votre snack","Your snack")}</strong><span>{completed}/{required} {t("choix requis","required choices")}</span><progress max={Math.max(required,1)} value={required?completed:1}/></div>
+     <div className="zp-counter-slots"><div className="zp-chef-main"><small>{t("Article sélectionné","Selected item")}</small><strong>{itemName}</strong></div>{groups.map(g=>{const choice=chosen.find(c=>c.group===g.id);return <div key={g.id} className="zp-chef-slot" data-selected={!!choice?.available}><small>{g.name}{g.required?" *":""}</small><strong>{choice?.available?choice.name:choice?t("Indisponible","Unavailable"):g.required?t("À choisir","Choose an option"):t("Facultatif","Optional")}</strong>{choice?.available&&<span>{choice.delta?((choice.delta>0?"+":"")+money(choice.delta)):t("Inclus","Included")}</span>}{choice&&!g.required&&<button type="button" disabled={disabled} aria-label={t("Retirer "+choice.name,"Remove "+choice.name)} onClick={()=>{const next={...selected};delete next[g.id];onChange(next)}}>{t("Retirer","Remove")}</button>}</div>})}</div>
+     {!groups.length&&<small>{t("Article servi tel que publié sur la carte.","Item served as published on the menu.")}</small>}
+   </div>}
+   <ImmersivePreview mode={bar?"bar":snack?(grill?"grill":"snack"):"chef"} items={[{id:itemId??"preview-base",name:itemName},...chosen.filter(c=>c.available).map(c=>({id:c.id,name:c.name}))]} media={media} en={en}/>
+   {availableChoices.length>5&&<small>{t("La scène affiche au maximum cinq accompagnements ; tous les choix restent dans votre commande.","The scene shows at most five sides; every choice remains in your order.")}</small>}
    <div className="zp-studio-layers">{chosen.length?chosen.map(c=><span key={c.group} data-available={c.available}>{c.name}</span>):<span>{t("Choisissez vos options","Choose your options")}</span>}</div>
    <small>{t("Aperçu des choix, pas une photo du plat.","Selection preview, not a food photo.")}</small>
   </div>
@@ -40,6 +45,6 @@ export function GuestStudio({itemId,media,itemName,groups,selected,onChange,en,d
    {g.options.map((o:any)=><button type="button" key={o.component_id} disabled={disabled||!o.available} aria-pressed={selected[g.id]===o.component_id} onClick={()=>onChange({...selected,[g.id]:o.component_id})}><strong>{o.name}</strong><small>{!o.available?t("Épuisé","Sold out"):o.delta_xaf?((o.delta_xaf>0?"+":"")+money(o.delta_xaf)):t("Inclus","Included")}</small></button>)}
   </div></fieldset>)}
   <p role="status">{valid?t("Composition prête","Selection ready"):missing.length?t("Choix requis restants : ","Required choices remaining: ")+missing.length:t("Vérifiez vos options","Review your options")}</p>
-  <details><summary>{t("Sélection classique","Classic selection")}</summary><OrderChoices groups={groups} selected={selected} onChange={onChange} itemName={itemName} disabled={disabled} en={en}/></details>
+  {groups.length>0&&<details><summary>{t("Sélection classique","Classic selection")}</summary><OrderChoices groups={groups} selected={selected} onChange={onChange} itemName={itemName} disabled={disabled} en={en}/></details>}
  </section>
 }
