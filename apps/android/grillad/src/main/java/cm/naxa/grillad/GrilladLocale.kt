@@ -361,5 +361,9 @@ internal fun grilladLabel(key:String,locale:String):String=if(locale!="en"&&loca
  "Parrainage" -> if(locale=="en")"Referral" else key
  "Politique de présence" -> if(locale=="en")"Attendance policy" else key
  "Horaires de service" -> if(locale=="en")"Service hours" else key
+ "Aujourd’hui" -> if(locale=="en")"Today" else key
+ "Cette semaine" -> if(locale=="en")"This week" else key
+ "Ce mois" -> if(locale=="en")"This month" else key
+ "Cette année" -> if(locale=="en")"This year" else key
  else -> key
 }
