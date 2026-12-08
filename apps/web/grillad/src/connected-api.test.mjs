@@ -48,3 +48,23 @@ test('offline cancellation requires an exact tombstone or a receipt for the alre
 });
 
 test('ordinary builds reject hosted replay route',()=>assert.equal(configuredEndpoint('https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/grillad-replay',key),false));
+
+test('direct and multi-partner public orders require the original order receipt and a valid status and amount', async () => {
+  const order=batch.event.toLowerCase(), valid={id:order,status:'submitted',total:2000};
+  const requests=[
+    {action:'connect_submit',order,lines:[{item:batch.site,qty:2}]},
+    {action:'connect_status',order},
+    {action:'market_request',operation:'submit',link:batch.org,order,lines:[{item:batch.site,qty:2}]},
+    {action:'market_request',operation:'status',link:batch.org,order}
+  ];
+  for(const req of requests){
+    const sent=[];
+    const bad=[null,{...valid,id:batch.site},{...valid,status:'unknown'},{...valid,total:-1},{...valid,total:'2000'}];
+    const replies=[...bad,valid,{...valid,status:'ready'}];
+    const send=client(url,key,async(_url,options)=>{sent.push(JSON.parse(options.body));return Response.json({result:replies.shift()})});
+    for(const ignored of bad)await assert.rejects(send(req),{message:'CONNECT_RECEIPT_UNCONFIRMED',status:200});
+    assert.deepEqual(await send(req),valid);
+    assert.deepEqual(await send(req),{...valid,status:'ready'});
+    assert.deepEqual(sent,Array.from({length:bad.length+2},()=>req));
+  }
+});
