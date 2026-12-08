@@ -17,7 +17,7 @@ if(Deno.env.get('NAXA_CONTROL_IDENTITY_V2_GRILLAD')==='true'&&grilladAlias&&nati
   const dsn=new URL(connection);
   if(!['postgres:','postgresql:'].includes(dsn.protocol)||!/^naxa_grillad_v2_issuer_runtime(?:\.[a-z0-9]+)?$/.test(decodeURIComponent(dsn.username)))throw Error('V2_ROLE_CONFIG');
   const {default:postgres}=await import('npm:postgres@3.4.7');
-  const sql=postgres(connection,{max:1,prepare:false,max_pipeline:1,ssl:{rejectUnauthorized:true},connect_timeout:5,idle_timeout:10});
+  const sql=postgres(connection,{max:1,prepare:false,ssl:{rejectUnauthorized:true},connect_timeout:5,idle_timeout:10});
   close=()=>sql.end({timeout:1});
   const rows=await sql`select current_user='naxa_grillad_v2_issuer_runtime' and
     has_function_privilege(current_user,'naxa_control_private.gr_v2_prepare_scoped(uuid,uuid,uuid,uuid,uuid,text,text)','execute') and
