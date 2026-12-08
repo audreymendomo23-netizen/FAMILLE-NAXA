@@ -85,6 +85,24 @@ jobs:
           npm install --prefix apps/server/bootik --workspaces=false --ignore-scripts --no-audit --no-fund
           node --test apps/server/bootik/service.test.mjs
           node --experimental-strip-types --test apps/server/bootik/outbox.test.mjs
+      - name: Rehearse guarded migration and restore populated isolated database
+        env:
+          PGPASSWORD: test
+        shell: bash
+        run: |
+          set -euo pipefail
+          psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f docs/bootik-n0/incremental-opening-value.rehearsal.sql
+          backup="$(mktemp)"
+          trap 'rm -f "$backup"; dropdb -h localhost -U postgres --if-exists bootik_restore_rehearsal' EXIT
+          pg_dump -h localhost -U postgres -Fc -f "$backup" postgres
+          createdb -h localhost -U postgres bootik_restore_rehearsal
+          pg_restore -h localhost -U postgres --exit-on-error -d bootik_restore_rehearsal "$backup"
+          query="select jsonb_build_array((select count(*) from bootik.bk_members),(select count(*) from bootik.bk_stock_imports),(select count(*) from bootik.bk_inventory_movements),(select coalesce(md5(string_agg(to_jsonb(t)::text,',' order by id)),md5('')) from bootik.bk_stock_imports t),(select count(*) from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='bootik' and c.relkind='r' and c.relrowsecurity and c.relforcerowsecurity));"
+          original="$(psql -h localhost -U postgres -d postgres -At -v ON_ERROR_STOP=1 -c "$query")"
+          restored="$(psql -h localhost -U postgres -d bootik_restore_rehearsal -At -v ON_ERROR_STOP=1 -c "$query")"
+          test "$original" = "$restored"
+          psql -h localhost -U postgres -d bootik_restore_rehearsal -v ON_ERROR_STOP=1 -f docs/bootik-n0/incremental-opening-value.rehearsal.sql
+          echo BOOTIK_ISOLATED_RESTORE_REHEARSAL_PASS
       - name: Real browser and PWA recipe with isolated PostgreSQL
         env:
           BOOTIK_TEST_ADMIN_URL: postgresql://postgres:test@localhost:5432/postgres
