@@ -42,3 +42,12 @@
 @media(max-width:780px){.business-workspace .zp-experience-heading{flex-direction:column;align-items:flex-start;min-height:180px;gap:12px}.zp-experience-actions{justify-content:flex-start}.zp-bento-grid .zp-action-card{padding:16px 30px 16px 14px;min-height:118px}.zp-bento-grid .zp-action-card[data-primary=true]{min-height:130px}}
 @media(max-width:380px){.zp-bento-grid{grid-template-columns:minmax(0,1fr)}.zp-bento-grid .zp-action-card{min-height:100px}}
 @media(prefers-reduced-motion:reduce){.zp-bento-grid .zp-action-card{transition:none;transform:none!important}}
+
+/* ALPHA: readable navigation at narrow widths, without hiding authorized destinations. */
+.zp-experience-nav button{white-space:normal;overflow-wrap:anywhere;line-height:1.35;min-width:0}
+.zp-priority-nav{display:grid;grid-template-columns:minmax(0,1fr)}
+.zp-experience-nav button[aria-current=page]{box-shadow:inset 3px 0 0 #ffd0a3}
+.zp-experience-actions button{max-width:100%;overflow-wrap:anywhere}
+@media(max-width:780px){.zp-priority-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.zp-priority-nav h3{grid-column:1/-1}.zp-experience-actions{display:flex;flex-wrap:wrap}.zp-experience-actions button{flex:0 1 auto}.zp-nav-category summary{display:list-item;align-content:center}}
+@media(max-width:340px){.zp-priority-nav{grid-template-columns:minmax(0,1fr)}}
+@media(forced-colors:active){.zp-experience-nav button[aria-current=page]{border:2px solid Highlight}}
