@@ -1,0 +1,16 @@
+/* ZIPPLE Immersive Dining: professional shell, scoped to existing workspace. */
+.business-workspace .zp-experience-heading{position:relative;isolation:isolate;overflow:hidden;padding:clamp(18px,4vw,32px);border-radius:22px;background:linear-gradient(115deg,#142744,#234765);color:#fff;box-shadow:0 8px 24px #1427441a;margin-bottom:20px}
+.zp-experience-heading:after{content:"";position:absolute;z-index:-1;right:-65px;top:-100px;width:260px;height:260px;border:35px solid #ffab721c;border-radius:50%;pointer-events:none}
+.zp-experience-heading h2{font-size:clamp(1.4rem,3vw,2rem);margin:6px 0;color:#fff;line-height:1.2}.zp-experience-heading p{color:#e4ebf2}
+.zp-experience-eyebrow{font-size:.76rem;font-weight:700;color:#ffab72;text-transform:uppercase;letter-spacing:.08em}
+.zp-experience-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.zp-experience-actions button{width:auto;min-height:44px;background:#fff;color:#142744}.zp-connection{font-size:.8rem;color:#fff;background:#ffffff20;padding:8px 10px;border-radius:20px}.zp-connection:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#f4b673;margin-right:6px}.zp-connection[data-online=true]:before{background:#7ee2ad}
+.zipple-business-layout>.zp-experience-nav{gap:10px;position:sticky;top:12px;max-height:calc(100dvh - 24px);overflow:auto;padding:0 12px 12px 0}
+.zp-priority-nav{gap:8px;padding:10px;border-radius:16px;background:var(--panel);border:1px solid var(--border)}
+.zp-priority-nav h3{font-size:.74rem;margin:0;color:var(--ink);text-transform:uppercase;letter-spacing:.06em}
+.zp-experience-nav button{min-height:44px;text-align:left;border-radius:11px}.zp-experience-nav button[aria-pressed=true]{background:#a43b08;color:white;border-color:#a43b08}
+.zp-nav-category{border:1px solid var(--border);border-radius:14px;padding:10px;min-width:0;background:var(--panel)}
+.zp-nav-category summary{cursor:pointer;min-height:34px;font-size:.86rem;font-weight:700;overflow-wrap:anywhere}.zp-nav-category summary span{float:right;font-size:.75rem;font-weight:400;margin-left:5px}.zp-nav-category>div{display:grid;gap:5px;margin-top:8px}
+.zipple-business-content{animation:zp-content-in .24s ease-out}.zipple-business-content>h3.zipple-current-module{padding-bottom:12px;border-bottom:1px solid var(--border)}
+@keyframes zp-content-in{from{opacity:.75;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(max-width:780px){.zipple-business-layout>.zp-experience-nav{position:static;max-height:none;overflow:visible;display:grid;grid-template-columns:minmax(0,1fr);padding:0 0 14px}.zp-priority-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.zp-priority-nav h3{grid-column:1/-1}.zp-experience-actions{width:100%}}
+@media(prefers-reduced-motion:reduce){.zipple-business-content{animation:none}}
