@@ -69,8 +69,12 @@ class MainActivity : ComponentActivity() {
         setContent {
             BootikTheme {
                 var connected by remember { mutableStateOf(true) }
-                if (connected) BootikConnectedScreen(api,database.scoped()) { connected = false }
-                else Column { Button(onClick = { connected = true }) { Text("Connexion BOOTIK") }; BootikSetupScreen(database = database) }
+                var startup by remember { mutableStateOf(savedInstanceState==null) }
+                androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
+                    if (connected) BootikConnectedScreen(api,database.scoped()) { startup=false;connected = false }
+                    else Column { Button(onClick = { connected = true }) { Text("Connexion BOOTIK") }; BootikSetupScreen(database = database) }
+                    if(startup) BootikStartup { startup=false }
+                }
             }
         }
     }

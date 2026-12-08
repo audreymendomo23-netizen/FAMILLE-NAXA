@@ -1,4 +1,4 @@
-import React,{useState,useEffect} from 'react';import{createRoot}from'react-dom/client';import'@famille/design-system/tokens.css';import './bootik.css';import{profiles,quote}from './domain.mjs';import{login,authorizedRequest,leaseValid}from './session.mjs';import{operation}from './operations.mjs';import{FirstUse}from './FirstUse';import{SecurityPanel}from './SecurityPanel';import{CashPanel}from './CashPanel';import{MasterPanel}from './MasterPanel';import{SalesPanel}from './SalesPanel';import{PaymentPanel}from './PaymentPanel';import{SupportTickets}from './EngagementPanel';import{AttendancePanel}from './AttendancePanel';import{routeIds,safeWorkspaceRoute,workspaceGroup,workspaceLabel,workspaceHome,activityGroups}from './workspace-navigation.mjs';
+import React,{useState,useEffect} from 'react';import{createRoot}from'react-dom/client';import'@famille/design-system/tokens.css';import './bootik.css';import './naxa-startup.css';import{mountNaxaStartup}from './naxa-startup';import{profiles,quote}from './domain.mjs';import{login,authorizedRequest,leaseValid}from './session.mjs';import{operation}from './operations.mjs';import{FirstUse}from './FirstUse';import{SecurityPanel}from './SecurityPanel';import{CashPanel}from './CashPanel';import{MasterPanel}from './MasterPanel';import{SalesPanel}from './SalesPanel';import{PaymentPanel}from './PaymentPanel';import{SupportTickets}from './EngagementPanel';import{AttendancePanel}from './AttendancePanel';import{routeIds,safeWorkspaceRoute,workspaceGroup,workspaceLabel,workspaceHome,activityGroups}from './workspace-navigation.mjs';
 document.documentElement.dataset.app='bootik';if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 const workspaceRoutes=[
  ['overview','Tableau de bord','Votre activité et vos indicateurs'],
@@ -110,3 +110,4 @@ function App(){
   </div>
  </main>
 }createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>);
+void mountNaxaStartup({brandLogo:'/naxa-sticker-logo.png',appLogo:'/bootik-logo.png'});

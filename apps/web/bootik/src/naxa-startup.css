@@ -1,0 +1,12 @@
+/* Startup, never applied to internal route changes. Only opacity is animated. */
+.naxa-startup{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:#f8fafc;pointer-events:none;animation:naxa-startup-exit 350ms ease-in-out 1650ms both}
+html[data-theme="dark"] .naxa-startup{background:#101827}
+.naxa-startup img{grid-area:1/1;width:min(52vw,260px);height:auto;max-height:23vh;object-fit:contain;background:transparent;border:0;box-shadow:none;opacity:0}
+.naxa-startup .naxa-startup-brand{animation:naxa-startup-logo 800ms ease-in-out both}
+.naxa-startup .naxa-startup-product{animation:naxa-startup-logo 850ms ease-in-out 800ms both}
+@keyframes naxa-startup-logo{0%,100%{opacity:0}35%,70%{opacity:1}}
+@keyframes naxa-startup-exit{from{opacity:1}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.naxa-startup{display:none!important}}
+
+/* BOOTIK retains its public theme and original product artwork. */
+@media(prefers-color-scheme:dark){.naxa-startup{background:#101827}}
