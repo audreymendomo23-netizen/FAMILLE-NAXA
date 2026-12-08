@@ -1,0 +1,184 @@
+{
+  "status": "partial-coverage-no-full-closure",
+  "source_commit": "c072e873e046b97e957b992cdadf5363d6404d77",
+  "source_runs": [
+    48082830753,
+    48084193530,
+    48084357889,
+    48085142470
+  ],
+  "final_qualification_run": 48085399225,
+  "photos": 83,
+  "bytes": 7503842,
+  "max_bytes": 265282,
+  "covered": 86,
+  "total": 115,
+  "remaining": 29,
+  "groups": [
+    {
+      "group": "Plats camerounais",
+      "total": 26,
+      "covered": 19,
+      "missing": [
+        {
+          "label": "Nkui",
+          "reason": "exact-relevant-licensed-photo-not-yet-approved"
+        },
+        {
+          "label": "Kouakoukou",
+          "reason": "exact-relevant-licensed-photo-not-yet-approved"
+        },
+        {
+          "label": "Ebolo",
+          "reason": "exact-relevant-licensed-photo-not-yet-approved"
+        },
+        {
+          "label": "Pèpè soupe",
+          "reason": "exact-relevant-licensed-photo-not-yet-approved"
+        },
+        {
+          "label": "Ragoût de chèvre",
+          "reason": "exact-relevant-licensed-photo-not-yet-approved"
+        },
+        {
+          "label": "Macabo malaxé",
+          "reason": "exact-relevant-licensed-photo-not-yet-approved"
+        },
+        {
+          "label": "Banane malaxée",
+          "reason": "exact-relevant-licensed-photo-not-yet-approved"
+        }
+      ]
+    },
+    {
+      "group": "Grillades",
+      "total": 13,
+      "covered": 11,
+      "missing": [
+        {
+          "label": "Capitaine braisé",
+          "reason": "exact-relevant-licensed-photo-not-yet-approved"
+        },
+        {
+          "label": "Gésiers",
+          "reason": "exact-relevant-licensed-photo-not-yet-approved"
+        }
+      ]
+    },
+    {
+      "group": "Accompagnements",
+      "total": 19,
+      "covered": 16,
+      "missing": [
+        {
+          "label": "Plantains verts",
+          "reason": "exact-relevant-licensed-photo-not-yet-approved"
+        },
+        {
+          "label": "Piment",
+          "reason": "exact-relevant-licensed-photo-not-yet-approved"
+        },
+        {
+          "label": "Sauce maison",
+          "reason": "venue-specific-photo-required"
+        }
+      ]
+    },
+    {
+      "group": "Carte internationale",
+      "total": 16,
+      "covered": 16,
+      "missing": []
+    },
+    {
+      "group": "Jus et boissons",
+      "total": 17,
+      "covered": 15,
+      "missing": [
+        {
+          "label": "Boisson maltée",
+          "reason": "exact-relevant-licensed-photo-not-yet-approved"
+        },
+        {
+          "label": "Boisson énergisante",
+          "reason": "exact-relevant-licensed-photo-not-yet-approved"
+        }
+      ]
+    },
+    {
+      "group": "Bières et boissons locales",
+      "total": 11,
+      "covered": 0,
+      "missing": [
+        {
+          "label": "33 Export",
+          "reason": "brand-exact-photo-and-rights-not-verified"
+        },
+        {
+          "label": "Castel Beer",
+          "reason": "brand-exact-photo-and-rights-not-verified"
+        },
+        {
+          "label": "Beaufort",
+          "reason": "brand-exact-photo-and-rights-not-verified"
+        },
+        {
+          "label": "Mützig",
+          "reason": "brand-exact-photo-and-rights-not-verified"
+        },
+        {
+          "label": "Guinness",
+          "reason": "brand-exact-photo-and-rights-not-verified"
+        },
+        {
+          "label": "Isenbeck",
+          "reason": "brand-exact-photo-and-rights-not-verified"
+        },
+        {
+          "label": "Doppel Munich",
+          "reason": "brand-exact-photo-and-rights-not-verified"
+        },
+        {
+          "label": "TOP",
+          "reason": "brand-exact-photo-and-rights-not-verified"
+        },
+        {
+          "label": "D'jino",
+          "reason": "brand-exact-photo-and-rights-not-verified"
+        },
+        {
+          "label": "Malta Guinness",
+          "reason": "brand-exact-photo-and-rights-not-verified"
+        },
+        {
+          "label": "Vimto",
+          "reason": "brand-exact-photo-and-rights-not-verified"
+        }
+      ]
+    },
+    {
+      "group": "Vins et spiritueux",
+      "total": 13,
+      "covered": 9,
+      "missing": [
+        {
+          "label": "Gin",
+          "reason": "exact-relevant-licensed-photo-not-yet-approved"
+        },
+        {
+          "label": "Vodka",
+          "reason": "exact-relevant-licensed-photo-not-yet-approved"
+        },
+        {
+          "label": "Apéritif",
+          "reason": "exact-relevant-licensed-photo-not-yet-approved"
+        },
+        {
+          "label": "Digestif",
+          "reason": "exact-relevant-licensed-photo-not-yet-approved"
+        }
+      ]
+    }
+  ],
+  "policy": "Never replace a missing brand or local dish with an unrelated photo. Retain venue-specific photos and existing non-photo presentation; no fake approval. 29 labels remain explicit blockers to full photographic coverage."
+}
