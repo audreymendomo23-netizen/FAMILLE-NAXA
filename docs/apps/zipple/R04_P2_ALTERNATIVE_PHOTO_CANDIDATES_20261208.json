@@ -1,0 +1,96 @@
+{
+  "source_run": 48082830753,
+  "policy": "Metadata-only shortlist; inspect visual files before pinning. No brand substitution.",
+  "references": [
+    {
+      "id": "p2-bobolo-1",
+      "file": "Bobolo dans un restaurant africain à Lyon (2019).jpg",
+      "author": "Sebleouf",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Bobolo"
+      ]
+    },
+    {
+      "id": "p2-bobolo-2",
+      "file": "Bâtons de manioc de Tayap.JPG",
+      "author": "AGRIPO",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Bobolo"
+      ]
+    },
+    {
+      "id": "p2-plantain-1",
+      "file": "Fried Ripe Plantain.jpg",
+      "author": "Justdifference",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Plantains mûrs"
+      ]
+    },
+    {
+      "id": "p2-plantain-2",
+      "file": "Fried ripe plantain.jpg",
+      "author": "TessiDon",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Plantains mûrs"
+      ]
+    },
+    {
+      "id": "p2-sausage-1",
+      "file": "Sausages on a Grill.jpg",
+      "author": "Adrian Scottow from London, England",
+      "license": "CC-BY-SA-2.0",
+      "aliases": [
+        "Saucisses grillées"
+      ]
+    },
+    {
+      "id": "p2-sausage-2",
+      "file": "Grilled meats sausages and vegetables served.jpg",
+      "author": "Shixart1985",
+      "license": "CC-BY-2.0",
+      "aliases": [
+        "Saucisses grillées"
+      ]
+    },
+    {
+      "id": "p2-fish-1",
+      "file": "Fish Sarciado.jpg",
+      "author": "Raymund Macaalay",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Poisson en sauce"
+      ]
+    },
+    {
+      "id": "p2-fish-2",
+      "file": "Okro stew with fish in bowl.jpg",
+      "author": "Kwameghana(Bright Kwame Ayisi)",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Poisson en sauce"
+      ]
+    },
+    {
+      "id": "p2-soda-1",
+      "file": "Enjoy soft drink.jpg",
+      "author": "JIP",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Soda"
+      ]
+    },
+    {
+      "id": "p2-soda-2",
+      "file": "Drink-341489.jpg",
+      "author": "Mitaukano",
+      "license": "CC0-1.0",
+      "aliases": [
+        "Soda"
+      ]
+    }
+  ]
+}
