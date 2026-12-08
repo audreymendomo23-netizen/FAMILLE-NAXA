@@ -770,6 +770,15 @@ test('real PostgreSQL scoped API: login, trial, catalog, sale, consent, revoke, 
  const timedEmp=await handle('login',{app_id:'BOOTIK',installation_id:randomUUID(),platform:'test',identifier:empEvent.identifier,password:'employee-new-password'},null,'timed-emp');assert.equal(timedEmp.status,200);assert.ok(timedEmp.body.offline_until<=Date.parse(period.valid_until));
  assert.equal((await ownerAtNew('admin-action',{...period,request_id:randomUUID(),valid_until:new Date(Date.now()-1000).toISOString()})).status,200);
  const afterPeriod=await handle('login',{app_id:'BOOTIK',installation_id:randomUUID(),platform:'test',identifier:empEvent.identifier,password:'employee-new-password'},null,'expired-emp');assert.equal(afterPeriod.status,200);assert.deepEqual(afterPeriod.body.sites.map(x=>x.id),[centralSite]);assert.equal((await handle('operation',{app_id:'BOOTIK',site_id:expansionSite,action:'activities',payload:{}},afterPeriod.body.access_token)).status,403);
+
+ // F01: a cached site list must not outlive the next scheduled assignment change.
+ const futureStart=new Date(Date.now()+120000).toISOString(),futureEnd=new Date(Date.now()+3600000).toISOString();
+ assert.equal((await ownerAtNew('admin-action',{...period,request_id:randomUUID(),valid_from:futureStart,valid_until:futureEnd})).status,200);
+ const futureEmp=await handle('login',{app_id:'BOOTIK',installation_id:randomUUID(),platform:'test',identifier:empEvent.identifier,password:'employee-new-password'},null,'future-emp');
+ assert.equal(futureEmp.status,200);assert.deepEqual(futureEmp.body.sites.map(x=>x.id),[centralSite]);
+ assert.ok(futureEmp.body.offline_until<=Date.parse(futureStart));
+ assert.equal((await handle('operation',{app_id:'BOOTIK',site_id:expansionSite,action:'activities',payload:{}},futureEmp.body.access_token)).status,403);
+ assert.equal((await ownerAtNew('admin-action',{...period,request_id:randomUUID(),valid_until:new Date(Date.now()-1000).toISOString()})).status,200);
  const ownerReset={app_id:'BOOTIK',kind:'promoter-recovery',event_id:randomUUID(),central_actor_id:centralActor,organization_id:centralOrg,central_user_id:centralMember,site_id:centralSite,note:'Identité promoteur vérifiée par administration'};
  const ownerRecovered=await handle('family-provision',ownerReset,provisionToken);assert.equal(ownerRecovered.status,200);assert.ok(ownerRecovered.body.temporary_password);assert.equal((await handle('family-provision',ownerReset,provisionToken)).body.temporary_password,undefined);assert.equal((await centralCall('security-state',{})).status,401);
  const ownerTemp=await handle('login',{app_id:'BOOTIK',installation_id:randomUUID(),platform:'test',identifier:orgEvent.identifier,password:ownerRecovered.body.temporary_password},null,'owner-reset');assert.equal(ownerTemp.status,200);assert.equal(ownerTemp.body.require_password_change,true);assert.equal(ownerTemp.body.sites.length,2);
