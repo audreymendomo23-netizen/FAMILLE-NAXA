@@ -1,4 +1,6 @@
 package cm.naxa.zipple
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -99,6 +101,12 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
         else->tr("Mon espace professionnel","My workspace")
     }
     // Presentation only: existing permission checks and endpoints remain authoritative.
+    val preferences=remember(session.member,site,session.token){ZippleOwnPreferencesState()}
+    LaunchedEffect(session.member,site,session.token,online){
+        preferences.photo=null;preferences.ready=false;preferences.failed=false
+        if(online){preferences.busy=true;try{preferences.photo=zippleOwnPreferences(api,session,site,"get");preferences.ready=true}
+        catch(c:CancellationException){throw c}catch(_:Exception){preferences.failed=true}finally{preferences.busy=false}}
+    }
     var showMore by remember(session.member,site){mutableStateOf(false)}
     data class Destination(val id:String,val label:String,val action:()->Unit)
     val destinations=mutableListOf<Destination>()
@@ -136,7 +144,7 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
     Card(colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.primaryContainer),modifier=Modifier.fillMaxWidth()){
         Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
             Text(if(isSnack)"Snack-Bar" else if(knownMode)"Restaurant-Bar" else "ZIPPLE",style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onPrimaryContainer)
-            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){Text(title,style=MaterialTheme.typography.headlineSmall,color=MaterialTheme.colorScheme.onPrimaryContainer,modifier=Modifier.weight(1f));TextButton(onClick={navigate("profile")}){Text(tr("Mon profil","My profile"))}}
+            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){Text(title,style=MaterialTheme.typography.headlineSmall,color=MaterialTheme.colorScheme.onPrimaryContainer,modifier=Modifier.weight(1f));TextButton(onClick={navigate("profile")}){val photo=remember(preferences.photo){runCatching{zippleProfileImage(preferences.photo)}.getOrNull()};DisposableEffect(photo){onDispose{photo?.recycle()}};if(photo!=null)androidx.compose.foundation.Image(photo.asImageBitmap(),null,Modifier.size(32.dp).clip(androidx.compose.foundation.shape.CircleShape),contentScale=androidx.compose.ui.layout.ContentScale.Crop);Text(tr("Mon profil","My profile"))}}
             Text(if(online)tr("Connecté","Connected")else tr("Hors connexion","Offline"),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onPrimaryContainer)
         }
     }
@@ -161,6 +169,7 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
         "missions"->{if(knownMode&&!isSnack)key(session.member,site,tab){ZippleMissionWorkspace(api,session,site,en)}}
         "loyalty","delivery","connections"->{if(canManage)key(session.member,site,tab){ZippleCommerceWorkspace(api,session,site,en,tab)}}
         "profile"->{key(session.member,site,tab){
+            ZippleProfilePhoto(api,session,site,en,preferences,online)
             ZipplePortalWorkspace(api,session,site,en,tab,onLanguage){next->if(next in allowedIds)navigate(next)}
             Text(tr("Préférences et assistance","Preferences and help"),style=MaterialTheme.typography.titleMedium)
             val context=androidx.compose.ui.platform.LocalContext.current
