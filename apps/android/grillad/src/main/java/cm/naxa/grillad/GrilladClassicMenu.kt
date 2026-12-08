@@ -74,7 +74,7 @@ private fun writeClassicMenu(context:Context,uri:Uri,doc:MenuDocument){
    if(y>700)next();line(family,40f,y,15f,true,doc.accent);y+=24
    group.forEach{item->
     val ref=if(doc.photos)grilladReference(item.name)else null
-    val rowHeight=if(ref!=null)94f else 58f
+    val rowHeight=94f
     if(y+rowHeight>785)next()
     var left=40f
     if(ref!=null){val bm=BitmapFactory.decodeResource(context.resources,ref.res)
@@ -82,11 +82,12 @@ private fun writeClassicMenu(context:Context,uri:Uri,doc:MenuDocument){
      line(ref.credit.take(65),40f,y+78,7f);left=155f
     }
     item.name.chunked(40).take(4).forEachIndexed{i,s->line(s,left,y+14+i*13,11f,true)}
-    line(item.price.toString()+" FCFA",left,y+if(ref!=null)68 else 44,12f,true)
+    line(item.price.toString()+" FCFA",left,y+68f,12f,true)
     line(if(item.available)"Disponible"else"Indisponible",440f,y+14,10f)
     y+=rowHeight;paint.color=0xFFE0DDDA.toInt();page!!.canvas.drawRect(40f,y-4,555f,y-3,paint)
    }
   }}
+  if(doc.photos){val credits=doc.items.mapNotNull{grilladReference(it.name)}.distinctBy{it.res};if(credits.isNotEmpty()){if(y+45>785)next();line("Crédits photographiques — références illustratives",40f,y,12f,true);y+=22f;credits.forEach{ref->listOf(ref.credit,ref.source,ref.licenseUrl,"Redimensionnement / WebP").flatMap{it.chunked(100)}.forEach{s->if(y>780)next();line(s,40f,y,8f);y+=12f};y+=8f}}}
   if(y+55>790)next()
   line("Prix et disponibilités à la date d’export ; confirmation du vendeur requise.",40f,y+16,10f)
   line(java.time.ZonedDateTime.now(java.time.ZoneId.of("Africa/Douala")).toLocalDateTime().toString(),40f,y+32,10f)

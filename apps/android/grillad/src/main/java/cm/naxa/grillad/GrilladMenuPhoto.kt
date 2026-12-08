@@ -9,16 +9,16 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 
-internal data class GrilladReference(val res:Int,val credit:String)
+internal data class GrilladReference(val res:Int,val credit:String,val source:String,val licenseUrl:String)
 private val grilladReferencePhotos=mapOf(
- "Poisson braisé" to GrilladReference(R.drawable.grillad_menu_fish,"GuillaumeG · CC-BY-SA-3.0"),
- "Soya" to GrilladReference(R.drawable.grillad_menu_soya,"Black Lyn · CC-BY-SA-4.0"),
- "Brochettes de bœuf" to GrilladReference(R.drawable.grillad_menu_soya,"Black Lyn · CC-BY-SA-4.0"),
- "Poulet braisé" to GrilladReference(R.drawable.grillad_menu_chicken,"Vickyndende · CC-BY-SA-4.0"),
- "Porc braisé" to GrilladReference(R.drawable.grillad_menu_grilled_pork,"Eximiousincorp · CC-BY-SA-4.0"),
- "Brochettes de poulet" to GrilladReference(R.drawable.grillad_menu_chicken_skewers,"Benoît Prieur · CC0-1.0"),
- "Travers de porc" to GrilladReference(R.drawable.grillad_menu_pork_ribs,"Gunawan Kartapranata · CC-BY-SA-3.0"),
- "Omelette" to GrilladReference(R.drawable.grillad_menu_omelette,"Gaurav Dhwaj Khadka · CC-BY-SA-4.0")
+ "Poisson braisé" to GrilladReference(R.drawable.grillad_menu_fish,"GuillaumeG · CC-BY-SA-3.0","https://commons.wikimedia.org/wiki/File:Poisson_plantain_miondo.JPG","https://creativecommons.org/licenses/by-sa/3.0/"),
+ "Soya" to GrilladReference(R.drawable.grillad_menu_soya,"Black Lyn · CC-BY-SA-4.0","https://commons.wikimedia.org/wiki/File:Flame-kissed_soya_skewers%2C_golden_dodo.jpg","https://creativecommons.org/licenses/by-sa/4.0/"),
+ "Brochettes de bœuf" to GrilladReference(R.drawable.grillad_menu_soya,"Black Lyn · CC-BY-SA-4.0","https://commons.wikimedia.org/wiki/File:Flame-kissed_soya_skewers%2C_golden_dodo.jpg","https://creativecommons.org/licenses/by-sa/4.0/"),
+ "Poulet braisé" to GrilladReference(R.drawable.grillad_menu_chicken,"Vickyndende · CC-BY-SA-4.0","https://commons.wikimedia.org/wiki/File:Poulet_brais%C3%A9%2C_frites_et_bi%C3%A8res..JPG","https://creativecommons.org/licenses/by-sa/4.0/"),
+ "Porc braisé" to GrilladReference(R.drawable.grillad_menu_grilled_pork,"Eximiousincorp · CC-BY-SA-4.0","https://commons.wikimedia.org/wiki/File:Grilled_Pork.jpg","https://creativecommons.org/licenses/by-sa/4.0/"),
+ "Brochettes de poulet" to GrilladReference(R.drawable.grillad_menu_chicken_skewers,"Benoît Prieur · CC0-1.0","https://commons.wikimedia.org/wiki/File:Brochettes_de_poulet_marin%C3%A9_en_fin_de_cuisson_au_barbecue_%28avril_2020%29.jpg","https://creativecommons.org/publicdomain/zero/1.0/"),
+ "Travers de porc" to GrilladReference(R.drawable.grillad_menu_pork_ribs,"Gunawan Kartapranata · CC-BY-SA-3.0","https://commons.wikimedia.org/wiki/File:Balinese_Roasted_Pork_Ribs_-_Iga_Babi_Panggang_Bali.JPG","https://creativecommons.org/licenses/by-sa/3.0/"),
+ "Omelette" to GrilladReference(R.drawable.grillad_menu_omelette,"Gaurav Dhwaj Khadka · CC-BY-SA-4.0","https://commons.wikimedia.org/wiki/File:Omelette_1.jpg","https://creativecommons.org/licenses/by-sa/4.0/")
 )
 internal fun grilladReference(name:String)=grilladReferencePhotos.entries.firstOrNull{grilladSearchKey(it.key)==grilladSearchKey(name)}?.value
 @Composable internal fun GrilladMenuPhoto(name:String,tr:(String)->String){
