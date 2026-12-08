@@ -174,3 +174,17 @@ test("collaborative settlement requires exact order ids and remains off by defau
  assert.equal((await on(request("collaboration_collect",{...body,member_id:site}))).status,400);
  assert.equal(calls.length,2);
 });
+
+test("guest collaborative bill is gated and only accepts the authenticated guest scope",async()=>{
+ const calls=[];const rpc=async(name,args)=>{calls.push({name,args});return {enabled:false}};
+ const guest=(body={},authorization="Guest "+raw)=>new Request(origin+"/zipple-business/guest_collaboration_bill",{method:"POST",headers:{origin,"content-type":"application/json",authorization},body:JSON.stringify({app_id:"ZIPPLE",...body})});
+ const off=createBusinessGateway({rpc,origins:[origin],allowGuestOpen:true});
+ assert.equal((await off(guest())).status,403);
+ const on=createBusinessGateway({rpc,origins:[origin],allowGuestOpen:true,allowCollaborationCandidate:true});
+ assert.equal((await on(guest())).status,200);
+ assert.deepEqual(calls,[{name:"zp_collaboration_guest_bill",args:{p_guest_hash:digest}}]);
+ assert.equal((await on(guest({table_session_id:site}))).status,400);
+ assert.equal((await on(guest({guest_id:site}))).status,400);
+ assert.equal((await on(guest({},"Bearer "+raw))).status,401);
+ assert.equal(calls.length,1);
+});
