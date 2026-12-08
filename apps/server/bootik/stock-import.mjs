@@ -14,7 +14,7 @@ export const profileColumns={
  importateur_marques:['marque','origine','reference_import','conditionnement'],agro_intrants:['origine','famille','condition_conservation','fiche_technique']
 };
 const common=['nom','sku','unite','prix_fcfa','code_barres','lot','peremption','emplacement','minimum','cible','quantite_initiale'];
-export function template(profile){const cols=profileColumns[profile];if(!cols)throw Error('UNKNOWN_PROFILE');return '\uFEFF'+[...common,...cols].join(';')+'\r\n'}
+export function template(profile){const cols=Object.hasOwn(profileColumns,profile)?profileColumns[profile]:null;if(!cols)throw Error('UNKNOWN_PROFILE');return '\uFEFF'+[...common,...cols].join(';')+'\r\n'}
 export function parseCsv(source,maxLength=10000){
  if(typeof source!=='string'||source.length>maxLength||source.includes('\u0000'))throw Error('INVALID_CSV');
  const s=source.replace(/^\uFEFF/,'');let row=[],rows=[],field='',quoted=false,closed=false;
@@ -30,7 +30,8 @@ export function parseCsv(source,maxLength=10000){
 const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'_');
 const decimal=(s,integer=false)=>{const v=String(s??'').trim();if(!v)return 0;if(!/^[0-9]+(?:[.,][0-9]{1,6})?$/.test(v))throw Error('NOMBRE_INVALIDE');const n=Number(v.replace(',','.'));if(!Number.isFinite(n)||n<0||n>1000000000||(integer&&!Number.isSafeInteger(n)))throw Error('NOMBRE_INVALIDE');return n};
 export function previewCsv(profile,source,normalizeMaster){
- const rows=parseCsv(source),fields=[...common,...(profileColumns[profile]??[])];if(!profileColumns[profile]||rows.length<2||rows.length>31)throw Error('CSV_1_A_30_LIGNES');
+ if(!Object.hasOwn(profileColumns,profile))throw Error('CSV_1_A_30_LIGNES');
+ const rows=parseCsv(source),fields=[...common,...profileColumns[profile]];if(rows.length<2||rows.length>31)throw Error('CSV_1_A_30_LIGNES');
  const header=rows.shift().map(norm);if(new Set(header).size!==header.length||header.some(x=>!fields.includes(x))||!['nom','sku','unite','prix_fcfa'].every(x=>header.includes(x)))throw Error('ENTETES_INVALIDES');
  const seenSku=new Set(),seenBar=new Set();
  return rows.map((row,i)=>{try{
