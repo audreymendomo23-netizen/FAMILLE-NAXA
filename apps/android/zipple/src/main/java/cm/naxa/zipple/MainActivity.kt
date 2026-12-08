@@ -141,7 +141,13 @@ class MainActivity:FragmentActivity(){
  }
  if(!splash&&unlocked&&session?.permits(site)==true){
   FloatingActionButton(onClick={supportOpen=true},modifier=Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(16.dp)){Text(tr("Aide","Help"),style=MaterialTheme.typography.labelLarge,modifier=Modifier.padding(horizontal=6.dp))}
-  if(supportOpen)AlertDialog(onDismissRequest={supportOpen=false},title={Text(tr("Assistance NAXA","NAXA support"))},text={Text(tr("Consultez la FAQ, créez une demande et suivez son transfert au support central. La conversation instantanée n’est pas encore confirmée.","Read the FAQ, create a request and track forwarding to central support. Instant chat is not yet confirmed."))},confirmButton={TextButton(onClick={supportOpen=false;supportRequest++}){Text(tr("Ouvrir mes demandes","Open my requests"))}},dismissButton={TextButton(onClick={supportOpen=false}){Text(tr("Fermer","Close"))}})
+  val supportSession=session
+  val supportEndpoint=ZippleBusinessPolicy.endpoint(BuildConfig.ZIPPLE_BUSINESS_API_URL,BuildConfig.DEBUG)
+  if(supportSession!=null&&supportEndpoint!=null)key(supportSession.member,site,supportSession.token){
+   val supportApi=remember(supportEndpoint){ZippleBusiness(supportEndpoint,BuildConfig.DEBUG)}
+   ZippleCentralSupportDialog(supportApi,supportSession,site,en,online,supportOpen,{supportOpen=false},{supportOpen=false;supportRequest++})
+  }else if(supportOpen)AlertDialog(onDismissRequest={supportOpen=false},title={Text(tr("Assistance NAXA","NAXA support"))},text={Text(tr("Service indisponible.","Service unavailable."))},confirmButton={TextButton(onClick={supportOpen=false}){Text(tr("Fermer","Close"))}})
+
  }
  if(lampMotion.busy)Canvas(Modifier.matchParentSize()){
   val alpha=lampMotion.veil.value.coerceIn(0f,1f)
