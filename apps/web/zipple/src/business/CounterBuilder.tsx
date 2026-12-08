@@ -8,9 +8,9 @@ export function counterQuantity(current:number,step:number,available:boolean,loc
  return Math.max(0,Math.min(1000,n+step))
 }
 export function CounterBuilder({universe,items,cart,priceFor,locked,en,onStep,onConfigure,venueMediaIds=[]}:{universe:string;items:Item[];cart:Record<string,number>;priceFor:(i:Item)=>number;locked:boolean;en:boolean;onStep:(id:string,step:number)=>void;onConfigure:(id:string)=>void;venueMediaIds?:string[]}){
- if(!["grill","snack","bar"].includes(universe)||!items.length)return null;
+ if(!["grill","snack","bar","salad"].includes(universe)||!items.length)return null;
  const t=(fr:string,eng:string)=>en?eng:fr;
- const title=universe==="grill"?t("Votre sélection de grillades","Your grill selection"):universe==="snack"?t("Votre sélection snack","Your snack selection"):t("Votre sélection de boissons","Your drink selection");
+ const title=universe==="salad"?t("Votre sélection de salades","Your salad selection"):universe==="grill"?t("Votre sélection de grillades","Your grill selection"):universe==="snack"?t("Votre sélection snack","Your snack selection"):t("Votre sélection de boissons","Your drink selection");
  return <section className="zp-counter-builder" data-counter={universe} aria-label={title}>
   <header><h3>{title}</h3><span>{items.length} {t("références","items")}</span></header>
   <p>{t("Sélectionnez les articles et quantités. Les options du restaurateur restent à compléter sur la carte.","Select items and quantities. Complete the venue’s options on the menu.")}</p>
