@@ -8,10 +8,10 @@ test('administrator creates new GrillaD identity only after reservation, returns
 test('denies weak authentication, other role, other solution, missing consent and existing identity reservation',async()=>{for(const [opts,b,aal] of [[{},body,'aal1'],[{role:'commercial'},body,'aal2'],[{}, {...body,app:'bootik'},'aal2'],[{}, {...body,customer_consent:false},'aal2'],[{denyReserve:true},body,'aal2']]){const {calls,invoke}=setup(opts);assert.equal((await invoke(b,aal)).status,403);assert.ok(!calls.some(p=>p.endsWith('/admin/users')))}});
 test('native provisioning failure is not success and is not retried',async()=>{const {calls,invoke}=setup({denyFinish:true});assert.equal((await invoke()).status,403);assert.equal(calls.filter(p=>p.endsWith('/admin/users')).length,1)});
 
-function nativeFixture({enabledApps=['naxa-services','bootik','zipple','grillad'],aal='aal2',passwordPolicy=null,role='administrator',failFinish=false,denyAfterCreate=false}={}){
+function nativeFixture({enabledApps=['naxa-services','bootik','zipple','grillad'],aal='aal2',passwordPolicy=null,role='administrator',failFinish=false,denyAfterCreate=false,identityV2Adapters={}}={}){
  const calls=[];
  const h=createClientProvisionHandler({
-  url:'https://fixture.invalid',anon:'public-fixture',service:'private-fixture',enabledApps,grilladAlias:true,
+  url:'https://fixture.invalid',anon:'public-fixture',service:'private-fixture',enabledApps,grilladAlias:true,identityV2Adapters,
   bootikConfig:{origin:'https://bootik-fixture.invalid',token:'bootik-private-test-token-with-32-chars'},
   fetcher:async(url,init)=>{
    const {pathname,hostname}=new URL(url);
@@ -159,4 +159,24 @@ test('BOOTIK transport accepts only the exact family Edge prefix and keeps nativ
   let calls=0;const invoke=createBootikOrganizationProvisioner({origin,token,fetcher:async(url,init)=>{calls++;assert.equal(url.href,'https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/bootik-gateway/family-provision');assert.equal(init.headers.Authorization,'Bearer '+token);assert.equal(init.redirect,'error');return Response.json({app_id:'BOOTIK',state:'provisioned',fresh:true,organization_id:target,site_id:session,member_id:target,identifier:input.identifier,temporary_password:'a'.repeat(24)})}});assert.equal((await invoke(input)).require_password_change,true);assert.equal(calls,1);
  }
  for(const origin of ['https://other.supabase.co/functions/v1/bootik-gateway','https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/grillad','https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/bootik-gateway?x=1'])assert.throws(()=>createBootikOrganizationProvisioner({origin,token}),/NOT_CONFIGURED/);
+});
+
+test('V2 native provision seam binds app-specific adapter only after success; never returns internal credential',async()=>{
+ for(const [app,prefix] of [['bootik','BK'],['zipple','ZP'],['naxa-services','NS'],['grillad','GR']]){
+  const {password,...grilladBody}=body;
+  const input={...(app==='grillad'?{...grilladBody,action:'create'}:requestFor(app)),identity_version:2,family_name:'Fixture'};
+  let fixture;
+  fixture=nativeFixture({identityV2Adapters:{[app]:{issue:async(actor,request)=>{
+   assert.deepEqual(actor,{id,session});assert.equal(request.requestId,event);assert.equal(request.familyName,'Fixture');assert.equal(request.native.userId,target);assert.ok(!('temporary_password' in request.native));assert.ok(fixture.calls.at(-1).pathname.endsWith('_finish'));
+   return {ok:true,identifier:prefix+'-FIXTURE',code:'012345',expiresIn:600};
+  }}}});
+  const response=await fixture.invoke(input);
+  assert.equal(response.status,200);const out=await response.json();assert.equal(out.identity_version,2);assert.equal(out.login_id,prefix+'-FIXTURE');assert.equal(out.activation_code,'012345');assert.ok(!('temporary_password' in out));
+  const disabled=nativeFixture();assert.equal((await disabled.invoke(input)).status,403);assert.ok(!disabled.calls.some(x=>x.pathname.endsWith('/admin/users')));
+ }
+});
+test('uncertain V2 issuance never returns native password',async()=>{
+ const f=nativeFixture({identityV2Adapters:{zipple:{issue:async()=>{throw Error('uncertain')}}}});
+ const response=await f.invoke({...requestFor('zipple'),identity_version:2,family_name:'Fixture'});
+ assert.equal(response.status,403);assert.ok(!('temporary_password' in await response.json()));
 });
