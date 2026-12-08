@@ -41,6 +41,17 @@ jobs:
           node docs/bootik-n0/build-production-candidate.mjs > "$RUNNER_TEMP/bootik-release-candidate.sql"
           psql -h localhost -U postgres -d bootik_release_candidate -v ON_ERROR_STOP=1 -f "$RUNNER_TEMP/bootik-release-candidate.sql"
           psql -h localhost -U postgres -d bootik_release_candidate -v ON_ERROR_STOP=1 -f docs/bootik-n0/isolation.sql -f docs/bootik-n0/operations.sql
+          # F03/P1: the same read-only catalog checks must pass on the assembled candidate.
+          psql -h localhost -U postgres -d bootik_release_candidate -v ON_ERROR_STOP=1 -Atq -F '|' -f docs/bootik-n0/hosted-preflight.sql > "$RUNNER_TEMP/bootik-candidate-preflight.txt"
+          cat "$RUNNER_TEMP/bootik-candidate-preflight.txt"
+          awk -F '|' 'NF != 2 || $2 != "t" || seen[$1]++ {bad=1} END {exit (bad || NR != 13)}' "$RUNNER_TEMP/bootik-candidate-preflight.txt"
+          # Negative control on the disposable database: missing grant must be visible.
+          psql -h localhost -U postgres -d bootik_release_candidate -v ON_ERROR_STOP=1 -c 'revoke execute on function bootik.bk_consignment_return(uuid,uuid,uuid,uuid,uuid,jsonb) from bootik_runtime;'
+          psql -h localhost -U postgres -d bootik_release_candidate -v ON_ERROR_STOP=1 -Atq -F '|' -f docs/bootik-n0/hosted-preflight.sql > "$RUNNER_TEMP/bootik-candidate-negative.txt"
+          grep -Fxq 'network_execute_scope|f' "$RUNNER_TEMP/bootik-candidate-negative.txt"
+          psql -h localhost -U postgres -d bootik_release_candidate -v ON_ERROR_STOP=1 -c 'grant execute on function bootik.bk_consignment_return(uuid,uuid,uuid,uuid,uuid,jsonb) to bootik_runtime;'
+          psql -h localhost -U postgres -d bootik_release_candidate -v ON_ERROR_STOP=1 -Atq -F '|' -f docs/bootik-n0/hosted-preflight.sql > "$RUNNER_TEMP/bootik-candidate-restored.txt"
+          awk -F '|' 'NF != 2 || $2 != "t" || seen[$1]++ {bad=1} END {exit (bad || NR != 13)}' "$RUNNER_TEMP/bootik-candidate-restored.txt"
           dropdb -h localhost -U postgres bootik_release_candidate
           psql -h localhost -U postgres -v ON_ERROR_STOP=1 -c 'drop role bootik_runtime, bootik_security_runtime, bootik_provision_runtime, bootik_payment_runtime, bootik_refund_runtime;'
       - name: Isolated PostgreSQL draft qualification
