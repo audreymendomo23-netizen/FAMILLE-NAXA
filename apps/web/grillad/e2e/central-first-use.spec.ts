@@ -1,12 +1,17 @@
 import {test,expect} from '@playwright/test';
 test('central first-use form rejects mismatch, sends exact request without authorization, and returns to login',async({page})=>{
- const calls:any[]=[];
+ const calls:any[]=[];const capabilities:any[]=[];
  const endpoint='https://fixture-grillad.supabase.co/functions/v1/grillad';
  await page.route(endpoint,async route=>{
   const req=route.request();
   const cors={'access-control-allow-origin':'*','access-control-allow-headers':'apikey,content-type,authorization','access-control-allow-methods':'POST,OPTIONS'};
   if(req.method()==='OPTIONS'){await route.fulfill({status:204,headers:cors});return;}
-  calls.push({body:req.postDataJSON(),auth:req.headers()['authorization']??null});
+  const body=req.postDataJSON(),auth=req.headers()['authorization']??null;
+  if(body.action==='identity_v2_capability'){
+   capabilities.push({body,auth});
+   await route.fulfill({status:200,headers:cors,json:{result:{enabled:false}}});return;
+  }
+  calls.push({body,auth});
   await route.fulfill({status:200,headers:cors,json:{result:{state:'complete'}}});
  });
  await page.goto('/');
@@ -24,6 +29,7 @@ test('central first-use form rejects mismatch, sends exact request without autho
  await form.getByRole('button',{name:'Enregistrer le nouveau mot de passe'}).click();
  await expect(page.getByRole('status')).toContainText('Les mots de passe ne correspondent pas.');
  expect(calls).toHaveLength(0);
+ await expect.poll(()=>capabilities).toEqual([{body:{action:'identity_v2_capability'},auth:null}]);
  await fill('Naxa2027');
  await form.getByRole('button',{name:'Enregistrer le nouveau mot de passe'}).click();
  await expect(page.locator('form[data-auth-stage="login"]')).toBeVisible();
@@ -38,6 +44,10 @@ test('sign-in with server-confirmed provisional credentials opens setup and keep
   const req=route.request(),cors={'access-control-allow-origin':'*','access-control-allow-headers':'apikey,content-type,authorization','access-control-allow-methods':'POST,OPTIONS'};
   if(req.method()==='OPTIONS'){await route.fulfill({status:204,headers:cors});return}
   const body=req.postDataJSON();
+  if(body.action==='identity_v2_capability'){
+   expect(body).toEqual({action:'identity_v2_capability'});expect(req.headers()['authorization']).toBeUndefined();
+   await route.fulfill({status:200,headers:cors,json:{result:{enabled:false}}});return;
+  }
   if(body.action==='login'){await route.fulfill({status:403,headers:cors,json:{error:'ACCOUNT_SETUP_REQUIRED'}});return}
   await route.fulfill({status:503,headers:cors,json:{error:'SERVICE_UNAVAILABLE'}});
  });
@@ -61,16 +71,22 @@ test('sign-in with server-confirmed provisional credentials opens setup and keep
 });
 
 test('readable alias first-use is gated and preserves legacy behavior',async({page})=>{
- const calls:any[]=[];const endpoint='https://fixture-grillad.supabase.co/functions/v1/grillad';
+ const calls:any[]=[];const capabilities:any[]=[];const endpoint='https://fixture-grillad.supabase.co/functions/v1/grillad';
  const enabled=process.env.VITE_GRILLAD_READABLE_LOGIN==='true';
  await page.route(endpoint,async route=>{
   const req=route.request(),cors={'access-control-allow-origin':'*','access-control-allow-headers':'apikey,content-type,authorization','access-control-allow-methods':'POST,OPTIONS'};
   if(req.method()==='OPTIONS'){await route.fulfill({status:204,headers:cors});return}
-  const body=req.postDataJSON();calls.push(body);
+  const body=req.postDataJSON();
+  if(body.action==='identity_v2_capability'){
+   capabilities.push({body,auth:req.headers()['authorization']??null});
+   await route.fulfill({status:200,headers:cors,json:{result:{enabled:false}}});return;
+  }
+  calls.push(body);
   if(body.action==='login'){await route.fulfill({status:403,headers:cors,json:{error:'ACCOUNT_SETUP_REQUIRED'}});return}
   await route.fulfill({status:200,headers:cors,json:{result:{state:'complete'}}});
  });
  await page.goto('/');await page.getByRole('combobox',{name:'Langue'}).selectOption('fr');
+ await expect.poll(()=>capabilities).toEqual([{body:{action:'identity_v2_capability'},auth:null}]);
  if(enabled){
   const login=page.locator('form[data-auth-stage="login"]');
   await login.locator('[name=phone]').fill('gr-mendomo-2');await login.locator('[name=password]').fill('FixtureTemp-12345!');await login.getByRole('button',{name:'Se connecter',exact:true}).click();
