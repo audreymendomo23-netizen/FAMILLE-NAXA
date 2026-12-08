@@ -48,4 +48,9 @@ class GrilladNavigationTest {
   repeat(100){h=grilladNavigate(h,if(it%2==0)"Ventes" else "Catalogue",p)}
   assertEquals(24,h.size);assertEquals("Accueil",h.first())
  }
+ @Test fun adaptiveNavigationUsesActualWindowAndFontScale(){
+  assertFalse(grilladUsesRail(320f,1f));assertFalse(grilladUsesRail(599f,1f))
+  assertTrue(grilladUsesRail(600f,1f));assertTrue(grilladUsesRail(1024f,1.2f))
+  assertFalse(grilladUsesRail(840f,1.5f))
+ }
 }
