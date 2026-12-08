@@ -50,18 +50,25 @@ class NativeConnectedRecipeTest {
   ui.onNodeWithTag("grillad.auth.photo.compact").assertExists()
   stage("PHOTO_TRANSITION_PASS")
   // B4 first reception gate: verify real activity rotation before authenticating.
+  fun captureAuth(name:String){
+   ui.waitForIdle()
+   val screenshot=checkNotNull(InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot())
+   try{File(context.filesDir,name).outputStream().use{check(screenshot.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it))}}finally{screenshot.recycle()}
+  }
   try{
    ui.activityRule.scenario.onActivity{it.requestedOrientation=android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE}
    ui.waitUntil(20000){context.resources.configuration.orientation==android.content.res.Configuration.ORIENTATION_LANDSCAPE}
    ui.onNodeWithText("Accès professionnel GRILLAD",substring=false).assertExists()
    ui.onNodeWithText("Se connecter",substring=false).performScrollTo().assertIsDisplayed()
    assertTrue(ui.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().size>=2)
+   captureAuth("grillad-auth-landscape.png")
   }finally{
    ui.activityRule.scenario.onActivity{it.requestedOrientation=android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT}
   }
   ui.waitUntil(20000){context.resources.configuration.orientation==android.content.res.Configuration.ORIENTATION_PORTRAIT}
   ui.onNodeWithText("Accès professionnel GRILLAD",substring=false).assertExists()
   ui.onNodeWithText("Se connecter",substring=false).performScrollTo().assertIsDisplayed()
+  captureAuth("grillad-auth-portrait.png")
   stage("AUTH_ROTATION_PASS")
   val seller=accounts.getJSONObject("seller")
   ui.onAllNodes(hasSetTextAction())[0].performTextInput(seller.getString("phone"))
