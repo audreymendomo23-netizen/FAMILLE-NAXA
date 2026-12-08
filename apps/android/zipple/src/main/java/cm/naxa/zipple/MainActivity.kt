@@ -82,7 +82,7 @@ class MainActivity:FragmentActivity(){
  val outerPadding=if(screenWidth<360)8.dp else 18.dp
  val innerPadding=if(screenWidth<360)12.dp else 24.dp
  val navy=Color(0xFF142744);val orange=Color(0xFFC1490A)
- MaterialTheme(colorScheme=if(dark)darkColorScheme(primary=Color(0xFFFFAB72),secondary=orange,background=Color(0xFF0B1629),surface=Color(0xFF172B46))else lightColorScheme(primary=orange,secondary=navy,background=Color(0xFFE4EBF2),surface=Color(0xFFF9FAFC),onPrimary=Color.White)){
+ MaterialTheme(colorScheme=zippleExperienceColors(context,dark)){
  Surface(Modifier.fillMaxSize(),color=MaterialTheme.colorScheme.background){
  Box(Modifier.fillMaxSize().clipToBounds()){
  Box(Modifier.fillMaxSize().drawWithContent{themeContent.record{this@drawWithContent.drawContent()};drawLayer(themeContent)}){
@@ -196,3 +196,10 @@ internal object ZippleStartupTimeline{
  val context=LocalContext.current
  return remember(context){context.resources.getIdentifier("zipple_hero_hd","drawable",context.packageName).takeIf{it!=0}?:R.drawable.zipple_restaurant_bar}
 }
+
+/** Android ALPHA visual mandate: Material You takes precedence, branded fallback for API 26–30. */
+@Composable internal fun zippleExperienceColors(context:android.content.Context,dark:Boolean):ColorScheme =
+ if(android.os.Build.VERSION.SDK_INT>=31){
+  if(dark)dynamicDarkColorScheme(context)else dynamicLightColorScheme(context)
+ }else if(dark)darkColorScheme(primary=Color(0xFFFFAB72),secondary=Color(0xFFC1490A),background=Color(0xFF0B1629),surface=Color(0xFF172B46))
+ else lightColorScheme(primary=Color(0xFFC1490A),secondary=Color(0xFF142744),background=Color(0xFFE4EBF2),surface=Color(0xFFF9FAFC),onPrimary=Color.White)
