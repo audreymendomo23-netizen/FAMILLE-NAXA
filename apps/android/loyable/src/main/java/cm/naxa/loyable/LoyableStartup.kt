@@ -13,7 +13,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
@@ -26,26 +26,21 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
-/** Same opacity-only contract as apps/web/loyable/src/naxa-startup.css. */
+/** Commercial cold-start timeline, using the original transparent PNGs unchanged. */
 internal object LoyableStartupTimeline {
- const val BRAND_MS=800
- const val PRODUCT_MS=850
- const val EXIT_MS=350
- const val TOTAL_MS=BRAND_MS+PRODUCT_MS+EXIT_MS
+ const val BRAND_MS=900
+ const val PRODUCT_START_MS=740
+ const val EXIT_START_MS=1640
+ const val TOTAL_MS=2000
  const val BRAND_ASSET="naxa-sticker-logo.png"
  const val PRODUCT_ASSET="loyable-tenant-wordmark.png"
  private val ease=CubicBezierEasing(.42f,0f,.58f,1f)
- fun logoAlpha(elapsed:Float,duration:Int):Float{
-  val p=(elapsed/duration).coerceIn(0f,1f)
-  return when{
-   p<.35f->ease.transform(p/.35f)
-   p<=.70f->1f
-   else->1f-ease.transform(((p-.70f)/.30f).coerceIn(0f,1f))
-  }
- }
- fun brandAlpha(elapsed:Float)=logoAlpha(elapsed,BRAND_MS)
- fun productAlpha(elapsed:Float)=logoAlpha(elapsed-BRAND_MS,PRODUCT_MS)
- fun overlayAlpha(elapsed:Float)=1f-ease.transform(((elapsed-BRAND_MS-PRODUCT_MS)/EXIT_MS).coerceIn(0f,1f))
+ private fun ramp(elapsed:Float,start:Int,end:Int):Float=ease.transform(((elapsed-start)/(end-start)).coerceIn(0f,1f))
+ fun brandAlpha(elapsed:Float)=ramp(elapsed,0,260)*(1f-ramp(elapsed,640,BRAND_MS))
+ fun productAlpha(elapsed:Float)=ramp(elapsed,PRODUCT_START_MS,1080)
+ fun overlayAlpha(elapsed:Float)=1f-ramp(elapsed,EXIT_START_MS,TOTAL_MS)
+ fun brandScale(elapsed:Float)=.97f+.03f*ramp(elapsed,0,360)
+ fun productScale(elapsed:Float)=.97f+.03f*ramp(elapsed,PRODUCT_START_MS,1200)
 }
 
 private fun startupBitmap(context:Context,path:String):ImageBitmap{
@@ -85,12 +80,12 @@ private fun startupBitmap(context:Context,path:String):ImageBitmap{
    // Missing, non-transparent or undecodable logo: leave the application accessible.
   }finally{finish()}
  }
- BoxWithConstraints(Modifier.fillMaxSize().alpha(LoyableStartupTimeline.overlayAlpha(time.value)).background(if(dark)Color(0xff101827) else Color(0xfff8fafc)).testTag("loyable-startup"),contentAlignment=Alignment.Center){
+ BoxWithConstraints(Modifier.fillMaxSize().graphicsLayer{alpha=LoyableStartupTimeline.overlayAlpha(time.value)}.background(if(dark)Color(0xff101827) else Color(0xfff8fafc)).testTag("loyable-startup"),contentAlignment=Alignment.Center){
   val logoWidth=(maxWidth*.52f).coerceAtMost(260.dp)
   val logoHeight=maxHeight*.23f
   logos?.let{(brand,product)->
-   Image(brand,null,Modifier.width(logoWidth).heightIn(max=logoHeight).alpha(LoyableStartupTimeline.brandAlpha(time.value)).testTag("loyable-startup-naxa"),contentScale=ContentScale.Fit)
-   Image(product,null,Modifier.width(logoWidth).heightIn(max=logoHeight).alpha(LoyableStartupTimeline.productAlpha(time.value)).testTag("loyable-startup-product"),contentScale=ContentScale.Fit)
+   Image(brand,null,Modifier.width(logoWidth).heightIn(max=logoHeight).graphicsLayer{val elapsed=time.value;alpha=LoyableStartupTimeline.brandAlpha(elapsed);scaleX=LoyableStartupTimeline.brandScale(elapsed);scaleY=scaleX}.testTag("loyable-startup-naxa"),contentScale=ContentScale.Fit)
+   Image(product,null,Modifier.width(logoWidth).heightIn(max=logoHeight).graphicsLayer{val elapsed=time.value;alpha=LoyableStartupTimeline.productAlpha(elapsed);scaleX=LoyableStartupTimeline.productScale(elapsed);scaleY=scaleX}.testTag("loyable-startup-product"),contentScale=ContentScale.Fit)
   }
  }
 }
