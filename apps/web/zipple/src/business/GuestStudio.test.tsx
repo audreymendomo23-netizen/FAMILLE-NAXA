@@ -433,3 +433,14 @@ test("ALPHA navigation deduplicates authorized destinations across priority and 
  assert.equal((html.match(/aria-current="page"/g)??[]).length,1);
  assert.doesNotMatch(html,/Mon profil|Autres destinations/);
 });
+
+import {dashboardPresentation} from "./ExperienceShell";
+test("dashboard presentation distinguishes confirmed specialist roles without changing access or priority",()=>{
+ const base=experienceProfile("staff",[],false);const ctx={space:"restaurant",roles:["stock"],siteCount:0};
+ const stock=dashboardPresentation(base,"staff","restaurant",ctx,false);assert.equal(stock.title,"Gestion des stocks");assert.equal(stock.tone,"stock");assert.deepEqual(stock.priority,base.priority);
+ assert.equal(dashboardPresentation(base,"staff","snack_bar",{...ctx,roles:["plonge"]},false).title,base.title);
+ assert.equal(dashboardPresentation(base,"staff","restaurant",null,false).title,base.title);
+ assert.equal(dashboardPresentation(experienceProfile("staff",["cashier"],false),"staff","restaurant",ctx,false).tone,"cash");
+ assert.equal(dashboardPresentation(experienceProfile("promoteur",[],false),"promoteur","restaurant",{...ctx,siteCount:2},false).intro,"Pilotez vos établissements autorisés.");
+ assert.equal(experienceAccess("staff",[],"restaurant",emptyCapabilities,"cash",false,false),false);
+});
