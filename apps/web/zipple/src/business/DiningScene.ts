@@ -18,6 +18,15 @@ export function localReferenceTexture(path:string){return /^\/assets\/dining-ref
 export const SCENE_GPU_GEOMETRY_BUDGET=16*1024*1024;
 export const SCENE_GPU_TEXTURE_EDGE=768;
 export function sceneRasterSize(width:number):[number,number]{const w=Math.min(720,Math.max(240,Number.isFinite(width)&&width>0?Math.round(width):480));return [w,Math.round(w*.66)]}
+// Neutral, mode-specific studio palettes: color the environment, not the food photograph.
+export function scenePalette(mode:string):{background:C;table:C}{
+ if(mode==="salad")return {background:[.105,.16,.12],table:[.30,.33,.23]};
+ if(mode==="chef")return {background:[.10,.13,.18],table:[.28,.22,.17]};
+ if(mode==="grill")return {background:[.12,.10,.09],table:[.26,.19,.14]};
+ if(mode==="snack")return {background:[.14,.12,.10],table:[.35,.24,.15]};
+ if(mode==="cold"||mode==="juice")return {background:[.085,.14,.20],table:[.22,.28,.33]};
+ return {background:[.10,.11,.16],table:[.24,.17,.12]}
+}
 export function createDiningScene(canvas:HTMLCanvasElement,mode:string,cards:SceneCard[],onLost:()=>void,onScans?:(assets:string[])=>void){
  const gl=canvas.getContext("webgl",{alpha:false,antialias:true,depth:true,preserveDrawingBuffer:false,powerPreference:"low-power"});
  if(!gl)throw Error("WEBGL_UNAVAILABLE");
@@ -60,8 +69,10 @@ export function createDiningScene(canvas:HTMLCanvasElement,mode:string,cards:Sce
  function disc(radius:number,y:number,col:C){const data:number[]=[];for(let i=0;i<48;i++){const a=i*Math.PI/24,b=(i+1)*Math.PI/24;data.push(0,y,0,0,0,Math.cos(a)*radius,y,Math.sin(a)*radius,0,0,Math.cos(b)*radius,y,Math.sin(b)*radius,0,0)}draw(data,col)}
  const slots=sceneSlots(cards.length,mode);
  const models=cards.slice(0,6).map((c,i)=>{const k=c.model??illustrativeModel(c.name);const [x,y,z]=slots[i];return k?makeModel(k,x,mode==="salad"?.20:mode==="chef"?.10:mode==="grill"?.26:y-.20,z):[]});
+ const palette=scenePalette(mode);
  recording=true;
-  box(0,-.19,0,4.1,.25,2.9,[.24,.17,.12]);
+  box(0,-.19,0,4.1,.25,2.9,palette.table);
+  if(mode==="chef"||mode==="salad"){const radius=mode==="chef"?1.71:1.48;disc(radius,-.060,palette.table.map(v=>v*.76) as C);disc(radius*.95,-.055,palette.table.map(v=>v*.53) as C)}
   if(mode==="salad"){disc(1.25,.16,[.88,.89,.82]);const data:number[]=[];const profile:[[number,number],[number,number],[number,number],[number,number],[number,number],[number,number]]=[[.73,.04],[1.10,.12],[1.40,.40],[1.42,.47],[1.32,.46],[1.02,.18]];for(let j=0;j<profile.length-1;j++){const [r0,y0]=profile[j],[r1,y1]=profile[j+1];for(let i=0;i<48;i++){const a=i*Math.PI/24,b=(i+1)*Math.PI/24;const p=(r:number,h:number,t:number):V=>[r*Math.cos(t),h,r*Math.sin(t)];data.push(...p(r0,y0,a),0,0,...p(r0,y0,b),1,0,...p(r1,y1,b),1,1,...p(r0,y0,a),0,0,...p(r1,y1,b),1,1,...p(r1,y1,a),0,1)}}draw(data,[.86,.89,.81],undefined,.36,.015)}
   else if(mode==="chef"){disc(1.65,.02,[.56,.57,.58]);disc(1.58,.06,[.94,.91,.85]);disc(1.23,.08,[.77,.76,.70])}
   else if(mode==="grill"){box(0,.08,0,3.4,.24,2.2,[.18,.18,.19]);for(let i=0;i<13;i++)box(-1.5+i*.25,.23,0,.09,.07,2,[.53,.51,.48])}
@@ -70,7 +81,7 @@ export function createDiningScene(canvas:HTMLCanvasElement,mode:string,cards:Sce
  recording=false;
  function render(){
   if(disposed||gl.isContextLost())return;const start=performance.now();drawCalls=0;const before=uploads;const [w,h]=sceneRasterSize(canvas.clientWidth);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
-  gl.viewport(0,0,w,h);gl.clearColor(.075,.11,.16,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform1f(uAngle,angle*Math.PI/180);gl.uniform1f(uZoom,zoom);gl.uniform1f(uAspect,w/h);gl.uniform1f(uLift,0);
+  gl.viewport(0,0,w,h);gl.clearColor(...palette.background,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform1f(uAngle,angle*Math.PI/180);gl.uniform1f(uZoom,zoom);gl.uniform1f(uAspect,w/h);gl.uniform1f(uLift,0);
   for(const m of stage)draw(m.vertices,m.color,undefined,m.gloss,m.grain);
   gl.uniform1f(uLift,lift);slots.forEach(([x,y,z],i)=>{const c=cards[i];const scan=scans.get(c.id);if(scan){draw(scan.vertices,[1,1,1],scan.texture,.18,0,true);return}const photo=photos.get(c.id),tex=photo?.texture;if(models[i]?.length&&!(tex&&(c.cutout||c.photo||c.referencePath))){for(const mesh of models[i])draw(mesh.v,mesh.color,undefined,mesh.gloss,mesh.grain);return}if(!tex||!photo)return;if(c.cutout&&(mode==="chef"||mode==="grill"||mode==="salad")){const h=mode==="salad"?.25:mode==="chef"?.12:.32,[w,d]=fitScenePhoto(photo.width,photo.height,1.02,.80);quad([x-w/2,h,z+d/2],[x+w/2,h,z+d/2],[x+w/2,h,z-d/2],[x-w/2,h,z-d/2],[1,1,1],tex)}else{const [w,h]=fitScenePhoto(photo.width,photo.height,1.02,.61);if(!c.cutout)box(x,y-.08,z,1,.08,.66,[.28,.29,.29]);quad([x-w/2,y,z],[x+w/2,y,z],[x+w/2,y+h,z],[x-w/2,y+h,z],[1,1,1],tex)}})
   canvas.dataset.gpuGeometryBytes=String(cachedBytes);canvas.dataset.gpuUploads=String(uploads-before);canvas.dataset.drawCalls=String(drawCalls);canvas.dataset.frameCount=String(++frameCount);canvas.dataset.cpuRenderMs=String(Math.round((performance.now()-start)*100)/100);
