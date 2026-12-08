@@ -203,3 +203,15 @@ test("recovery and committed history require candidate opt-in and exact professi
  assert.equal((await on(request("collaboration_collection_history",{member_id:site}))).status,400);
  assert.equal(calls.length,2);
 });
+
+test("experience context is candidate-gated, token and site scoped, not a role grant",async()=>{
+ const calls=[];const rpc=async(name,args)=>{calls.push({name,args});return {space:"restaurant",role:"staff",operation_roles:[]}};
+ const off=createBusinessGateway({rpc,origins:[origin]});
+ assert.equal((await off(request("experience_context"))).status,403);
+ const on=createBusinessGateway({rpc,origins:[origin],allowExperienceCandidate:true});
+ assert.equal((await on(request("experience_context"))).status,200);
+ assert.deepEqual(calls,[{name:"zp_experience_context",args:{p_access:digest,p_site:site}}]);
+ assert.equal((await on(request("experience_context",{role:"promoteur"}))).status,400);
+ assert.equal((await on(request("experience_context",{},"Guest "+raw))).status,401);
+ assert.equal(calls.length,1);
+});
