@@ -95,4 +95,105 @@ begin
 end $f$;
 revoke all on function public.zp_specialist_grant(text,uuid,uuid,text,boolean),public.zp_specialist_workspace(text,uuid) from public,anon,authenticated;
 grant execute on function public.zp_specialist_grant(text,uuid,uuid,text,boolean),public.zp_specialist_workspace(text,uuid) to service_role;
+-- Specialist operations: use the existing lot/count/gain engines and work item journal.
+create table public.zp_specialist_counts(
+ id uuid primary key default gen_random_uuid(),org_id uuid not null,site_id uuid not null,member_id uuid not null,request_id uuid not null,
+ lot_id uuid not null,expected_milli bigint not null check(expected_milli between 0 and 1000000000),counted_milli bigint not null check(counted_milli between 0 and 1000000000),
+ reason text not null check(length(reason) between 5 and 500),state text not null default 'pending' check(state in ('pending','applied','gain_review','rejected')),
+ decided_by uuid,decided_at timestamptz,evidence text,result_id uuid,created_at timestamptz not null default now(),
+ unique(member_id,request_id),foreign key(lot_id,org_id,site_id) references public.zp_ingredient_lots(id,org_id,site_id),
+ foreign key(member_id,org_id) references public.zp_members(id,org_id),foreign key(decided_by,org_id) references public.zp_members(id,org_id)
+);
+alter table public.zp_specialist_counts enable row level security;
+revoke all on public.zp_specialist_counts from public,anon,authenticated;
+grant select,insert,update on public.zp_specialist_counts to service_role;
+create function public.zp_specialist_actor(p_access text,p_site uuid,p_role text) returns public.zp_members
+language plpgsql stable security invoker set search_path=pg_catalog,public as $f$
+declare m public.zp_members;
+begin
+ m:=public.zp_business_actor(p_access,p_site);
+ if m.role_code<>'staff' or public.zp_operational_plan(m.org_id) is distinct from 'PREMIUM' or not exists(
+ select 1 from public.zp_specialist_grants g join public.zp_site_modes sm on sm.site_id=g.site_id and sm.org_id=g.org_id where g.member_id=m.id and g.org_id=m.org_id and g.site_id=p_site and g.role=p_role and (g.role<>'plonge' or sm.space='restaurant')) then raise exception 'DENIED';end if;
+ return m;
+end $f$;
+create function public.zp_specialist_count_snapshot(p_access text,p_site uuid) returns jsonb
+language plpgsql stable security invoker set search_path=pg_catalog,public as $f$
+declare m public.zp_members;manage boolean;lots jsonb:='[]';observations jsonb:='[]';
+begin
+ m:=public.zp_business_actor(p_access,p_site);manage:=m.role_code in ('promoteur','manager');
+ if not manage then
+ m:=public.zp_specialist_actor(p_access,p_site,'stock');
+ select coalesce(jsonb_agg(to_jsonb(x) order by x.name,x.lot_label,x.id),'[]') into lots from (
+ select l.id,l.ingredient_id,i.name,i.unit,l.lot_label,l.remaining_milli,l.expires_on,l.usable_until
+ from public.zp_ingredient_lots l join public.zp_ingredients i on i.id=l.ingredient_id and i.org_id=l.org_id and i.site_id=l.site_id
+ where l.org_id=m.org_id and l.site_id=p_site order by i.name,l.lot_label,l.id limit 200)x;
+ end if;
+ select coalesce(jsonb_agg(to_jsonb(x) order by x.created_at desc,x.id),'[]') into observations from (
+ select c.id,l.lot_label,i.name,i.unit,c.expected_milli,c.counted_milli,c.reason,c.state,c.created_at,c.evidence,
+ case when c.state='gain_review' then g.state else null end gain_state
+ from public.zp_specialist_counts c join public.zp_ingredient_lots l on l.id=c.lot_id and l.org_id=c.org_id and l.site_id=c.site_id
+ join public.zp_ingredients i on i.id=l.ingredient_id and i.org_id=l.org_id and i.site_id=l.site_id
+ left join public.zp_inventory_gains g on g.id=c.result_id and g.org_id=c.org_id and g.site_id=c.site_id
+ where c.org_id=m.org_id and c.site_id=p_site and (manage or c.member_id=m.id)
+ order by c.created_at desc,c.id limit 200)x;
+ return jsonb_build_object('lots',lots,'observations',observations,'can_decide',manage);
+end $f$;
+create function public.zp_specialist_count_submit(p_access text,p_site uuid,p_lot uuid,p_request uuid,p_expected bigint,p_counted bigint,p_reason text) returns uuid
+language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare m public.zp_members;l public.zp_ingredient_lots;c public.zp_specialist_counts;rid uuid;why text:=trim(coalesce(p_reason,''));
+begin
+ m:=public.zp_actor(p_access,p_site);
+ perform 1 from public.zp_site_modes where site_id=p_site and org_id=m.org_id for update;
+ m:=public.zp_specialist_actor(p_access,p_site,'stock');
+ if p_request is null or p_expected is null or p_counted is null or p_expected not between 0 and 1000000000 or p_counted not between 0 and 1000000000 or length(why) not between 5 and 500 then raise exception 'INVALID_INPUT';end if;
+ select * into c from public.zp_specialist_counts where member_id=m.id and request_id=p_request;
+ if c.id is not null then
+ if (c.site_id,c.lot_id,c.expected_milli,c.counted_milli,c.reason) is distinct from (p_site,p_lot,p_expected,p_counted,why) then raise exception 'IDEMPOTENCY_CONFLICT';end if;return c.id;end if;
+ select * into l from public.zp_ingredient_lots where id=p_lot and org_id=m.org_id and site_id=p_site for update;
+ if l.id is null then raise exception 'DENIED';end if;
+ if l.remaining_milli is distinct from p_expected then raise exception 'STALE_INVENTORY_COUNT';end if;
+ insert into public.zp_specialist_counts(org_id,site_id,member_id,request_id,lot_id,expected_milli,counted_milli,reason) values(m.org_id,p_site,m.id,p_request,p_lot,p_expected,p_counted,why) returning id into rid;
+ return rid;
+end $f$;
+create function public.zp_specialist_count_decide(p_access text,p_site uuid,p_count uuid,p_decision text,p_evidence text) returns text
+language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare m public.zp_members;c public.zp_specialist_counts;next_state text;rid uuid;proof text:=trim(coalesce(p_evidence,''));
+begin
+ m:=public.zp_erp_actor(p_access,p_site);
+ if p_decision is null or p_decision not in ('approved','rejected') or length(proof) not between 5 and 500 then raise exception 'INVALID_INPUT';end if;
+ perform 1 from public.zp_site_modes where site_id=p_site and org_id=m.org_id for update;
+ select * into c from public.zp_specialist_counts where id=p_count and org_id=m.org_id and site_id=p_site for update;
+ if c.id is null then raise exception 'DENIED';end if;
+ next_state:=case when p_decision='rejected' then 'rejected' when c.counted_milli>c.expected_milli then 'gain_review' else 'applied' end;
+ if c.state<>'pending' then if (c.state,c.evidence) is distinct from (next_state,proof) then raise exception 'IDEMPOTENCY_CONFLICT';end if;return c.state;end if;
+ if next_state='applied' then rid:=public.zp_count_lot(p_access,p_site,c.lot_id,c.id,c.expected_milli,c.counted_milli,c.reason);
+ elsif next_state='gain_review' then rid:=public.zp_inventory_gain_request(p_access,p_site,c.lot_id,c.id,c.expected_milli,c.counted_milli,c.reason);
+ end if;
+ update public.zp_specialist_counts set state=next_state,evidence=proof,result_id=rid,decided_by=m.id,decided_at=clock_timestamp() where id=c.id;
+ return next_state;
+end $f$;
+create function public.zp_specialist_task_advance(p_access text,p_site uuid,p_role text,p_work uuid,p_request uuid,p_expected text,p_note text) returns boolean
+language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare m public.zp_members;w public.zp_work_items;old public.zp_workspace_requests;payload jsonb;note text:=trim(coalesce(p_note,''));next_state text;
+begin
+ if p_role is null or p_role not in ('plonge','security') or p_request is null or p_expected is null or p_expected not in ('open','in_progress') or length(note) not between 5 and 1000 then raise exception 'INVALID_INPUT';end if;
+ m:=public.zp_actor(p_access,p_site);
+ perform 1 from public.zp_sites where id=p_site and org_id=m.org_id for update;
+ perform 1 from public.zp_site_modes where site_id=p_site and org_id=m.org_id for update;
+ m:=public.zp_specialist_actor(p_access,p_site,p_role);
+ select * into w from public.zp_work_items where id=p_work and org_id=m.org_id and site_id=p_site and assignee_id=m.id for update;
+ if w.id is null or not ((p_role='security' and w.kind='incident' and w.category='safety') or (p_role='plonge' and w.kind in ('objective','incident') and w.category in ('cleaning','plonge'))) then raise exception 'DENIED';end if;
+ payload:=jsonb_build_object('role',p_role,'work_id',p_work,'expected_state',p_expected,'note',note);
+ select * into old from public.zp_workspace_requests where member_id=m.id and request_id=p_request;
+ if old.request_id is not null then
+ if (old.site_id,old.action,old.payload) is distinct from (p_site,'specialist_task_advance',payload) then raise exception 'IDEMPOTENCY_CONFLICT';end if;return true;end if;
+ if w.state is distinct from p_expected then raise exception 'INVALID_TRANSITION';end if;
+ next_state:=case when p_expected='open' then 'in_progress' else 'done' end;
+ update public.zp_work_items set state=next_state,updated_at=clock_timestamp() where id=w.id;
+ insert into public.zp_work_messages(work_id,org_id,site_id,member_id,body) values(w.id,m.org_id,p_site,m.id,note);
+ insert into public.zp_workspace_requests(member_id,org_id,site_id,request_id,action,payload,outcome) values(m.id,m.org_id,p_site,p_request,'specialist_task_advance',payload,jsonb_build_object('id',w.id,'confirmed',true));
+ return true;
+end $f$;
+revoke all on function public.zp_specialist_actor(text,uuid,text),public.zp_specialist_count_snapshot(text,uuid),public.zp_specialist_count_submit(text,uuid,uuid,uuid,bigint,bigint,text),public.zp_specialist_count_decide(text,uuid,uuid,text,text),public.zp_specialist_task_advance(text,uuid,text,uuid,uuid,text,text) from public,anon,authenticated;
+grant execute on function public.zp_specialist_actor(text,uuid,text),public.zp_specialist_count_snapshot(text,uuid),public.zp_specialist_count_submit(text,uuid,uuid,uuid,bigint,bigint,text),public.zp_specialist_count_decide(text,uuid,uuid,text,text),public.zp_specialist_task_advance(text,uuid,text,uuid,uuid,text,text) to service_role;
 commit;

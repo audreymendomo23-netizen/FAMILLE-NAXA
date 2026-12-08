@@ -56,8 +56,31 @@ begin
  begin perform public.zp_erp_snapshot(repeat('b',64),s);raise exception 'ERP_ELEVATION';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
  begin perform public.zp_specialist_workspace(repeat('b',64),gen_random_uuid());raise exception 'FOREIGN_SPECIALIST';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
  if jsonb_array_length(public.zp_specialist_workspace(repeat('a',64),s)->'sites')<>2 then raise exception 'OWNER_SCOPES';end if;
+
+ declare
+  lot uuid;ob uuid;gain uuid;work uuid;other_work uuid;req uuid:=gen_random_uuid();task_req uuid:=gen_random_uuid();
+ begin
+  lot:=public.zp_receive_lot(repeat('a',64),s,'92000000-0000-0000-0000-000000000001',gen_random_uuid(),'LOT-A','Supplier',1000,1000,null);
+  ob:=public.zp_specialist_count_submit(repeat('b',64),s,lot,req,1000,800,'Physical count');
+  if ob is distinct from public.zp_specialist_count_submit(repeat('b',64),s,lot,req,1000,800,'Physical count') or (select remaining_milli from public.zp_ingredient_lots where id=lot)<>1000 then raise exception 'COUNT_PREMATURE';end if;
+  if public.zp_specialist_count_snapshot(repeat('b',64),s)->'lots'->0 ? 'remaining_cost' then raise exception 'COST_LEAK';end if;
+  begin perform public.zp_specialist_count_decide(repeat('b',64),s,ob,'approved','Checked count');raise exception 'STAFF_APPROVAL';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
+  if public.zp_specialist_count_decide(repeat('a',64),s,ob,'approved','Checked count')<>'applied' or (select remaining_milli from public.zp_ingredient_lots where id=lot)<>800 then raise exception 'COUNT_NOT_APPLIED';end if;
+  if public.zp_specialist_count_decide(repeat('a',64),s,ob,'approved','Checked count')<>'applied' or (select count(*) from public.zp_inventory_counts where lot_id=lot)<>1 then raise exception 'COUNT_DUPLICATE';end if;
+  gain:=public.zp_specialist_count_submit(repeat('b',64),s,lot,gen_random_uuid(),800,900,'Physical surplus');
+  if public.zp_specialist_count_decide(repeat('a',64),s,gain,'approved','Verified surplus')<>'gain_review' or (select remaining_milli from public.zp_ingredient_lots where id=lot)<>800 then raise exception 'GAIN_AUTOMATIC';end if;
+  select id into work from public.zp_work_items where site_id=s and title='Assigned safety';
+  select id into other_work from public.zp_work_items where site_id=s and title='Other safety';
+  begin perform public.zp_specialist_task_advance(repeat('b',64),s,'security',other_work,gen_random_uuid(),'open','Round started');raise exception 'FOREIGN_TASK';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
+  perform public.zp_specialist_task_advance(repeat('b',64),s,'security',work,task_req,'open','Round started');
+  perform public.zp_specialist_task_advance(repeat('b',64),s,'security',work,task_req,'open','Round started');
+  if (select count(*) from public.zp_work_messages where work_id=work)<>1 then raise exception 'TASK_DUPLICATE';end if;
+  perform public.zp_specialist_task_advance(repeat('b',64),s,'security',work,gen_random_uuid(),'in_progress','Round completed');
+  if (select state from public.zp_work_items where id=work)<>'done' then raise exception 'TASK_NOT_DONE';end if;
+ end;
  perform public.zp_specialist_grant(repeat('a',64),s,'32000000-0000-0000-0000-000000000002','stock',false);
  if jsonb_array_length(public.zp_specialist_workspace(repeat('b',64),s)->'stock')<>0 then raise exception 'REVOKED_STOCK';end if;
+ begin perform public.zp_specialist_count_snapshot(repeat('b',64),s);raise exception 'REVOKED_COUNT';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
  update public.zp_site_modes set space='snack_bar',bar_enabled=false,delivery_enabled=false where site_id=s;
  if public.zp_specialist_workspace(repeat('b',64),s)->'roles' ? 'plonge' then raise exception 'SNACK_PLONGE';end if;
  begin perform public.zp_specialist_grant(repeat('a',64),s,'32000000-0000-0000-0000-000000000002','plonge',true);raise exception 'SNACK_GRANT';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;

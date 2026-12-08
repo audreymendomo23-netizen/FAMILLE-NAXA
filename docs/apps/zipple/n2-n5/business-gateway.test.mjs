@@ -257,3 +257,17 @@ test("durable collaboration intention routes preserve exact scope and candidate 
  assert.equal((await on(request("collaboration_intent_list",{member_id:site}))).status,400);
  assert.equal(calls.length,3);
 });
+
+test("specialist count and assigned task actions are exact and opt-in",async()=>{
+ const calls=[];const rpc=async(name,args)=>{calls.push({name,args});return true};
+ const off=createBusinessGateway({rpc,origins:[origin]});const on=createBusinessGateway({rpc,origins:[origin],allowExperienceCandidate:true});
+ const count={lot_id:site,request_id:site,expected_milli:1000,counted_milli:900,reason:"Physical count"};
+ const task={work_id:site,request_id:site,role:"security",expected_state:"open",note:"Round started"};
+ assert.equal((await off(request("specialist_count_submit",count))).status,403);
+ assert.equal((await on(request("specialist_count_submit",count))).status,200);
+ assert.equal((await on(request("specialist_count_submit",{...count,cost_xaf:1}))).status,400);
+ assert.equal((await on(request("specialist_task_advance",task))).status,200);
+ assert.equal((await on(request("specialist_task_advance",{...task,role:"manager"}))).status,400);
+ assert.equal((await on(request("specialist_count_decide",{count_id:site,decision:"approved",evidence:"Checked count"}))).status,200);
+ assert.deepEqual(calls.map(x=>x.name),["zp_specialist_count_submit","zp_specialist_task_advance","zp_specialist_count_decide"]);
+});
