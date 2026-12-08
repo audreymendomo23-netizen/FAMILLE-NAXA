@@ -1,0 +1,32 @@
+name: ZIPPLE refonte — isolated guest studio qualification
+on:
+  push:
+    branches: [work/zipple-refonte-experiences-metier-20261208]
+    paths:
+      - 'apps/web/zipple/**'
+      - '.github/workflows/zipple-refonte-guest-studio.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  guest-studio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node docs/apps/zipple/n1/prepare-ci-npm.mjs web
+      - run: bash docs/apps/zipple/n1/ci-npm-install.sh workspace @famille/zipple-web
+      - name: Guest composer contract tests
+        run: |
+          node -e 'require("esbuild").buildSync({entryPoints:["apps/web/zipple/src/business/GuestStudio.test.tsx"],bundle:true,platform:"node",format:"cjs",loader:{".css":"empty"},outfile:"/tmp/zipple-guest-studio.cjs"})'
+          node --test /tmp/zipple-guest-studio.cjs
+      - name: Build only (no deployment)
+        run: node scripts/zipple/cloudflare-pages-build.mjs
+        env:
+          VITE_ZIPPLE_API_URL: https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-n1
+          VITE_ZIPPLE_BUSINESS_API_URL: https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-business
