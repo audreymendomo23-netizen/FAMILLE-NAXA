@@ -40,7 +40,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Durable V2 native store, collision, reservation and access gate
-        run: psql -X -v ON_ERROR_STOP=1 -f supabase/local-tests/grillad_identity_v2_isolated.sql
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/local-tests/grillad_identity_v2_isolated.sql -f supabase/drafts/grillad_identity_v2_runtime.sql -f supabase/local-tests/grillad_identity_v2_runtime_acl.sql
   infrastructure:
     runs-on: ubuntu-24.04
     steps:
@@ -50,7 +50,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test scripts/grillad/infrastructure.test.mjs scripts/grillad/central-identity.test.mjs scripts/grillad/naxa-runner-reuse.test.mjs scripts/grillad/grillad-admin.test.mjs supabase/functions/grillad/handler.test.mjs supabase/functions/grillad/naxa-identity.test.mjs supabase/functions/grillad/naxa-session.test.mjs supabase/functions/grillad/identity-v2-candidate/native-adapter.test.mjs supabase/functions/grillad/identity-v2-candidate/http-routes.test.mjs supabase/functions/grillad-push/worker.test.mjs supabase/functions/grillad-drive/worker.test.mjs
+      - run: node --test scripts/grillad/infrastructure.test.mjs scripts/grillad/central-identity.test.mjs scripts/grillad/naxa-runner-reuse.test.mjs scripts/grillad/grillad-admin.test.mjs supabase/functions/grillad/handler.test.mjs supabase/functions/grillad/naxa-identity.test.mjs supabase/functions/grillad/naxa-session.test.mjs supabase/functions/grillad/identity-v2-candidate/native-adapter.test.mjs supabase/functions/grillad/identity-v2-candidate/http-routes.test.mjs supabase/functions/grillad/identity-v2-candidate/runtime.test.mjs supabase/functions/grillad-push/worker.test.mjs supabase/functions/grillad-drive/worker.test.mjs
       - run: npm install --workspace @famille/admin-console --include-workspace-root=false --ignore-scripts
       - run: npm run build --workspace @famille/admin-console
   web:
