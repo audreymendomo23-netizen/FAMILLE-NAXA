@@ -9,7 +9,13 @@ const browser=await chromium.launch({headless:true,args:["--use-gl=angle","--use
 await mkdir("zipple-browser-proof",{recursive:true});
 const perf=[];
 async function qualifyScene(page,view,label){
- await view.getByRole("button",{name:"Explorer en 3D",exact:true}).click();
+ if(label==="chef"||label==="salad"){
+  const other=page.locator(".zp-dining-display").getByRole("region",{name:"Vue immersive"});
+  await other.getByRole("button",{name:"Explorer en 3D",exact:true}).click();
+  await other.locator("canvas[data-render-ready=true]").waitFor();
+  await view.getByRole("button",{name:"Explorer en 3D",exact:true}).click();
+  assert.equal(await other.locator("canvas").count(),0,"previous scene must release its context");
+ }else await view.getByRole("button",{name:"Explorer en 3D",exact:true}).click();
  const canvas=view.locator("canvas[data-render-ready=true]");await canvas.waitFor();await page.waitForFunction(()=>!!document.querySelector("canvas[data-frame-count]"));
  const sample=()=>canvas.evaluate(c=>({width:c.width,height:c.height,frame:Number(c.dataset.frameCount),cacheBytes:Number(c.dataset.gpuGeometryBytes),uploads:Number(c.dataset.gpuUploads),drawCalls:Number(c.dataset.drawCalls),cpuMs:Number(c.dataset.cpuRenderMs)}));
  let prev=await sample();const samples=[];
