@@ -57,7 +57,7 @@ try{
   }finally{await context.close()}
  }
  // Static professional visual shells (not authenticated workflows); real CSS, local image and actual components.
- for(const id of ["owner","cashier","kitchen","manager","server","snack-server","bar","snack-prep","courier","service-cash","owner-snack","manager-snack"]){
+ for(const id of ["owner","cashier","kitchen","manager","server","snack-server","bar","snack-prep","courier","service-cash","owner-snack","manager-snack","cashier-restaurant","bar-snack","multi-site","plonge","security-restaurant","security-snack","stock-restaurant","stock-snack"]){
   const html=await readFile("zipple-browser-proof/fixtures/"+id+".html","utf8");
   for(const width of [320,412,768,1440]){
    const context=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce",serviceWorkers:"block"});
@@ -81,6 +81,7 @@ try{
   await page.goto(base+"/#demo=table");
   await page.getByRole("button",{name:"Voir la carte",exact:true}).waitFor();
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+  assert.match(await (await page.request.get(base+"/sw.js")).text(),/zipple-shell-[a-f0-9]{20}/);
   const cached=await page.evaluate(async()=>{const keys=await caches.keys();return (await Promise.all(keys.filter(k=>k.startsWith("zipple-shell-")).map(async k=>(await (await caches.open(k)).keys()).map(r=>new URL(r.url).pathname)))).flat()});
   assert.ok(cached.includes("/"));assert.ok(cached.some(p=>p.startsWith("/assets/")));const localPack=JSON.parse(await readFile("apps/web/zipple/public/zipple-dining/index.json","utf8"));assert.ok(cached.includes("/assets/dining-reference/index.json"));for(const row of localPack.references){assert.ok(cached.includes(row.path.replace("/zipple-dining/","/assets/dining-reference/")),"missing offline photo "+row.id);}
   assert.ok(cached.every(p=>!/^\/(api|session|gateway|zipple-business)(\/|$)/.test(p)));
@@ -88,6 +89,7 @@ try{
   await page.reload();
   await page.getByRole("button",{name:"Voir la carte",exact:true}).waitFor();
   assert.equal(await page.evaluate(()=>navigator.onLine),false);
+  const cachedPhotos=await page.evaluate(async()=>{const r=await fetch("/assets/dining-reference/index.json");if(!r.ok)throw Error("offline index missing");const data=await r.json();return Promise.all(data.references.map(async row=>{const img=await fetch(row.path);return img.ok&&(await img.arrayBuffer()).byteLength>0;}));});assert.equal(cachedPhotos.length,localPack.references.length);assert.ok(cachedPhotos.every(Boolean));
   await page.screenshot({path:"zipple-browser-proof/offline-pwa-shell.png",fullPage:true});
   console.log("ZIPPLE_PWA_CACHED_SHELL_OFFLINE_PASS");
  }finally{await pwa.close()}
