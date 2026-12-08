@@ -39,6 +39,11 @@ internal fun JSONObject.rows(key:String):List<JSONObject> {
 fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Boolean,supportRequest:Int=0,onLogout:(()->Unit)?=null,collaborationCandidate:Boolean=false,experienceCandidate:Boolean=false,accountControls:@Composable ()->Unit={},onHelp:(()->Unit)?=null,onLanguage:(Boolean)->Unit={}){
     val tr:(String,String)->String={fr,eng->if(en)eng else fr}
     val scope=rememberCoroutineScope()
+    val context=androidx.compose.ui.platform.LocalContext.current
+    val draftVault=remember(context){SessionVault(context)}
+    val draftScope=remember(session.organization,session.member,site){ZippleOrderDraftPolicy.scope(session.organization,session.member,site)}
+    var draftReady by remember(draftScope,session.token){mutableStateOf(false)}
+    var draftUncertain by remember(draftScope,session.token){mutableStateOf(false)}
     var snapshot by remember(session.member,site,session.token) { mutableStateOf<JSONObject?>(null) }
     var erp by remember(session.member,site,session.token) { mutableStateOf<JSONObject?>(null) }
     var route by remember(session.member,site,session.token) { mutableStateOf(ZippleRoute.HOME) }
@@ -62,6 +67,11 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
     var pickup by remember(session.member,site,session.token){mutableStateOf(false)}
     var tableQr by remember(session.member,site){mutableStateOf<Pair<String,String>?>(null)}
     val canManage=session.role in setOf("promoteur","manager")
+    fun persistCart(next:Map<String,Int>,nextChannel:String=channel){
+        if(!draftReady||draftUncertain||!session.permits(site)||ZippleSyncSession.current!==session)return
+        val cleaned=next.filterValues{it>0};val request=UUID.randomUUID().toString()
+        try{draftVault.saveOrderDraft(draftScope,ZippleOrderDraftPolicy.encode(ZippleOrderDraft(cleaned,nextChannel,request,System.currentTimeMillis())));cart=cleaned;channel=nextChannel;orderKey=request}catch(_:Exception){message=tr("Brouillon non enregistré : stockage indisponible","Draft not saved: storage unavailable")}
+    }
     val online=rememberZippleConnectivity()
     suspend fun load(){try{snapshot=api.call(session,site,"snapshot") as? JSONObject}catch(c:CancellationException){throw c}catch(e:Exception){if(!canManage||(e is ZippleHttpException&&e.status in listOf(401,403)))snapshot=null;throw e}}
     suspend fun loadErp(){erp=api.call(session,site,"erp_snapshot") as? JSONObject}
@@ -79,7 +89,12 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
     val canWrite=canManage&&!busy&&online&&session.permits(site)
     val canCash=canManage||(operationalRoles!=null&&(0 until operationalRoles.length()).any{operationalRoles.optString(it)=="cashier"})
     val canCashWrite=canCash&&snapshot?.optJSONObject("mode")!=null&&!busy&&online&&session.permits(site)
-    val canOrderWrite=(canServe||canCash)&&snapshot?.optJSONObject("mode")!=null&&!busy&&online&&session.permits(site)
+    val canOrderDraft=(canServe||canCash)&&snapshot?.optJSONObject("mode")!=null&&!busy&&session.permits(site)&&ZippleSyncSession.current===session&&draftReady&&!draftUncertain
+    val canOrderWrite=canOrderDraft&&online
+    LaunchedEffect(draftScope,session.token,canServe,canCash,snapshot?.optJSONObject("mode")!=null){
+        if(draftReady||!(canServe||canCash)||snapshot?.optJSONObject("mode")==null||!session.permits(site))return@LaunchedEffect
+        try{val saved=draftVault.loadOrderDraft(draftScope)?.let{ZippleOrderDraftPolicy.decode(it,System.currentTimeMillis())};if(saved!=null){cart=saved.cart;channel=saved.channel;tableSession="";orderKey=saved.requestId;draftUncertain=saved.uncertain};draftReady=true}catch(_:Exception){message=tr("Brouillon sécurisé illisible — vérifiez avec le personnel","Secure draft unreadable — check with staff")}
+    }
     val isSnack=snapshot?.optJSONObject("mode")?.optString("space")=="snack_bar"
     val knownMode=snapshot?.optJSONObject("mode")!=null
     var posts by remember(session.member,site,session.token){mutableStateOf<List<String>>(emptyList())}
@@ -431,7 +446,9 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
             else if(current.isNull("mode")){Text(tr("Configurer l'établissement sur le Web.","Configure the site on Web."))}
             else{
                 Text(tr("Nouvelle commande","New order"),style=MaterialTheme.typography.titleMedium)
-                listOf("counter","takeaway","table").forEach{c->OutlinedButton(enabled=canOrderWrite,onClick={channel=c;tableSession="";orderKey=UUID.randomUUID().toString()}){Text((if(channel==c)"✓ " else "")+when(c){"counter"->tr("Comptoir","Counter");"takeaway"->tr("À emporter","Takeaway");else->tr("À table","Table")})}}
+                if(!online)Text(tr("Panier local : prix et stock à vérifier à la reconnexion.","Local basket: prices and stock must be checked on reconnect."))
+                if(draftUncertain){Text(tr("Commande précédente à vérifier avec le personnel. Aucun renvoi automatique.","Previous order requires staff verification. No automatic resend."));OutlinedButton(enabled=online&&!busy&&session.permits(site),onClick={try{draftVault.clearOrderDraft(draftScope);cart=emptyMap();orderKey=UUID.randomUUID().toString();tableSession="";draftUncertain=false}catch(_:Exception){message=tr("Brouillon non effacé","Draft not cleared")}}){Text(tr("Après vérification, abandonner le brouillon","After verification, discard draft"))}}
+                listOf("counter","takeaway","table").forEach{c->OutlinedButton(enabled=canOrderDraft,onClick={persistCart(cart,c);tableSession=""}){Text((if(channel==c)"✓ " else "")+when(c){"counter"->tr("Comptoir","Counter");"takeaway"->tr("À emporter","Takeaway");else->tr("À table","Table")})}}
                 if(channel=="table")current.rows("tables").filter{!it.isNull("session_id")&&it.optString("kind")!="pickup"}.forEach{x->val ts=x.optString("session_id");OutlinedButton(enabled=canOrderWrite,onClick={tableSession=ts;orderKey=UUID.randomUUID().toString()}){Text((if(tableSession==ts)"✓ " else "")+x.optString("label"))}}
                 val items=current.rows("items").filter{it.optBoolean("active")&&it.optInt("available_qty")>0}
                 OutlinedTextField(menuSearch,{menuSearch=it.take(160)},label={Text(tr("Rechercher un produit","Search product"))},modifier=Modifier.fillMaxWidth())
@@ -440,19 +457,20 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
                 visibleItems.forEach{i->
                     val id=i.optString("id");val count=cart[id]?:0;Text(i.optString("name")+" · "+i.optLong("price_xaf")+" FCFA")
                     FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
-                        OutlinedButton(enabled=canOrderWrite&&count>0,onClick={cart=cart+(id to (count-1));orderKey=UUID.randomUUID().toString()}){Text("−")}
+                        OutlinedButton(enabled=canOrderDraft&&count>0,onClick={persistCart(cart+(id to (count-1)))}){Text("−")}
                         Text(count.toString(),modifier=Modifier.padding(top=14.dp))
-                        OutlinedButton(enabled=canOrderWrite&&count<minOf(1000,i.optInt("available_qty")),onClick={cart=cart+(id to (count+1));orderKey=UUID.randomUUID().toString()}){Text("+")}
+                        OutlinedButton(enabled=canOrderDraft&&count<minOf(1000,i.optInt("available_qty")),onClick={persistCart(cart+(id to (count+1)))}){Text("+")}
                     }
                 }
                 val selected=items.filter{(cart[it.optString("id")]?:0)>0}
-                if(selected.isNotEmpty()){Text(tr("Récapitulatif du panier","Cart summary"));selected.forEach{i->val id=i.optString("id");Text(i.optString("name")+" × "+(cart[id]?:0)+" · "+(i.optLong("price_xaf")*(cart[id]?:0))+" FCFA")};OutlinedButton(enabled=canOrderWrite,onClick={cart=emptyMap();orderKey=UUID.randomUUID().toString()}){Text(tr("Vider le panier","Clear cart"))}}
+                if(selected.isNotEmpty()){Text(tr("Récapitulatif du panier","Cart summary"));selected.forEach{i->val id=i.optString("id");Text(i.optString("name")+" × "+(cart[id]?:0)+" · "+(i.optLong("price_xaf")*(cart[id]?:0))+" FCFA")};OutlinedButton(enabled=canOrderDraft,onClick={persistCart(emptyMap())}){Text(tr("Vider le panier","Clear cart"))}}
                 Text(tr("Total indicatif","Estimated total")+" : "+selected.sumOf{it.optLong("price_xaf")*(cart[it.optString("id")]?:0)}+" FCFA")
-                Button(enabled=canOrderWrite&&selected.isNotEmpty()&&(channel!="table"||tableSession.isNotBlank()),onClick={run{
+                Button(enabled=canOrderWrite&&selected.isNotEmpty()&&cart.keys.all{id->items.any{it.optString("id")==id&&(cart[id]?:0)<=it.optInt("available_qty")}}&&(channel!="table"||tableSession.isNotBlank()),onClick={run{
+                    require(ZippleSyncSession.current===session&&session.permits(site));draftVault.saveOrderDraft(draftScope,ZippleOrderDraftPolicy.encode(ZippleOrderDraft(cart,channel,orderKey,System.currentTimeMillis(),true)));draftUncertain=true
                     val lines=JSONArray();selected.forEach{val id=it.optString("id");lines.put(JSONObject().put("item_id",id).put("qty",cart[id]))}
                     val result=api.call(session,site,"order_create",JSONObject().put("channel",channel).put("table_session_id",if(channel=="table")tableSession else JSONObject.NULL).put("request_id",orderKey).put("lines",lines)) as? JSONObject?:error("Missing receipt")
                     message=tr("Commande confirmée","Order confirmed")+" : "+result.getLong("total_xaf")+" FCFA"
-                    cart=emptyMap();orderKey=UUID.randomUUID().toString();load()
+                    draftVault.clearOrderDraft(draftScope);draftUncertain=false;cart=emptyMap();orderKey=UUID.randomUUID().toString();load()
                 }}){Text(tr("Envoyer en préparation","Send to preparation"))}
                 Text(tr("Tickets et préparation","Tickets and preparation"),style=MaterialTheme.typography.titleMedium)
                 OutlinedTextField(orderSearch,{orderSearch=it.take(100)},label={Text(tr("Rechercher un ticket","Search ticket"))},modifier=Modifier.fillMaxWidth())
