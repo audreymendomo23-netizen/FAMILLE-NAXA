@@ -54,6 +54,24 @@ jobs:
           awk -F '|' 'NF != 2 || $2 != "t" || seen[$1]++ {bad=1} END {exit (bad || NR != 13)}' "$RUNNER_TEMP/bootik-candidate-restored.txt"
           dropdb -h localhost -U postgres bootik_release_candidate
           psql -h localhost -U postgres -v ON_ERROR_STOP=1 -c 'drop role bootik_runtime, bootik_security_runtime, bootik_provision_runtime, bootik_payment_runtime, bootik_refund_runtime;'
+      - name: Rehearse incremental network on isolated pre-network candidate
+        env:
+          PGPASSWORD: test
+        run: |
+          set -euo pipefail
+          createdb -h localhost -U postgres bootik_network_rehearsal
+          psql -h localhost -U postgres -d bootik_network_rehearsal -v ON_ERROR_STOP=1 -c 'create schema auth; create table auth.users(id uuid primary key);'
+          node docs/bootik-n0/build-production-candidate.mjs --rehearse-pre-network > "$RUNNER_TEMP/bootik-pre-network.sql"
+          node docs/bootik-n0/network-incremental.mjs > "$RUNNER_TEMP/bootik-network-incremental.sql"
+          psql -h localhost -U postgres -d bootik_network_rehearsal -v ON_ERROR_STOP=1 -f "$RUNNER_TEMP/bootik-pre-network.sql"
+          psql -h localhost -U postgres -d bootik_network_rehearsal -v ON_ERROR_STOP=1 -f "$RUNNER_TEMP/bootik-network-incremental.sql"
+          psql -h localhost -U postgres -d bootik_network_rehearsal -v ON_ERROR_STOP=1 -Atq -F '|' -f docs/bootik-n0/hosted-preflight.sql > "$RUNNER_TEMP/bootik-network-preflight.txt"
+          awk -F '|' 'NF != 2 || $2 != "t" || seen[$1]++ {bad=1} END {exit (bad || NR != 13)}' "$RUNNER_TEMP/bootik-network-preflight.txt"
+          if psql -h localhost -U postgres -d bootik_network_rehearsal -v ON_ERROR_STOP=1 -f "$RUNNER_TEMP/bootik-network-incremental.sql" > "$RUNNER_TEMP/bootik-network-repeat.txt" 2>&1; then echo 'Unexpected replay'; exit 1; fi
+          grep -Fq 'BOOTIK_NETWORK_ALREADY_OR_PARTIALLY_INSTALLED' "$RUNNER_TEMP/bootik-network-repeat.txt"
+          psql -h localhost -U postgres -d bootik_network_rehearsal -v ON_ERROR_STOP=1 -f docs/bootik-n0/isolation.sql -f docs/bootik-n0/operations.sql
+          dropdb -h localhost -U postgres bootik_network_rehearsal
+          psql -h localhost -U postgres -v ON_ERROR_STOP=1 -c 'drop role bootik_runtime, bootik_security_runtime, bootik_provision_runtime, bootik_payment_runtime, bootik_refund_runtime;'
       - name: Isolated PostgreSQL draft qualification
         env:
           PGPASSWORD: test
