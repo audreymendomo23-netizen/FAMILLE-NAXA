@@ -18,9 +18,27 @@ begin
  p:=naxa_control_private.ns_v2_prepare(actor,sess,req,u,org,native,'MENDOMO');
  v:='NS-MENDOMO'||case when i=1 then '' else i::text end;
  if p->>'identifier' is distinct from v or p->>'native_account_id' is distinct from acc::text then raise exception 'allocation';end if;
+ if naxa_control_private.ns_v2_prepare(actor,sess,req,u,org,native,'OTHER') is distinct from p then raise exception 'pre-issue retry changed reservation';end if;
+ begin
+ insert into public.ns_accounts(id,login_id,status) values(gen_random_uuid(),v,'active');
+ raise exception 'native account claimed pending alias';
+ exception when unique_violation then null;end;
+ begin
+ insert into ns_control_private.promoter_requests(id,login_id) values(gen_random_uuid(),v);
+ raise exception 'native request claimed pending alias';
+ exception when unique_violation then null;end;
+ begin
+ insert into naxa_control_private.client_login_aliases(app_code,public_login,native_login,user_id,provision_id,assigned_by) values('naxa_services',v,'NS-OTHER',gen_random_uuid(),gen_random_uuid(),actor);
+ raise exception 'legacy alias claimed pending alias';
+ exception when unique_violation then null;end;
+ begin
+ perform public.naxa_control_assign_client_login_alias('naxa_services',native,'OTHER',actor,sess);
+ raise exception 'pending user acquired legacy alias';
+ exception when unique_violation then null;end;
  if naxa_control_private.ns_v2_issue_bound(actor,sess,req,u,org,native,gen_random_uuid(),v,repeat('a',64)) then raise exception 'foreign account';end if;
  if not naxa_control_private.ns_v2_issue_bound(actor,sess,req,u,org,native,acc,v,repeat('a',64)) then raise exception 'issue';end if;
  if naxa_control_private.ns_v2_issue_bound(actor,sess,req,u,org,native,acc,v,repeat('b',64)) then raise exception 'reissue';end if;
+ if naxa_control_private.ns_v2_prepare(actor,sess,req,u,org,native,'MENDOMO') is not null then raise exception 'post-issue preparation replay';end if;
  if public.naxa_control_resolve_client_login_alias('naxa_services',v) is not null then raise exception 'premature publication';end if;
  if not (select password_change_required from public.ns_accounts where id=acc) then raise exception 'native gate cleared';end if;
  end loop;
