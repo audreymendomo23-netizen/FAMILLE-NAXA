@@ -63,6 +63,11 @@ do $$
 declare o uuid:='b2000000-0000-0000-0000-000000000001';s uuid:='b3000000-0000-0000-0000-000000000001';i uuid:='b6000000-0000-0000-0000-000000000001';
 begin
  perform public.grillad_action(o,s,i,'add_item','{"name":"Poulet","family":"Poulet","price":1000,"cost":400}');
+ if (public.grillad_variant_read(o,s,i)->>'revision')::int<>0 then raise exception 'variant initial revision';end if;
+ if (public.grillad_variant_write(o,s,i,0,'{"type":"Poulet","cuisson":"Braisé"}')->>'revision')::int<>1 then raise exception 'variant write';end if;
+ begin perform public.grillad_variant_write(o,s,i,0,'{}');raise exception 'variant stale write accepted';exception when serialization_failure then null;end;
+ begin perform public.grillad_variant_write(o,s,i,1,'{"price":1}');raise exception 'variant commercial field accepted';exception when invalid_parameter_value then null;end;
+
  perform public.grillad_action(o,s,gen_random_uuid(),'prepare',jsonb_build_object('item',i,'qty',5));
  perform public.grillad_action(o,s,gen_random_uuid(),'open_cash','{"opening":0}');
 end $$;
@@ -70,9 +75,11 @@ reset role;
 insert into grillad_private.connect_catalog values('b5000000-0000-0000-0000-000000000001','b2000000-0000-0000-0000-000000000001','b3000000-0000-0000-0000-000000000001','b6000000-0000-0000-0000-000000000001');
 set role service_role;
 do $$
-declare v jsonb;p uuid:='b7000000-0000-0000-0000-000000000001';line jsonb:='[{"item":"b6000000-0000-0000-0000-000000000001","qty":2}]';
+declare v jsonb;p uuid:='b7000000-0000-0000-0000-000000000001';line jsonb:='[{"item":"b6000000-0000-0000-0000-000000000001","qty":2,"variant_revision":1,"attributes":{"type":"Poulet","cuisson":"Braisé"}}]';
 begin
  v:=public.grillad_connect_catalog(repeat('f',64));if (v->'items'->0)?'cost' or (v->'items'->0)?'remaining' then raise exception 'catalog leak';end if;
+ if v->'items'->0->'attributes'->>'cuisson' is distinct from 'Braisé' then raise exception 'variant projection';end if;
+ begin perform public.grillad_connect_submit(repeat('f',64),gen_random_uuid(),jsonb_build_array(jsonb_build_object('item','b6000000-0000-0000-0000-000000000001','qty',1,'variant_revision',1,'attributes',jsonb_build_object('cuisson','Inventé'))));raise exception 'invalid variant accepted';exception when invalid_parameter_value then null;end;
  perform public.grillad_connect_submit(repeat('f',64),p,line);perform public.grillad_connect_submit(repeat('f',64),p,line);
  if (public.grillad_connect_status(repeat('f',64),p)->>'status')<>'submitted' then raise exception 'order';end if;
 end $$;
@@ -98,6 +105,29 @@ begin
  perform public.grillad_action(o,s,gen_random_uuid(),'connect_link_set','{"link":"b5000000-0000-0000-0000-000000000001","enabled":true,"reason":"Test retour"}');
  if not(public.grillad_connect_list(o,s)->>'available')::boolean then raise exception 'link restart';end if;
 end $$;
+reset role;
+-- A second independent GRILLAD organization sharing the same ZIPPLE table (rollback-only).
+insert into famille_core.organizations(id,legal_name,organization_type,status) values('b2000000-0000-0000-0000-000000000006','Second grill test','retail','active');
+insert into famille_core.organization_apps(organization_id,app_id,status) select 'b2000000-0000-0000-0000-000000000006',id,'active' from famille_core.applications where code='grillad';
+insert into famille_core.locations(id,organization_id,name) values('b3000000-0000-0000-0000-000000000006','b2000000-0000-0000-0000-000000000006','Second grill');
+insert into grillad_private.enabled_sites(org,site) values('b2000000-0000-0000-0000-000000000006','b3000000-0000-0000-0000-000000000006');
+insert into famille_core.subscriptions(organization_id,app_id,plan_id,status,starts_at,ends_at) select 'b2000000-0000-0000-0000-000000000006',app_id,id,'active',now()-interval '1 day',now()+interval '1 day' from famille_core.plans where code='grillad_premium_month';
+insert into grillad_private.items(id,org,site,name,family,price,cost,prepared) values('b6000000-0000-0000-0000-000000000006','b2000000-0000-0000-0000-000000000006','b3000000-0000-0000-0000-000000000006','Tilapia','Poisson',2500,800,1);
+insert into grillad_private.connect_links(id,org,site,zipple_org,zipple_site,token_hash,enabled,grillad_approved,zipple_approved,expires_at) values('b5000000-0000-0000-0000-000000000006','b2000000-0000-0000-0000-000000000006','b3000000-0000-0000-0000-000000000006','b2000000-0000-0000-0000-000000000002','b3000000-0000-0000-0000-000000000002',repeat('6',64),true,true,true,now()+interval '1 day');
+insert into grillad_private.connect_catalog values('b5000000-0000-0000-0000-000000000006','b2000000-0000-0000-0000-000000000006','b3000000-0000-0000-0000-000000000006','b6000000-0000-0000-0000-000000000006');
+set role service_role;
+do $test$ declare t text:=repeat('8',64);a uuid:='b5000000-0000-0000-0000-000000000001';b uuid:='b5000000-0000-0000-0000-000000000006';op uuid:='b1000000-0000-0000-0000-000000000001';p uuid:=gen_random_uuid();v jsonb;begin
+ if not public.grillad_connect_pair_set(a,t,op,repeat('1',64),true) or not public.grillad_connect_pair_set(b,t,op,repeat('2',64),true) then raise exception 'multi partner pair';end if;
+ if jsonb_array_length(public.grillad_market_list(t)->'partners')<>2 then raise exception 'multi partner count';end if;
+ if public.grillad_market_request(t,b,'catalog',null,null)->'items'->0->>'name' is distinct from 'Tilapia' then raise exception 'partner catalogue isolation';end if;
+ begin perform public.grillad_market_request(t,a,'submit',gen_random_uuid(),'[{"item":"b6000000-0000-0000-0000-000000000006","qty":1}]');raise exception 'cross partner SKU accepted';exception when invalid_parameter_value then null;end;
+ v:=public.grillad_market_request(t,b,'submit',p,'[{"item":"b6000000-0000-0000-0000-000000000006","qty":1}]');if (v->>'total')::int<>2500 or v->>'status'<>'submitted' then raise exception 'partner separate price';end if;
+ begin perform public.grillad_market_request(t,a,'status',p,null);raise exception 'cross partner order status';exception when insufficient_privilege then null;end;
+ begin perform public.grillad_market_request(t,b,'submit',gen_random_uuid(),'[{"item":"b6000000-0000-0000-0000-000000000006","qty":2}]');raise exception 'partner stock exceeded';exception when invalid_parameter_value then null;end;
+ if not public.grillad_connect_pair_set(a,t,op,repeat('1',64),false) then raise exception 'first pair revoke';end if;
+ if jsonb_array_length(public.grillad_market_list(t)->'partners')<>1 then raise exception 'revoke affected other partner';end if;
+ if public.grillad_market_request(t,b,'status',p,null)->>'status' is distinct from 'submitted' then raise exception 'remaining partner status';end if;
+end $test$;
 reset role;
 -- Network report and surveillance, explicit independent default.
 set role authenticated;
