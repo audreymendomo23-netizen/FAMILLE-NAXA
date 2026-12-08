@@ -20,3 +20,15 @@ export function recoveredConsignmentReceipt(response,id){
  if(!response.confirmed){if(response.receipt!==undefined)throw Error('INVALID_RECEIPT');return null}
  if(!validConsignmentReceipt(response.receipt))throw Error('INVALID_RECEIPT');return response.receipt;
 }
+
+/** Hold the same exclusive browser lock for reservation, request and receipt cleanup.
+ * No queued action: a second simultaneous click must not execute after the first.
+ * Fail closed when the browser cannot provide an origin-wide Web Lock.
+ */
+export async function withConsignmentLock(journal,task,locks=globalThis.navigator?.locks){
+ if(!locks||typeof locks.request!=='function')throw Error('CONSIGNMENT_LOCK_UNAVAILABLE');
+ return locks.request(journal.key,{mode:'exclusive',ifAvailable:true},async lock=>{
+  if(!lock)throw Error('CONSIGNMENT_OPERATION_IN_PROGRESS');
+  return task();
+ });
+}
