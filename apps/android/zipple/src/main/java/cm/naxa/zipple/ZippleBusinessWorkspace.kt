@@ -26,7 +26,7 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
     val scope=rememberCoroutineScope()
     var snapshot by remember { mutableStateOf<JSONObject?>(null) }
     var erp by remember { mutableStateOf<JSONObject?>(null) }
-    var tab by remember { mutableStateOf("orders") }
+    var tab by remember(session.member,site) { mutableStateOf("home") }
     val focusManager=LocalFocusManager.current
     fun navigate(next:String){if(tab!=next){focusManager.clearFocus();tab=next}}
     var busy by remember { mutableStateOf(false) }
@@ -64,13 +64,47 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
     val canCash=canManage||(operationalRoles!=null&&(0 until operationalRoles.length()).any{operationalRoles.optString(it)=="cashier"})
     val isSnack=snapshot?.optJSONObject("mode")?.optString("space")=="snack_bar"
     val knownMode=snapshot?.optJSONObject("mode")!=null
-    val title=when { session.role=="promoteur"->tr("Espace promoteur","Owner workspace"); session.role=="manager"->tr("Espace responsable","Manager workspace"); canServe&&!canCash->tr("Espace service","Service workspace"); canCash&&!canServe->tr("Espace caisse","Cashier workspace"); else->tr("Mon espace professionnel","My workspace") }
+    var posts by remember(session.member,site){mutableStateOf<List<String>>(emptyList())}
+    var assignedStation by remember(session.member,site){mutableStateOf(false)}
+    var assignedCourier by remember(session.member,site){mutableStateOf(false)}
+    LaunchedEffect(session.token,site,online,knownMode,isSnack){
+        posts=emptyList();assignedStation=false;assignedCourier=false
+        if(canManage||!online)return@LaunchedEffect
+        while(true){
+            try{
+                val d=api.call(session,site,"station_snapshot") as? JSONObject
+                val p=d?.optJSONArray("posts")
+                posts=if(p==null)emptyList() else (0 until p.length()).map{p.optString(it)}.filter{it.isNotBlank()}
+                assignedStation=posts.isNotEmpty()||d?.rows("items")?.isNotEmpty()==true||d?.rows("lines")?.isNotEmpty()==true
+            }catch(c:CancellationException){throw c}catch(_:Exception){posts=emptyList();assignedStation=false}
+            if(knownMode&&!isSnack)try{
+                val d=api.call(session,site,"connection_snapshot",JSONObject().put("page","missions")) as? JSONObject
+                assignedCourier=d?.optBoolean("restaurant")==true&&d.optBoolean("can_courier")
+            }catch(c:CancellationException){throw c}catch(_:Exception){assignedCourier=false}
+            delay(15000)
+        }
+    }
+    val title=when {
+        session.role=="promoteur"->tr("Espace promoteur","Owner workspace")
+        session.role=="manager"->tr("Espace responsable","Manager workspace")
+        canServe&&canCash->tr("Service et caisse","Service and checkout")
+        canServe->tr("Espace service","Service workspace")
+        canCash->tr("Espace caisse","Cashier workspace")
+        assignedStation&&assignedCourier->tr("Préparation et livraison","Preparation and delivery")
+        assignedStation&&posts.toSet()==setOf("kitchen")->tr("Espace cuisine","Kitchen workspace")
+        assignedStation&&posts.toSet()==setOf("bar")->tr("Espace bar","Bar workspace")
+        assignedStation&&posts.toSet()==setOf("snack")->tr("Préparation Snack-Bar","Snack preparation")
+        assignedStation->tr("Espace préparation","Preparation workspace")
+        assignedCourier->tr("Espace livreur","Courier workspace")
+        else->tr("Mon espace professionnel","My workspace")
+    }
     // Presentation only: existing permission checks and endpoints remain authoritative.
     var showMore by remember(session.member,site){mutableStateOf(false)}
     data class Destination(val id:String,val label:String,val action:()->Unit)
     val destinations=mutableListOf<Destination>()
     fun add(id:String,label:String,action:()->Unit={navigate(id)}){destinations.add(Destination(id,label,action))}
-    add("orders",tr("Commandes","Orders"))
+    add("home",tr("Accueil","Home"))
+    if(canManage||canServe||canCash)add("orders",tr("Commandes","Orders"))
     if(canManage)add("stock",tr("Stock","Stock")){navigate("stock");run{loadErp()}}
     if(canManage)add("billing",tr("Abonnement","Subscription"))
     if(canTable)add("tables",tr("Tables","Tables")){navigate("tables");run{load()}}
@@ -78,21 +112,24 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
     if(canManage){add("erp_write",tr("Opérations stock","Stock operations"));add("crm",tr("Clients","Customers"))}
     if(canFloor)add("floor",if(isSnack)tr("Salle","Service area")else tr("Salles et réservations","Rooms and reservations"))
     if(canTable||canCash)add("table_bill",tr("Additions de table","Table bills"))
-    add("stations",tr("Préparation","Preparation"))
+    if(canManage||assignedStation)add("stations",tr("Préparation","Preparation"))
     if(canCash)add("split",tr("Addition fractionnée","Split bill"))
     if(canManage){add("bulk3",tr("Gestion de l’activité","Business management"));add("credit",tr("Ardoises et recouvrement","Credit and collections"))}
     if(canServe)add("support",tr("Assistance commandes","Order assistance"))
     if(canManage){add("pilotage",tr("Performance service","Service performance"));add("documents",tr("Justificatifs","Documents"));add("offline_review",tr("Opérations en attente","Pending operations"))}
     add("attendance",tr("Pointage","Attendance"))
     for(page in portalPages.filter{!it.manager||canManage})add(page.id,if(en)page.en else page.fr){navigate(page.id)}
-    if(knownMode&&!isSnack)add("missions",tr("Missions livraison","Delivery missions"))
+    if(knownMode&&!isSnack&&(canManage||assignedCourier))add("missions",tr("Missions livraison","Delivery missions"))
     if(canManage)for(page in commercePages.filter{it.id!="delivery"||knownMode&&!isSnack})add(page.id,if(en)page.en else page.fr){navigate(page.id)}
     val priority=when{
-        canManage->listOf("orders","pilotage","stock","cash")
-        canServe&&canCash->listOf("orders","tables","cash","support")
-        canServe->listOf("orders","tables","floor","support")
-        canCash->listOf("cash","orders","attendance","profile")
-        else->listOf("stations","missions","attendance","profile")
+        canManage->listOf("home","orders","pilotage","cash")
+        canServe&&canCash->listOf("home","orders","tables","cash")
+        canServe->listOf("home","orders","tables","support")
+        canCash->listOf("home","cash","orders","attendance")
+        assignedStation&&assignedCourier->listOf("home","stations","missions","attendance")
+        assignedStation->listOf("home","stations","attendance","profile")
+        assignedCourier->listOf("home","missions","attendance","profile")
+        else->listOf("home","attendance","profile","notifications")
     }
     val primary=priority.mapNotNull{id->destinations.firstOrNull{it.id==id}}
     val secondary=destinations.filter{d->primary.none{it.id==d.id}}
@@ -116,7 +153,10 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
             secondary.forEach{d->if(tab==d.id)Button(onClick=d.action){Text(d.label)}else OutlinedButton(onClick=d.action){Text(d.label)}}
         }
     }
-    when(tab){
+    val allowedIds=destinations.map{it.id}
+    LaunchedEffect(tab,allowedIds){if(tab !in allowedIds)navigate("home")}
+    when(if(tab in allowedIds)tab else "home"){
+        "home"->{Text(tr("Bienvenue dans votre espace","Welcome to your workspace"),style=MaterialTheme.typography.titleLarge);Text(tr("Retrouvez vos tâches dans les espaces autorisés.","Find your tasks in your assigned workspaces."));primary.filter{it.id!="home"}.forEach{d->OutlinedButton(onClick=d.action,modifier=Modifier.fillMaxWidth()){Text(d.label)}}}
         "missions"->{if(knownMode&&!isSnack)key(session.member,site,tab){ZippleMissionWorkspace(api,session,site,en)}}
         "loyalty","delivery","connections"->{if(canManage)key(session.member,site,tab){ZippleCommerceWorkspace(api,session,site,en,tab)}}
         "hr","profile","tickets","notifications","team","planning","objectives","training","incidents","intelligence"->{key(session.member,site,tab){ZipplePortalWorkspace(api,session,site,en,tab,onLanguage){next->when(next){"station"->navigate("stations");"erp"->if(canManage)navigate("bulk3");"cash"->if(canCash)navigate("cash");"crm","billing"->if(canManage)navigate(next);else->if(portalPages.any{it.id==next&&(!it.manager||canManage)})navigate(next)}}}}
