@@ -61,7 +61,7 @@ internal class RequestKeys{
  val canWrite=session.role in setOf("promoteur","manager")&&!busy&&session.permits(site)
  suspend fun call(action:String,body:JSONObject=JSONObject())=api.call(session,site,action,body)
  suspend fun write(action:String,body:JSONObject){call(action,keys.apply(action,body));keys.confirmed(action)}
- suspend fun queue(action:String,body:JSONObject){require(session.permits(site)&&ZippleSyncSession.current===session&&session.role in setOf("promoteur","manager"));val dao=OfflineQueueDb.get(context).events();require(dao.blocked(session.organization,session.member,site)==0);val now=System.currentTimeMillis();dao.enqueue(OfflineEvent(eventId=UUID.randomUUID().toString(),organizationId=session.organization,memberId=session.member,siteId=site,aggregateType="erp_"+action,payloadJson=body.toString(),deviceSequence=now,createdAtEpochMs=now));ZippleSyncSession.schedule(context);message=tr("Opération en attente de validation serveur","Operation awaiting server confirmation")}
+ suspend fun queue(action:String,body:JSONObject){ZippleOfflinePolicy.validate(action,body);require(ZippleOfflinePolicy.mayQueue(session.role,session.permits(site),ZippleSyncSession.current===session,false));val dao=OfflineQueueDb.get(context).events();val blocked=dao.blocked(session.organization,session.member,site)>0;require(ZippleOfflinePolicy.mayQueue(session.role,session.permits(site),ZippleSyncSession.current===session,blocked));val now=System.currentTimeMillis();dao.enqueue(OfflineEvent(eventId=UUID.randomUUID().toString(),organizationId=session.organization,memberId=session.member,siteId=site,aggregateType="erp_"+action,payloadJson=body.toString(),deviceSequence=now,createdAtEpochMs=now));ZippleSyncSession.schedule(context);message=tr("Opération en attente de validation serveur","Operation awaiting server confirmation")}
  suspend fun load(){data=call(if(screen=="crm")"crm_snapshot" else "erp_snapshot") as? JSONObject?:error("DATA");if(screen=="crm"){crmOrders=emptyList();crmOrders=(call("snapshot") as? JSONObject?:error("DATA")).rows("orders")}}
  fun run(block:suspend ()->Unit){if(busy||!session.permits(site))return;busy=true;message="";scope.launch{try{block()}catch(c:CancellationException){throw c}catch(_:Exception){message=tr("Opération non confirmée","Operation unconfirmed")}finally{busy=false}}}
  LaunchedEffect(screen){try{load()}catch(c:CancellationException){throw c}catch(_:Exception){message=tr("Données indisponibles","Data unavailable")}}
@@ -223,6 +223,8 @@ internal class RequestKeys{
   require(version>0&&session.permits(site)&&ZippleSyncSession.current===session)
   val eventId=UUID.randomUUID().toString();val now=System.currentTimeMillis()
   val payload=JSONObject().put("item_id",selected).put("servings",servings).put("expected_version",version)
+  ZippleOfflinePolicy.validate("produce",payload)
+  require(ZippleOfflinePolicy.mayQueue(session.role,session.permits(site),ZippleSyncSession.current===session,dao.blocked(session.organization,session.member,site)>0))
   dao.enqueue(OfflineEvent(eventId=eventId,organizationId=session.organization,memberId=session.member,siteId=site,aggregateType="erp_produce",payloadJson=payload.toString(),deviceSequence=now,createdAtEpochMs=now))
   quantity="";counts();ZippleSyncSession.schedule(context)
   message=tr("En attente de validation serveur. Stock non modifié localement.","Awaiting server confirmation. Local stock unchanged.")
