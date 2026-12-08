@@ -1098,6 +1098,35 @@ test('real PostgreSQL scoped API: login, trial, catalog, sale, consent, revoke, 
  assert.equal(Number(overpaid.outstanding_fcfa),0);assert.equal(Number(overpaid.overpayment_fcfa),100);
  assert.equal(Number((await one('select count(*) from bootik.bk_trade_settlements where order_id=$1',[order4])).count),1);
 
+
+ // C05/P4: divisible stock still cannot create a fractional FCFA obligation.
+ {
+ const kgSellerItem=randomUUID(),kgBuyerItem=randomUUID(),kgSellerBalance=randomUUID(),kgBuyerBalance=randomUUID(),kgBarcode='B2B-KG-'+kgSellerItem;
+ for(const [org,activity,itemId,balanceId,site,qty] of [[sellerOrg,sellerAct,kgSellerItem,kgSellerBalance,sellerSite,10],[netOrg,netActivity,kgBuyerItem,kgBuyerBalance,netA,0]]){
+  await one("insert into bootik.bk_catalog_items(id,app_id,organization_id,activity_id,sku,barcode,display_name,base_unit_code) values($1,$2,$3,$4,$5,$6,'Produit au poids','kg')",[itemId,a,org,activity,'KG-'+itemId,kgBarcode]);
+  await one("insert into bootik.bk_item_units(app_id,organization_id,activity_id,item_id,unit_code,unit_role,to_base_factor) values($1,$2,$3,$4,'kg','base',1)",[a,org,activity,itemId]);
+  await one('insert into bootik.bk_inventory_balances(id,app_id,organization_id,activity_id,location_id,item_id,quantity_on_hand) values($1,$2,$3,$4,$5,$6,$7)',[balanceId,a,org,activity,site,itemId,qty]);
+ }
+ const offer=await sellerTrade({...publish,balance_id:kgSellerBalance,price_fcfa:'101',request_id:randomUUID()});assert.equal(offer.status,200);
+ const submitted=await buyerTrade({kind:'submit',link_id:linkId,exposure_id:offer.body.result.id,balance_id:kgBuyerBalance,price_fcfa:'101',quantity:'2',request_id:randomUUID()});assert.equal(submitted.status,200);
+ const kgOrder=submitted.body.result.id;
+ const event=(kind,extra={})=>({kind,order_id:kgOrder,request_id:randomUUID(),...extra});
+ assert.equal((await sellerTrade(event('approve'))).status,200);
+ const badShip=event('ship',{quantity:'0.5'});assert.equal((await sellerTrade(badShip)).status,400);
+ const stockBefore=await one('select quantity_on_hand,quantity_reserved from bootik.bk_inventory_balances where id=$1',[kgSellerBalance]);
+ assert.equal(Number(stockBefore.quantity_on_hand),10);assert.equal(Number(stockBefore.quantity_reserved),2);
+ const ship=event('ship',{quantity:'1'});assert.equal((await sellerTrade(ship)).status,200);assert.equal((await sellerTrade(ship)).status,200);
+ const badReceive=event('receive',{quantity:'0.5'});assert.equal((await buyerTrade(badReceive)).status,400);
+ assert.equal(Number((await one('select quantity_on_hand from bootik.bk_inventory_balances where id=$1',[kgBuyerBalance])).quantity_on_hand),0);
+ assert.equal(Number((await one('select count(*) from bootik.bk_trade_action_receipts where id=any($1::uuid[])',[[badShip.request_id,badReceive.request_id]])).count),0);
+ const receive=event('receive',{quantity:'1'});assert.equal((await buyerTrade(receive)).status,200);assert.equal((await buyerTrade(receive)).status,200);
+ const close=event('close-remainder',{note:'Fin de livraison test'});assert.equal((await sellerTrade(close)).body.result.state,'delivered');
+ const reconciled=(await buyerTrade({kind:'list'})).body.result.orders.find(x=>x.id===kgOrder);
+ assert.equal(Number(reconciled.net_amount_fcfa),101);assert.equal(Number(reconciled.outstanding_fcfa),101);
+ assert.equal(Number((await one('select quantity_on_hand from bootik.bk_inventory_balances where id=$1',[kgBuyerBalance])).quantity_on_hand),1);
+ const stockAfter=await one('select quantity_on_hand,quantity_reserved from bootik.bk_inventory_balances where id=$1',[kgSellerBalance]);
+ assert.equal(Number(stockAfter.quantity_on_hand),9);assert.equal(Number(stockAfter.quantity_reserved),0);
+ }
  await assert.rejects(db.query('select * from bootik.bk_trade_returns'));await assert.rejects(db.query('select * from bootik.bk_trade_settlements'));
  }
  }
