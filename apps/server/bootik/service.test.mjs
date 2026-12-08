@@ -173,6 +173,31 @@ test('real PostgreSQL scoped API: login, trial, catalog, sale, consent, revoke, 
  }
  const zero=await call('stock-import-preview',{activity_id:v,csv:openingCsv.replace(';4;600',';0;600')});
  assert.equal(zero.body.result.rows[0].reason,'VALEUR_OUVERTURE_INVALIDE');
+
+ // C04/P4: actual atomic API segments, durable receipts and rollback on a late conflict.
+ const {planStockCsv}=await import('./stock-import.mjs');
+ const migrationHeader='nom;sku;unite;prix_fcfa;quantite_initiale;valeur_stock_ouverture_fcfa';
+ const migrationRows=Array.from({length:61},(_,n)=>'Migration '+n+';MIG-P4-'+n+';unit;500;2;300');
+ const migrationPlan=planStockCsv('boutique',[migrationHeader,...migrationRows].join('\n'),(kind,data)=>data,{site_id:s,activity_id:v});
+ assert.deepEqual(migrationPlan.issues,[]);assert.equal(migrationPlan.segments.length,3);
+ const migratedIds=new Set();
+ for(const segment of migrationPlan.segments){
+  const req={activity_id:v,csv:segment.csv,batch_id:randomUUID()};
+  const denied=await call('stock-import-apply',req,foreign);assert.equal(denied.status,403);
+  const accepted=await call('stock-import-apply',req);assert.equal(accepted.status,200);
+  assert.equal(accepted.body.result.report.length,segment.last_record-segment.first_record+1);
+  const replay=await call('stock-import-apply',req);assert.equal(replay.status,200);assert.deepEqual(replay.body.result,accepted.body.result);
+  for(const item of accepted.body.result.report){assert.ok(!migratedIds.has(item.item_id));migratedIds.add(item.item_id)}
+ }
+ assert.equal(migratedIds.size,61);
+ const migrated=await one("select count(*) as items,sum(b.quantity_on_hand) as quantity,sum(b.quantity_on_hand*b.unit_cost_fcfa) as value from bootik.bk_catalog_items c join bootik.bk_inventory_balances b on b.item_id=c.id where c.organization_id=$1 and c.activity_id=$2 and b.location_id=$3 and c.sku like 'MIG-P4-%'",[o,v,s]);
+ assert.equal(Number(migrated.items),61);assert.equal(Number(migrated.quantity),122);assert.equal(Number(migrated.value),18300);
+ const movementCount=await one("select count(*) as total,count(*) filter(where m.movement_code='opening') as openings from bootik.bk_inventory_movements m join bootik.bk_catalog_items c on c.id=m.item_id where c.organization_id=$1 and c.activity_id=$2 and m.location_id=$3 and c.sku like 'MIG-P4-%'",[o,v,s]);
+ assert.equal(Number(movementCount.total),61);assert.equal(Number(movementCount.openings),61);
+ const rollbackReq={activity_id:v,batch_id:randomUUID(),csv:[migrationHeader,'Doit annuler;MIG-ROLLBACK;unit;500;2;300',migrationRows[0]].join('\n')};
+ assert.equal((await call('stock-import-apply',rollbackReq)).status,400);
+ assert.equal(Number((await one("select count(*) from bootik.bk_catalog_items where organization_id=$1 and activity_id=$2 and sku='MIG-ROLLBACK'",[o,v])).count),0);
+ assert.equal(Number((await one('select count(*) from bootik.bk_stock_imports where id=$1',[rollbackReq.batch_id])).count),0);
  // FEFO over multiple lots: early first, later second, no partial sale on insufficient stock.
  const fresh=await call('master-create',{...newItem,request_id:randomUUID(),sku:'FEFO-1',barcode:'',lot_code:'FIRST',expiry:'2098-01-01'});assert.equal(fresh.status,200);
  const product=fresh.body.result.entity_id;
