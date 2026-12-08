@@ -159,3 +159,18 @@ test("collaboration candidate disabled by default and admitted selection derives
  assert.equal((await on(request("collaboration_approve",{table_session_id:site,challenge:site,member_id:site}))).status,400);
  assert.equal(calls.length,3);
 });
+
+test("collaborative settlement requires exact order ids and remains off by default",async()=>{
+ const calls=[];const rpc=async(name,args)=>{calls.push({name,args});return site};
+ const body={cash_id:site,table_session_id:site,request_id:site,method:"cash",amount_xaf:15000,reference:null,order_ids:[site]};
+ const off=createBusinessGateway({rpc,origins:[origin]});
+ assert.equal((await off(request("collaboration_collect",body))).status,403);
+ const on=createBusinessGateway({rpc,origins:[origin],allowCollaborationCandidate:true});
+ assert.equal((await on(request("collaboration_bill",{table_session_id:site}))).status,200);
+ assert.equal((await on(request("collaboration_collect",body))).status,200);
+ assert.deepEqual(calls[1],{name:"zp_collaboration_collect",args:{p_access:digest,p_site:site,p_cash:site,p_session:site,p_request:site,p_method:"cash",p_amount:15000,p_ref:null,p_expected_orders:[site]}});
+ assert.equal((await on(request("collaboration_collect",{...body,order_ids:[site,site]}))).status,400);
+ assert.equal((await on(request("collaboration_collect",{...body,order_ids:[]}))).status,400);
+ assert.equal((await on(request("collaboration_collect",{...body,member_id:site}))).status,400);
+ assert.equal(calls.length,2);
+});
