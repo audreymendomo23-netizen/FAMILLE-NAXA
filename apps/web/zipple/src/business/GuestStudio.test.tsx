@@ -140,7 +140,7 @@ test("home shortcuts are limited to three authorized role priorities and exclude
  assert.deepEqual(homeDestinations({priority:["home","profile","cash","cash","erp","orders","station"]},["home","profile","orders","station"]),["orders","station"]);
 });
 
-import {menuCategories,visibleMenuItems} from "./guest-menu-view.mjs";
+import {menuCategories,visibleMenuItems,diningUniverses,diningUniverseItems} from "./guest-menu-view.mjs";
 import {readFileSync as readRegressionSource} from "node:fs";
 test("table bill capability stays available without granting floor management",()=>{
  for(const role of ["server","cashier"]){
@@ -288,4 +288,27 @@ test("Android ALPHA keeps Material You primary and a role-scoped responsive home
  assert.match(native,/if\(maxWidth<320.dp\)/);
  assert.match(native,/when\(if\(tab in allowedIds\)tab else "home"\)/);
  assert.match(native,/secondary\.forEach/);
+});
+
+test("dining universes are derived only from actual published posts and preserve all items",()=>{
+ const items=[{id:"a",post:"kitchen"},{id:"b",post:"bar"},{id:"c"},{id:"d",post:"bar",available:false}];
+ assert.deepEqual(diningUniverses(items,"restaurant"),["all","kitchen","bar"]);
+ assert.deepEqual(diningUniverseItems(items,"restaurant","bar").map(i=>i.id),["b","d"]);
+ assert.deepEqual(diningUniverseItems(items,"restaurant","all"),items);
+ assert.deepEqual(diningUniverses(items,"snack_bar"),["all"]);
+ assert.deepEqual(diningUniverseItems(items,"snack_bar","bar"),items);
+ assert.deepEqual(diningUniverses([{id:"b",category:"Boissons"}],"restaurant"),["all"]);
+});
+test("Android bounded drawer and bottom navigation preserve site and account controls",()=>{
+ const root=readRegressionSource("apps/android/zipple/src/main/java/cm/naxa/zipple/MainActivity.kt","utf8");
+ assert.match(root,/enableEdgeToEdge\(\)/);
+ assert.match(root,/if\(current!=null&&unlocked\)\{\s*Column\(Modifier.fillMaxSize\(\).safeDrawingPadding\(\)/);
+ assert.match(root,/Box\(Modifier.weight\(1f\).fillMaxWidth\(\)\)/);
+ assert.match(root,/accountControls=accountControls,onHelp=\{supportOpen=true\}/);
+ for(const control of ["Synchroniser","Verrouiller","Déconnexion","Établissement autorisé"])assert.ok(root.includes(control));
+ const native=readRegressionSource("apps/android/zipple/src/main/java/cm/naxa/zipple/ZippleBusinessWorkspace.kt","utf8");
+ assert.match(native,/ModalNavigationDrawer\(drawerState=drawerState/);
+ assert.match(native,/NavigationBarItem\(selected=tab==d.id,onClick=d.action/);
+ assert.match(native,/accountControls\(\)/);
+ assert.match(native,/BackHandler\(enabled=!drawerState.isOpen&&tab!="home"\)/);
 });
