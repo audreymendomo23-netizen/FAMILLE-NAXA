@@ -24,10 +24,12 @@ export function beverageFamily(item){
  return item.post==="bar"||[item.category,item.subcategory].some(v=>families.other.includes(normalize(v)))?"other":null;
 }
 export function isGrillItem(item){return !beverageFamily(item)&&[item.category,item.subcategory].some(v=>["grillade","grillades","braise","braises","grillades et braises","grill","barbecue","soya","grilled food"].includes(normalize(v)))}
+export function isSnackItem(item){return item.post==="snack"&&!beverageFamily(item)&&!isGrillItem(item)}
 export function diningUniverses(items,space){
  const result=["all"];
  if(space==="restaurant"&&items.some(i=>i.post==="kitchen"&&!beverageFamily(i)))result.push("kitchen");
  if(["restaurant","snack_bar"].includes(space)&&items.some(isGrillItem))result.push("grill");
+ if(space==="snack_bar"&&items.some(isSnackItem))result.push("snack");
  if(["restaurant","snack_bar"].includes(space)&&items.some(i=>beverageFamily(i)))result.push("bar");
  return result;
 }
@@ -35,6 +37,7 @@ export function diningUniverseItems(items,space,universe){
  if(!diningUniverses(items,space).includes(universe)||universe==="all")return items;
  if(universe==="bar")return items.filter(i=>beverageFamily(i));
  if(universe==="grill")return items.filter(isGrillItem);
+ if(universe==="snack")return items.filter(isSnackItem);
  return items.filter(i=>i.post==="kitchen"&&!beverageFamily(i));
 }
 export function beverageFamilies(items){return ["cold","juice","wine","spirits","other"].filter(f=>items.some(i=>beverageFamily(i)===f))}
