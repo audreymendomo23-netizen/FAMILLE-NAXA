@@ -21,5 +21,8 @@ class BootikAccountCatalogTest {
   assertTrue(RetailProfileCode.entries.all{BootikAccountCatalog.stockFocus(it.code)!=null})
   assertTrue(DistributorProfileCode.entries.all{BootikAccountCatalog.stockFocus(it.code)!=null})
   assertNull(BootikAccountCatalog.stockFocus("unknown"))
+  assertTrue(RetailProfileCode.entries.all{BootikProfilePresentation.recognized(it.code,"retailer")&&!BootikProfilePresentation.recognized(it.code,"distributor")&&BootikProfilePresentation.label(it.code)!=it.code})
+  assertTrue(DistributorProfileCode.entries.all{BootikProfilePresentation.recognized(it.code,"distributor")&&!BootikProfilePresentation.recognized(it.code,"retailer")&&BootikProfilePresentation.label(it.code)!=it.code})
+  assertFalse(BootikProfilePresentation.recognized("unknown","retailer"))
  }
 }
