@@ -11,6 +11,7 @@ on:
       - 'docs/apps/zipple/n2-n5/refonte-collaboration-admission*'
       - 'docs/apps/zipple/n2-n5/refonte-collaboration-guest-bill*'
       - 'docs/apps/zipple/n2-n5/refonte-collaboration-payment-policy*'
+      - 'docs/apps/zipple/n2-n5/refonte-collaboration-recovery*'
       - 'docs/apps/zipple/n2-n5/business-gateway*.mjs'
       - '.github/workflows/zipple-refonte-guest-studio.yml'
   workflow_dispatch:
@@ -190,3 +191,9 @@ jobs:
           export PGDATABASE=zipple_collab_cash
           psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-collaboration-payment-policy.sql
           psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-collaboration-payment-policy.test.sql
+
+      - name: Organizer recovery, committed history and refund reconciliation
+        run: |
+          export PGDATABASE=zipple_collab_cash
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-collaboration-recovery.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-collaboration-recovery.test.sql
