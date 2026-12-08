@@ -224,7 +224,8 @@ internal class RequestKeys{
   val eventId=UUID.randomUUID().toString();val now=System.currentTimeMillis()
   val payload=JSONObject().put("item_id",selected).put("servings",servings).put("expected_version",version)
   ZippleOfflinePolicy.validate("produce",payload)
-  require(ZippleOfflinePolicy.mayQueue(session.role,session.permits(site),ZippleSyncSession.current===session,dao.blocked(session.organization,session.member,site)>0))
+  val reviewBlocked=dao.blocked(session.organization,session.member,site)>0
+  require(ZippleOfflinePolicy.mayQueue(session.role,session.permits(site),ZippleSyncSession.current===session,reviewBlocked))
   dao.enqueue(OfflineEvent(eventId=eventId,organizationId=session.organization,memberId=session.member,siteId=site,aggregateType="erp_produce",payloadJson=payload.toString(),deviceSequence=now,createdAtEpochMs=now))
   quantity="";counts();ZippleSyncSession.schedule(context)
   message=tr("En attente de validation serveur. Stock non modifié localement.","Awaiting server confirmation. Local stock unchanged.")
