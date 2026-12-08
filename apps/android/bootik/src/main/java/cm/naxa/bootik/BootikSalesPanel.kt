@@ -14,7 +14,8 @@ private data class CachedSaleItem(val balanceId:String,val name:String,val avail
 private fun decodeItems(a:JSONArray):List<CachedSaleItem> = (0 until a.length()).map{
  val j=a.getJSONObject(it);CachedSaleItem(j.getString("balance_id"),j.getString("display_name"),j.getDouble("available"),j.getLong("unit_price_fcfa"),j.optDouble("quantity_on_hand",Double.NaN),j.optString("stock_version",""),j.optString("sku",""),j.optString("barcode",""),j.optString("lot_code",""),j.optString("storage_label",""),j.optString("activity_name",""),j.optString("expires_at",""),j.optBoolean("is_serialized",false),j.optString("activity_id",""),j.optString("item_id",""),j.optString("base_unit_code",""),j.optJSONArray("sale_units")?.let{u->(0 until u.length()).map{n->val x=u.getJSONObject(n);x.getString("unit_code") to x.getDouble("factor")}}?:emptyList(),if(j.isNull("unit_cost_fcfa"))null else j.optString("unit_cost_fcfa")).also{v->require(v.balanceId.isNotBlank()&&v.available.isFinite()&&v.price>=0)}
 }
-@Composable fun BootikSalesPanel(api:BootikApi,dao:BootikScopedDao,session:BootikSession,site:String){
+@Composable fun BootikSalesPanel(api:BootikApi,dao:BootikScopedDao,session:BootikSession,site:String,screen:String="stock"){
+ val isCash=screen=="cash"
  val context=LocalContext.current
  val binding=remember(session,site,dao,api){BootikSyncScope(api,dao,session,site)}
  var automatic by remember(session.member,site){mutableStateOf(false)}
@@ -39,7 +40,7 @@ private fun decodeItems(a:JSONArray):List<CachedSaleItem> = (0 until a.length())
  LaunchedEffect(binding,automatic){BootikSync.setAutomatic(binding,automatic);if(automatic)BootikSync.schedule(context,binding)}
  LaunchedEffect(org,cacheMember,site){try{dao.purgeCatalogVersions(org,member,cacheMember);if(session.permitsOffline(site))dao.catalog(org,cacheMember,site)?.let{items=decodeItems(JSONArray(it.itemsJson));cacheTime=it.updatedAt};reload()}catch(e:Exception){if(e is kotlinx.coroutines.CancellationException)throw e;status="Stockage local indisponible"}}
  fun task(block:suspend ()->Unit){if(busy)return;busy=true;scope.launch{try{block()}catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception){status="Opération non confirmée. Vérifiez la connexion et les droits."}finally{try{reload()}catch(e:Exception){if(e is kotlinx.coroutines.CancellationException)throw e};busy=false}}}
- Text("Catalogue, caisse et synchronisation",style=MaterialTheme.typography.titleMedium)
+ Text(if(isCash)"Vente rapide et synchronisation" else "Stocks, inventaires et synchronisation",style=MaterialTheme.typography.titleMedium)
  LaunchedEffect(session,site){while(session.permitsOffline(site))kotlinx.coroutines.delay(1000);items=emptyList();selected="";cacheTime=0}
  Text(if(cacheTime>0)"Catalogue local disponible" else "Aucun catalogue local")
  Button(enabled=!busy,onClick={task{val a=api.fetchCatalog(session,site);val decoded=decodeItems(a);val now=System.currentTimeMillis();dao.cache(BootikCatalogCache(org,cacheMember,site,a.toString(),now));items=decoded;cacheTime=now;selected="";search="";activityFilter="";page=0;status="Catalogue actualisé"}}){Text("Actualiser le catalogue")}
@@ -53,18 +54,18 @@ private fun decodeItems(a:JSONArray):List<CachedSaleItem> = (0 until a.length())
  OutlinedTextField(quantity,{quantity=it},label={Text("Quantité")},singleLine=true,enabled=!busy)
  val n=quantity.toDoubleOrNull();val item=matches.firstOrNull{it.balanceId==selected}
  val chosenUnit=item?.units?.firstOrNull{it.first==saleUnit}?.first?:item?.baseUnit.orEmpty();val groupSale=item!=null&&item.itemId.isNotBlank()&&chosenUnit.isNotBlank()&&((item.lot.isNotBlank()&&item.lot!="null")||chosenUnit!=item.baseUnit||items.count{it.itemId==item.itemId}>1)
- item?.units?.forEach{(code,factor)->Row{RadioButton(chosenUnit==code,{saleUnit=code},enabled=!busy);Text("$code × $factor")}}
- if(groupSale)Text("Allocation automatique FEFO. Mouvements et transferts en unité de base.")
+ if(isCash)item?.units?.forEach{(code,factor)->Row{RadioButton(chosenUnit==code,{saleUnit=code},enabled=!busy);Text("$code × $factor")}}
+ if(isCash&&groupSale)Text("Allocation automatique FEFO. Mouvements et transferts en unité de base.")
  if(item!=null)Text("SKU : ${item.sku} • Activité : ${item.activity} • Lot : ${item.lot} • Péremption : ${item.expiry} • Emplacement : ${item.location}")
- Button(enabled=!busy&&n!=null&&n.isFinite()&&n>0&&item!=null&&!item.serialized,onClick={task{require(session.permitsOffline(site));val id=UUID.randomUUID().toString();val payload=JSONObject().put("quantity",n!!).put("unit_price_fcfa",item!!.price).put("idempotency_key",id);if(groupSale){payload.put("item_id",item.itemId).put("unit_code",chosenUnit)}else payload.put("balance_id",item.balanceId);dao.enqueue(BootikScopedEvent(id,org,member,site,System.currentTimeMillis(),payload.toString()));status="Vente en attente, aucune confirmation serveur";if(automatic)BootikSync.schedule(context,binding)}}){Text("Mettre la vente en file")}
- if(session.role!="staff"&&item!=null&&item.itemId.isNotBlank()){
+ if(isCash)Button(enabled=!busy&&n!=null&&n.isFinite()&&n>0&&item!=null&&!item.serialized,onClick={task{require(session.permitsOffline(site));val id=UUID.randomUUID().toString();val payload=JSONObject().put("quantity",n!!).put("unit_price_fcfa",item!!.price).put("idempotency_key",id);if(groupSale){payload.put("item_id",item.itemId).put("unit_code",chosenUnit)}else payload.put("balance_id",item.balanceId);dao.enqueue(BootikScopedEvent(id,org,member,site,System.currentTimeMillis(),payload.toString()));status="Vente en attente, aucune confirmation serveur";if(automatic)BootikSync.schedule(context,binding)}}){Text("Mettre la vente en file")}
+ if(!isCash&&session.role!="staff"&&item!=null&&item.itemId.isNotBlank()){
   Text("Lots et conditionnements",style=MaterialTheme.typography.titleMedium)
   listOf("lot" to "Nouveau lot","unit" to "Unité de vente").forEach{(k,label)->Row{RadioButton(setupKind==k,{setupKind=k},enabled=!busy);Text(label)}}
   OutlinedTextField(setupCode,{setupCode=it},label={Text("Code")},enabled=!busy,singleLine=true)
   if(setupKind=="lot"){OutlinedTextField(setupExpiry,{setupExpiry=it},label={Text("Péremption AAAA-MM-JJ")},enabled=!busy,singleLine=true);OutlinedTextField(setupOrigin,{setupOrigin=it},label={Text("Origine")},enabled=!busy,singleLine=true)}else OutlinedTextField(setupFactor,{setupFactor=it},label={Text("Nombre d’unités de base")},enabled=!busy,singleLine=true)
   Button(enabled=!busy&&setupCode.isNotBlank()&&!item.serialized,onClick={task{val p=JSONObject().put("kind",setupKind).put("item_id",item.itemId);if(setupKind=="lot")p.put("lot_code",setupCode.trim()).put("expiry",setupExpiry).put("origin",setupOrigin)else p.put("unit_code",setupCode.trim()).put("factor",setupFactor.toDouble());val id=requestId("setup",p);p.put("request_id",id);check(api.operation(session,site,"stock-setup",p).getString("setup_id").isNotBlank());requests.remove("setup");setupCode="";status="Configuration confirmée. Actualisez le catalogue."}}){Text("Enregistrer la configuration")}
  }
- if(session.role!="staff"){
+ if(!isCash&&session.role!="staff"){
   Text("Réceptions, pertes et comptages",style=MaterialTheme.typography.titleMedium)
   Text("Sélectionnez un article, actualisez le stock si nécessaire. Quantité ci-dessus ; aucune modification avant confirmation serveur.")
   if(item!=null&&item.version.isNotBlank())Text("Quantité physique de référence : "+item.onHand+" • Coût moyen : "+(item.unitCost?.let{"$it FCFA"}?:"Non renseigné"))
@@ -77,7 +78,7 @@ private fun decodeItems(a:JSONArray):List<CachedSaleItem> = (0 until a.length())
    if(stockKind=="receipt"&&landedCost.isNotBlank())payload.put("landed_cost_fcfa",landedCost.toLong());dao.enqueue(BootikScopedEvent(id,org,member,site,System.currentTimeMillis(),payload.toString()));reason="";landedCost="";status="Mouvement en attente, aucun stock confirmé";if(automatic)BootikSync.schedule(context,binding)
   }}){Text("Mettre le mouvement en file")}
  }
- if(session.role!="staff"){
+ if(!isCash&&session.role!="staff"){
   Text("Indicateurs et valorisation du stock",style=MaterialTheme.typography.titleMedium)
   Button(enabled=!busy,onClick={task{val result=api.operation(session,site,"stock-health",JSONObject());val a=result.getJSONArray("items");health=(0 until a.length()).map{a.getJSONObject(it)};healthAt=result.optString("as_of")}}){Text("Actualiser les alertes stock")}
   val scopedHealth=health.filter{activityFilter.isBlank()||it.optString("activity_id")==activityFilter}
@@ -98,7 +99,7 @@ private fun decodeItems(a:JSONArray):List<CachedSaleItem> = (0 until a.length())
   OutlinedTextField(transferQty,{transferQty=it},label={Text("Quantité reçue")},enabled=!busy)
   Button(enabled=!busy&&transferId.isNotBlank()&&(transferQty.toDoubleOrNull()?.let{it.isFinite()&&it>0}==true)&&transferReason.trim().length>=3,onClick={task{val p=JSONObject().put("transfer_id",transferId).put("quantity",transferQty.toDouble()).put("reason",transferReason.trim());val id=requestId("receive",p);p.put("receipt_id",id);check(api.operation(session,site,"transfer-receive",p).getString("receipt_id")==id);requests.remove("receive");transfers=emptyList();transferId="";transferQty="";transferReason="";status="Réception confirmée. Actualisez le catalogue et les transferts."}}){Text("Confirmer la réception")}
  }
- Button(enabled=!busy,onClick={task{val all=dao.events(org,member,site);if(all.any{it.state in setOf("conflict","rejected")}){status="Corrigez le conflit avant de synchroniser";return@task};val count=BootikSync.flush(binding);status="$count réponse(s) traitée(s)"}}){Text("Synchroniser les ventes")}
+ Button(enabled=!busy,onClick={task{val all=dao.events(org,member,site);if(all.any{it.state in setOf("conflict","rejected")}){status="Corrigez le conflit avant de synchroniser";return@task};val count=BootikSync.flush(binding);status="$count réponse(s) traitée(s)"}}){Text("Synchroniser les opérations")}
  Row{Checkbox(automatic,{automatic=it;BootikSync.setAutomatic(binding,it)},enabled=!busy);Text("Synchroniser automatiquement au retour du réseau")}
  Text(events.count{it.state=="queued"}.toString()+" en attente")
  events.takeLast(20).reversed().forEach{e->Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(6.dp)){Text((JSONObject(e.payload).optString("_bootik_action").takeIf{it.isNotBlank()}?.let{"Brouillon $it • "} ?: "")+e.eventId.take(8)+" • "+when(e.state){"acknowledged"->"Confirmée";"queued"->"En attente";"discarded"->"Abandonnée";else->"Conflit / refus"});if(e.state in setOf("conflict","rejected"))TextButton(enabled=!busy,onClick={task{check(dao.discard(e.eventId,org,member,site)==1);status="Conflit abandonné localement"}}){Text("Abandonner")}}}

@@ -124,6 +124,8 @@ import org.json.JSONObject
  var consent by remember(site){mutableStateOf(false)}
  BootikWorkspaceSection(route=="overview"){
  Text(BootikWorkspacePolicy.title(current.role),style=MaterialTheme.typography.titleLarge)
+ Text(BootikAccountCatalog.memberLabel(current.functionCode.orEmpty(),current.role),style=MaterialTheme.typography.titleMedium)
+ FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){BootikWorkspacePolicy.quick(current.role,current.functionCode).forEach{item->OutlinedButton(onClick={selectRoute(item.id)}){Text(item.label)}}}
  if(current.role=="promoteur")BootikOrganizationMode(current,site,busy||requestId.isNotBlank(),::selectRoute){id->site=id;message=""}
  var activityRows by remember(current.organization,current.member,site){mutableStateOf<List<JSONObject>?>(null)}
  Button(enabled=!busy,onClick={task{val rows=api.operation(current,site,"activities",JSONObject()).getJSONArray("activities");activityRows=(0 until rows.length()).map{rows.getJSONObject(it)}}}){Text("Afficher mes activités")}
@@ -133,7 +135,7 @@ import org.json.JSONObject
  }
  BootikWorkspaceSection(route=="profile"){
  Text("Mon compte")
- Text(when(current.role){"promoteur"->"Promoteur";"manager"->"Manager";else->"Employé"})
+ Text(BootikAccountCatalog.memberLabel(current.functionCode.orEmpty(),current.role))
  if(Build.VERSION.SDK_INT>=28&&memberKey!=null){
  var bioEnabled by remember(memberKey){mutableStateOf(biometricPrefs.getBoolean(memberKey,false))}
  Row{Checkbox(bioEnabled,{bioEnabled=it;biometricPrefs.edit().putBoolean(memberKey,it).apply()},enabled=!busy);Text("Autoriser le déverrouillage biométrique")}
@@ -163,7 +165,7 @@ import org.json.JSONObject
  }
  BootikWorkspaceSection(route=="security"){key(current.organization,current.member,site){BootikSecurityPanel(api,current,site)}}
  BootikWorkspaceSection(route=="cash"){key(current.organization,current.member,site){BootikCashPanel(api,current,site)}}
- BootikWorkspaceSection(route=="stock"){key(current.organization,current.member,site){BootikSalesPanel(api,offline,current,site)}}
+ BootikWorkspaceSection(route=="stock"||route=="cash"){key(current.organization,current.member,site){BootikSalesPanel(api,offline,current,site,route)}}
  if(current.role!="staff")key(current.organization,current.member,site){
   BootikMasterPanel(api,current,site,route)
  }

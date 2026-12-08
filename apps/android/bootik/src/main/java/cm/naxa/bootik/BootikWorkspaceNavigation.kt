@@ -16,6 +16,8 @@ internal object BootikWorkspacePolicy {
  "manager" to listOf("overview","cash","stock","purchases","catalog","customers","finance","team","billing","security","profile","assistance"),
  "staff" to listOf("overview","cash","stock","team","profile","security","billing","assistance"))
  fun routes(role:String)=orders[role].orEmpty().map { id->BootikNavItem(id,if(role=="staff"&&id=="billing")"Mes droits" else if(role=="staff"&&id=="team")"Mon pointage" else items.getValue(id)) }
+ private val professionalQuick=mapOf("director" to listOf("finance","customers","stock","team"),"site_manager" to listOf("stock","cash","purchases","team"),"stock_manager" to listOf("stock","catalog","purchases"),"buyer" to listOf("purchases","catalog","stock"),"cashier" to listOf("cash","stock","team"),"accountant" to listOf("finance","cash","purchases"),"auditor" to listOf("finance","stock","security"),"delivery" to listOf("stock","team","assistance"),"territory_manager" to listOf("customers","team","stock"),"sales" to listOf("stock","team","assistance"),"picker" to listOf("stock","catalog"),"collection" to listOf("cash","team"),"crm" to listOf("stock","team","assistance"))
+ fun quick(role:String,functionCode:String?)=if(role=="promoteur"||functionCode==null)routes(role).drop(1).take(3) else (professionalQuick[functionCode]?:emptyList()).mapNotNull{id->routes(role).firstOrNull{it.id==id}}
  fun safe(role:String,id:String)=if(routes(role).any{it.id==id})id else "overview"
  fun title(role:String)=when(role){"promoteur"->"Pilotage de votre entreprise";"manager"->"Gestion de votre site";else->"Votre espace de travail"}
 }
