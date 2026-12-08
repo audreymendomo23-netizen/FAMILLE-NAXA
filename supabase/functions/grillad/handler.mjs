@@ -137,10 +137,10 @@ export async function handle(request,env,fetcher=fetch){
    const response=reply(200,{result:{user_id:uid,access:s.access_token,refresh:s.refresh_token,...w}});delivered=true;return response;
    }finally{if(!delivered)await closeDeniedSession(s?.access_token)}
   }
-  if(['connect_catalog','connect_submit','connect_status','connect_pair'].includes(body.action)){
+  if(['connect_catalog','connect_submit','connect_status','connect_pair','menu_design_public'].includes(body.action)){
    if(!env.service||typeof body.qr!=='string'||!/^[A-Za-z0-9_-]{32,128}$/.test(body.qr))return reply(403,{error:'PARTNER_UNAVAILABLE'});
    const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(body.qr));const hash=Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,'0')).join('');
-   let rpc='grillad_connect_catalog',params={p_hash:hash};
+   let rpc=body.action==='menu_design_public'?'grillad_menu_design_public':'grillad_connect_catalog',params={p_hash:hash};
    if(body.action==='connect_pair'){if(typeof body.table!=='string'||!/^[0-9a-f]{64}$/.test(body.table))return reply(400,{error:'TABLE_TOKEN'});const raw=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(body.table));rpc='grillad_connect_pair_check';params={...params,p_zipple_hash:Array.from(new Uint8Array(raw),x=>x.toString(16).padStart(2,'0')).join('')}}
    if(body.action==='connect_submit'){if(!uuid.test(body.order)||!Array.isArray(body.lines))return reply(400,{error:'ORDER'});rpc='grillad_connect_submit';params={...params,p_order:body.order,p_lines:body.lines}}
    if(body.action==='connect_status'){if(!uuid.test(body.order))return reply(400,{error:'ORDER'});rpc='grillad_connect_status';params={...params,p_order:body.order}}
@@ -188,6 +188,8 @@ const c=ctx.result;const parsed=parsePromoteurPaymentSms(body.sms,c.channel,leve
   if(body.action==='workspace')return upstream(await post('/rest/v1/rpc/grillad_workspace',{},token));
   if(!uuid.test(body.org)||!uuid.test(body.site))return reply(400,{error:'SCOPE'});
   const scope={p_org:body.org,p_site:body.site};
+  if(body.action==='menu_design_read')return upstream(await post('/rest/v1/rpc/grillad_menu_design_read',scope,token));
+  if(body.action==='menu_design_write'&&Number.isSafeInteger(body.revision)&&body.revision>=0&&typeof body.publish==='boolean'&&body.design&&typeof body.design==='object'&&!Array.isArray(body.design)&&JSON.stringify(body.design).length<=710000)return upstream(await post('/rest/v1/rpc/grillad_menu_design_write',{...scope,p_revision:body.revision,p_design:body.design,p_publish:body.publish},token));
   if(body.action==='referral'&&['list','generate','attach'].includes(body.operation)&&(body.code==null||typeof body.code==='string'&&body.code.length<=40))return upstream(await post('/rest/v1/rpc/grillad_referral',{...scope,p_action:body.operation,p_code:body.code??null},token));
   if(body.action==='support_call'&&uuid.test(body.ticket)&&['read','request','offer','stop_screen','end'].includes(body.operation)&&(body.sdp==null||typeof body.sdp==='string'&&body.sdp.length<=65536))return upstream(await post('/rest/v1/rpc/grillad_customer_call',{...scope,p_ticket:body.ticket,p_action:body.operation,p_sdp:body.sdp??null,p_screen:body.screen===true},token));
   if(body.action==='support_thread'&&uuid.test(body.ticket)&&(body.event==null||uuid.test(body.event)&&typeof body.message==='string'&&body.message.length<=2000))return upstream(await post('/rest/v1/rpc/grillad_support_thread',{...scope,p_ticket:body.ticket,p_event:body.event??null,p_body:body.message??null},token));
