@@ -374,7 +374,9 @@ test("physical count conversion and supervised controls are explicit",()=>{
 
 import {FinanceRead,SalesRead} from "./SpecialistOffice";
 test("accountant and commercial candidate cards are distinct",()=>{
- assert.deepEqual(specialistRoles({space:"snack_bar",roles:["accountant","sales","plonge"]}),["accountant","sales"]);
+ assert.deepEqual(specialistRoles({space:"snack_bar",roles:["accountant","sales","plonge"]}),["accountant"]);
+ assert.deepEqual(specialistRoles({space:"restaurant",roles:["accountant","sales","plonge"]}),["plonge","accountant","sales"]);
+ assert.deepEqual(specialistRoles({space:null,roles:["sales"]}),[]);
  const call=async()=>{throw Error("no call during render")};
  assert.match(renderToStaticMarkup(<FinanceRead call={call} en={false}/>),/Journaux et balance/);
  assert.match(renderToStaticMarkup(<SalesRead call={call} en={false} manage={false}/>),/Mon portefeuille commercial/);

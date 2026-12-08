@@ -45,7 +45,7 @@ begin
  select sm.space into space from public.zp_site_modes sm where sm.site_id=p_site and sm.org_id=m.org_id for update;
  if space is null then raise exception 'DENIED';end if;
  if p_enabled then
-  if public.zp_paid_plan(m.org_id) is distinct from 'PREMIUM' or (p_role='plonge' and space<>'restaurant') or not exists(
+  if public.zp_paid_plan(m.org_id) is distinct from 'PREMIUM' or (p_role in ('plonge','sales') and space<>'restaurant') or not exists(
    select 1 from public.zp_members u join public.zp_site_scopes sc on sc.member_id=u.id and sc.org_id=u.org_id
    where u.id=p_member and u.org_id=m.org_id and sc.site_id=p_site and u.active and not u.reset_pending and u.role_code='staff') then raise exception 'DENIED';end if;
   insert into public.zp_specialist_grants(org_id,site_id,member_id,role,granted_by) values(m.org_id,p_site,p_member,p_role,m.id) on conflict do nothing;
@@ -67,7 +67,7 @@ begin
   select coalesce(jsonb_agg(to_jsonb(x) order by x.label,x.id),'[]') into members from (
    select u.id,coalesce(d.display_name,u.login_id) label from public.zp_members u join public.zp_site_scopes sc on sc.member_id=u.id and sc.org_id=u.org_id left join public.zp_profile_details d on d.member_id=u.id
    where sc.site_id=p_site and u.org_id=m.org_id and u.active and not u.reset_pending and u.role_code='staff' order by u.id limit 200)x;
-  select coalesce(jsonb_agg(jsonb_build_object('member_id',g.member_id,'role',g.role) order by g.member_id,g.role),'[]') into grants from public.zp_specialist_grants g where g.org_id=m.org_id and g.site_id=p_site;
+  select coalesce(jsonb_agg(jsonb_build_object('member_id',g.member_id,'role',g.role) order by g.member_id,g.role),'[]') into grants from public.zp_specialist_grants g where g.org_id=m.org_id and g.site_id=p_site and (g.role<>'sales' or space='restaurant');
   -- Multi-site directory uses only the actor's active authorized sites; no financial aggregation.
   select coalesce(jsonb_agg(to_jsonb(x) order by x.name,x.id),'[]') into sites from (
    select s.id,s.name,sm.space from public.zp_sites s join public.zp_site_scopes sc on sc.site_id=s.id and sc.org_id=s.org_id left join public.zp_site_modes sm on sm.site_id=s.id and sm.org_id=s.org_id
@@ -77,7 +77,7 @@ begin
  if m.role_code<>'staff' or public.zp_operational_plan(m.org_id) is distinct from 'PREMIUM' or space is null then
   return jsonb_build_object('roles','[]'::jsonb,'stock',stock,'tasks',tasks,'members',members,'grants',grants,'sites',sites,'can_grant',false,'space',space);
  end if;
- select coalesce(jsonb_agg(g.role order by g.role),'[]') into roles from public.zp_specialist_grants g where g.org_id=m.org_id and g.site_id=p_site and g.member_id=m.id and (g.role<>'plonge' or space='restaurant');
+ select coalesce(jsonb_agg(g.role order by g.role),'[]') into roles from public.zp_specialist_grants g where g.org_id=m.org_id and g.site_id=p_site and g.member_id=m.id and (g.role not in ('plonge','sales') or space='restaurant');
  if roles ? 'stock' then
   select coalesce(jsonb_agg(to_jsonb(x) order by x.name,x.id),'[]') into stock from (
    select i.id,i.name,i.unit,i.reorder_milli,coalesce((select sum(l.remaining_milli) from public.zp_ingredient_lots l where l.ingredient_id=i.id and l.org_id=m.org_id and l.site_id=p_site and (l.expires_on is null or l.expires_on>=(now() at time zone 'Africa/Douala')::date) and (l.usable_until is null or l.usable_until>now())),0) available_milli
@@ -113,7 +113,7 @@ declare m public.zp_members;
 begin
  m:=public.zp_business_actor(p_access,p_site);
  if m.role_code<>'staff' or public.zp_operational_plan(m.org_id) is distinct from 'PREMIUM' or not exists(
- select 1 from public.zp_specialist_grants g join public.zp_site_modes sm on sm.site_id=g.site_id and sm.org_id=g.org_id where g.member_id=m.id and g.org_id=m.org_id and g.site_id=p_site and g.role=p_role and (g.role<>'plonge' or sm.space='restaurant')) then raise exception 'DENIED';end if;
+ select 1 from public.zp_specialist_grants g join public.zp_site_modes sm on sm.site_id=g.site_id and sm.org_id=g.org_id where g.member_id=m.id and g.org_id=m.org_id and g.site_id=p_site and g.role=p_role and (g.role not in ('plonge','sales') or sm.space='restaurant')) then raise exception 'DENIED';end if;
  return m;
 end $f$;
 create function public.zp_specialist_count_snapshot(p_access text,p_site uuid) returns jsonb
@@ -240,6 +240,7 @@ language plpgsql stable security invoker set search_path=pg_catalog,public as $f
 declare m public.zp_members;customers jsonb;followups jsonb;objectives jsonb;assignments jsonb;employees jsonb;manage boolean;
 begin
  m:=public.zp_business_actor(p_access,p_site);manage:=m.role_code in ('promoteur','manager');
+ if not exists(select 1 from public.zp_site_modes sm where sm.site_id=p_site and sm.org_id=m.org_id and sm.space='restaurant') then raise exception 'DENIED';end if;
  if manage then
  select coalesce(jsonb_agg(to_jsonb(x) order by x.display_name,x.id),'[]') into customers from (
  select c.id,c.display_name from public.zp_customers c where c.org_id=m.org_id and (exists(select 1 from public.zp_customer_order_links l where l.customer_id=c.id and l.org_id=m.org_id and l.site_id=p_site) or exists(select 1 from public.zp_customer_followups f where f.customer_id=c.id and f.org_id=m.org_id and f.site_id=p_site) or exists(select 1 from public.zp_sales_portfolios p where p.customer_id=c.id and p.org_id=m.org_id and p.site_id=p_site)) order by c.display_name,c.id limit 200)x;
@@ -264,6 +265,7 @@ begin
  if p_enabled is null then raise exception 'INVALID_INPUT';end if;
  perform 1 from public.zp_site_modes where site_id=p_site and org_id=m.org_id for update;
  if p_enabled then
+ if not exists(select 1 from public.zp_site_modes sm where sm.site_id=p_site and sm.org_id=m.org_id and sm.space='restaurant') then raise exception 'DENIED';end if;
  if not exists(select 1 from public.zp_specialist_grants g join public.zp_members u on u.id=g.member_id and u.org_id=g.org_id join public.zp_site_scopes sc on sc.member_id=u.id and sc.org_id=u.org_id and sc.site_id=g.site_id where g.org_id=m.org_id and g.site_id=p_site and g.member_id=p_member and g.role='sales' and u.active and not u.reset_pending and u.role_code='staff') or not exists(select 1 from public.zp_customers c where c.id=p_customer and c.org_id=m.org_id and (exists(select 1 from public.zp_customer_order_links l where l.customer_id=c.id and l.org_id=m.org_id and l.site_id=p_site) or exists(select 1 from public.zp_customer_followups f where f.customer_id=c.id and f.org_id=m.org_id and f.site_id=p_site) or exists(select 1 from public.zp_sales_portfolios p where p.customer_id=c.id and p.org_id=m.org_id and p.site_id=p_site))) then raise exception 'DENIED';end if;
  insert into public.zp_sales_portfolios(org_id,site_id,member_id,customer_id,assigned_by) values(m.org_id,p_site,p_member,p_customer,m.id) on conflict do nothing;
  else delete from public.zp_sales_portfolios where org_id=m.org_id and site_id=p_site and member_id=p_member and customer_id=p_customer;end if;

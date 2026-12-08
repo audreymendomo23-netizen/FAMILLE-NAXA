@@ -105,6 +105,9 @@ begin
 
  declare cust uuid;unassigned uuid;follow uuid;today date:=(now() at time zone 'Africa/Douala')::date;req uuid:=gen_random_uuid();
  begin
+  begin perform public.zp_specialist_grant(repeat('a',64),s,'32000000-0000-0000-0000-000000000002','sales',true);raise exception 'SNACK_SALES_GRANT';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
+  begin perform public.zp_sales_workspace(repeat('a',64),s);raise exception 'SNACK_SALES_MANAGE';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
+  update public.zp_site_modes set space='restaurant' where site_id=s;
   perform public.zp_specialist_grant(repeat('a',64),s,'32000000-0000-0000-0000-000000000002','sales',true);
   cust:=public.zp_customer_add(repeat('a',64),s,'Assigned customer',null);
   unassigned:=public.zp_customer_add(repeat('a',64),s,'Unassigned customer',null);
@@ -116,6 +119,15 @@ begin
   if follow is distinct from public.zp_sales_followup(repeat('b',64),s,cust,req,'Contact','telephone',today) then raise exception 'FOLLOWUP_DUPLICATE';end if;
   perform public.zp_sales_followup_complete(repeat('b',64),s,follow);
   if not exists(select 1 from public.zp_customer_followups where id=follow and completed_at is not null) then raise exception 'FOLLOWUP_NOT_DONE';end if;
+  update public.zp_site_modes set space='snack_bar',bar_enabled=false,delivery_enabled=false where site_id=s;
+  if public.zp_specialist_workspace(repeat('b',64),s)->'roles' ? 'sales' then raise exception 'SNACK_SALES_VISIBLE';end if;
+  if exists(select 1 from jsonb_array_elements(public.zp_specialist_workspace(repeat('a',64),s)->'grants') g where g->>'role'='sales') then raise exception 'SNACK_SALES_GRANT_VISIBLE';end if;
+  begin perform public.zp_sales_workspace(repeat('b',64),s);raise exception 'SNACK_SALES_READ';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
+  begin perform public.zp_sales_followup(repeat('b',64),s,cust,gen_random_uuid(),'Contact','telephone',today);raise exception 'SNACK_SALES_WRITE';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
+  begin perform public.zp_sales_followup_complete(repeat('b',64),s,follow);raise exception 'SNACK_SALES_COMPLETE';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
+  begin perform public.zp_sales_assign(repeat('a',64),s,'32000000-0000-0000-0000-000000000002',cust,true);raise exception 'SNACK_SALES_ASSIGN';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
+  if not exists(select 1 from public.zp_customer_followups where id=follow and completed_at is not null) then raise exception 'SALES_HISTORY_LOST';end if;
+  update public.zp_site_modes set space='restaurant' where site_id=s;
   perform public.zp_sales_assign(repeat('a',64),s,'32000000-0000-0000-0000-000000000002',cust,false);
   if jsonb_array_length(public.zp_sales_workspace(repeat('b',64),s)->'customers')<>0 then raise exception 'SALES_REVOKED';end if;
  end;
