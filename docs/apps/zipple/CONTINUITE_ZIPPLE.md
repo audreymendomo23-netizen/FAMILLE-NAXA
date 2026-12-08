@@ -2,6 +2,8 @@
 
 ## MANDAT FONDATEUR PRIORITAIRE — REFONTE DES EXPÉRIENCES MÉTIER — 08/12/2026
 **Lecture obligatoire avant toute intervention ZIPPLE. Statut : OUVERT — non-conformité commerciale bloquante à corriger.**
+**VALIDATION FONDATEUR — IMMERSIVE DINING EXPERIENCE — 08/12/2026.** Les trois univers clients Atelier du Chef, Comptoir Virtuel et Snack Builder sont validés. Exigence transversale : chacun des 18 espaces professionnels et des 2 espaces QR doit atteindre le même niveau d'exigence du design, avec identité commune et rendu métier distinct, sans reproduire le menu générique. Rôle de clôture : Principal Product Experience & ERP Architect ; direction immersive : Principal Immersive Commerce Architect ; design system : Principal Cross-Platform Design Systems & Motion Architect ; droits : Principal IAM Architect ; qualification : Principal QA & Release Engineer. Conserver les règles de §11 du cahier de refonte, trois modes collaboratifs, Android ALPHA, photos produit réelles et variantes effectivement publiées, fallback léger et mode classique. Aucun rôle ou droit inventé. Les médias/3D ne sont pas prérequis au parcours rapide. Pas de clôture sur un simple build.
+
 Références : [Cahier de refonte V1.0](../../cahiers-des-charges/ZIPPLE_REFONTE_EXPERIENCES_V1_0.md) ; [Cahier V2.0 et addendum normatif](../../cahiers-des-charges/ZIPPLE_V2_0.md).
 Rôle de clôture : **Principal ERP Product Architect — Role-Based Experience & Business Architecture**, avec spécialistes seniors selon R01–R09. Capitaliser sur l'existant, travailler en BULKs parallèles compatibles, préserver le mandat Android ALPHA ci-dessous. Pas de modification des autres applications.
 - Cause : le fondateur constate en production un espace métier trop générique ; audit code release 5ce5edc15ad6609aa091693ab684f84e8fbf7b6f, Android ZippleBusinessWorkspace (boutons non filtrés initialement), Web BusinessWorkspace (filtrage partiel, menu commun). Pas de certification des versions servies ni de recette complète à ce stade.
@@ -15,7 +17,7 @@ Rôle de clôture : **Principal ERP Product Architect — Role-Based Experience 
 | R01 Audit et cartographie | OUVERT (audit code initial) | Inventaire révision servie et écarts par profil |
 | R02 IAM et activité | OUVERT | Affectations + autorisations + routage |
 | R03 Espaces métier | DÉMARRÉ — candidat partiel | 18 expériences pro, pas de menu générique |
-| R04 UI/UX et motion | DÉMARRÉ — studio QR candidat | Design system, finition commerciale contextualisée |
+| R04 UI/UX et motion | DÉMARRÉ — socle client et professionnel Web/Android | Design system, finition commerciale contextualisée |
 | R05 QR et collaboration | DÉMARRÉ — composition, multi-session ouvert | 2 expériences QR, 3 modes, sessions concurrentes |
 | R06 Addition, paiements | OUVERT | Allocations, reçus, écritures exactes |
 | R07 Parité et offline | OUVERT | Web/PWA/Android, reprise et responsive |
@@ -1323,3 +1325,9 @@ Proposition à valider par le fondateur : Atelier du Chef (Restaurant-Bar : choi
 Qualification ajoutée : 755f6e7 (3 tests : rendu/choix/prix, rejets, régression démo), 505099f (workflow isolé build + tests sans déploiement). Aucun run remonté lors du contrôle initial. Extension immersive proposée au cahier refonte §11 (16c2166), à arbitrer ; pas de qualification annoncée.
 
 **Contrôle CI ultérieur — 08/12/2026 :** [run 47994105510](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/47994105510), commit 505099fd, job 147233135352 SUCCESS ; étapes « Guest composer contract tests » et « Build only (no deployment) » SUCCESS, trois tests de contrat/démo et build Web. Qualification technique de cette passe Web uniquement ; Android, recette navigateur réelle, 3D, variantes de température, médias et collaboration multi-participants restent ouverts. Aucune publication.
+
+## 08/12/2026 — Validation de la direction immersive et extension professionnelle
+- Validation explicite du fondateur : même niveau de design pour tous les espaces. Documentation V2.0 et refonte à lire ensemble.
+- Web : 9b5639d/99151ba (ExperienceShell, CSS), 0be5380 (raccordement BusinessWorkspace), 43ebb15/43899ca (carte QR, contexte activité, cartes et total). Quatre essentiels maximum filtrés par destinations déjà autorisées, catégories secondaires repliables, statut réseau, rendu responsive et réduction mouvement. Profils reconnus par rôle de session et grants server/floor/cashier existants ; pas de nouveaux droits ; le cas personnel sans grants conserve son parcours historique. Les 18 dashboards dédiés ne sont pas encore livrés.
+- Android : bb7b246, carte de contexte, quatre essentiels maximum selon grants, espaces secondaires repliables, boutons gestion limités à promoteur/responsable, livraison masquée en Snack-Bar ou contexte non confirmé. Aucun backend modifié ; il reste à qualifier la parité et la navigation native/tiroir du mandat ALPHA.
+- 3db9cf0 : ajout de 2 tests de rendu statique de navigation et état hors connexion aux 3 tests studio ; vérifier run CI et recette navigateur. Tests UI historiques à adapter uniquement si nécessaire, sans affaiblir assertions de droits/métier. Android build non constaté. R02, R05 multi-participants, R06, R07, R08, R09 ouverts. Aucune publication production.
