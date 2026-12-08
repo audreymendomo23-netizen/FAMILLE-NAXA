@@ -10,7 +10,8 @@ export default defineConfig(({mode})=>{
  const firstUse=env.VITE_GRILLAD_FIRST_USE??(pagesRelease?'true':'false');
  return {define:{'import.meta.env.VITE_GRILLAD_FIRST_USE':JSON.stringify(firstUse)},plugins:[react(),{name:'grillad-pwa-shell',apply:'build',closeBundle(){
  const dist=resolve(process.cwd(),'dist');const assets=readdirSync(resolve(dist,'assets')).map(x=>'/assets/'+x).sort();
- const files=['/index.html','/manifest.webmanifest','/grillad-placeholder.svg',...assets];const hash=createHash('sha256');
+ const menuPhotos=readdirSync(resolve(dist,'grillad-menu')).filter(x=>/^[a-z0-9-]+-[a-f0-9]{16}\.webp$/.test(x)).map(x=>'/grillad-menu/'+x).sort();
+ const files=['/index.html','/manifest.webmanifest','/grillad-placeholder.svg',...assets,...menuPhotos];const hash=createHash('sha256');
  for(const p of files)hash.update(readFileSync(resolve(dist,p.slice(1))));
  const sw=resolve(dist,'sw.js');writeFileSync(sw,readFileSync(sw,'utf8').replace('__GRILLAD_ASSETS__',JSON.stringify(files)).replace('__GRILLAD_BUILD__',hash.digest('hex').slice(0,16)));
  if(pagesRelease){const sha=process.env.CF_PAGES_COMMIT_SHA??'';writeFileSync(resolve(dist,'grillad-release.json'),JSON.stringify({commit:/^[a-f0-9]{40}$/.test(sha)?sha:null,first_use:firstUse==='true'})+'\n');}
