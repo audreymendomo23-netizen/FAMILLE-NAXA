@@ -837,6 +837,7 @@ test('real PostgreSQL scoped API: login, trial, catalog, sale, consent, revoke, 
  await assert.rejects(db.query('select * from bootik.bk_network_invitations'));
 
  // D16: real standard-item publication, matched SKU/barcode, fixed-price order, reservation, partial shipment/receipt.
+ {
  const sellerItem=randomUUID(),sellerBalance=randomUUID(),barcode='B2B-'+sellerItem;
  await one('update bootik.bk_catalog_items set barcode=$1 where id=$2',[barcode,netItem]);
  await one("insert into bootik.bk_catalog_items(id,app_id,organization_id,activity_id,sku,barcode,display_name,base_unit_code) values($1,$2,$3,$4,'SELLER-B2B',$5,'Produit réseau','unit')",[sellerItem,a,sellerOrg,sellerAct,barcode]);
@@ -869,6 +870,33 @@ test('real PostgreSQL scoped API: login, trial, catalog, sale, consent, revoke, 
  assert.equal((await buyerTrade({...submit,request_id:randomUUID()})).status,403);
  await assert.rejects(db.query('select * from bootik.bk_trade_fulfillment'));
  await assert.rejects(db.query('select * from bootik.bk_trade_action_receipts'));
+
+ // D17: revised price/quantity require explicit buyer approval. No reservation before confirmation.
+ assert.equal((await sellerTrade({...publish,request_id:randomUUID()})).status,200);
+ const second=(await buyerTrade({...submit,request_id:randomUUID()})).body.result.id;
+ const action2=(kind,extras={})=>({kind,order_id:second,request_id:randomUUID(),...extras});
+ const counter=action2('counter',{quantity:'3',price_fcfa:'120',note:'Quantité disponible réduite'});
+ assert.equal((await buyerTrade(counter)).status,403);
+ assert.equal((await sellerTrade(counter)).body.result.state,'waiting_buyer_confirmation');
+ assert.equal(Number((await one('select quantity_reserved from bootik.bk_inventory_balances where id=$1',[sellerBalance])).quantity_reserved),0);
+ assert.equal((await sellerTrade(action2('ship',{quantity:'1'}))).status,400);
+ assert.equal((await buyerTrade(action2('accept-counter',{quantity:'3',price_fcfa:'100'}))).status,400);
+ const accept2=action2('accept-counter',{quantity:'3',price_fcfa:'120'});
+ assert.equal((await buyerTrade(accept2)).body.result.state,'confirmed');
+ assert.equal((await buyerTrade(accept2)).body.result.state,'confirmed');
+ assert.equal(Number((await one('select quantity_reserved from bootik.bk_inventory_balances where id=$1',[sellerBalance])).quantity_reserved),3);
+ assert.equal((await buyerTrade(action2('cancel',{note:'Demande annulée'}))).status,400);
+ const cancellation=action2('cancel',{note:'Rupture fournisseur'});
+ assert.equal((await sellerTrade(cancellation)).body.result.state,'cancelled');
+ assert.equal((await sellerTrade(cancellation)).body.result.state,'cancelled');
+ const released=await one('select quantity_on_hand,quantity_reserved from bootik.bk_inventory_balances where id=$1',[sellerBalance]);assert.equal(Number(released.quantity_on_hand),15);assert.equal(Number(released.quantity_reserved),0);
+ assert.equal(Number((await one("select count(*) from bootik.bk_inventory_movements where source_reference=$1 and movement_code='release'",[second])).count),1);
+ const third=(await buyerTrade({...submit,request_id:randomUUID()})).body.result.id;
+ assert.equal((await buyerTrade({kind:'cancel',order_id:third,request_id:randomUUID(),note:'Commande erronée'})).body.result.state,'cancelled');
+ assert.equal((await sellerTrade({kind:'approve',order_id:third,request_id:randomUUID()})).status,400);
+ assert.equal((await sellerTrade({kind:'cancel',order_id:order,request_id:randomUUID(),note:'Déjà livré'})).status,400);
+ }
+
 
 
 

@@ -1211,8 +1211,8 @@ begin
     ((u='retailer' and x.status='visible') or (u='distributor' and v.location_id=p_site and bootik.bk_resource_catalog(p_org,p_app,p_actor,p_site,p_activity,v.storage_location_id)))
    order by x.id limit 200
   ), orders as (
-   select t.id,t.trade_link_id,t.status,z.item_name,z.quantity::text,z.unit_price_fcfa::text as price_fcfa,z.shipped::text,z.received::text,t.requested_at
-   from bootik.bk_trade_orders t join bootik.bk_trade_fulfillment z on z.order_id=t.id
+   select t.id,t.trade_link_id,t.status,z.item_name,z.quantity::text,z.unit_price_fcfa::text as price_fcfa,z.shipped::text,z.received::text,t.requested_at,t.terms_changed_by_supplier,n.requested_quantity::text as requested_quantity,n.proposed_unit_price_fcfa::text as proposed_price_fcfa,n.change_note
+   from bootik.bk_trade_orders t join bootik.bk_trade_fulfillment z on z.order_id=t.id join bootik.bk_trade_order_lines n on n.id=z.line_id
    where t.app_id=p_app and ((u='retailer' and t.buyer_organization_id=p_org and t.buyer_activity_id=p_activity and z.buyer_site=p_site and exists(select 1 from bootik.bk_inventory_balances v where v.id=z.buyer_balance and bootik.bk_resource_catalog(p_org,p_app,p_actor,p_site,p_activity,v.storage_location_id))) or (u='distributor' and t.seller_organization_id=p_org and t.seller_activity_id=p_activity and z.seller_site=p_site and exists(select 1 from bootik.bk_inventory_balances v where v.id=z.seller_balance and bootik.bk_resource_catalog(p_org,p_app,p_actor,p_site,p_activity,v.storage_location_id))))
    order by t.requested_at desc,t.id limit 200
   )
@@ -1272,7 +1272,7 @@ begin
    insert into bootik.bk_trade_fulfillment(order_id,line_id,buyer_site,seller_site,buyer_balance,seller_balance,item_name,quantity,unit_price_fcfa) values(req,line,p_site,sb.location_id,b.id,sb.id,item.display_name,q,price);
    answer:=jsonb_build_object('id',req,'state','waiting_supplier_approval');
   else raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
- elsif k in ('approve','reject','ship','receive') then
+ elsif k in ('approve','reject','ship','receive','counter','accept-counter','cancel') then
   select t.* into o from bootik.bk_trade_orders t join bootik.bk_trade_fulfillment z on z.order_id=t.id where t.id=(p->>'order_id')::uuid and t.app_id=p_app
    and ((u='retailer' and t.buyer_organization_id=p_org and t.buyer_activity_id=p_activity and z.buyer_site=p_site) or (u='distributor' and t.seller_organization_id=p_org and t.seller_activity_id=p_activity and z.seller_site=p_site)) for update of t;
   if not found then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
@@ -1281,6 +1281,7 @@ begin
   if not found or not bootik.bk_resource_catalog(p_org,p_app,p_actor,p_site,p_activity,b.storage_location_id) then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
   select * into item from bootik.bk_catalog_items where id=b.item_id and status='active' and not is_serialized;
   if not found or not exists(select 1 from bootik.bk_item_units where item_id=item.id and unit_code=item.base_unit_code and to_base_factor=1) or not exists(select 1 from bootik.bk_trade_order_lines where id=f.line_id and unit_code=item.base_unit_code) then raise exception 'BOOTIK_TRADE_INVALID';end if;
+  if (k in ('approve','reject','ship','counter') and u<>'distributor') or (k in ('receive','accept-counter') and u<>'retailer') then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
   if k='approve' and u='distributor' and o.status='waiting_supplier_approval' then
    if not exists(select 1 from bootik.bk_trade_links where id=o.trade_link_id and status='active') or not bootik.bk_has_entitlement(o.buyer_organization_id,p_app,'retailer') then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
    if b.quantity_on_hand-b.quantity_reserved-b.quantity_damaged<f.quantity then raise exception 'BOOTIK_STOCK_INSUFFICIENT';end if;
@@ -1288,6 +1289,41 @@ begin
    update bootik.bk_trade_order_lines set accepted_quantity=f.quantity,approved_unit_price_fcfa=f.unit_price_fcfa where id=f.line_id;
    update bootik.bk_trade_orders set supplier_approved_by=p_actor,supplier_approved_at=now(),status='confirmed',updated_at=now() where id=o.id;
    next_status:='confirmed';movement:='reservation';delta:=f.quantity;
+
+  elsif k='counter' and u='distributor' and o.status='waiting_supplier_approval' then
+   if not exists(select 1 from bootik.bk_trade_links where id=o.trade_link_id and status='active') or not bootik.bk_has_entitlement(o.buyer_organization_id,p_app,'retailer') then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+   if p->>'quantity' is null or p->>'quantity' !~ '^[0-9]{1,9}([.][0-9]{1,6})?$' or p->>'price_fcfa' is null or p->>'price_fcfa' !~ '^[0-9]{1,12}$' or length(btrim(coalesce(p->>'note',''))) not between 3 and 300 then raise exception 'BOOTIK_TRADE_INVALID';end if;
+   q:=(p->>'quantity')::numeric;price:=(p->>'price_fcfa')::bigint;
+   if q<=0 or q>f.quantity or (q=f.quantity and price=f.unit_price_fcfa) or (lower(item.base_unit_code) in ('unit','unite','unité','piece','pièce','bouteille','carton','pack','sac','casier','palette') and q<>trunc(q)) or q*price<>round(q*price) or q*price>9007199254740991 then raise exception 'BOOTIK_TRADE_INVALID';end if;
+   update bootik.bk_trade_order_lines set accepted_quantity=q,approved_unit_price_fcfa=price,change_note=btrim(p->>'note') where id=f.line_id;
+   update bootik.bk_trade_fulfillment set quantity=q,unit_price_fcfa=price where order_id=o.id returning * into f;
+   update bootik.bk_trade_orders set terms_changed_by_supplier=true,supplier_approved_by=p_actor,supplier_approved_at=now(),status='waiting_buyer_confirmation',updated_at=now() where id=o.id;
+   next_status:='waiting_buyer_confirmation';
+  elsif k='accept-counter' and u='retailer' and o.status='waiting_buyer_confirmation' then
+   -- Explicit acceptance of the exact displayed terms; no client-supplied seller identity.
+   if p->>'quantity' is null or p->>'quantity' !~ '^[0-9]{1,9}([.][0-9]{1,6})?$' or p->>'price_fcfa' is null or p->>'price_fcfa' !~ '^[0-9]{1,12}$' then raise exception 'BOOTIK_TRADE_INVALID';end if;
+   if (p->>'quantity')::numeric<>f.quantity or (p->>'price_fcfa')::bigint<>f.unit_price_fcfa then raise exception 'BOOTIK_PRICE_CHANGED';end if;
+   if not exists(select 1 from bootik.bk_trade_links where id=o.trade_link_id and status='active') then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+   perform bootik.bk_assert_business_scope(o.seller_organization_id,p_app,o.supplier_approved_by,f.seller_site,o.seller_activity_id,'partners');
+   if not exists(select 1 from bootik.bk_members where organization_id=o.seller_organization_id and app_id=p_app and user_id=o.supplier_approved_by and role='promoteur' and active) then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+   select * into sb from bootik.bk_inventory_balances where id=f.seller_balance and organization_id=o.seller_organization_id and app_id=p_app and activity_id=o.seller_activity_id and location_id=f.seller_site and lot_id is null for update;
+   if not found or not bootik.bk_resource_catalog(o.seller_organization_id,p_app,o.supplier_approved_by,f.seller_site,o.seller_activity_id,sb.storage_location_id) then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+   if not exists(select 1 from bootik.bk_catalog_items c join bootik.bk_item_units n on n.item_id=c.id and n.unit_code=c.base_unit_code and n.to_base_factor=1 where c.id=sb.item_id and c.status='active' and not c.is_serialized and c.barcode=item.barcode and c.base_unit_code=item.base_unit_code) then raise exception 'BOOTIK_TRADE_INVALID';end if;
+   if sb.quantity_on_hand-sb.quantity_reserved-sb.quantity_damaged<f.quantity then raise exception 'BOOTIK_STOCK_INSUFFICIENT';end if;
+   update bootik.bk_inventory_balances set quantity_reserved=quantity_reserved+f.quantity,updated_at=clock_timestamp() where id=sb.id;
+   insert into bootik.bk_inventory_movements(app_id,organization_id,activity_id,location_id,item_id,movement_code,quantity_delta,unit_code,source_reference,idempotency_key,actor_user_id,reason)
+    values(p_app,o.seller_organization_id,o.seller_activity_id,f.seller_site,sb.item_id,'reservation',f.quantity,item.base_unit_code,o.id::text,'b2b:'||req::text,o.supplier_approved_by,'Contre-offre acceptée par acheteur');
+   update bootik.bk_trade_orders set buyer_confirmed_by=p_actor,buyer_confirmed_at=now(),status='confirmed',updated_at=now() where id=o.id;
+   next_status:='confirmed';
+  elsif k='cancel' and (o.status in ('waiting_supplier_approval','waiting_buyer_confirmation') or (u='distributor' and o.status='confirmed' and f.shipped=0)) then
+   if length(btrim(coalesce(p->>'note',''))) not between 3 and 300 then raise exception 'BOOTIK_TRADE_INVALID';end if;
+   if o.status='confirmed' then
+    if b.quantity_reserved<f.quantity then raise exception 'BOOTIK_STOCK_INSUFFICIENT';end if;
+    update bootik.bk_inventory_balances set quantity_reserved=quantity_reserved-f.quantity,updated_at=clock_timestamp() where id=b.id;
+    movement:='release';delta:=-f.quantity;
+   end if;
+   update bootik.bk_trade_orders set status='cancelled',updated_at=now() where id=o.id;
+   next_status:='cancelled';
   elsif k='reject' and u='distributor' and o.status='waiting_supplier_approval' then
    next_status:='supplier_rejected';update bootik.bk_trade_orders set status=next_status,updated_at=now() where id=o.id;
   elsif k in ('ship','receive') and o.status in ('confirmed','partially_shipped','shipped','partially_delivered') then
@@ -1310,7 +1346,7 @@ begin
   else raise exception 'BOOTIK_TRADE_INVALID';end if;
   if movement is not null then
    insert into bootik.bk_inventory_movements(app_id,organization_id,activity_id,location_id,item_id,movement_code,quantity_delta,unit_code,source_reference,idempotency_key,actor_user_id,reason)
-    values(p_app,p_org,p_activity,p_site,b.item_id,movement,delta,item.base_unit_code,o.id::text,'b2b:'||req::text,p_actor,'Commande réseau B2B');
+    values(p_app,p_org,p_activity,p_site,b.item_id,movement,delta,item.base_unit_code,o.id::text,'b2b:'||req::text,p_actor,case when k='cancel' then btrim(p->>'note') else 'Commande réseau B2B' end);
   end if;
   answer:=jsonb_build_object('id',o.id,'state',next_status,'shipped',f.shipped::text,'received',f.received::text);
  else raise exception 'BOOTIK_TRADE_INVALID';end if;
