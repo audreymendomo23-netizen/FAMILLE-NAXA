@@ -10,7 +10,7 @@ export function GuestStudio({itemName,groups,selected,onChange,en,disabled,snack
  const missing=groups.filter(g=>g.required&&!g.options.some((o:any)=>o.component_id===selected[g.id]&&o.available));
  const valid=choicesValid(groups,selected);
  return <section className="zp-guest-studio" data-studio={bar?"bar":snack?"snack":"chef"} aria-label={t("Composer "+itemName,"Customize "+itemName)}>
-  <header className="zp-studio-heading"><div><span>{snack?t("Votre formule","Your combo"):t("Atelier du chef","Chef's studio")}</span><h3>{itemName}</h3></div><strong>{money(price+choiceDelta(groups,selected))}</strong></header>
+  <header className="zp-studio-heading"><div><span>{bar?t("Comptoir virtuel","Virtual bar"):snack?t("Votre formule · Snack Builder","Your combo · Snack Builder"):t("Atelier du chef","Chef's studio")}</span><h3>{itemName}</h3></div><strong>{money(price+choiceDelta(groups,selected))}</strong></header>
   <div className="zp-studio-preview" aria-live="polite">
    <span>{t("Votre composition","Your selection")}</span>
    <div className="zp-studio-plate" aria-hidden="true"><span>+</span></div>
