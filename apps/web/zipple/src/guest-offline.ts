@@ -33,7 +33,7 @@ export function cleanGuestDraft(cart:unknown,choices:unknown):{cart:Cart;choices
  return {cart:result,choices:opts}
 }
 export function readGuestDraft(scope:string,now=Date.now(),store:Storage=localStorage){
- const raw=store.getItem(scope);if(!raw)return null;
+ const raw=store.getItem(scope);if(!raw||raw.length>1_500_000)return null;
  try{const r=JSON.parse(raw);if(r.version!==1||!Number.isSafeInteger(r.savedAt)||r.savedAt>now||now-r.savedAt>GUEST_DRAFT_TTL){store.removeItem(scope);return null}
   const menu=publicMenuProjection(r.menu);if(!menu)return null;return {menu,...cleanGuestDraft(r.cart,r.choices),savedAt:r.savedAt}
  }catch{return null}
@@ -44,6 +44,7 @@ export function writeGuestDraft(scope:string,menu:unknown,cart:Cart,choices:Choi
  store.setItem(scope,json)
 }
 export function readGuestPending(scope:string,store:Storage=localStorage){return store.getItem(scope+":pending")!==null}
-export function markGuestPending(scope:string,requestId:string,store:Storage=localStorage){if(!validId(requestId))throw Error("DRAFT_REQUEST_INVALID");store.setItem(scope+":pending",requestId)}
+export function markGuestPending(scope:string,requestId:string,store:Storage=localStorage){if(!validId(requestId))throw Error("DRAFT_REQUEST_INVALID");if(readGuestPending(scope,store))throw Error("PREVIOUS_ORDER_UNCONFIRMED");store.setItem(scope+":pending",requestId)}
+export async function reserveGuestSubmission(scope:string,requestId:string){const reserve=()=>markGuestPending(scope,requestId);if(!navigator.locks)throw Error("SAFE_SUBMISSION_LOCK_UNAVAILABLE");await navigator.locks.request(scope+":submission",reserve)}
 export function clearGuestPending(scope:string,store:Storage=localStorage){store.removeItem(scope+":pending")}
 export function clearGuestDraft(scope:string,store:Storage=localStorage){store.removeItem(scope)}
