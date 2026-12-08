@@ -793,6 +793,25 @@ test('real PostgreSQL scoped API: login, trial, catalog, sale, consent, revoke, 
  const estimate=actualForecast.body.result.items.find(x=>x.item_id===netItem);assert.equal(estimate.status,'estimate');assert.equal(Number(estimate.daily_demand),2);assert.equal(Number(estimate.days_to_stockout),2);assert.equal(estimate.at_risk,true);assert.equal(Number(estimate.suggested_before_inbound),12);
  assert.equal((await netCall(s,'stock-forecast',{activity_id:netActivity,days:7,lead_days:3})).status,403);
  assert.equal((await netCall(netB,'stock-forecast',{activity_id:netActivity,days:7,lead_days:3})).body.result.items.length,0);
+ // C01/P1: ACCESS retains sales; PREMIUM adds scoped operational/ledger metrics.
+ assert.equal(netS1.body.result.consolidation,null);
+ const netPremium=randomUUID();
+ await one("insert into bootik.bk_paid_periods(id,organization_id,app_id,universe,plan,months,amount_fcfa,provider_reference,starts_at,ends_at) values($1,$2,$3,'retailer','premium',1,10000,$4,now()-interval '1 minute',now()+interval '1 month')",[netPremium,netOrg,a,'TEST-MULTISITE-'+netPremium]);
+ const netAdvanced=await netCall(netA,'site-summary',{universe:'retailer',days:7});assert.equal(netAdvanced.status,200);
+ const netMetrics=netAdvanced.body.result.consolidation;assert.equal(netMetrics.posted_entries,'0');assert.equal(netMetrics.inventory.stocked_references,'1');assert.equal(netMetrics.inventory.unknown_cost_balances,'1');assert.equal(netMetrics.inventory.physical_value_fcfa,null);assert.equal(netMetrics.inventory.outgoing_open_transfers,'0');
+ await one('update bootik.bk_inventory_balances set unit_cost_fcfa=100 where id=$1',[netBalA]);
+ const netBeforeShip=await netCall(netA,'site-summary',{universe:'retailer',days:7});assert.equal(Number(netBeforeShip.body.result.consolidation.inventory.physical_value_fcfa),400);
+ const netVersion=(await one('select updated_at::text as version from bootik.bk_inventory_balances where id=$1',[netBalA])).version;
+ const netTransfer=randomUUID();assert.equal((await netCall(netA,'transfer-ship',{destination_site:netB,balance_id:netBalA,transfer_id:netTransfer,quantity:2,expected_version:netVersion,reason:'C01 test transit'})).status,200);
+ const netAfterShip=await netCall(netA,'site-summary',{universe:'retailer',days:7});assert.equal(Number(netAfterShip.body.result.consolidation.inventory.physical_value_fcfa),200);assert.equal(Number(netAfterShip.body.result.consolidation.inventory.transit_value_fcfa),200);assert.equal(netAfterShip.body.result.consolidation.inventory.outgoing_open_transfers,'1');
+ const netDest=await netCall(netB,'site-summary',{universe:'retailer',days:7});assert.equal(netDest.body.result.consolidation.inventory.outgoing_open_transfers,'0');
+ assert.equal((await netCall(s,'site-summary',{universe:'retailer',days:7})).status,403);
+ assert.equal((await netCall(netA,'transfer-receive',{transfer_id:netTransfer,receipt_id:randomUUID(),quantity:1,reason:'C01 wrong site'})).status,403);
+ assert.equal((await netCall(netB,'transfer-receive',{transfer_id:netTransfer,receipt_id:randomUUID(),quantity:1,reason:'C01 partial receipt'})).status,200);
+ const netPartial=await netCall(netA,'site-summary',{universe:'retailer',days:7});assert.equal(Number(netPartial.body.result.consolidation.inventory.transit_value_fcfa),100);
+ await one('delete from bootik.bk_paid_periods where id=$1',[netPremium]);
+ assert.equal((await netCall(netA,'site-summary',{universe:'retailer',days:7})).body.result.consolidation,null);
+
 
  // Read-only B2B: active compatible relation only; no direct table or foreign activity access.
  const netRule=await one("select id from bootik.bk_profile_compatibility_rules where retailer_profile_code='boutique' and distributor_profile_code='alimentaire_fmcg' and product_family_code='dry_food'");

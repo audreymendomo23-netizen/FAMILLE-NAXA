@@ -84,7 +84,7 @@ test('professional navigation reorders but never removes or grants a route',asyn
 
 
 // D19A: Import 360 prevalidation, independent of SQL, B2B, plan or transport.
-import {partnerTemplate,parseCsv} from '../../apps/server/bootik/stock-import.mjs';
+import {partnerTemplate} from '../../apps/server/bootik/stock-import.mjs';
 import {previewPartnerFile} from '../../apps/server/bootik/service.mjs';
 test('Import 360 customer: 1000 records, stable references and preserved phone',()=>{
  const rows=Array.from({length:1000},(_,i)=>'cl'+i+';Client '+i+';0690000000;');
@@ -108,4 +108,17 @@ test('Import 360 supplier uses the existing master validation and no implicit te
  assert.deepEqual(result[0].data,{name:'Nom; SA',phone:'0690000000',email:'test@example.com',whatsapp:'237690000000',terms_days:30});
  assert.deepEqual(result.slice(1).map(r=>r.reason),['INVALID_TERMS','INVALID_TERMS']);
  assert.throws(()=>previewPartnerFile('supplier','reference_externe;nom\nFO01;A'),{message:'ENTETES_INVALIDES'});
+});
+
+test('C01 advanced consolidation is exact, scope complete and never turns unknown costs into zero',async()=>{
+ const {summarizeConsolidation}=await import('../../apps/web/bootik/src/multisite-summary.mjs');
+ const inventory={stocked_references:'1',unknown_cost_balances:'0',physical_value_fcfa:'9007199254740993.25',outgoing_open_transfers:'1',unknown_cost_transfers:'0',transit_value_fcfa:'2.75'};
+ const r={universe:'retailer',days:7,as_of:'2026-12-08T10:00:00Z',revenue_fcfa:'10',sales_lines:'1',activity_count:1,consolidation:{posted_entries:'2',inventory}};
+ const other={...r,consolidation:{posted_entries:'3',inventory:{...inventory,physical_value_fcfa:'0.75',outgoing_open_transfers:'0',transit_value_fcfa:'0'}}};
+ const rows=[{site:'a',result:r},{site:'b',result:other}];
+ assert.deepEqual(summarizeConsolidation(rows,['a','b'],'retailer',7),{posted_entries:'5',inventory:{site_reference_count:'2',outgoing_open_transfers:'1',physical_value_fcfa:'9007199254740994',transit_value_fcfa:'2.75'}});
+ assert.equal(summarizeConsolidation([{site:'a',result:r},{site:'b',result:null}],['a','b'],'retailer',7),null);
+ assert.equal(summarizeConsolidation([{site:'a',result:{...r,consolidation:null}}],['a'],'retailer',7),null);
+ const unknown={...r,consolidation:{posted_entries:'2',inventory:{...inventory,unknown_cost_balances:'1',physical_value_fcfa:null}}};
+ assert.equal(summarizeConsolidation([{site:'a',result:unknown}],['a'],'retailer',7).inventory.physical_value_fcfa,null);
 });
