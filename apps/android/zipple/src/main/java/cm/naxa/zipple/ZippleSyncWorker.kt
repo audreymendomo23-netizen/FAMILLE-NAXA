@@ -30,10 +30,12 @@ class ZippleSyncWorker(context:Context,params:WorkerParameters):CoroutineWorker(
      if(ZippleSyncSession.current!==session||!session.permits(site.id))return Result.success()
      if(dao.blocked(session.organization,session.member,site.id)>0)break
      if(ZippleSyncSession.current!==session||!session.permits(site.id))return Result.success()
+     if(event.aggregateType.startsWith("erp_")&&(event.aggregateType.removePrefix("erp_") !in ZippleOfflinePolicy.actions||session.role !in setOf("promoteur","manager")))break
      val state=if(event.aggregateType.startsWith("erp_")&&event.aggregateType.removePrefix("erp_") in ZippleOfflinePolicy.actions){
       val business=ZippleBusiness(BuildConfig.ZIPPLE_BUSINESS_API_URL,BuildConfig.DEBUG)
       val payload=org.json.JSONObject().put("organization_id",session.organization).put("member_id",session.member).put("event_id",event.eventId).put("action",event.aggregateType.removePrefix("erp_")).put("payload",org.json.JSONObject(event.payloadJson))
       val receipt=business.call(session,site.id,"offline_erp_apply",payload) as? org.json.JSONObject?:error("INVALID_RECEIPT")
+      require(!receipt.has("member_id")||receipt.optString("member_id")==session.member){"INVALID_RECEIPT_MEMBER"}
       ReceiptPolicy.verify(event.eventId,session.organization,site.id,receipt.getString("event_id"),receipt.getString("organization_id"),receipt.getString("site_id"),receipt.getString("app_id"),receipt.getString("state"))
      }else api.sync(session,event)
      if(ZippleSyncSession.current!==session||!session.permits(site.id))return Result.success()
