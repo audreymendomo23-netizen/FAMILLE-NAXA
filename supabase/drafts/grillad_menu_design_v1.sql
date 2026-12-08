@@ -13,7 +13,7 @@ create function grillad_private.menu_design_validate(p jsonb) returns jsonb
 language plpgsql immutable set search_path=pg_catalog as $$
 declare k text;v text;
 begin
- if p is null or jsonb_typeof(p)<>'object' or octet_length(p::text)>710000 or
+ if p is null or jsonb_typeof(p)<>'object' or octet_length(p::text)>690000 or
   not(p ?& array['title','accent','photos','logo','cover']) or
   exists(select 1 from jsonb_object_keys(p) as keys(key) where key not in ('title','accent','photos','logo','cover'))
   or jsonb_typeof(p->'title')<>'string' or length(btrim(p->>'title')) not between 1 and 80
@@ -22,7 +22,7 @@ begin
  foreach k in array array['logo','cover'] loop
   if jsonb_typeof(p->k)='null' then continue;end if;
   v:=p->>k;
-  if jsonb_typeof(p->k)<>'string' or length(v)>349552 or v !~ '^data:image/jpeg;base64,/9j/[A-Za-z0-9+/]+={0,2}$' then raise exception 'MENU_IMAGE_INVALID' using errcode='22023';end if;
+  if jsonb_typeof(p->k)<>'string' or length(v)>340000 or v !~ '^data:image/jpeg;base64,/9j/[A-Za-z0-9+/]+={0,2}$' then raise exception 'MENU_IMAGE_INVALID' using errcode='22023';end if;
  end loop;
  return p;
 end $$;
