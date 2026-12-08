@@ -381,3 +381,9 @@ test("accountant and commercial candidate cards are distinct",()=>{
  assert.match(renderToStaticMarkup(<FinanceRead call={call} en={false}/>),/Journaux et balance/);
  assert.match(renderToStaticMarkup(<SalesRead call={call} en={false} manage={false}/>),/Mon portefeuille commercial/);
 });
+
+import {CollaborativeReview} from "./CollaborativeReview";
+test("supervised cash review requires explicit action, no automatic refund or receipt",()=>{
+ const v=renderToStaticMarkup(<CollaborativeReview call={async()=>{throw Error("no call during render")}} en={false} disabled={false}/>);
+ assert.match(v,/Contrôle des règlements en attente/);assert.match(v,/ne rembourse pas/);assert.doesNotMatch(v,/Libérer sans encaissement/);
+});

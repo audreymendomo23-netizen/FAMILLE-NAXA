@@ -322,6 +322,7 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
         "cash"->{
             Text(tr("Caisse et clôture","Cash session and closing"))
             if(collaborationCandidate&&canCash)key(session.member,site,session.token){ZippleCollaborativeCashHistory(api,session,site,en,online&&!busy&&session.permits(site))}
+            if(collaborationCandidate&&canCash&&session.role in listOf("promoteur","manager"))key(session.member,site,session.token){ZippleCollaborativeReview(api,session,site,en,online&&!busy&&session.permits(site))}
             val cash=snapshot?.optJSONObject("cash_session")?.optString("id").orEmpty()
             if(cash.isBlank()){
                 OutlinedTextField(opening,{opening=it.filter(Char::isDigit).take(10)},label={Text(tr("Fond initial FCFA","Opening cash XAF"))},keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Number))
