@@ -256,3 +256,22 @@ test("committed history does not represent absence as failed collection",()=>{
  const native=readRegressionSource("apps/android/zipple/src/main/java/cm/naxa/zipple/ZippleBusinessWorkspace.kt","utf8");
  assert.match(native,/ZippleCollaborativeCashHistory\(api,session,site,en,online/);
 });
+
+test("organizer recovery is restricted to management and retains the normal admission flow",()=>{
+ const args={sessionId:"10000000-0000-0000-0000-000000000001",call:async()=>{throw Error("no network in render")},en:false,disabled:false};
+ const ordinary=renderToStaticMarkup(<CollaborativeTableStaff {...args}/>);
+ assert.match(ordinary,/Activer ou retrouver la session collaborative/);
+ assert.doesNotMatch(ordinary,/Remplacer l’organisateur/);
+ const web=readRegressionSource("apps/web/zipple/src/business/CollaborativeTableStaff.tsx","utf8");
+ assert.match(web,/canRecover=false/);
+ assert.match(web,/if\(!canRecover\|\|disabled/);
+ assert.match(web,/recovery\.current=\{table_session_id:sessionId,challenge:challenge\.trim\(\),request_id:crypto\.randomUUID\(\),reason:reason\.trim\(\)\}/);
+ assert.ok(web.indexOf('await call("collaboration_approve",{table_session_id:sessionId,challenge:body.challenge})')<web.indexOf('await call("collaboration_recover",body)'));
+ assert.match(web,/Avant toute commande uniquement/);
+ const parent=readRegressionSource("apps/web/zipple/src/business/Workspace.tsx","utf8");
+ assert.match(parent,/canRecover=\{canManage\}/);
+ const native=readRegressionSource("apps/android/zipple/src/main/java/cm/naxa/zipple/ZippleCollaborativeTableStaff.kt","utf8");
+ assert.match(native,/val canRecover=session.role in setOf\("promoteur","manager"\)/);
+ assert.match(native,/pendingRecovery\?:JSONObject/);
+ assert.match(native,/api.call\(session,site,"collaboration_recover",body\)==true/);
+});
