@@ -410,3 +410,6 @@ import {pngCutout} from "./VenueDesign";
 test("cutout media rejects opaque JPEG and arbitrary input; explicit PNG signature only",()=>{assert.equal(pngCutout("/9j/abcd"),false);assert.equal(pngCutout("data:image/png;base64,abc"),false);assert.equal(pngCutout(null),false);});
 
 test("real transparent PNG fixture passes the frontend signature check",()=>assert.equal(pngCutout("iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAYAAABccqhmAAABPklEQVR42u3UMQ0AAAjAMKQhDedggI+LpE1mYdGVfSmAvwwADMAAwAAMAAzAAMAADAAMwADAAAwADMAAwAAMAAzAAMAAAAMADAAwAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADYDFNQvh9e5MnvAAAAAElFTkSuQmCC"),true));
+
+import {referenceId,approvedReferences,referenceCandidates} from "./DiningReferences";
+test("reference catalog is distinct from commerce; exact matching and provenance enforced",()=>{assert.equal(referenceId("Ndolé"),"ndole");assert.equal(referenceId("Ndolé royal de la maison"),null);assert.equal(referenceId("Whisky marque"),null);assert.ok(referenceCandidates.length>=90);assert.deepEqual(approvedReferences({references:[{id:"ndole",path:"https://untrusted.test/a.jpg"}]}),[]);});

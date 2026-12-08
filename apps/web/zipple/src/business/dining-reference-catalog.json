@@ -1,0 +1,254 @@
+{
+  "version": 1,
+  "scope": "Références visuelles uniquement; aucun article marchand créé.",
+  "references": [
+    {
+      "id": "ndole",
+      "file": "Plat de ndolè au poulet dans un restaurant camerounais.jpg",
+      "author": "Mbiappa William",
+      "license": "CC0-1.0",
+      "aliases": [
+        "Ndolé",
+        "Ndolé au poulet",
+        "Ndolé à la camerounaise"
+      ]
+    },
+    {
+      "id": "poulet-dg",
+      "file": "Poulet DG.JPG",
+      "author": "Affirebecca",
+      "license": "CC-BY-SA-3.0",
+      "aliases": [
+        "Poulet DG"
+      ]
+    },
+    {
+      "id": "eru",
+      "file": "Water fufu and Eru.jpg",
+      "author": "Minette Lontsie",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Eru",
+        "Water fufu et eru"
+      ]
+    },
+    {
+      "id": "fish",
+      "file": "Poisson braisé et fleur de citron..JPG",
+      "author": "Vickyndende",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Poisson braisé"
+      ]
+    },
+    {
+      "id": "mbongo",
+      "file": "Mbongo tchobi et banae plantin malxé.jpg",
+      "author": "Coco lago",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Mbongo Tchobi",
+        "Mbongo"
+      ]
+    },
+    {
+      "id": "kati",
+      "file": "Kati kati.jpg",
+      "author": "Bile rene",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Kati kati",
+        "Khati khati"
+      ]
+    },
+    {
+      "id": "achu",
+      "file": "Achu meal.jpg",
+      "author": "Adesolive",
+      "license": "CC0-1.0",
+      "aliases": [
+        "Achu",
+        "Taro sauce jaune"
+      ]
+    },
+    {
+      "id": "koki",
+      "file": "Koki.jpeg",
+      "author": "Tsemosandrine",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Koki"
+      ]
+    },
+    {
+      "id": "kondre",
+      "file": "PLAT DE KONDRE.png",
+      "author": "Destiny DEFFO",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Kondré",
+        "Kondré chèvre"
+      ]
+    },
+    {
+      "id": "sanga",
+      "file": "Sanga, Plat camerounais.jpg",
+      "author": "Minette Lontsie",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Sanga"
+      ]
+    },
+    {
+      "id": "plantain-fried",
+      "file": "Fried plantain.jpg",
+      "author": "Fatimah Bello",
+      "license": "CC0-1.0",
+      "aliases": [
+        "Plantains frits",
+        "Plantain frit"
+      ]
+    },
+    {
+      "id": "bissap",
+      "file": "Sobolo.jpg",
+      "author": "Noahalorwu",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Foléré",
+        "Bissap",
+        "Jus de bissap"
+      ]
+    }
+  ],
+  "candidates": {
+    "Plats camerounais": [
+      "Ndolé",
+      "Poulet DG",
+      "Eru",
+      "Mbongo Tchobi",
+      "Koki",
+      "Kondré",
+      "Sanga",
+      "Achu",
+      "Kati kati",
+      "Okok",
+      "Nkui",
+      "Ekwang",
+      "Kouakoukou",
+      "Ndomba",
+      "Ebolo",
+      "Soya",
+      "Taro sauce jaune",
+      "Sauce gombo",
+      "Sauce arachide",
+      "Sauce pistache",
+      "Haricots",
+      "Pèpè soupe",
+      "Ragoût de chèvre",
+      "Macabo malaxé",
+      "Banane malaxée"
+    ],
+    "Grillades": [
+      "Poisson braisé",
+      "Bar braisé",
+      "Capitaine braisé",
+      "Tilapia braisé",
+      "Poulet braisé",
+      "Porc braisé",
+      "Brochettes de bœuf",
+      "Brochettes de poulet",
+      "Travers de porc",
+      "Côtelettes",
+      "Crevettes grillées",
+      "Gésiers",
+      "Saucisses grillées"
+    ],
+    "Accompagnements": [
+      "Plantains mûrs",
+      "Plantains frits",
+      "Plantains bouillis",
+      "Plantains verts",
+      "Frites",
+      "Riz blanc",
+      "Riz sauté",
+      "Miondo",
+      "Bobolo",
+      "Bâton de manioc",
+      "Fufu",
+      "Water fufu",
+      "Couscous de maïs",
+      "Macabo",
+      "Ignames",
+      "Pommes de terre",
+      "Salade",
+      "Piment",
+      "Sauce maison"
+    ],
+    "Carte internationale": [
+      "Pizza",
+      "Hamburger",
+      "Sandwich",
+      "Spaghetti",
+      "Omelette",
+      "Poulet rôti",
+      "Steak",
+      "Salade composée",
+      "Soupe",
+      "Poisson frit",
+      "Poisson en sauce",
+      "Crêpes",
+      "Beignets",
+      "Croissant",
+      "Glace",
+      "Salade de fruits"
+    ],
+    "Jus et boissons": [
+      "Foléré",
+      "Jus de gingembre",
+      "Jus d'ananas",
+      "Jus de mangue",
+      "Jus de passion",
+      "Jus de pastèque",
+      "Jus de corossol",
+      "Jus de tamarin",
+      "Jus d'orange",
+      "Eau minérale",
+      "Soda",
+      "Boisson maltée",
+      "Boisson énergisante",
+      "Café",
+      "Thé",
+      "Cocktail sans alcool",
+      "Smoothie"
+    ],
+    "Bières et boissons locales": [
+      "33 Export",
+      "Castel Beer",
+      "Beaufort",
+      "Mützig",
+      "Guinness",
+      "Isenbeck",
+      "Doppel Munich",
+      "TOP",
+      "D'jino",
+      "Malta Guinness",
+      "Vimto"
+    ],
+    "Vins et spiritueux": [
+      "Vin rouge",
+      "Vin blanc",
+      "Vin rosé",
+      "Champagne",
+      "Whisky",
+      "Cognac",
+      "Rhum",
+      "Gin",
+      "Vodka",
+      "Liqueur",
+      "Apéritif",
+      "Digestif",
+      "Cocktail"
+    ]
+  }
+}

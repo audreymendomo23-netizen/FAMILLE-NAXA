@@ -4,6 +4,7 @@ on:
     branches: [work/zipple-refonte-experiences-metier-20261208]
     paths:
       - 'apps/web/zipple/**'
+      - 'scripts/zipple/build-dining-reference.py'
       - 'apps/android/zipple/**'
       - 'docs/apps/zipple/n2-n5/refonte-site-design*'
       - 'docs/apps/zipple/n2-n5/refonte-own-preferences*'
@@ -37,6 +38,16 @@ jobs:
         run: |
           node -e 'require("esbuild").buildSync({entryPoints:["apps/web/zipple/src/business/GuestStudio.test.tsx"],bundle:true,platform:"node",format:"cjs",loader:{".css":"empty"},outfile:"/tmp/zipple-guest-studio.cjs"})'
           node --test /tmp/zipple-guest-studio.cjs
+      - name: Collect approved reference photography (non-blocking source audit)
+        run: |
+          python3 -m pip install --break-system-packages Pillow==11.3.0
+          python3 scripts/zipple/build-dining-reference.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zipple-dining-photo-pack
+          path: apps/web/zipple/public/zipple-dining/
+          if-no-files-found: warn
       - name: Build only (no deployment)
         run: node scripts/zipple/cloudflare-pages-build.mjs
         env:
