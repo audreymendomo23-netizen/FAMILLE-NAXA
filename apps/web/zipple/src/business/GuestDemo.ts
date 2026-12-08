@@ -2,13 +2,13 @@
 type Body=Record<string,unknown>;
 import {choicesValid,choiceDelta,serializeChoices} from "./OrderChoices";
 const menu={site_id:"demo-site",site_name:"Restaurant ZIPPLE — Démonstration",table_label:"Table 04",table_session_id:"demo-table",space:"restaurant",channel:"table",menu:[
-{id:"demo-1",name:"Poulet braisé",price_xaf:3500,category:"Plats",description:"Poulet grillé, accompagnement au choix.",sale_unit:"portion",prep_minutes:20,available:true},
-{id:"demo-2",name:"Poisson braisé",price_xaf:4500,category:"Plats",description:"Poisson grillé et sauce maison.",sale_unit:"portion",prep_minutes:25,available:true},
-{id:"demo-3",name:"Ndolé",price_xaf:3000,category:"Plats",description:"Spécialité camerounaise.",sale_unit:"portion",prep_minutes:15,available:true},
-{id:"demo-4",name:"Plantains frits",price_xaf:1000,category:"Accompagnements",sale_unit:"portion",prep_minutes:10,available:true},
-{id:"demo-5",name:"Jus de gingembre",price_xaf:1000,category:"Boissons",sale_unit:"verre",prep_minutes:3,available:true},
-{id:"demo-6",name:"Eau minérale",price_xaf:500,category:"Boissons",sale_unit:"bouteille",prep_minutes:1,available:true},
-{id:"demo-8",name:"Assiette à composer",price_xaf:3500,category:"Plats",description:"Composition fictive de démonstration.",groups:[{id:"demo-side",name:"Accompagnement",required:true,options:[{component_id:"demo-rice",name:"Riz",available:true,delta_xaf:0},{component_id:"demo-plantain",name:"Plantains",available:true,delta_xaf:500},{component_id:"demo-fries",name:"Frites",available:false,delta_xaf:0}]},{id:"demo-sauce",name:"Sauce",required:false,options:[{component_id:"demo-pepper",name:"Piment",available:true,delta_xaf:0},{component_id:"demo-house",name:"Sauce maison",available:true,delta_xaf:200}]}],sale_unit:"portion",prep_minutes:20,available:true},
+{id:"demo-1",name:"Poulet braisé",price_xaf:3500,category:"Plats",post:"kitchen",description:"Poulet grillé, accompagnement au choix.",sale_unit:"portion",prep_minutes:20,available:true},
+{id:"demo-2",name:"Poisson braisé",price_xaf:4500,category:"Plats",post:"kitchen",description:"Poisson grillé et sauce maison.",sale_unit:"portion",prep_minutes:25,available:true},
+{id:"demo-3",name:"Ndolé",price_xaf:3000,category:"Plats",post:"kitchen",description:"Spécialité camerounaise.",sale_unit:"portion",prep_minutes:15,available:true},
+{id:"demo-4",name:"Plantains frits",price_xaf:1000,category:"Accompagnements",post:"kitchen",sale_unit:"portion",prep_minutes:10,available:true},
+{id:"demo-5",name:"Jus de gingembre",price_xaf:1000,category:"Boissons",post:"bar",sale_unit:"verre",prep_minutes:3,available:true},
+{id:"demo-6",name:"Eau minérale",price_xaf:500,category:"Boissons",post:"bar",sale_unit:"bouteille",prep_minutes:1,available:true},
+{id:"demo-8",name:"Assiette à composer",price_xaf:3500,category:"Plats",post:"kitchen",description:"Composition fictive de démonstration.",groups:[{id:"demo-side",name:"Accompagnement",required:true,options:[{component_id:"demo-rice",name:"Riz",available:true,delta_xaf:0},{component_id:"demo-plantain",name:"Plantains",available:true,delta_xaf:500},{component_id:"demo-fries",name:"Frites",available:false,delta_xaf:0}]},{id:"demo-sauce",name:"Sauce",required:false,options:[{component_id:"demo-pepper",name:"Piment",available:true,delta_xaf:0},{component_id:"demo-house",name:"Sauce maison",available:true,delta_xaf:200}]}],sale_unit:"portion",prep_minutes:20,available:true},
 {id:"demo-7",name:"Salade de fruits",price_xaf:1500,category:"Desserts",sale_unit:"portion",prep_minutes:5,available:false}
 ]};
 export function createGuestDemo(){
