@@ -1,5 +1,6 @@
 import React,{useRef,useState} from 'react';
 import {operation} from './operations.mjs';
+import {consignmentJournal,validConsignmentReceipt,recoveredConsignmentReceipt} from './consignment-recovery.mjs';
 const states:Record<string,string>={requested:'Demandé',accepted:'Accepté',in_transit:'En transit',received:'Réceptionné',cancelled:'Annulé'};
 const identityKeys=['family','brand','capacity','owner','packaging','unit','state'];
 const same=(a:any,b:any)=>identityKeys.every(k=>typeof a?.[k]==='string'&&a[k]===b?.[k]);
@@ -9,19 +10,26 @@ export function ConsignmentPanel(props:{base:string,session:any,site:string,acti
 }
 function ConsignmentScope({base,session,site,activity}:{base:string,session:any,site:string,activity:string}){
  const [data,D]=useState<any>(null),[link,L]=useState(''),[balance,Ba]=useState(''),[quantity,Q]=useState(''),[amounts,A]=useState<Record<string,string>>({}),[damaged,G]=useState<Record<string,string>>({}),[dest,T]=useState<Record<string,string>>({}),[busy,B]=useState(false),[msg,M]=useState('');
- const running=useRef(false),pending=useRef<{key:string,id:string}|null>(null);
+ const running=useRef(false);
  const call=(p:object)=>operation(base,session,site,'network-trade',{...p,activity_id:activity});
  async function refresh(){const r=await call({kind:'consign-list'});if(!['retailer','distributor'].includes(r.universe)||!['links','balances','returns'].every(k=>Array.isArray(r[k])))throw Error('INVALID_RECEIPT');D(r)}
  async function run(p:Record<string,any>){if(running.current)return;running.current=true;B(true);M('');try{
  if(p.kind==='consign-list'){await refresh();return}
- const key=JSON.stringify(p);if(pending.current&&pending.current.key!==key)throw Error('RETRY_PREVIOUS_FIRST');
- if(!pending.current)pending.current={key,id:crypto.randomUUID()};
- const r=await call({...p,request_id:pending.current.id});if(!r.id||!states[r.state]||r.financial_effect!==false)throw Error('INVALID_RECEIPT');
- pending.current=null;M(states[r.state]);try{await refresh()}catch{D(null);M(states[r.state]+' · actualisez les consignes')}
- }catch{M(pending.current?'Opération non confirmée. Réessayez exactement la même action ou actualisez pour vérifier son état.':'Consignes indisponibles. Vérifiez les droits et la connexion.')}finally{running.current=false;B(false)}}
+ const journal=await consignmentJournal(session,site,activity);
+ if(p.kind==='consign-recover'){
+  const pending=journal.read();if(!pending){M('Aucune opération en attente sur ce périmètre.');return}
+  const recovered=recoveredConsignmentReceipt(await call({kind:'consign-receipt',request_id:pending.id}),pending.id);
+  if(!recovered){M('Confirmation non retrouvée. Ne créez pas une nouvelle opération ; ressaisissez exactement la même action ou contactez le support.');return}
+  journal.clear(pending.id);M(states[recovered.state]);try{await refresh()}catch{D(null);M(states[recovered.state]+' · actualisez les consignes')}return
+ }
+ const id=await journal.reserve(p);
+ const r=await call({...p,request_id:id});if(!validConsignmentReceipt(r)||(p.kind==='consign-request'?r.id!==id:r.id!==p.return_id))throw Error('INVALID_RECEIPT');
+ journal.clear(id);M(states[r.state]);try{await refresh()}catch{D(null);M(states[r.state]+' · actualisez les consignes')}
+ }catch{M('Opération non confirmée ou stockage indisponible. Vérifiez la confirmation avant toute nouvelle action.')}finally{running.current=false;B(false)}}
  const supplier=data?.universe==='distributor',family=data?.links.find((x:any)=>x.id===link)?.family,balances=(data?.balances||[]).filter((x:any)=>x.identity.family===family),selected=balances.find((x:any)=>x.balance_id===balance);
  return <section className="bootik-trade-panel"><h4>Retours de contenants vides</h4><p>Retour physique uniquement, sans remboursement automatique. Connexion requise.</p>
  <button disabled={busy} onClick={()=>void run({kind:'consign-list'})}>Actualiser les consignes</button>
+ <button disabled={busy} onClick={()=>void run({kind:'consign-recover'})}>Vérifier une opération non confirmée</button>
  {data&&<>{!supplier&&<><label>Partenaire des consignes<select disabled={busy} value={link} onChange={e=>{L(e.target.value);Ba('')}}><option value="">Choisir</option>{data.links.map((x:any)=><option key={x.id} value={x.id}>{x.partner_name}</option>)}</select></label>
  <label>Contenant vide à retourner<select disabled={busy} value={balance} onChange={e=>Ba(e.target.value)}><option value="">Choisir</option>{balances.map((x:any)=><option key={x.balance_id} value={x.balance_id}>{x.display_name} · {x.identity.capacity} · {x.available} disponible(s)</option>)}</select></label>
  <label>Quantité de contenants<input inputMode="numeric" value={quantity} disabled={busy} onChange={e=>Q(e.target.value)}/></label>
