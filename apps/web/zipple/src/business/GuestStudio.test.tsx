@@ -245,3 +245,14 @@ test("guest bill has no invented payment state and retains individual receipt fl
  assert.match(source,/guest&&collaboration&&<CollaborativeGuestBill/);
  assert.match(source,/downloadGuestReceipt\(r.data,en\)/);
 });
+
+import {CollaborativeCashHistory} from "./CollaborativeCashHistory";
+test("committed history does not represent absence as failed collection",()=>{
+ const html=renderToStaticMarkup(<CollaborativeCashHistory call={async()=>{throw Error("no network in render")}} en={false} disabled={false}/>);
+ assert.match(html,/Une opération absente ne prouve pas un échec/);
+ assert.doesNotMatch(html,/Aucun règlement confirmé dans cet historique/);
+ const web=readRegressionSource("apps/web/zipple/src/business/Workspace.tsx","utf8");
+ assert.match(web,/collaborationCandidate&&canCash&&<CollaborativeCashHistory/);
+ const native=readRegressionSource("apps/android/zipple/src/main/java/cm/naxa/zipple/ZippleBusinessWorkspace.kt","utf8");
+ assert.match(native,/ZippleCollaborativeCashHistory\(api,session,site,en,online/);
+});
