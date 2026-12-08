@@ -83,7 +83,25 @@ begin
   perform public.zp_specialist_task_advance(repeat('b',64),s,'security',work,gen_random_uuid(),'in_progress','Round completed');
   if (select state from public.zp_work_items where id=work)<>'done' then raise exception 'TASK_NOT_DONE';end if;
  end;
+ declare supplier uuid;purchase uuid;proposal uuid;req uuid:=gen_random_uuid();v jsonb;
+ begin
+  supplier:=public.zp_supplier_add(repeat('a',64),s,'Fixture supplier','','',0);
+  purchase:=public.zp_purchase_create(repeat('a',64),s,supplier,'92000000-0000-0000-0000-000000000001',gen_random_uuid(),'STOCK-RECEIVE-FIXTURE',2000,1000);
+  v:=public.zp_specialist_receipt_snapshot(repeat('b',64),s);
+  if jsonb_array_length(v->'orders')<>1 or v->'orders'->0 ? 'total_xaf' then raise exception 'RECEIPT_SCOPE_OR_COST_LEAK';end if;
+  proposal:=public.zp_specialist_receipt_submit(repeat('b',64),s,purchase,req,1000,'Fixture reception',null,'Physical delivery checked');
+  if proposal is distinct from public.zp_specialist_receipt_submit(repeat('b',64),s,purchase,req,1000,'Fixture reception',null,'Physical delivery checked') then raise exception 'RECEIPT_PROPOSAL_DUPLICATE';end if;
+  if (select received_milli from public.zp_purchases where id=purchase)<>0 then raise exception 'PREMATURE_RECEIPT';end if;
+  begin perform public.zp_specialist_receipt_decide(repeat('b',64),s,proposal,'accepted','Verified delivery');raise exception 'SELF_RECEIPT';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
+  perform public.zp_specialist_receipt_decide(repeat('a',64),s,proposal,'accepted','Verified delivery');
+  perform public.zp_specialist_receipt_decide(repeat('a',64),s,proposal,'accepted','Verified delivery');
+  if (select received_milli from public.zp_purchases where id=purchase)<>1000 or (select count(*) from public.zp_purchase_receipts where purchase_id=purchase)<>1 then raise exception 'CANONICAL_RECEIPT';end if;
+  proposal:=public.zp_specialist_receipt_submit(repeat('b',64),s,purchase,gen_random_uuid(),1000,'Rejected observation',null,'Packaging damaged');
+  perform public.zp_specialist_receipt_decide(repeat('a',64),s,proposal,'rejected','Verified damage');
+  if (select received_milli from public.zp_purchases where id=purchase)<>1000 then raise exception 'REJECTED_RECEIPT_MUTATION';end if;
+ end;
  perform public.zp_specialist_grant(repeat('a',64),s,'32000000-0000-0000-0000-000000000002','stock',false);
+ begin perform public.zp_specialist_receipt_snapshot(repeat('b',64),s);raise exception 'REVOKED_RECEIPT';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
  if jsonb_array_length(public.zp_specialist_workspace(repeat('b',64),s)->'stock')<>0 then raise exception 'REVOKED_STOCK';end if;
  begin perform public.zp_specialist_count_snapshot(repeat('b',64),s);raise exception 'REVOKED_COUNT';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
  update public.zp_site_modes set space='snack_bar',bar_enabled=false,delivery_enabled=false where site_id=s;

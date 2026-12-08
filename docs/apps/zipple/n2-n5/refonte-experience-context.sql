@@ -304,4 +304,65 @@ begin
 end $f$;
 revoke all on function public.zp_sales_workspace(text,uuid),public.zp_sales_assign(text,uuid,uuid,uuid,boolean),public.zp_sales_followup(text,uuid,uuid,uuid,text,text,date),public.zp_sales_followup_complete(text,uuid,uuid) from public,anon,authenticated;
 grant execute on function public.zp_sales_workspace(text,uuid),public.zp_sales_assign(text,uuid,uuid,uuid,boolean),public.zp_sales_followup(text,uuid,uuid,uuid,text,text,date),public.zp_sales_followup_complete(text,uuid,uuid) to service_role;
+-- Quantity-only stock reception proposal. Approval delegates to canonical quality and procurement engine.
+create table public.zp_specialist_receipts(
+ id uuid primary key default gen_random_uuid(),org_id uuid not null,site_id uuid not null,member_id uuid not null,request_id uuid not null,purchase_id uuid not null,
+ qty_milli bigint not null check(qty_milli between 1 and 1000000000),lot_label text not null check(length(lot_label) between 1 and 100),expires_on date,observation text not null check(length(observation) between 5 and 500),
+ state text not null default 'pending' check(state in ('pending','accepted','rejected')),decided_by uuid,decided_at timestamptz,evidence text,quality_id uuid,created_at timestamptz not null default now(),
+ unique(member_id,request_id),foreign key(purchase_id,org_id,site_id) references public.zp_purchases(id,org_id,site_id),foreign key(member_id,org_id) references public.zp_members(id,org_id),foreign key(decided_by,org_id) references public.zp_members(id,org_id)
+);
+alter table public.zp_specialist_receipts enable row level security;
+revoke all on public.zp_specialist_receipts from public,anon,authenticated;
+grant select,insert,update on public.zp_specialist_receipts to service_role;
+create function public.zp_specialist_receipt_snapshot(p_access text,p_site uuid) returns jsonb
+language plpgsql stable security invoker set search_path=pg_catalog,public as $f$
+declare m public.zp_members;manage boolean;orders jsonb;proposals jsonb;
+begin
+ m:=public.zp_business_actor(p_access,p_site);manage:=m.role_code in ('promoteur','manager');
+ if not manage then m:=public.zp_specialist_actor(p_access,p_site,'stock');end if;
+ select coalesce(jsonb_agg(to_jsonb(x) order by x.reference,x.id),'[]') into orders from (
+ select p.id,p.reference,i.name,i.unit,p.qty_milli-p.received_milli outstanding_milli
+ from public.zp_purchases p join public.zp_ingredients i on i.id=p.ingredient_id and i.org_id=p.org_id and i.site_id=p.site_id
+ where p.org_id=m.org_id and p.site_id=p_site and p.received_milli<p.qty_milli order by p.reference,p.id limit 200)x;
+ select coalesce(jsonb_agg(to_jsonb(x) order by x.created_at desc,x.id),'[]') into proposals from (
+ select r.id,r.purchase_id,p.reference,i.name,i.unit,r.qty_milli,r.lot_label,r.expires_on,r.observation,r.state,r.evidence,r.created_at
+ from public.zp_specialist_receipts r join public.zp_purchases p on p.id=r.purchase_id and p.org_id=r.org_id and p.site_id=r.site_id join public.zp_ingredients i on i.id=p.ingredient_id and i.org_id=p.org_id and i.site_id=p.site_id
+ where r.org_id=m.org_id and r.site_id=p_site and (manage or r.member_id=m.id) order by r.created_at desc,r.id limit 200)x;
+ return jsonb_build_object('orders',orders,'proposals',proposals,'can_decide',manage);
+end $f$;
+create function public.zp_specialist_receipt_submit(p_access text,p_site uuid,p_purchase uuid,p_request uuid,p_qty bigint,p_label text,p_expires date,p_observation text) returns uuid
+language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare m public.zp_members;p public.zp_purchases;r public.zp_specialist_receipts;rid uuid;lbl text:=trim(coalesce(p_label,''));why text:=trim(coalesce(p_observation,''));
+begin
+ m:=public.zp_actor(p_access,p_site);perform 1 from public.zp_site_modes where site_id=p_site and org_id=m.org_id for update;
+ m:=public.zp_specialist_actor(p_access,p_site,'stock');
+ if p_request is null or p_qty is null or p_qty not between 1 and 1000000000 or length(lbl) not between 1 and 100 or length(why) not between 5 and 500 then raise exception 'INVALID_INPUT';end if;
+ select * into r from public.zp_specialist_receipts where member_id=m.id and request_id=p_request;
+ if r.id is not null then if (r.site_id,r.purchase_id,r.qty_milli,r.lot_label,r.expires_on,r.observation) is distinct from (p_site,p_purchase,p_qty,lbl,p_expires,why) then raise exception 'IDEMPOTENCY_CONFLICT';end if;return r.id;end if;
+ select * into p from public.zp_purchases where id=p_purchase and org_id=m.org_id and site_id=p_site for update;
+ if p.id is null then raise exception 'DENIED';end if;
+ if p_qty>p.qty_milli-p.received_milli then raise exception 'RECEIPT_EXCEEDS_PURCHASE';end if;
+ insert into public.zp_specialist_receipts(org_id,site_id,member_id,request_id,purchase_id,qty_milli,lot_label,expires_on,observation) values(m.org_id,p_site,m.id,p_request,p_purchase,p_qty,lbl,p_expires,why) returning id into rid;
+ return rid;
+end $f$;
+create function public.zp_specialist_receipt_decide(p_access text,p_site uuid,p_proposal uuid,p_decision text,p_evidence text) returns text
+language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare m public.zp_members;r public.zp_specialist_receipts;result jsonb;proof text:=trim(coalesce(p_evidence,''));
+begin
+ m:=public.zp_erp_actor(p_access,p_site);
+ if p_decision is null or p_decision not in ('accepted','rejected') or length(proof) not between 5 and 500 then raise exception 'INVALID_INPUT';end if;
+ perform 1 from public.zp_site_modes where site_id=p_site and org_id=m.org_id for update;
+ select * into r from public.zp_specialist_receipts where id=p_proposal and org_id=m.org_id and site_id=p_site for update;
+ if r.id is null then raise exception 'DENIED';end if;
+ if r.state<>'pending' then if (r.state,r.evidence) is distinct from (p_decision,proof) then raise exception 'IDEMPOTENCY_CONFLICT';end if;return r.state;end if;
+ -- Rejection here is a rejected observation (not a quality receipt); no physical or financial effect.
+ if p_decision='accepted' then
+ result:=public.zp_purchase_receive_checked(p_access,p_site,r.purchase_id,r.id,r.qty_milli,r.lot_label,r.expires_on,null,'accepted',proof);
+ if result->>'receipt_id' is null or result->>'quality_id' is null then raise exception 'UNCONFIRMED';end if;
+ end if;
+ update public.zp_specialist_receipts set state=p_decision,evidence=proof,decided_by=m.id,decided_at=clock_timestamp(),quality_id=(result->>'quality_id')::uuid where id=r.id;
+ return p_decision;
+end $f$;
+revoke all on function public.zp_specialist_receipt_snapshot(text,uuid),public.zp_specialist_receipt_submit(text,uuid,uuid,uuid,bigint,text,date,text),public.zp_specialist_receipt_decide(text,uuid,uuid,text,text) from public,anon,authenticated;
+grant execute on function public.zp_specialist_receipt_snapshot(text,uuid),public.zp_specialist_receipt_submit(text,uuid,uuid,uuid,bigint,text,date,text),public.zp_specialist_receipt_decide(text,uuid,uuid,text,text) to service_role;
 commit;
