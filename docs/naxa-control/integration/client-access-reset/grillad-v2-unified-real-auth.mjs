@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {webcrypto,createHmac,createHash,randomUUID,randomBytes} from 'node:crypto';
+import {createGrilladV2HttpGateway} from './grillad-v2-http-gateway.mjs';
 import {createGrilladV2Lifecycle} from './grillad-v2-lifecycle.mjs';
 import {createGrilladV2SourceLimiter} from './grillad-v2-source-limiter.mjs';
 import {createGrilladV2AuthProvider} from './grillad-v2-auth-provider.mjs';
@@ -67,22 +68,32 @@ function issueBound(x){return sql("select naxa_control_private.gr_v2_issue_scope
  const digest=createHmac('sha256',key).update(JSON.stringify(['activation-code-v2','grillad',issued.identifier,issued.code])).digest('hex');
  assert.equal(sql("select code_digest from naxa_control_private.activation_v2 where user_id=:'userId' and state='issued';",ctx),digest);
  assert.equal(issueBound({...ctx,organizationId:randomUUID(),identifier:issued.identifier,digest}),false);
- const input={identifier:issued.identifier,code:issued.code,rateContext:trusted};
- assert.equal((await adapter.begin({...input,rateContext:{}})).ok,false);
- for(let i=0;i<20;i++)assert.equal((await adapter.begin({identifier:'GR-ABSENT'+i,code:issued.code,rateContext:exhausted})).ok,false);
- assert.equal((await adapter.begin({...input,rateContext:exhausted})).ok,false);
+ // Exercise the actual HTTP Request/Response contract on the real local SQL/Auth stack.
+ // The trusted source resolver is still a fixture, not production ingress.
+ const gateway=createGrilladV2HttpGateway({lifecycle:adapter,origins:['https://fixture.invalid'],resolveTrustedContext:c=>c===trusted||c===exhausted?c:null,allowCompletion:limiter});
+ async function post(body,context=trusted){
+  const r=await gateway(new Request('https://fixture.invalid/activate',{method:'POST',headers:{origin:'https://fixture.invalid','content-type':'application/json'},body:JSON.stringify(body)}),context);
+  assert.equal(r.headers.get('cache-control'),'no-store');
+  return r.json();
+ }
+ const input={action:'begin',identifier:issued.identifier,code:issued.code};
+ assert.equal((await post(input,{})).ok,false);
+ for(let i=0;i<20;i++)assert.equal((await post({...input,identifier:'GR-ABSENT'+i},exhausted)).ok,false);
+ assert.equal((await post(input,exhausted)).ok,false);
  assert.equal(sql("select state from naxa_control_private.activation_v2 where user_id=:'userId';",ctx),'issued');
  const budgetDigest=createHmac('sha256',key).update(JSON.stringify(['activation-source-v2','grillad',sourceB])).digest('hex');
  assert.equal(sql("select attempts from naxa_control_private.activation_v2_source_budget where source_digest=:'digest';",{digest:budgetDigest}),'20');
- const setup=await adapter.begin(input);
+ const setup=await post(input);
  assert.equal(setup.ok,true);assert.match(setup.ticket,/^[a-f0-9]{64}$/);
- assert.equal((await adapter.begin(input)).ok,false);
+ assert.equal((await post(input)).ok,false);
  const fields={identifier:'GR-DEFINITIF',password,confirmation:password};
- assert.equal((await adapter.complete({ticket:setup.ticket,fields:{...fields,old_password:'000000'}})).ok,false);
+ const complete={action:'complete',ticket:setup.ticket,fields};
+ assert.equal((await post(complete,exhausted)).ok,false);
+ assert.equal((await post({...complete,fields:{...fields,old_password:'000000'}})).ok,false);
  assert.deepEqual(calls,[]);
- assert.deepEqual(await adapter.complete({ticket:setup.ticket,fields}),{ok:true,identifier:'GR-DEFINITIF'});
+ assert.deepEqual(await post(complete),{ok:true,identifier:'GR-DEFINITIF'});
  assert.deepEqual(calls,['read','change','proof']);
- assert.equal((await adapter.complete({ticket:setup.ticket,fields})).ok,false);
+ assert.equal((await post(complete)).ok,false);
  assert.equal(sql("select state from naxa_control_private.activation_v2 where user_id=:'userId';",ctx),'complete');
  assert.equal(sql("select public.naxa_control_resolve_client_login_alias('grillad','GR-MENDOMO');"),'');
  assert.equal(sql("select public.naxa_control_resolve_client_login_alias('grillad','GR-DEFINITIF');"),nativeLogin);
