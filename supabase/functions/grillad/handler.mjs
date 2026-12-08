@@ -1,3 +1,4 @@
+import {activationActions,handleActivationAction} from './identity-v2-candidate/http-routes.mjs';
 import {rotateFirstUse} from './first-use.mjs';
 import {resolveReadableLogin,readableLogin,validReadableRequest} from './readable-login.mjs';
 import {start as startDrive} from '../grillad-drive/worker.mjs';
@@ -29,6 +30,10 @@ export async function handle(request,env,fetcher=fetch){
  }
  function upstream(x){return x.ok?reply(200,{result:x.result}):reply(x.status===401?401:x.status===403||x.result?.code==='42501'?403:x.status===429?429:x.status>=500?503:400,{error:x.result?.code==='42501'?'ACCESS_DENIED':'OPERATION_REFUSED'});}
  try{
+  if(activationActions.has(body.action)){
+   const out=await handleActivationAction(body,env.identityV2Service,{});
+   return reply(out.status,out.body);
+  }
   // Close only the newly created/rotated session, never other devices or the user's other applications.
   async function closeDeniedSession(token){
    if(typeof token!=='string'||!token)return;
