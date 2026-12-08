@@ -29,6 +29,7 @@ export function CollaborativeCash({tables,cash,call,en,disabled,onRefresh}:{tabl
  {method!=="cash"&&<label>{t("Référence","Reference")}<input disabled={busy||uncertain} maxLength={160} value={reference} onChange={e=>{R(e.target.value);A(false)}}/></label>}
  <label><input type="checkbox" checked={received} disabled={busy||uncertain} onChange={e=>A(e.target.checked)}/>{t("Je confirme avoir reçu exactement ce montant.","I confirm receipt of this exact amount.")}</label>
  <button type="button" disabled={disabled||busy||!cash||(!uncertain&&(!exists||!quote.can_collect||!received||(method!=="cash"&&reference.trim().length<4)))} onClick={()=>void collect()}>{uncertain?t("Réessayer la même confirmation","Retry same confirmation"):t("Enregistrer le règlement commun","Record group payment")}</button></>:<p>{t("Aucun règlement commun disponible.","No group payment available.")}</p>}</>}
+ {uncertain&&pending.current&&<p>{t("Référence de suivi à conserver","Keep this tracking reference")} : <code style={{overflowWrap:"anywhere"}}>{String(pending.current.request_id)}</code></p>}
  {message&&<p role="status">{message==="paid"?t("Règlement commun confirmé.","Group payment confirmed."):message==="uncertain"?t("Résultat non confirmé. Ne percevez pas un second paiement ; réessayez la même confirmation.","Result unconfirmed. Do not take another payment; retry the same confirmation."):t("Addition collaborative indisponible. Vérifiez la table.","Collaborative bill unavailable. Check the table.")}</p>}
  </details>
 }

@@ -21,7 +21,7 @@ export function ActivityGate({enabled,base,token,site,role,online,activity,onAct
  const key=site+":"+token+":"+role;
  const [attempt,A]=useState(0);
  useEffect(()=>{if(!enabled||!online)return;let live=true;
- S(null);businessRequest(base,"experience_context",{site_id:site},token).then(r=>{if(live){const value=verifiedActivity(r.data,role);S({key,value,failed:!value})}}).catch(()=>{if(live)S({key,value:null,failed:true})});
+ businessRequest(base,"experience_context",{site_id:site},token).then(r=>{if(live){const value=verifiedActivity(r.data,role);S({key,value,failed:!value})}}).catch(()=>{if(live)S({key,value:null,failed:true})});
  return()=>{live=false};
  },[enabled,base,key,online,attempt]);
  if(!enabled)return <>{children}</>;

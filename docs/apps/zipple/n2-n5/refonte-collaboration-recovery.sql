@@ -67,4 +67,20 @@ begin
 end $f$;
 revoke all on function public.zp_collaboration_recover_atomic(text,uuid,uuid,uuid,uuid,text) from public,anon,authenticated;
 grant execute on function public.zp_collaboration_recover_atomic(text,uuid,uuid,uuid,uuid,text) to service_role;
+-- Exact scoped lookup of a committed operation, even after cash/table closure.
+-- No new collection, no reference disclosure, no assertion of failure when missing.
+create function public.zp_collaboration_collection_status(p_access text,p_site uuid,p_request uuid) returns jsonb
+language plpgsql stable security invoker set search_path=pg_catalog,public as $f$
+declare m public.zp_members;v jsonb;
+begin
+ m:=public.zp_business_actor(p_access,p_site);
+ if not public.zp_can_operate(m.id,p_site,'cash') or p_request is null then raise exception 'DENIED';end if;
+ select jsonb_build_object('status','confirmed','request_id',c.request_id,'group_id',g.id,'table_session_id',c.table_session_id,'amount_xaf',g.amount_xaf,'method',g.method)
+ into v from public.zp_collaboration_collections c
+ join public.zp_payment_groups g on g.id=c.group_id and g.org_id=c.org_id and g.site_id=c.site_id and g.member_id=c.member_id and g.request_id=c.request_id and g.table_session_id=c.table_session_id
+ where c.member_id=m.id and c.org_id=m.org_id and c.site_id=p_site and c.request_id=p_request;
+ return coalesce(v,jsonb_build_object('status','unknown'));
+end $f$;
+revoke all on function public.zp_collaboration_collection_status(text,uuid,uuid) from public,anon,authenticated;
+grant execute on function public.zp_collaboration_collection_status(text,uuid,uuid) to service_role;
 commit;

@@ -48,6 +48,10 @@ begin
  v:=public.zp_collaboration_collection_history(a,s);
  if jsonb_array_length(v->'collections')<>1 or v->'collections'->0->>'group_id'<>gid::text or v->'collections'->0->>'request_id'<>req::text then raise exception 'HISTORY_MISSING';end if;
  begin perform public.zp_collaboration_collection_history(repeat('b',64),s);raise exception 'UNGRANTED_HISTORY';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
+ v:=public.zp_collaboration_collection_status(a,s,req);
+ if v->>'status' is distinct from 'confirmed' or v->>'group_id' is distinct from gid::text or v->>'request_id' is distinct from req::text or v->>'amount_xaf' is distinct from '5000' or v ? 'reference' then raise exception 'EXACT_STATUS_INVALID';end if;
+ if public.zp_collaboration_collection_status(a,s,gen_random_uuid()) is distinct from '{"status":"unknown"}'::jsonb then raise exception 'UNKNOWN_STATUS_INVALID';end if;
+ begin perform public.zp_collaboration_collection_status(repeat('b',64),s,req);raise exception 'UNGRANTED_STATUS';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
  select id into rid from public.zp_cash_receipts where order_id=oid;
  outflow:=public.zp_cash_outflow_record(a,s,cash,refund_req,'refund',rid,'cash',1000,'FIXTURE-REFUND','Fixture refund');
  if outflow is distinct from public.zp_cash_outflow_record(a,s,cash,refund_req,'refund',rid,'cash',1000,'FIXTURE-REFUND','Fixture refund') then raise exception 'REFUND_RETRY';end if;
@@ -59,6 +63,7 @@ begin
  update public.zp_table_sessions set closed_at=now() where id=ts;
  perform public.zp_close_cash(a,s,cash,4000);
  if public.zp_collaboration_collection_history(a,s)->'collections'->0->>'group_id'<>gid::text then raise exception 'CLOSED_HISTORY';end if;
+ if public.zp_collaboration_collection_status(a,s,req)->>'group_id' is distinct from gid::text then raise exception 'CLOSED_STATUS';end if;
  if public.zp_collaboration_collect(a,s,cash,ts,req,'cash',5000,null,array[oid]) is distinct from gid then raise exception 'CLOSED_RETRY';end if;
 end$$;
 reset role;

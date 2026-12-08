@@ -64,6 +64,7 @@ import java.util.UUID
     Button(enabled=enabled&&!busy&&cash.isNotBlank()&&(pending!=null||(exists&&received&&(method=="cash"||reference.trim().length>=4))),onClick={collect()}){Text(if(pending!=null)t("Réessayer la même confirmation","Retry same confirmation")else t("Enregistrer le règlement commun","Record group payment"))}
    }else Text(t("Aucun règlement commun disponible.","No group payment available."))
   }
+  pending?.let{Text(t("Référence de suivi à conserver : ","Keep this tracking reference: ")+it.optString("request_id"))}
   if(message.isNotEmpty())Text(when(message){"paid"->t("Règlement commun confirmé.","Group payment confirmed.");"uncertain"->t("Résultat non confirmé. Ne percevez pas un second paiement ; réessayez la même confirmation.","Result unconfirmed. Do not take another payment; retry same confirmation.");else->t("Addition collaborative indisponible.","Collaborative bill unavailable.")})
  }
 }

@@ -215,3 +215,15 @@ test("experience context is candidate-gated, token and site scoped, not a role g
  assert.equal((await on(request("experience_context",{},"Guest "+raw))).status,401);
  assert.equal(calls.length,1);
 });
+
+test("exact collection status is read-only, scoped and candidate gated",async()=>{
+ const calls=[];const rpc=async(name,args)=>{calls.push({name,args});return {status:"unknown"}};
+ const off=createBusinessGateway({rpc,origins:[origin]});
+ const on=createBusinessGateway({rpc,origins:[origin],allowCollaborationCandidate:true});
+ assert.equal((await off(request("collaboration_collection_status",{request_id:site}))).status,403);
+ assert.equal((await on(request("collaboration_collection_status",{request_id:site}))).status,200);
+ assert.deepEqual(calls,[{name:"zp_collaboration_collection_status",args:{p_access:digest,p_site:site,p_request:site}}]);
+ assert.equal((await on(request("collaboration_collection_status",{request_id:site,member_id:site}))).status,400);
+ assert.equal((await on(request("collaboration_collection_status",{request_id:"invalid"}))).status,400);
+ assert.equal(calls.length,1);
+});

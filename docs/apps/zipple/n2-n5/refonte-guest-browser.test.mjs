@@ -56,7 +56,6 @@ try{
   const page=await pwa.newPage();
   await page.goto(base+"/#demo=table");
   await page.getByRole("button",{name:"Voir la carte",exact:true}).waitFor();
-  await page.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
   const cached=await page.evaluate(async()=>{const keys=await caches.keys();return (await Promise.all(keys.filter(k=>k.startsWith("zipple-shell-")).map(async k=>(await (await caches.open(k)).keys()).map(r=>new URL(r.url).pathname)))).flat()});
   assert.ok(cached.includes("/"));assert.ok(cached.some(p=>p.startsWith("/assets/")));

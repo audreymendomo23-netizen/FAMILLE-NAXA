@@ -1,5 +1,7 @@
 package cm.naxa.zipple
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -28,12 +30,12 @@ internal fun verifiedZippleActivity(data:JSONObject?,role:String):String?{
  var attempt by remember(session.member,site,session.token){mutableIntStateOf(0)}
  LaunchedEffect(session.token,site,online,attempt){
   if(!online)return@LaunchedEffect
-  verified=null;failed=false
+  failed=false
   try{verified=verifiedZippleActivity(api.call(session,site,"experience_context") as? JSONObject,session.role);failed=verified==null}
-  catch(c:CancellationException){throw c}catch(_:Exception){failed=true}
+  catch(c:CancellationException){throw c}catch(_:Exception){verified=null;failed=true}
  }
  if(activity.isNotBlank()&&(verified==activity||verified=="unconfigured")){content();return}
- Column(Modifier.fillMaxWidth().padding(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
+ Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
   ZippleActivityChoice(activity,onActivity,en)
   Text(when{
    verified!=null&&verified!="unconfigured"&&verified!=activity->(if(en)"Choose the verified activity or another authorized site: " else "Choisissez l’activité vérifiée ou un autre établissement autorisé : ")+(if(verified=="restaurant")"Restaurant-Bar" else "Snack-Bar")
