@@ -58,17 +58,22 @@ begin
  if jsonb_array_length(public.zp_specialist_workspace(repeat('a',64),s)->'sites')<>2 then raise exception 'OWNER_SCOPES';end if;
 
  declare
-  lot uuid;ob uuid;gain uuid;work uuid;other_work uuid;req uuid:=gen_random_uuid();task_req uuid:=gen_random_uuid();
+  lot uuid;ob uuid;gain uuid;work uuid;other_work uuid;req uuid:=gen_random_uuid();task_req uuid:=gen_random_uuid();decision_result text;retry_id uuid;
  begin
   lot:=public.zp_receive_lot(repeat('a',64),s,'92000000-0000-0000-0000-000000000001',gen_random_uuid(),'LOT-A','Supplier',1000,1000,null);
   ob:=public.zp_specialist_count_submit(repeat('b',64),s,lot,req,1000,800,'Physical count');
-  if ob is distinct from public.zp_specialist_count_submit(repeat('b',64),s,lot,req,1000,800,'Physical count') or (select remaining_milli from public.zp_ingredient_lots where id=lot)<>1000 then raise exception 'COUNT_PREMATURE';end if;
+  retry_id:=public.zp_specialist_count_submit(repeat('b',64),s,lot,req,1000,800,'Physical count');
+  if ob is distinct from retry_id or (select remaining_milli from public.zp_ingredient_lots where id=lot) is distinct from 1000::bigint then raise exception 'COUNT_PREMATURE';end if;
   if public.zp_specialist_count_snapshot(repeat('b',64),s)->'lots'->0 ? 'remaining_cost' then raise exception 'COST_LEAK';end if;
   begin perform public.zp_specialist_count_decide(repeat('b',64),s,ob,'approved','Checked count');raise exception 'STAFF_APPROVAL';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
-  if public.zp_specialist_count_decide(repeat('a',64),s,ob,'approved','Checked count')<>'applied' or (select remaining_milli from public.zp_ingredient_lots where id=lot)<>800 then raise exception 'COUNT_NOT_APPLIED';end if;
-  if public.zp_specialist_count_decide(repeat('a',64),s,ob,'approved','Checked count')<>'applied' or (select count(*) from public.zp_inventory_counts where lot_id=lot)<>1 then raise exception 'COUNT_DUPLICATE';end if;
+  decision_result:=public.zp_specialist_count_decide(repeat('a',64),s,ob,'approved','Checked count');
+  if decision_result is distinct from 'applied' then raise exception 'COUNT_DECISION_INVALID: %',decision_result;end if;
+  if (select remaining_milli from public.zp_ingredient_lots where id=lot) is distinct from 800::bigint then raise exception 'COUNT_NOT_APPLIED: %',(select remaining_milli from public.zp_ingredient_lots where id=lot);end if;
+  decision_result:=public.zp_specialist_count_decide(repeat('a',64),s,ob,'approved','Checked count');
+  if decision_result is distinct from 'applied' or (select count(*) from public.zp_inventory_counts where lot_id=lot)<>1 then raise exception 'COUNT_DUPLICATE';end if;
   gain:=public.zp_specialist_count_submit(repeat('b',64),s,lot,gen_random_uuid(),800,900,'Physical surplus');
-  if public.zp_specialist_count_decide(repeat('a',64),s,gain,'approved','Verified surplus')<>'gain_review' or (select remaining_milli from public.zp_ingredient_lots where id=lot)<>800 then raise exception 'GAIN_AUTOMATIC';end if;
+  decision_result:=public.zp_specialist_count_decide(repeat('a',64),s,gain,'approved','Verified surplus');
+  if decision_result is distinct from 'gain_review' or (select remaining_milli from public.zp_ingredient_lots where id=lot) is distinct from 800::bigint then raise exception 'GAIN_AUTOMATIC';end if;
   select id into work from public.zp_work_items where site_id=s and title='Assigned safety';
   select id into other_work from public.zp_work_items where site_id=s and title='Other safety';
   begin perform public.zp_specialist_task_advance(repeat('b',64),s,'security',other_work,gen_random_uuid(),'open','Round started');raise exception 'FOREIGN_TASK';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
