@@ -5,7 +5,7 @@ import {runtimeConfig,verifyRuntimePools} from './runtime-config.mjs';
 const config=runtimeConfig(process.env);
 const pools=Object.fromEntries(Object.entries(config.pools).map(([kind,p])=>[kind,new pg.Pool(p.options)]));
 for(const pool of Object.values(pools))pool.on('error',()=>console.error('BOOTIK pool requires inspection'));
-const handle=createBootikService(pools.runtime,{securityDb:pools.security??null,provisionDb:pools.provision??null,provisionToken:config.token,legalDocuments:config.legalDocuments,requireLegalDocuments:config.production});
+const handle=createBootikService(pools.runtime,{securityDb:pools.security??null,provisionDb:pools.provision??null,provisionToken:config.token,activationKey:config.activationKey,legalDocuments:config.legalDocuments,requireLegalDocuments:config.production});
 if(config.production)try{await verifyRuntimePools(pools,config)}catch(e){await Promise.allSettled(Object.values(pools).map(p=>p.end()));throw e}
 const origin=config.origin;
 const server=createServer(async(req,res)=>{

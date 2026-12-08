@@ -150,3 +150,5 @@ test('C02 P1: Family V2 password policy matches server and Web; provisional sess
 });
 
 test('C02 P2 native setup identifier matches Family namespace and rejects wrong prefix',async()=>{const w=await import('../../apps/web/bootik/src/session.mjs');const b=await import('../../apps/server/bootik/service.mjs');for(const [v,want] of [[' bk-mendomo2 ','BK-MENDOMO2'],['ＢＫ－ＮＯＭ','BK-NOM'],['LY-NOM',null],['BK-A',null],['BK-A--B',null],['BK-A B',null]]){assert.equal(w.canonicalSetupIdentifier(v),want);assert.equal(b.canonicalSetupIdentifier(v),want)}});
+
+test('C02 P2 activation: verified surname normalization and six-digit secure generation',async()=>{const {initialBootikIdentifier,activationCode}=await import('../../apps/server/bootik/service.mjs');assert.equal(initialBootikIdentifier('Émène-Ngô'),'BK-EMENE-NGO');for(const v of ['A','123','',null,'名字'])assert.equal(initialBootikIdentifier(v),null);for(let i=0;i<40;i++)assert.match(activationCode(),/^[0-9]{6}$/)});

@@ -19,6 +19,8 @@ export function runtimeConfig(env){
  }
  if(production&&new Set(Object.values(pools).map(p=>p.options.connectionString)).size!==3)fail('BOOTIK_POOL_SEPARATION');
  const token=env.BOOTIK_FAMILY_PROVISION_TOKEN||'';
+ const activationKey=env.BOOTIK_ACTIVATION_KEY||null;
+ if(activationKey!==null&&!/^[a-f0-9]{64}$/i.test(activationKey))fail('INVALID_BOOTIK_ACTIVATION_KEY');
  const origin=env.BOOTIK_WEB_ORIGIN||'';
  if(production){
   let u;try{u=new URL(origin)}catch{fail('BOOTIK_HTTPS_ORIGIN_REQUIRED')}
@@ -27,7 +29,7 @@ export function runtimeConfig(env){
  }
  let legalDocuments;try{legalDocuments=JSON.parse(env.BOOTIK_LEGAL_DOCUMENTS_JSON||'[]')}catch{fail('INVALID_LEGAL_CONFIGURATION')}
  if(production&&(!Array.isArray(legalDocuments)||legalDocuments.length!==2))fail('BOOTIK_APPROVED_DOCUMENTS_REQUIRED');
- return {production,host,port,pools,origin,token,legalDocuments};
+ return {production,host,port,pools,origin,token,activationKey,legalDocuments};
 }
 export async function verifyRuntimePools(pools,config){
  // All three independently authenticated roles must be exact; no admin or service-role fallback.

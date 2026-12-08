@@ -1,4 +1,4 @@
-import {randomBytes,createHash,scrypt,timingSafeEqual} from 'node:crypto';
+import {randomBytes,randomInt,createHash,createHmac,scrypt,timingSafeEqual} from 'node:crypto';
 import {promisify} from 'node:util';
 import {Buffer} from 'node:buffer';
 import {template,previewCsv,previewPartnerCsv} from './stock-import.mjs';
@@ -9,6 +9,10 @@ const validId=x=>typeof x==='string'&&uuid.test(x);
 // Same personal-password rule as the Family Identity V2 candidate (3632bdbafc); legacy setup transport is unchanged.
 export const validPersonalPasswordV2=value=>typeof value==='string'&&Array.from(value).length>=8&&Array.from(value).length<=64&&new TextEncoder().encode(value).length<=72&&/\S/u.test(value);
 export function canonicalSetupIdentifier(value){if(typeof value!=='string')return null;const v=value.trim().normalize('NFKC').toUpperCase();return /^BK-[A-Z0-9]+(?:-[A-Z0-9]+)*$/.test(v)&&v.length>=5&&v.length<=49?v:null}
+export function initialBootikIdentifier(name){if(typeof name!=='string')return null;const n=name.trim().normalize('NFKD').replace(/\p{M}/gu,'').toUpperCase();if(!/^[A-Z][A-Z '\u2019-]*$/.test(n))return null;const v=n.replace(/[^A-Z]+/g,'-').replace(/-$/,'');return v.length>=2&&v.length<=40?'BK-'+v:null}
+const activationKeyValid=k=>typeof k==='string'&&/^[a-f0-9]{64}$/i.test(k);
+export const activationCode=()=>String(randomInt(0,1000000)).padStart(6,'0');
+const activationInput=(key,salt,code)=>createHmac('sha256',Buffer.from(key,'hex')).update('bootik-activation-v2:'+salt+':'+code).digest('hex');
 const allowed=new Set(['retailer','distributor']);
 const plans=new Set(['access','premium']);
 const kinds=new Set(['ticket','camera','alert','audio','video','screen']);
@@ -35,7 +39,7 @@ function normalizeMaster(kind,p){
 }
 // Pure Import 360 staging reuses the exact existing ERP partner normalization.
 export function previewPartnerFile(kind,source){return previewPartnerCsv(kind,source,normalizeMaster)}
-export function createBootikService(db,{now=Date.now,securityDb=null,provisionDb=null,provisionToken=null,legalDocuments=[],requireLegalDocuments=false,authThrottle=/** @type {null|((identifier:string)=>Promise<boolean>)} */(null)}={}){
+export function createBootikService(db,{now=Date.now,securityDb=null,provisionDb=null,provisionToken=null,activationKey=null,legalDocuments=[],requireLegalDocuments=false,authThrottle=/** @type {null|((identifier:string)=>Promise<boolean>)} */(null)}={}){
  const attempts=new Map();
  // Legal content must be provided by the authorized BOOTIK owner, never borrowed from another brand.
  const invalidLegalDocument=d=>!d||!['terms','privacy'].includes(d.kind)||typeof d.version!=='string'||!d.version.trim()||d.version.length>80
@@ -88,9 +92,17 @@ export function createBootikService(db,{now=Date.now,securityDb=null,provisionDb
     Object.assign(p,{site_id:body.site_id,activity_id:body.activity_id,universe:body.universe,profile:clean(body.profile,60,true),organization_name:clean(body.organization_name,160,true),site_name:clean(body.site_name,160,true),activity_name:clean(body.activity_name,160,true),display_name:clean(body.display_name,160,true)});
    }else{if(!validId(body.request_id))return reject();p.request_id=body.request_id;}
    if(body.kind==='refuse')p.reason=clean(body.reason,500,true);
-   else if(['organization','employee'].includes(body.kind)){if(!validId(body.central_user_id))return reject();p.central_user_id=body.central_user_id;p.identifier=clean(body.identifier,160,true).toLowerCase()}
-   const temporary=randomBytes(18).toString('base64url'),salt=randomBytes(16).toString('hex');
-   const out=(await provisionDb.query('select bootik.bk_family_provision($1,$2,$3::jsonb,$4,$5) as result',[body.event_id,body.central_actor_id,JSON.stringify(p),salt,await verifier(temporary,salt)])).rows[0].result;
+   else if(['organization','employee'].includes(body.kind)){if(!validId(body.central_user_id))return reject();p.central_user_id=body.central_user_id;if(body.identity_version!==2)p.identifier=clean(body.identifier,160,true).toLowerCase()}
+   const versioned=body.identity_version===2;
+   if(body.identity_version!==undefined&&body.identity_version!==2)return reject();
+   if(versioned){
+    if(!['organization','employee','promoter-recovery'].includes(body.kind))return reject();
+    if(!activationKeyValid(activationKey))return reject(503);
+    p.identity_version=2;
+    if(body.kind!=='promoter-recovery'){const initial=initialBootikIdentifier(body.verified_family_name);if(!initial)return reject();p.identifier=initial.toLowerCase();}
+   }
+   const temporary=versioned?activationCode():randomBytes(18).toString('base64url'),salt=randomBytes(16).toString('hex');
+   const out=(await provisionDb.query('select bootik.bk_family_provision($1,$2,$3::jsonb,$4,$5) as result',[body.event_id,body.central_actor_id,JSON.stringify(p),salt,await verifier(versioned?activationInput(activationKey,salt,temporary):temporary,salt)])).rows[0].result;
    return {status:200,body:{app_id:'BOOTIK',...out,...(out.fresh&&['organization','employee','promoter-recovery'].includes(body.kind)?{temporary_password:temporary}:{})}};
   }
   if(route==='login'||route==='recovery'){
@@ -105,12 +117,19 @@ export function createBootikService(db,{now=Date.now,securityDb=null,provisionDb
    }
    if(route==='recovery'){await query('insert into bootik.bk_recovery_requests(identifier) values($1)',[identifier]);return {status:204,body:{}}}
    if(typeof body.password!=='string'||body.password.length<1||body.password.length>256||!validId(body.installation_id)||!['android','web','test'].includes(body.platform))return reject();
-   const row=await first('select c.*,m.role,coalesce(pc.version,0) as version,coalesce(pc.requires_change,false) as requires_change from bootik.bk_credentials c join bootik.bk_members m using(organization_id,app_id,user_id) left join bootik.bk_password_controls pc using(organization_id,app_id,user_id) where c.identifier=$1 and m.active',[identifier]);
-   const actual=await verifier(body.password,row?.salt_hex||'00000000000000000000000000000000');
+   const row=await first('select c.*,m.role,coalesce(pc.version,0) as version,coalesce(pc.requires_change,false) as requires_change,pc.activation_expires_at from bootik.bk_credentials c join bootik.bk_members m using(organization_id,app_id,user_id) left join bootik.bk_password_controls pc using(organization_id,app_id,user_id) where c.identifier=$1 and m.active',[identifier]);
+   let candidate=body.password;
+   if(row?.activation_expires_at){
+    if(!activationKeyValid(activationKey))return reject(503);
+    const reserved=await first('select bootik.bk_reserve_activation_attempt($1,$2,$3,$4) as allowed',[row.organization_id,row.app_id,row.user_id,row.version]);
+    if(!reserved?.allowed||!/^\d{6}$/.test(body.password))return reject(401);
+    candidate=activationInput(activationKey,row.salt_hex,body.password);
+   }
+   const actual=await verifier(candidate,row?.salt_hex||'00000000000000000000000000000000');
    if(!row||!timingSafeEqual(Buffer.from(actual,'hex'),Buffer.from(row.verifier_hex,'hex')))return reject(401);
    const permitted=await sites(row);if(!permitted.length)return reject(401);
    const raw=randomBytes(32).toString('hex'), refresh=body.remember_device===true&&!row.requires_change?randomBytes(32).toString('hex'):null;
-   const s=await first('select * from bootik.bk_issue_session($1,$2,$3,$4,$5,$6,$7,$8)',[row.organization_id,row.app_id,row.user_id,digest(raw),refresh?digest(refresh):null,row.version,body.installation_id,body.platform]);
+   let s;try{s=await first('select * from bootik.bk_issue_session($1,$2,$3,$4,$5,$6,$7,$8)',[row.organization_id,row.app_id,row.user_id,digest(raw),refresh?digest(refresh):null,row.version,body.installation_id,body.platform])}catch(e){if(row.activation_expires_at)return reject(401);throw e}
    return {status:200,body:{app_id:'BOOTIK',access_token:raw,organization_id:row.organization_id,member_id:row.user_id,role:row.role,require_password_change:row.requires_change,sites:permitted,device_session_id:s.device_session_id,expires_at:new Date(s.expires_at).getTime(),...(await lease(row,s.expires_at)),...(refresh?{refresh_token:refresh}:{})}};
   }
   if(route==='refresh'){
@@ -137,7 +156,7 @@ export function createBootikService(db,{now=Date.now,securityDb=null,provisionDb
     const salt=randomBytes(16).toString('hex');try{const result=await securityDb.query('select bootik.bk_complete_setup($1,$2,$3,$4,$5,$6,$7,$8) as changed',[s.organization_id,s.app_id,s.user_id,digest(token),row.version,identifier.toLowerCase(),salt,await verifier(body.password,salt)]);return result.rows[0]?.changed?{status:204,body:{}}:reject();}catch(e){if(e?.code==='23505')return {status:409,body:{error:'IDENTIFIER_UNAVAILABLE'}};throw e}
    }
    if(!securityDb)return reject(503);if(typeof body.current_password!=='string'||body.current_password.length<1||body.current_password.length>256||!validPersonalPasswordV2(body.new_password)||body.new_password===body.current_password)return reject();
-   const row=await first('select c.salt_hex,c.verifier_hex,coalesce(pc.version,0) as version from bootik.bk_credentials c left join bootik.bk_password_controls pc using(organization_id,app_id,user_id) where c.organization_id=$1 and c.app_id=$2 and c.user_id=$3',[s.organization_id,s.app_id,s.user_id]);if(!row||!timingSafeEqual(Buffer.from(await verifier(body.current_password,row.salt_hex),'hex'),Buffer.from(row.verifier_hex,'hex')))return reject(401);
+   const row=await first('select c.salt_hex,c.verifier_hex,coalesce(pc.version,0) as version,pc.activation_expires_at from bootik.bk_credentials c left join bootik.bk_password_controls pc using(organization_id,app_id,user_id) where c.organization_id=$1 and c.app_id=$2 and c.user_id=$3',[s.organization_id,s.app_id,s.user_id]);if(row?.activation_expires_at)return reject(403);if(!row||!timingSafeEqual(Buffer.from(await verifier(body.current_password,row.salt_hex),'hex'),Buffer.from(row.verifier_hex,'hex')))return reject(401);
    const salt=randomBytes(16).toString('hex');const result=await securityDb.query('select bootik.bk_change_password($1,$2,$3,$4,$5,$6,$7) as changed',[s.organization_id,s.app_id,s.user_id,digest(token),row.version,salt,await verifier(body.new_password,salt)]);if(!result.rows[0]?.changed)return reject();return {status:204,body:{}};
   }
   if(s.requires_change)return reject(403);
@@ -338,7 +357,11 @@ export function createBootikService(db,{now=Date.now,securityDb=null,provisionDb
   }
   else if(action==='recovery-complete'&&s.role==='promoteur'&&validId(p.recovery_id)&&['in_person','verified_internal'].includes(p.method)){
    if(!securityDb)return reject(503);const note=clean(p.note,500,true);if(note.length<10)return reject();
-   const temporary=randomBytes(18).toString('base64url'),salt=randomBytes(16).toString('hex');const done=(await securityDb.query('select bootik.bk_complete_recovery($1,$2,$3,$4,$5,$6,$7,$8,$9) as completed',[...scope,p.recovery_id,p.method,note,salt,await verifier(temporary,salt)])).rows[0].completed;
+   if(p.identity_version!==undefined&&p.identity_version!==2)return reject();
+   const versioned=p.identity_version===2;if(versioned&&!activationKeyValid(activationKey))return reject(503);
+   const temporary=versioned?activationCode():randomBytes(18).toString('base64url'),salt=randomBytes(16).toString('hex');
+   const statement=versioned?'select bootik.bk_complete_recovery_v2($1,$2,$3,$4,$5,$6,$7,$8,$9) as completed':'select bootik.bk_complete_recovery($1,$2,$3,$4,$5,$6,$7,$8,$9) as completed';
+   const done=(await securityDb.query(statement,[...scope,p.recovery_id,p.method,note,salt,await verifier(versioned?activationInput(activationKey,salt,temporary):temporary,salt)])).rows[0].completed;
    result={completed:done,...(done?{temporary_password:temporary}:{})};
   }
   else if(action==='security-audit'&&s.role==='promoteur'){

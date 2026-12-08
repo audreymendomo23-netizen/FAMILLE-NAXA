@@ -131,3 +131,12 @@ grant select on bootik.bk_retired_identifiers to bootik_provision_runtime;
 grant execute on function bootik.bk_guard_identifier() to bootik_security_runtime,bootik_provision_runtime;
 grant update(identifier) on bootik.bk_credentials to bootik_security_runtime;
 grant execute on function bootik.bk_complete_setup(uuid,uuid,uuid,text,bigint,text,text,text) to bootik_security_runtime;
+
+-- Only internal runtime may reserve/consume activation attempts; no public/authenticated grants.
+create policy bk_runtime_activation_update on bootik.bk_password_controls for update to bootik_runtime using(true) with check(true);
+grant update(activation_attempts,activation_used_at) on bootik.bk_password_controls to bootik_runtime;
+grant execute on function bootik.bk_reserve_activation_attempt(uuid,uuid,uuid,bigint) to bootik_runtime;
+grant update(activation_expires_at) on bootik.bk_password_controls to bootik_security_runtime,bootik_provision_runtime;
+grant execute on function bootik.bk_clear_activation_on_rotation() to bootik_security_runtime,bootik_provision_runtime;
+grant execute on function bootik.bk_complete_recovery_v2(uuid,uuid,uuid,uuid,uuid,text,text,text,text) to bootik_security_runtime;
+grant select(identifier) on bootik.bk_credentials to bootik_provision_runtime;

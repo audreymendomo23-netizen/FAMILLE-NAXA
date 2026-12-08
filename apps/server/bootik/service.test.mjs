@@ -1,6 +1,6 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import pg from 'pg';import {randomUUID,randomBytes,createHash} from 'node:crypto';import{captureCredit,reconcilePending,confirmRefund}from './payment-worker.mjs';import{createBootikService,verifier}from './service.mjs';
 test('real PostgreSQL scoped API: login, trial, catalog, sale, consent, revoke, logout',async()=>{
- const admin=new pg.Pool({connectionString:process.env.BOOTIK_TEST_ADMIN_URL});const db=new pg.Pool({connectionString:process.env.BOOTIK_DATABASE_URL});const securityDb=new pg.Pool({connectionString:process.env.BOOTIK_SECURITY_DATABASE_URL});const provisionDb=new pg.Pool({connectionString:process.env.BOOTIK_PROVISION_DATABASE_URL});const provisionToken=randomBytes(32).toString('hex');const handle=createBootikService(db,{securityDb,provisionDb,provisionToken});const paymentDb=new pg.Pool({connectionString:process.env.BOOTIK_TEST_PAYMENT_URL});const refundDb=new pg.Pool({connectionString:process.env.BOOTIK_TEST_REFUND_URL});
+ const admin=new pg.Pool({connectionString:process.env.BOOTIK_TEST_ADMIN_URL});const db=new pg.Pool({connectionString:process.env.BOOTIK_DATABASE_URL});const securityDb=new pg.Pool({connectionString:process.env.BOOTIK_SECURITY_DATABASE_URL});const provisionDb=new pg.Pool({connectionString:process.env.BOOTIK_PROVISION_DATABASE_URL});const provisionToken=randomBytes(32).toString('hex');const activationKey=randomBytes(32).toString('hex');const handle=createBootikService(db,{securityDb,provisionDb,provisionToken,activationKey});const paymentDb=new pg.Pool({connectionString:process.env.BOOTIK_TEST_PAYMENT_URL});const refundDb=new pg.Pool({connectionString:process.env.BOOTIK_TEST_REFUND_URL});
  const one=async(q,p=[]) => (await admin.query(q,p)).rows[0];
  try{
  const {app_id:a}=await one('select app_id from bootik.bk_app_registration');
@@ -568,21 +568,21 @@ test('real PostgreSQL scoped API: login, trial, catalog, sale, consent, revoke, 
  assert.equal((await asStaff(tempSession.body.access_token,'catalog',{})).status,403);
  assert.equal((await handle('change-password',{app_id:'BOOTIK',current_password:'wrong',new_password:'nouveau8'},tempSession.body.access_token)).status,401);
  for(const invalid of ['short','        ','é'.repeat(37),'a'.repeat(65),temporary])assert.equal((await handle('change-password',{app_id:'BOOTIK',current_password:temporary,new_password:invalid},tempSession.body.access_token)).status,400);
- const setup={app_id:'BOOTIK',identifier:'BK-'+staffId.replaceAll('-',''),password:'nouveau8',confirmation:'nouveau8'};
- assert.equal((await handle('change-password',{...setup,current_password:temporary},tempSession.body.access_token)).status,400);
- assert.equal((await handle('change-password',{...setup,confirmation:'different'},tempSession.body.access_token)).status,400);
- assert.equal((await handle('change-password',{...setup,identifier:'LY-WRONG'},tempSession.body.access_token)).status,400);
- assert.equal((await handle('change-password',setup,tempSession.body.access_token)).status,204);
- assert.equal((await handle('change-password',setup,tempSession.body.access_token)).status,401);
+ const staffSetup={app_id:'BOOTIK',identifier:'BK-'+staffId.replaceAll('-',''),password:'nouveau8',confirmation:'nouveau8'};
+ assert.equal((await handle('change-password',{...staffSetup,current_password:temporary},tempSession.body.access_token)).status,400);
+ assert.equal((await handle('change-password',{...staffSetup,confirmation:'different'},tempSession.body.access_token)).status,400);
+ assert.equal((await handle('change-password',{...staffSetup,identifier:'LY-WRONG'},tempSession.body.access_token)).status,400);
+ assert.equal((await handle('change-password',staffSetup,tempSession.body.access_token)).status,204);
+ assert.equal((await handle('change-password',staffSetup,tempSession.body.access_token)).status,401);
  assert.equal((await handle('login',{app_id:'BOOTIK',installation_id:randomUUID(),platform:'test',identifier:staffIdentifier,password:'nouveau8'},null,'temp-test')).status,401);
  assert.ok((await one('select identifier from bootik.bk_retired_identifiers where identifier=$1',[staffIdentifier])).identifier);
  await assert.rejects(db.query('select * from bootik.bk_retired_identifiers'));
 
  assert.equal((await handle('change-password',{app_id:'BOOTIK',current_password:temporary,new_password:'autrepass'},tempSession.body.access_token)).status,401);
  assert.equal((await asStaff(tempSession.body.access_token,'catalog',{})).status,401);
- const changed=await handle('login',{app_id:'BOOTIK',installation_id:randomUUID(),platform:'test',identifier:setup.identifier,password:'nouveau8'},null,'temp-test');assert.equal(changed.status,200);assert.equal(changed.body.require_password_change,false);assert.equal((await handle('change-password',setup,changed.body.access_token)).status,403);assert.equal((await asStaff(changed.body.access_token,'catalog',{})).status,200);
+ const changed=await handle('login',{app_id:'BOOTIK',installation_id:randomUUID(),platform:'test',identifier:staffSetup.identifier,password:'nouveau8'},null,'temp-test');assert.equal(changed.status,200);assert.equal(changed.body.require_password_change,false);assert.equal((await handle('change-password',staffSetup,changed.body.access_token)).status,403);assert.equal((await asStaff(changed.body.access_token,'catalog',{})).status,200);
  const disable={kind:'member-disable',request_id:randomUUID(),member_id:staffId,reason:'Fin affectation'};
- assert.equal((await call('admin-action',disable)).status,200);assert.equal((await handle('login',{app_id:'BOOTIK',installation_id:randomUUID(),platform:'test',identifier:setup.identifier,password:'nouveau8'},null,'temp-test')).status,401);
+ assert.equal((await call('admin-action',disable)).status,200);assert.equal((await handle('login',{app_id:'BOOTIK',installation_id:randomUUID(),platform:'test',identifier:staffSetup.identifier,password:'nouveau8'},null,'temp-test')).status,401);
  assert.ok((await call('security-audit',{})).body.result.events.some(x=>x.action==='member-role'));
  assert.equal(Number((await one("select count(*) from bootik.bk_security_audit where organization_id=$1 and action='member-role'",[o])).count),1);
  await assert.rejects(db.query('delete from bootik.bk_security_audit where organization_id=$1',[o]));await assert.rejects(securityDb.query('delete from bootik.bk_security_audit where organization_id=$1',[o]));await assert.rejects(db.query('update bootik.bk_members set role=$1 where organization_id=$2',['promoteur',o]));await assert.rejects(db.query('select bootik.bk_admin_action($1,$2,$3,$4,$5,$6::jsonb)',[o,a,u,s,randomUUID(),'{}']));await assert.rejects(securityDb.query('select * from bootik.bk_credentials'));
@@ -718,6 +718,36 @@ test('real PostgreSQL scoped API: login, trial, catalog, sale, consent, revoke, 
  const ownerReset={app_id:'BOOTIK',kind:'promoter-recovery',event_id:randomUUID(),central_actor_id:centralActor,organization_id:centralOrg,central_user_id:centralMember,site_id:centralSite,note:'Identité promoteur vérifiée par administration'};
  const ownerRecovered=await handle('family-provision',ownerReset,provisionToken);assert.equal(ownerRecovered.status,200);assert.ok(ownerRecovered.body.temporary_password);assert.equal((await handle('family-provision',ownerReset,provisionToken)).body.temporary_password,undefined);assert.equal((await centralCall('security-state',{})).status,401);
  const ownerTemp=await handle('login',{app_id:'BOOTIK',installation_id:randomUUID(),platform:'test',identifier:orgEvent.identifier,password:ownerRecovered.body.temporary_password},null,'owner-reset');assert.equal(ownerTemp.status,200);assert.equal(ownerTemp.body.require_password_change,true);assert.equal(ownerTemp.body.sites.length,2);
+
+ // C02/P2 continuation: opt-in V2, independent central identities, collision/expiry/attempt limits across service instances.
+ {
+ const makeV2=async()=>{const member=randomUUID();await one('insert into auth.users(id) values($1)',[member]);return {...orgEvent,event_id:randomUUID(),central_user_id:member,organization_id:randomUUID(),site_id:randomUUID(),activity_id:randomUUID(),identity_version:2,verified_family_name:'Qualification Identité'}};
+ const e1=await makeV2(),e2=await makeV2();
+ const noKey=createBootikService(db,{securityDb,provisionDb,provisionToken});
+ assert.equal((await noKey('family-provision',e1,provisionToken)).status,503);
+ const a1=await handle('family-provision',e1,provisionToken),a2=await handle('family-provision',e2,provisionToken);
+ assert.equal(a1.status,200);assert.equal(a2.status,200);assert.equal(a1.body.identifier,'bk-qualification-identite');assert.equal(a2.body.identifier,'bk-qualification-identite2');
+ assert.match(a1.body.temporary_password,/^[0-9]{6}$/);assert.match(a2.body.temporary_password,/^[0-9]{6}$/);
+ assert.equal((await handle('family-provision',e1,provisionToken)).body.temporary_password,undefined);
+ const loginV2=(handler,id,code)=>handler('login',{app_id:'BOOTIK',identifier:id,password:code,installation_id:randomUUID(),platform:'test',remember_device:true},null,randomUUID());
+ const wrong=a1.body.temporary_password==='000000'?'000001':'000000';
+ const restarted=createBootikService(db,{securityDb,provisionDb,provisionToken,activationKey});
+ for(let n=0;n<5;n++)assert.equal((await loginV2(n%2?restarted:handle,a1.body.identifier,wrong)).status,401);
+ assert.equal((await loginV2(restarted,a1.body.identifier,a1.body.temporary_password)).status,401);
+ await one("update bootik.bk_password_controls set activation_expires_at=clock_timestamp()-interval '1 second' where organization_id=$1 and app_id=$2 and user_id=$3",[e2.organization_id,a,e2.central_user_id]);
+ assert.equal((await loginV2(handle,a2.body.identifier,a2.body.temporary_password)).status,401);
+ const v2Reset={...ownerReset,event_id:randomUUID(),organization_id:e2.organization_id,site_id:e2.site_id,central_user_id:e2.central_user_id,identity_version:2};
+ const issued=await handle('family-provision',v2Reset,provisionToken);assert.equal(issued.status,200);assert.match(issued.body.temporary_password,/^[0-9]{6}$/);
+ const activated=await loginV2(handle,a2.body.identifier,issued.body.temporary_password);assert.equal(activated.status,200);assert.equal(activated.body.refresh_token,undefined);assert.equal(activated.body.offline_until,activated.body.server_now);
+ assert.equal((await loginV2(restarted,a2.body.identifier,issued.body.temporary_password)).status,401);
+ assert.equal((await handle('change-password',{app_id:'BOOTIK',current_password:issued.body.temporary_password,new_password:'nouveau9'},activated.body.access_token)).status,403);
+ const collision={app_id:'BOOTIK',identifier:a1.body.identifier,password:'nouveau9',confirmation:'nouveau9'};
+ assert.equal((await handle('change-password',collision,activated.body.access_token)).status,409);
+ const newAlias={...collision,identifier:'BK-QUALIFICATION-PERSONNEL'};
+ assert.equal((await handle('change-password',newAlias,activated.body.access_token)).status,204);
+ assert.equal((await loginV2(handle,a2.body.identifier,'nouveau9')).status,401);
+ assert.equal((await loginV2(handle,newAlias.identifier,'nouveau9')).status,200);
+ }
  // First-use progression: identity scoped, server persisted, no forged legal receipt.
  const firstUse=await handle('onboarding-state',{app_id:'BOOTIK'},token);assert.equal(firstUse.status,200);assert.equal(firstUse.body.discovery_completed,false);
  const unavailableHandler=createBootikService(db,{securityDb,requireLegalDocuments:true});
