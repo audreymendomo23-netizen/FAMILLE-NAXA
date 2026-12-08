@@ -3,6 +3,8 @@ const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export default function LoyableClientPanel({api,token}:any){
  const [name,N]=useState(''),[organization,O]=useState(''),[note,V]=useState(''),[verified,F]=useState(false),[consent,C]=useState(false),[busy,B]=useState(false),[blocked,X]=useState(false),[reference,Ref]=useState(''),[result,R]=useState<any>(null),[msg,M]=useState(''),[error,Err]=useState('');
  const lock=useRef(false);
+ const v2=api.loyableIdentityV2===true;
+ const [familyName,FamilyName]=useState('');
  const [lookup,L]=useState('');
  const nameRef=useRef<HTMLInputElement>(null),orgRef=useRef<HTMLInputElement>(null),verifiedRef=useRef<HTMLInputElement>(null),consentRef=useRef<HTMLInputElement>(null),lookupRef=useRef<HTMLInputElement>(null);
  async function submit(e:any){
@@ -10,6 +12,7 @@ export default function LoyableClientPanel({api,token}:any){
   Err('');M('');
   if(blocked){Err('Une création précédente doit être vérifiée avant de poursuivre. Utilisez sa référence ci-dessous.');return;}
   if(!name.trim()){Err('Renseignez le nom du bailleur.');nameRef.current?.focus();return;}
+  if(v2&&!familyName.trim()){Err('Renseignez le nom de famille vérifié du bailleur.');return;}
   if(!organization.trim()){Err("Renseignez le nom de l’organisation.");orgRef.current?.focus();return;}
   if(!verified){Err("Confirmez que vous avez vérifié l’identité du bailleur.");verifiedRef.current?.focus();return;}
   if(!consent){Err('Confirmez que le client a donné son consentement.');consentRef.current?.focus();return;}
@@ -17,7 +20,7 @@ export default function LoyableClientPanel({api,token}:any){
   const identity_note='Identité vérifiée et consentement confirmé par l’administrateur.'+(note.trim()?' '+note.trim():'');
   let request_id:string;try{request_id=crypto.randomUUID()}catch{Err('La création nécessite un navigateur compatible et une connexion HTTPS.');return;}
   lock.current=true;B(true);Ref(request_id);L(request_id);
-  try{const r=await api.loyableOwner(token,{app:'loyable',kind:'owner',request_id,name:name.trim(),organization:organization.trim(),identity_note,identity_verified:verified,customer_consent:consent});R(r);N('');O('');V('');F(false);C(false);M('Compte créé. Remettez les identifiants au client en privé.')}
+  try{const r=await api.loyableOwner(token,{app:'loyable',kind:'owner',request_id,name:name.trim(),organization:organization.trim(),identity_note,identity_verified:verified,customer_consent:consent,...(v2?{identity_version:2,family_name:familyName.trim()}:{})});R(r);FamilyName('');N('');O('');V('');F(false);C(false);M('Compte créé. Remettez les identifiants au client en privé.')}
   catch{X(true);Err('Création non confirmée. Ne pas répéter avant rapprochement. Référence : '+request_id)}
   finally{lock.current=false;B(false)}
  }
@@ -30,9 +33,10 @@ export default function LoyableClientPanel({api,token}:any){
   finally{lock.current=false;B(false)}
  }
  return <section className="loyable-client-panel" aria-busy={busy}>
-  <h3>Créer un compte client — LOYABLE</h3><p>Créez un compte bailleur. Le client devra modifier son mot de passe et accepter les conditions à sa première connexion. Aucun abonnement n’est payé automatiquement.</p>
-  {result?<div role="status"><h4>Compte bailleur créé</h4><p>Identifiant : <strong>{result.login_id}</strong></p><p>Mot de passe provisoire : <strong>{result.temporary_password}</strong></p><p>Référence de création : {reference}</p><p>Communiquez ces identifiants au client en privé. Ce mot de passe ne sera plus affiché après fermeture.</p><button type="button" onClick={()=>{R(null);M('')}}>J'ai remis les identifiants — fermer</button></div>:<form onSubmit={submit} noValidate>
+  <h3>Créer un compte client — LOYABLE</h3><p>Créez un compte bailleur. {v2?'Le client utilisera son code temporaire pour choisir ses accès personnels.':'Le client devra modifier son mot de passe et accepter les conditions à sa première connexion.'} Aucun abonnement n’est payé automatiquement.</p>
+  {result?<div role="status"><h4>Compte bailleur créé</h4><p>Identifiant : <strong>{result.login_id}</strong></p>{result.identity_version===2?<><p>Code temporaire : <strong>{result.activation_code}</strong></p><p>Valable 10 minutes, à usage unique.</p></>:<p>Mot de passe provisoire : <strong>{result.temporary_password}</strong></p>}<p>Référence de création : {reference}</p><p>Communiquez ces identifiants au client en privé. Ce secret ne sera plus affiché après fermeture.</p><button type="button" onClick={()=>{R(null);M('')}}>J'ai remis les identifiants — fermer</button></div>:<form onSubmit={submit} noValidate>
    <label>Nom du bailleur<input ref={nameRef} value={name} onChange={e=>N(e.target.value)} maxLength={120} required disabled={busy}/></label>
+   {v2&&<label>Nom de famille vérifié<input value={familyName} onChange={e=>FamilyName(e.target.value)} maxLength={120} required disabled={busy}/></label>}
    <label>Nom de l'organisation<input ref={orgRef} value={organization} onChange={e=>O(e.target.value)} maxLength={160} required disabled={busy}/></label>
    <label>Note de vérification (facultative, sans donnée sensible)<textarea value={note} onChange={e=>V(e.target.value)} maxLength={400} rows={3} disabled={busy}/></label>
    <p className="loyable-hint">La note est facultative. Les deux confirmations suivantes sont obligatoires.</p>
