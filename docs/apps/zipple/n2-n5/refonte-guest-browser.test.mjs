@@ -57,7 +57,7 @@ try{
   }finally{await context.close()}
  }
  // Static professional visual shells (not authenticated workflows); real CSS, local image and actual components.
- for(const id of ["owner","cashier","kitchen"]){
+ for(const id of ["owner","cashier","kitchen","manager","server","snack-server","bar","snack-prep","courier","service-cash","owner-snack","manager-snack"]){
   const html=await readFile("zipple-browser-proof/fixtures/"+id+".html","utf8");
   for(const width of [320,412,768,1440]){
    const context=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce",serviceWorkers:"block"});
@@ -65,6 +65,9 @@ try{
     await context.route("**/*",route=>new URL(route.request().url()).origin===base?route.continue():route.abort());
     const page=await context.newPage();await page.setContent(html,{waitUntil:"load"});
     assert.equal(await page.locator(".zp-bento-grid button").count(),3);
+    assert.ok(await page.locator(".zp-priority-nav button").count()<=4);
+    assert.equal(await page.locator(".zp-experience-nav [aria-current=page]").count(),1);
+    assert.equal(await page.getByRole("button",{name:"Mon profil",exact:true}).count(),1);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,"professional horizontal overflow "+id+" "+width);
     assert.equal(await page.locator(".zp-experience-photo").evaluate(img=>img.complete&&img.naturalWidth>0),true,"local illustration missing");
     await page.screenshot({path:"zipple-browser-proof/pro-"+id+"-"+width+".png",fullPage:true});
