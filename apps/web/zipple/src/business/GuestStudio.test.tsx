@@ -493,3 +493,19 @@ test("approved scan manifest rejects unapproved, forged and duplicate records",(
  for(const bad of [{...row,status:"review-only"},{...row,aliases:["Ndolé"]},{...row,mesh:"https://evil.test/x"},{...row,asset:"__proto__"},{...row,triangles:20001},{...row,license:"unknown"}])assert.deepEqual(approvedDiningScans({scans:[bad]}),[]);
  assert.deepEqual(sceneSlots(4,"chef")[0],[0,.49,0]);
 });
+
+import {CounterBuilder,counterQuantity} from "./CounterBuilder";
+import {isSnackItem} from "./guest-menu-view.mjs";
+test("counter quantities are bounded, respect availability and pending order lock",()=>{
+ assert.equal(counterQuantity(0,1,true,false),1);assert.equal(counterQuantity(1,-1,true,false),0);assert.equal(counterQuantity(0,-1,true,false),0);assert.equal(counterQuantity(1000,1,true,false),1000);
+ assert.equal(counterQuantity(3,1,false,false),3);assert.equal(counterQuantity(3,-1,false,false),2);
+ assert.equal(counterQuantity(2,1,true,true),2);assert.equal(counterQuantity(2,-1,true,true),2);assert.equal(counterQuantity(2,50,true,false),2);
+ const html=renderToStaticMarkup(<CounterBuilder universe="grill" items={[{id:"a",name:"Poulet",price_xaf:3500,available:true},{id:"b",name:"Frites",price_xaf:500,available:false}]} cart={{a:1}} priceFor={i=>i.price_xaf} locked={false} en={false} onStep={()=>{}} onConfigure={()=>{}}/>);
+ assert.match(html,/Votre sélection de grillades/);assert.match(html,/Augmenter la quantité : Poulet/);assert.match(html,/Épuisé/);assert.match(html,/3500|3.500/);
+});
+test("snack universe contains only explicit snack posts outside grill and beverages",()=>{
+ const snack={id:"s",post:"snack",category:"Sandwichs"},grill={id:"g",post:"snack",category:"Grillades"},drink={id:"b",post:"snack",category:"Boissons"},meal={id:"m",post:"kitchen",category:"Plats"};
+ assert.equal(isSnackItem(snack),true);assert.equal(isSnackItem(grill),false);assert.equal(isSnackItem(drink),false);assert.equal(isSnackItem(meal),false);
+ const items=[snack,grill,drink,meal];assert.deepEqual(diningUniverses(items,"snack_bar"),["all","grill","snack","bar"]);assert.deepEqual(diningUniverseItems(items,"snack_bar","snack"),[snack]);assert.ok(!diningUniverses(items,"restaurant").includes("snack"));
+ const html=renderToStaticMarkup(<GuestStudio itemName="Sandwich" groups={[]} selected={{}} onChange={()=>{}} en={false} disabled={false} snack={true} grill={false} price={1500}/>);assert.match(html,/Votre snack/);assert.match(html,/data-workbench="snack"/);assert.match(html,/data-scene="snack"/);
+});
