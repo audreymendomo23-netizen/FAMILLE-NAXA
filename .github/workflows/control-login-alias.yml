@@ -60,9 +60,7 @@ jobs:
           deno-version: v2.5.6
       - name: Type-check actual Edge entry point and resolve pinned dependency
         run: |
-          deno check --lock=deno-identity-v2.lock supabase/functions/naxa-control-client-provision/index.ts supabase/functions/naxa-control-client-provision/identity-v2-activation-runtime.mjs
-          # The dependency lock contains public package names and hashes only.
-          cat deno-identity-v2.lock
+          deno check --frozen --lock=deno-identity-v2.lock supabase/functions/naxa-control-client-provision/index.ts supabase/functions/naxa-control-client-provision/identity-v2-activation-runtime.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: identity-v2-edge-dependency-lock
