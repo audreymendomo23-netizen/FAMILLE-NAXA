@@ -44,6 +44,25 @@ jobs:
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f docs/naxa-control/integration/client-access-reset/activation-v2-loyable-native.sql
           node docs/naxa-control/integration/client-access-reset/loyable-v2-real-auth.mjs
           node docs/naxa-control/integration/client-access-reset/grillad-v2-real-auth.mjs
+      - name: Qualify unified GRILLAD local SQL and actual GoTrue lifecycle
+        run: |
+          set -euo pipefail
+          set -a; source "$RUNNER_TEMP/loyable-v2-local.env"; set +a
+          [[ "$API_URL" == http://127.0.0.1:54321 ]]
+          [[ "$DB_URL" == postgresql://postgres:*@127.0.0.1:54322/postgres ]]
+          # Reuse only the application fixture; keep all actual GoTrue tables and functions.
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          src=Path('docs/naxa-control/integration/grillad-first-use/native-contract-fixture.sql').read_text()
+          skip=re.compile(r'^(create role |create schema auth;|create schema naxa_control_private;|create type auth\.|create table auth\.|alter table auth\.|create function auth\.)',re.I)
+          lines=[line for line in src.splitlines() if not skip.match(line)]
+          assert len(lines)<len(src.splitlines())
+          Path('/tmp/grillad-v2-app-fixture.sql').write_text('\n'.join(lines)+'\n')
+          PY
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f /tmp/grillad-v2-app-fixture.sql
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f docs/naxa-control/integration/grillad-first-use/guard.sql -f docs/naxa-control/integration/client-access-reset/client-login-alias-fixture.sql -f docs/naxa-control/integration/client-access-reset/client-login-alias-registry.sql -f docs/naxa-control/integration/client-access-reset/pending-grillad.sql -f docs/naxa-control/integration/client-access-reset/activation-v2-grillad-store.sql -f docs/naxa-control/integration/client-access-reset/activation-v2-grillad-native.sql
+          node docs/naxa-control/integration/client-access-reset/grillad-v2-unified-real-auth.mjs
       - name: Clean local provider
         if: always()
         run: |
