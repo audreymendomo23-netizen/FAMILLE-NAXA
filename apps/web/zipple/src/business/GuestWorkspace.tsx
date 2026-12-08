@@ -17,9 +17,9 @@ import {GuestStudio} from "./GuestStudio";
 import type {SceneMedia} from "./ImmersivePreview";
 import {DiningDisplay,MenuAppearance} from "./DiningDisplay";
 const money=(n:number)=>new Intl.NumberFormat("fr-CM").format(n)+" FCFA";
-export function GuestWorkspace({base,qr,demo=false,collaborationCandidate=false}:{base:string;qr:string;demo?:boolean;collaborationCandidate?:boolean}){
+export function GuestWorkspace({base,qr,demo=false,demoSpace="restaurant",collaborationCandidate=false}:{base:string;qr:string;demo?:boolean;demoSpace?:"restaurant"|"snack_bar";collaborationCandidate?:boolean}){
  const demoTransport=useRef<ReturnType<typeof createGuestDemo>|null>(null);
- if(demo&&!demoTransport.current)demoTransport.current=createGuestDemo();
+ if(demo&&!demoTransport.current)demoTransport.current=createGuestDemo(demoSpace);
  const request=(action:string,body:Record<string,unknown>,access:string)=>demo?demoTransport.current!(action,body):businessRequest(base,action,body,access,true);
  const [en,E]=useState(false),[guest,G]=useState(""),[menu,M]=useState<any>(null),[cart,C]=useState<Record<string,number>>({}),[notes,Notes]=useState<Record<string,string>>({}),[choices,Choices]=useState<Record<string,Record<string,string>>>({}),[search,SEARCH]=useState(""),[order,O]=useState<any>(null),[busy,B]=useState(false),[notice,N]=useState(""),[rating,R]=useState(5),[cashRating,CR]=useState(0),[postRatings,POST]=useState<Record<string,number>>({}),[comment,Q]=useState(""),[reason,REASON]=useState(""),[sent,S]=useState(false),[online,ON]=useState(navigator.onLine);
  const [receiptReady,RECEIPT]=useState(false);
