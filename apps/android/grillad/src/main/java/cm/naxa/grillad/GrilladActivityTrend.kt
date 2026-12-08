@@ -25,7 +25,7 @@ internal fun grilladActivitySeries(daily:List<JSONObject>):List<Pair<String,Doub
   Text(tr("Services clôturés"),style=MaterialTheme.typography.bodySmall)
   if(points.isEmpty()){Text(tr("Aucune synthèse de service disponible."));return@Column}
   val context=LocalContext.current
-  val motion=android.animation.ValueAnimator.areAnimatorsEnabled()&&androidx.compose.ui.platform.LocalWindowInfo.current.isWindowFocused
+  val motion=grilladDecorativeMotion()
   val progress=remember{Animatable(1f)}
   LaunchedEffect(points,motion){if(motion){progress.snapTo(0f);progress.animateTo(1f,tween(650))}else progress.snapTo(1f)}
   val line=MaterialTheme.colorScheme.primary
