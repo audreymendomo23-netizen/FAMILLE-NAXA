@@ -174,6 +174,11 @@ internal object ZippleStartupTimeline{
  val phrases=if(en)listOf("Access your professional workspace","Every service, a unique experience","Your business at your fingertips","From counter to table")else listOf("Accéder à votre espace professionnel","Chaque service, une expérience unique","Votre établissement, à portée de main","Du comptoir à la table")
  var index by remember(en){mutableIntStateOf(0)}
  LaunchedEffect(en){if(android.animation.ValueAnimator.areAnimatorsEnabled())while(true){kotlinx.coroutines.delay(6000);index=(index+1)%phrases.size}}
- Image(painterResource(R.drawable.zipple_restaurant_bar),null,Modifier.fillMaxWidth().aspectRatio(2.8f).clip(RoundedCornerShape(16.dp)),contentScale=ContentScale.Crop)
+ Image(painterResource(zippleHeroPhoto()),null,Modifier.fillMaxWidth().aspectRatio(2.8f).clip(RoundedCornerShape(16.dp)),contentScale=ContentScale.Crop)
  Crossfade(index,animationSpec=tween(if(android.animation.ValueAnimator.areAnimatorsEnabled())600 else 0),label="zipple-login-phrase"){i->Text(phrases[i],style=MaterialTheme.typography.titleMedium,textAlign=TextAlign.Center,modifier=Modifier.fillMaxWidth())}
+}
+
+@Composable internal fun zippleHeroPhoto():Int {
+ val context=LocalContext.current
+ return remember(context){context.resources.getIdentifier("zipple_hero_hd","drawable",context.packageName).takeIf{it!=0}?:R.drawable.zipple_restaurant_bar}
 }
