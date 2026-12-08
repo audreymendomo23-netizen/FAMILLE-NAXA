@@ -3,6 +3,7 @@ on:
   push:
     branches: [work/zipple-refonte-experiences-metier-20261208]
     paths:
+      - 'docs/apps/zipple/BULK6_FINAL_GATE.md'
       - '.github/workflows/zipple-alpha-toolchain-qualification.yml'
       - 'apps/android/zipple/**'
       - 'docs/apps/zipple/n2-n5/ZippleRouteHostNav3.kt'
@@ -74,6 +75,12 @@ jobs:
           grep -F "sdkVersion:'26'" /tmp/zipple-alpha-evidence/manifest.txt
           grep -F "targetSdkVersion:'35'" /tmp/zipple-alpha-evidence/manifest.txt
           sha256sum "$apk" > /tmp/zipple-alpha-evidence/apk-sha256.txt
+          testapk=/tmp/zipple-alpha-project/apps/android/zipple/build/outputs/apk/androidTest/debug/zipple-debug-androidTest.apk
+          test -s "$testapk"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify "$testapk"
+          sha256sum "$testapk" > /tmp/zipple-alpha-evidence/test-apk-sha256.txt
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          printf 'source_sha=%s\nrun_id=%s\nrun_attempt=%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > /tmp/zipple-alpha-evidence/provenance.txt
       - name: Record resolved dependencies
         if: always()
         run: |
@@ -121,7 +128,7 @@ jobs:
           disable-animations: true
           script: |
             mkdir -p /tmp/zipple-emulator-proof
-            bash -euo pipefail -c 'app=$(find /tmp/zipple-alpha-apks -name zipple-debug.apk -print -quit); testapk=$(find /tmp/zipple-alpha-apks -name zipple-debug-androidTest.apk -print -quit); test -f "$app"; test -f "$testapk"; adb install "$app"; adb install "$testapk"'
+            bash -euo pipefail -c 'app=$(find /tmp/zipple-alpha-apks -name zipple-debug.apk -print -quit); testapk=$(find /tmp/zipple-alpha-apks -name zipple-debug-androidTest.apk -print -quit); test -f "$app"; test -f "$testapk"; apphash=$(find /tmp/zipple-alpha-apks -name apk-sha256.txt -print -quit); testhash=$(find /tmp/zipple-alpha-apks -name test-apk-sha256.txt -print -quit); provenance=$(find /tmp/zipple-alpha-apks -name provenance.txt -print -quit); test -f "$apphash"; test -f "$testhash"; test -f "$provenance"; grep -Fx "source_sha=$GITHUB_SHA" "$provenance"; test "$(sha256sum "$app" | cut -d" " -f1)" = "$(cut -d" " -f1 "$apphash")"; test "$(sha256sum "$testapk" | cut -d" " -f1)" = "$(cut -d" " -f1 "$testhash")"; adb install "$app"; adb install "$testapk"'
             bash -euo pipefail -c 'adb shell am instrument -w -r -e class cm.naxa.zipple.ZippleOfflineIntentInstrumentedTest,cm.naxa.zipple.ZippleOfflineDurabilityInstrumentedTest cm.naxa.zipple.test/androidx.test.runner.AndroidJUnitRunner | tee /tmp/zipple-emulator-proof/offline-instrumentation.txt; grep -F "OK (4 tests)" /tmp/zipple-emulator-proof/offline-instrumentation.txt'
             bash -euo pipefail -c 'adb shell am instrument -w -r -e class cm.naxa.zipple.ZippleRouteHostInstrumentedTest cm.naxa.zipple.test/androidx.test.runner.AndroidJUnitRunner | tee /tmp/zipple-emulator-proof/navigation-instrumentation.txt; grep -F "OK (3 tests)" /tmp/zipple-emulator-proof/navigation-instrumentation.txt'
       - uses: actions/upload-artifact@v4

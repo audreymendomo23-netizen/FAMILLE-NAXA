@@ -88,10 +88,13 @@ for(const space of ["restaurant","snack_bar"])for(const mode of ["M1","M2","M3"]
   assert.equal(quote.group_ready,true);assert.equal(Number(quote.group_due_xaf),3000);
   assert.equal(ok(await pro("collaboration_collection_status",{request_id:collect.request_id}),"unknown").status,"unknown");
   ok(await pro("collaboration_intent_prepare",collect),"durable payment intent");
+  const competing={...collect,request_id:id()};
+  const conflict=await pro("collaboration_intent_prepare",competing);refused(conflict,"second unresolved intent",409);assert.equal(conflict.body.error,"COLLABORATION_REVIEW_REQUIRED");
   const group=ok(await pro("collaboration_intent_resume",{request_id:collect.request_id}),"resume settlement");
   assert.equal(ok(await pro("collaboration_collect",collect),"idempotent settlement"),group);
   const status=ok(await pro("collaboration_collection_status",{request_id:collect.request_id}),"confirmed settlement");
   assert.equal(status.status,"confirmed");assert.equal(status.group_id,group);assert.equal(Number(status.amount_xaf),3000);
+  refused(await pro("collaboration_collect",competing),"second collection with distinct request",409);
  }
  assert.equal(Number(await scalar("select count(*) v from zp_cash_receipts where order_id=any($1::uuid[])",[[first.id,other.id]])),2);
  assert.equal(Number(await scalar("select coalesce(sum(amount_xaf),0) v from zp_cash_receipts where order_id=any($1::uuid[])",[[first.id,other.id]])),3000);

@@ -3,6 +3,7 @@ on:
   push:
     branches: [work/zipple-completion-20261126, work/zipple-release-reconciliation-20261207, work/zipple-refonte-experiences-metier-20261208]
     paths:
+      - 'docs/apps/zipple/BULK6_FINAL_GATE.md'
       - "docs/apps/zipple/BULK_GLOBAL_REQUALIFICATION.md"
       - "docs/apps/zipple/n2-n5/**"
       - "docs/apps/zipple/n1/backend/**"

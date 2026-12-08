@@ -3,6 +3,7 @@ on:
   push:
     branches: [work/zipple-refonte-experiences-metier-20261208]
     paths:
+      - 'docs/apps/zipple/BULK6_FINAL_GATE.md'
       - '.github/workflows/zipple-bulk6-authenticated.yml'
       - 'docs/apps/zipple/n2-n5/bulk6-authenticated.test.mjs'
       - 'docs/apps/zipple/n2-n5/bulk6-collaboration.test.mjs'
@@ -119,6 +120,16 @@ jobs:
           bash docs/apps/zipple/n2-n5/local-edge-ready.sh
           node --check docs/apps/zipple/n2-n5/bulk6-authenticated.test.mjs
           node --test docs/apps/zipple/n2-n5/bulk6-authenticated.test.mjs | tee "$RUNNER_TEMP/zipple-bulk6-p1.log"
+          log="$RUNNER_TEMP/zipple-bulk6-p1.log"
+          test "$(grep -c '^# ZIPPLE_BULK6_API_CONTEXT_PASS ' "$log")" = 21
+          test "$(grep -c '^# ZIPPLE_BULK6_API_QR_PASS ' "$log")" = 2
+          for role in promoteur responsable serveur caisse cuisine bar livreur plonge securite stock multi-site comptable commercial; do
+            grep -Fx "# ZIPPLE_BULK6_API_CONTEXT_PASS restaurant:$role" "$log"
+          done
+          for role in promoteur responsable serveur caisse bar securite stock comptable; do
+            grep -Fx "# ZIPPLE_BULK6_API_CONTEXT_PASS snack_bar:$role" "$log"
+          done
+          for activity in restaurant snack_bar; do grep -Fx "# ZIPPLE_BULK6_API_QR_PASS $activity" "$log"; done
       - name: Six independent authenticated collaboration journeys (P2)
         if: ${{ !cancelled() }}
         run: |
@@ -135,6 +146,11 @@ jobs:
               grep -Fx "# ZIPPLE_BULK6_COLLAB_PASS $activity $mode" "$RUNNER_TEMP/zipple-bulk6-p2.log"
             done
           done
+      - name: Record immutable candidate provenance
+        if: always()
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          printf 'source_sha=%s\nrun_id=%s\nrun_attempt=%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > "$RUNNER_TEMP/zipple-bulk6-provenance.txt"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -142,5 +158,6 @@ jobs:
           path: |
             ${{ runner.temp }}/zipple-bulk6-p1.log
             ${{ runner.temp }}/zipple-bulk6-p2.log
+            ${{ runner.temp }}/zipple-bulk6-provenance.txt
           if-no-files-found: warn
           retention-days: 14

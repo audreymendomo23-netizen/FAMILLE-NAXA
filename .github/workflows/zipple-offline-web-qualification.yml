@@ -3,6 +3,7 @@ on:
   push:
     branches: [work/zipple-refonte-experiences-metier-20261208]
     paths:
+      - 'docs/apps/zipple/BULK6_FINAL_GATE.md'
       - 'apps/web/zipple/src/guest-offline.ts'
       - 'apps/web/zipple/src/business/GuestWorkspace.tsx'
       - 'apps/web/zipple/src/outbox.ts'

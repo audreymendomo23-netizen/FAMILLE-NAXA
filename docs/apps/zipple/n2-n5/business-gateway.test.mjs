@@ -308,3 +308,14 @@ test("collaborative participant list and revocation are candidate-only and stric
 });
 
 test("transparent product media is candidate gated, bounded and rejects malformed PNG before RPC",async()=>{const calls=[];const item=randomUUID();const body={operation:"cutout",revision:1,item_id:item,image:"iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAYAAABccqhmAAABPklEQVR42u3UMQ0AAAjAMKQhDedggI+LpE1mYdGVfSmAvwwADMAAwAAMAAzAAMAADAAMwADAAAwADMAAwAAMAAzAAMAAAAMADAAwAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADYDFNQvh9e5MnvAAAAAElFTkSuQmCC"};const disabled=createBusinessGateway({origins:[origin],rpc:async()=>{throw Error("not allowed")}});assert.equal((await disabled(request("site_design_write",body))).status,403);const h=createBusinessGateway({origins:[origin],allowExperienceCandidate:true,rpc:async(name,args)=>{calls.push({name,args});return {revision:2}}});assert.equal((await h(request("site_design_write",body))).status,200);assert.equal(calls[0].name,"zp_site_design_write");assert.equal(calls[0].args.p_item,item);assert.equal((await h(request("site_design_write",{...body,image:"bm90IGEgcG5n"}))).status,400);assert.equal(calls.length,1)});
+
+
+test("durable collaboration review and released intent are explicit conflicts without exposing arbitrary SQL errors",async()=>{
+ for(const code of ["COLLABORATION_REVIEW_REQUIRED","COLLABORATION_INTENT_RELEASED","PRIVATE_DATABASE_DETAIL"]){
+  const rpc=async()=>{throw Error(code)};
+  const handler=createBusinessGateway({rpc,origins:[origin],allowCollaborationCandidate:true});
+  const response=await handler(request("collaboration_intent_resume",{request_id:site}));
+  const expected=code==="PRIVATE_DATABASE_DETAIL"?{status:503,error:"OPERATION_UNAVAILABLE"}:{status:409,error:code};
+  assert.equal(response.status,expected.status);assert.deepEqual(await response.json(),{error:expected.error});
+ }
+});

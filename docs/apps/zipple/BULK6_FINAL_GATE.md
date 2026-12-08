@@ -1,0 +1,27 @@
+# ZIPPLE — Bulk 6 P3 : gate de clôture du candidat ALPHA (08/12/2026)
+
+Mandat : dernière passe, aucun nouveau bulk, aucune publication automatique. Cible normative confirmée par le dernier addendum V1.0 : 13 professionnels Restaurant-Bar + 8 professionnels Snack-Bar + 2 clients QR = 23 expériences.
+
+## Candidat unique et preuves exigées
+
+La modification de ce document déclenche ensemble les cinq workflows ci-dessous sur la branche de refonte. Le SHA candidat est le head_sha commun retourné par GitHub Actions pour ce push, pas le HEAD d'un commit documentaire ultérieur. Ne jamais combiner des résultats de SHA différents pour décider d'une qualification.
+
+| Workflow | Preuve minimale attendue |
+|---|---|
+| zipple-bulk6-authenticated.yml | 21 marqueurs API contextes, 2 ouvertures QR, 6 scénarios nommés M1/M2/M3 x deux activités, logs + provenance source SHA, succès de tous les jobs |
+| zipple-business-local.yml | 12 suites réelles + plan QA et agrégation, rapports de régression et écarts individuels, aucun job ignoré compté comme vert |
+| zipple-refonte-guest-studio.yml | 3 jobs, Web/SQL/Android, preuves de photo et responsive, aucun échec/skip dissimulé |
+| zipple-offline-web-qualification.yml | contrats, Chromium/IndexedDB/SW et rapports, distinction simulation / preuve serveur |
+| zipple-alpha-toolchain-qualification.yml | build candidat isolé SDK36/Nav3, APK debug + APK instrumenté signés et SHA256, provenance, API26/35 (4 tests offline + 3 navigation par API) ; empreintes vérifiées avant installation |
+
+Le succès CI ne suffit pas à la clôture commerciale. Vérifier les logs/artefacts téléchargés, leur SHA, les décomptes réellement exécutés et les critères normatifs. Le candidat ALPHA utilise une adaptation isolée du build, pas un APK signé release de production.
+
+## Gates résiduels non substituables par une CI verte
+
+- 23 expériences navigateur réellement authentifiées, actions positives et refus par rôle/site/organisation/abonnement, six tailles et appareil physique ; accessibilité et parité native QR/collaboration.
+- Offline professionnel après redémarrage avec stockage privé protégé, révocation, rapprochement réel et idempotence serveur ; ne jamais confirmer une décision distante hors connexion.
+- Collaboration : annulation/remboursement et comptabilité détaillée, concurrence et reprise réseau réelles, absence de double effet ; aucun paiement réel implicitement autorisé.
+- Médiathèque : droits, exactitude et libellés restants, scènes et performances GPU sur appareil réel.
+- GRILLAD : le lien actuel transmet un QR de table brut dans le fragment externe. Ne pas activer ce pont tant que l'autorisation partenaire, consentement, isolation, expiration et révocation ne sont pas prouvés ; aucun changement d'autre application dans cette passe.
+
+Décision initiale : NO GO commercial jusqu'à vérification de chaque gate. Si runner indisponible, résultat inconnu ou artefact manquant, conserver NON CERTIFIÉ et ne pas déployer, fusionner ou migrer. Traiter uniquement les écarts existants dans cette passe finale.
