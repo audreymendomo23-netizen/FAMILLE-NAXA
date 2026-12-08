@@ -28,7 +28,7 @@ begin
  v:=public.zp_experience_context(repeat('b',64),s);
  if v->>'space'<>'restaurant' or v->>'role'<>'staff' or v->>'business_access'<>'true' or v->'operation_roles'<>'[]'::jsonb then raise exception 'CONTEXT_WRONG';end if;
  begin perform public.zp_business_snapshot(repeat('b',64),s);raise exception 'ORDER_PERMISSION_ELEVATED';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
- insert into public.zp_operational_grants(org_id,site_id,member_id,role) values('22000000-0000-0000-0000-000000000001',s,'32000000-0000-0000-0000-000000000002','cashier');
+ insert into public.zp_operational_grants(org_id,site_id,member_id,role,granted_by) values('22000000-0000-0000-0000-000000000001',s,'32000000-0000-0000-0000-000000000002','cashier','32000000-0000-0000-0000-000000000001');
  if public.zp_experience_context(repeat('b',64),s)->'operation_roles'<>'["cashier"]'::jsonb then raise exception 'GRANT_NOT_REFLECTED';end if;
  begin perform public.zp_experience_context(repeat('b',64),gen_random_uuid());raise exception 'FOREIGN_SITE';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
  if public.zp_experience_context(repeat('a',64),s)->>'role'<>'promoteur' then raise exception 'OWNER_CONTEXT';end if;
