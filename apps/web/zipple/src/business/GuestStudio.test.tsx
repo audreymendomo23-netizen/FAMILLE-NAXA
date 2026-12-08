@@ -479,10 +479,17 @@ test("Android Nav3 candidate uses the real workspace host and avoids duplicate b
  assert.equal(localReferenceTexture("/assets/dining-reference/ndole-51979e71bbe46a6b.webp"),true);for(const path of ["https://evil.test/a.webp","//evil.test/a.webp","/assets/dining-reference/../a.webp","/assets/dining-reference/ndole-51979e71bbe46a6b.webp?x=1"])assert.equal(localReferenceTexture(path),false,path);
  });
 
-import {decodeDiningScan,scanSourceFor} from "./DiningScanMesh";
+import {decodeDiningScan,scanSourceFor,approvedDiningScans} from "./DiningScanMesh";
 test("scan review decoder is bounded and never maps an ingredient to a prepared dish",()=>{
  const bytes=new ArrayBuffer(3000),view=new DataView(bytes);view.setInt16(0,16383,true);view.setInt16(2,32767,true);view.setInt16(6,16383,true);
  const v=decodeDiningScan(bytes,100);assert.equal(v.length,1500);assert.equal(v[1],1);assert.ok(v[0]>.49&&v[0]<.51);
  assert.throws(()=>decodeDiningScan(bytes,99));assert.throws(()=>decodeDiningScan(bytes,20001));view.setInt16(0,32767,true);assert.throws(()=>decodeDiningScan(bytes,100));
  assert.equal(scanSourceFor("Croissant"),"3DPastry001");assert.equal(scanSourceFor("Mangue"),"3DMango001");assert.equal(scanSourceFor("Jus de mangue"),null);assert.equal(scanSourceFor("Ndolé"),null);assert.equal(scanSourceFor("Croissant au chocolat"),null);
+});
+
+test("approved scan manifest rejects unapproved, forged and duplicate records",()=>{
+ const asset="3DPastry001",sha="a".repeat(64),tex="b".repeat(64);const row={asset,aliases:["Croissant"],mesh:asset+"-"+sha.slice(0,16)+".mesh",texture:asset+"-"+tex.slice(0,16)+".webp",mesh_sha256:sha,texture_sha256:tex,mesh_bytes:3000,texture_bytes:1000,triangles:100,author:"ambientCG",source:"https://ambientcg.com/view?id="+asset,license:"CC0-1.0",license_url:"https://creativecommons.org/publicdomain/zero/1.0/",status:"approved"};
+ assert.deepEqual(approvedDiningScans({scans:[row,row]}),[row]);
+ for(const bad of [{...row,status:"review-only"},{...row,aliases:["Ndolé"]},{...row,mesh:"https://evil.test/x"},{...row,asset:"__proto__"},{...row,triangles:20001},{...row,license:"unknown"}])assert.deepEqual(approvedDiningScans({scans:[bad]}),[]);
+ assert.deepEqual(sceneSlots(4,"chef")[0],[0,.49,0]);
 });
