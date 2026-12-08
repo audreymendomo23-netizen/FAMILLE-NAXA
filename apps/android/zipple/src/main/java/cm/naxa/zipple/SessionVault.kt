@@ -22,6 +22,11 @@ class SessionVault(context: Context) {
     fun loadPendingSplit(scope:String):Pair<String,String>?{val value=pendingPayments.getString(scope,null)?:return null;val envelope=org.json.JSONObject(checkNotNull(decrypt(value)));check(envelope.getString("scope")==scope);return envelope.getString("body") to envelope.getString("request")}
     fun clearPendingSplit(scope:String){check(pendingPayments.edit().remove(scope).commit())}
 
+    private val orderDrafts=context.getSharedPreferences("zipple_secure_order_drafts",Context.MODE_PRIVATE)
+    internal fun saveOrderDraft(scope:String,body:String){check(orderDrafts.edit().putString(scope,encrypt(org.json.JSONObject().put("scope",scope).put("body",body).toString())).commit())}
+    internal fun loadOrderDraft(scope:String):String?{val value=orderDrafts.getString(scope,null)?:return null;val row=org.json.JSONObject(checkNotNull(decrypt(value)));check(row.getString("scope")==scope);return row.getString("body")}
+    internal fun clearOrderDraft(scope:String){check(orderDrafts.edit().remove(scope).commit())}
+
     fun save(refreshToken: String) {
         require(refreshToken.length >= 20)
         check(preferences.edit().putString("refresh", encrypt(refreshToken)).commit())
