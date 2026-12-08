@@ -134,12 +134,23 @@ jobs:
           if gradle --no-daemon "${tasks[@]}" 2>&1 | tee "$output"; then exit 0; fi
           if ! grep -E 'repo.maven.apache.org.*(status code 429|Too Many Requests)' "$output"; then exit 1; fi
           BOOTIK_CI_CENTRAL_ALTERNATE=true gradle --no-daemon "${tasks[@]}"
+      - name: Record APK source revision and integrity
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          cd apps/android/bootik/build/outputs/apk
+          printf '%s\n' "$GITHUB_SHA" > source-sha.txt
+          sha256sum debug/bootik-debug.apk androidTest/debug/bootik-debug-androidTest.apk > SHA256SUMS
+          sha256sum --check SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
           name: bootik-debug-test-apks
           path: |
             apps/android/bootik/build/outputs/apk/debug/bootik-debug.apk
             apps/android/bootik/build/outputs/apk/androidTest/debug/bootik-debug-androidTest.apk
+            apps/android/bootik/build/outputs/apk/source-sha.txt
+            apps/android/bootik/build/outputs/apk/SHA256SUMS
           if-no-files-found: error
           retention-days: 2
   web:
@@ -153,6 +164,22 @@ jobs:
           node-version: '22'
       - run: npm install --workspace @famille/bootik-web --include-workspace-root=false --ignore-scripts
       - run: npm run build --workspace @famille/bootik-web
+      - name: Record Web and PWA qualification build integrity
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          cd apps/web/bootik/dist
+          test -s index.html && test -s sw.js
+          printf '%s\n' "$GITHUB_SHA" > source-sha.txt
+          find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum --check SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bootik-web-qualification-build
+          path: apps/web/bootik/dist/
+          if-no-files-found: error
+          retention-days: 2
   jobly-inventory:
     runs-on: ubuntu-24.04
     steps:
@@ -170,6 +197,13 @@ jobs:
         with:
           name: bootik-debug-test-apks
           path: /tmp/bootik-apks
+      - name: Verify downloaded APK source and integrity before installation
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd /tmp/bootik-apks
+          test "$(cat source-sha.txt)" = "$GITHUB_SHA"
+          sha256sum --check SHA256SUMS
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
