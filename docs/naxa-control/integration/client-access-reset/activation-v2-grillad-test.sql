@@ -14,6 +14,9 @@ begin
  alias:=public.naxa_control_assign_client_login_alias('grillad',login,'MENDOMO',actor,session);
  if alias is distinct from 'GR-MENDOMO' then raise exception 'alias';end if;
  if naxa_control_private.activation_v2_issue(u,session,u,repeat('a',64)) then raise exception 'foreign issue';end if;
+ insert into auth.sessions(id,user_id,created_at,aal,not_after) values(fresh_session,u,now(),'aal1',now()+interval '10 minutes');
+ if naxa_control_private.activation_v2_issue(actor,session,u,repeat('a',64)) then raise exception 'issue with existing native session';end if;
+ delete from auth.sessions where id=fresh_session;
  if not naxa_control_private.activation_v2_issue(actor,session,u,repeat('a',64)) then raise exception 'issue';end if;
  begin
   perform grillad_private.first_use_begin(u,req,gen_random_uuid());
@@ -28,6 +31,9 @@ begin
  if naxa_control_private.activation_v2_exchange(alias,repeat('a',64),repeat('c',64)) then raise exception 'old code';end if;
  if not naxa_control_private.activation_v2_exchange(alias,repeat('d',64),repeat('e',64)) then raise exception 'exchange';end if;
  if naxa_control_private.activation_v2_exchange(alias,repeat('d',64),repeat('c',64)) then raise exception 'code replay';end if;
+ insert into auth.sessions(id,user_id,created_at,aal,not_after) values(fresh_session,u,now(),'aal1',now()+interval '10 minutes');
+ if naxa_control_private.activation_v2_reserve(repeat('e',64),'gr-definitif') is not null then raise exception 'reserve with existing native session';end if;
+ delete from auth.sessions where id=fresh_session;
  result:=naxa_control_private.activation_v2_reserve(repeat('e',64),'gr-definitif');
  if result->>'ok' is distinct from 'true' then raise exception 'reservation: %',result;end if;
  op:=(result->>'operation')::uuid;
