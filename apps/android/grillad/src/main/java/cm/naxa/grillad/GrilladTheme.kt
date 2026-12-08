@@ -26,7 +26,20 @@ import androidx.compose.ui.unit.dp
  val scheme=if(android.os.Build.VERSION.SDK_INT>=31){if(dark)dynamicDarkColorScheme(context)else dynamicLightColorScheme(context)}else fallback
  MaterialTheme(colorScheme=scheme,shapes=Shapes(small=RoundedCornerShape(12.dp),medium=RoundedCornerShape(20.dp),large=RoundedCornerShape(26.dp)),content=content)
 }
-@Composable internal fun GrilladHero(ca:Long,target:Long,tr:(String)->String={it}){Card(Modifier.fillMaxWidth(),colors=CardDefaults.cardColors(containerColor=Color(0xFF1F1F1F),contentColor=Color(0xFFF7F5EF)),shape=RoundedCornerShape(24.dp)){Column(Modifier.padding(20.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){Text(tr("Chiffre d’affaires"),style=MaterialTheme.typography.labelLarge);Text("${ca} F",style=MaterialTheme.typography.headlineLarge,fontWeight=FontWeight.Bold);if(target>0){Text(tr("Objectif")+" : $target F");LinearProgressIndicator(progress={ (ca.toDouble()/target).coerceIn(0.0,1.0).toFloat() },modifier=Modifier.fillMaxWidth(),color=Color(0xFFFFBA8B),trackColor=Color(0xFF624331))}else Text(tr("Objectif non défini"),style=MaterialTheme.typography.bodySmall)}}}
+@Composable internal fun GrilladHero(ca:Long,target:Long,tr:(String)->String={it}){
+ val context=LocalContext.current
+ val motion=android.provider.Settings.Global.getFloat(context.contentResolver,android.provider.Settings.Global.ANIMATOR_DURATION_SCALE,1f)>0f
+ val ratio=if(target>0)(ca.toDouble()/target).coerceIn(0.0,1.0).toFloat()else 0f
+ val animated by animateFloatAsState(targetValue=ratio,animationSpec=if(motion)tween(450,easing=FastOutSlowInEasing)else snap(),label="grillad-target")
+ Card(Modifier.fillMaxWidth(),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.primaryContainer,contentColor=MaterialTheme.colorScheme.onPrimaryContainer),shape=RoundedCornerShape(24.dp)){
+  Column(Modifier.padding(20.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
+   Text(tr("Chiffre d’affaires"),style=MaterialTheme.typography.labelLarge)
+   Text("${ca} F",style=MaterialTheme.typography.headlineLarge,fontWeight=FontWeight.Bold)
+   if(target>0){Text(tr("Objectif")+" : $target F");LinearProgressIndicator(progress={animated},modifier=Modifier.fillMaxWidth(),color=MaterialTheme.colorScheme.primary,trackColor=MaterialTheme.colorScheme.surfaceVariant)}
+   else Text(tr("Objectif non défini"),style=MaterialTheme.typography.bodySmall)
+  }
+ }
+}
 @Composable internal fun GrilladMetric(label:String,value:String,modifier:Modifier=Modifier){OutlinedCard(modifier){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){Text(label,style=MaterialTheme.typography.labelMedium);Text(value,style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.SemiBold)}}}
 
 @Composable internal fun GrilladAuthHero(subtitle:String,photoDescription:String="Grillade sur braises"){
