@@ -29,3 +29,14 @@ internal fun zippleBackProgress(progress: Float, animationsEnabled: Boolean): Fl
     if (animationsEnabled && progress.isFinite()) progress.coerceIn(0f,1f) else 0f
 internal fun zippleShouldHandleBack(route: ZippleRoute, drawerOpen: Boolean): Boolean =
     !drawerOpen && route != ZippleRoute.HOME
+
+/** Current-screen-only motion: never keep a revoked screen in an animated outgoing layer. */
+internal data class ZippleMotionFrame(val alpha: Float, val scale: Float, val offsetDp: Float)
+internal fun zippleMotionFrame(entrance: Float, back: Float, animationsEnabled: Boolean): ZippleMotionFrame {
+    if (!animationsEnabled) return ZippleMotionFrame(1f,1f,0f)
+    val e=if(entrance.isFinite())entrance.coerceIn(0f,1f) else 1f
+    val b=zippleBackProgress(back,true)
+    return ZippleMotionFrame((0.86f+0.14f*e)*(1f-0.12f*b),1f-0.025f*b,8f*(1f-e))
+}
+internal fun zippleCanCommitBack(start: ZippleRoute,current: ZippleRoute,allowed: Set<ZippleRoute>,drawerOpen: Boolean): Boolean =
+    start==current && start in allowed && zippleShouldHandleBack(current,drawerOpen)
