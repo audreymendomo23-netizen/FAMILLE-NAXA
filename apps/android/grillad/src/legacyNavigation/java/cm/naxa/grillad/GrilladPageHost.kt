@@ -19,6 +19,6 @@ import kotlinx.coroutines.flow.collect
   finally{progress=0f}
  }
  Box(modifier.graphicsLayer{scaleX=1f-.035f*progress;scaleY=1f-.035f*progress;alpha=1f-.15f*progress}){
-  key(page){content(page)}
+  key(page){GrilladPageReveal(page){content(page)}}
  }
 }
