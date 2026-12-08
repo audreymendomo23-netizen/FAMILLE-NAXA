@@ -17,6 +17,59 @@ permissions:
 env:
   LOYABLE_NAV3_PROJECT: '1'
 jobs:
+  cleanup-obsolete-test-apks:
+    # One-time, fixed allowlist: never remove evidence, releases or other projects.
+    if: github.repository == 'audreymendomo23-netizen/FAMILLE-NAXA' && github.ref == 'refs/heads/work/loyable-android-stable-integration-20261207'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Reclaim explicitly selected superseded LOYABLE debug artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          total=0
+          while read -r run_id artifact_id; do
+            endpoint="repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id"
+            err=$(mktemp)
+            if ! meta=$(gh api "$endpoint" 2>"$err"); then
+              if grep -q 'HTTP 404' "$err"; then
+                echo "Already absent: $artifact_id"
+                rm -f "$err"
+                continue
+              fi
+              cat "$err" >&2
+              rm -f "$err"
+              exit 1
+            fi
+            rm -f "$err"
+            if ! jq -e --argjson aid "$artifact_id" --argjson rid "$run_id" '
+              .id == $aid and .name == "loyable-nav3-isolated-debug-apk"
+              and .workflow_run.id == $rid
+              and .workflow_run.repository_id == 1457255045
+              and .workflow_run.head_repository_id == 1457255045
+              and .workflow_run.head_branch == "work/loyable-android-stable-integration-20261207"
+            ' <<<"$meta" >/dev/null; then
+              echo "Protected: unexpected metadata for $artifact_id"
+              continue
+            fi
+            bytes=$(jq -r '.size_in_bytes' <<<"$meta")
+            gh api --method DELETE "$endpoint" --silent
+            total=$((total + bytes))
+            echo "Deleted obsolete debug artifact $artifact_id ($bytes bytes)"
+          done <<'ALLOWLIST'
+          47945324880 16117490951
+          47945872547 16115534703
+          47948985352 16118099106
+          47950236163 16118752305
+          47950916335 16119445895
+          47951347169 16119727118
+          47951800479 16118073951
+          47954404088 16121605780
+          ALLOWLIST
+          echo "LOYABLE_RECLAIMED_BYTES=$total" | tee -a "$GITHUB_STEP_SUMMARY"
   native-real-auth:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
@@ -149,6 +202,7 @@ jobs:
         if: always()
         with:
           name: loyable-nav3-native-dashboards
+          retention-days: 14
           path: |
             living-evidence/*.png
             living-evidence/*.mp4
@@ -213,5 +267,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: loyable-nav3-isolated-debug-apk
+          retention-days: 3
           path: apps/android/loyable/build/outputs/apk/debug/loyable-debug.apk
           if-no-files-found: error
