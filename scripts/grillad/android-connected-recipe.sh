@@ -82,6 +82,7 @@ grep -E '^GRILLAD_LOCAL_HTTP [a-z_]+ [1-5][0-9]{2}$' "$RUNNER_TEMP/grillad-andro
 [ "$result" = 0 ] || exit 1
 grep -Eq 'OK \(1 test\)' "$RUNNER_TEMP/grillad-native-instrumentation.log"
 has_stage MENU_MEDIA_ENCODING_PASS
+has_stage MENU_PDF_QR_PASS
 has_stage AUTH_ROTATION_PASS
 has_stage AUTH_LARGE_FONT_PASS
 has_stage WORKSPACE_ADAPTIVE_PASS
