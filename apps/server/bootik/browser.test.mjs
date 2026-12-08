@@ -90,7 +90,30 @@ test('Chromium real API, session, trial, persistent offline queue, payment and s
  await page.getByLabel('Article',{exact:true}).and(page.locator(':visible')).selectOption(secondLot.id);await page.getByLabel('Quantité',{exact:true}).and(page.locator(':visible')).fill('1');await page.getByRole('button',{name:'Ajouter au comptage groupé',exact:true}).click();await page.getByLabel('Motif inventaire groupé',{exact:true}).and(page.locator(':visible')).fill('Contrôle inventaire navigateur');
  await page.getByRole('button',{name:'Valider le comptage groupé',exact:true}).click();await visibleText('Inventaire groupé confirmé. Actualisez le catalogue.',{exact:true}).waitFor();
  assert.equal(Number((await one('select count(*) from bootik.bk_count_batches where organization_id=$1',[o])).count),1);
- await page.getByRole('button',{name:'Actualiser les alertes stock',exact:true}).click();await visibleText(/2 articles contrôlés ·/).waitFor();
+ // Stock health counts distinct articles, not balances/lots. The 31-row segmented import above adds to the two original articles.
+ const expectedSkus=['SKU','BROWSER-LOT',...Array.from({length:31},(_,i)=>'BROWSER-F02-'+i)].sort();
+ const storedHealth=(await admin.query("select distinct c.id,c.sku from bootik.bk_catalog_items c join bootik.bk_inventory_balances b on (b.item_id,b.organization_id,b.app_id,b.activity_id)=(c.id,c.organization_id,c.app_id,c.activity_id) where c.organization_id=$1 and c.app_id=$2 and c.activity_id=$3 and b.location_id=$4 and c.status='active'",[o,a,v,s])).rows;
+ assert.deepEqual(storedHealth.map(x=>x.sku).sort(),expectedSkus,'All 33 expected articles must exist in the scoped stock');
+ const healthResponse=page.waitForResponse(response=>{
+  const request=response.request();
+  if(request.method()!=='POST'||new URL(response.url()).pathname!=='/operation')return false;
+  try{return request.postDataJSON()?.action==='stock-health'}catch{return false}
+ });
+ await page.getByRole('button',{name:'Actualiser les alertes stock',exact:true}).click();
+ const healthResult=await healthResponse;
+ assert.equal(healthResult.status(),200,'Stock health API must acknowledge the scoped request');
+ const healthReceipt=await healthResult.json();
+ assert.equal(healthReceipt.organization_id,o);
+ assert.equal(healthReceipt.site_id,s);
+ assert.equal(healthReceipt.action,'stock-health');
+ assert.equal(healthReceipt.state,'acknowledged');
+ const healthItems=healthReceipt.result.items;
+ assert.ok(Array.isArray(healthItems));
+ assert.deepEqual(healthItems.map(x=>x.sku).sort(),expectedSkus,'API must return all 33 distinct articles, not count the second lot as another article');
+ assert.deepEqual(healthItems.map(x=>x.item_id).sort(),storedHealth.map(x=>x.id).sort());
+ assert.ok(healthItems.every(x=>x.activity_id===v));
+ assert.equal(Number(healthItems.find(x=>x.sku==='BROWSER-LOT').quantity_on_hand),1,'Both lots must be aggregated after grouped count');
+ await visibleText(/^33 articles contrôlés ·/).waitFor();
  // Purchase UX: create supplier, choose existing ordinary balance, partial receipt and payment.
  await go('catalog');await page.getByLabel('Type de fiche',{exact:false}).and(page.locator(':visible')).selectOption('supplier');
  await page.getByLabel('Nom',{exact:true}).and(page.locator(':visible')).fill('Fournisseur navigateur');
