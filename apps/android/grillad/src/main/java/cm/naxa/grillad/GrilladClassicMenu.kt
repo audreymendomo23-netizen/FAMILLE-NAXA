@@ -81,8 +81,8 @@ private fun readGrilladMenuMedia(context:Context,uri:Uri):ByteArray {
  var revision by remember{mutableStateOf<Long?>(null)};var published by remember{mutableStateOf<Long?>(null)};var slug by remember{mutableStateOf<String?>(null)};var savedDesign by remember{mutableStateOf<JSONObject?>(null)}
  var logo by remember{mutableStateOf<String?>(null)};var cover by remember{mutableStateOf<String?>(null)}
  var saving by remember{mutableStateOf(false)};var status by remember{mutableStateOf("")}
- var importing by remember{mutableStateOf(false)}
- fun importMedia(uri:Uri?,isLogo:Boolean){if(uri==null||!owner||saving||importing)return;importing=true;status="";scope.launch{try{val data=withContext(Dispatchers.IO){normalizeGrilladMenuMedia(readGrilladMenuMedia(context,uri),isLogo)};if(isLogo)logo=data else cover=data;status="Image prête dans le brouillon."}catch(e:CancellationException){throw e}catch(_:Exception){status="Image refusée. Choisissez un JPEG, PNG ou WebP valide de moins de 10 Mo."}finally{importing=false}}}
+ var importing by remember{mutableStateOf(false)};var loadingDesign by remember{mutableStateOf(false)}
+ fun importMedia(uri:Uri?,isLogo:Boolean){if(uri==null||!owner||saving||importing||loadingDesign)return;importing=true;status="";scope.launch{try{val data=withContext(Dispatchers.IO){normalizeGrilladMenuMedia(readGrilladMenuMedia(context,uri),isLogo)};if(isLogo)logo=data else cover=data;status="Image prête dans le brouillon."}catch(e:CancellationException){throw e}catch(_:Exception){status="Image refusée. Choisissez un JPEG, PNG ou WebP valide de moins de 10 Mo."}finally{importing=false}}}
  val logoPicker=rememberLauncherForActivityResult(ActivityResultContracts.GetContent()){importMedia(it,true)}
  val coverPicker=rememberLauncherForActivityResult(ActivityResultContracts.GetContent()){importMedia(it,false)}
  fun applyServer(v:JSONObject,load:Boolean){
@@ -91,7 +91,7 @@ private fun readGrilladMenuMedia(context:Context,uri:Uri):ByteArray {
   slug=v.optString("public_slug").takeIf{it.matches(Regex("[a-fA-F0-9-]{36}"))};savedDesign=v.optJSONObject("draft")
   if(load)v.optJSONObject("draft")?.let{d->title=d.optString("title","Carte des grillades");photos=d.optBoolean("photos",true);accent=runCatching{android.graphics.Color.parseColor(d.optString("accent"))}.getOrDefault(0xFFC2410C.toInt());logo=if(d.isNull("logo"))null else d.optString("logo");cover=if(d.isNull("cover"))null else d.optString("cover")}
  }
- LaunchedEffect(open){if(open){revision=null;status="";try{applyServer(request(obj("action" to "menu_design_read")),true)}catch(e:CancellationException){throw e}catch(_:Exception){status="Serveur indisponible : aperçu local uniquement."}}}
+ LaunchedEffect(open){if(open){loadingDesign=true;revision=null;status="";try{applyServer(request(obj("action" to "menu_design_read")),true)}catch(e:CancellationException){throw e}catch(_:Exception){status="Serveur indisponible : aperçu local uniquement."}finally{loadingDesign=false}}}
  fun currentDesign()=obj("title" to title.trim().ifBlank{"Carte des grillades"},"accent" to String.format(java.util.Locale.ROOT,"#%06X",accent and 0xFFFFFF),"photos" to photos,"logo" to (logo?:JSONObject.NULL),"cover" to (cover?:JSONObject.NULL))
  val directLink=slug?.let{"https://grillad.pages.dev/#menu="+it}
  val matchesPublication=revision!=null&&revision==published&&savedDesign?.let{d->val current=currentDesign();d.optString("title")==current.optString("title")&&d.optString("accent").equals(current.optString("accent"),ignoreCase=true)&&d.optBoolean("photos")==photos&&d.optString("logo")==current.optString("logo")&&d.optString("cover")==current.optString("cover")}==true
@@ -100,19 +100,19 @@ private fun readGrilladMenuMedia(context:Context,uri:Uri):ByteArray {
   val doc=pending;pending=null
   if(uri!=null&&doc!=null)result=try{writeClassicMenu(context,uri,doc);"Carte PDF enregistrée"}catch(_:Exception){"Export PDF impossible"}
  }
- OutlinedButton({open=!open},enabled=enabled&&!saving&&!importing,modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){Text(if(open)"Fermer la carte classique"else"Voir la carte classique")}
+ OutlinedButton({open=!open},enabled=enabled&&!saving&&!importing&&!loadingDesign,modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){Text(if(open)"Fermer la carte classique"else"Voir la carte classique")}
  if(open){
   val lines=menuLines(items)
   GrilladRecord{
    Text("Personnalisation de la carte — aucun prix ni stock modifié.",style=MaterialTheme.typography.bodySmall)
-   OutlinedTextField(title,{title=it.take(80)},modifier=Modifier.fillMaxWidth(),label={Text("Titre de la carte")})
-   Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){listOf(0xFFC2410C.toInt() to "Braise",0xFF251A12.toInt() to "Charbon",0xFF775A18.toInt() to "Doré").forEach{(color,label)->FilterChip(selected=accent==color,onClick={accent=color},label={Text(label)})}}
-   Row{Checkbox(photos,{photos=it});Text("Photos de référence",modifier=Modifier.padding(top=12.dp))}
+   OutlinedTextField(title,{title=it.take(80)},enabled=!loadingDesign&&!saving,modifier=Modifier.fillMaxWidth(),label={Text("Titre de la carte")})
+   Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){listOf(0xFFC2410C.toInt() to "Braise",0xFF251A12.toInt() to "Charbon",0xFF775A18.toInt() to "Doré").forEach{(color,label)->FilterChip(selected=accent==color,onClick={accent=color},enabled=!loadingDesign&&!saving,label={Text(label)})}}
+   Row{Checkbox(photos,{photos=it},enabled=!loadingDesign&&!saving);Text("Photos de référence",modifier=Modifier.padding(top=12.dp))}
    if(owner){
-    OutlinedButton({logoPicker.launch("image/*")},enabled=enabled&&!saving&&!importing,modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("grillad.menu.logo.import")){Text("Importer le logo")}
-    if(logo!=null)TextButton({logo=null},enabled=enabled&&!saving&&!importing){Text("Retirer le logo")}
-    OutlinedButton({coverPicker.launch("image/*")},enabled=enabled&&!saving&&!importing,modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("grillad.menu.cover.import")){Text("Importer la couverture")}
-    if(cover!=null)TextButton({cover=null},enabled=enabled&&!saving&&!importing){Text("Retirer la couverture")}
+    OutlinedButton({logoPicker.launch("image/*")},enabled=enabled&&!saving&&!importing&&!loadingDesign,modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("grillad.menu.logo.import")){Text("Importer le logo")}
+    if(logo!=null)TextButton({logo=null},enabled=enabled&&!saving&&!importing&&!loadingDesign){Text("Retirer le logo")}
+    OutlinedButton({coverPicker.launch("image/*")},enabled=enabled&&!saving&&!importing&&!loadingDesign,modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("grillad.menu.cover.import")){Text("Importer la couverture")}
+    if(cover!=null)TextButton({cover=null},enabled=enabled&&!saving&&!importing&&!loadingDesign){Text("Retirer la couverture")}
    }
    if(owner&&revision!=null){
     Text("Version "+revision+" · "+(published?.let{"Publication "+it}?:"Non publiée"))
@@ -124,10 +124,10 @@ private fun readGrilladMenuMedia(context:Context,uri:Uri):ByteArray {
       val v=request(obj("action" to "menu_design_write","revision" to expected,"publish" to publish,"design" to design))
       check(v.optLong("revision")==expected+1);applyServer(v,false);status=if(publish)"Design publié." else "Brouillon enregistré."
      }catch(e:CancellationException){throw e}catch(_:Exception){revision=null;status="Enregistrement non confirmé. Rouvrez la carte."}finally{saving=false}}
-    },enabled=enabled&&!saving&&!importing,modifier=Modifier.fillMaxWidth()){Text(if(publish)"Publier le design" else "Enregistrer le brouillon")}}
+    },enabled=enabled&&!saving&&!importing&&!loadingDesign,modifier=Modifier.fillMaxWidth()){Text(if(publish)"Publier le design" else "Enregistrer le brouillon")}}
    }
    if(owner&&published!=null){
-    OutlinedButton({saving=true;scope.launch{try{val v=request(obj("action" to "menu_public_toggle","enabled" to (slug==null)));applyServer(v,false);status=if(slug!=null)"Lien public activé." else "Lien révoqué."}catch(e:CancellationException){throw e}catch(_:Exception){status="Modification du lien non confirmée."}finally{saving=false}}},enabled=enabled&&!saving&&!importing,modifier=Modifier.fillMaxWidth()){Text(if(slug==null)"Activer le lien public autonome" else "Révoquer le lien public")}
+    OutlinedButton({saving=true;scope.launch{try{val v=request(obj("action" to "menu_public_toggle","enabled" to (slug==null)));applyServer(v,false);status=if(slug!=null)"Lien public activé." else "Lien révoqué."}catch(e:CancellationException){throw e}catch(_:Exception){status="Modification du lien non confirmée."}finally{saving=false}}},enabled=enabled&&!saving&&!importing&&!loadingDesign,modifier=Modifier.fillMaxWidth()){Text(if(slug==null)"Activer le lien public autonome" else "Révoquer le lien public")}
    }
    if(directLink!=null)OutlinedButton({context.startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT,directLink),"Partager la carte"))},enabled=!saving,modifier=Modifier.fillMaxWidth()){Text("Partager la carte publiée")}
    if(directLink!=null&&!matchesPublication)Text("Le QR du menu publié n’est ajouté au PDF que lorsque l’aperçu correspond à la version publiée.",style=MaterialTheme.typography.bodySmall)
@@ -144,7 +144,7 @@ private fun readGrilladMenuMedia(context:Context,uri:Uri):ByteArray {
     }}
    }}
    Text("Prix et disponibilités à la date d’export. Confirmation du vendeur requise. QR public uniquement depuis un lien partenaire autorisé.",style=MaterialTheme.typography.bodySmall)
-   Button({pending=MenuDocument(title.ifBlank{"Carte des grillades"},site,lines,photos,accent,logo,cover,directLink.takeIf{matchesPublication});launcher.launch("grillad-carte.pdf")},enabled=enabled&&!saving&&!importing&&lines.isNotEmpty(),modifier=Modifier.fillMaxWidth().heightIn(min=52.dp)){Text("Exporter la carte PDF")}
+   Button({pending=MenuDocument(title.ifBlank{"Carte des grillades"},site,lines,photos,accent,logo,cover,directLink.takeIf{matchesPublication});launcher.launch("grillad-carte.pdf")},enabled=enabled&&!saving&&!importing&&!loadingDesign&&lines.isNotEmpty(),modifier=Modifier.fillMaxWidth().heightIn(min=52.dp)){Text("Exporter la carte PDF")}
    if(result.isNotEmpty())Text(result)
   }
  }
