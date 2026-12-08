@@ -42,7 +42,6 @@ import java.util.UUID
   busy=true;status=""
   scope.launch{
    try{
-    require(api.call(session,site,"collaboration_approve",JSONObject().put("table_session_id",tableSession).put("challenge",body.getString("challenge")))==true)
     require(api.call(session,site,"collaboration_recover",body)==true)
     pendingRecovery=null;challenge="";present=false;reason="";replace=false;status="recovered"
    }catch(c:CancellationException){throw c}catch(_:Exception){status="recovery_uncertain"}finally{busy=false}
