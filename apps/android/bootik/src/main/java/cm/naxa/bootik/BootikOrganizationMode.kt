@@ -16,7 +16,7 @@ internal object BootikOrganizationPolicy {
  fun siteSelection(allowed:List<String>,requested:String)=requested.takeIf{it.isNotBlank()&&it in allowed}
 }
 @OptIn(ExperimentalLayoutApi::class)
-@Composable internal fun BootikOrganizationMode(session:BootikSession,site:String,busy:Boolean,onRoute:(String)->Unit,onSite:(String)->Unit){
+@Composable internal fun BootikOrganizationMode(api:BootikApi,session:BootikSession,site:String,busy:Boolean,onRoute:(String)->Unit,onSite:(String)->Unit){
  if(session.role!="promoteur")return
  val context=androidx.compose.ui.platform.LocalContext.current
  val prefs=remember(context){context.getSharedPreferences("bootik_organization_mode",0)}
@@ -34,6 +34,7 @@ internal object BootikOrganizationPolicy {
    Text("Mes établissements autorisés ("+session.sites.size+")",style=MaterialTheme.typography.titleMedium)
    session.sites.forEach{s->OutlinedButton(enabled=!busy&&s.id!=site,onClick={BootikOrganizationPolicy.siteSelection(session.sites.map{it.id},s.id)?.let(onSite)}){Text(s.name+if(s.id==site)" — Site actif" else "")}}
    Text("Les sites supplémentaires sont ajoutés par l’administration autorisée.")
+   BootikMultisiteSummary(api,session)
   }
  }
  Text("Préférence de présentation mémorisée sur cet appareil.",style=MaterialTheme.typography.bodySmall)

@@ -209,6 +209,7 @@ test('real PostgreSQL scoped API: login, trial, catalog, sale, consent, revoke, 
  assert.equal(overview.body.result.universe,'retailer');assert.equal(Number(overview.body.result.supplier_payable_fcfa),150);
  assert.equal(Number(overview.body.result.open_purchase_orders),1);
  assert.equal((await call('business-overview',{activity_id:v,days:2})).status,400);
+ const prediction=await call('stock-forecast',{activity_id:v,days:7,lead_days:3});assert.equal(prediction.status,200);assert.equal(prediction.body.result.inbound_included,false);assert.equal(prediction.body.result.requires_human_approval,true);assert.equal((await call('stock-forecast',{activity_id:v,days:7,lead_days:0})).status,400);assert.equal((await call('stock-forecast',{activity_id:randomUUID(),days:7,lead_days:3})).status,403);assert.notEqual((await call('site-summary',{universe:'retailer',days:7})).status,200);
  assert.equal((await call('business-overview',{activity_id:randomUUID(),days:7})).status,403);
  assert.equal((await call('business-overview',{activity_id:v,days:7},foreign)).status,403);
  const task={activity_id:v,request_id:randomUUID(),kind:'create',partner_kind:'supplier',partner_id:supplier,due_date:today,note:'Relancer la livraison'};

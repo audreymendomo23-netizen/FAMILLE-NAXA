@@ -13,6 +13,7 @@ import java.util.UUID
 
 @Composable fun BootikBusinessPanel(api:BootikApi,session:BootikSession,site:String,activity:String,activityName:String){
  val scope=rememberCoroutineScope();val context=LocalContext.current
+ var forecast by remember{mutableStateOf<JSONObject?>(null)};var lead by remember{mutableStateOf("3")};var history by remember{mutableStateOf(7)}
  var days by remember{mutableStateOf(7)};var overview by remember{mutableStateOf<JSONObject?>(null)}
  var tasks by remember{mutableStateOf<JSONObject?>(null)};var partners by remember{mutableStateOf<List<Triple<String,String,String>>>(emptyList())}
  var partner by remember{mutableStateOf<Pair<String,String>?>(null)};var due by remember{mutableStateOf("")};var note by remember{mutableStateOf("")}
@@ -46,6 +47,12 @@ import java.util.UUID
  }
  Button(enabled=!busy&&overview!=null,onClick={pdfLauncher.launch("bootik-pilotage-"+days+"j.pdf")}){Text("Exporter le pilotage PDF")}
  Button(enabled=!busy&&overview!=null,onClick={excelLauncher.launch("bootik-pilotage-"+days+"j.xlsx")}){Text("Exporter le pilotage Excel")}
+ Text("Prévision de rupture",style=MaterialTheme.typography.titleMedium)
+ Row{listOf(7,30).forEach{d->RadioButton(history==d,{history=d;forecast=null},enabled=!busy);Text("$d j")}}
+ OutlinedTextField(lead,{lead=it;forecast=null},label={Text("Délai de livraison estimé (jours)")},enabled=!busy)
+ Button(enabled=!busy&&lead.toIntOrNull()?.let{it in 1..90}==true,onClick={run{forecast=null;forecast=call("stock-forecast",JSONObject().put("days",history).put("lead_days",lead.toInt()))}}){Text("Calculer les prévisions")}
+ forecast?.let{f->Text("Relevé : "+f.getString("as_of")+" · "+f.getInt("history_days")+" jours complets");val items=f.getJSONArray("items");for(i in 0 until items.length()){val x=items.getJSONObject(i);Text(x.getString("display_name")+" — "+(if(x.getString("status")=="estimate")(if(x.optBoolean("at_risk"))"Risque de rupture · " else "")+x.getString("days_to_stockout")+" jours estimés · besoin avant arrivages : "+x.getString("suggested_before_inbound")+" "+x.getString("base_unit_code") else "Historique insuffisant"))};if(f.optBoolean("truncated"))Text("200 premiers articles")}
+ Text("Estimation sur ventes enregistrées, sans arrivages, saisonnalité ni demande non satisfaite. Validation humaine obligatoire.")
  Text("Agenda CRM — clients et fournisseurs",style=MaterialTheme.typography.titleMedium)
  Button(enabled=!busy,onClick={run{val a=call("partners");val t=call("followup-list");partners=listOf("customers" to "customer","suppliers" to "supplier").flatMap{(k,kind)->val rows=a.getJSONArray(k);(0 until rows.length()).map{val x=rows.getJSONObject(it);Triple(kind,x.getString("id"),x.getString("display_name"))}};tasks=t}}){Text("Charger le suivi CRM")}
  partners.forEach{(kind,id,label)->Row{RadioButton(partner==(kind to id),{partner=kind to id},enabled=!busy);Text((if(kind=="customer")"Client : " else "Fournisseur : ")+label)}}
