@@ -42,8 +42,8 @@ begin
  oid:=(public.zp_create_order(null,h2,s,'table',ts,gen_random_uuid(),jsonb_build_array(jsonb_build_object('item_id',item,'qty',1)))->>'id')::uuid;
  perform public.zp_advance_line(a,s,oid,item,'preparing');perform public.zp_advance_line(a,s,oid,item,'ready');perform public.zp_advance_line(a,s,oid,item,'served');
  ch3:=(public.zp_collaboration_guest_admission(h3)->>'challenge')::uuid;
- perform public.zp_collaboration_approve(a,s,ts,ch3);
- begin perform public.zp_collaboration_recover(a,s,ts,ch3,gen_random_uuid(),'Lost device');raise exception 'OWNERSHIP_TRANSFER';exception when others then if sqlerrm<>'COLLABORATION_RECOVERY_REVIEW' then raise;end if;end;
+ begin perform public.zp_collaboration_recover_atomic(a,s,ts,ch3,gen_random_uuid(),'Lost device');raise exception 'OWNERSHIP_TRANSFER';exception when others then if sqlerrm<>'COLLABORATION_RECOVERY_REVIEW' then raise;end if;end;
+ if exists(select 1 from public.zp_collaboration_admission where challenge=ch3 and approved_at is not null) then raise exception 'ORPHAN_APPROVAL';end if;
  gid:=public.zp_collaboration_collect(a,s,cash,ts,req,'cash',5000,null,array[oid]);
  v:=public.zp_collaboration_collection_history(a,s);
  if jsonb_array_length(v->'collections')<>1 or v->'collections'->0->>'group_id'<>gid::text or v->'collections'->0->>'request_id'<>req::text then raise exception 'HISTORY_MISSING';end if;
