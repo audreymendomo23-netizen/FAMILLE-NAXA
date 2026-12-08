@@ -1136,6 +1136,47 @@ test('real PostgreSQL scoped API: login, trial, catalog, sale, consent, revoke, 
  const stockAfter=await one('select quantity_on_hand,quantity_reserved from bootik.bk_inventory_balances where id=$1',[kgSellerBalance]);
  assert.equal(Number(stockAfter.quantity_on_hand),9);assert.equal(Number(stockAfter.quantity_reserved),0);
  }
+
+ // F02/P2: two distinct organizations, physical empty returns, no monetary side effect.
+ for(const [family,buyerProfile,sellerProfile,attrs] of [
+  ['gas_cylinders','depot_gaz','gaz_energie',{marque:'TEST',capacite:'12.5 kg',proprietaire:'OWNER-TEST',etat_bouteille:'vide'}],
+  ['beverages','cave','boissons_brasseries',{marque:'TEST',contenance:'65 cl',proprietaire:'OWNER-TEST',type_contenant:'bouteille',etat_contenant:'vide'}]
+ ]){
+  const buyerAct=randomUUID(),receiverAct=randomUUID(),returnLink=randomUUID();
+  const sourceBalance=randomUUID(),destBalance=randomUUID(),sourceItem=randomUUID(),destItem=randomUUID();
+  for(const [org,activity,site,universe,profile,itemId,balanceId,qty] of [
+   [netOrg,buyerAct,netA,'retailer',buyerProfile,sourceItem,sourceBalance,10],
+   [sellerOrg,receiverAct,sellerSite,'distributor',sellerProfile,destItem,destBalance,2]
+  ]){
+   await one("insert into bootik.bk_activities(id,app_id,organization_id,universe_code,profile_code,display_name,status) values($1,$2,$3,$4,$5,'Consignes test','active')",[activity,a,org,universe,profile]);
+   await one('insert into bootik.bk_activity_locations(app_id,organization_id,activity_id,location_id) values($1,$2,$3,$4)',[a,org,activity,site]);
+   await one("insert into bootik.bk_catalog_items(id,app_id,organization_id,activity_id,sku,display_name,base_unit_code,attributes) values($1,$2,$3,$4,$5,'Contenant vide','bouteille',$6::jsonb)",[itemId,a,org,activity,'EMPTY-'+itemId,JSON.stringify(attrs)]);
+   await one("insert into bootik.bk_item_units(app_id,organization_id,activity_id,item_id,unit_code,unit_role,to_base_factor) values($1,$2,$3,$4,'bouteille','base',1)",[a,org,activity,itemId]);
+   await one('insert into bootik.bk_inventory_balances(id,app_id,organization_id,activity_id,location_id,item_id,quantity_on_hand) values($1,$2,$3,$4,$5,$6,$7)',[balanceId,a,org,activity,site,itemId,qty]);
+  }
+  const rule=await one('select id from bootik.bk_profile_compatibility_rules where retailer_profile_code=$1 and distributor_profile_code=$2 and product_family_code=$3',[buyerProfile,sellerProfile,family]);
+  await one("insert into bootik.bk_trade_links(id,app_id,buyer_organization_id,buyer_activity_id,seller_organization_id,seller_activity_id,compatibility_rule_id,status,activated_at) values($1,$2,$3,$4,$5,$6,$7,'active',now())",[returnLink,a,netOrg,buyerAct,sellerOrg,receiverAct,rule.id]);
+  const send=p=>netCall(netA,'network-trade',{activity_id:buyerAct,...p}),recv=p=>sellerCall('network-trade',{activity_id:receiverAct,...p});
+  const request={kind:'consign-request',link_id:returnLink,balance_id:sourceBalance,quantity:'4',request_id:randomUUID()};
+  const requested=await send(request);assert.equal(requested.status,200);assert.equal(requested.body.result.state,'requested');assert.deepEqual((await send(request)).body.result,requested.body.result);
+  const rid=request.request_id,act=(kind,extra={})=>({kind,return_id:rid,request_id:randomUUID(),...extra});
+  assert.equal((await recv({kind:'consign-list'})).body.result.returns[0].id,rid);
+  assert.notEqual((await send(act('consign-ship',{quantity:'1'}))).status,200);
+  const accept=act('consign-accept',{balance_id:destBalance});
+  await one("update bootik.bk_catalog_items set attributes=attributes||'{\"proprietaire\":\"OTHER\"}'::jsonb where id=$1",[destItem]);
+  assert.notEqual((await recv(accept)).status,200);
+  await one('update bootik.bk_catalog_items set attributes=$2::jsonb where id=$1',[destItem,JSON.stringify(attrs)]);
+  assert.equal((await recv(accept)).body.result.state,'accepted');
+  const ship=act('consign-ship',{quantity:'4'});assert.equal((await send(ship)).body.result.in_transit,4);assert.equal((await send(ship)).body.result.in_transit,4);
+  assert.notEqual((await recv(act('consign-receive',{quantity:'5'}))).status,200);
+  const receipt=act('consign-receive',{quantity:'2',damaged_quantity:'1'});assert.equal((await recv(receipt)).body.result.in_transit,2);assert.equal((await recv(receipt)).body.result.in_transit,2);
+  const done=await recv(act('consign-receive',{quantity:'2'}));assert.equal(done.body.result.state,'received');assert.equal(done.body.result.financial_effect,false);
+  const source=await one('select quantity_on_hand from bootik.bk_inventory_balances where id=$1',[sourceBalance]),dest=await one('select quantity_on_hand,quantity_damaged from bootik.bk_inventory_balances where id=$1',[destBalance]);
+  assert.equal(Number(source.quantity_on_hand),6);assert.equal(Number(dest.quantity_on_hand),6);assert.equal(Number(dest.quantity_damaged),1);
+  assert.equal(Number((await one("select count(*) from bootik.bk_inventory_movements where source_reference=$1 and idempotency_key like 'consign:%'",[rid])).count),3);
+  assert.equal(Number((await one('select count(*) from bootik.bk_trade_orders where trade_link_id=$1',[returnLink])).count),0);
+  await assert.rejects(db.query('select * from bootik.bk_consignment_returns'));
+ }
  await assert.rejects(db.query('select * from bootik.bk_trade_returns'));await assert.rejects(db.query('select * from bootik.bk_trade_settlements'));
  }
  }
