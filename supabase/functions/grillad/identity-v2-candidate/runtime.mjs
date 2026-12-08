@@ -1,0 +1,37 @@
+// Runtime integration: all credentials remain server-side, all database calls are allowlisted.
+import {createGrilladActivationCandidate} from './native-adapter.mjs';
+const rpcNames=new Set(['activation_v2_issue','activation_v2_exchange','activation_v2_reserve','activation_v2_finish','activation_v2_review']);
+const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const hex=bytes=>Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,'0')).join('');
+export function createGrilladIdentityRuntime({url,key,service,hmacHex,enabled,fetcher=fetch,crypto=globalThis.crypto,authorizeIssue,passwordAllowed,allowAttempt}){
+ if(enabled!==true||!/^https?:\/\/[^/]+$/.test(url)||!key||!service||! /^[a-f0-9]{64}$/i.test(hmacHex??'')||typeof passwordAllowed!=='function'||typeof allowAttempt!=='function')return null;
+ const hmac=new Uint8Array(hmacHex.match(/../g).map(x=>parseInt(x,16)));
+ async function call(path,{method='POST',body,token=service,apiKey=service}={}){
+  const r=await fetcher(url+path,{method,headers:{apikey:apiKey,Authorization:'Bearer '+token,'Content-Type':'application/json'},...(body===undefined?{}:{body:JSON.stringify(body)}),redirect:'error',signal:AbortSignal.timeout(15000)});
+  if(!r.ok)throw Error('IDENTITY_UPSTREAM');
+  return r.status===204?null:await r.json();
+ }
+ const rpc=(name,body)=>call('/rest/v1/rpc/'+name,{body});
+ const privateCall=(name,body)=>{if(!rpcNames.has(name))throw Error('IDENTITY_RPC_DENIED');return rpc('grillad_'+name,body)};
+ const provider={
+  authorizeIssue:typeof authorizeIssue==='function'?authorizeIssue:async()=>null,
+  allowAttempt,passwordAllowed,
+  getUser:async id=>{if(!uuid.test(id))throw Error('IDENTITY_USER');const u=await call('/auth/v1/admin/users/'+id,{method:'GET'});return u?.user??u},
+  change:async(id,password,app_metadata)=>{if(!uuid.test(id))throw Error('IDENTITY_USER');await call('/auth/v1/admin/users/'+id,{method:'PUT',body:{password,app_metadata}})},
+  verifyAndClose:async(email,password)=>{
+   const x=await call('/auth/v1/token?grant_type=password',{body:{email,password},token:key,apiKey:key});
+   if(typeof x?.access_token!=='string'||!x.user)throw Error('IDENTITY_PROOF');
+   const r=await fetcher(url+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:key,Authorization:'Bearer '+x.access_token},redirect:'error',signal:AbortSignal.timeout(15000)});
+   if(!r.ok)throw Error('IDENTITY_PROOF_SESSION');
+   return x.user;
+  },
+  context:(p_user,p_request)=>rpc('grillad_first_use_context',{p_user,p_request}),
+  finish:(p_user,p_request,p_attempt)=>rpc('grillad_first_use_finish',{p_user,p_request,p_attempt})
+ };
+ const core=createGrilladActivationCandidate({privateCall,provider,key:hmac,crypto});
+ return {...core,ready:async()=>{try{return (await rpc('grillad_activation_v2_ready',{}))===true}catch{return false}}};
+}
+// The rate service uses independent, durable keys. Installation is NOT trusted as an IP address.
+export async function activationRateKey(crypto,scope,value){
+ return hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('grillad:v2:'+scope+':'+value)));
+}
