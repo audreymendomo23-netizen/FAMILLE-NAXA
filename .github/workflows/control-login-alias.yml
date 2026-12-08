@@ -26,3 +26,7 @@ jobs:
       - run: psql -X -v ON_ERROR_STOP=1 -f docs/naxa-control/integration/grillad-first-use/native-contract-fixture.sql -f docs/naxa-control/integration/grillad-first-use/guard.sql -f docs/naxa-control/integration/client-access-reset/client-login-alias-fixture.sql -f docs/naxa-control/integration/client-access-reset/client-login-alias-registry.sql -f docs/naxa-control/integration/client-access-reset/client-login-alias-test.sql
       - name: Qualify V2 durable store on the existing isolated native fixture
         run: psql -X -v ON_ERROR_STOP=1 -f docs/naxa-control/integration/client-access-reset/pending-grillad.sql -f docs/naxa-control/integration/client-access-reset/activation-v2-grillad-store.sql -f docs/naxa-control/integration/client-access-reset/activation-v2-grillad-test.sql
+      - name: Qualify native GRILLAD V2 bridge
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f docs/naxa-control/integration/client-access-reset/activation-v2-grillad-native.sql -f docs/naxa-control/integration/client-access-reset/activation-v2-grillad-native-test.sql
+          node --test docs/naxa-control/integration/client-access-reset/grillad-v2-native-rotation.test.mjs
