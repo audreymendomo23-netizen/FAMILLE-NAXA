@@ -64,7 +64,7 @@ export function dashboardPresentation(profile:ReturnType<typeof experienceProfil
  const snack=mode==="snack_bar";
  const priority=profile.priority;
  const personal=priority[1]==="attendance";
- const specialist=role==="staff"&&personal?context?.roles.filter(r=>Object.hasOwn(specialistDashboardLabels,r)&&(!["plonge","sales"].includes(r)||mode==="restaurant"))??[]:[];
+ const specialist=role==="staff"&&personal?context?.roles.filter(r=>Object.prototype.hasOwnProperty.call(specialistDashboardLabels,r)&&(!["plonge","sales"].includes(r)||mode==="restaurant"))??[]:[];
  if(specialist.length===1){const r=specialist[0],label=specialistDashboardLabels[r];return {...profile,tone:r,title:label[en?1:0],intro:label[en?3:2]}}
  if(specialist.length>1)return {...profile,tone:"specialist",title:t("Mes métiers","My assignments"),intro:t("Retrouvez vos affectations et vos tâches.","Find your assignments and tasks.")};
  if(role==="promoteur")return {...profile,tone:"owner",intro:context&&context.siteCount>1?t("Pilotez vos établissements autorisés.","Manage your authorized sites."):snack?t("Pilotez les ventes et le stock de votre Snack-Bar.","Manage Snack-Bar sales and stock."):profile.intro};
@@ -89,7 +89,7 @@ export function ExperienceNavigation({profile,destinations,groups,active,onNavig
 export function ExperienceHome({actions,en,onNavigate}:{actions:{id:string;title:string;desc:string}[];en:boolean;onNavigate:(id:string)=>void}){
  return <section className="zp-home-actions" aria-label={en?"Your essential actions":"Vos actions essentielles"}>
  <h3>{en?"Your essentials":"Vos essentiels"}</h3>
- {actions.length===0?<p>{en?"Your assigned workspaces are available in the menu.":"Vos espaces attribués sont disponibles dans le menu."}</p>:<div className="zipple-home-grid zp-bento-grid">{actions.slice(0,3).map((x,i)=><button type="button" className="zipple-home-card zp-action-card" data-primary={i===0} key={x.id} onClick={()=>onNavigate(x.id)}><span className="zp-action-kicker">{i===0?(en?"Start here":"À portée de main"):(en?"Quick access":"Accès rapide")}</span><strong>{x.title}</strong><span>{x.desc}</span><span className="zp-action-arrow" aria-hidden="true">↗</span></button>)}</div>}
+ {actions.length===0?<p>{en?"Your assigned workspaces are available in the menu.":"Vos espaces attribués sont disponibles dans le menu."}</p>:<div className="zipple-home-grid zp-bento-grid">{actions.slice(0,3).map((x,i)=><button type="button" className="zipple-home-card zp-action-card" data-primary={i===0} data-action={x.id} key={x.id} onClick={()=>onNavigate(x.id)}><span className="zp-action-kicker">{i===0?(en?"Start here":"À portée de main"):(en?"Quick access":"Accès rapide")}</span><strong>{x.title}</strong><span>{x.desc}</span><span className="zp-action-arrow" aria-hidden="true">↗</span></button>)}</div>}
  </section>
 }
 export function ExperienceHeading({profile,mode,online,en,onRefresh,busy,onProfile,photo}:{profile:ReturnType<typeof experienceProfile>&{tone?:string};mode:string;online:boolean;en:boolean;onRefresh:()=>void;busy:boolean;onProfile?:()=>void;photo?:string|null}){
