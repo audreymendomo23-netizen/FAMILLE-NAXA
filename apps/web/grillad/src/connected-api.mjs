@@ -22,6 +22,16 @@ function confirmsOfflineRequest(request, receipt) {
   return receipt?.status === 'committed' && matchesBatchReceipt(request, receipt.result);
 }
 
+// Public direct and multi-partner orders must never acknowledge a different request.
+function confirmsConnectRequest(request, receipt) {
+  const isOrder = ['connect_submit','connect_status'].includes(request.action) ||
+    (request.action === 'market_request' && ['submit','status'].includes(request.operation));
+  if (!isOrder) return true;
+  return sameEvent(receipt?.id, request.order) &&
+    ['submitted','accepted','preparing','ready','handed','refused','cancelled'].includes(receipt.status) &&
+    Number.isSafeInteger(receipt.total) && receipt.total >= 0;
+}
+
 export function client(url, key, fetcher = fetch) {
   if (!configuredEndpoint(url, key)) throw Error('Configuration GRILLAD invalide');
   return async (body, access) => {
@@ -46,6 +56,9 @@ export function client(url, key, fetcher = fetch) {
     }
     if (!confirmsOfflineRequest(body, envelope.result)) {
       throw new ApiError(response.status, 'OFFLINE_RECEIPT_UNCONFIRMED');
+    }
+    if (!confirmsConnectRequest(body, envelope.result)) {
+      throw new ApiError(response.status, 'CONNECT_RECEIPT_UNCONFIRMED');
     }
     return envelope.result;
   };
