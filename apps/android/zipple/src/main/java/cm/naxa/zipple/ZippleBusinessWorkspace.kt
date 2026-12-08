@@ -73,7 +73,8 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
         try{draftVault.saveOrderDraft(draftScope,ZippleOrderDraftPolicy.encode(ZippleOrderDraft(cleaned,nextChannel,request,System.currentTimeMillis())));cart=cleaned;channel=nextChannel;orderKey=request}catch(_:Exception){message=tr("Brouillon non enregistré : stockage indisponible","Draft not saved: storage unavailable")}
     }
     val online=rememberZippleConnectivity()
-    suspend fun load(){try{snapshot=api.call(session,site,"snapshot") as? JSONObject}catch(c:CancellationException){throw c}catch(e:Exception){if(!canManage||(e is ZippleHttpException&&e.status in listOf(401,403)))snapshot=null;throw e}}
+    var snapshotVerified by remember(draftScope,session.token,online){mutableStateOf(false)}
+    suspend fun load(){try{val result=api.call(session,site,"snapshot") as? JSONObject;require(session.permits(site));snapshot=result;snapshotVerified=result?.optJSONObject("mode")!=null}catch(c:CancellationException){throw c}catch(e:Exception){snapshotVerified=false;if(!canManage||(e is ZippleHttpException&&e.status in listOf(401,403)))snapshot=null;throw e}}
     suspend fun loadErp(){erp=api.call(session,site,"erp_snapshot") as? JSONObject}
     fun run(block:suspend ()->Unit){if(!online){message=tr("Connexion requise pour confirmer","Connection required for confirmation");return};if(busy||!session.permits(site))return;busy=true;message="";scope.launch{
         try{block()}catch(c:CancellationException){throw c}catch(_:Exception){message=tr("Opération non confirmée","Operation unconfirmed")}finally{busy=false}
@@ -90,7 +91,7 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
     val canCash=canManage||(operationalRoles!=null&&(0 until operationalRoles.length()).any{operationalRoles.optString(it)=="cashier"})
     val canCashWrite=canCash&&snapshot?.optJSONObject("mode")!=null&&!busy&&online&&session.permits(site)
     val canOrderDraft=(canServe||canCash)&&snapshot?.optJSONObject("mode")!=null&&!busy&&session.permits(site)&&ZippleSyncSession.current===session&&draftReady&&!draftUncertain
-    val canOrderWrite=canOrderDraft&&online
+    val canOrderWrite=canOrderDraft&&online&&snapshotVerified
     LaunchedEffect(draftScope,session.token,canServe,canCash,snapshot?.optJSONObject("mode")!=null){
         if(draftReady||!(canServe||canCash)||snapshot?.optJSONObject("mode")==null||!session.permits(site))return@LaunchedEffect
         try{val saved=draftVault.loadOrderDraft(draftScope)?.let{ZippleOrderDraftPolicy.decode(it,System.currentTimeMillis())};if(saved!=null){cart=saved.cart;channel=saved.channel;tableSession="";orderKey=saved.requestId;draftUncertain=saved.uncertain};draftReady=true}catch(_:Exception){message=tr("Brouillon sécurisé illisible — vérifiez avec le personnel","Secure draft unreadable — check with staff")}
@@ -463,12 +464,15 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
                     }
                 }
                 val selected=items.filter{(cart[it.optString("id")]?:0)>0}
+                val unavailable=cart.keys.filter{id->items.none{it.optString("id")==id&&(cart[id]?:0)<=it.optInt("available_qty")}}
+                unavailable.forEach{id->Text(tr("Un article du brouillon est indisponible ou sa quantité a changé.","A draft item is unavailable or its quantity has changed."));OutlinedButton(enabled=canOrderDraft,onClick={persistCart(cart-id)}){Text(tr("Retirer l’article indisponible","Remove unavailable item"))}}
                 if(selected.isNotEmpty()){Text(tr("Récapitulatif du panier","Cart summary"));selected.forEach{i->val id=i.optString("id");Text(i.optString("name")+" × "+(cart[id]?:0)+" · "+(i.optLong("price_xaf")*(cart[id]?:0))+" FCFA")};OutlinedButton(enabled=canOrderDraft,onClick={persistCart(emptyMap())}){Text(tr("Vider le panier","Clear cart"))}}
                 Text(tr("Total indicatif","Estimated total")+" : "+selected.sumOf{it.optLong("price_xaf")*(cart[it.optString("id")]?:0)}+" FCFA")
                 Button(enabled=canOrderWrite&&selected.isNotEmpty()&&cart.keys.all{id->items.any{it.optString("id")==id&&(cart[id]?:0)<=it.optInt("available_qty")}}&&(channel!="table"||tableSession.isNotBlank()),onClick={run{
                     require(ZippleSyncSession.current===session&&session.permits(site));draftVault.saveOrderDraft(draftScope,ZippleOrderDraftPolicy.encode(ZippleOrderDraft(cart,channel,orderKey,System.currentTimeMillis(),true)));draftUncertain=true
                     val lines=JSONArray();selected.forEach{val id=it.optString("id");lines.put(JSONObject().put("item_id",id).put("qty",cart[id]))}
                     val result=api.call(session,site,"order_create",JSONObject().put("channel",channel).put("table_session_id",if(channel=="table")tableSession else JSONObject.NULL).put("request_id",orderKey).put("lines",lines)) as? JSONObject?:error("Missing receipt")
+                    require(result.optString("id").isNotBlank()&&result.has("total_xaf")){"INVALID_ORDER_RECEIPT"}
                     message=tr("Commande confirmée","Order confirmed")+" : "+result.getLong("total_xaf")+" FCFA"
                     draftVault.clearOrderDraft(draftScope);draftUncertain=false;cart=emptyMap();orderKey=UUID.randomUUID().toString();load()
                 }}){Text(tr("Envoyer en préparation","Send to preparation"))}
