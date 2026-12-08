@@ -388,8 +388,8 @@ class MainActivity:ComponentActivity(){
     LivingSectionTitle(labels[1],modifier=Modifier.testTag("living-route-heading-1"))
     if(!owner)LivingOfferCard(labels[1],when(locale){"en"->"Your rental records, leases and documents.";"ar"->"ملفات الإيجار والعقود والمستندات.";"ff-CM"->"Fiilde e konnguɗi suudu maa.";else->"Retrouvez vos dossiers locatifs, vos baux et vos documents."},Modifier.fillMaxWidth().testTag("tenant-home-card"),emphasized=true)
     if(owner){
-     LoyableModule{PropertyWorkspace(api,s,locale,propertyState,LivingSections.propertyWorkspace,false,false,true,secondaryRequest.takeIf{selectedNav==1})}
-     LoyableModule{TenantAccounts(api,s,legacyLocale)}
+     LoyableModule{PropertyWorkspace(api,s,locale,propertyState,LivingSections.propertyWorkspace,false,false,selectedNav in 0..2,secondaryRequest.takeIf{selectedNav==1},loadEpoch=selectedNav)}
+     LoyableModule{TenantAccounts(api,s,legacyLocale,active=selectedNav==1)}
      LoyableModule{PropertyDraftPanel(api,s,locale)}
      LoyableModule{B5Pages(api,s,locale,LivingSections.propertyPages)}
     }else{
