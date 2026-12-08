@@ -4,7 +4,7 @@ import {classicRows,menuFamilies,menuPhoto,publicMenuLink} from './classic-menu.
 import './classic-menu.css';
 const money=(v:number)=>new Intl.NumberFormat('fr-CM').format(v)+' FCFA';
 export function MenuReferencePhoto({name}:{name:string}){
- const p=menuPhoto(name);return p?<figure className="gr-menu-photo"><img src={p.path} alt={name+' — photo de référence'} loading="eager" decoding="async"/><figcaption>Photo illustrative · <a href={p.source} target="_blank" rel="noreferrer">{p.author}</a> · <a href={p.license_url} target="_blank" rel="noreferrer">{p.license}</a> · WebP redimensionné</figcaption></figure>:null
+ const p=menuPhoto(name);return p?<figure className="gr-menu-photo"><img src={p.path} alt={name+' — photo de référence'} loading="eager" decoding="async"/><figcaption>Photo illustrative · <a href={p.source} target="_blank" rel="noreferrer">{p.author}</a> · <a href={p.license_url} target="_blank" rel="noreferrer">{p.license}</a> · {p.cutout?"Détourage et conversion WebP":"WebP redimensionné"}</figcaption></figure>:null
 }
 // Adapted from ZIPPLE VenueDesign.normalizeDesignImage: local file only, bounded JPEG.
 async function normalizeMenuImage(file:File,logo:boolean){

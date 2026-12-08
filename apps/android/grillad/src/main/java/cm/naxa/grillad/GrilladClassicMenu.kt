@@ -130,7 +130,7 @@ private fun writeClassicMenu(context:Context,uri:Uri,doc:MenuDocument){
     y+=rowHeight;paint.color=0xFFE0DDDA.toInt();page!!.canvas.drawRect(40f,y-4,555f,y-3,paint)
    }
   }}
-  if(doc.photos){val credits=doc.items.mapNotNull{grilladReference(it.name)}.distinctBy{it.res};if(credits.isNotEmpty()){if(y+45>785)next();line("Crédits photographiques — références illustratives",40f,y,12f,true);y+=22f;credits.forEach{ref->listOf(ref.credit,ref.source,ref.licenseUrl,"Redimensionnement / WebP").flatMap{it.chunked(100)}.forEach{s->if(y>780)next();line(s,40f,y,8f);y+=12f};y+=8f}}}
+  if(doc.photos){val credits=doc.items.mapNotNull{grilladReference(it.name)}.distinctBy{it.res};if(credits.isNotEmpty()){if(y+45>785)next();line("Crédits photographiques — références illustratives",40f,y,12f,true);y+=22f;credits.forEach{ref->listOf(ref.credit,ref.source,ref.licenseUrl,"Référence illustrative ; redimensionnement / WebP ; détourage si applicable").flatMap{it.chunked(100)}.forEach{s->if(y>780)next();line(s,40f,y,8f);y+=12f};y+=8f}}}
   doc.publicUrl?.let{url->
    if(y+165>785)next()
    val matrix=com.google.zxing.qrcode.QRCodeWriter().encode(url,com.google.zxing.BarcodeFormat.QR_CODE,128,128,mapOf(com.google.zxing.EncodeHintType.MARGIN to 4,com.google.zxing.EncodeHintType.ERROR_CORRECTION to com.google.zxing.qrcode.decoder.ErrorCorrectionLevel.M))

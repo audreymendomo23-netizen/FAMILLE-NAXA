@@ -1,5 +1,5 @@
 """Promote only exact GRILLAD cutouts accepted in the 2026-12-08 visual review."""
-import hashlib, json, shutil, sys
+import hashlib, json, sys
 from pathlib import Path
 from PIL import Image
 root=Path(__file__).resolve().parents[2]
@@ -9,6 +9,9 @@ credit=root/'apps/android/grillad/src/main/assets/licenses/grillad-menu-photo-cr
 web=root/'apps/web/grillad/src/classic-menu.mjs'
 rows=json.loads(credit.read_text())
 report={x['id']:x for x in json.loads((source/'review.json').read_text())}
+assert set(approved).issubset(report)
+assert len(approved)==4
+assert all(len(h)==64 for h in approved.values())
 for row in rows:
     ident=row['id']
     if ident not in approved: continue

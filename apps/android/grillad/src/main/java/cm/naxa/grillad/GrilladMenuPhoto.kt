@@ -26,7 +26,7 @@ internal fun grilladReference(name:String)=grilladReferencePhotos.entries.firstO
  Column(Modifier.width(88.dp),horizontalAlignment=Alignment.CenterHorizontally){
   if(ref!=null){
    Image(painterResource(ref.res),contentDescription=name+" · Photo illustrative",modifier=Modifier.fillMaxWidth().aspectRatio(1.25f),contentScale=ContentScale.Fit)
-   Text(ref.credit,style=MaterialTheme.typography.labelSmall)
+   Text(ref.credit+" · Référence illustrative",style=MaterialTheme.typography.labelSmall)
   }else Text("Photo indisponible",style=MaterialTheme.typography.labelSmall)
  }
 }
