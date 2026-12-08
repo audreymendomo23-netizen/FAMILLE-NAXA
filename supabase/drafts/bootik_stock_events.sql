@@ -1499,6 +1499,15 @@ begin
  end if;
  req:=(p->>'request_id')::uuid;if req is null then raise exception 'BOOTIK_CONSIGN_INVALID';end if;
  perform pg_advisory_xact_lock(hashtextextended(req::text||':trade-action',0));
+ -- Read-only recovery: bind receipt to the authenticated actor and exact site/activity.
+ -- Never reveal existence of another tenant's receipt, or a non-consignment action.
+ if k='consign-receipt' then
+  select * into old from bootik.bk_trade_action_receipts where id=req
+   and (organization_id,app_id,actor,site,activity)=(p_org,p_app,p_actor,p_site,p_activity)
+   and payload->>'kind' in ('consign-request','consign-accept','consign-ship','consign-receive','consign-cancel');
+  if not found then return jsonb_build_object('request_id',req,'confirmed',false);end if;
+  return jsonb_build_object('request_id',req,'confirmed',true,'receipt',old.result);
+ end if;
  select * into old from bootik.bk_trade_action_receipts where id=req;
  if found then
   if (old.organization_id,old.app_id,old.actor,old.site,old.activity,old.payload) is distinct from (p_org,p_app,p_actor,p_site,p_activity,p) then raise exception 'BOOTIK_IDEMPOTENCY_CONFLICT';end if;
