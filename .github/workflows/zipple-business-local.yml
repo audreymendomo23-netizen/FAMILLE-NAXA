@@ -1,7 +1,7 @@
 name: ZIPPLE business — real local Supabase
 on:
   push:
-    branches: [work/zipple-completion-20261126, work/zipple-release-reconciliation-20261207]
+    branches: [work/zipple-completion-20261126, work/zipple-release-reconciliation-20261207, work/zipple-refonte-experiences-metier-20261208]
     paths:
       - "docs/apps/zipple/BULK_GLOBAL_REQUALIFICATION.md"
       - "docs/apps/zipple/n2-n5/**"
@@ -152,6 +152,18 @@ jobs:
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk4-commerce.sql
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk5-hr.sql
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/guest-receipt.sql
+          # Refonte contracts are applied only in this disposable loopback stack.
+          if [ "$GITHUB_REF_NAME" = "work/zipple-refonte-experiences-metier-20261208" ]; then
+            psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-own-preferences.sql
+            psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-table-collaboration.sql
+            psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-collaboration-settlement.sql
+            psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-collaboration-admission.sql
+            psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-collaboration-guest-bill.sql
+            psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-collaboration-payment-policy.sql
+            psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-collaboration-recovery.sql
+            psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-experience-context.sql
+            psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-site-design.sql
+          fi
           psql "$DB_URL" -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema'"
       - name: Prepare Web and isolated Edge test environment
         id: web_setup
