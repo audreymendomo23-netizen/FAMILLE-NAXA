@@ -9,10 +9,11 @@ export function evaluateReleaseReadiness(e){
  const sha=e?.candidate_sha,run=e?.run;
  if(typeof sha!=='string'||!/^[a-f0-9]{40}$/.test(sha))blockers.push('CANDIDATE_SHA_INVALID');
  if(run?.head_sha!==sha||run?.head_branch!=='work/bootik-n0-20261126'||run?.path!=='.github/workflows/bootik-n0.yml')blockers.push('QUALIFICATION_SHA_OR_WORKFLOW_MISMATCH');
+ if(!Number.isSafeInteger(run?.id)||run.id<=0||!Number.isSafeInteger(run?.run_attempt)||run.run_attempt<=0)blockers.push('QUALIFICATION_RUN_IDENTITY_INVALID');
  if(run?.status!=='completed'||run?.conclusion!=='success')blockers.push('QUALIFICATION_NOT_SUCCESSFUL');
  for(const name of jobs){
   const matches=(Array.isArray(e?.jobs)?e.jobs:[]).filter(j=>j?.name===name);
-  if(matches.length!==1||matches[0].status!=='completed'||matches[0].conclusion!=='success')blockers.push('JOB_NOT_QUALIFIED:'+name);
+  if(matches.length!==1||matches[0].status!=='completed'||matches[0].conclusion!=='success'||matches[0].run_id!==run?.id||matches[0].head_sha!==sha||matches[0].run_attempt!==run?.run_attempt)blockers.push('JOB_NOT_QUALIFIED:'+name);
  }
  for(const name of artifacts){
   const matches=(Array.isArray(e?.artifacts)?e.artifacts:[]).filter(a=>a?.name===name);
