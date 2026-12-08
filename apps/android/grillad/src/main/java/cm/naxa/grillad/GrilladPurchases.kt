@@ -1,4 +1,6 @@
 package cm.naxa.grillad
+import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import org.json.JSONObject
