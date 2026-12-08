@@ -17,7 +17,7 @@ export function CollaborativeCash({tables,cash,call,en,disabled,onRefresh}:{tabl
   if(disabled||lock.current||!cash||(!pending.current&&(!exists||!quote?.group_ready||!quote.can_collect||!received||(method!=="cash"&&reference.trim().length<4))))return;
   if(!pending.current)pending.current={table_session_id:session,cash_id:cash,method,reference:method==="cash"?null:reference.trim(),amount_xaf:quote!.group_due_xaf,order_ids:quote!.group_order_ids,request_id:crypto.randomUUID()};
   lock.current=true;B(true);U(true);T("");
-  try{const result=await call("collaboration_collect",pending.current);if(typeof result!=="string"||!uuid.test(result))throw Error("UNCONFIRMED");pending.current=null;U(false);Q(null);A(false);R("");T("paid");try{await onRefresh()}catch{/* collection already confirmed */}}
+  try{const body=pending.current;if(await call("collaboration_intent_prepare",body)!==true)throw Error("UNCONFIRMED");const result=await call("collaboration_intent_resume",{request_id:body.request_id});if(typeof result!=="string"||!uuid.test(result))throw Error("UNCONFIRMED");pending.current=null;U(false);Q(null);A(false);R("");T("paid");try{await onRefresh()}catch{/* collection already confirmed */}}
   catch{T("uncertain")}finally{lock.current=false;B(false)}
  }
  return <details className="zp-personal-actions"><summary>{t("Additions collaboratives","Collaborative bills")}</summary>

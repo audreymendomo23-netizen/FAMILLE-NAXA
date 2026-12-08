@@ -41,7 +41,8 @@ import java.util.UUID
   busy=true;message=""
   scope.launch{
    try{
-    val result=api.call(session,site,"collaboration_collect",body) as? String?:error("UNCONFIRMED")
+    require(api.call(session,site,"collaboration_intent_prepare",body)==true)
+    val result=api.call(session,site,"collaboration_intent_resume",JSONObject().put("request_id",body.getString("request_id"))) as? String?:error("UNCONFIRMED")
     UUID.fromString(result);pending=null;quote=null;received=false;reference="";message="paid"
     try{onRefresh()}catch(c:CancellationException){throw c}catch(_:Exception){}
    }catch(c:CancellationException){throw c}catch(_:Exception){message="uncertain"}finally{busy=false}

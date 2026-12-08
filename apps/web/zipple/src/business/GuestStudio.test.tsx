@@ -352,3 +352,12 @@ test("specialist home is a separate server-evidenced projection",()=>{
  assert.deepEqual(specialistRoles({roles:["manager"]}),[]);
  assert.equal(renderToStaticMarkup(<SpecialistWorkspace base="" token="" site="" role="staff" online={false} en={false}/>),"");
 });
+
+test("candidate collection writes intention before settlement and exposes manual recovery",()=>{
+ const web=readRegressionSource("apps/web/zipple/src/business/CollaborativeCash.tsx","utf8");
+ const native=readRegressionSource("apps/android/zipple/src/main/java/cm/naxa/zipple/ZippleCollaborativeCash.kt","utf8");
+ for(const source of [web,native]){assert.ok(source.indexOf('"collaboration_intent_prepare"')<source.indexOf('"collaboration_intent_resume"'));assert.doesNotMatch(source,/"collaboration_collect",/)}
+ const history=renderToStaticMarkup(<CollaborativeCashHistory call={async()=>{throw Error("no network on render")}} en={false} disabled={false}/>);
+ assert.match(history,/Retrouver mes opérations en attente/);
+ assert.doesNotMatch(history,/Reprendre la même confirmation/);
+});
