@@ -12,6 +12,15 @@ create table public.zp_menu_photos(
  org_id uuid not null,site_id uuid not null,item_id uuid primary key,photo bytea not null,updated_by uuid not null,updated_at timestamptz not null default now(),
  foreign key(item_id,org_id,site_id) references public.zp_menu_items(id,org_id,site_id),foreign key(updated_by,org_id) references public.zp_members(id,org_id)
 );
+create table public.zp_menu_cutouts(
+ org_id uuid not null,site_id uuid not null,item_id uuid primary key,png bytea not null,updated_by uuid not null,
+ foreign key(item_id,org_id,site_id) references public.zp_menu_items(id,org_id,site_id),
+ foreign key(updated_by,org_id) references public.zp_members(id,org_id),
+ check(octet_length(png) between 45 and 349000 and substring(png from 1 for 26)=decode('89504e470d0a1a0a0000000d4948445200000100000001000806','hex'))
+);
+alter table public.zp_menu_cutouts enable row level security;
+revoke all on public.zp_menu_cutouts from public,anon,authenticated;
+grant select,insert,update,delete on public.zp_menu_cutouts to service_role;
 alter table public.zp_site_design enable row level security;alter table public.zp_menu_photos enable row level security;
 revoke all on public.zp_site_design,public.zp_menu_photos from public,anon,authenticated;
 grant select,insert,update,delete on public.zp_site_design,public.zp_menu_photos to service_role;
@@ -35,7 +44,7 @@ begin
  perform 1 from public.zp_sites where id=p_site and org_id=m.org_id for update;
  m:=public.zp_business_actor(p_access,p_site);
  if m.role_code<>'promoteur' then raise exception 'DENIED';end if;
- if p_op is null or p_op not in ('settings','logo','cover','remove_logo','remove_cover','photo','remove_photo') or p_revision is null or p_revision<0 then raise exception 'INVALID_INPUT';end if;
+ if p_op is null or p_op not in ('settings','logo','cover','remove_logo','remove_cover','photo','remove_photo','cutout','remove_cutout') or p_revision is null or p_revision<0 then raise exception 'INVALID_INPUT';end if;
  insert into public.zp_site_design(org_id,site_id,updated_by) values(m.org_id,p_site,m.id) on conflict(site_id) do nothing;
  select * into d from public.zp_site_design where site_id=p_site and org_id=m.org_id for update;
  if d.revision<>p_revision then raise exception 'STALE_DESIGN';end if;
@@ -50,6 +59,14 @@ begin
    if not exists(select 1 from public.zp_menu_items where id=p_item and org_id=m.org_id and site_id=p_site) then raise exception 'DENIED';end if;
    insert into public.zp_menu_photos(org_id,site_id,item_id,photo,updated_by) values(m.org_id,p_site,p_item,v,m.id) on conflict(item_id) do update set photo=excluded.photo,updated_by=excluded.updated_by,updated_at=clock_timestamp();
   end if;
+ elsif p_op in ('cutout','remove_cutout') then
+  if not exists(select 1 from public.zp_menu_items where id=p_item and org_id=m.org_id and site_id=p_site) then raise exception 'DENIED';end if;
+  if p_op='cutout' then
+   if p_image is null or length(p_image)>465336 or p_image!~'^[A-Za-z0-9+/]+={0,2}$' then raise exception 'INVALID_INPUT';end if;
+   v:=decode(p_image,'base64');
+   if octet_length(v) not between 45 and 349000 or substring(v from 1 for 26)<>decode('89504e470d0a1a0a0000000d4948445200000100000001000806','hex') then raise exception 'INVALID_INPUT';end if;
+   insert into public.zp_menu_cutouts(org_id,site_id,item_id,png,updated_by) values(m.org_id,p_site,p_item,v,m.id) on conflict(item_id) do update set png=excluded.png,updated_by=excluded.updated_by;
+  else delete from public.zp_menu_cutouts where item_id=p_item and org_id=m.org_id and site_id=p_site;end if;
  elsif p_op='remove_logo' then update public.zp_site_design set logo=null where site_id=p_site;
  elsif p_op='remove_cover' then update public.zp_site_design set cover=null where site_id=p_site;
  else
@@ -64,14 +81,15 @@ create function public.zp_guest_design(p_guest_hash text) returns jsonb language
 declare g public.zp_guest_sessions;begin
  select x.* into g from public.zp_guest_sessions x join public.zp_table_sessions t on t.id=x.table_session_id and t.org_id=x.org_id and t.site_id=x.site_id join public.zp_sites s on s.id=x.site_id and s.org_id=x.org_id join public.zp_organizations o on o.id=x.org_id where x.token_hash=p_guest_hash and x.expires_at>now() and t.closed_at is null and s.active and o.active and public.zp_operational_plan(x.org_id) is not null;
  if g.id is null then raise exception 'DENIED';end if;
- return public.zp_design_projection(g.org_id,g.site_id)||jsonb_build_object('photo_ids',coalesce((select jsonb_agg(p.item_id order by p.item_id) from public.zp_menu_photos p join public.zp_menu_items i on i.id=p.item_id and i.site_id=p.site_id and i.org_id=p.org_id where p.org_id=g.org_id and p.site_id=g.site_id and i.active),'[]'::jsonb));
+ return public.zp_design_projection(g.org_id,g.site_id)||jsonb_build_object('photo_ids',coalesce((select jsonb_agg(p.item_id order by p.item_id) from public.zp_menu_photos p join public.zp_menu_items i on i.id=p.item_id and i.site_id=p.site_id and i.org_id=p.org_id where p.org_id=g.org_id and p.site_id=g.site_id and i.active),'[]'::jsonb),'cutout_ids',coalesce((select jsonb_agg(p.item_id order by p.item_id) from public.zp_menu_cutouts p join public.zp_menu_items i on i.id=p.item_id and i.site_id=p.site_id and i.org_id=p.org_id where p.org_id=g.org_id and p.site_id=g.site_id and i.active),'[]'::jsonb));
 end $f$;
 create function public.zp_guest_menu_photo(p_guest_hash text,p_item uuid) returns jsonb language plpgsql stable security invoker set search_path=pg_catalog,public as $f$
-declare g public.zp_guest_sessions;v bytea;begin
+declare g public.zp_guest_sessions;v bytea;cut bytea;begin
  select x.* into g from public.zp_guest_sessions x join public.zp_table_sessions t on t.id=x.table_session_id and t.org_id=x.org_id and t.site_id=x.site_id join public.zp_sites s on s.id=x.site_id and s.org_id=x.org_id join public.zp_organizations o on o.id=x.org_id where x.token_hash=p_guest_hash and x.expires_at>now() and t.closed_at is null and s.active and o.active and public.zp_operational_plan(x.org_id) is not null;
  if g.id is null then raise exception 'DENIED';end if;
  select p.photo into v from public.zp_menu_photos p join public.zp_menu_items i on i.id=p.item_id and i.org_id=p.org_id and i.site_id=p.site_id where p.item_id=p_item and p.org_id=g.org_id and p.site_id=g.site_id and i.active;
- return jsonb_build_object('photo',replace(encode(v,'base64'),chr(10),''));
+ select p.png into cut from public.zp_menu_cutouts p join public.zp_menu_items i on i.id=p.item_id and i.org_id=p.org_id and i.site_id=p.site_id where p.item_id=p_item and p.org_id=g.org_id and p.site_id=g.site_id and i.active;
+ return jsonb_build_object('photo',replace(encode(v,'base64'),chr(10),''),'cutout',replace(encode(cut,'base64'),chr(10),''));
 end $f$;
 -- Shared read-only canonical receipt projection: existing financial calculations retained verbatim.
 create function public.zp_receipt_document(p_order uuid,p_org uuid,p_site uuid) returns jsonb language plpgsql stable security invoker set search_path=pg_catalog,public as $f$

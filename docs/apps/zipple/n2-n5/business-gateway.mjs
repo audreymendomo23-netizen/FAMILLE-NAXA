@@ -84,6 +84,19 @@ const collaborationActions=new Set(["collaboration_participants","collaboration_
 const publicActions=new Set(["guest_design","guest_menu_photo","guest_collaboration_bill","guest_collaboration_admission","guest_collaboration_select","guest_open","guest_menu","guest_order_create","guest_order_read","guest_receipt","guest_feedback","guest_served","guest_post_feedback","guest_support_read","guest_support_create","guest_loyalty_attach","guest_delivery_payment"]);
 // Accept only bounded JPEG avatar bytes; clients re-encode to a square, stripping source metadata.
 // Never accept an external URL, SVG, caller-selected member, or arbitrary image format.
+function cutoutPng(v){
+ if(typeof v!=="string"||v.length>465336||v.length%4!==0||!/^[A-Za-z0-9+/]+={0,2}$/.test(v))invalid();
+ let s;try{s=atob(v)}catch{invalid()}
+ if(s.length<45||s.length>349000||s.slice(0,8)!=="\x89PNG\r\n\x1a\n")invalid();
+ const u32=i=>s.charCodeAt(i)*16777216+s.charCodeAt(i+1)*65536+s.charCodeAt(i+2)*256+s.charCodeAt(i+3);
+ let idat=false,end=false;
+ for(let i=8;i+12<=s.length;){const n=u32(i),type=s.slice(i+4,i+8);if(n>s.length-i-12)invalid();
+  if(i===8){if(type!=="IHDR"||n!==13||u32(i+8)!==256||u32(i+12)!==256||s.charCodeAt(i+16)!==8||s.charCodeAt(i+17)!==6||s.charCodeAt(i+18)!==0||s.charCodeAt(i+19)!==0||s.charCodeAt(i+20)!==0)invalid();}
+  else if(type==="IDAT")idat=true;else if(type==="IEND"){if(n!==0||!idat||i+12!==s.length)invalid();end=true;break;}
+  else if(!["sRGB","pHYs","gAMA","cHRM","cICP"].includes(type))invalid();
+  i+=12+n;
+ }if(!end)invalid();return v;
+}
 function profilePhoto(v,width=384,height=384){
  if(typeof v!=="string"||v.length>349528||!/^[A-Za-z0-9+/]+={0,2}$/.test(v)||v.length%4!==0)invalid();
  let bytes;try{bytes=atob(v)}catch{invalid()}
@@ -124,7 +137,7 @@ export function createBusinessGateway({rpc,origins,allowGuestOpen=false,allowCol
   if(["site_design_read","site_design_write","staff_receipt_document","guest_design","guest_menu_photo","specialist_receipt_snapshot","specialist_receipt_submit","specialist_receipt_decide","sales_workspace","sales_assign","sales_followup","sales_followup_complete","accountant_workspace","experience_multisite","specialist_count_snapshot","specialist_count_submit","specialist_count_decide","specialist_task_advance","experience_context","specialist_workspace","specialist_grant"].includes(action)&&allowExperienceCandidate!==true)return result(403,{error:"DENIED"});
   if(collaborationActions.has(action)&&allowCollaborationCandidate!==true)return result(403,{error:"DENIED"});
   try{
-   const raw=await req.text();if(raw.length>(["business_backup_preview","business_backup_restore"].includes(action)?12000000:["finance_document_add","finance_backup_restore"].includes(action)?2800000:["own_preferences","site_design_write"].includes(action)?351000:16000))invalid();const b=JSON.parse(raw);if(!isObject(b)||b.app_id!=="ZIPPLE")invalid();
+   const raw=await req.text();if(raw.length>(["business_backup_preview","business_backup_restore"].includes(action)?12000000:["finance_document_add","finance_backup_restore"].includes(action)?2800000:action==="site_design_write"?467000:action==="own_preferences"?351000:16000))invalid();const b=JSON.parse(raw);if(!isObject(b)||b.app_id!=="ZIPPLE")invalid();
    if(action==="sms_delivery_receive"){
     // Native-only endpoint; sender label is a parser filter, device credential is the authentication boundary.
     if(origin)return result(403,{error:"DENIED"});
@@ -206,10 +219,10 @@ export function createBusinessGateway({rpc,origins,allowGuestOpen=false,allowCol
     case "site_design_read":if(Object.keys(b).sort().join(",")!=="app_id,site_id")invalid();name="zp_site_design_read";args=scope;break;
     case "staff_receipt_document":if(Object.keys(b).sort().join(",")!=="app_id,order_id,site_id")invalid();name="zp_staff_receipt_document";args={...scope,p_order:id(b.order_id)};break;
     case "site_design_write":{
-     const op=choice(b.operation,["settings","logo","cover","remove_logo","remove_cover","photo","remove_photo"]);
-     const keys=Object.keys(b).sort().join(",");const expected=op==="settings"?"accent,app_id,operation,primary,revision,site_id,style":op==="photo"?"app_id,image,item_id,operation,revision,site_id":op==="remove_photo"?"app_id,item_id,operation,revision,site_id":op==="logo"||op==="cover"?"app_id,image,operation,revision,site_id":"app_id,operation,revision,site_id";
+     const op=choice(b.operation,["settings","logo","cover","remove_logo","remove_cover","photo","remove_photo","cutout","remove_cutout"]);
+     const keys=Object.keys(b).sort().join(",");const expected=op==="settings"?"accent,app_id,operation,primary,revision,site_id,style":["photo","cutout"].includes(op)?"app_id,image,item_id,operation,revision,site_id":["remove_photo","remove_cutout"].includes(op)?"app_id,item_id,operation,revision,site_id":op==="logo"||op==="cover"?"app_id,image,operation,revision,site_id":"app_id,operation,revision,site_id";
      if(keys!==expected||!integer(b.revision,0,2147483646)||op==="settings"&&(!/^#[0-9a-f]{6}$/i.test(b.primary)||!/^#[0-9a-f]{6}$/i.test(b.accent)))invalid();
-     name="zp_site_design_write";args={...scope,p_revision:b.revision,p_op:op,p_primary:op==="settings"?b.primary:null,p_accent:op==="settings"?b.accent:null,p_style:op==="settings"?choice(b.style,["classic","visual","express"]):null,p_image:["logo","cover","photo"].includes(op)?profilePhoto(b.image,op==="logo"?384:768,op==="logo"?384:432):null,p_item:["photo","remove_photo"].includes(op)?id(b.item_id):null};break;
+     name="zp_site_design_write";args={...scope,p_revision:b.revision,p_op:op,p_primary:op==="settings"?b.primary:null,p_accent:op==="settings"?b.accent:null,p_style:op==="settings"?choice(b.style,["classic","visual","express"]):null,p_image:op==="cutout"?cutoutPng(b.image):["logo","cover","photo"].includes(op)?profilePhoto(b.image,op==="logo"?384:768,op==="logo"?384:432):null,p_item:["photo","remove_photo","cutout","remove_cutout"].includes(op)?id(b.item_id):null};break;
     }
     case "own_preferences":{
      const op=choice(b.operation,["get","put_photo","delete_photo","set_accessibility"]);
