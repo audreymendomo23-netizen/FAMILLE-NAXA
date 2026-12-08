@@ -1,5 +1,15 @@
 {
-  "requested": 19,
-  "downloaded": 19,
-  "errors": []
+  "requested": 29,
+  "downloaded": 29,
+  "errors": [],
+  "expansion": {
+    "reviewed": 12,
+    "accepted": 10,
+    "excluded": [
+      "bobolo",
+      "nkui"
+    ],
+    "source_run": 48067446403,
+    "artifact": 16168999072
+  }
 }
