@@ -5,7 +5,7 @@ import {loadApprovedScans,loadDiningScan,scanSourceFor} from "./DiningScanMesh";
 export type SceneCard={id:string;name:string;photo:string|null;cutout?:string|null;referencePath?:string|null;model?:ModelKey|null};
 type V=[number,number,number];type C=[number,number,number];
 const shaderVS=`attribute vec3 aPosition;attribute vec2 aUV;attribute vec3 aNormal;uniform float uAngle;uniform float uZoom;uniform float uAspect;uniform float uLift;varying vec2 vUV;varying vec3 vNormal;varying vec3 vWorld;void main(){float c=cos(uAngle),s=sin(uAngle);vec3 p=vec3(c*aPosition.x+s*aPosition.z,aPosition.y+uLift,-s*aPosition.x+c*aPosition.z);vNormal=vec3(c*aNormal.x+s*aNormal.z,aNormal.y,-s*aNormal.x+c*aNormal.z);vWorld=aPosition;float y=.88*p.y-.475*p.z;float z=.475*p.y+.88*p.z;float d=6.4-z;gl_Position=vec4(p.x*3.0*uZoom/uAspect,(y-.55)*3.0*uZoom,d*.75-1.0,d);vUV=aUV;}`;
-const shaderFS=`precision mediump float;uniform sampler2D uTex;uniform vec3 uColor;uniform float uPhoto;uniform float uGloss;uniform float uGrain;varying vec2 vUV;varying vec3 vNormal;varying vec3 vWorld;float hash(vec3 p){return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453);}void main(){vec3 n=normalize(vNormal);vec3 l=normalize(vec3(-.55,.95,.65));float diffuse=abs(dot(n,l));float rim=pow(max(0.,1.-abs(n.z)),3.);float highlight=pow(max(0.,abs(dot(n,normalize(l+vec3(0.,.35,1.))))),22.)*uGloss;float noise=(hash(floor(vWorld*92.))-.5)*uGrain;vec3 base=max(vec3(.01),uColor+noise);float fill=.24*max(0.,dot(n,normalize(vec3(.8,.45,-.3))));float bounce=.12*max(0.,n.y);vec3 lit=base*(.32+.63*diffuse+fill+bounce)+vec3(1.,.91,.72)*highlight*.55+vec3(.68,.82,1.)*rim*.075;lit=pow(max(lit,vec3(0.)),vec3(.85));vec4 tex=texture2D(uTex,vUV);if(uPhoto>.5&&tex.a<.12)discard;gl_FragColor=vec4(mix(lit,tex.rgb,uPhoto),mix(1.,tex.a,uPhoto));}`;
+const shaderFS=`precision mediump float;uniform sampler2D uTex;uniform vec3 uColor;uniform float uPhoto;uniform float uGloss;uniform float uGrain;varying vec2 vUV;varying vec3 vNormal;varying vec3 vWorld;float hash(vec3 p){return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453);}void main(){vec3 n=normalize(vNormal);vec3 l=normalize(vec3(-.55,.95,.65));float diffuse=abs(dot(n,l));float rim=pow(max(0.,1.-abs(n.z)),3.);float highlight=pow(max(0.,abs(dot(n,normalize(l+vec3(0.,.35,1.))))),22.)*uGloss;float noise=(hash(floor(vWorld*92.))-.5)*uGrain;vec3 base=max(vec3(.01),uColor+noise);float fill=.24*max(0.,dot(n,normalize(vec3(.8,.45,-.3))));float bounce=.12*max(0.,n.y);vec3 lit=base*(.32+.63*diffuse+fill+bounce)+vec3(1.,.91,.72)*highlight*.55+vec3(.68,.82,1.)*rim*.075;lit=pow(max(lit,vec3(0.)),vec3(.85));vec4 tex=texture2D(uTex,vUV);if(uPhoto>.5&&tex.a<.12)discard;vec3 scanLight=tex.rgb*clamp(.76+.30*diffuse+.10*fill+.07*bounce,.78,1.12)+vec3(.99,.96,.87)*highlight*.045;vec3 finalColor=uPhoto>1.5?scanLight:uPhoto>.5?tex.rgb:lit;gl_FragColor=vec4(finalColor,uPhoto>.5?tex.a:1.);}`;
 export function sceneSlots(count:number,mode:string):V[]{
  const n=Math.min(6,Math.max(0,count));return Array.from({length:n},(_,i)=>mode==="salad"?(i===0?[0,.49,0] as V:[Math.cos((i-1)*2*Math.PI/Math.max(1,n-1))*.76,.49,Math.sin((i-1)*2*Math.PI/Math.max(1,n-1))*.65] as V):mode==="chef"?(i===0?[0,.49,0] as V:[Math.cos((i-1)*2*Math.PI/Math.max(1,n-1))*1.02,.49,Math.sin((i-1)*2*Math.PI/Math.max(1,n-1))*.79] as V):mode==="grill"?[Math.cos(i*2*Math.PI/n)*1.05,.49,Math.sin(i*2*Math.PI/n)*.78] as V:[(i%3-1)*1.12,.45+Math.floor(i/3)*1.05,-.45] as V);
 }
@@ -15,12 +15,16 @@ export function fitScenePhoto(width:number,height:number,maxWidth:number,maxHeig
  const scale=Math.min(maxWidth/width,maxHeight/height);return [width*scale,height*scale]
 }
 export function localReferenceTexture(path:string){return /^\/assets\/dining-reference\/[a-z0-9-]+-[a-f0-9]{16}\.webp$/.test(path)}
+export const SCENE_GPU_GEOMETRY_BUDGET=16*1024*1024;
+export const SCENE_GPU_TEXTURE_EDGE=768;
+export function sceneRasterSize(width:number):[number,number]{const w=Math.min(720,Math.max(240,Number.isFinite(width)&&width>0?Math.round(width):480));return [w,Math.round(w*.66)]}
 export function createDiningScene(canvas:HTMLCanvasElement,mode:string,cards:SceneCard[],onLost:()=>void,onScans?:(assets:string[])=>void){
  const gl=canvas.getContext("webgl",{alpha:false,antialias:true,depth:true,preserveDrawingBuffer:false,powerPreference:"low-power"});
  if(!gl)throw Error("WEBGL_UNAVAILABLE");
- let disposed=false,angle=0,zoom=1,lift=0,frame=0;const scanAbort=new AbortController(),scanUrls=new Set<string>();canvas.dataset.scanCount="0";const reduced=typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+ let disposed=false,angle=0,zoom=1,lift=0,frame=0,renderFrame=0;const scanAbort=new AbortController(),scanUrls=new Set<string>();canvas.dataset.scanCount="0";const reduced=typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches;
  const shaders:WebGLShader[]=[],textures:WebGLTexture[]=[],buffers:WebGLBuffer[]=[],images:HTMLImageElement[]=[];let program:WebGLProgram|null=null;
- const destroy=()=>{if(disposed)return;disposed=true;scanAbort.abort();for(const url of scanUrls)URL.revokeObjectURL(url);scanUrls.clear();cancelAnimationFrame(frame);canvas.removeEventListener("webglcontextlost",lost);for(const img of images){img.onload=null;img.onerror=null}for(const t of textures)gl.deleteTexture(t);for(const b of buffers)gl.deleteBuffer(b);for(const s of shaders)gl.deleteShader(s);if(program)gl.deleteProgram(program);};
+ const destroy=()=>{if(disposed)return;disposed=true;scanAbort.abort();for(const url of scanUrls)URL.revokeObjectURL(url);scanUrls.clear();cancelAnimationFrame(frame);cancelAnimationFrame(renderFrame);resizeObserver?.disconnect();canvas.removeEventListener("webglcontextlost",lost);for(const img of images){img.onload=null;img.onerror=null}for(const t of textures)gl.deleteTexture(t);for(const b of buffers)gl.deleteBuffer(b);for(const s of shaders)gl.deleteShader(s);if(program)gl.deleteProgram(program);};
+ let resizeObserver:ResizeObserver|undefined;
  const lost=(event:Event)=>{event.preventDefault();destroy();onLost()};
  canvas.addEventListener("webglcontextlost",lost);
  try{
@@ -32,9 +36,23 @@ export function createDiningScene(canvas:HTMLCanvasElement,mode:string,cards:Sce
  gl.vertexAttribPointer(position,3,gl.FLOAT,false,32,0);gl.vertexAttribPointer(uv,2,gl.FLOAT,false,32,12);gl.vertexAttribPointer(normal,3,gl.FLOAT,false,32,20);gl.uniform1i(uTex,0);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
  const blank=gl.createTexture();if(!blank)throw Error("TEXTURE");textures.push(blank);gl.bindTexture(gl.TEXTURE_2D,blank);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([255,255,255,255]));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
  const photos=new Map<string,{texture:WebGLTexture;width:number;height:number}>();
- const meshCache=new Map<number[],Float32Array>();const scans=new Map<string,{vertices:number[];texture:WebGLTexture;asset:string}>();
- function draw(vertices:number[],color:C,texture?:WebGLTexture,gloss=.1,grain=.03){let data=meshCache.get(vertices);if(!data){const v:number[]=[];for(let i=0;i<vertices.length;i+=15){const ax=vertices[i+5]-vertices[i],ay=vertices[i+6]-vertices[i+1],az=vertices[i+7]-vertices[i+2],bx=vertices[i+10]-vertices[i],by=vertices[i+11]-vertices[i+1],bz=vertices[i+12]-vertices[i+2];const n=[ay*bz-az*by,az*bx-ax*bz,ax*by-ay*bx];const len=Math.hypot(...n)||1;for(let j=0;j<3;j++)v.push(...vertices.slice(i+j*5,i+j*5+5),...n.map(k=>k/len));}data=new Float32Array(v);if(meshCache.size<300)meshCache.set(vertices,data)}gl.bindTexture(gl.TEXTURE_2D,texture??blank);gl.uniform3fv(uColor,color);gl.uniform1f(uPhoto,texture?1:0);gl.uniform1f(uGloss,gloss);gl.uniform1f(uGrain,grain);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STREAM_DRAW);gl.drawArrays(gl.TRIANGLES,0,data.length/8);}
- function quad(a:V,b:V,c:V,d:V,col:C,texture?:WebGLTexture){draw([...a,0,0,...b,1,0,...c,1,1,...a,0,0,...c,1,1,...d,0,1],col,texture)}
+ const meshCache=new Map<number[],{buffer:WebGLBuffer;count:number}>();let cachedBytes=0,uploads=0,drawCalls=0,frameCount=0;const quadCache=new Map<string,number[]>();type StageDraw={vertices:number[];color:C;gloss:number;grain:number};const stage:StageDraw[]=[];let recording=false;const scans=new Map<string,{vertices:number[];texture:WebGLTexture;asset:string}>();
+ function bindGeometry(b:WebGLBuffer){gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.vertexAttribPointer(position,3,gl.FLOAT,false,32,0);gl.vertexAttribPointer(uv,2,gl.FLOAT,false,32,12);gl.vertexAttribPointer(normal,3,gl.FLOAT,false,32,20)}
+ function draw(vertices:number[],color:C,texture?:WebGLTexture,gloss=.1,grain=.03,scan=false){
+  if(recording){stage.push({vertices,color,gloss,grain});return}
+  let cached=meshCache.get(vertices);if(!cached){const data=new Float32Array(vertices.length/5*8);let cursor=0;
+   for(let i=0;i<vertices.length;i+=15){const ax=vertices[i+5]-vertices[i],ay=vertices[i+6]-vertices[i+1],az=vertices[i+7]-vertices[i+2],bx=vertices[i+10]-vertices[i],by=vertices[i+11]-vertices[i+1],bz=vertices[i+12]-vertices[i+2];const nx=ay*bz-az*by,ny=az*bx-ax*bz,nz=ax*by-ay*bx,len=Math.hypot(nx,ny,nz)||1;
+    for(let j=0;j<3;j++){for(let k=0;k<5;k++)data[cursor++]=vertices[i+j*5+k];data[cursor++]=nx/len;data[cursor++]=ny/len;data[cursor++]=nz/len}}
+   let target:WebGLBuffer|null=null;
+   if(meshCache.size<512&&cachedBytes+data.byteLength<=SCENE_GPU_GEOMETRY_BUDGET)target=gl.createBuffer();
+   if(target){bindGeometry(target);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);if(gl.getError()===gl.NO_ERROR){buffers.push(target);cachedBytes+=data.byteLength;cached={buffer:target,count:data.length/8};meshCache.set(vertices,cached)}else gl.deleteBuffer(target)}
+   if(!cached){bindGeometry(buffer);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STREAM_DRAW);cached={buffer,count:data.length/8}}
+   uploads++;
+  }
+  bindGeometry(cached.buffer);gl.bindTexture(gl.TEXTURE_2D,texture??blank);gl.uniform3fv(uColor,color);gl.uniform1f(uPhoto,texture?(scan?2:1):0);gl.uniform1f(uGloss,gloss);gl.uniform1f(uGrain,grain);gl.drawArrays(gl.TRIANGLES,0,cached.count);drawCalls++;
+ }
+ function quad(a:V,b:V,c:V,d:V,col:C,texture?:WebGLTexture){const key=[...a,...b,...c,...d].join(",");let vertices=quadCache.get(key);if(!vertices){vertices=[...a,0,0,...b,1,0,...c,1,1,...a,0,0,...c,1,1,...d,0,1];if(quadCache.size<256)quadCache.set(key,vertices)}draw(vertices,col,texture)}
+
  function box(x:number,y:number,z:number,w:number,h:number,depth:number,col:C){
   const l=x-w/2,r=x+w/2,b=y-h/2,t=y+h/2,k=z-depth/2,f=z+depth/2;const shade=(s:number)=>col.map(v=>v*s) as C;
   quad([l,b,f],[r,b,f],[r,t,f],[l,t,f],col);quad([r,b,k],[l,b,k],[l,t,k],[r,t,k],shade(.72));quad([l,b,k],[l,b,f],[l,t,f],[l,t,k],shade(.78));quad([r,b,f],[r,b,k],[r,t,k],[r,t,f],shade(.84));quad([l,t,f],[r,t,f],[r,t,k],[l,t,k],shade(1));quad([l,b,k],[r,b,k],[r,b,f],[l,b,f],shade(.64));
@@ -42,22 +60,28 @@ export function createDiningScene(canvas:HTMLCanvasElement,mode:string,cards:Sce
  function disc(radius:number,y:number,col:C){const data:number[]=[];for(let i=0;i<48;i++){const a=i*Math.PI/24,b=(i+1)*Math.PI/24;data.push(0,y,0,0,0,Math.cos(a)*radius,y,Math.sin(a)*radius,0,0,Math.cos(b)*radius,y,Math.sin(b)*radius,0,0)}draw(data,col)}
  const slots=sceneSlots(cards.length,mode);
  const models=cards.slice(0,6).map((c,i)=>{const k=c.model??illustrativeModel(c.name);const [x,y,z]=slots[i];return k?makeModel(k,x,mode==="salad"?.20:mode==="chef"?.10:mode==="grill"?.26:y-.20,z):[]});
- function render(){
-  if(disposed||gl.isContextLost())return;const w=Math.min(720,Math.max(240,canvas.clientWidth||480)),h=Math.round(w*.66);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
-  gl.viewport(0,0,w,h);gl.clearColor(.075,.11,.16,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform1f(uAngle,angle*Math.PI/180);gl.uniform1f(uZoom,zoom);gl.uniform1f(uAspect,w/h);gl.uniform1f(uLift,0);
+ recording=true;
   box(0,-.19,0,4.1,.25,2.9,[.24,.17,.12]);
   if(mode==="salad"){disc(1.25,.16,[.88,.89,.82]);const data:number[]=[];const profile:[[number,number],[number,number],[number,number],[number,number],[number,number],[number,number]]=[[.73,.04],[1.10,.12],[1.40,.40],[1.42,.47],[1.32,.46],[1.02,.18]];for(let j=0;j<profile.length-1;j++){const [r0,y0]=profile[j],[r1,y1]=profile[j+1];for(let i=0;i<48;i++){const a=i*Math.PI/24,b=(i+1)*Math.PI/24;const p=(r:number,h:number,t:number):V=>[r*Math.cos(t),h,r*Math.sin(t)];data.push(...p(r0,y0,a),0,0,...p(r0,y0,b),1,0,...p(r1,y1,b),1,1,...p(r0,y0,a),0,0,...p(r1,y1,b),1,1,...p(r1,y1,a),0,1)}}draw(data,[.86,.89,.81],undefined,.36,.015)}
   else if(mode==="chef"){disc(1.65,.02,[.56,.57,.58]);disc(1.58,.06,[.94,.91,.85]);disc(1.23,.08,[.77,.76,.70])}
   else if(mode==="grill"){box(0,.08,0,3.4,.24,2.2,[.18,.18,.19]);for(let i=0;i<13;i++)box(-1.5+i*.25,.23,0,.09,.07,2,[.53,.51,.48])}
   else if(mode==="snack"){box(0,.04,0,3.65,.18,2.2,[.61,.41,.24]);box(0,.16,0,3.45,.06,2.04,[.87,.74,.55]);for(const x of [-1.16,0,1.16]){box(x,.23,-.45,1.02,.08,.82,[.80,.78,.72]);box(x,1.28,-.45,1.02,.08,.82,[.80,.78,.72])}box(0,1.26,-.94,3.65,2.12,.08,[.44,.29,.18])}
   else{const cold=mode==="cold"||mode==="juice",color:C=cold?[.33,.48,.58]:[.39,.23,.14];box(0,1,-.92,3.65,2.15,.14,color);for(const y of [.18,1.23,2.18])box(0,y,-.4,3.65,.09,1.12,color);for(const x of [-1.8,1.8])box(x,1,-.4,.12,2.22,1.12,color)}
-  gl.uniform1f(uLift,lift);slots.forEach(([x,y,z],i)=>{const c=cards[i];const scan=scans.get(c.id);if(scan){draw(scan.vertices,[1,1,1],scan.texture);return}const photo=photos.get(c.id),tex=photo?.texture;if(models[i]?.length&&!(tex&&(c.cutout||c.photo||c.referencePath))){for(const mesh of models[i])draw(mesh.v,mesh.color,undefined,mesh.gloss,mesh.grain);return}if(!tex||!photo)return;if(c.cutout&&(mode==="chef"||mode==="grill"||mode==="salad")){const h=mode==="salad"?.25:mode==="chef"?.12:.32,[w,d]=fitScenePhoto(photo.width,photo.height,1.02,.80);quad([x-w/2,h,z+d/2],[x+w/2,h,z+d/2],[x+w/2,h,z-d/2],[x-w/2,h,z-d/2],[1,1,1],tex)}else{const [w,h]=fitScenePhoto(photo.width,photo.height,1.02,.61);if(!c.cutout)box(x,y-.08,z,1,.08,.66,[.28,.29,.29]);quad([x-w/2,y,z],[x+w/2,y,z],[x+w/2,y+h,z],[x-w/2,y+h,z],[1,1,1],tex)}})
+ recording=false;
+ function render(){
+  if(disposed||gl.isContextLost())return;const start=performance.now();drawCalls=0;const before=uploads;const [w,h]=sceneRasterSize(canvas.clientWidth);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+  gl.viewport(0,0,w,h);gl.clearColor(.075,.11,.16,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform1f(uAngle,angle*Math.PI/180);gl.uniform1f(uZoom,zoom);gl.uniform1f(uAspect,w/h);gl.uniform1f(uLift,0);
+  for(const m of stage)draw(m.vertices,m.color,undefined,m.gloss,m.grain);
+  gl.uniform1f(uLift,lift);slots.forEach(([x,y,z],i)=>{const c=cards[i];const scan=scans.get(c.id);if(scan){draw(scan.vertices,[1,1,1],scan.texture,.18,0,true);return}const photo=photos.get(c.id),tex=photo?.texture;if(models[i]?.length&&!(tex&&(c.cutout||c.photo||c.referencePath))){for(const mesh of models[i])draw(mesh.v,mesh.color,undefined,mesh.gloss,mesh.grain);return}if(!tex||!photo)return;if(c.cutout&&(mode==="chef"||mode==="grill"||mode==="salad")){const h=mode==="salad"?.25:mode==="chef"?.12:.32,[w,d]=fitScenePhoto(photo.width,photo.height,1.02,.80);quad([x-w/2,h,z+d/2],[x+w/2,h,z+d/2],[x+w/2,h,z-d/2],[x-w/2,h,z-d/2],[1,1,1],tex)}else{const [w,h]=fitScenePhoto(photo.width,photo.height,1.02,.61);if(!c.cutout)box(x,y-.08,z,1,.08,.66,[.28,.29,.29]);quad([x-w/2,y,z],[x+w/2,y,z],[x+w/2,y+h,z],[x-w/2,y+h,z],[1,1,1],tex)}})
+  canvas.dataset.gpuGeometryBytes=String(cachedBytes);canvas.dataset.gpuUploads=String(uploads-before);canvas.dataset.drawCalls=String(drawCalls);canvas.dataset.frameCount=String(++frameCount);canvas.dataset.cpuRenderMs=String(Math.round((performance.now()-start)*100)/100);
  }
+ function requestRender(){if(disposed||renderFrame||frame)return;renderFrame=requestAnimationFrame(()=>{renderFrame=0;render()})}
+ if(typeof ResizeObserver!=="undefined"){resizeObserver=new ResizeObserver(requestRender);resizeObserver.observe(canvas)}
  for(const card of cards.slice(0,6)){
   const source=card.cutout?"data:image/png;base64,"+card.cutout:card.photo?"data:image/jpeg;base64,"+card.photo:card.referencePath&&localReferenceTexture(card.referencePath)?card.referencePath:null;
   if(!source||photos.has(card.id))continue;const img=new Image();images.push(img);
-  img.onload=()=>{if(disposed||gl.isContextLost())return;let t:WebGLTexture|null=null;
-   try{const max=Math.min(960,gl.getParameter(gl.MAX_TEXTURE_SIZE)),w=img.naturalWidth,h=img.naturalHeight;
+  img.onload=()=>{if(disposed||gl.isContextLost()||scans.has(card.id))return;let t:WebGLTexture|null=null;
+   try{const max=Math.min(SCENE_GPU_TEXTURE_EDGE,gl.getParameter(gl.MAX_TEXTURE_SIZE)),w=img.naturalWidth,h=img.naturalHeight;
     if(!w||!h||!max||w*h>16_000_000)return;const [fw,fh]=fitScenePhoto(w,h,max,max);
     const surface=document.createElement("canvas");surface.width=Math.max(1,Math.round(fw));surface.height=Math.max(1,Math.round(fh));
     const ctx=surface.getContext("2d");if(!ctx)return;ctx.drawImage(img,0,0,surface.width,surface.height);
@@ -65,7 +89,7 @@ export function createDiningScene(canvas:HTMLCanvasElement,mode:string,cards:Sce
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,surface);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
     if(gl.getError()!==gl.NO_ERROR)throw Error("TEXTURE_UPLOAD");
-    textures.push(t);photos.set(card.id,{texture:t,width:w,height:h});t=null;render()
+    textures.push(t);photos.set(card.id,{texture:t,width:w,height:h});t=null;requestRender()
    }catch{if(t)gl.deleteTexture(t);/* preserve the lightweight model/fallback */}
   };img.src=source
  }
@@ -81,13 +105,13 @@ export function createDiningScene(canvas:HTMLCanvasElement,mode:string,cards:Sce
     const url=URL.createObjectURL(texture);scanUrls.add(url);const img=new Image();images.push(img);
     const release=()=>{URL.revokeObjectURL(url);scanUrls.delete(url)};
     img.onerror=release;img.onload=()=>{release();if(disposed||gl.isContextLost()||img.naturalWidth>768||img.naturalHeight>768||!img.naturalWidth||!img.naturalHeight)return;let t:WebGLTexture|null=null;
-     try{t=gl.createTexture();if(!t)return;gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);if(gl.getError()!==gl.NO_ERROR)throw Error("SCAN_TEXTURE");textures.push(t);scans.set(card.id,{vertices,texture:t,asset:row.asset});t=null;canvas.dataset.scanCount=String(scans.size);onScans?.([...new Set([...scans.values()].map(s=>s.asset))]);render()}catch{if(t)gl.deleteTexture(t)}
+     try{t=gl.createTexture();if(!t)return;gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);if(gl.getError()!==gl.NO_ERROR)throw Error("SCAN_TEXTURE");const old=photos.get(card.id);if(old){gl.deleteTexture(old.texture);const i=textures.indexOf(old.texture);if(i>=0)textures.splice(i,1);photos.delete(card.id)}textures.push(t);scans.set(card.id,{vertices,texture:t,asset:row.asset});t=null;canvas.dataset.scanCount=String(scans.size);onScans?.([...new Set([...scans.values()].map(s=>s.asset))]);requestRender()}catch{if(t)gl.deleteTexture(t)}
     };img.src=url
    }).catch(()=>{/* photo or procedural fallback stays visible */})
   }
  });
  function animateArrival(){if(reduced||!cards.length){render();return}const start=performance.now();const tick=(now:number)=>{if(disposed)return;const p=Math.min(1,(now-start)/280);lift=.25*(1-p)**3;render();if(p<1)frame=requestAnimationFrame(tick);else{lift=0;frame=0}};frame=requestAnimationFrame(tick)}
  animateArrival();
- return {draw:(a:number,z:number)=>{angle=a;zoom=z;render()},dispose:destroy};
+ return {draw:(a:number,z:number)=>{angle=Number.isFinite(a)?a%360:0;zoom=Number.isFinite(z)?Math.min(1.4,Math.max(.7,z)):1;requestRender()},dispose:destroy};
  }catch(e){destroy();throw e}
 }
