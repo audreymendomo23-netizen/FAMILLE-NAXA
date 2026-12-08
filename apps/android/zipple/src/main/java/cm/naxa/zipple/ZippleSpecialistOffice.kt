@@ -3,6 +3,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.json.JSONObject
 import java.time.LocalDate
@@ -51,8 +52,9 @@ private fun officeToday()=LocalDate.now(ZoneId.of("Africa/Douala"))
  var data by remember{mutableStateOf<JSONObject?>(null)};var busy by remember{mutableStateOf(false)};var notice by remember{mutableStateOf("")}
  var customer by remember{mutableStateOf("")};var member by remember{mutableStateOf("")};var title by remember{mutableStateOf("")};var due by remember{mutableStateOf(officeToday().toString())};var channel by remember{mutableStateOf("telephone")}
  var retryBody by remember{mutableStateOf("")};var retryId by remember{mutableStateOf("")}
- suspend fun load(){val v=api.call(session,site,"sales_workspace") as? JSONObject?:error("UNCONFIRMED");require(v.optBoolean("manage")==manage&&v.has("customers")&&v.has("followups")&&v.has("employees")&&v.has("assignments")&&v.has("objectives"));data=v}
- fun run(block:suspend ()->Unit){if(busy)return;busy=true;notice="";scope.launch{try{block()}catch(c:CancellationException){throw c}catch(_:Exception){data=null;notice="unknown"}finally{busy=false}}}
+ suspend fun load(){val v=api.call(session,site,"sales_workspace") as? JSONObject?:error("UNCONFIRMED");require(v.optBoolean("manage")==manage&&v.has("customers")&&v.has("followups")&&v.has("employees")&&v.has("assignments")&&v.has("objectives"));data=v;if(v.rows("customers").none{it.optString("id")==customer})customer="";if(v.rows("employees").none{it.optString("id")==member})member=""}
+ fun run(block:suspend ()->Unit){if(busy)return;busy=true;notice="";scope.launch{try{block()}catch(c:CancellationException){throw c}catch(_:Exception){data=null;customer="";member="";title="";retryBody="";retryId="";notice="unknown"}finally{busy=false}}}
+ LaunchedEffect(session.member,session.token,site,data!=null){if(data==null)return@LaunchedEffect;while(true){delay(15000);if(!busy)run{load()}}}
  fun assign(c:String,m:String,enable:Boolean){run{require(api.call(session,site,"sales_assign",JSONObject().put("customer_id",c).put("member_id",m).put("enabled",enable))==true);load();notice="confirmed"}}
  Text(if(manage)t("Affectation commerciale","Sales assignments")else t("Mon portefeuille commercial","My sales portfolio"),style=MaterialTheme.typography.titleMedium)
  OutlinedButton(enabled=!busy,onClick={run{load()}}){Text(t("Actualiser le portefeuille","Refresh portfolio"))}

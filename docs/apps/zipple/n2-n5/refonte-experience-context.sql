@@ -235,6 +235,14 @@ create table public.zp_sales_portfolios(
 alter table public.zp_sales_portfolios enable row level security;
 revoke all on public.zp_sales_portfolios from public,anon,authenticated;
 grant select,insert,delete on public.zp_sales_portfolios to service_role;
+-- Auditable changes only; duplicate requests produce no extra event.
+create table public.zp_sales_portfolio_events(
+ id uuid primary key default gen_random_uuid(),org_id uuid not null,site_id uuid not null,member_id uuid not null,customer_id uuid not null,actor_id uuid not null,enabled boolean not null,created_at timestamptz not null default now(),
+ foreign key(site_id,org_id) references public.zp_site_modes(site_id,org_id),foreign key(member_id,org_id) references public.zp_members(id,org_id),foreign key(customer_id,org_id) references public.zp_customers(id,org_id),foreign key(actor_id,org_id) references public.zp_members(id,org_id)
+);
+alter table public.zp_sales_portfolio_events enable row level security;
+revoke all on public.zp_sales_portfolio_events from public,anon,authenticated;
+grant select,insert on public.zp_sales_portfolio_events to service_role;
 create function public.zp_sales_workspace(p_access text,p_site uuid) returns jsonb
 language plpgsql stable security invoker set search_path=pg_catalog,public as $f$
 declare m public.zp_members;customers jsonb;followups jsonb;objectives jsonb;assignments jsonb;employees jsonb;manage boolean;
@@ -259,7 +267,7 @@ begin
 end $f$;
 create function public.zp_sales_assign(p_access text,p_site uuid,p_member uuid,p_customer uuid,p_enabled boolean) returns boolean
 language plpgsql security invoker set search_path=pg_catalog,public as $f$
-declare m public.zp_members;
+declare m public.zp_members;changed integer;
 begin
  m:=public.zp_erp_actor(p_access,p_site);
  if p_enabled is null then raise exception 'INVALID_INPUT';end if;
@@ -269,6 +277,8 @@ begin
  if not exists(select 1 from public.zp_specialist_grants g join public.zp_members u on u.id=g.member_id and u.org_id=g.org_id join public.zp_site_scopes sc on sc.member_id=u.id and sc.org_id=u.org_id and sc.site_id=g.site_id where g.org_id=m.org_id and g.site_id=p_site and g.member_id=p_member and g.role='sales' and u.active and not u.reset_pending and u.role_code='staff') or not exists(select 1 from public.zp_customers c where c.id=p_customer and c.org_id=m.org_id and (exists(select 1 from public.zp_customer_order_links l where l.customer_id=c.id and l.org_id=m.org_id and l.site_id=p_site) or exists(select 1 from public.zp_customer_followups f where f.customer_id=c.id and f.org_id=m.org_id and f.site_id=p_site) or exists(select 1 from public.zp_sales_portfolios p where p.customer_id=c.id and p.org_id=m.org_id and p.site_id=p_site))) then raise exception 'DENIED';end if;
  insert into public.zp_sales_portfolios(org_id,site_id,member_id,customer_id,assigned_by) values(m.org_id,p_site,p_member,p_customer,m.id) on conflict do nothing;
  else delete from public.zp_sales_portfolios where org_id=m.org_id and site_id=p_site and member_id=p_member and customer_id=p_customer;end if;
+ get diagnostics changed=row_count;
+ if changed>0 then insert into public.zp_sales_portfolio_events(org_id,site_id,member_id,customer_id,actor_id,enabled) values(m.org_id,p_site,p_member,p_customer,m.id,p_enabled);end if;
  return true;
 end $f$;
 create function public.zp_sales_followup(p_access text,p_site uuid,p_customer uuid,p_request uuid,p_title text,p_channel text,p_due date) returns uuid

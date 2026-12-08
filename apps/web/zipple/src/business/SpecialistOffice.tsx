@@ -1,4 +1,4 @@
-import React,{useRef,useState} from "react";
+import React,{useEffect,useRef,useState} from "react";
 type Call=(a:string,b?:Record<string,unknown>)=>Promise<any>;
 const money=(v:any)=>String(v??"—")+" FCFA";
 const dateToday=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Douala",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()).filter(p=>p.type!=="literal").reduce((o,p)=>({...o,[p.type]:p.value}),{} as Record<string,string>);
@@ -23,9 +23,13 @@ export function FinanceRead({call,en,multisite=false}:{call:Call;en:boolean;mult
 export function SalesRead({call,en,manage}:{call:Call;en:boolean;manage:boolean}){
  const t=(a:string,b:string)=>en?b:a;
  const [data,D]=useState<any>(null),[busy,B]=useState(false),[notice,N]=useState(""),[customer,C]=useState(""),[member,M]=useState(""),[title,T]=useState(""),[due,U]=useState(today),[channel,H]=useState("telephone");
- const lock=useRef(false),retry=useRef<{key:string,id:string}|null>(null);
- async function load(){const v=await call("sales_workspace");if(v?.manage!==manage||!Array.isArray(v.customers)||!Array.isArray(v.followups)||!Array.isArray(v.employees)||!Array.isArray(v.assignments)||!Array.isArray(v.objectives))throw Error("UNCONFIRMED");D(v)}
- async function run(fn:()=>Promise<void>){if(lock.current)return;lock.current=true;B(true);N("");try{await fn()}catch{D(null);N("unknown")}finally{lock.current=false;B(false)}}
+ const lock=useRef(false),retry=useRef<{key:string,id:string}|null>(null),alive=useRef(true);
+ useEffect(()=>{alive.current=true;return()=>{alive.current=false}},[]);
+ async function load(){const v=await call("sales_workspace");if(v?.manage!==manage||!Array.isArray(v.customers)||!Array.isArray(v.followups)||!Array.isArray(v.employees)||!Array.isArray(v.assignments)||!Array.isArray(v.objectives))throw Error("UNCONFIRMED");if(alive.current){D(v);C(old=>v.customers.some((c:any)=>c.id===old)?old:"");M(old=>v.employees.some((m:any)=>m.id===old)?old:"")}}
+ async function run(fn:()=>Promise<void>){if(lock.current)return;lock.current=true;B(true);N("");try{await fn()}catch{if(alive.current){D(null);C("");M("");T("");retry.current=null;N("unknown")}}finally{lock.current=false;if(alive.current)B(false)}}
+ const refresh=useRef(()=>void run(load));refresh.current=()=>void run(load);
+ const loaded=data!==null;
+ useEffect(()=>{if(!loaded)return;const timer=setInterval(()=>refresh.current(),15000);return()=>clearInterval(timer)},[loaded]);
  async function assign(c:string,m:string,enabled:boolean){await run(async()=>{if(await call("sales_assign",{customer_id:c,member_id:m,enabled})!==true)throw Error("UNCONFIRMED");await load();N("confirmed")})}
  async function create(){await run(async()=>{const body={customer_id:customer,title:title.trim(),due_on:due,channel};const key=JSON.stringify(body);if(retry.current?.key!==key)retry.current={key,id:crypto.randomUUID()};const r=await call("sales_followup",{...body,request_id:retry.current.id});if(typeof r!=="string"||!r)throw Error("UNCONFIRMED");retry.current=null;T("");await load();N("confirmed")})}
  const label=(id:string)=>data?.customers.find((x:any)=>x.id===id)?.display_name??"—";

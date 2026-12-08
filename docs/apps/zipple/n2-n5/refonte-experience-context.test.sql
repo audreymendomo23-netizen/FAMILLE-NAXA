@@ -113,6 +113,8 @@ begin
   unassigned:=public.zp_customer_add(repeat('a',64),s,'Unassigned customer',null);
   perform public.zp_followup_create(repeat('a',64),s,cust,gen_random_uuid(),'Initial contact','telephone',today);
   perform public.zp_sales_assign(repeat('a',64),s,'32000000-0000-0000-0000-000000000002',cust,true);
+  perform public.zp_sales_assign(repeat('a',64),s,'32000000-0000-0000-0000-000000000002',cust,true);
+  if (select count(*) from public.zp_sales_portfolio_events where site_id=s and customer_id=cust)<>1 then raise exception 'DUPLICATE_PORTFOLIO_EVENT';end if;
   if jsonb_array_length(public.zp_sales_workspace(repeat('b',64),s)->'customers')<>1 then raise exception 'SALES_CUSTOMER_LEAK';end if;
   begin perform public.zp_sales_followup(repeat('b',64),s,unassigned,req,'Contact','telephone',today);raise exception 'UNASSIGNED_CUSTOMER';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
   follow:=public.zp_sales_followup(repeat('b',64),s,cust,req,'Contact','telephone',today);
@@ -129,7 +131,10 @@ begin
   if not exists(select 1 from public.zp_customer_followups where id=follow and completed_at is not null) then raise exception 'SALES_HISTORY_LOST';end if;
   update public.zp_site_modes set space='restaurant' where site_id=s;
   perform public.zp_sales_assign(repeat('a',64),s,'32000000-0000-0000-0000-000000000002',cust,false);
-  if jsonb_array_length(public.zp_sales_workspace(repeat('b',64),s)->'customers')<>0 then raise exception 'SALES_REVOKED';end if;
+  perform public.zp_sales_assign(repeat('a',64),s,'32000000-0000-0000-0000-000000000002',cust,false);
+  if (select count(*) from public.zp_sales_portfolio_events where site_id=s and customer_id=cust)<>2 then raise exception 'PORTFOLIO_AUDIT';end if;
+  if jsonb_array_length(public.zp_sales_workspace(repeat('b',64),s)->'customers')<>0 or jsonb_array_length(public.zp_sales_workspace(repeat('b',64),s)->'followups')<>0 then raise exception 'SALES_REVOKED';end if;
+  begin perform public.zp_sales_followup_complete(repeat('b',64),s,follow);raise exception 'REVOKED_FOLLOWUP';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
  end;
 end$$;
 reset role;
