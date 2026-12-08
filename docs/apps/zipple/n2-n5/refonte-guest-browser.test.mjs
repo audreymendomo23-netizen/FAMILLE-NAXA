@@ -27,6 +27,22 @@ try{
    await drink.fill("1");
    await page.getByRole("group",{name:"Espaces boissons"}).getByRole("button",{name:"Bar à jus",exact:true}).click();assert.equal(await drink.inputValue(),"1");await page.screenshot({path:"zipple-browser-proof/juice-"+width+".png",fullPage:true});
    await experiences.getByRole("button",{name:/Snack Builder/}).click();assert.equal(await page.getByRole("spinbutton",{name:/Poisson braisé/}).count(),1);assert.equal(await page.getByRole("spinbutton",{name:/Ndolé/}).count(),0);await page.screenshot({path:"zipple-browser-proof/grill-"+width+".png",fullPage:true});
+   await experiences.getByRole("button",{name:/Salad Builder/}).click();
+   const saladCounter=page.locator('[data-counter="salad"]');
+   assert.equal(await saladCounter.getByRole("button",{name:"Augmenter la quantité : Salade de fruits",exact:true}).isDisabled(),true);
+   await saladCounter.getByRole("button",{name:"Augmenter la quantité : Salade à composer",exact:true}).click();
+   const saladStudio=page.getByRole("region",{name:"Composer Salade à composer",exact:true});
+   const saladOptions=saladStudio.locator(".zp-studio-options");
+   assert.equal(await saladOptions.getByRole("button",{name:/Avocat/}).isDisabled(),true);
+   await saladOptions.getByRole("button",{name:/Laitue/}).click();
+   await saladOptions.getByRole("button",{name:/Tomate/}).click();
+   await saladOptions.getByRole("button",{name:/Œuf/}).click();
+   await saladOptions.getByRole("button",{name:/Vinaigrette/}).click();
+   assert.match((await page.locator(".zp-guest-total").innerText()).replace(/\s/g,""),/3400FCFA/);
+   await saladStudio.getByRole("button",{name:"Retirer Tomate",exact:true}).click();
+   assert.match((await page.locator(".zp-guest-total").innerText()).replace(/\s/g,""),/3200FCFA/);
+   if(width===412){const view=saladStudio.getByRole("region",{name:"Vue immersive"});await view.getByRole("button",{name:"Explorer en 3D",exact:true}).click();await view.locator("canvas[data-render-ready=true]").waitFor();const before=await view.locator("canvas").screenshot();await view.getByRole("button",{name:"Tourner à droite"}).click();await page.waitForTimeout(100);assert.notDeepEqual(before,await view.locator("canvas").screenshot());await page.screenshot({path:"zipple-browser-proof/salad-bowl-412.png",fullPage:true});}
+   await saladCounter.getByRole("button",{name:"Diminuer la quantité : Salade à composer",exact:true}).click();
    await experiences.getByRole("button",{name:/Atelier du chef/}).click();
    const meal=page.getByRole("spinbutton",{name:/Assiette à composer/});
    await meal.fill("2");
@@ -42,7 +58,7 @@ try{
    await workbench.getByRole("button",{name:"Inspecter",exact:true}).click();assert.equal(await workbench.locator(".zp-chef-plate-grid").count(),0);
    await workbench.getByRole("button",{name:"Composer",exact:true}).click();assert.equal(await workbench.locator(".zp-chef-plate-grid").count(),1);
 
-   if(width===412){const immersive=studio.getByRole("region",{name:"Vue immersive"});await immersive.getByRole("button",{name:"Explorer en 3D",exact:true}).click();await immersive.locator("canvas[data-render-ready=true]").waitFor();const canvas=immersive.locator("canvas");const scanManifest=await page.request.get(base+"/assets/dining-scans/index.json");if(scanManifest.ok()&&scanManifest.headers()["content-type"]?.includes("json")){const pack=await scanManifest.json();assert.equal(pack.scans.length,4);await studio.locator(".zp-studio-options").getByRole("button",{name:/Croissant/}).click();await canvas.locator("xpath=..").locator('canvas[data-scan-count="1"]').waitFor();await immersive.getByText("Sources des scans 3D réels",{exact:true}).waitFor();await page.screenshot({path:"zipple-browser-proof/studio-photogrammetry-412.png",fullPage:true});await workbench.getByRole("button",{name:"Retirer Croissant",exact:true}).click();await immersive.locator('canvas[data-scan-count="0"][data-render-ready=true]').waitFor();}const initial=await canvas.screenshot();await immersive.getByRole("button",{name:"Tourner à droite"}).click();await page.waitForTimeout(100);const rotated=await canvas.screenshot();assert.notDeepEqual(initial,rotated,"rotation must change rendered pixels");assert.ok(await canvas.evaluate(c=>c.width<=720));await page.screenshot({path:"zipple-browser-proof/studio-webgl-412.png",fullPage:true});await canvas.evaluate(c=>{const gl=c.getContext("webgl");const ext=gl?.getExtension("WEBGL_lose_context");if(!ext)throw Error("NO_LOSS_EXTENSION");ext.loseContext()});await immersive.getByText("Vue 3D indisponible sur cet appareil.",{exact:false}).waitFor();assert.equal(await immersive.getByRole("button",{name:"Vue photo",exact:true}).getAttribute("aria-pressed"),"true");await page.screenshot({path:"zipple-browser-proof/studio-photo-fallback-412.png",fullPage:true});}
+   if(width===412){const immersive=studio.getByRole("region",{name:"Vue immersive"});await immersive.getByRole("button",{name:"Explorer en 3D",exact:true}).click();await immersive.locator("canvas[data-render-ready=true]").waitFor();const canvas=immersive.locator("canvas");const scanManifest=await page.request.get(base+"/assets/dining-scans/index.json");assert.ok(scanManifest.ok(),"approved scan pack required");{const pack=await scanManifest.json();assert.equal(pack.scans.length,4);await studio.locator(".zp-studio-options").getByRole("button",{name:/Croissant/}).click();await canvas.locator("xpath=..").locator('canvas[data-scan-count="1"]').waitFor();await immersive.getByText("Sources des scans 3D réels",{exact:true}).waitFor();await page.screenshot({path:"zipple-browser-proof/studio-photogrammetry-412.png",fullPage:true});await workbench.getByRole("button",{name:"Retirer Croissant",exact:true}).click();await immersive.locator('canvas[data-scan-count="0"][data-render-ready=true]').waitFor();}const initial=await canvas.screenshot();await immersive.getByRole("button",{name:"Tourner à droite"}).click();await page.waitForTimeout(100);const rotated=await canvas.screenshot();assert.notDeepEqual(initial,rotated,"rotation must change rendered pixels");assert.ok(await canvas.evaluate(c=>c.width<=720));await page.screenshot({path:"zipple-browser-proof/studio-webgl-412.png",fullPage:true});await canvas.evaluate(c=>{const gl=c.getContext("webgl");const ext=gl?.getExtension("WEBGL_lose_context");if(!ext)throw Error("NO_LOSS_EXTENSION");ext.loseContext()});await immersive.getByText("Vue 3D indisponible sur cet appareil.",{exact:false}).waitFor();assert.equal(await immersive.getByRole("button",{name:"Vue photo",exact:true}).getAttribute("aria-pressed"),"true");await page.screenshot({path:"zipple-browser-proof/studio-photo-fallback-412.png",fullPage:true});}
    const total=page.locator(".zp-guest-total");
    assert.match((await total.innerText()).replace(/\s/g,""),/9400FCFA/);
    await experiences.getByRole("button",{name:/Toute la carte/}).click();
@@ -77,6 +93,7 @@ try{
    assert.equal(await page.getByRole("button",{name:/Atelier du chef/}).count(),0);
    assert.equal(await page.getByRole("spinbutton",{name:/Ndolé/}).count(),0);
    const universe=page.getByRole("group",{name:"Expériences de la carte"});
+   await universe.getByRole("button",{name:/Salad Builder/}).click();assert.equal(await page.locator('[data-counter="salad"] [data-item="demo-9"]').count(),1);
    await universe.getByRole("button",{name:/Snack Builder · Comptoir/}).click();
    const counter=page.locator('[data-counter="snack"]');
    await counter.getByRole("button",{name:"Augmenter la quantité : Plantains frits",exact:true}).click();
@@ -146,7 +163,7 @@ try{
   await page.getByRole("button",{name:"Voir la carte",exact:true}).waitFor();
   assert.equal(await page.evaluate(()=>navigator.onLine),false);
   const cachedPhotos=await page.evaluate(async()=>{const r=await fetch("/assets/dining-reference/index.json");if(!r.ok)throw Error("offline index missing");const data=await r.json();return Promise.all(data.references.map(async row=>{const img=await fetch(row.path);const bytes=await img.arrayBuffer();const digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),b=>b.toString(16).padStart(2,"0")).join("");return img.ok&&bytes.byteLength===row.bytes&&digest===row.sha256;}));});assert.equal(cachedPhotos.length,localPack.references.length);assert.ok(cachedPhotos.every(Boolean));
-  if(cached.includes("/assets/dining-scans/index.json")){
+  assert.ok(cached.includes("/assets/dining-scans/index.json"),"approved scan index must be precached");{
    const scanProof=await page.evaluate(async()=>{const pack=await (await fetch("/assets/dining-scans/index.json")).json();const assets=await Promise.all(pack.scans.flatMap(row=>["mesh","texture"].map(async kind=>{const response=await fetch("/assets/dining-scans/"+row[kind]);const bytes=await response.arrayBuffer();const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),b=>b.toString(16).padStart(2,"0")).join("");return response.ok&&bytes.byteLength===row[kind+"_bytes"]&&hash===row[kind+"_sha256"]})));return {count:pack.scans.length,assets}});
    assert.equal(scanProof.count,4);assert.equal(scanProof.assets.length,8);assert.ok(scanProof.assets.every(Boolean));
   }
