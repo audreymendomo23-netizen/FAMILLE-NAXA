@@ -43,3 +43,21 @@ test("original demo order remains usable",async()=>{
  const result=await api("guest_order_create",{request_id:"legacy",lines:[{item_id:"demo-1",qty:1}]});
  assert.equal(result.data.total_xaf,3500);
 });
+
+import {ExperienceHeading,ExperienceNavigation,experienceProfile} from "./ExperienceShell";
+test("professional navigation prioritizes only existing destinations",()=>{
+ const profile=experienceProfile("staff",["cashier"],false);
+ const html=renderToStaticMarkup(<ExperienceNavigation profile={profile} destinations={[{id:"orders",label:"Commandes"},{id:"cash",label:"Caisse"},{id:"profile",label:"Profil"},{id:"attendance",label:"Pointage"},{id:"station",label:"Préparation"}]} groups={[{title:"Service",ids:["orders","cash","station"]}]} active="cash" onNavigate={()=>{}} en={false}/>);
+ assert.match(html,/Vos essentiels/);
+ assert.match(html,/Caisse/);
+ assert.match(html,/aria-pressed="true"/);
+ assert.match(html,/Préparation/);
+ assert.doesNotMatch(html,/Abonnement|Stocks|Livraison/);
+ assert.equal((html.match(/>Caisse<\/button>/g)??[]).length,1);
+ assert.equal(experienceProfile("staff",["server","cashier"],false).title,"Service et caisse");
+ assert.equal(experienceProfile("staff",[],true).title,"My workspace");
+});
+test("professional heading reflects authorized role and offline state",()=>{
+ const html=renderToStaticMarkup(<ExperienceHeading profile={experienceProfile("manager",[],false)} mode="Snack-Bar" online={false} en={false} busy={false} onRefresh={()=>{}}/>);
+ assert.match(html,/Espace responsable/);assert.match(html,/Snack-Bar/);assert.match(html,/Hors connexion/);assert.match(html,/disabled/);
+});
