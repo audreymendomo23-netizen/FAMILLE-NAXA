@@ -101,10 +101,9 @@ export function previewPartnerCsv(kind,source,normalizeMaster){
 // C04/P2: pure preparation for existing atomic stock-import-apply segments.
 // No DB writes, no automatic confirmation, no new API permissions.
 export const STOCK_IMPORT_PLAN_VERSION=1;
-export function planStockCsv(profile,source,normalizeMaster,scope){
+export function splitStockCsv(source,scope){
  const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
  if(!scope||!uuid.test(String(scope.site_id??''))||!uuid.test(String(scope.activity_id??'')))throw Error('INVALID_IMPORT_SCOPE');
- if(!Object.hasOwn(profileColumns,profile))throw Error('UNKNOWN_PROFILE');
  const rows=parseCsv(source,250000);
  if(rows.length<2||rows.length>1001)throw Error('CSV_1_A_1000_ENREGISTREMENTS');
  const header=rows.shift();
@@ -127,6 +126,11 @@ export function planStockCsv(profile,source,normalizeMaster,scope){
   pending.push(line);
  }
  finish();
+ return {record_count:rows.length,segments};
+}
+export function planStockCsv(profile,source,normalizeMaster,scope){
+ if(!Object.hasOwn(profileColumns,profile))throw Error('UNKNOWN_PROFILE');
+ const {record_count,segments}=splitStockCsv(source,scope);
  const issues=[],sku=new Map(),barcode=new Map();
  for(const segment of segments){
   const preview=previewCsv(profile,segment.csv,normalizeMaster);
@@ -141,7 +145,7 @@ export function planStockCsv(profile,source,normalizeMaster,scope){
   }
  }
  const uniqueIssues=Array.from(new Map(issues.map(issue=>[JSON.stringify(issue),issue])).values()).sort((a,b)=>a.record-b.record);
- return {version:STOCK_IMPORT_PLAN_VERSION,profile,record_count:rows.length,
+ return {version:STOCK_IMPORT_PLAN_VERSION,profile,record_count,
   site_id:scope.site_id,activity_id:scope.activity_id,
   issues:uniqueIssues,segments:uniqueIssues.length?[]:segments};
 }
