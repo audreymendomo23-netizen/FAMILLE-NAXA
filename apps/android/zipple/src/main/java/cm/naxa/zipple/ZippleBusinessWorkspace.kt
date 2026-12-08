@@ -88,7 +88,23 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
             delay(15000)
         }
     }
+    // A focus is a presentation preference, never an authorization grant.
+    val focusOptions=buildList<Pair<String,String>>{
+        if(!canManage){
+            if(canServe)add("service" to tr("Service","Service"))
+            if(canCash)add("cash" to tr("Caisse","Checkout"))
+            if(assignedStation)add("stations" to tr("Préparation","Preparation"))
+            if(assignedCourier)add("missions" to tr("Livraison","Delivery"))
+        }
+    }
+    var focus by remember(session.member,site,session.token){mutableStateOf("")}
+    val activeFocus=focus.takeIf{value->focusOptions.any{it.first==value}}.orEmpty()
+    LaunchedEffect(activeFocus,focus){if(focus!=activeFocus)focus=activeFocus}
     val title=when {
+        activeFocus=="service"->tr("Espace service","Service workspace")
+        activeFocus=="cash"->tr("Espace caisse","Cashier workspace")
+        activeFocus=="stations"->tr("Espace préparation","Preparation workspace")
+        activeFocus=="missions"->tr("Espace livreur","Courier workspace")
         session.role=="promoteur"->tr("Espace promoteur","Owner workspace")
         session.role=="manager"->tr("Espace responsable","Manager workspace")
         canServe&&canCash->tr("Service et caisse","Service and checkout")
@@ -132,6 +148,10 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
     if(!isSnack&&((knownMode&&canManage)||assignedCourier))add("missions",tr("Missions livraison","Delivery missions"))
     if(canManage)for(page in commercePages.filter{it.id!="delivery"||(knownMode&&!isSnack&&session.role=="promoteur")})add(page.id,if(en)page.en else page.fr){navigate(page.id)}
     val priority=when{
+        activeFocus=="service"->listOf("home","orders","tables","support")
+        activeFocus=="cash"->listOf("home","cash","orders","attendance")
+        activeFocus=="stations"->listOf("home","stations","attendance","notifications")
+        activeFocus=="missions"->listOf("home","missions","attendance","notifications")
         canManage->listOf("home","orders","pilotage","cash")
         canServe&&canCash->listOf("home","orders","tables","cash")
         canServe->listOf("home","orders","tables","support")
@@ -148,6 +168,14 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
             Text(if(isSnack)"Snack-Bar" else if(knownMode){if(snapshot?.optJSONObject("mode")?.optBoolean("bar_enabled")==true)"Restaurant-Bar" else "Restaurant"} else if(assignedCourier)"Restaurant" else "ZIPPLE",style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onPrimaryContainer)
             Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){Text(title,style=MaterialTheme.typography.headlineSmall,color=MaterialTheme.colorScheme.onPrimaryContainer,modifier=Modifier.weight(1f));TextButton(onClick={navigate("profile")}){val photo=remember(preferences.photo){runCatching{zippleProfileImage(preferences.photo)}.getOrNull()};DisposableEffect(photo){onDispose{photo?.recycle()}};if(photo!=null)androidx.compose.foundation.Image(photo.asImageBitmap(),null,Modifier.size(32.dp).clip(androidx.compose.foundation.shape.CircleShape),contentScale=androidx.compose.ui.layout.ContentScale.Crop);Text(tr("Mon profil","My profile"))}}
             Text(if(online)tr("Connecté","Connected")else tr("Hors connexion","Offline"),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onPrimaryContainer)
+        }
+    }
+    if(focusOptions.size>1){
+        Text(tr("Mon activité actuelle","My current assignment"),style=MaterialTheme.typography.labelLarge)
+        FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
+            (listOf("" to tr("Toutes mes affectations","All my assignments"))+focusOptions).forEach{(id,label)->
+                FilterChip(selected=activeFocus==id,onClick={focus=id;navigate("home")},label={Text(label)})
+            }
         }
     }
     Text(tr("Vos essentiels","Your essentials"),style=MaterialTheme.typography.titleMedium)
