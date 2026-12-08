@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.util.UUID
@@ -23,7 +24,7 @@ internal class PropertyWorkspaceState {
  val data=mutableStateOf<JSONObject?>(null)
  val busy=mutableStateOf(false)
 }
-@Composable internal fun PropertyWorkspace(api:LoyableAuth,s:NativeSession,locale:String,shared:PropertyWorkspaceState=remember{PropertyWorkspaceState()},tabIds:Set<Int>?=null,showOverview:Boolean=true,showFinance:Boolean=true,autoLoad:Boolean=true,focusRequest:Pair<String,Int>?=null){
+@Composable internal fun PropertyWorkspace(api:LoyableAuth,s:NativeSession,locale:String,shared:PropertyWorkspaceState=remember{PropertyWorkspaceState()},tabIds:Set<Int>?=null,showOverview:Boolean=true,showFinance:Boolean=true,autoLoad:Boolean=true,focusRequest:Pair<String,Int>?=null,loadEpoch:Int=0){
  val t=when(locale){"ar"->listOf("إدارة العقارات","تحديث العقارات","العقارات","عقود الإيجار","الإيجارات","المقبوضات","الموقع","اسم الوحدة","إضافة وحدة","الوحدة","المستأجر","بداية العقد (YYYY-MM-DD)","نهاية العقد (YYYY-MM-DD)","الإيجار الشهري","إنشاء عقد","عقد الإيجار","تاريخ الاستحقاق (YYYY-MM-DD)","إنشاء استحقاق","الاستحقاق","المبلغ المستلم","مرجع الدفع","أؤكد استلام الدفع","تأكيد التحصيل","تم الحفظ","الطلب غير متاح","الرصيد");"en"->listOf("Property management","Refresh property","Properties","Leases","Rent","Receipts","Site","Unit name","Add unit","Unit","Tenant","Lease start (YYYY-MM-DD)","Lease end (YYYY-MM-DD)","Monthly rent","Create lease","Lease","Due date (YYYY-MM-DD)","Create due","Due","Received amount","Payment reference","I confirm receipt of payment","Confirm receipt","Saved","Request unavailable","Balance");"ff-CM"->listOf("Toppitagol suudu","Hesɗitin","Cuɓi","Konngol","Njoɓdi","Jaɓɓugol","Nokku","Innde suudu","Ɓeydu suudu","Suudu","Hodɗo","Fuɗɗorde (YYYY-MM-DD)","Timmirde (YYYY-MM-DD)","Njoɓdi lewru","Sos konngol","Konngol","Ñalngu (YYYY-MM-DD)","Sos ñalngu","Njoɓdi","Ceede keɓaaɗe","Innol","Mi jaɓii ceede","Tabbitin","Danndaama","Heɓotaako","Ko heddii");else->listOf("Gestion immobilière","Actualiser le patrimoine","Patrimoine","Baux","Loyers","Encaissements","Site","Nom du logement","Ajouter le logement","Logement","Locataire","Début du bail (AAAA-MM-JJ)","Fin du bail (AAAA-MM-JJ)","Loyer mensuel","Créer le bail","Bail","Date d’échéance (AAAA-MM-JJ)","Créer l’échéance","Échéance","Montant reçu","Référence d’encaissement","Je confirme avoir reçu le paiement","Confirmer l’encaissement","Enregistré","Demande indisponible","Solde")}
  val scope=rememberCoroutineScope();var data by shared.data;var busy by shared.busy;var message by remember{mutableStateOf("")};val availableTabs=(0..4).filter{tabIds==null||it in tabIds};var tab by remember(tabIds){mutableIntStateOf(availableTabs.first())}
  // A navigation request must not be discarded while the shared data is loading.
@@ -42,11 +43,11 @@ internal class PropertyWorkspaceState {
  fun validPhone(v:String)=v.isBlank()||v.matches(Regex("[+]?[0-9]{7,15}"))
  var through by remember{mutableStateOf("")};var day by remember{mutableStateOf("5")};var retry by remember{mutableStateOf<Pair<String,String>?>(null)};var historicAmount by remember{mutableStateOf("")};var evidence by remember{mutableStateOf("")}
  fun run(op:String,input:JSONObject=JSONObject()){
-  if(busy)return;busy=true;message="";scope.launch{try{if(op!="list"){val k=op+input.toString();val id=retry?.takeIf{it.first==k}?.second?:UUID.randomUUID().toString();retry=k to id;val payload=JSONObject(input.toString()).put("event_id",id);withContext(Dispatchers.IO){api.property(s,op,payload)};retry=null};data=withContext(Dispatchers.IO){api.property(s,"list")};if(op!="list"){message=t[23];if(op=="create_unit")label="";if(op=="confirm_payment"){confirm=false;reference="";amount=""}}}catch(e:CancellationException){throw e}catch(_:Exception){message=t[24]}finally{busy=false}}
+  if(busy)return;busy=true;message="";scope.launch{try{if(op!="list"){val k=op+input.toString();val id=retry?.takeIf{it.first==k}?.second?:UUID.randomUUID().toString();retry=k to id;val payload=JSONObject(input.toString()).put("event_id",id);withContext(Dispatchers.IO){api.property(s,op,payload)};retry=null};data=livingReadWithRetry{api.property(s,"list")};if(op!="list"){message=t[23];if(op=="create_unit")label="";if(op=="confirm_payment"){confirm=false;reference="";amount=""}}}catch(e:CancellationException){throw e}catch(_:Exception){message=t[24]}finally{busy=false}}
  }
  val mediaCopy=when(locale){"en"->listOf("Private unit photos","Add photo","Open photo","Profile history","Close photo");"ff-CM"->listOf("Nate suudu cuuɗiiɗe","Ɓeydu natal","Uddit natal","Aslol fiilde","Udditu natal");else->listOf("Photos privées du logement","Ajouter une photo","Ouvrir la photo","Historique des fiches","Fermer la photo")}
  val ctx=LocalContext.current;var photoTarget by remember{mutableStateOf("")};var photoRetry by remember{mutableStateOf<Pair<String,String>?>(null)};var photoViewId by remember{mutableStateOf("")};var photoBitmap by remember{mutableStateOf<android.graphics.Bitmap?>(null)}
- val pickPhoto=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()){uri->if(uri!=null&&!busy&&photoTarget.isNotBlank()){val target=photoTarget;busy=true;scope.launch{try{val pair=withContext(Dispatchers.IO){val mime=ctx.contentResolver.getType(uri)?:error("mime");require(mime in setOf("image/jpeg","image/png"));val bytes=requireNotNull(ctx.contentResolver.openInputStream(uri)).use{stream->val out=java.io.ByteArrayOutputStream();val buf=ByteArray(8192);while(true){val n=stream.read(buf);if(n<0)break;require(out.size()+n<=2097152);out.write(buf,0,n)};out.toByteArray()};require(bytes.isNotEmpty());mime to Base64.encodeToString(bytes,Base64.NO_WRAP)};val key=target+pair.second;val id=photoRetry?.takeIf{it.first==key}?.second?:UUID.randomUUID().toString();photoRetry=key to id;withContext(Dispatchers.IO){api.property(s,"unit_photo_put",JSONObject().put("unit_id",target).put("photo_id",id).put("mime",pair.first).put("content",pair.second))};photoRetry=null;data=withContext(Dispatchers.IO){api.property(s,"list")};message=t[23]}catch(e:CancellationException){throw e}catch(_:Exception){message=t[24]}finally{busy=false}}}}
+ val pickPhoto=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()){uri->if(uri!=null&&!busy&&photoTarget.isNotBlank()){val target=photoTarget;busy=true;scope.launch{try{val pair=withContext(Dispatchers.IO){val mime=ctx.contentResolver.getType(uri)?:error("mime");require(mime in setOf("image/jpeg","image/png"));val bytes=requireNotNull(ctx.contentResolver.openInputStream(uri)).use{stream->val out=java.io.ByteArrayOutputStream();val buf=ByteArray(8192);while(true){val n=stream.read(buf);if(n<0)break;require(out.size()+n<=2097152);out.write(buf,0,n)};out.toByteArray()};require(bytes.isNotEmpty());mime to Base64.encodeToString(bytes,Base64.NO_WRAP)};val key=target+pair.second;val id=photoRetry?.takeIf{it.first==key}?.second?:UUID.randomUUID().toString();photoRetry=key to id;withContext(Dispatchers.IO){api.property(s,"unit_photo_put",JSONObject().put("unit_id",target).put("photo_id",id).put("mime",pair.first).put("content",pair.second))};photoRetry=null;data=livingReadWithRetry{api.property(s,"list")};message=t[23]}catch(e:CancellationException){throw e}catch(_:Exception){message=t[24]}finally{busy=false}}}}
  fun openPhoto(unitId:String,id:String){if(busy)return;busy=true;scope.launch{try{val bitmap=withContext(Dispatchers.IO){val r=api.property(s,"unit_photo_get",JSONObject().put("unit_id",unitId).put("photo_id",id));require(r.getString("mime") in setOf("image/jpeg","image/png"));val b=Base64.decode(r.getString("content"),Base64.DEFAULT);val bounds=BitmapFactory.Options().apply{inJustDecodeBounds=true};BitmapFactory.decodeByteArray(b,0,b.size,bounds);require(bounds.outWidth>0&&bounds.outHeight>0);var sample=1;while(bounds.outWidth/sample>2048||bounds.outHeight/sample>2048)sample*=2;requireNotNull(BitmapFactory.decodeByteArray(b,0,b.size,BitmapFactory.Options().apply{inSampleSize=sample}))};photoBitmap=bitmap;photoViewId=id}catch(e:CancellationException){throw e}catch(_:Exception){message=t[24]}finally{busy=false}}}
  fun rows(key:String):List<JSONObject>{val a=data?.optJSONArray(key)?:return emptyList();return (0 until a.length()).map{a.getJSONObject(it)}}
  fun money(v:String)=v.toLongOrNull()?.let{it in 1L..1000000000L}==true
@@ -81,7 +82,16 @@ internal class PropertyWorkspaceState {
      Text(tenantCopy[7]);rows("leases").filter{it.getString("membership_id")==tenantId}.forEach{l->Text((rows("units").find{it.getString("id")==l.getString("unit_id")}?.getString("label")?:"—")+" — "+l.getString("starts_on")+" / "+l.getString("ends_on")+" — "+l.getLong("monthly_rent")+" FCFA")}
     }
  }
- if(s.role=="owner"){if(autoLoad)LaunchedEffect(s.access){run("list")};if(showOverview)OwnerRentPhoto(data,locale,busy)}
+ if(s.role=="owner"){
+  // Keep the form mounted for drafts, but retry a missing snapshot when its route opens.
+  LaunchedEffect(s.access,autoLoad,loadEpoch,focusRequest){
+   if(autoLoad && data==null){
+    snapshotFlow{busy}.first{!it}
+    if(data==null)run("list")
+   }
+  }
+  if(showOverview)OwnerRentPhoto(data,locale,busy)
+ }
  LivingSectionTitle(t[0],modifier=Modifier.livingFocusTarget(setOf("unit","receipt"),focusRequest));Button(enabled=!busy,onClick={run("list")}){Text(t[1])}
  if(busy&&data==null)LivingListSkeleton()
  if(data!=null){
