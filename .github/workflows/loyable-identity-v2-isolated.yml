@@ -36,5 +36,11 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -f supabase/local-tests/naxa_control_loyable_native_fixture.sql
           psql -X -v ON_ERROR_STOP=1 -f docs/naxa-control/integration/client-access-reset/activation-v2-loyable-store.sql
           psql -X -v ON_ERROR_STOP=1 -f docs/naxa-control/integration/client-access-reset/activation-v2-loyable-test.sql
+      - name: Qualify native rotation transport and fail-closed completion
+        run: |
+          node --test docs/naxa-control/integration/client-access-reset/loyable-native-rotation.test.mjs
+          psql -X -v ON_ERROR_STOP=1 -c "alter table auth.users add column email text, add column raw_app_meta_data jsonb; create table auth.sessions(id uuid primary key,user_id uuid not null references auth.users(id)); create table public.ly_auth_devices(id uuid primary key,account_id uuid not null references public.ly_auth_accounts(id),revoked boolean not null default false,remember_device boolean not null default false);"
+          psql -X -v ON_ERROR_STOP=1 -f docs/naxa-control/integration/client-access-reset/activation-v2-loyable-native.sql
+          psql -X -v ON_ERROR_STOP=1 -f docs/naxa-control/integration/client-access-reset/activation-v2-loyable-native-test.sql
       - name: Scope of evidence
-        run: echo "Local reservation, replay and collision proof only; native password rotation, login bridge, UI and hosted deployment are not qualified."
+        run: echo "Local SQL completion and mocked native Auth transport only; actual provider rotation, login bridge, UI and hosted deployment are not qualified."
