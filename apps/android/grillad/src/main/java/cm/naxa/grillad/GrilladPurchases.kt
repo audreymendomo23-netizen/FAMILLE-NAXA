@@ -4,7 +4,7 @@ import androidx.compose.runtime.*
 import org.json.JSONObject
 @Composable internal fun GrilladPurchases(data:JSONObject,enabled:Boolean,onSave:(String,JSONObject)->Unit){
  var supplier by remember{mutableStateOf("")};var input by remember{mutableStateOf("")};var unit by remember{mutableStateOf("")};var quantity by remember{mutableStateOf("")};var amount by remember{mutableStateOf("")};var ref by remember{mutableStateOf("")}
- Text("Achats et intrants reçus");Text("Registre documentaire : aucun mouvement de caisse ni coût de vente automatique.")
+ GrilladInfoCard("Achats et intrants reçus","Registre documentaire : aucun mouvement de caisse ni coût de vente automatique.",Modifier.fillMaxWidth())
  OutlinedTextField(supplier,{supplier=it},label={Text("Fournisseur")});OutlinedTextField(input,{input=it},label={Text("Intrant reçu")});OutlinedTextField(unit,{unit=it},label={Text("Unité d’achat")});OutlinedTextField(quantity,{quantity=it},label={Text("Quantité reçue")});OutlinedTextField(amount,{amount=it},label={Text("Montant achat FCFA")});OutlinedTextField(ref,{ref=it},label={Text("Référence achat")})
  val q=quantity.replace(',','.').toDoubleOrNull();val a=amount.toLongOrNull()
  Button({if(q!=null&&a!=null)onSave("record_purchase",obj("supplier" to supplier,"input_name" to input,"unit" to unit,"quantity" to q,"amount" to a,"receipt_reference" to ref))},enabled=enabled&&supplier.isNotBlank()&&input.isNotBlank()&&unit.isNotBlank()&&q!=null&&q.isFinite()&&q>0&&a!=null&&a in 1..1000000000){Text("Enregistrer la réception")}
