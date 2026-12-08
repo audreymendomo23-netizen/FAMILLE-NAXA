@@ -21,3 +21,13 @@ test("pending submission marker is not automatically cleared or replaced",async(
  assert.throws(()=>markGuestPending(scope,"request-2",s));assert.equal(s.getItem(scope+":pending"),"request-1");
  assert.equal(readGuestDraft(scope,Date.now(),s),null);assert.equal(readGuestPending(scope,s),true);clearGuestPending(scope,s);assert.equal(readGuestPending(scope,s),false);
 });
+
+test("storage quota failure does not remove a previous draft or silently reserve a submission",async()=>{
+ const s=storage(),scope=await guestDraftScope("",true,"restaurant"),now=Date.now();
+ writeGuestDraft(scope,menu,{item:1},{},now,s);
+ const previous=s.getItem(scope);s.setItem=()=>{throw Error("QUOTA_EXCEEDED")};
+ assert.throws(()=>writeGuestDraft(scope,menu,{item:2},{},now,s));
+ assert.equal(s.getItem(scope),previous);
+ assert.throws(()=>markGuestPending(scope,"request-new",s));
+ assert.equal(readGuestPending(scope,s),false);
+});
