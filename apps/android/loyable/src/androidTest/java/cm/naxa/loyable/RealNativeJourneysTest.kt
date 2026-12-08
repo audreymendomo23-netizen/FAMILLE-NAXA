@@ -315,7 +315,20 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.onNodeWithText("Marketplace immobilière").assertDoesNotExist()
   rule.onNodeWithText("FAQ").assertDoesNotExist()
   rule.onNodeWithTag("living-login-tagline").assertExists()
+  rule.onNodeWithText("Accéder à votre espace propriétaire").assertIsDisplayed()
+  rule.onNodeWithTag("living-theme-transition").assertDoesNotExist()
   rule.onNodeWithTag("living-language-menu").assertHasClickAction()
+  if(role=="owner"){
+   val toggle=rule.onNodeWithTag("living-theme-toggle")
+   toggle.assertHasClickAction().assertIsDisplayed()
+   assertEquals("Mode jour",toggle.fetchSemanticsNode().config[SemanticsProperties.StateDescription])
+   toggle.performClick()
+   rule.waitUntil(15000){toggle.fetchSemanticsNode().config[SemanticsProperties.StateDescription]=="Mode nuit"&&rule.onAllNodesWithTag("living-theme-transition").fetchSemanticsNodes().isEmpty()}
+   captureLivingPng("login-night.png")
+   toggle.performClick()
+   rule.waitUntil(15000){toggle.fetchSemanticsNode().config[SemanticsProperties.StateDescription]=="Mode jour"&&rule.onAllNodesWithTag("living-theme-transition").fetchSemanticsNodes().isEmpty()}
+   captureLivingPng("login-day.png")
+  }
   val contact=rule.onNodeWithTag("living-login-contact-naxa").fetchSemanticsNode().config[SemanticsProperties.Text].single()
   assertEquals("Vous n’avez pas encore de compte ? Contactez NAXA",contact.text)
   val link=contact.getLinkAnnotations(0,contact.length).single()
@@ -323,8 +336,11 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   assertEquals(LOYABLE_NAXA_WHATSAPP,(link.item as androidx.compose.ui.text.LinkAnnotation.Url).url)
   if(role=="owner")captureLivingPng("login-owner.png")
   assertEquals("https://wa.me/237681972237",LOYABLE_NAXA_WHATSAPP)
-  fill("living-login-id",id)
-  fill("living-login-password",password);click("Se connecter")
+  rule.onNodeWithTag("living-login-id").assertIsDisplayed().performTextReplacement(id)
+  rule.onNodeWithTag("living-login-password").assertIsDisplayed().performTextReplacement(password)
+  val loginAction=hasText("Se connecter") and hasClickAction() and isEnabled()
+  rule.waitUntil(15000){rule.onAllNodes(loginAction).fetchSemanticsNodes().size==1}
+  rule.onNode(loginAction).assertIsDisplayed().performClick()
   readyTag("living-pin");fill("living-pin","4826")
   if(rule.onAllNodesWithTag("living-pin-confirm").fetchSemanticsNodes().isNotEmpty()){
    fill("living-pin-confirm","4826");click("Enregistrer mon code")

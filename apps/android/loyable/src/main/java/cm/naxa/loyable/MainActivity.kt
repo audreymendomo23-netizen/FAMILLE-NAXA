@@ -27,11 +27,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import kotlinx.coroutines.flow.collect
 import androidx.compose.ui.layout.Layout
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.PathFillType
-import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.draw.clip
@@ -112,10 +108,7 @@ class MainActivity:ComponentActivity(){
  LaunchedEffect(locale){context.getSharedPreferences("loyable_locale",0).edit().putString("locale",locale).apply()}
  fun tr(key:String)=t.getValue(key)
  var dark by remember{mutableStateOf(context.getSharedPreferences("loyable_locale",0).getBoolean("dark",false))}
- val themeReveal=remember{androidx.compose.animation.core.Animatable(1f)}
- var themePrevious by remember{mutableStateOf<Color?>(null)}
- var themeOrigin by remember{mutableStateOf<Offset?>(null)}
- var themeToggleCenter by remember{mutableStateOf<Offset?>(null)}
+ val themeMotion=remember{LivingLampMotion()}
  val themeScope=rememberCoroutineScope()
  LaunchedEffect(dark){context.getSharedPreferences("loyable_locale",0).edit().putBoolean("dark",dark).apply()}
  var identifier by remember{mutableStateOf("")}
@@ -216,16 +209,9 @@ class MainActivity:ComponentActivity(){
   if(roleNav)IconButton(onClick={scope.launch{drawerState.open()}},modifier=Modifier.testTag("living-drawer-open").semantics{contentDescription=when(locale){"en"->"Open navigation menu";"ar"->"افتح القائمة";"ff-CM"->"Uddit dosol";else->"Ouvrir le menu"}}){Icon(painterResource(R.drawable.ly_symbol_menu),contentDescription=null)}
   Image(painterResource(R.drawable.loyable_ui_wordmark),"LOYABLE",modifier=Modifier.weight(1f,fill=false).width(172.dp).height(44.dp),contentScale=ContentScale.Fit)
   Row(verticalAlignment=Alignment.CenterVertically){
-   TextButton(onClick={
-     if(themePrevious==null){
-      if(android.animation.ValueAnimator.areAnimatorsEnabled()){
-       themePrevious=colors.background;themeOrigin=themeToggleCenter
-       themeScope.launch{try{themeReveal.snapTo(0f);dark=!dark;themeReveal.animateTo(1f,tween(durationMillis=480))}finally{themePrevious=null}}
-      }else dark=!dark
-     }
-    },modifier=Modifier.testTag("living-theme-toggle").onGloballyPositioned{themeToggleCenter=it.positionInRoot()+Offset(it.size.width/2f,it.size.height/2f)},enabled=themePrevious==null){Text(if(dark)"☀" else "☾")}
    LoyableLanguageMenu(locale){locale=it;message=""}
    if(roleNav)IconButton(onClick={navigateLiving(0);notificationEpoch++;requestSecondary("notifications")},modifier=Modifier.testTag("living-notifications")){Icon(painterResource(R.drawable.ly_symbol_notifications),when(locale){"en"->"Notifications";"ar"->"الإشعارات";"ff-CM"->"Tintine";else->"Notifications"})}
+   Spacer(Modifier.width(36.dp))
   }
  }
  }
@@ -244,7 +230,7 @@ class MainActivity:ComponentActivity(){
  if(s==null||s.mustChange){
  LoyableLoginFrame(s==null){
  if(s==null)Text(if(recovery)tr("recovery_title") else when(locale){"en"->"Sign in to LOYABLE";"ar"->"تسجيل الدخول إلى LOYABLE";"ff-CM"->"Naatu e LOYABLE";else->"Connexion à LOYABLE"},style=if(compactLogin)MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineMedium,modifier=Modifier.fillMaxWidth(),textAlign=androidx.compose.ui.text.style.TextAlign.Center)
- Text(if(s==null&&!recovery)when(locale){"en"->"Access your landlord or tenant workspace.";"ar"->"ادخل إلى مساحة المؤجر أو المستأجر.";"ff-CM"->"Naatu e nokkuure joom suudu walla jooɗiiɗo.";else->"Accédez à votre espace bailleur ou locataire."} else tr(if(s?.mustChange==true)"change_password_explainer" else "recovery_explainer"),modifier=Modifier.fillMaxWidth(),textAlign=androidx.compose.ui.text.style.TextAlign.Center,style=MaterialTheme.typography.bodyMedium)
+ Text(if(s==null&&!recovery)when(locale){"en"->"Access your property owner workspace";"ar"->"الوصول إلى مساحة المالك";"ff-CM"->"Naatu e nokkuure joom suudu maa";else->"Accéder à votre espace propriétaire"} else tr(if(s?.mustChange==true)"change_password_explainer" else "recovery_explainer"),modifier=Modifier.fillMaxWidth(),textAlign=androidx.compose.ui.text.style.TextAlign.Center,style=MaterialTheme.typography.bodyMedium)
  if(s==null&&restoreRetry){
   var offlineOpen by remember{mutableStateOf(false)}
   TextButton(onClick={offlineOpen=true}){Text(when(locale){"en"->"Offline summary";"ar"->"ملخص دون اتصال";"ff-CM"->"Tonngol";else->"Consulter mon résumé hors connexion"})}
@@ -395,12 +381,16 @@ class MainActivity:ComponentActivity(){
  }
  val assistantOwner=session?.takeIf{it.role=="owner"&&!it.mustChange&&unlocked==localScope(it)&&it.expiresAt>System.currentTimeMillis()}
  if(assistantOwner!=null){val label=when(locale){"en"->"Open property assistant";"ar"->"افتح المساعد العقاري";"ff-CM"->"Uddit ballal cuudi";else->"Ouvrir l’assistant immobilier"};OutlinedButton(onClick={assistantOpen=true},modifier=Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(end=16.dp,bottom=if(roleNav)96.dp else 16.dp).semantics{contentDescription=label},shape=MaterialTheme.shapes.small,colors=ButtonDefaults.outlinedButtonColors(containerColor=colors.surface,contentColor=colors.primary)){Text(when(locale){"en"->"Property assistant";"ar"->"المساعد العقاري";"ff-CM"->"Ballal cuudi";else->"Assistant immobilier"})};if(assistantOpen)Dialog(onDismissRequest={assistantOpen=false},properties=DialogProperties(usePlatformDefaultWidth=false)){Surface(modifier=Modifier.fillMaxWidth(0.94f).fillMaxHeight(0.85f),shape=MaterialTheme.shapes.large){Column(Modifier.fillMaxSize().padding(16.dp)){Text(label,style=MaterialTheme.typography.titleLarge);TextButton(onClick={assistantOpen=false}){Text(when(locale){"en"->"Close";"ar"->"إغلاق";"ff-CM"->"Uddu";else->"Fermer"})};Column(Modifier.weight(1f).verticalScroll(rememberScrollState())){OwnerInsightPanel(api,assistantOwner,locale)}}}}}
- themePrevious?.let{previousColor->
-  Canvas(Modifier.matchParentSize()){
-   val origin=themeOrigin?:Offset(size.width/2f,0f)
-   val radius=kotlin.math.hypot(maxOf(origin.x,size.width-origin.x),maxOf(origin.y,size.height-origin.y))*themeReveal.value
-   val cover=Path().apply{fillType=PathFillType.EvenOdd;addRect(Rect(0f,0f,size.width,size.height));addOval(Rect(origin.x-radius,origin.y-radius,origin.x+radius,origin.y+radius))}
-   drawPath(cover,previousColor.copy(alpha=(1f-themeReveal.value*.35f).coerceIn(0f,1f)))
+ if(themeMotion.busy)Canvas(Modifier.matchParentSize().testTag("living-theme-transition")){
+  drawRect(if(themeMotion.whiteVeil)Color.White else Color.Black,alpha=themeMotion.veil.value.coerceIn(0f,1f))
+ }
+ BoxWithConstraints(Modifier.align(Alignment.TopCenter).widthIn(max=920.dp).fillMaxWidth().fillMaxHeight()){
+  val cord=(maxHeight*.18f).coerceIn(64.dp,156.dp)
+  LivingHangingLamp(dark,locale,themeMotion,cord,Modifier.align(Alignment.TopEnd).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))){
+   if(!themeMotion.busy){
+    if(android.animation.ValueAnimator.areAnimatorsEnabled())themeScope.launch{themeMotion.play(dark){dark=!dark}}
+    else dark=!dark
+   }
   }
  }
  }}}}}}
@@ -484,7 +474,9 @@ internal const val LOYABLE_LOGIN_PHOTO="images/editorial/dec02/photo-15.jpg"
  Column(Modifier.fillMaxWidth().testTag("living-login-hero"),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(4.dp)){
   LoyableEditorialPhoto(locale,LOYABLE_LOGIN_PHOTO,showCaption=false,maxDecodeSize=1400,displayRatio=if(compact)4f else 2.8f)
   Box(Modifier.fillMaxWidth().heightIn(min=if(compact)36.dp else 48.dp),contentAlignment=Alignment.Center){
-   Text(phrases[index],style=if(compact)MaterialTheme.typography.titleSmall else MaterialTheme.typography.titleMedium,color=MaterialTheme.colorScheme.primary,textAlign=androidx.compose.ui.text.style.TextAlign.Center,maxLines=2,modifier=Modifier.testTag("living-login-tagline"))
+   androidx.compose.animation.Crossfade(targetState=index,animationSpec=tween(durationMillis=600,easing=androidx.compose.animation.core.FastOutSlowInEasing),label="login-tagline",modifier=Modifier.fillMaxWidth().testTag("living-login-tagline")){current->
+    Text(phrases[current],style=if(compact)MaterialTheme.typography.titleSmall else MaterialTheme.typography.titleMedium,color=MaterialTheme.colorScheme.primary,textAlign=androidx.compose.ui.text.style.TextAlign.Center,maxLines=2,modifier=Modifier.fillMaxWidth())
+   }
   }
  }
 }
