@@ -15,7 +15,7 @@ const idFormat=/^LY-[A-Z0-9]{4,12}$/;
 const hash=async x=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(x)))).map(b=>b.toString(16).padStart(2,"0")).join("");
 const reply=(status,body)=>Response.json(body,{status,headers:{"Cache-Control":"no-store"}});
 function claim(token,key){try{const p=token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");return JSON.parse(atob(p.padEnd(Math.ceil(p.length/4)*4,"=")))[key]}catch{return null}}
-export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnostic=()=>{},mediaOrigin="",mediaAuthSecret="",recordingBucket="",turnUrls="",turnSecret="",supportCallbackSecret="",servicesCallbackSecret="",geminiApiKey="",geminiEnabled=false,geminiModel="gemini-2.5-flash-lite",marketAiSecret=""}){
+export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnostic=()=>{},mediaOrigin="",mediaAuthSecret="",recordingBucket="",turnUrls="",turnSecret="",supportCallbackSecret="",servicesCallbackSecret="",geminiApiKey="",geminiEnabled=false,geminiModel="gemini-2.5-flash-lite",marketAiSecret="",identityV2=null}){
  if(!url||!anonKey||!serviceKey)throw Error("CONFIG");
  const prioritize=createAiPriority({apiKey:geminiApiKey,enabled:geminiEnabled,model:geminiModel,fetcher});
  const base=url.replace(/\/$/,"");
@@ -512,14 +512,26 @@ export function createLoyableAuth({url,anonKey,serviceKey,fetcher=fetch,diagnost
     if(action==="complete_recovery"){if(!uuid.test(body.request_id??"")||typeof body.identity_check_note!=="string"||body.identity_check_note.trim().length<10||body.identity_check_note.length>500)deny();const attempt=crypto.randomUUID();const uid=await rpc("ly_auth_recovery_begin",{p_actor:a.id,p_request:body.request_id,p_attempt:attempt,p_note:body.identity_check_note.trim()});if(!uuid.test(uid??""))deny();const password="Ly7!"+crypto.randomUUID()+crypto.randomUUID().slice(0,8);try{await call("/auth/v1/admin/users/"+enc(uid),{method:"PUT",body:{password}});if(!await rpc("ly_auth_recovery_finish",{p_actor:a.id,p_request:body.request_id,p_attempt:attempt,p_success:true}))deny();return reply(200,{temporary_password:password,require_password_change:true})}catch{await rpc("ly_auth_recovery_finish",{p_actor:a.id,p_request:body.request_id,p_attempt:attempt,p_success:false}).catch(()=>{});deny()}}
     if(action==="provision_member"){const role=String(body.role_code??""),org=String(body.organization_id??""),name=String(body.display_name??"").trim();if(!uuid.test(org)||!name||name.length>120||!(operator?["owner","manager","concierge","publisher"].includes(role):org===a.org_id&&["manager","concierge","associate"].includes(role)))deny();await one("ly_auth_orgs?active=eq.true&id=eq."+enc(org));if(role==="associate"&&(a.role_code!=="owner"||!await rpc("ly_arch_associate_enabled",{p_org:org})))deny();const sites=Array.isArray(body.site_ids)?body.site_ids:[];if(sites.length>50||new Set(sites).size!==sites.length||sites.some(x=>!uuid.test(x)))deny();for(const site of sites)await one("ly_auth_sites?active=eq.true&org_id=eq."+enc(org)+"&id=eq."+enc(site));const id=crypto.randomUUID(),login="LY-"+id.replaceAll("-","").slice(0,12).toUpperCase(),alias="ly-"+id+"@example.invalid",password="Ly7!"+crypto.randomUUID()+crypto.randomUUID().slice(0,8);const u=await call("/auth/v1/admin/users",{method:"POST",body:{email:alias,password,email_confirm:true}});if(!uuid.test(u.id??""))deny();try{await rest("ly_auth_accounts",{method:"POST",body:{id,auth_user_id:u.id,login_id:login,auth_alias:alias,org_id:org,display_name:name,role_code:role,active:false}});if(sites.length)await rest("ly_auth_scopes",{method:"POST",body:sites.map(site_id=>({account_id:id,org_id:org,site_id}))});await rest("ly_auth_audit",{method:"POST",body:{actor_id:a.id,target_id:id,action:"provision.member"}});if(role==="associate"&&!await rpc("ly_arch_associate_enabled",{p_org:org}))deny();await rest("ly_auth_accounts?id=eq."+enc(id),{method:"PATCH",body:{active:true}});return reply(200,{login_id:login,temporary_password:password,require_password_change:true})}catch{await rest("ly_auth_accounts?id=eq."+enc(id),{method:"PATCH",body:{active:false}}).catch(()=>{});deny()}}
    }
+   if(action==="activation_begin"||action==="activation_complete"){
+    if(!identityV2)return reply(503,{ok:false,error:"ACTIVATION_DENIED"});
+    if(!await rpc("ly_auth_rate_limit",{p_bucket:await hash("loyable:activation:"+action+":"+installation)}))return reply(429,{ok:false,error:"ACTIVATION_DENIED"});
+    if(action==="activation_begin"){
+     if(typeof body.identifier!=="string"||body.identifier.length>49||typeof body.code!=="string"||!/^\d{6}$/.test(body.code))return reply(400,{ok:false,error:"ACTIVATION_DENIED"});
+     return reply(200,await identityV2.begin({identifier:body.identifier,code:body.code},installation));
+    }
+    if(typeof body.ticket!=="string"||!(/^[a-f0-9]{64}$/).test(body.ticket)||!body.fields||Object.keys(body.fields).sort().join(",")!=="confirmation,identifier,password")return reply(400,{ok:false,error:"ACTIVATION_DENIED"});
+    return reply(200,await identityV2.complete(body.ticket,body.fields,installation));
+   }
    if(action==="login"||action==="request_recovery"){
     if(!await rpc("ly_auth_rate_limit",{p_bucket:await hash("loyable:installation:"+action+":"+installation)})||!await rpc("ly_auth_rate_limit",{p_bucket:await hash("loyable:"+action+":"+id.slice(0,80))}))return reply(429,{message:"Réessayez plus tard."});
     if(action==="request_recovery"){
      if(idFormat.test(id)){const rows=await rest("ly_auth_accounts?select=id&active=eq.true&login_id=eq."+enc(id));if(rows.length===1)await rest("ly_auth_recovery",{method:"POST",body:{account_id:rows[0].id,note:String(body.request_note??"").slice(0,500)}})}
      return reply(200,{accepted:true,message:"Demande reçue."});
     }
-    if(!idFormat.test(id)||typeof body.password!=="string"||!body.password||body.password.length>256)deny();
-    const a=await one("ly_auth_accounts?active=eq.true&login_id=eq."+enc(id));await account(a.id);
+    if((identityV2?(!/^LY-[A-Z0-9]+(?:-[A-Z0-9]+)*$/.test(id)||id.length<5||id.length>49):!idFormat.test(id))||typeof body.password!=="string"||!body.password||body.password.length>256)deny();
+    const resolved=identityV2?await identityV2.resolve(id):null;
+    if(identityV2&&!uuid.test(resolved??""))deny();
+    const a=identityV2?await account(resolved):await one("ly_auth_accounts?active=eq.true&login_id=eq."+enc(id));await account(a.id);
     await personalTenant(a);if(body.entry_token!==undefined&&body.entry_token!=="")deny();
     const g=await auth("token?grant_type=password",{email:a.auth_alias,password:body.password});
     if(g.user?.id!==a.auth_user_id)deny();const sid=claim(g.access_token,"session_id");if(!uuid.test(sid))deny();
