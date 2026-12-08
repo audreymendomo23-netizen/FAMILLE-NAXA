@@ -176,6 +176,7 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
             OutlinedButton(onClick={try{context.startActivity(android.content.Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS))}catch(_:android.content.ActivityNotFoundException){message=tr("Ouvrez les paramètres d’accessibilité Android.","Open Android accessibility settings.")}}){Text(tr("Accessibilité de l’appareil","Device accessibility"))}
             OutlinedButton(onClick={navigate("tickets")}){Text(tr("FAQ et historique de mes demandes","FAQ and support history"))}
             OutlinedButton(onClick={navigate("notifications")}){Text(tr("Mes notifications","My notifications"))}
+            ZipplePersonalHistory(api,session,site,en,online)
             if(onLogout!=null)TextButton(onClick=onLogout){Text(tr("Déconnexion","Sign out"))}
         }}
         "hr","tickets","notifications","team","planning","objectives","training","incidents","intelligence"->{key(session.member,site,tab){ZipplePortalWorkspace(api,session,site,en,tab,onLanguage){next->when(next){"station"->navigate("stations");"erp"->if(canManage)navigate("bulk3");"cash"->if(canCash)navigate("cash");"crm","billing"->if(canManage)navigate(next);else->if(portalPages.any{it.id==next&&(!it.manager||canManage)})navigate(next)}}}}
