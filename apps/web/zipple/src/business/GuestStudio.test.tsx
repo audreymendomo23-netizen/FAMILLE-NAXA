@@ -397,7 +397,7 @@ test("supervised cash review requires explicit action, no automatic refund or re
 import {ExperienceHome} from "./ExperienceShell";
 test("polished home presents at most three authorized actions and accessible empty state",()=>{const actions=[{id:"cash",title:"Caisse",desc:"Encaisser"},{id:"orders",title:"Commandes",desc:"Servir"},{id:"attendance",title:"Pointage",desc:"Présence"},{id:"other",title:"Ne pas afficher",desc:"Other"}];const v=renderToStaticMarkup(<ExperienceHome actions={actions} en={false} onNavigate={()=>{}}/>);assert.match(v,/À portée de main/);assert.match(v,/Caisse/);assert.match(v,/Commandes/);assert.doesNotMatch(v,/Ne pas afficher/);assert.match(renderToStaticMarkup(<ExperienceHome actions={[]} en={false} onNavigate={()=>{}}/>),/espaces attribués/)});
 
-test("Cameroon dining: grill-only snack builder and published beverage families",()=>{const items=[{id:"fish",category:"Grillades",post:"snack"},{id:"burger",category:"Sandwichs",post:"snack"},{id:"beer",category:"Boissons",subcategory:"Bières",post:"snack"},{id:"juice",category:"Jus naturels",post:"snack"},{id:"wine",category:"Champagnes",post:"snack"},{id:"whisky",category:"Spiritueux",post:"snack"},{id:"unknown",name:"Whisky surprise",category:"Plats",post:"snack"}];assert.deepEqual(diningUniverses(items,"snack_bar"),["all","grill","bar"]);assert.deepEqual(diningUniverseItems(items,"snack_bar","grill").map(i=>i.id),["fish"]);assert.deepEqual(beverageFamilies(items),["cold","juice","wine","spirits"]);assert.equal(beverageFamily(items[6]),null);assert.equal(isGrillItem(items[1]),false);assert.deepEqual(diningUniverseItems(items,"snack_bar","all"),items);assert.deepEqual(diningUniverses([items[1]],"snack_bar"),["all"]);});
+test("Cameroon dining: grill-only snack builder and published beverage families",()=>{const items=[{id:"fish",category:"Grillades",post:"snack"},{id:"burger",category:"Sandwichs",post:"snack"},{id:"beer",category:"Boissons",subcategory:"Bières",post:"snack"},{id:"juice",category:"Jus naturels",post:"snack"},{id:"wine",category:"Champagnes",post:"snack"},{id:"whisky",category:"Spiritueux",post:"snack"},{id:"unknown",name:"Whisky surprise",category:"Plats",post:"snack"}];assert.deepEqual(diningUniverses(items,"snack_bar"),["all","grill","snack","bar"]);assert.deepEqual(diningUniverseItems(items,"snack_bar","grill").map(i=>i.id),["fish"]);assert.deepEqual(beverageFamilies(items),["cold","juice","wine","spirits"]);assert.equal(beverageFamily(items[6]),null);assert.equal(isGrillItem(items[1]),false);assert.deepEqual(diningUniverseItems(items,"snack_bar","all"),items);assert.deepEqual(diningUniverses([items[1]],"snack_bar"),["all","snack"]);});
 
 import {DiningDisplay,MenuAppearance} from "./DiningDisplay";
 test("grill universe works for restaurants and snack bars only when published",()=>{const items=[{id:"a",category:"Grillades",post:"kitchen"},{id:"b",category:"Plats",post:"kitchen"}];assert.deepEqual(diningUniverses(items,"restaurant"),["all","kitchen","grill"]);assert.deepEqual(diningUniverseItems(items,"restaurant","grill").map(x=>x.id),["a"]);assert.deepEqual(diningUniverses([items[1]],"restaurant"),["all","kitchen"]);assert.deepEqual(diningUniverseItems(items,"restaurant","all"),items);assert.match(renderToStaticMarkup(<MenuAppearance value="classic" onChange={()=>{}} en={false}/>),/Carte classique/);assert.match(renderToStaticMarkup(<DiningDisplay universe="bar" family="wine" en={false}/>),/Cave/);assert.match(renderToStaticMarkup(<DiningDisplay universe="grill" family="" en={false}/>),/Grillades/);});
@@ -495,17 +495,34 @@ test("approved scan manifest rejects unapproved, forged and duplicate records",(
 });
 
 import {CounterBuilder,counterQuantity} from "./CounterBuilder";
-import {isSnackItem} from "./guest-menu-view.mjs";
+import {isSnackItem,isSaladItem} from "./guest-menu-view.mjs";
 test("counter quantities are bounded, respect availability and pending order lock",()=>{
  assert.equal(counterQuantity(0,1,true,false),1);assert.equal(counterQuantity(1,-1,true,false),0);assert.equal(counterQuantity(0,-1,true,false),0);assert.equal(counterQuantity(1000,1,true,false),1000);
  assert.equal(counterQuantity(3,1,false,false),3);assert.equal(counterQuantity(3,-1,false,false),2);
  assert.equal(counterQuantity(2,1,true,true),2);assert.equal(counterQuantity(2,-1,true,true),2);assert.equal(counterQuantity(2,50,true,false),2);
  const html=renderToStaticMarkup(<CounterBuilder universe="grill" items={[{id:"a",name:"Poulet",price_xaf:3500,available:true},{id:"b",name:"Frites",price_xaf:500,available:false}]} cart={{a:1}} priceFor={i=>i.price_xaf} locked={false} en={false} onStep={()=>{}} onConfigure={()=>{}}/>);
- assert.match(html,/Votre sélection de grillades/);assert.match(html,/Augmenter la quantité : Poulet/);assert.match(html,/Épuisé/);assert.match(html,/3500|3.500/);
+ assert.match(html,/Votre sélection de grillades/);assert.match(html,/Augmenter la quantité : Poulet/);assert.match(html,/Épuisé/);assert.match(html.replace(/\s/g,""),/3500/);
 });
 test("snack universe contains only explicit snack posts outside grill and beverages",()=>{
  const snack={id:"s",post:"snack",category:"Sandwichs"},grill={id:"g",post:"snack",category:"Grillades"},drink={id:"b",post:"snack",category:"Boissons"},meal={id:"m",post:"kitchen",category:"Plats"};
  assert.equal(isSnackItem(snack),true);assert.equal(isSnackItem(grill),false);assert.equal(isSnackItem(drink),false);assert.equal(isSnackItem(meal),false);
  const items=[snack,grill,drink,meal];assert.deepEqual(diningUniverses(items,"snack_bar"),["all","grill","snack","bar"]);assert.deepEqual(diningUniverseItems(items,"snack_bar","snack"),[snack]);assert.ok(!diningUniverses(items,"restaurant").includes("snack"));
  const html=renderToStaticMarkup(<GuestStudio itemName="Sandwich" groups={[]} selected={{}} onChange={()=>{}} en={false} disabled={false} snack={true} grill={false} price={1500}/>);assert.match(html,/Votre snack/);assert.match(html,/data-workbench="snack"/);assert.match(html,/data-scene="snack"/);
+});
+
+test("Salad Builder is catalogue-scoped and never invents ingredients or prices",async()=>{
+ const salad={id:"s",post:"kitchen",category:"Salades"},fruit={id:"f",post:"snack",category:"Desserts",subcategory:"Salades de fruits"},drink={id:"b",post:"bar",category:"Boissons",subcategory:"Salades"},unknown={id:"x",post:"kitchen",category:"Plats",name:"Salade mystère"};
+ assert.equal(isSaladItem(salad),true);assert.equal(isSaladItem(fruit),true);assert.equal(isSnackItem(fruit),false);assert.equal(isSaladItem(drink),false);assert.equal(isSaladItem(unknown),false);
+ assert.deepEqual(diningUniverseItems([salad,fruit,drink,unknown],"restaurant","salad"),[salad,fruit]);assert.ok(diningUniverses([fruit],"snack_bar").includes("salad"));assert.ok(!diningUniverses([salad],"unknown").includes("salad"));
+ for(const space of ["restaurant","snack_bar"] as const){
+  const api=createGuestDemo(space),menu=(await api("guest_open",{qr:"demo"})).menu!,item=menu.menu.find(i=>i.id==="demo-9")!,groups=item.groups!;
+  const selected={"salad-base":"salad-lettuce","salad-vegetables":"salad-tomato","salad-protein":"salad-egg","salad-sauce":"salad-dressing"};
+  assert.equal(choicesValid(groups,{}),false);assert.equal(choicesValid(groups,{...selected,"salad-vegetables":"salad-avocado"}),false);assert.equal(choiceDelta(groups,selected),600);
+  const html=renderToStaticMarkup(<GuestStudio itemId={item.id} itemName={item.name} groups={groups} selected={selected} onChange={()=>{}} en={false} disabled={false} snack={false} salad price={item.price_xaf}/>);
+  assert.match(html,/data-studio="salad"/);assert.match(html,/data-scene="salad"/);assert.match(html,/Composition de la salade/);assert.match(html,/Retirer Tomate/);assert.match(html,/Épuisé/);assert.match(html,/Composition prête/);
+  const body={request_id:"salad-"+space,lines:[{item_id:item.id,qty:2,choices:serializeChoices(groups,selected)}]};
+  assert.equal((await api("guest_order_create",body)).data.total_xaf,4800);
+ }
+ for(const name of ["Laitue","Chou","Tomate","Concombre","Carotte","Avocat","Œuf","Maïs","Fromage","Olives","Thon","Vinaigrette"]){const model=illustrativeModel(name);assert.ok(model,name);assert.ok(makeModel(model!).every(m=>m.v.length%15===0&&m.v.every(Number.isFinite)));}
+ assert.equal(illustrativeModel("Salade mystère"),null);assert.deepEqual(sceneSlots(6,"salad")[0],[0,.49,0]);
 });
