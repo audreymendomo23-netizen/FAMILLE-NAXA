@@ -1160,6 +1160,11 @@ test('real PostgreSQL scoped API: login, trial, catalog, sale, consent, revoke, 
   const request={kind:'consign-request',link_id:returnLink,balance_id:sourceBalance,quantity:'4',request_id:randomUUID()};
   const requested=await send(request);assert.equal(requested.status,200);assert.equal(requested.body.result.state,'requested');assert.deepEqual((await send(request)).body.result,requested.body.result);
   const rid=request.request_id,act=(kind,extra={})=>({kind,return_id:rid,request_id:randomUUID(),...extra});
+  const checkReceipt=id=>({kind:'consign-receipt',request_id:id});
+  assert.deepEqual((await send(checkReceipt(rid))).body.result,{request_id:rid,confirmed:true,receipt:requested.body.result});
+  assert.deepEqual((await recv(checkReceipt(rid))).body.result,{request_id:rid,confirmed:false});
+  const unknown=randomUUID();assert.deepEqual((await send(checkReceipt(unknown))).body.result,{request_id:unknown,confirmed:false});
+
   assert.equal((await recv({kind:'consign-list'})).body.result.returns[0].id,rid);
   const buyerChoices=(await send({kind:'consign-list'})).body.result;
   assert.equal(buyerChoices.universe,'retailer');assert.ok(buyerChoices.links.some(x=>x.id===returnLink&&x.family===family));
@@ -1185,6 +1190,9 @@ test('real PostgreSQL scoped API: login, trial, catalog, sale, consent, revoke, 
   await one('update bootik.bk_inventory_balances set unit_cost_fcfa=null where id=$1',[destBalance]);
   const receipt=act('consign-receive',{quantity:'2',damaged_quantity:'1'});assert.equal((await recv(receipt)).body.result.in_transit,2);assert.equal((await recv(receipt)).body.result.in_transit,2);
   const done=await recv(act('consign-receive',{quantity:'2'}));assert.equal(done.body.result.state,'received');assert.equal(done.body.result.financial_effect,false);
+  const recovered=(await send(checkReceipt(ship.request_id))).body.result;
+  assert.equal(recovered.confirmed,true);assert.equal(recovered.receipt.in_transit,4);
+  assert.equal((await recv(checkReceipt(ship.request_id))).body.result.confirmed,false);
   const source=await one('select quantity_on_hand from bootik.bk_inventory_balances where id=$1',[sourceBalance]),dest=await one('select quantity_on_hand,quantity_damaged from bootik.bk_inventory_balances where id=$1',[destBalance]);
   assert.equal(Number(source.quantity_on_hand),6);assert.equal(Number(dest.quantity_on_hand),6);assert.equal(Number(dest.quantity_damaged),1);
   assert.equal(Number((await one("select count(*) from bootik.bk_inventory_movements where source_reference=$1 and idempotency_key like 'consign:%'",[rid])).count),3);
