@@ -406,7 +406,7 @@ import {parseDesign,ink,menuQrLink} from "./VenueDesign";
 test("venue branding validates colors and QR never embeds private access token",()=>{const d=parseDesign({site_name:"Fixture",revision:1,primary_color:"#FFFFFF",accent_color:"#000000",style:"express",logo:null,cover:null});assert.equal(ink(d.primary_color),"#111111");assert.equal(ink("#000000"),"#ffffff");assert.throws(()=>parseDesign({...d,primary_color:"url(x)"}));assert.equal(menuQrLink("guest-secret","https://zipple.pages.dev"),null);assert.equal(menuQrLink("a".repeat(64),"https://zipple.pages.dev"),"https://zipple.pages.dev/#table="+"a".repeat(64));});
 
 import {ImmersivePreview,sceneItems} from "./ImmersivePreview";
-import {sceneSlots,fitScenePhoto,localReferenceTexture} from "./DiningScene";
+import {sceneSlots,fitScenePhoto,localReferenceTexture,sceneRasterSize,SCENE_GPU_GEOMETRY_BUDGET,SCENE_GPU_TEXTURE_EDGE} from "./DiningScene";
 test("immersive stage uses only supplied ids and bounded geometry; missing images remain explicit",()=>{assert.equal(sceneItems(Array.from({length:12},(_,i)=>({id:String(i),name:"Item "+i}))).length,6);assert.equal(sceneItems([{id:"a",name:"A"},{id:"a",name:"duplicate"}]).length,1);assert.equal(sceneSlots(20,"chef").length,6);const html=renderToStaticMarkup(<ImmersivePreview mode="grill" items={[{id:"x",name:"Poisson braisé",available:true}]} en={false}/>);assert.match(html,/Photo non disponible/);assert.match(html,/Explorer en 3D/);assert.doesNotMatch(html,/data:image/)});
 
 import {illustrativeModel,makeModel} from "./DiningModels";
@@ -525,4 +525,12 @@ test("Salad Builder is catalogue-scoped and never invents ingredients or prices"
  }
  for(const name of ["Laitue","Chou","Tomate","Concombre","Carotte","Avocat","Œuf","Maïs","Fromage","Olives","Thon","Vinaigrette"]){const model=illustrativeModel(name);assert.ok(model,name);assert.ok(makeModel(model!).every(m=>m.v.length%15===0&&m.v.every(Number.isFinite)));}
  assert.equal(illustrativeModel("Salade mystère"),null);assert.deepEqual(sceneSlots(6,"salad")[0],[0,.49,0]);
+});
+
+test("immersive raster and geometry budgets are finite and bounded across displays",()=>{
+ assert.deepEqual(sceneRasterSize(0),[480,317]);assert.deepEqual(sceneRasterSize(NaN),[480,317]);assert.deepEqual(sceneRasterSize(100),[240,158]);assert.deepEqual(sceneRasterSize(412),[412,272]);assert.deepEqual(sceneRasterSize(4000),[720,475]);
+ assert.equal(SCENE_GPU_GEOMETRY_BUDGET,16*1024*1024);assert.equal(SCENE_GPU_TEXTURE_EDGE,768);
+ const source=readRegressionSource("apps/web/zipple/src/business/DiningScene.ts","utf8");
+ assert.match(source,/gl\.STATIC_DRAW/);assert.match(source,/cachedBytes\+data.byteLength<=SCENE_GPU_GEOMETRY_BUDGET/);assert.match(source,/for\(const m of stage\)draw/);assert.match(source,/scanLight/);assert.match(source,/resizeObserver\?\.disconnect/);
+ const preview=readRegressionSource("apps/web/zipple/src/business/ImmersivePreview.tsx","utf8");assert.match(preview,/zipple:immersive-owner/);assert.match(preview,/renderer.current\?\.dispose/);
 });
