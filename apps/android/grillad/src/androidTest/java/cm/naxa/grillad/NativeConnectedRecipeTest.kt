@@ -38,6 +38,26 @@ class NativeConnectedRecipeTest {
   ui.waitUntil(60000){ui.onAllNodesWithText("Créer votre code local").fetchSemanticsNodes().isNotEmpty()}
   stage("PIN_ENROLL");ui.onNodeWithTag("grillad.pin.input").performTextReplacement("1357");ui.onNodeWithTag("grillad.pin.confirm").performTextReplacement("1357");pinSubmit()
   ui.waitUntil(60000){ui.onAllNodesWithText("Nouvelle vente").fetchSemanticsNodes().isNotEmpty()}
+  stage("NAVIGATION_BEGIN")
+  ui.onNodeWithTag("grillad.navigation.tab.Vente").assertIsEnabled().performClick()
+  ui.onNodeWithTag("grillad.navigation.destination.Ventes").assertExists()
+  ui.onNodeWithTag("grillad.navigation.context").performClick()
+  ui.onNodeWithText("Retour",substring=false).performClick()
+  ui.onNodeWithTag("grillad.navigation.destination.Accueil").assertExists()
+  ui.onNodeWithTag("grillad.navigation.tab.Préparations").performClick()
+  ui.onNodeWithTag("grillad.navigation.destination.Préparations").assertExists()
+  ui.activityRule.scenario.onActivity{it.onBackPressedDispatcher.onBackPressed()}
+  ui.onNodeWithTag("grillad.navigation.destination.Accueil").assertExists()
+  ui.onNodeWithTag("grillad.navigation.menu").performClick()
+  ui.onNodeWithTag("grillad.navigation.drawer.Profil").assertExists()
+  ui.onNodeWithTag("grillad.navigation.drawer.Paramètres").assertExists()
+  ui.onNodeWithTag("grillad.navigation.drawer.Abonnement").assertDoesNotExist()
+  ui.onNodeWithTag("grillad.navigation.drawer.Paramètres").performClick()
+  ui.onNodeWithTag("grillad.navigation.destination.Paramètres").assertExists()
+  ui.onNodeWithText("Sauvegarde",substring=false).assertDoesNotExist()
+  ui.onNodeWithTag("grillad.navigation.tab.Accueil").performClick()
+  ui.onNodeWithTag("grillad.navigation.destination.Accueil").assertExists()
+  stage("NAVIGATION_PASS")
   readyText("Verrouiller");stage("LOCK");ui.onNodeWithText("Verrouiller",substring=false).assertIsEnabled().performClick()
   ui.waitUntil(10000){ui.onAllNodesWithText("Déverrouiller GRILLAD").fetchSemanticsNodes().isNotEmpty()}
   stage("PIN_UNLOCK");ui.onNodeWithTag("grillad.pin.input").performTextReplacement("1357");pinSubmit();stage("PIN_GATE_EXITED")
