@@ -8,7 +8,8 @@ async function fixture(page:Page,role='owner',withRequest=false,billingOnly=fals
   const req=route.request(),headers={'Access-Control-Allow-Origin':'http://127.0.0.1:4181','Access-Control-Allow-Headers':'authorization,apikey,content-type','Access-Control-Allow-Methods':'POST,OPTIONS'};
   if(req.method()==='OPTIONS'){await route.fulfill({status:204,headers});return}
   const b=req.postDataJSON();let result:any;
-  if(b.action==='login')result={user_id:user,access:'fixture-access',refresh:'fixture-refresh',sites,renewal_only:billingOnly};
+  if(b.action==='identity_v2_capability'){expect(b).toEqual({action:'identity_v2_capability'});expect(req.headers().authorization).toBeUndefined();result={enabled:false};}
+  else if(b.action==='login')result={user_id:user,access:'fixture-access',refresh:'fixture-refresh',sites,renewal_only:billingOnly};
   else if(b.action==='refresh'){expect(b.refresh).toBe('fixture-refresh');if(renewed)billingOnly=false;result={user_id:user,access:'fixture-access',refresh:'fixture-refresh',sites,renewal_only:billingOnly};}
   else if(b.action==='workspace'){expect(req.headers().authorization).toBe('Bearer fixture-access');result=sites.filter(x=>directory.find(y=>y.site===x.site)?.enabled);}
   else{
