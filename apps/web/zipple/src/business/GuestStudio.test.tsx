@@ -220,3 +220,16 @@ test("staff admission candidate waits for explicit activation, preserves histori
  assert.match(native,/collaborationCandidate:Boolean=false/);
  assert.match(native,/collaborationCandidate&&canTable&&active!=null&&x.optString\("kind"\)=="table"/);
 });
+
+import {CollaborativeCash,validGroupQuote} from "./CollaborativeCash";
+test("cash candidate requires server quote, exact order identity and preserves historical controls",()=>{
+ const id="10000000-0000-0000-0000-000000000001";
+ const q={mode:"M1",group_ready:true,can_collect:true,review_required:false,group_due_xaf:15000,group_order_ids:[id],bill:{orders:[]}};
+ assert.equal(validGroupQuote(q),true);
+ for(const bad of [{...q,mode:"M2"},{...q,group_due_xaf:0},{...q,review_required:true},{...q,group_order_ids:[id,id]},{...q,group_order_ids:[]}])assert.equal(validGroupQuote(bad),false);
+ const html=renderToStaticMarkup(<CollaborativeCash tables={[]} cash={id} call={async()=>{throw Error("no network in render")}} en={false} disabled={false} onRefresh={async()=>{}}/>);
+ assert.match(html,/Additions collaboratives/);assert.doesNotMatch(html,/Règlement commun confirmé/);
+ const source=readRegressionSource("apps/web/zipple/src/business/Workspace.tsx","utf8");
+ assert.match(source,/collaborationCandidate&&canCash&&<CollaborativeCash/);
+ assert.match(source,/<SplitBillWorkspace/);assert.match(source,/<CashDeskWorkspace/);assert.match(source,/call\("cash_record"/);
+});
