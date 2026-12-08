@@ -2,7 +2,7 @@ name: CONTROL — readable login alias contract
 on:
   push:
     branches: [work/naxa-control-20261203, work/my-naxa-loyable-identity-v2-20261208]
-    paths: ['docs/naxa-control/integration/client-access-reset/client-login-alias-*.sql','docs/naxa-control/integration/client-access-reset/activation-v2-grillad-*.sql','docs/naxa-control/integration/client-access-reset/grillad-v2-*.mjs','docs/naxa-control/integration/client-access-reset/product-v2-*.mjs','docs/naxa-control/integration/client-access-reset/activation-v2-ns-*.sql','docs/naxa-control/integration/client-access-reset/ns-v2-*.mjs','docs/naxa-control/integration/client-access-reset/pending-grillad.sql','.github/workflows/control-login-alias.yml']
+    paths: ['docs/naxa-control/integration/client-access-reset/client-login-alias-*.sql','docs/naxa-control/integration/client-access-reset/activation-v2-grillad-*.sql','docs/naxa-control/integration/client-access-reset/grillad-v2-*.mjs','docs/naxa-control/integration/client-access-reset/product-v2-*.mjs','docs/naxa-control/integration/client-access-reset/activation-v2-ns-*.sql','docs/naxa-control/integration/client-access-reset/ns-v2-*.mjs','docs/naxa-control/integration/client-access-reset/pending-grillad.sql','supabase/functions/naxa-control-client-provision/**','.github/workflows/control-login-alias.yml']
 permissions:
   contents: read
 jobs:
@@ -34,6 +34,10 @@ jobs:
         run: psql -X -v ON_ERROR_STOP=1 -f docs/naxa-control/integration/client-access-reset/activation-v2-grillad-source.sql
       - name: Qualify persistent source throttling under concurrent requests
         run: node --test docs/naxa-control/integration/client-access-reset/grillad-v2-source-limiter.test.mjs
+      - name: Qualify least privilege issuance and actual runtime adapter
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f docs/naxa-control/integration/client-access-reset/activation-v2-grillad-issuer-acl.sql -f docs/naxa-control/integration/client-access-reset/activation-v2-grillad-issuer-acl-test.sql
+          node --test supabase/functions/naxa-control-client-provision/identity-v2-runtime.test.mjs
       - name: Qualify real PostgreSQL lifecycle and source budget
         run: node --test docs/naxa-control/integration/client-access-reset/grillad-v2-postgres-issuance.test.mjs
       - name: Qualify shared product issuance adapter contracts
