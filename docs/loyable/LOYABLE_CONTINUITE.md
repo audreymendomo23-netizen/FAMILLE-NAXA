@@ -3735,3 +3735,6 @@ Android Stable : bb162593 cible le champ d'ajout, expose le témoin snapshot et 
 
 ### 08/12/2026 — Identity V2 : requalification Android Stable
 Relevé GitHub 48015470451 : job android 147303371848 SUCCESS ; native-real-auth 147303372214 en cours. L'ancien échec de dépendances HTTP 429 n'est pas reproduit dans ce build. Le dernier résultat natif terminal demeure 9/10 ; ne pas annoncer 10/10 ni publier d'APK commercial avant preuve terminale. Aucun changement de design, de fonctionnalité métier ou de production dans ce relevé Identity V2.
+
+### 08/12/2026 — Contre-audit terminal Identity V2 Android Stable
+48015470451 : android SUCCESS, native-real-auth FAILURE (147303372214). Logs : configuration Gradle bloquée à deux reprises par HTTP 429 Maven Central avant instrumentation ; aucun PNG/MP4 de preuve, upload artifact FAILURE conséquent. Pas de nouveau résultat fonctionnel ; dernier résultat 9/10, correctif f68b740e non requalifié. Reprendre cache Gradle et retry borné, conserver 10 parcours et assertions, aucune certification APK ni publication. Aucun changement applicatif dans ce contre-audit.
