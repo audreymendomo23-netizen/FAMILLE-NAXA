@@ -18,6 +18,8 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -55,7 +57,27 @@ private fun profileImage(value:String?):Bitmap?{
  require(bounds.outWidth in 1..384&&bounds.outHeight in 1..384)
  return requireNotNull(BitmapFactory.decodeByteArray(b,0,b.size))
 }
-@Composable internal fun LivingProfilePhoto(api:LoyableAuth,s:NativeSession,locale:String){
+internal class LivingProfileState {
+ var photo by mutableStateOf<String?>(null)
+ var busy by mutableStateOf(false)
+ var failed by mutableStateOf(false)
+}
+internal suspend fun readOwnProfile(api:LoyableAuth,s:NativeSession):String?=withContext(Dispatchers.IO){
+ val result=api.ownProfile(s,"get");require(result.has("photo"))
+ val value=if(result.isNull("photo"))null else result.getString("photo")
+ profileImage(value)?.recycle()
+ value
+}
+@Composable internal fun LivingProfileAvatar(state:LivingProfileState,locale:String,onOpen:()->Unit){
+ val photo=state.photo
+ val image=remember(photo){runCatching{profileImage(photo)}.getOrNull()}
+ val title=when(locale){"en"->"My profile";"ar"->"ملفي الشخصي";"ff-CM"->"Heftinirde am";else->"Mon profil"}
+ IconButton(onClick=onOpen,modifier=Modifier.size(44.dp).testTag("living-profile-avatar").semantics{contentDescription=title}){
+  if(image!=null)Image(image.asImageBitmap(),title,Modifier.size(36.dp).clip(CircleShape),contentScale=ContentScale.Crop)
+  else Surface(Modifier.size(36.dp),shape=CircleShape,color=MaterialTheme.colorScheme.secondaryContainer){Box(contentAlignment=androidx.compose.ui.Alignment.Center){Text("●",color=MaterialTheme.colorScheme.onSecondaryContainer)}}
+ }
+}
+@Composable internal fun LivingProfilePhoto(api:LoyableAuth,s:NativeSession,locale:String,state:LivingProfileState){
  val context=LocalContext.current;val scope=rememberCoroutineScope()
  val w=when(locale){
   "en"->listOf("Profile photo","Choose a photo","Remove photo","Confirm photo","Cancel","Photo unavailable. Try again.","Saved","Refresh")
@@ -63,25 +85,25 @@ private fun profileImage(value:String?):Bitmap?{
   "ff-CM"->listOf("Natal heftinirde","Suɓo natal","Momtu natal","Teeŋtin natal","Haaytu","Natal heɓotaako. Fuɗɗito.","Danndii","Hesɗitin")
   else->listOf("Photo de profil","Choisir une photo","Supprimer la photo","Confirmer la photo","Annuler","Photo indisponible. Réessayez.","Photo enregistrée","Actualiser")
  }
- var photo by remember{mutableStateOf<String?>(null)};var draft by remember{mutableStateOf<String?>(null)}
- var busy by remember{mutableStateOf(false)};var message by remember{mutableStateOf("")}
- fun submit(action:String,value:String?=null){if(busy)return;busy=true;message="";scope.launch{
+ var draft by remember{mutableStateOf<String?>(null)}
+ var message by remember{mutableStateOf("")}
+ val photo=state.photo
+ val busy=state.busy
+ fun submit(action:String,value:String?=null){if(state.busy)return;state.busy=true;state.failed=false;message="";scope.launch{
   try{val next=withContext(Dispatchers.IO){val result=api.ownProfile(s,action,value);require(result.has("photo"));val candidate=if(result.isNull("photo"))null else result.getString("photo");profileImage(candidate)?.recycle();candidate}
-   photo=next;if(action!="get"){draft=null;message=w[6]}
-  }catch(e:CancellationException){throw e}catch(_:Exception){message=w[5]}finally{busy=false}
+   state.photo=next;if(action!="get"){draft=null;message=w[6]}
+  }catch(e:CancellationException){throw e}catch(_:Exception){state.failed=true;message=w[5]}finally{state.busy=false}
  }}
- LaunchedEffect(s.access){submit("get")}
  val picker=rememberLauncherForActivityResult(ActivityResultContracts.GetContent()){uri->
-  if(uri!=null&&!busy){busy=true;message="";scope.launch{try{draft=withContext(Dispatchers.IO){normalizeProfile(context,uri)}}catch(e:CancellationException){throw e}catch(_:Exception){message=w[5]}finally{busy=false}}}
+  if(uri!=null&&!state.busy){state.busy=true;message="";scope.launch{try{draft=withContext(Dispatchers.IO){normalizeProfile(context,uri)}}catch(e:CancellationException){throw e}catch(_:Exception){message=w[5]}finally{state.busy=false}}}
  }
  LivingSectionTitle(w[0],compact=true)
  val image=remember(draft,photo){runCatching{profileImage(draft?:photo)}.getOrNull()}
- DisposableEffect(image){onDispose{image?.recycle()}}
- if(image!=null)Image(image.asImageBitmap(),w[0],Modifier.size(112.dp).clip(CircleShape).testTag("living-profile-photo"),contentScale=ContentScale.Crop)
+  if(image!=null)Image(image.asImageBitmap(),w[0],Modifier.size(112.dp).clip(CircleShape).testTag("living-profile-photo"),contentScale=ContentScale.Crop)
  else Surface(Modifier.size(112.dp),shape=CircleShape,color=MaterialTheme.colorScheme.secondaryContainer){Box(contentAlignment=androidx.compose.ui.Alignment.Center){Text(w[0],modifier=Modifier.padding(10.dp),style=MaterialTheme.typography.labelSmall)}}
  if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
  if(draft!=null){Button(enabled=!busy,onClick={submit("put",draft)},modifier=Modifier.fillMaxWidth()){Text(w[3])};TextButton(enabled=!busy,onClick={draft=null}){Text(w[4])}}
  else{Button(enabled=!busy,onClick={picker.launch("image/*")},modifier=Modifier.fillMaxWidth().testTag("living-profile-choose")){Text(w[1])};if(photo!=null)OutlinedButton(enabled=!busy,onClick={submit("delete")},modifier=Modifier.fillMaxWidth()){Text(w[2])}}
  TextButton(enabled=!busy,onClick={submit("get")}){Text(w[7])}
- if(message.isNotBlank())Text(message,color=if(message==w[5])MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface)
+ if(message.isNotBlank()||state.failed)Text(if(message.isNotBlank())message else w[5],color=if(state.failed||message==w[5])MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface)
 }

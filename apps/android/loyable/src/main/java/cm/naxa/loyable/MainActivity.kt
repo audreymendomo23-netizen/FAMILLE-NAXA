@@ -211,6 +211,16 @@ class MainActivity:ComponentActivity(){
    else{val out=withContext(Dispatchers.IO){api.login(identifier,password,rememberMe)};persist(out)}
   }catch(e:CancellationException){throw e}catch(e:Exception){message=authErrorText(e,session==null&&!recovery)}finally{password="";next="";confirm="";busy=false}
  }}
+ val ownProfile=remember(session?.let{localScope(it)},roleNav,lockGeneration){LivingProfileState()}
+ LaunchedEffect(roleNav,session?.access,lockGeneration){
+  val current=session
+  if(roleNav&&current!=null){
+   ownProfile.busy=true
+   try{ownProfile.photo=readOwnProfile(api,current);ownProfile.failed=false}
+   catch(e:CancellationException){throw e}catch(_:Exception){ownProfile.failed=true}
+   finally{ownProfile.busy=false}
+  }
+ }
  val entryScroll=key(roleNav,selectedNav,lockGeneration){rememberScrollState()}
  val focusManager=LocalFocusManager.current
  fun navigateLiving(target:Int){secondaryRequest=null;if(target!=selectedNav){focusManager.clearFocus(force=true);previousNav=if(target==4)selectedNav.coerceIn(0,3) else 0;selectedNav=target}}
@@ -262,6 +272,7 @@ class MainActivity:ComponentActivity(){
   Row(verticalAlignment=Alignment.CenterVertically){
    LoyableLanguageMenu(locale){locale=it;message=""}
    if(roleNav)IconButton(onClick={navigateLiving(0);notificationEpoch++;requestSecondary("notifications")},modifier=Modifier.testTag("living-notifications")){Icon(painterResource(R.drawable.ly_symbol_notifications),when(locale){"en"->"Notifications";"ar"->"الإشعارات";"ff-CM"->"Tintine";else->"Notifications"})}
+   if(roleNav)LivingProfileAvatar(ownProfile,locale){navigateLiving(4)}
    Spacer(Modifier.width(36.dp))
   }
  }
@@ -394,7 +405,7 @@ class MainActivity:ComponentActivity(){
   key("living-profile:"+localScope(s),lockGeneration){
    Column(Modifier.fillMaxWidth().livingRouteSemantics(4,selectedNav),verticalArrangement=Arrangement.spacedBy(12.dp)){
     LivingSectionTitle(labels[4],modifier=Modifier.testTag("living-route-heading-4"))
-    if(selectedNav==4)key(localScope(s),lockGeneration){LoyableModule{LivingProfilePhoto(api,s,locale)}}
+    if(selectedNav==4)key(localScope(s),lockGeneration){LoyableModule{LivingProfilePhoto(api,s,locale,ownProfile)}}
     if(!owner)LivingOfferCard(labels[4],when(locale){"en"->"Your preferences and account assistance.";"ar"->"تفضيلات الحساب والمساعدة.";"ff-CM"->"Cuɓe e ballal konte maa.";else->"Vos préférences et l’assistance de votre compte."},Modifier.fillMaxWidth().testTag("tenant-account-card"),emphasized=true)
     if(owner){
      LivingFocusedModule("subscription",secondaryRequest.takeIf{selectedNav==4}){BillingPanel(api,s,legacyLocale,referralFocus)}
