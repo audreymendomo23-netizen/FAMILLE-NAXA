@@ -88,7 +88,7 @@ internal fun grilladItemColumns(width:Float,fontScale:Float):Int=when{
  val interaction=remember{MutableInteractionSource()}
  Surface(modifier.grilladScrollReveal().grilladPressMotion(interaction).selectable(selected=selected,enabled=enabled,role=Role.RadioButton,interactionSource=interaction,indication=androidx.compose.foundation.LocalIndication.current,onClick=onSelect).testTag("grillad.commerce.item."+item.optString("id")),shape=MaterialTheme.shapes.large,color=if(selected)c.primaryContainer else c.surface,border=BorderStroke(1.dp,if(selected)c.primary else c.outlineVariant)){
   Row(Modifier.fillMaxWidth().heightIn(min=72.dp).padding(12.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(10.dp)){
-   Surface(shape=MaterialTheme.shapes.medium,color=if(selected)c.surface else c.surfaceContainerHigh){Box(Modifier.size(44.dp),contentAlignment=Alignment.Center){GrilladBetaTabIcon("Préparations")}}
+   GrilladMenuPhoto(item.optString("name"),tr)
    Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(4.dp)){
     Text(item.optString("name"),style=MaterialTheme.typography.titleMedium,color=if(selected)c.onPrimaryContainer else c.onSurface)
     Text(tr(item.optString("family")),style=MaterialTheme.typography.bodySmall,color=if(selected)c.onPrimaryContainer else c.onSurfaceVariant)
