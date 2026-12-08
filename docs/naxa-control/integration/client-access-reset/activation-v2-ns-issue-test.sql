@@ -40,6 +40,19 @@ begin
  if naxa_control_private.ns_v2_issue_bound(actor,sess,req,u,org,native,acc,v,repeat('b',64)) then raise exception 'reissue';end if;
  if naxa_control_private.ns_v2_prepare(actor,sess,req,u,org,native,'MENDOMO') is not null then raise exception 'post-issue preparation replay';end if;
  if public.naxa_control_resolve_client_login_alias('naxa_services',v) is not null then raise exception 'premature publication';end if;
+ if i=1 then
+  if naxa_control_private.ns_v2_exchange(v,repeat('b',64),repeat('c',64)) then raise exception 'wrong code';end if;
+  if not naxa_control_private.ns_v2_exchange(v,repeat('a',64),repeat('c',64)) then raise exception 'exchange';end if;
+  if not exists(select 1 from naxa_control_private.ns_v2_pending_issue where request_id=req and state='setup' and code_digest is null and ticket_digest=repeat('c',64) and ticket_until>now() and failures=1) then raise exception 'ticket scope';end if;
+  if naxa_control_private.ns_v2_exchange(v,repeat('a',64),repeat('d',64)) then raise exception 'code replay';end if;
+  if naxa_control_private.ns_v2_prepare(actor,sess,req,u,org,native,'MENDOMO') is not null then raise exception 'consumed code reissue';end if;
+ else
+  for j in 1..5 loop
+   if naxa_control_private.ns_v2_exchange(v,repeat('b',64),repeat('d',64)) then raise exception 'wrong code';end if;
+  end loop;
+  if naxa_control_private.ns_v2_exchange(v,repeat('a',64),repeat('d',64)) then raise exception 'attempt limit';end if;
+  if not exists(select 1 from naxa_control_private.ns_v2_pending_issue where request_id=req and failures=5 and state='issued') then raise exception 'attempt counter';end if;
+ end if;
  if not (select password_change_required from public.ns_accounts where id=acc) then raise exception 'native gate cleared';end if;
  end loop;
  if has_function_privilege('service_role','naxa_control_private.ns_v2_prepare(uuid,uuid,uuid,uuid,uuid,text,text)','execute') then raise exception 'ACL';end if;
