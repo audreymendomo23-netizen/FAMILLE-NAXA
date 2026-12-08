@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {randomUUID,randomBytes,createHmac,webcrypto} from 'node:crypto';
 import {createProductV2IssueAdapter} from './product-v2-issue-adapter.mjs';
-import {createNsV2IssueTransport} from './ns-v2-issue-transport.mjs';
+import {createNsV2IssueTransport,createNsV2BeginAdapter} from './ns-v2-issue-transport.mjs';
 function sql(query,vars={}){
  assert.equal(process.env.PGHOST,'localhost');assert.equal(process.env.PGDATABASE,'alias_contract');
  const args=['-X','-qAt','-v','ON_ERROR_STOP=1'];
@@ -11,7 +11,7 @@ function sql(query,vars={}){
  return execFileSync('psql',args.concat(['-f','-']),{input:query,encoding:'utf8',stdio:['pipe','pipe','pipe']}).trim();
 }
 function callPrivate(name,params){
- const arity={ns_v2_prepare:7,ns_v2_issue_bound:9};
+ const arity={ns_v2_prepare:7,ns_v2_issue_bound:9,ns_v2_exchange:3};
  assert.equal(params.length,arity[name]);
  const vars=Object.fromEntries(params.map((v,i)=>['p'+i,v]));
  const input=params.map((_,i)=>":'p"+i+"'").join(',');
@@ -43,5 +43,14 @@ test('NS issuance adapter with actual isolated PostgreSQL and independent HMAC',
  assert.equal(sql("select code_digest from naxa_control_private.ns_v2_pending_issue where request_id=:'req' and account_id=:'acc' and org_id=:'org' and expires_at>now();",vars),digest);
  assert.equal((await adapter.issue(staff,request)).ok,false);
  assert.equal(sql("select public.naxa_control_resolve_client_login_alias('naxa_services','NS-MENDOMO');"),'');
+ const context=Object.freeze({});
+ const begin=createNsV2BeginAdapter({callPrivate,allowAttempt:async c=>c===context,key,crypto:webcrypto});
+ assert.equal((await begin.begin({identifier:result.identifier,code:result.code,rateContext:{}})).ok,false);
+ const setup=await begin.begin({identifier:result.identifier,code:result.code,rateContext:context});
+ assert.equal(setup.ok,true);assert.equal(setup.expiresIn,300);assert.match(setup.ticket,/^[a-f0-9]{64}$/);
+ const ticketDigest=createHmac('sha256',key).update(JSON.stringify(['activation-ticket-v2','naxa-services',setup.ticket])).digest('hex');
+ assert.equal(sql("select ticket_digest from naxa_control_private.ns_v2_pending_issue where request_id=:'req' and state='setup' and code_digest is null and ticket_until>now();",vars),ticketDigest);
+ assert.equal((await begin.begin({identifier:result.identifier,code:result.code,rateContext:context})).ok,false);
+ assert.equal((await adapter.issue(staff,request)).ok,false);
  assert.equal(sql("select password_change_required from public.ns_accounts where id=:'acc';",vars),'t');
 });
