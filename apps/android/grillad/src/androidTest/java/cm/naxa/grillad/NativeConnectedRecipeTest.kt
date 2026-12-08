@@ -70,6 +70,21 @@ class NativeConnectedRecipeTest {
   ui.onNodeWithText("Se connecter",substring=false).performScrollTo().assertIsDisplayed()
   captureAuth("grillad-auth-portrait.png")
   stage("AUTH_ROTATION_PASS")
+  // B4 P2: actual emulator font setting, not a mocked density.
+  fun shell(command:String):String=android.os.ParcelFileDescriptor.AutoCloseInputStream(InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand(command)).bufferedReader().use{it.readText().trim()}
+  val originalFont=shell("settings get system font_scale")
+  fun setFont(value:String){shell("settings put system font_scale "+value)}
+  fun restoreFont(){if(originalFont=="null"||originalFont.isBlank())shell("settings delete system font_scale")else setFont(originalFont)}
+  fun waitFont(expected:Float){ui.waitUntil(20000){var matched=false;ui.activityRule.scenario.onActivity{matched=kotlin.math.abs(it.resources.configuration.fontScale-expected)<.05f};matched}}
+  try{
+   setFont("1.5");waitFont(1.5f)
+   ui.onNodeWithText("Accès professionnel GRILLAD",substring=false).assertExists()
+   ui.onNodeWithText("Se connecter",substring=false).performScrollTo().assertIsDisplayed()
+   assertTrue(ui.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().size>=2)
+   captureAuth("grillad-auth-large-font.png")
+  }finally{restoreFont()}
+  waitFont(originalFont.toFloatOrNull()?:1f)
+  stage("AUTH_LARGE_FONT_PASS")
   val seller=accounts.getJSONObject("seller")
   ui.onAllNodes(hasSetTextAction())[0].performTextInput(seller.getString("phone"))
   ui.onAllNodes(hasSetTextAction())[1].performTextInput(seller.getString("password"))
@@ -108,6 +123,64 @@ class NativeConnectedRecipeTest {
   ui.waitUntil(60000){ui.onAllNodesWithText("Nouvelle vente").fetchSemanticsNodes().isNotEmpty()}
   readyText("Déconnexion");stage("UNLOCK_WORKSPACE_READY");ui.onNodeWithText("Déconnexion",substring=false).assertIsEnabled().performClick()
   ui.waitUntil(30000){ui.onAllNodesWithText("Accès professionnel GRILLAD").fetchSemanticsNodes().isNotEmpty()}
+  // B4 P2: manager at wide landscape and owner at large font, real isolated auth and PIN.
+  fun clickReachable(node:SemanticsNodeInteraction){if(!node.isDisplayed())node.performScrollTo();node.assertIsDisplayed().assertIsEnabled().performClick()}
+  fun loginRole(role:String){
+   val account=accounts.getJSONObject(role)
+   val fields=ui.onAllNodes(hasSetTextAction())
+   fields[0].performScrollTo().performTextReplacement(account.getString("phone"))
+   fields[1].performScrollTo().performTextReplacement(account.getString("password"))
+   ui.onNodeWithText("Se connecter",substring=false).performScrollTo().performClick()
+   ui.waitUntil(60000){ui.onAllNodesWithTag("grillad.pin.input").fetchSemanticsNodes().isNotEmpty()}
+   ui.onNodeWithTag("grillad.pin.input").performTextReplacement("1357")
+   if(ui.onAllNodesWithTag("grillad.pin.confirm").fetchSemanticsNodes().isNotEmpty())ui.onNodeWithTag("grillad.pin.confirm").performTextReplacement("1357")
+   pinSubmit();readyText("Nouvelle vente")
+  }
+  fun destination(name:String){
+   val node=ui.onNodeWithTag("grillad.navigation.destination."+name)
+   node.assertExists()
+   ui.waitUntil(30000){ui.onAllNodesWithTag("grillad.workspace.content").fetchSemanticsNodes().isNotEmpty()}
+   val bounds=ui.onNodeWithTag("grillad.workspace.content").fetchSemanticsNode().boundsInRoot
+   assertTrue("Content area must remain usable: "+name,bounds.height>0f&&bounds.width>0f)
+  }
+  fun signOut(){readyText("Déconnexion");clickReachable(ui.onNodeWithText("Déconnexion",substring=false));ui.waitUntil(30000){ui.onAllNodesWithText("Accès professionnel GRILLAD").fetchSemanticsNodes().isNotEmpty()}}
+  try{
+   ui.activityRule.scenario.onActivity{it.requestedOrientation=android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE}
+   ui.waitUntil(20000){context.resources.configuration.orientation==android.content.res.Configuration.ORIENTATION_LANDSCAPE}
+   loginRole("manager")
+   ui.onNodeWithTag("grillad.navigation.rail").assertExists()
+   ui.onNodeWithTag("grillad.navigation.bottom").assertDoesNotExist()
+   destination("Accueil")
+   clickReachable(ui.onNodeWithTag("grillad.navigation.tab.Vente"));destination("Ventes")
+   clickReachable(ui.onNodeWithTag("grillad.navigation.sub.Catalogue"));destination("Catalogue")
+   clickReachable(ui.onNodeWithTag("grillad.navigation.tab.Préparations"));destination("Préparations")
+   clickReachable(ui.onNodeWithTag("grillad.navigation.tab.Activité"));destination("Caisse")
+   for(name in listOf("Dépenses","Achats","Rapports","Prévisions","Point journalier")){
+    clickReachable(ui.onNodeWithTag("grillad.navigation.sub."+name));destination(name)
+   }
+   clickReachable(ui.onNodeWithTag("grillad.navigation.menu"))
+   clickReachable(ui.onNodeWithTag("grillad.navigation.drawer.Paramètres"));destination("Paramètres")
+   ui.onNodeWithText("Sauvegarde",substring=false).assertDoesNotExist()
+   signOut()
+   ui.activityRule.scenario.onActivity{it.requestedOrientation=android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT}
+   ui.waitUntil(20000){context.resources.configuration.orientation==android.content.res.Configuration.ORIENTATION_PORTRAIT}
+   setFont("1.5");waitFont(1.5f)
+   loginRole("owner")
+   ui.onNodeWithTag("grillad.navigation.large-font").assertExists()
+   ui.onNodeWithTag("grillad.navigation.rail").assertDoesNotExist()
+   destination("Accueil")
+   clickReachable(ui.onNodeWithTag("grillad.navigation.tab.Vente"));destination("Ventes")
+   clickReachable(ui.onNodeWithTag("grillad.navigation.sub.Catalogue"));destination("Catalogue")
+   clickReachable(ui.onNodeWithTag("grillad.navigation.menu"))
+   clickReachable(ui.onNodeWithTag("grillad.navigation.drawer.Paramètres"));destination("Paramètres")
+   ui.onNodeWithText("Sauvegarde",substring=false).assertExists()
+   signOut()
+  }finally{
+   restoreFont()
+   ui.activityRule.scenario.onActivity{it.requestedOrientation=android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT}
+  }
+  waitFont(originalFont.toFloatOrNull()?:1f)
+  stage("WORKSPACE_ADAPTIVE_PASS")
   val api=ConnectedApi(BuildConfig.GRILLAD_API_URL,BuildConfig.GRILLAD_PUBLIC_KEY)
   val org="d2000000-0000-0000-0000-000000000001";val site="d3000000-0000-0000-0000-000000000001";val other="d3000000-0000-0000-0000-000000000002"
   runBlocking {
