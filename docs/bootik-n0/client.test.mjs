@@ -355,3 +355,38 @@ test('F03 release readiness cannot promote stale, queued or incomplete qualifica
   const result=evaluateReleaseReadiness(bad);assert.equal(result.state,'NO_GO');assert.equal(result.publication_authorized,false);
  }
 });
+
+test('Web consignment lock rejects simultaneous tabs without deferring a duplicate',async()=>{
+ const {withConsignmentLock}=await import('../../apps/web/bootik/src/consignment-recovery.mjs');
+ const active=new Set(),lockManager={async request(key,options,task){
+  assert.deepEqual(options,{mode:'exclusive',ifAvailable:true});
+  if(active.has(key))return task(null);
+  active.add(key);try{return await task({name:key})}finally{active.delete(key)}
+ }};
+ let finish;const hold=new Promise(resolve=>{finish=resolve});let calls=0;
+ const a={key:'scope-A'},b={key:'scope-B'};
+ const first=withConsignmentLock(a,async()=>{calls++;await hold;return 'confirmed'},lockManager);
+ await assert.rejects(withConsignmentLock(a,async()=>{calls++},lockManager),{message:'CONSIGNMENT_OPERATION_IN_PROGRESS'});
+ assert.equal(await withConsignmentLock(b,async()=> 'independent',lockManager),'independent');
+ finish();assert.equal(await first,'confirmed');assert.equal(calls,1);
+ await assert.rejects(withConsignmentLock(a,async()=>{throw Error('response lost')},lockManager),{message:'response lost'});
+ assert.equal(await withConsignmentLock(a,async()=> 'recovery',lockManager),'recovery');
+ await assert.rejects(withConsignmentLock(a,async()=>{calls++},null),{message:'CONSIGNMENT_LOCK_UNAVAILABLE'});assert.equal(calls,1);
+});
+
+test('incremental network reuses exactly the existing network source and scoped grants',async()=>{
+ const {splitNetworkSource,buildNetworkIncremental,newTables,newFunctions}=await import('./network-incremental.mjs');
+ const {readFileSync}=await import('node:fs');
+ const sql=readFileSync(new URL('../../supabase/drafts/bootik_stock_events.sql',import.meta.url),'utf8');
+ const grants=readFileSync(new URL('./stock-event-grants.sql',import.meta.url),'utf8');
+ const split=splitNetworkSource(sql,grants),candidate=buildNetworkIncremental(sql,grants);
+ for(const t of newTables){assert.ok(split.tail.includes('create table bootik.'+t+'('));assert.ok(!split.baseSql.includes('create table bootik.'+t+'('))}
+ for(const f of newFunctions){assert.ok(split.tail.includes('create function bootik.'+f+'('));assert.ok(!split.baseSql.includes('create function bootik.'+f+'('))}
+ assert.equal(split.networkGrants.split('\n').length,4);
+ assert.ok(split.networkGrants.split('\n').every(l=>!split.baseGrants.includes(l)));
+ assert.ok(candidate.includes('BOOTIK_NETWORK_LEGACY_ORDERS_REQUIRE_RECONCILIATION'));
+ assert.ok(candidate.includes('BOOTIK_NETWORK_ALREADY_OR_PARTIALLY_INSTALLED'));
+ assert.ok(!/^\s*(drop\s+(schema|table)|create\s+schema|grant\s+.*\s+on\s+all\s+tables)/im.test(candidate));
+ assert.throws(()=>splitNetworkSource(sql.replace('create function bootik.bk_network_links(','create function bootik.bk_network_links_changed('),grants),{message:'NETWORK_SOURCE_DRIFT'});
+ assert.throws(()=>splitNetworkSource(sql,grants.replace('grant execute on function bootik.bk_network_links','-- removed grant bootik.bk_network_links')),{message:'NETWORK_GRANT_DRIFT'});
+});
