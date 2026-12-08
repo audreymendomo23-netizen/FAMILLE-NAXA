@@ -23,7 +23,7 @@ internal fun JSONObject.rows(key:String):List<JSONObject> {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Boolean,supportRequest:Int=0,onLogout:(()->Unit)?=null,onLanguage:(Boolean)->Unit={}){
+fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Boolean,supportRequest:Int=0,onLogout:(()->Unit)?=null,collaborationCandidate:Boolean=false,onLanguage:(Boolean)->Unit={}){
     val tr:(String,String)->String={fr,eng->if(en)eng else fr}
     val scope=rememberCoroutineScope()
     var snapshot by remember { mutableStateOf<JSONObject?>(null) }
@@ -248,6 +248,9 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
                     else api.call(session,site,"table_close",JSONObject().put("table_session_id",active))
                     load()
                 }}){Text(if(active==null)tr("Ouvrir","Open")else tr("Fermer","Close"))}
+                if(collaborationCandidate&&canTable&&active!=null&&x.optString("kind")=="table")key(session.member,site,session.token,active){
+                    ZippleCollaborativeTableStaff(api,session,site,active,en,online&&!busy&&session.permits(site))
+                }
                 if(canManage&&active==null)OutlinedButton(enabled=canWrite,onClick={run{
                     val result=api.call(session,site,"table_rotate_qr",JSONObject().put("table_id",x.getString("id"))) as JSONObject
                     tableQr=result.getString("id") to requireNotNull(zippleTableLink(result.getString("qr")))
