@@ -8,6 +8,7 @@ on:
       - 'docs/apps/zipple/n2-n5/refonte-own-preferences*'
       - 'docs/apps/zipple/n2-n5/refonte-table-collaboration*'
       - 'docs/apps/zipple/n2-n5/refonte-collaboration-settlement*'
+      - 'docs/apps/zipple/n2-n5/refonte-collaboration-admission*'
       - 'docs/apps/zipple/n2-n5/business-gateway*.mjs'
       - '.github/workflows/zipple-refonte-guest-studio.yml'
   workflow_dispatch:
@@ -148,3 +149,9 @@ jobs:
           psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-table-collaboration.sql
           psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-collaboration-settlement.sql
           psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-collaboration-settlement.test.sql
+
+      - name: Staff approved guest admission on existing migration chain
+        run: |
+          export PGDATABASE=zipple_collab_cash
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-collaboration-admission.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-collaboration-admission.test.sql
