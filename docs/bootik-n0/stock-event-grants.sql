@@ -77,3 +77,5 @@ grant execute on function bootik.bk_network_invitation(uuid,uuid,uuid,uuid,uuid,
 
 -- D16: restricted B2B transactions, no direct cross-tenant table grants.
 grant execute on function bootik.bk_network_trade(uuid,uuid,uuid,uuid,uuid,jsonb) to bootik_runtime;
+-- F02/P2: scoped operation only; no direct table access.
+grant execute on function bootik.bk_consignment_return(uuid,uuid,uuid,uuid,uuid,jsonb) to bootik_runtime;
