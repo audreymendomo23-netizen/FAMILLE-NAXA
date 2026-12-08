@@ -19,7 +19,7 @@ try{
    await page.getByRole("button",{name:"Voir la carte",exact:true}).click();
    if(width===412){const download=page.waitForEvent("download");await page.getByRole("button",{name:"Télécharger la carte PDF",exact:true}).click();const file=await download;const p=await file.path();assert.equal((await readFile(p)).subarray(0,5).toString(),"%PDF-");assert.match(file.suggestedFilename(),/\.pdf$/);await file.saveAs("zipple-browser-proof/carte-demo.pdf");}
    const experiences=page.getByRole("group",{name:"Expériences de la carte"});
-   if(width===412){const pack=await page.request.get(base+"/assets/dining-reference/index.json");assert.equal(pack.status(),200);const index=await pack.json();assert.ok(index.references.length>=18,"photo pack missing");for(const row of index.references){const photo=await page.request.get(base+row.path);assert.equal(photo.status(),200);const data=await photo.body();assert.equal(data.subarray(0,4).toString(),"RIFF");assert.equal(data.subarray(8,12).toString(),"WEBP")}}
+   if(width===412){const pack=await page.request.get(base+"/assets/dining-reference/index.json");assert.equal(pack.status(),200);const index=await pack.json();const approved=JSON.parse(await readFile("apps/web/zipple/src/business/dining-reference-catalog.json","utf8"));assert.equal(index.references.length,approved.references.length,"photo pack missing approved references");assert.ok(index.references.length>=29);assert.deepEqual(index.references.map(r=>r.id).sort(),approved.references.map(r=>r.id).sort());for(const row of index.references){const photo=await page.request.get(base+row.path);assert.equal(photo.status(),200);const data=await photo.body();assert.equal(data.subarray(0,4).toString(),"RIFF");assert.equal(data.subarray(8,12).toString(),"WEBP")}}
    await experiences.getByRole("button",{name:/Comptoir virtuel/}).click();
    const drink=page.getByRole("spinbutton",{name:/Jus de gingembre/});
    await drink.fill("1");
@@ -82,7 +82,7 @@ try{
   await page.getByRole("button",{name:"Voir la carte",exact:true}).waitFor();
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
   const cached=await page.evaluate(async()=>{const keys=await caches.keys();return (await Promise.all(keys.filter(k=>k.startsWith("zipple-shell-")).map(async k=>(await (await caches.open(k)).keys()).map(r=>new URL(r.url).pathname)))).flat()});
-  assert.ok(cached.includes("/"));assert.ok(cached.some(p=>p.startsWith("/assets/")));
+  assert.ok(cached.includes("/"));assert.ok(cached.some(p=>p.startsWith("/assets/")));const localPack=JSON.parse(await readFile("apps/web/zipple/public/zipple-dining/index.json","utf8"));assert.ok(cached.includes("/assets/dining-reference/index.json"));for(const row of localPack.references){assert.ok(cached.includes(row.path.replace("/zipple-dining/","/assets/dining-reference/")),"missing offline photo "+row.id);}
   assert.ok(cached.every(p=>!/^\/(api|session|gateway|zipple-business)(\/|$)/.test(p)));
   await pwa.setOffline(true);
   await page.reload();
