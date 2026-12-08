@@ -406,7 +406,7 @@ import {parseDesign,ink,menuQrLink} from "./VenueDesign";
 test("venue branding validates colors and QR never embeds private access token",()=>{const d=parseDesign({site_name:"Fixture",revision:1,primary_color:"#FFFFFF",accent_color:"#000000",style:"express",logo:null,cover:null});assert.equal(ink(d.primary_color),"#111111");assert.equal(ink("#000000"),"#ffffff");assert.throws(()=>parseDesign({...d,primary_color:"url(x)"}));assert.equal(menuQrLink("guest-secret","https://zipple.pages.dev"),null);assert.equal(menuQrLink("a".repeat(64),"https://zipple.pages.dev"),"https://zipple.pages.dev/#table="+"a".repeat(64));});
 
 import {ImmersivePreview,sceneItems} from "./ImmersivePreview";
-import {sceneSlots} from "./DiningScene";
+import {sceneSlots,fitScenePhoto,localReferenceTexture} from "./DiningScene";
 test("immersive stage uses only supplied ids and bounded geometry; missing images remain explicit",()=>{assert.equal(sceneItems(Array.from({length:12},(_,i)=>({id:String(i),name:"Item "+i}))).length,6);assert.equal(sceneItems([{id:"a",name:"A"},{id:"a",name:"duplicate"}]).length,1);assert.equal(sceneSlots(20,"chef").length,6);const html=renderToStaticMarkup(<ImmersivePreview mode="grill" items={[{id:"x",name:"Poisson braisé",available:true}]} en={false}/>);assert.match(html,/Photo non disponible/);assert.match(html,/Explorer en 3D/);assert.doesNotMatch(html,/data:image/)});
 
 import {illustrativeModel,makeModel} from "./DiningModels";
@@ -472,3 +472,9 @@ test("Android Nav3 candidate uses the real workspace host and avoids duplicate b
  assert.match(host,/zippleCanCommitBack\(safe,latestRoute,latestAllowed,latestDrawer\)/);
  assert.match(host,/safe==ZippleRoute.HOME\|\|drawerOpen/);
 });
+
+ test("immersive reference textures keep proportions, reject remote URLs and obey GPU size bounds",()=>{
+ assert.deepEqual(fitScenePhoto(1920,1080,960,960),[960,540]);assert.deepEqual(fitScenePhoto(600,1200,960,960),[480,960]);assert.deepEqual(fitScenePhoto(0,100,1,1),[0,0]);assert.deepEqual(fitScenePhoto(Infinity,100,1,1),[0,0]);
+ const landscape=fitScenePhoto(1600,900,1.02,.61);assert.ok(Math.abs(landscape[0]/landscape[1]-1600/900)<1e-9);assert.ok(landscape[0]<=1.02&&landscape[1]<=.61);
+ assert.equal(localReferenceTexture("/assets/dining-reference/ndole-51979e71bbe46a6b.webp"),true);for(const path of ["https://evil.test/a.webp","//evil.test/a.webp","/assets/dining-reference/../a.webp","/assets/dining-reference/ndole-51979e71bbe46a6b.webp?x=1"])assert.equal(localReferenceTexture(path),false,path);
+ });
