@@ -37,7 +37,7 @@ import androidx.compose.ui.unit.dp
 }
 @Composable internal fun GrilladHero(ca:Long,target:Long,tr:(String)->String={it}){
  val context=LocalContext.current
- val motion=android.provider.Settings.Global.getFloat(context.contentResolver,android.provider.Settings.Global.ANIMATOR_DURATION_SCALE,1f)>0f
+ val motion=grilladDecorativeMotion()
  val ratio=if(target>0)(ca.toDouble()/target).coerceIn(0.0,1.0).toFloat()else 0f
  val animated by animateFloatAsState(targetValue=ratio,animationSpec=if(motion)spring(dampingRatio=Spring.DampingRatioNoBouncy,stiffness=Spring.StiffnessLow)else snap(),label="grillad-target")
  val c=MaterialTheme.colorScheme
