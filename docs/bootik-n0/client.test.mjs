@@ -181,3 +181,30 @@ test('C04 P1: stock CSV accepts only the 22 declared profiles and preserves thei
   assert.throws(()=>previewCsv(profile,'nom;sku;unite;prix_fcfa\nA;X;unit;1',normalize),{message:'CSV_1_A_30_LIGNES'});
  }
 });
+
+
+test('C04 P2 stock import segmentation preserves records and transport limits before any write',async()=>{
+ const {planStockCsv}=await import('../../apps/server/bootik/stock-import.mjs');
+ const scope={site_id:'00000000-0000-0000-0000-000000000001',activity_id:'00000000-0000-0000-0000-000000000002'};
+ const normalize=(kind,data)=>({...data,sku:data.sku.toUpperCase()});
+ const header='nom;sku;unite;prix_fcfa;code_barres;quantite_initiale';
+ const records=Array.from({length:1000},(_,i)=>'"Produit; '+i+'";SKU'+i+';unit;100;'+String(i).padStart(6,'0')+';2');
+ const plan=planStockCsv('boutique',[header,...records].join('\n'),normalize,scope);
+ assert.equal(plan.version,1);assert.equal(plan.record_count,1000);assert.deepEqual(plan.issues,[]);assert.equal(plan.segments.length,34);
+ let next=1;
+ for(const seg of plan.segments){
+  assert.equal(seg.first_record,next);assert.ok(seg.last_record-seg.first_record<30);
+  assert.ok(seg.csv.length<=10000);
+  assert.ok(new TextEncoder().encode(JSON.stringify({app_id:'BOOTIK',site_id:scope.site_id,action:'stock-import-apply',payload:{activity_id:scope.activity_id,batch_id:'00000000-0000-0000-0000-000000000003',csv:seg.csv}})).length<=16384);
+  const parsed=parseCsv(seg.csv);assert.equal(parsed[1][0],'Produit; '+(next-1));assert.equal(parsed[1][4],String(next-1).padStart(6,'0'));next=seg.last_record+1;
+ }
+ assert.equal(next,1001);
+ const dup=records.slice(0,31);dup[30]='Autre;sku0;unit;100;999999;2';
+ const bad=planStockCsv('boutique',[header,...dup].join('\n'),normalize,scope);
+ assert.deepEqual(bad.segments,[]);assert.deepEqual(bad.issues,[{record:1,reason:'DOUBLON_FICHIER'},{record:31,reason:'DOUBLON_FICHIER'}]);
+ const unicode=Array.from({length:30},(_,i)=>'界'.repeat(150)+';U'+i+';unit;100;;2');
+ const wide=planStockCsv('boutique',[header,...unicode].join('\n'),normalize,scope);
+ assert.deepEqual(wide.issues,[]);assert.ok(wide.segments.every(x=>x.csv.length<=10000));
+ assert.throws(()=>planStockCsv('boutique',[header,records[0]].join('\n'),normalize,{...scope,site_id:'wrong'}),{message:'INVALID_IMPORT_SCOPE'});
+ assert.throws(()=>planStockCsv('boutique',[header,...records,records[0]].join('\n'),normalize,scope),{message:'CSV_1_A_1000_ENREGISTREMENTS'});
+});
