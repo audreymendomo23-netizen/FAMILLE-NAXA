@@ -35,8 +35,8 @@ internal fun JSONObject.rows(key:String):List<JSONObject> {
 fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Boolean,supportRequest:Int=0,onLogout:(()->Unit)?=null,collaborationCandidate:Boolean=false,experienceCandidate:Boolean=false,accountControls:@Composable ()->Unit={},onHelp:(()->Unit)?=null,onLanguage:(Boolean)->Unit={}){
     val tr:(String,String)->String={fr,eng->if(en)eng else fr}
     val scope=rememberCoroutineScope()
-    var snapshot by remember { mutableStateOf<JSONObject?>(null) }
-    var erp by remember { mutableStateOf<JSONObject?>(null) }
+    var snapshot by remember(session.member,site,session.token) { mutableStateOf<JSONObject?>(null) }
+    var erp by remember(session.member,site,session.token) { mutableStateOf<JSONObject?>(null) }
     var tab by remember(session.member,site) { mutableStateOf("home") }
     val focusManager=LocalFocusManager.current
     fun navigate(next:String){if(tab!=next){focusManager.clearFocus();tab=next}}
@@ -109,6 +109,10 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
     var focus by remember(session.member,site,session.token){mutableStateOf("")}
     val activeFocus=focus.takeIf{value->focusOptions.any{it.first==value}}.orEmpty()
     LaunchedEffect(activeFocus,focus){if(focus!=activeFocus)focus=activeFocus}
+    var dashboardContext by remember(session.member,site,session.token){mutableStateOf<ZippleDashboardContext?>(null)}
+    val confirmedContext=dashboardContext.takeIf{experienceCandidate&&online&&tab=="home"}
+    val specialist=confirmedContext?.roles.orEmpty().takeIf{!canManage&&!canServe&&!canCash&&!assignedStation&&!assignedCourier}.orEmpty()
+    val specialistHeading=if(specialist.isNotEmpty())zippleSpecialistHeading(specialist.singleOrNull().orEmpty(),en) else null
     val title=when {
         activeFocus=="service"->tr("Espace service","Service workspace")
         activeFocus=="cash"->tr("Espace caisse","Cashier workspace")
@@ -125,6 +129,7 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
         assignedStation&&posts.toSet()==setOf("snack")->tr("Préparation Snack-Bar","Snack preparation")
         assignedStation->tr("Espace préparation","Preparation workspace")
         assignedCourier->tr("Espace livreur","Courier workspace")
+        specialistHeading!=null->specialistHeading.first
         else->tr("Mon espace professionnel","My workspace")
     }
     // Presentation only: existing permission checks and endpoints remain authoritative.
@@ -161,7 +166,8 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
         activeFocus=="cash"->listOf("home","cash","orders","attendance")
         activeFocus=="stations"->listOf("home","stations","attendance","notifications")
         activeFocus=="missions"->listOf("home","missions","attendance","notifications")
-        canManage->listOf("home","orders","pilotage","cash")
+        session.role=="promoteur"->listOf("home","pilotage","orders","stock")
+        session.role=="manager"->listOf("home","orders","team","pilotage")
         canServe&&canCash->listOf("home","orders","tables","cash")
         canServe->listOf("home","orders","tables","support")
         canCash->listOf("home","cash","orders","attendance")
@@ -213,7 +219,7 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
     Card(colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.primaryContainer),modifier=Modifier.fillMaxWidth()){
         Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
             if(tab=="home")Image(painterResource(zippleHeroPhoto()),null,Modifier.fillMaxWidth().heightIn(min=84.dp,max=144.dp).aspectRatio(3f).clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp)),contentScale=ContentScale.Crop)
-            Text(if(isSnack)"Snack-Bar" else if(knownMode){if(snapshot?.optJSONObject("mode")?.optBoolean("bar_enabled")==true)"Restaurant-Bar" else "Restaurant"} else if(assignedCourier)"Restaurant" else "ZIPPLE",style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onPrimaryContainer)
+            Text(if(isSnack)"Snack-Bar" else if(knownMode){if(snapshot?.optJSONObject("mode")?.optBoolean("bar_enabled")==true)"Restaurant-Bar" else "Restaurant"} else if(assignedCourier)"Restaurant" else if(confirmedContext?.space=="snack_bar")"Snack-Bar" else if(confirmedContext?.space=="restaurant")"Restaurant" else "ZIPPLE",style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onPrimaryContainer)
             Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){Text(title,style=MaterialTheme.typography.headlineSmall,color=MaterialTheme.colorScheme.onPrimaryContainer,modifier=Modifier.weight(1f));TextButton(onClick={navigate("profile")}){val photo=remember(preferences.photo){runCatching{zippleProfileImage(preferences.photo)}.getOrNull()};DisposableEffect(photo){onDispose{photo?.recycle()}};if(photo!=null)androidx.compose.foundation.Image(photo.asImageBitmap(),null,Modifier.size(32.dp).clip(androidx.compose.foundation.shape.CircleShape),contentScale=androidx.compose.ui.layout.ContentScale.Crop);Text(tr("Mon profil","My profile"))}}
             Text(if(online)tr("Connecté","Connected")else tr("Hors connexion","Offline"),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onPrimaryContainer)
         }
@@ -230,20 +236,25 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
     when(if(tab in allowedIds)tab else "home"){
         "home"->{
             val specialistFirst=experienceCandidate&&!canManage&&!canServe&&!canCash&&!assignedStation&&!assignedCourier
-            if(specialistFirst)ZippleSpecialistWorkspace(api,session,site,en,online)
+            if(specialistFirst)ZippleSpecialistWorkspace(api,session,site,en,online){dashboardContext=it}
             Text(tr("Votre service aujourd’hui","Your service today"),style=MaterialTheme.typography.titleLarge)
             Text(when{
                 activeFocus=="service"->tr("Retrouvez vos tables et les demandes des clients.","Find your tables and customer requests.")
                 activeFocus=="cash"->tr("Retrouvez les encaissements et additions.","Find payments and bills.")
                 activeFocus=="stations"->tr("Suivez les préparations de vos postes.","Follow your assigned stations.")
                 activeFocus=="missions"->tr("Retrouvez vos missions attribuées.","Find your assigned deliveries.")
+                session.role=="promoteur"&&((confirmedContext?.siteCount?:0)>1)->tr("Pilotez vos établissements autorisés.","Manage your authorized sites.")
+                session.role=="promoteur"&&isSnack->tr("Pilotez les ventes et le stock de votre Snack-Bar.","Manage Snack-Bar sales and stock.")
+                session.role=="manager"&&isSnack->tr("Organisez le comptoir et votre équipe.","Organize the counter and your team.")
                 canManage->tr("Pilotez votre activité et votre équipe.","Manage your business and team.")
                 canServe&&canCash->tr("Suivez le service et les encaissements.","Follow service and payments.")
+                canServe&&isSnack->tr("Suivez le comptoir, les tables et les commandes.","Follow counter service, tables and orders.")
                 canServe->tr("Retrouvez vos tables et les demandes des clients.","Find your tables and customer requests.")
                 canCash->tr("Retrouvez les encaissements et additions.","Find payments and bills.")
                 assignedStation&&assignedCourier->tr("Retrouvez vos préparations et livraisons attribuées.","Find your assigned preparations and deliveries.")
                 assignedStation->tr("Suivez les préparations de vos postes.","Follow your assigned stations.")
                 assignedCourier->tr("Retrouvez vos missions attribuées.","Find your assigned deliveries.")
+                specialistHeading!=null->specialistHeading.second
                 else->tr("Consultez vos informations et tâches attribuées.","Find your information and assigned tasks.")
             })
             // Bento hierarchy, driven only by already authorized destinations.
