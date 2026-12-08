@@ -895,6 +895,35 @@ test('real PostgreSQL scoped API: login, trial, catalog, sale, consent, revoke, 
  assert.equal((await buyerTrade({kind:'cancel',order_id:third,request_id:randomUUID(),note:'Commande erronée'})).body.result.state,'cancelled');
  assert.equal((await sellerTrade({kind:'approve',order_id:third,request_id:randomUUID()})).status,400);
  assert.equal((await sellerTrade({kind:'cancel',order_id:order,request_id:randomUUID(),note:'Déjà livré'})).status,400);
+
+ {
+ const secondItem=randomUUID(),secondBuyerItem=randomUUID(),secondSellerBal=randomUUID(),secondBuyerBal=randomUUID(),secondBarcode='B2B2-'+secondItem;
+ for(const [org,activity,itemId,bal,site,qty] of [[sellerOrg,sellerAct,secondItem,secondSellerBal,sellerSite,20],[netOrg,netActivity,secondBuyerItem,secondBuyerBal,netA,0]]){
+  await one("insert into bootik.bk_catalog_items(id,app_id,organization_id,activity_id,sku,barcode,display_name,base_unit_code) values($1,$2,$3,$4,$5,$6,'Second article réseau','unit')",[itemId,a,org,activity,'SECOND-'+itemId,secondBarcode]);
+  await one("insert into bootik.bk_item_units(app_id,organization_id,activity_id,item_id,unit_code,unit_role,to_base_factor) values($1,$2,$3,$4,'unit','base',1)",[a,org,activity,itemId]);
+  await one('insert into bootik.bk_inventory_balances(id,app_id,organization_id,activity_id,location_id,item_id,quantity_on_hand) values($1,$2,$3,$4,$5,$6,$7)',[bal,a,org,activity,site,itemId,qty]);
+ }
+ const p2=await sellerTrade({...publish,balance_id:secondSellerBal,request_id:randomUUID()});assert.equal(p2.status,200);
+ const cart={kind:'submit-batch',link_id:linkId,request_id:randomUUID(),lines:[{exposure_id:exposure,balance_id:netBalA,price_fcfa:'100',quantity:'4'},{exposure_id:p2.body.result.id,balance_id:secondBuyerBal,price_fcfa:'100',quantity:'2'}]};
+ const beforeBatch=Number((await one('select count(*) from bootik.bk_trade_orders where trade_link_id=$1',[linkId])).count);
+ assert.equal((await buyerTrade({...cart,request_id:randomUUID(),lines:[cart.lines[0],{...cart.lines[1],price_fcfa:'99'}]})).status,400);
+ assert.equal(Number((await one('select count(*) from bootik.bk_trade_orders where trade_link_id=$1',[linkId])).count),beforeBatch);
+ const batch=await buyerTrade(cart);assert.equal(batch.status,200);assert.equal(batch.body.result.order_ids.length,2);assert.deepEqual((await buyerTrade(cart)).body.result.order_ids,batch.body.result.order_ids);
+ const order4=batch.body.result.order_ids[0];const d18=(kind,extras={})=>({kind,order_id:order4,request_id:randomUUID(),...extras});
+ assert.equal((await sellerTrade(d18('approve'))).status,200);assert.equal((await sellerTrade(d18('ship',{quantity:'2'}))).status,200);
+ assert.equal((await sellerTrade(d18('close-remainder',{note:'Reliquat indisponible'}))).body.result.state,'shipped');
+ assert.equal((await buyerTrade(d18('receive',{quantity:'2'}))).body.result.state,'delivered');
+ assert.equal(Number((await one('select quantity_reserved from bootik.bk_inventory_balances where id=$1',[sellerBalance])).quantity_reserved),0);
+ const requestReturn=d18('request-return',{quantity:'1',note:'Retour à vérifier'});assert.equal((await buyerTrade(requestReturn)).body.result.state,'return_requested');
+ const return_id=requestReturn.request_id;assert.equal((await sellerTrade(d18('approve-return',{return_id}))).body.result.state,'return_approved');
+ assert.equal((await buyerTrade(d18('ship-return',{return_id}))).body.result.state,'return_shipped');
+ assert.equal((await sellerTrade(d18('receive-return',{return_id}))).body.result.state,'return_received');
+ assert.equal(Number((await one('select quantity_damaged from bootik.bk_inventory_balances where id=$1',[sellerBalance])).quantity_damaged),1);
+ assert.equal((await sellerTrade(d18('record-settlement',{amount_fcfa:'101',method:'cash',reference:'D18 receipt'}))).status,400);
+ const payment=d18('record-settlement',{amount_fcfa:'100',method:'cash',reference:'D18 receipt'});assert.equal((await sellerTrade(payment)).body.result.state,'settlement_recorded');assert.equal((await sellerTrade(payment)).body.result.state,'settlement_recorded');
+ const view=(await buyerTrade({kind:'list'})).body.result.orders.find(x=>x.id===order4);assert.equal(Number(view.net_amount_fcfa),100);assert.equal(Number(view.declared_paid_fcfa),100);assert.equal(view.batch_id,cart.request_id);
+ await assert.rejects(db.query('select * from bootik.bk_trade_returns'));await assert.rejects(db.query('select * from bootik.bk_trade_settlements'));
+ }
  }
 
 

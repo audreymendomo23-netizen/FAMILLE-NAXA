@@ -1179,9 +1179,21 @@ do $bk_trade_rls$ declare t text;begin
  execute format('alter table bootik.%I force row level security',t);
  execute format('revoke all on bootik.%I from public,anon,authenticated,service_role',t);
  end loop;end $bk_trade_rls$;
+
+create table bootik.bk_trade_batches(id uuid primary key,trade_link_id uuid not null references bootik.bk_trade_links(id),order_ids uuid[] not null check(cardinality(order_ids) between 2 and 20),created_at timestamptz not null default now());
+alter table bootik.bk_trade_fulfillment add column batch_id uuid references bootik.bk_trade_batches(id),add column cancelled_quantity numeric(20,6) not null default 0 check(cancelled_quantity>=0),add constraint bk_trade_effective_qty check(shipped+cancelled_quantity<=quantity);
+create table bootik.bk_trade_returns(
+ id uuid primary key,order_id uuid not null references bootik.bk_trade_fulfillment(order_id),quantity numeric(20,6) not null check(quantity>0),reason text not null check(length(reason) between 3 and 300),
+ status text not null check(status in ('requested','approved','rejected','shipped','received')),requester uuid not null references auth.users(id),decided_by uuid references auth.users(id),shipped_by uuid references auth.users(id),received_by uuid references auth.users(id),created_at timestamptz not null default now(),received_at timestamptz,check((status='received')=(received_at is not null))
+);
+create index bk_trade_returns_order on bootik.bk_trade_returns(order_id);
+create table bootik.bk_trade_settlements(id uuid primary key,order_id uuid not null references bootik.bk_trade_fulfillment(order_id),amount_fcfa bigint not null check(amount_fcfa>0),method text not null check(method in ('cash','bank','mobile_money')),reference text not null check(length(reference) between 3 and 100),actor uuid not null references auth.users(id),created_at timestamptz not null default now(),unique(order_id,method,reference));
+do $bk_d18$ declare t text;begin foreach t in array array['bk_trade_batches','bk_trade_returns','bk_trade_settlements'] loop
+ execute format('alter table bootik.%I enable row level security',t);execute format('alter table bootik.%I force row level security',t);execute format('revoke all on bootik.%I from public,anon,authenticated,service_role',t);
+end loop;end $bk_d18$;
 create function bootik.bk_network_trade(p_org uuid,p_app uuid,p_actor uuid,p_site uuid,p_activity uuid,p jsonb)
 returns jsonb language plpgsql security definer set search_path=pg_catalog,bootik as $bk_trade$
-declare u text; k text:=p->>'kind'; l bootik.bk_trade_links%rowtype; e bootik.bk_trade_catalog_exposure%rowtype; o bootik.bk_trade_orders%rowtype; f bootik.bk_trade_fulfillment%rowtype; b bootik.bk_inventory_balances%rowtype; sb bootik.bk_inventory_balances%rowtype; item bootik.bk_catalog_items%rowtype; other_item bootik.bk_catalog_items%rowtype; old bootik.bk_trade_action_receipts%rowtype; req uuid; ident uuid; line uuid; q numeric; price bigint; family text; answer jsonb; next_status text; movement text; delta numeric;
+declare u text; k text:=p->>'kind'; l bootik.bk_trade_links%rowtype; e bootik.bk_trade_catalog_exposure%rowtype; o bootik.bk_trade_orders%rowtype; f bootik.bk_trade_fulfillment%rowtype; b bootik.bk_inventory_balances%rowtype; sb bootik.bk_inventory_balances%rowtype; item bootik.bk_catalog_items%rowtype; other_item bootik.bk_catalog_items%rowtype; old bootik.bk_trade_action_receipts%rowtype; req uuid; ident uuid; line uuid; q numeric; price bigint; family text; answer jsonb; next_status text; movement text; delta numeric; cart_line jsonb; child jsonb; child_ids uuid[]:=array[]::uuid[]; rt bootik.bk_trade_returns%rowtype; returned_qty numeric; paid numeric; due numeric; why text;
 begin
  u:=bootik.bk_assert_business_scope(p_org,p_app,p_actor,p_site,p_activity,'partners');
  if not exists(select 1 from bootik.bk_members where organization_id=p_org and app_id=p_app and user_id=p_actor and role='promoteur' and active) then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
@@ -1211,7 +1223,7 @@ begin
     ((u='retailer' and x.status='visible') or (u='distributor' and v.location_id=p_site and bootik.bk_resource_catalog(p_org,p_app,p_actor,p_site,p_activity,v.storage_location_id)))
    order by x.id limit 200
   ), orders as (
-   select t.id,t.trade_link_id,t.status,z.item_name,z.quantity::text,z.unit_price_fcfa::text as price_fcfa,z.shipped::text,z.received::text,t.requested_at,t.terms_changed_by_supplier,n.requested_quantity::text as requested_quantity,n.proposed_unit_price_fcfa::text as proposed_price_fcfa,n.change_note
+   select t.id,t.trade_link_id,t.status,z.item_name,z.quantity::text,z.unit_price_fcfa::text as price_fcfa,z.shipped::text,z.received::text,z.cancelled_quantity::text,z.batch_id,(z.received*z.unit_price_fcfa-coalesce((select sum(r.quantity*z.unit_price_fcfa) from bootik.bk_trade_returns r where r.order_id=t.id and r.status='received'),0))::text as net_amount_fcfa,coalesce((select sum(a.amount_fcfa) from bootik.bk_trade_settlements a where a.order_id=t.id),0)::text as declared_paid_fcfa,coalesce((select jsonb_agg(jsonb_build_object('id',r.id,'quantity',r.quantity::text,'status',r.status,'reason',r.reason) order by r.created_at,r.id) from bootik.bk_trade_returns r where r.order_id=t.id),'[]'::jsonb) as returns,t.requested_at,t.terms_changed_by_supplier,n.requested_quantity::text as requested_quantity,n.proposed_unit_price_fcfa::text as proposed_price_fcfa,n.change_note
    from bootik.bk_trade_orders t join bootik.bk_trade_fulfillment z on z.order_id=t.id join bootik.bk_trade_order_lines n on n.id=z.line_id
    where t.app_id=p_app and ((u='retailer' and t.buyer_organization_id=p_org and t.buyer_activity_id=p_activity and z.buyer_site=p_site and exists(select 1 from bootik.bk_inventory_balances v where v.id=z.buyer_balance and bootik.bk_resource_catalog(p_org,p_app,p_actor,p_site,p_activity,v.storage_location_id))) or (u='distributor' and t.seller_organization_id=p_org and t.seller_activity_id=p_activity and z.seller_site=p_site and exists(select 1 from bootik.bk_inventory_balances v where v.id=z.seller_balance and bootik.bk_resource_catalog(p_org,p_app,p_actor,p_site,p_activity,v.storage_location_id))))
    order by t.requested_at desc,t.id limit 200
@@ -1226,7 +1238,17 @@ begin
   if (old.organization_id,old.app_id,old.actor,old.site,old.activity,old.payload) is distinct from (p_org,p_app,p_actor,p_site,p_activity,p) then raise exception 'BOOTIK_IDEMPOTENCY_CONFLICT';end if;
   return old.result;
  end if;
- if k in ('publish','hide','submit') then
+ if k='submit-batch' and u='retailer' then
+  if jsonb_typeof(p->'lines') is distinct from 'array' or jsonb_array_length(p->'lines') not between 2 and 20 then raise exception 'BOOTIK_TRADE_INVALID';end if;
+  if (select count(distinct x->>'exposure_id') from jsonb_array_elements(p->'lines') x)<>jsonb_array_length(p->'lines') then raise exception 'BOOTIK_TRADE_INVALID';end if;
+  for cart_line in select value from jsonb_array_elements(p->'lines') loop
+   child:=bootik.bk_network_trade(p_org,p_app,p_actor,p_site,p_activity,jsonb_build_object('kind','submit','activity_id',p_activity,'link_id',p->>'link_id','exposure_id',cart_line->>'exposure_id','balance_id',cart_line->>'balance_id','price_fcfa',cart_line->>'price_fcfa','quantity',cart_line->>'quantity','request_id',gen_random_uuid()));
+   child_ids:=array_append(child_ids,(child->>'id')::uuid);
+  end loop;
+  insert into bootik.bk_trade_batches(id,trade_link_id,order_ids) values(req,(p->>'link_id')::uuid,child_ids);
+  update bootik.bk_trade_fulfillment set batch_id=req where order_id=any(child_ids);
+  answer:=jsonb_build_object('id',req,'state','waiting_supplier_approval','order_ids',to_jsonb(child_ids));
+ elsif k in ('publish','hide','submit') then
   select * into l from bootik.bk_trade_links where id=(p->>'link_id')::uuid and app_id=p_app and status='active'
    and ((u='retailer' and buyer_organization_id=p_org and buyer_activity_id=p_activity) or (u='distributor' and seller_organization_id=p_org and seller_activity_id=p_activity)) for update;
   if not found then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
@@ -1272,7 +1294,7 @@ begin
    insert into bootik.bk_trade_fulfillment(order_id,line_id,buyer_site,seller_site,buyer_balance,seller_balance,item_name,quantity,unit_price_fcfa) values(req,line,p_site,sb.location_id,b.id,sb.id,item.display_name,q,price);
    answer:=jsonb_build_object('id',req,'state','waiting_supplier_approval');
   else raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
- elsif k in ('approve','reject','ship','receive','counter','accept-counter','cancel') then
+ elsif k in ('approve','reject','ship','receive','counter','accept-counter','cancel','close-remainder','request-return','approve-return','reject-return','ship-return','receive-return','record-settlement') then
   select t.* into o from bootik.bk_trade_orders t join bootik.bk_trade_fulfillment z on z.order_id=t.id where t.id=(p->>'order_id')::uuid and t.app_id=p_app
    and ((u='retailer' and t.buyer_organization_id=p_org and t.buyer_activity_id=p_activity and z.buyer_site=p_site) or (u='distributor' and t.seller_organization_id=p_org and t.seller_activity_id=p_activity and z.seller_site=p_site)) for update of t;
   if not found then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
@@ -1324,6 +1346,41 @@ begin
    end if;
    update bootik.bk_trade_orders set status='cancelled',updated_at=now() where id=o.id;
    next_status:='cancelled';
+
+  elsif k='close-remainder' and u='distributor' and o.status in ('partially_shipped','partially_delivered') and f.shipped>0 and f.shipped+f.cancelled_quantity<f.quantity then
+   why:=btrim(coalesce(p->>'note',''));if length(why) not between 3 and 300 then raise exception 'BOOTIK_TRADE_INVALID';end if;
+   q:=f.quantity-f.shipped-f.cancelled_quantity;
+   if b.quantity_reserved<q then raise exception 'BOOTIK_STOCK_INSUFFICIENT';end if;
+   update bootik.bk_inventory_balances set quantity_reserved=quantity_reserved-q,updated_at=clock_timestamp() where id=b.id;
+   update bootik.bk_trade_fulfillment set cancelled_quantity=cancelled_quantity+q where order_id=o.id returning * into f;
+   next_status:=case when f.received=f.shipped then 'delivered' when f.received>0 then 'partially_delivered' else 'shipped' end;
+   update bootik.bk_trade_orders set status=next_status,updated_at=now() where id=o.id;
+   movement:='release';delta:=-q;
+  elsif k='request-return' and u='retailer' and o.status='delivered' then
+   why:=btrim(coalesce(p->>'note',''));if length(why) not between 3 and 300 or p->>'quantity' is null or p->>'quantity' !~ '^[0-9]{1,9}([.][0-9]{1,6})?$' then raise exception 'BOOTIK_TRADE_INVALID';end if;
+   q:=(p->>'quantity')::numeric;select coalesce(sum(quantity),0) into returned_qty from bootik.bk_trade_returns where order_id=o.id and status<>'rejected';
+   if q<=0 or returned_qty+q>f.received or q*f.unit_price_fcfa<>round(q*f.unit_price_fcfa) or (lower(item.base_unit_code) in ('unit','unite','unité','piece','pièce','bouteille','carton','pack','sac','casier','palette') and q<>trunc(q)) then raise exception 'BOOTIK_TRADE_INVALID';end if;
+   insert into bootik.bk_trade_returns(id,order_id,quantity,reason,status,requester) values(req,o.id,q,why,'requested',p_actor);next_status:='return_requested';
+  elsif k in ('approve-return','reject-return','ship-return','receive-return') then
+   select * into rt from bootik.bk_trade_returns where id=(p->>'return_id')::uuid and order_id=o.id for update;
+   if not found then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+   if u='distributor' and k in ('approve-return','reject-return') and rt.status='requested' then
+    update bootik.bk_trade_returns set status=case when k='approve-return' then 'approved' else 'rejected' end,decided_by=p_actor where id=rt.id;next_status:=case when k='approve-return' then 'return_approved' else 'return_rejected' end;
+   elsif k='ship-return' and u='retailer' and rt.status='approved' then
+    if b.quantity_on_hand-b.quantity_reserved-b.quantity_damaged<rt.quantity then raise exception 'BOOTIK_STOCK_INSUFFICIENT';end if;
+    update bootik.bk_inventory_balances set quantity_on_hand=quantity_on_hand-rt.quantity,updated_at=clock_timestamp() where id=b.id;
+    update bootik.bk_trade_returns set status='shipped',shipped_by=p_actor where id=rt.id;movement:='supplier_return';delta:=-rt.quantity;next_status:='return_shipped';
+   elsif k='receive-return' and u='distributor' and rt.status='shipped' then
+    update bootik.bk_inventory_balances set quantity_on_hand=quantity_on_hand+rt.quantity,quantity_damaged=quantity_damaged+rt.quantity,unit_cost_fcfa=null,updated_at=clock_timestamp() where id=b.id;
+    update bootik.bk_trade_returns set status='received',received_by=p_actor,received_at=now() where id=rt.id;movement:='customer_return';delta:=rt.quantity;next_status:='return_received';
+   else raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+  elsif k='record-settlement' and u='distributor' and o.status='delivered' then
+   if p->>'amount_fcfa' is null or p->>'amount_fcfa' !~ '^[0-9]{1,15}$' or p->>'method' is null or p->>'method' not in ('cash','bank','mobile_money') or length(btrim(coalesce(p->>'reference',''))) not between 3 and 100 then raise exception 'BOOTIK_TRADE_INVALID';end if;
+   select coalesce(sum(quantity),0) into returned_qty from bootik.bk_trade_returns where order_id=o.id and status='received';
+   select coalesce(sum(amount_fcfa),0) into paid from bootik.bk_trade_settlements where order_id=o.id;
+   due:=(f.received-returned_qty)*f.unit_price_fcfa-paid;price:=(p->>'amount_fcfa')::bigint;
+   if price<=0 or price>due then raise exception 'BOOTIK_TRADE_INVALID';end if;
+   insert into bootik.bk_trade_settlements(id,order_id,amount_fcfa,method,reference,actor) values(req,o.id,price,p->>'method',btrim(p->>'reference'),p_actor);next_status:='settlement_recorded';
   elsif k='reject' and u='distributor' and o.status='waiting_supplier_approval' then
    next_status:='supplier_rejected';update bootik.bk_trade_orders set status=next_status,updated_at=now() where id=o.id;
   elsif k in ('ship','receive') and o.status in ('confirmed','partially_shipped','shipped','partially_delivered') then
@@ -1331,7 +1388,7 @@ begin
    q:=(p->>'quantity')::numeric;
    if q<=0 or (lower(item.base_unit_code) in ('unit','unite','unité','piece','pièce','bouteille','carton','pack','sac','casier','palette') and q<>trunc(q)) then raise exception 'BOOTIK_TRADE_INVALID';end if;
    if k='ship' and u='distributor' then
-    if f.shipped+q>f.quantity or b.quantity_reserved<q or b.quantity_on_hand-b.quantity_damaged<q then raise exception 'BOOTIK_STOCK_INSUFFICIENT';end if;
+    if f.shipped+q>f.quantity-f.cancelled_quantity or b.quantity_reserved<q or b.quantity_on_hand-b.quantity_damaged<q then raise exception 'BOOTIK_STOCK_INSUFFICIENT';end if;
     update bootik.bk_inventory_balances set quantity_reserved=quantity_reserved-q,quantity_on_hand=quantity_on_hand-q,updated_at=clock_timestamp() where id=b.id;
     update bootik.bk_trade_fulfillment set shipped=shipped+q where order_id=o.id returning * into f;
     movement:='transfer_out';delta:=-q;
@@ -1341,12 +1398,12 @@ begin
     update bootik.bk_trade_fulfillment set received=received+q where order_id=o.id returning * into f;
     movement:='purchase_receipt';delta:=q;
    else raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
-   next_status:=case when f.received=f.quantity then 'delivered' when f.received>0 then 'partially_delivered' when f.shipped=f.quantity then 'shipped' else 'partially_shipped' end;
+   next_status:=case when f.received=f.quantity-f.cancelled_quantity then 'delivered' when f.received>0 then 'partially_delivered' when f.shipped=f.quantity-f.cancelled_quantity then 'shipped' else 'partially_shipped' end;
    update bootik.bk_trade_orders set status=next_status,updated_at=now() where id=o.id;
   else raise exception 'BOOTIK_TRADE_INVALID';end if;
   if movement is not null then
    insert into bootik.bk_inventory_movements(app_id,organization_id,activity_id,location_id,item_id,movement_code,quantity_delta,unit_code,source_reference,idempotency_key,actor_user_id,reason)
-    values(p_app,p_org,p_activity,p_site,b.item_id,movement,delta,item.base_unit_code,o.id::text,'b2b:'||req::text,p_actor,case when k='cancel' then btrim(p->>'note') else 'Commande réseau B2B' end);
+    values(p_app,p_org,p_activity,p_site,b.item_id,movement,delta,item.base_unit_code,o.id::text,'b2b:'||req::text,p_actor,case when k in ('cancel','close-remainder') then btrim(p->>'note') when k in ('ship-return','receive-return') then rt.reason else 'Commande réseau B2B' end);
   end if;
   answer:=jsonb_build_object('id',o.id,'state',next_status,'shipped',f.shipped::text,'received',f.received::text);
  else raise exception 'BOOTIK_TRADE_INVALID';end if;
