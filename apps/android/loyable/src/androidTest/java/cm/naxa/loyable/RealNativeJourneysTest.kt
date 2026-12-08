@@ -395,17 +395,17 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.onNodeWithTag("living-photo-"+photoAsset,useUnmergedTree=true).performScrollTo().performClick()
   rule.waitForIdle()
   rule.waitUntil(15000){rule.onAllNodesWithTag("living-photo-detail",useUnmergedTree=true).fetchSemanticsNodes().size==1}
-  rule.onNodeWithTag("living-photo-detail",useUnmergedTree=true).performScrollTo().assertIsDisplayed()
-  rule.onNodeWithTag("living-photo-close").performScrollTo().performClick()
+  rule.onNodeWithTag("living-photo-detail",useUnmergedTree=true).assertIsDisplayed()
+  rule.onNodeWithTag("living-photo-close").assertIsDisplayed().performClick()
   rule.waitForIdle()
   rule.onNodeWithTag("living-photo-"+photoAsset,useUnmergedTree=true).assertExists()
   rule.onNodeWithTag("living-photo-"+photoAsset,useUnmergedTree=true).performScrollTo().performClick()
   rule.waitForIdle()
   rule.waitUntil(15000){rule.onAllNodesWithTag("living-photo-detail",useUnmergedTree=true).fetchSemanticsNodes().size==1}
   rule.onNodeWithTag("living-photo-detail",useUnmergedTree=true).assertExists()
-  rule.runOnIdle{rule.activity.onBackPressedDispatcher.onBackPressed()}
-  rule.waitForIdle()
-  rule.onNodeWithTag("living-photo-"+photoAsset,useUnmergedTree=true).assertExists()
+  android.os.ParcelFileDescriptor.AutoCloseInputStream(InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand("input keyevent 4")).use{it.readBytes()}
+   rule.waitUntil(15000){rule.onAllNodesWithTag("living-photo-detail",useUnmergedTree=true).fetchSemanticsNodes().isEmpty()}
+   rule.onNodeWithTag("living-photo-"+photoAsset,useUnmergedTree=true).assertExists()
   rule.onNodeWithTag("living-photo-detail",useUnmergedTree=true).assertDoesNotExist()
   rule.onNodeWithTag("living-nav-0").performClick()
   rule.onNodeWithTag("living-bottom-bar").performTouchInput{swipeLeft(startX=width*.80f,endX=width*.20f,durationMillis=350)}
@@ -472,6 +472,19 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   assertTrue(dir.isDirectory||dir.mkdirs())
   val png=requireNotNull(InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot())
   try{java.io.File(dir,name).outputStream().use{assertTrue(png.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it))}}finally{png.recycle()}
+ }
+ @Test fun photoDetailNativeWindow(){
+  rule.setContent{MaterialTheme{Column(Modifier.verticalScroll(rememberScrollState())){LivingPhotoNavigator(androidx.compose.ui.graphics.ImageBitmap(64,64),"fixture","Photo de test","fr",true)}}}
+  val preview=rule.onNodeWithTag("living-photo-fixture")
+  preview.assertIsDisplayed().performTouchInput{click()}
+  rule.onNodeWithTag("living-photo-detail").assertIsDisplayed()
+  rule.onNodeWithTag("living-photo-close").performClick()
+  rule.onNodeWithTag("living-photo-detail").assertDoesNotExist()
+  preview.performClick()
+  rule.onNodeWithTag("living-photo-detail").assertIsDisplayed()
+  android.os.ParcelFileDescriptor.AutoCloseInputStream(InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand("input keyevent 4")).use{it.readBytes()}
+  rule.waitUntil(15000){rule.onAllNodesWithTag("living-photo-detail").fetchSemanticsNodes().isEmpty()}
+  preview.assertIsDisplayed()
  }
  @Test fun livingOwnerDashboardCapture(){
   val f=fixture();val api=api(f);val v=f.getJSONObject("architecture").getJSONObject("owner")
