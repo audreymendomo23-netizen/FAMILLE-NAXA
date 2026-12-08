@@ -444,16 +444,26 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.waitForIdle()
   rule.onNodeWithTag("living-route-heading-1",useUnmergedTree=true).assertExists()
   if(role=="owner"){
-   // Scope the lookup to the placed route, not hidden route descendants.
-   val propertyField=hasTestTag("property-field-7") and hasAnyAncestor(hasTestTag("living-route-1"))
-   try{rule.waitUntil(30000){rule.onAllNodes(propertyField and isEnabled(),useUnmergedTree=true).fetchSemanticsNodes().size==1}}catch(e:Exception){
-    val tags=listOf("living-route-1","living-route-heading-1","property-field-7")
+   // The property form is unique to the property module; assert the active route independently.
+   // Compose's unmerged tree may not retain the enclosing route's tag as an ancestor.
+   val propertyField=hasTestTag("property-field-7")
+   try{
+    rule.waitUntil(30000){rule.onAllNodesWithTag("property-snapshot-ready",useUnmergedTree=true).fetchSemanticsNodes().size==1}
+    rule.waitUntil(30000){rule.onAllNodes(propertyField and isEnabled(),useUnmergedTree=true).fetchSemanticsNodes().size==1}
+   }catch(e:Throwable){
+    val tags=listOf("living-route-1","living-route-heading-1","property-list-refresh","property-snapshot-ready","property-field-7")
     val counts=tags.joinToString(","){tag->tag+"="+rule.onAllNodesWithTag(tag,useUnmergedTree=true).fetchSemanticsNodes().size}
     val unavailable=rule.onAllNodesWithText("Demande indisponible").fetchSemanticsNodes().size
-    throw AssertionError("Property shortcut readiness: "+counts+" unavailable="+unavailable,e)
+    val enabled=rule.onAllNodes(propertyField and isEnabled(),useUnmergedTree=true).fetchSemanticsNodes().size
+    val diagnostic="Property shortcut readiness: "+counts+" unavailable="+unavailable+" fieldEnabled="+enabled
+    android.util.Log.e("LoyableQualification",diagnostic)
+    throw AssertionError(diagnostic,e)
    }
+   rule.onNodeWithTag("living-route-1",useUnmergedTree=true).assertIsDisplayed()
    val field=rule.onNode(propertyField,useUnmergedTree=true)
    field.performScrollTo().assertIsDisplayed().performTextReplacement("Brouillon synthétique non enregistré")
+   rule.onNodeWithText("Native dashboard site").performScrollTo().performClick()
+   rule.onNodeWithTag("property-create-unit",useUnmergedTree=true).performScrollTo().assertIsDisplayed().assertIsEnabled()
    rule.onNodeWithTag("living-nav-2").performClick()
    rule.waitForIdle()
    rule.onNodeWithTag("living-nav-1").performClick()
