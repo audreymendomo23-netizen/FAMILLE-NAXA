@@ -58,4 +58,13 @@ begin
 end $f$;
 revoke all on function public.zp_collaboration_recover(text,uuid,uuid,uuid,uuid,text),public.zp_collaboration_collection_history(text,uuid) from public,anon,authenticated;
 grant execute on function public.zp_collaboration_recover(text,uuid,uuid,uuid,uuid,text),public.zp_collaboration_collection_history(text,uuid) to service_role;
+-- Approve and replace in one transaction; failure rolls back new admission too.
+create function public.zp_collaboration_recover_atomic(p_access text,p_site uuid,p_session uuid,p_challenge uuid,p_request uuid,p_reason text) returns boolean
+language plpgsql security invoker set search_path=pg_catalog,public as $f$
+begin
+ if not public.zp_collaboration_approve(p_access,p_site,p_session,p_challenge) then raise exception 'DENIED';end if;
+ return public.zp_collaboration_recover(p_access,p_site,p_session,p_challenge,p_request,p_reason);
+end $f$;
+revoke all on function public.zp_collaboration_recover_atomic(text,uuid,uuid,uuid,uuid,text) from public,anon,authenticated;
+grant execute on function public.zp_collaboration_recover_atomic(text,uuid,uuid,uuid,uuid,text) to service_role;
 commit;
