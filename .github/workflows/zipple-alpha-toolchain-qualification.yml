@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/zipple-alpha-toolchain-qualification.yml'
       - 'apps/android/zipple/**'
+      - 'docs/apps/zipple/n2-n5/ZippleRouteHostNav3.kt'
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,6 +27,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.13'
+          cache-disabled: true
       - name: Create isolated candidate project (no changes to repository build files)
         run: |
           python3 - <<'PY'
@@ -55,26 +57,23 @@ jobs:
           s=s.replace('2.6.1','2.8.4')
           s+='\ndependencies { implementation("androidx.navigation3:navigation3-runtime:1.0.1"); implementation("androidx.navigation3:navigation3-ui:1.0.1") }\n'
           module.write_text(s)
-          # Compile-only smoke against real NavDisplay with typed keys. Not linked to live workspace.
-          smoke=p/'apps/android/zipple/src/main/java/cm/naxa/zipple/ZippleNav3CompatibilityProbe.kt'
-          smoke.write_text('''package cm.naxa.zipple
-          import androidx.compose.runtime.Composable
-          import androidx.compose.runtime.mutableStateListOf
-          import androidx.compose.runtime.remember
-          import androidx.compose.material3.Text
-          import androidx.navigation3.runtime.NavEntry
-          import androidx.navigation3.ui.NavDisplay
-          @Composable
-          internal fun ZippleNav3CompatibilityProbe() {
-              val stack = remember { mutableStateListOf(ZippleRoute.HOME) }
-              NavDisplay(backStack=stack, onBack={ if(stack.size>1) stack.removeAt(stack.lastIndex) },
-                  entryProvider={ key -> NavEntry(key) { Text(key.id) } })
-          }
-          ''')
+          # Replace only the host adapter, never the business screen or shared build.
+          target=p/'apps/android/zipple/src/main/java/cm/naxa/zipple/ZippleRouteHost.kt'
+          shutil.copy2(root/'docs/apps/zipple/n2-n5/ZippleRouteHostNav3.kt',target)
+          assert 'ZIPPLE_NAV3_HOST = true' in target.read_text()
           PY
       - name: Resolve actual AAR metadata, compile, execute unit tests and assemble candidate
         run: |
-          gradle -p /tmp/zipple-alpha-project --no-daemon --stacktrace :zipple:checkDebugAarMetadata :zipple:compileDebugKotlin :zipple:testDebugUnitTest :zipple:assembleDebug -PZIPPLE_EXPERIENCE_CANDIDATE=true
+          gradle -p /tmp/zipple-alpha-project --no-daemon --stacktrace :zipple:checkDebugAarMetadata :zipple:compileDebugKotlin :zipple:testDebugUnitTest :zipple:assembleDebug :zipple:assembleDebugAndroidTest -PZIPPLE_EXPERIENCE_CANDIDATE=true
+      - name: Verify APK signature, manifest and checksum
+        run: |
+          mkdir -p /tmp/zipple-alpha-evidence
+          apk=/tmp/zipple-alpha-project/apps/android/zipple/build/outputs/apk/debug/zipple-debug.apk
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs "$apk" > /tmp/zipple-alpha-evidence/signature.txt
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$apk" > /tmp/zipple-alpha-evidence/manifest.txt
+          grep -F "sdkVersion:'26'" /tmp/zipple-alpha-evidence/manifest.txt
+          grep -F "targetSdkVersion:'35'" /tmp/zipple-alpha-evidence/manifest.txt
+          sha256sum "$apk" > /tmp/zipple-alpha-evidence/apk-sha256.txt
       - name: Record resolved dependencies
         if: always()
         run: |
@@ -89,5 +88,6 @@ jobs:
             /tmp/zipple-alpha-evidence/
             /tmp/zipple-alpha-project/apps/android/zipple/build/test-results/testDebugUnitTest/
             /tmp/zipple-alpha-project/apps/android/zipple/build/outputs/apk/debug/
+            /tmp/zipple-alpha-project/apps/android/zipple/build/outputs/apk/androidTest/debug/
           if-no-files-found: warn
           retention-days: 14
