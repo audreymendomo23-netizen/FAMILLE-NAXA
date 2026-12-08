@@ -14,7 +14,9 @@ module=p/'apps/android/zipple/build.gradle.kts'
 edit(module,'applicationId="cm.naxa.zipple"','applicationId="cm.naxa.zipple.manualalpha"')
 edit(module,'versionName="0.1.0"','versionName="0.1.0-manual-alpha"')
 manifest=p/'apps/android/zipple/src/main/AndroidManifest.xml'
-edit(manifest,'<uses-permission android:name="android.permission.INTERNET"/>','')
+# Remove INTERNET even if a transitive library declares it via manifest merge.
+edit(manifest,'xmlns:android="http://schemas.android.com/apk/res/android"','xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools"')
+edit(manifest,'<uses-permission android:name="android.permission.INTERNET"/>','<uses-permission android:name="android.permission.INTERNET" tools:node="remove"/>')
 edit(manifest,'android:label="Zipple"','android:label="ZIPPLE ALPHA Démo"')
 auth=src/'ZippleAuth.kt'
 edit(auth,'require(endpoint.startsWith("https://")){"API ZIPPLE non configurée"}','return@withContext ZippleManualFixture.request(endpoint,action,body,bearer)\n        @Suppress("UNREACHABLE_CODE")\n        require(endpoint.startsWith("https://")){"API ZIPPLE non configurée"}')
@@ -48,5 +50,5 @@ edit(main,'if(message.isNotEmpty())Text(message,color=MaterialTheme.colorScheme.
 # Auth and business endpoints are fixed non-network sentinel addresses for fixture dispatch.
 assert 'ZippleManualFixture.request' in auth.read_text()
 assert 'url.openConnection()' not in auth.read_text()
-assert 'android.permission.INTERNET' not in manifest.read_text()
+assert 'android:name="android.permission.INTERNET" tools:node="remove"' in manifest.read_text()
 assert 'cm.naxa.zipple.manualalpha' in module.read_text()

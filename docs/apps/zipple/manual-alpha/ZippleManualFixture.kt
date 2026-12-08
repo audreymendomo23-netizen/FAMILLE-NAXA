@@ -61,7 +61,7 @@ internal object ZippleManualFixture {
     val spaces=if(p.multi)listOf(p.space,"snack_bar") else listOf(p.space)
     return obj("app_id" to "ZIPPLE","member_id" to "demo-"+p.id,"organization_id" to "demo-org","organization_name" to "ZIPPLE — DÉMONSTRATION","role" to p.role,"sites" to JSONArray(spaces.distinct().map{obj("id" to site(it),"name" to siteName(it))}),"expires_at" to System.currentTimeMillis()+8*60*60*1000L,"access_token" to token)
    }
-   if(action=="logout"){sessions.remove(bearer);return JSONObject()}
+   if(action=="logout"){bearer?.let{sessions.remove(it)};return JSONObject()}
    deny()
   }
   if(endpoint!="https://127.0.0.1:1/zipple-business")deny()
