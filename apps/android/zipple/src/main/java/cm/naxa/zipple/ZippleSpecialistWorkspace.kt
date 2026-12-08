@@ -9,7 +9,19 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.json.JSONObject
 
-@Composable internal fun ZippleSpecialistWorkspace(api:ZippleBusiness,session:Session,site:String,en:Boolean,online:Boolean){
+internal data class ZippleDashboardContext(val space:String,val roles:List<String>,val siteCount:Int)
+internal fun zippleSpecialistHeading(role:String,en:Boolean):Pair<String,String> {
+ val labels=when(role){
+  "stock"->listOf("Gestion des stocks","Stock management","Réceptions, inventaires et seuils de stock.","Receipts, stock counts and thresholds.")
+  "plonge"->listOf("Espace plonge","Dishwashing workspace","Retrouvez vos tâches de nettoyage et de plonge.","Find your cleaning and dishwashing tasks.")
+  "security"->listOf("Espace sécurité","Security workspace","Retrouvez vos consignes et incidents de sécurité.","Find safety instructions and incidents.")
+  "accountant"->listOf("Espace comptable","Accounting workspace","Consultez les lectures financières autorisées.","View authorized financial information.")
+  "sales"->listOf("Espace commercial","Sales workspace","Retrouvez vos objectifs et votre suivi commercial.","Find your targets and sales activity.")
+  else->listOf("Mes métiers","My assignments","Retrouvez vos affectations et vos tâches.","Find your assignments and tasks.")
+ }
+ return labels[if(en)1 else 0] to labels[if(en)3 else 2]
+}
+@Composable internal fun ZippleSpecialistWorkspace(api:ZippleBusiness,session:Session,site:String,en:Boolean,online:Boolean,onContext:(ZippleDashboardContext?)->Unit={}){
  val t:(String,String)->String={a,b->if(en)b else a}
  val roleLabels=mapOf("stock" to t("Gestionnaire de stock","Stock manager"),"plonge" to t("Plonge","Dishwashing"),"security" to t("Sécurité","Security"),"accountant" to t("Comptable","Accountant"),"sales" to t("Commercial","Salesperson"))
  val scope=rememberCoroutineScope()
@@ -29,6 +41,16 @@ import org.json.JSONObject
   }
  }
  val d=data
+ LaunchedEffect(d,online,session.member,site,session.token){
+  val valid=d?.optString("space") in setOf("restaurant","snack_bar")
+  if(!online||d==null||!valid){onContext(null)}else{
+   val grants=d.optJSONArray("roles")
+   val assigned=if(session.role=="staff")roleLabels.keys.filter{r->(0 until (grants?.length()?:0)).any{grants?.optString(it)==r}&&(r !in listOf("plonge","sales")||d.optString("space")=="restaurant")}else emptyList()
+   val sites=if(session.role=="promoteur")d.rows("sites").map{it.optString("id")}.filter{it.isNotBlank()}.distinct().size else 0
+   onContext(ZippleDashboardContext(d.optString("space"),assigned,sites))
+  }
+ }
+ DisposableEffect(session.member,site,session.token){onDispose{onContext(null)}}
  if(!online)return
  if(d==null){if(error){Text(t("Affectations spécialisées non confirmées.","Specialist assignments unconfirmed."));TextButton(onClick={refresh++}){Text(t("Actualiser","Refresh"))}};return}
  fun allowed(r:String)=r !in listOf("plonge","sales")||d.optString("space")=="restaurant"
@@ -67,8 +89,10 @@ import org.json.JSONObject
     Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
      Text(t("Mon activité","My assignment"),style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.primary)
      Text(roleLabels.getValue(r),style=MaterialTheme.typography.titleLarge)
+     Text(zippleSpecialistHeading(r,en).second,style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
      HorizontalDivider()
      if(r=="accountant"){ZippleFinanceRead(api,session,site,en)}else if(r=="sales"){key(session.member,session.token,site){ZippleSalesRead(api,session,site,en,false)}}else if(r=="stock"){
+      Text(d.rows("stock").size.toString()+" "+t("articles dans votre périmètre","items in your scope"),style=MaterialTheme.typography.titleMedium,color=MaterialTheme.colorScheme.primary)
       if(d.rows("stock").isEmpty())Text(t("Aucun article enregistré.","No stock items recorded."))
       d.rows("stock").forEach{x->Text(x.optString("name"),style=MaterialTheme.typography.titleMedium);Text((x.optLong("available_milli")/1000.0).toString()+" "+x.optString("unit")+" · "+if(x.optLong("available_milli")<=x.optLong("reorder_milli"))t("Au seuil","At threshold")else t("Disponible","Available"))}
       ZippleSpecialistCounts(api,session,site,en,false);ZippleSpecialistReceipts(api,session,site,en,false)
