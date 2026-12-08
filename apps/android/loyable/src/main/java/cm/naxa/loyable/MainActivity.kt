@@ -140,6 +140,7 @@ class MainActivity:ComponentActivity(){
  var rememberMe by remember{mutableStateOf(false)}
  var reveal by remember{mutableStateOf(false)}
  var recovery by remember{mutableStateOf(false)}
+ var activationOpen by remember(lockGeneration){mutableStateOf(false)}
  var session by remember{mutableStateOf<NativeSession?>(null)}
  LaunchedEffect(lockGeneration,session?.member,session?.org){themeJob?.cancel();themeJob=null}
  var assistantOpen by remember(session?.org,session?.member,session?.device,lockGeneration){mutableStateOf(false)}
@@ -163,7 +164,7 @@ class MainActivity:ComponentActivity(){
  fun authErrorText(e:Exception,initialLogin:Boolean):String {
   val kind=when {
    BuildConfig.LOYABLE_AUTH_URL.isBlank()||BuildConfig.LOYABLE_PUBLIC_KEY.isBlank()->"configuration"
-   initialLogin&&!identifier.trim().uppercase().matches(Regex("LY-[A-Z0-9]{4,12}"))->"identifier"
+   initialLogin&&canonicalActivationLogin(identifier)==null->"identifier"
    e is java.io.IOException->"network"
    e is AuthFailure && e.status==401->"credentials"
    e is AuthFailure && e.status==403->"forbidden"
@@ -322,6 +323,8 @@ class MainActivity:ComponentActivity(){
  }
  Button(onClick={submit()},enabled=!busy&&(if(s?.mustChange==true)password.isNotBlank()&&next.length>=10&&next==confirm else identifier.isNotBlank()&&(recovery||password.isNotBlank())),colors=ButtonDefaults.buttonColors(containerColor=colors.tertiary,contentColor=colors.onTertiary),modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){if(busy)CircularProgressIndicator(Modifier.size(20.dp))else Text(tr(if(s?.mustChange==true)"save_password" else if(recovery)"send_recovery" else "sign_in"))}
  if(s==null)TextButton(onClick={recovery=!recovery;password="";message=""},enabled=!busy){Text(tr(if(recovery)"back_to_login" else "forgot_password"))}
+ if(s==null&&!recovery)TextButton(onClick={password="";message="";activationOpen=true},enabled=!busy){Text("Première connexion")}
+ if(s==null&&activationOpen)ActivationV2Dialog(api,identifier,onClose={activationOpen=false},onActivated={id->identifier=id;password="";activationOpen=false;message="Compte activé. Connectez-vous avec vos nouveaux accès."})
  if(s==null){
   HorizontalDivider()
   val contactPrefix=when(locale){"en"->"Don't have an account yet?";"ar"->"ليس لديك حساب بعد؟";"ff-CM"->"A alaa konte tawo?";else->"Vous n’avez pas encore de compte ?"}
