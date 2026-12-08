@@ -26,12 +26,17 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import java.io.ByteArrayOutputStream
+import java.io.ByteArrayInputStream
+import android.graphics.Matrix
+import android.media.ExifInterface
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import androidx.compose.ui.platform.testTag
 
-private data class MenuLine(val name:String,val family:String,val price:Long,val available:Boolean)
-private data class MenuDocument(val title:String,val site:String,val items:List<MenuLine>,val photos:Boolean,val accent:Int,val logo:String?,val cover:String?,val publicUrl:String?)
+internal data class MenuLine(val name:String,val family:String,val price:Long,val available:Boolean)
+internal data class MenuDocument(val title:String,val site:String,val items:List<MenuLine>,val photos:Boolean,val accent:Int,val logo:String?,val cover:String?,val publicUrl:String?)
 private fun menuLines(items:List<JSONObject>)=items.mapNotNull{
  val family=it.optString("family");val price=it.optLong("price",-1);val name=it.optString("name")
  if(family !in families||price<=0||name.isBlank()||!it.optBoolean("active",true))null
@@ -46,7 +51,21 @@ internal fun normalizeGrilladMenuMedia(bytes:ByteArray,logo:Boolean):String {
  require(bounds.outWidth in 1..12000&&bounds.outHeight in 1..12000)
  var sample=1
  while(maxOf(bounds.outWidth,bounds.outHeight)/sample>2048)sample*=2
- val source=BitmapFactory.decodeByteArray(bytes,0,bytes.size,BitmapFactory.Options().apply{inSampleSize=sample})?:error("Image invalide")
+ val decoded=BitmapFactory.decodeByteArray(bytes,0,bytes.size,BitmapFactory.Options().apply{inSampleSize=sample})?:error("Image invalide")
+ val orientation=runCatching{ExifInterface(ByteArrayInputStream(bytes)).getAttributeInt(ExifInterface.TAG_ORIENTATION,ExifInterface.ORIENTATION_NORMAL)}.getOrDefault(ExifInterface.ORIENTATION_NORMAL)
+ val source=try{
+  val transform=Matrix()
+  when(orientation){
+   ExifInterface.ORIENTATION_FLIP_HORIZONTAL->transform.setScale(-1f,1f)
+   ExifInterface.ORIENTATION_ROTATE_180->transform.setRotate(180f)
+   ExifInterface.ORIENTATION_FLIP_VERTICAL->transform.setScale(1f,-1f)
+   ExifInterface.ORIENTATION_TRANSPOSE->{transform.setRotate(90f);transform.postScale(-1f,1f)}
+   ExifInterface.ORIENTATION_ROTATE_90->transform.setRotate(90f)
+   ExifInterface.ORIENTATION_TRANSVERSE->{transform.setRotate(-90f);transform.postScale(-1f,1f)}
+   ExifInterface.ORIENTATION_ROTATE_270->transform.setRotate(-90f)
+  }
+  if(transform.isIdentity)decoded else Bitmap.createBitmap(decoded,0,0,decoded.width,decoded.height,transform,true).also{if(it!==decoded)decoded.recycle()}
+ }catch(e:Exception){decoded.recycle();throw e}
  try{
   val w=if(logo)384 else 768;val h=if(logo)384 else 432
   val target=Bitmap.createBitmap(w,h,Bitmap.Config.ARGB_8888)
@@ -98,7 +117,7 @@ private fun readGrilladMenuMedia(context:Context,uri:Uri):ByteArray {
  var pending by remember{mutableStateOf<MenuDocument?>(null)};var result by remember{mutableStateOf("")}
  val launcher=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")){uri->
   val doc=pending;pending=null
-  if(uri!=null&&doc!=null)result=try{writeClassicMenu(context,uri,doc);"Carte PDF enregistrée"}catch(_:Exception){"Export PDF impossible"}
+  if(uri!=null&&doc!=null)scope.launch{try{withContext(Dispatchers.IO){writeClassicMenu(context,uri,doc)};result="Carte PDF enregistrée"}catch(e:CancellationException){throw e}catch(_:Exception){result="Export PDF impossible"}}
  }
  OutlinedButton({open=!open},enabled=enabled&&!saving&&!importing&&!loadingDesign,modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){Text(if(open)"Fermer la carte classique"else"Voir la carte classique")}
  if(open){
@@ -106,7 +125,7 @@ private fun readGrilladMenuMedia(context:Context,uri:Uri):ByteArray {
   GrilladRecord{
    Text("Personnalisation de la carte — aucun prix ni stock modifié.",style=MaterialTheme.typography.bodySmall)
    OutlinedTextField(title,{title=it.take(80)},enabled=!loadingDesign&&!saving,modifier=Modifier.fillMaxWidth(),label={Text("Titre de la carte")})
-   Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){listOf(0xFFC2410C.toInt() to "Braise",0xFF251A12.toInt() to "Charbon",0xFF775A18.toInt() to "Doré").forEach{(color,label)->FilterChip(selected=accent==color,onClick={accent=color},enabled=!loadingDesign&&!saving,label={Text(label)})}}
+   Row(Modifier.horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(8.dp)){listOf(0xFFC2410C.toInt() to "Braise",0xFF251A12.toInt() to "Charbon",0xFF775A18.toInt() to "Doré").forEach{(color,label)->FilterChip(selected=accent==color,onClick={accent=color},enabled=!loadingDesign&&!saving,label={Text(label)})}}
    Row{Checkbox(photos,{photos=it},enabled=!loadingDesign&&!saving);Text("Photos de référence",modifier=Modifier.padding(top=12.dp))}
    if(owner){
     OutlinedButton({logoPicker.launch("image/*")},enabled=enabled&&!saving&&!importing&&!loadingDesign,modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("grillad.menu.logo.import")){Text("Importer le logo")}
@@ -149,7 +168,7 @@ private fun readGrilladMenuMedia(context:Context,uri:Uri):ByteArray {
   }
  }
 }
-private fun writeClassicMenu(context:Context,uri:Uri,doc:MenuDocument){
+internal fun writeClassicMenu(context:Context,uri:Uri,doc:MenuDocument){
  val pdf=PdfDocument()
  val paint=Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
  var pageNumber=0
