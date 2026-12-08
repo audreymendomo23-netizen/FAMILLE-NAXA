@@ -161,4 +161,5 @@ async function selfTest(){
   await assert.rejects(api({apikey:fake},async(url,opts)=>{assert.ok(url.startsWith(URL));assert.equal(opts.redirect,'error');assert.equal(opts.headers.Authorization,undefined);return {ok:false,status:401}})('/auth/v1/admin/users'),/HTTP_401/);
   console.log('PASS: offline key, project, collision, phone provider, create/readback/grant/logout, uncertain POST and HTTP guards');
 }
-if(process.argv[2]==='--self-test')await selfTest();else await main().catch(()=>{console.error('LOCAL_TOOL_STARTUP_FAILED');process.exitCode=1});
+// Retired telephone-based hosted provisioning. Preserve historical offline contract only.
+if(process.argv[2]==='--self-test')await selfTest();else{console.error('RETIRED_PHONE_REPLAY_PROVISIONING: use authorized My NAXA central test-account provisioning; no remote mutation performed.');process.exitCode=1;}
