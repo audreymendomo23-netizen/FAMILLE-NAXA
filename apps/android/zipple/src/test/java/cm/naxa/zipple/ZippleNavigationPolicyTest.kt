@@ -36,4 +36,25 @@ class ZippleNavigationPolicyTest {
         assertEquals(.5f,zippleBackProgress(.5f,true),0f)
         assertEquals(1f,zippleBackProgress(2f,true),0f)
     }
+    @Test fun routeEntranceAndPredictiveMotionRemainBounded() {
+        val still=ZippleMotionFrame(1f,1f,0f)
+        assertEquals(still,zippleMotionFrame(0f,1f,false))
+        assertEquals(still,zippleMotionFrame(1f,0f,true))
+        assertEquals(still,zippleMotionFrame(Float.NaN,Float.NaN,true))
+        assertEquals(8f,zippleMotionFrame(0f,0f,true).offsetDp,0f)
+        for(i in 0..100) {
+            val frame=zippleMotionFrame(i/100f,1f-i/100f,true)
+            assertTrue(frame.alpha in .75f..1f)
+            assertTrue(frame.scale in .975f..1f)
+            assertTrue(frame.offsetDp in 0f..8f)
+        }
+    }
+    @Test fun staleGestureCannotCommitAfterRouteChangeOrRevocation() {
+        val allowed=setOf(ZippleRoute.HOME,ZippleRoute.CASH,ZippleRoute.ORDERS)
+        assertTrue(zippleCanCommitBack(ZippleRoute.CASH,ZippleRoute.CASH,allowed,false))
+        assertFalse(zippleCanCommitBack(ZippleRoute.CASH,ZippleRoute.ORDERS,allowed,false))
+        assertFalse(zippleCanCommitBack(ZippleRoute.CASH,ZippleRoute.CASH,allowed-ZippleRoute.CASH,false))
+        assertFalse(zippleCanCommitBack(ZippleRoute.CASH,ZippleRoute.CASH,allowed,true))
+        assertFalse(zippleCanCommitBack(ZippleRoute.HOME,ZippleRoute.HOME,allowed,false))
+    }
 }
