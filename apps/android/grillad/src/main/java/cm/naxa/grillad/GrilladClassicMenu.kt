@@ -16,6 +16,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import org.json.JSONObject
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.CancellationException
+import androidx.compose.foundation.Image
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import android.util.Base64
 
 private data class MenuLine(val name:String,val family:String,val price:Long,val available:Boolean)
 private data class MenuDocument(val title:String,val site:String,val items:List<MenuLine>,val photos:Boolean,val accent:Int)
@@ -24,10 +30,20 @@ private fun menuLines(items:List<JSONObject>)=items.mapNotNull{
  if(family !in families||price<=0||name.isBlank()||!it.optBoolean("active",true))null
  else MenuLine(name,family,price,it.optLong("remaining",0)>0)
 }
-@Composable internal fun GrilladClassicMenu(site:String,items:List<JSONObject>,enabled:Boolean,tr:(String)->String){
+@Composable internal fun GrilladClassicMenu(site:String,items:List<JSONObject>,enabled:Boolean,tr:(String)->String,owner:Boolean=false,request:suspend (JSONObject)->JSONObject){
  val context=LocalContext.current
  var open by remember{mutableStateOf(false)};var title by remember{mutableStateOf("Carte des grillades")}
  var photos by remember{mutableStateOf(true)};var accent by remember{mutableIntStateOf(0xFFC2410C.toInt())}
+ val scope=rememberCoroutineScope()
+ var revision by remember{mutableStateOf<Long?>(null)};var published by remember{mutableStateOf<Long?>(null)}
+ var logo by remember{mutableStateOf<String?>(null)};var cover by remember{mutableStateOf<String?>(null)}
+ var saving by remember{mutableStateOf(false)};var status by remember{mutableStateOf("")}
+ fun applyServer(v:JSONObject,load:Boolean){
+  revision=v.optLong("revision",-1).takeIf{it>=0}
+  published=if(v.isNull("published_revision"))null else v.optLong("published_revision")
+  if(load)v.optJSONObject("draft")?.let{d->title=d.optString("title","Carte des grillades");photos=d.optBoolean("photos",true);accent=runCatching{android.graphics.Color.parseColor(d.optString("accent"))}.getOrDefault(0xFFC2410C.toInt());logo=if(d.isNull("logo"))null else d.optString("logo");cover=if(d.isNull("cover"))null else d.optString("cover")}
+ }
+ LaunchedEffect(open){if(open){revision=null;status="";try{applyServer(request(obj("action" to "menu_design_read")),true)}catch(e:CancellationException){throw e}catch(_:Exception){status="Serveur indisponible : aperçu local uniquement."}}}
  var pending by remember{mutableStateOf<MenuDocument?>(null)};var result by remember{mutableStateOf("")}
  val launcher=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")){uri->
   val doc=pending;pending=null
@@ -37,10 +53,24 @@ private fun menuLines(items:List<JSONObject>)=items.mapNotNull{
  if(open){
   val lines=menuLines(items)
   GrilladRecord{
-   Text("Aperçu local — aucune publication ni modification du prix.",style=MaterialTheme.typography.bodySmall)
+   Text("Personnalisation de la carte — aucun prix ni stock modifié.",style=MaterialTheme.typography.bodySmall)
    OutlinedTextField(title,{title=it.take(80)},modifier=Modifier.fillMaxWidth(),label={Text("Titre de la carte")})
    Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){listOf(0xFFC2410C.toInt() to "Braise",0xFF251A12.toInt() to "Charbon",0xFF775A18.toInt() to "Doré").forEach{(color,label)->FilterChip(selected=accent==color,onClick={accent=color},label={Text(label)})}}
    Row{Checkbox(photos,{photos=it});Text("Photos de référence",modifier=Modifier.padding(top=12.dp))}
+   if(owner&&revision!=null){
+    Text("Version "+revision+" · "+(published?.let{"Publication "+it}?:"Non publiée"))
+    listOf(false,true).forEach{publish->OutlinedButton({
+     val expected=revision?:return@OutlinedButton
+     saving=true;status=""
+     scope.launch{try{
+      val design=obj("title" to title.trim().ifBlank{"Carte des grillades"},"accent" to String.format(java.util.Locale.ROOT,"#%06X",accent and 0xFFFFFF),"photos" to photos,"logo" to logo,"cover" to cover)
+      val v=request(obj("action" to "menu_design_write","revision" to expected,"publish" to publish,"design" to design))
+      check(v.optLong("revision")==expected+1);applyServer(v,false);status=if(publish)"Design publié." else "Brouillon enregistré."
+     }catch(e:CancellationException){throw e}catch(_:Exception){revision=null;status="Enregistrement non confirmé. Rouvrez la carte."}finally{saving=false}}
+    },enabled=enabled&&!saving,modifier=Modifier.fillMaxWidth()){Text(if(publish)"Publier le design" else "Enregistrer le brouillon")}}
+   }
+   if(status.isNotBlank())Text(status)
+   listOf(cover to false,logo to true).forEach{(src,isLogo)->if(src!=null){val bm=remember(src){runCatching{val bytes=Base64.decode(src.substringAfter(","),Base64.DEFAULT);BitmapFactory.decodeByteArray(bytes,0,bytes.size)?.asImageBitmap()}.getOrNull()};if(bm!=null)Image(bm,contentDescription=if(isLogo)"Logo de l’établissement" else "Couverture de la carte",modifier=if(isLogo)Modifier.size(80.dp) else Modifier.fillMaxWidth().height(140.dp),contentScale=ContentScale.Fit)}}
    Text(title.ifBlank{"Carte des grillades"},style=MaterialTheme.typography.headlineSmall)
    Text(site)
    if(lines.isEmpty())Text("Aucun article à afficher.")
