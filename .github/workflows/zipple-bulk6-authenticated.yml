@@ -1,10 +1,13 @@
-name: ZIPPLE Bulk 6 P1 — authenticated candidate boundaries
+name: ZIPPLE Bulk 6 P1/P2 — authenticated boundaries and collaboration
 on:
   push:
     branches: [work/zipple-refonte-experiences-metier-20261208]
     paths:
       - '.github/workflows/zipple-bulk6-authenticated.yml'
       - 'docs/apps/zipple/n2-n5/bulk6-authenticated.test.mjs'
+      - 'docs/apps/zipple/n2-n5/bulk6-collaboration.test.mjs'
+      - 'docs/apps/zipple/n2-n5/refonte-*.sql'
+      - 'docs/apps/zipple/n2-n5/business-gateway.mjs'
   workflow_dispatch:
 permissions:
   contents: read
@@ -59,7 +62,6 @@ jobs:
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n1/backend/schema.sql
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/schema.sql
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-own-preferences.sql
-          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-table-collaboration.sql
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/operations.sql
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/inventory-finance.sql
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/procurement.sql
@@ -78,6 +80,7 @@ jobs:
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-prepared-transfer.sql
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-ledger.sql
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-credit.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-table-collaboration.sql
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-collaboration-settlement.sql
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-collaboration-admission.sql
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-braise.sql
@@ -116,10 +119,28 @@ jobs:
           bash docs/apps/zipple/n2-n5/local-edge-ready.sh
           node --check docs/apps/zipple/n2-n5/bulk6-authenticated.test.mjs
           node --test docs/apps/zipple/n2-n5/bulk6-authenticated.test.mjs | tee "$RUNNER_TEMP/zipple-bulk6-p1.log"
+      - name: Six independent authenticated collaboration journeys (P2)
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          set -a
+          source "$RUNNER_TEMP/zipple-business.env"
+          set +a
+          bash docs/apps/zipple/n2-n5/local-edge-ready.sh
+          node --check docs/apps/zipple/n2-n5/bulk6-collaboration.test.mjs
+          node --test docs/apps/zipple/n2-n5/bulk6-collaboration.test.mjs | tee "$RUNNER_TEMP/zipple-bulk6-p2.log"
+          test "$(grep -c '^# ZIPPLE_BULK6_COLLAB_PASS ' "$RUNNER_TEMP/zipple-bulk6-p2.log")" = 6
+          for activity in restaurant snack_bar; do
+            for mode in M1 M2 M3; do
+              grep -Fx "# ZIPPLE_BULK6_COLLAB_PASS $activity $mode" "$RUNNER_TEMP/zipple-bulk6-p2.log"
+            done
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: zipple-bulk6-p1-authenticated-log
-          path: ${{ runner.temp }}/zipple-bulk6-p1.log
+          name: zipple-bulk6-authenticated-logs
+          path: |
+            ${{ runner.temp }}/zipple-bulk6-p1.log
+            ${{ runner.temp }}/zipple-bulk6-p2.log
           if-no-files-found: warn
           retention-days: 14
