@@ -459,9 +459,10 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
     android.util.Log.e("LoyableQualification",diagnostic)
     throw AssertionError(diagnostic,e)
    }
-   // The whole long scrollable column need not fit inside the viewport.
-   // Prove the active route with its visible heading, then the actual form with its visible field.
-   rule.onNodeWithTag("living-route-1",useUnmergedTree=true).assertExists()
+   // Prove the active route using Material NavigationBar's selected semantics,
+   // independent of transient semantics of a very tall scrollable layout.
+   rule.onNodeWithTag("living-nav-1").assertIsSelected().assertIsDisplayed()
+   rule.onNodeWithTag("living-nav-0").assertIsNotSelected()
    rule.onNodeWithTag("living-route-heading-1",useUnmergedTree=true).performScrollTo().assertIsDisplayed()
    val field=rule.onNode(propertyField,useUnmergedTree=true)
    field.performScrollTo().assertIsDisplayed().performTextReplacement("Brouillon synthétique non enregistré")
