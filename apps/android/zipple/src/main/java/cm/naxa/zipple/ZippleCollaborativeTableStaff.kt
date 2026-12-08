@@ -64,6 +64,7 @@ import java.util.UUID
      OutlinedTextField(reason,{reason=it.take(500)},label={Text(t("Motif","Reason"))},enabled=enabled&&!busy&&pendingRecovery==null)
      Row{Checkbox(checked=replace,onCheckedChange={replace=it},enabled=enabled&&!busy&&pendingRecovery==null);Text(t("Je confirme l’accord du groupe.","I confirm the group agrees."))}
      Button(enabled=enabled&&!busy&&(pendingRecovery!=null||(valid&&present&&replace&&reason.trim().length>=5)),onClick={recover()}){Text(if(pendingRecovery!=null)t("Réessayer la même demande","Retry same request")else t("Confirmer le remplacement","Confirm replacement"))}
+     key(session.member,session.token,site,tableSession){ZippleParticipantReview(api,session,site,tableSession,en,enabled&&!busy&&pendingRecovery==null)}
     }
    }
    if(status.isNotEmpty())Text(when(status){"active"->t("Session collaborative confirmée.","Collaborative session confirmed.");"recovered"->t("Nouvel organisateur confirmé. Ancien accès invalidé.","New organizer confirmed. Previous access invalidated.");"recovery_uncertain"->t("Remplacement non confirmé. Réessayez la même demande ou sollicitez une revue.","Replacement unconfirmed. Retry the same request or request review.");"approved"->t("Participant validé. Il peut actualiser sa page.","Guest approved. They can refresh their page.");else->t("Opération non confirmée. Vérifiez puis réessayez.","Operation unconfirmed. Check and retry.")})

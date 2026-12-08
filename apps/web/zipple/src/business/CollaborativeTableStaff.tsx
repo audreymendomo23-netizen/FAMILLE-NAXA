@@ -1,4 +1,5 @@
 import React,{useRef,useState} from "react";
+import {ParticipantReview} from "./ParticipantReview";
 type Call=(action:string,body?:Record<string,unknown>)=>Promise<any>;
 export const validAdmissionChallenge=(v:string)=>/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v.trim());
 export function CollaborativeTableStaff({sessionId,call,en,disabled,canRecover=false}:{sessionId:string;call:Call;en:boolean;disabled:boolean;canRecover?:boolean}){
@@ -36,7 +37,7 @@ export function CollaborativeTableStaff({sessionId,call,en,disabled,canRecover=f
  <label>{t("Motif","Reason")}<textarea maxLength={500} value={reason} disabled={disabled||busy||uncertain} onChange={e=>Reason(e.target.value)}/></label>
  <label><input type="checkbox" checked={replace} disabled={disabled||busy||uncertain} onChange={e=>Replace(e.target.checked)}/>{t("Je confirme le remplacement de l’organisateur avec l’accord du groupe.","I confirm replacement with the group's agreement.")}</label>
  <button type="button" disabled={disabled||busy||(!uncertain&&(!present||!replace||!validAdmissionChallenge(challenge)||reason.trim().length<5))} onClick={()=>void recover()}>{uncertain?t("Réessayer la même demande","Retry same request"):t("Confirmer le remplacement","Confirm replacement")}</button>
- </details>}</>}
+ </details>}{canRecover&&<ParticipantReview key={sessionId} sessionId={sessionId} call={call} en={en} disabled={disabled||busy||uncertain}/>}</>}
  {status&&<p role="status">{status==="active"?t("Session collaborative confirmée.","Collaborative session confirmed."):status==="recovered"?t("Nouvel organisateur confirmé. L’ancien accès est invalidé.","New organizer confirmed. Previous access invalidated."):status==="recovery_uncertain"?t("Remplacement non confirmé. Ne changez pas de client ; réessayez la même demande ou demandez une revue au responsable.","Replacement unconfirmed. Do not change guests; retry the same request or ask the manager to review."):status==="approved"?t("Participant validé. Il peut actualiser sa page.","Guest approved. They can refresh their page."):t("Opération non confirmée. Vérifiez la table et le code, puis réessayez.","Operation unconfirmed. Check the table and code and retry.")}</p>}
  </details>
 }
