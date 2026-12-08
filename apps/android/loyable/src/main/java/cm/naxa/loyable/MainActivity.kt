@@ -149,12 +149,12 @@ class MainActivity:ComponentActivity(){
  var previousNav by remember(session?.org,session?.member,session?.device,lockGeneration){mutableIntStateOf(0)}
  var backProgress by remember(session?.org,session?.member,session?.device,lockGeneration){mutableFloatStateOf(0f)}
  var backDirection by remember{mutableIntStateOf(1)}
- val drawerState=rememberDrawerState(DrawerValue.Closed)
+ val roleNav=session?.let{it.role in setOf("owner","tenant")&&!it.mustChange&&unlocked==localScope(it)&&it.expiresAt>System.currentTimeMillis()&&(it.role=="owner"||(it.discoveryCompleted&&it.tourCompleted))}==true
+ val drawerState=key(roleNav,lockGeneration){rememberDrawerState(DrawerValue.Closed)}
  var notificationEpoch by remember(session?.org,session?.member,session?.device,lockGeneration){mutableIntStateOf(0)}
  var secondaryRequest by remember(session?.org,session?.member,session?.device,lockGeneration){mutableStateOf<Pair<String,Int>?>(null)}
  var secondarySerial by remember(session?.org,session?.member,session?.device,lockGeneration){mutableIntStateOf(0)}
  fun requestSecondary(id:String){secondarySerial++;secondaryRequest=id to secondarySerial}
- val roleNav=session?.let{it.role in setOf("owner","tenant")&&!it.mustChange&&unlocked==localScope(it)&&it.expiresAt>System.currentTimeMillis()&&(it.role=="owner"||(it.discoveryCompleted&&it.tourCompleted))}==true
  var busy by remember{mutableStateOf(true)}
  var message by remember{mutableStateOf("")}
  var landlordFocus by remember{mutableStateOf<String?>(null)}
@@ -234,7 +234,7 @@ class MainActivity:ComponentActivity(){
  val focusManager=LocalFocusManager.current
  fun navigateLiving(target:Int){dashboardPhoto=null;secondaryRequest=null;if(target!=selectedNav){focusManager.clearFocus(force=true);previousNav=if(target==4)selectedNav.coerceIn(0,3) else 0;selectedNav=target}}
  fun completeLivingBack(){secondaryRequest=null;focusManager.clearFocus(force=true);selectedNav=previousNav;previousNav=0}
- LaunchedEffect(roleNav){if(!roleNav&&drawerState.isOpen)drawerState.snapTo(DrawerValue.Closed)}
+ LaunchedEffect(roleNav,lockGeneration){drawerState.snapTo(DrawerValue.Closed)}
  PredictiveBackHandler(enabled=roleNav&&selectedNav!=0&&!drawerState.isOpen&&!assistantOpen){events->
   try{events.collect{event->backProgress=event.progress.coerceIn(0f,1f);backDirection=if(event.swipeEdge==0)1 else -1};completeLivingBack()}
   finally{backProgress=0f}
@@ -373,8 +373,10 @@ class MainActivity:ComponentActivity(){
   LivingRouteHost(selectedNav,previousNav,backProgress,backDirection){
   key("living-home:"+localScope(s),lockGeneration){
    Column(Modifier.fillMaxWidth().livingRouteSemantics(0,selectedNav),verticalArrangement=Arrangement.spacedBy(12.dp)){
-    LoyableRoleHero(s.role,locale,f.getValue(s.role),selectedNav==0&&!drawerState.isOpen&&!assistantOpen){bitmap,description->
-     if(roleNav&&selectedNav==0)dashboardPhoto=bitmap to description
+    // The route owns preview interactivity; actual modal windows intercept touches separately.
+    // Check live overlay/session state again at the single root opening boundary.
+    LoyableRoleHero(s.role,locale,f.getValue(s.role),selectedNav==0){bitmap,description->
+     if(roleNav&&selectedNav==0&&!drawerState.isOpen&&!assistantOpen)dashboardPhoto=bitmap to description
     }
     if(owner)LoyableModule{OwnerRentPhoto(propertyState.data.value,locale,propertyState.busy.value)} else LoyableModule{TenantDossierSummary(tenantState,locale)}
     LoyableModule{LivingQuickActions(owner,locale,onNavigate={route,id->navigateLiving(route);requestSecondary(id)})}
