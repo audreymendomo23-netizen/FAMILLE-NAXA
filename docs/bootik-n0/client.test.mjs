@@ -239,3 +239,31 @@ test('C05 P2 consigned containers conserve full and empty stock, reservations, t
   assert.throws(()=>consignedLegBalance({...leg,shipped:2,received:3}),{message:'INVALID_CONTAINER_LEG'});
  }
 });
+
+
+test('C05 P3 ZIPPLE bridge candidate preserves native scope, package quantity, agreed XAF and bilateral consent',async()=>{
+ const {planZipplePurchase}=await import('../../apps/server/bootik/distribution-workflow.mjs');
+ const id=n=>'00000000-0000-0000-0000-'+String(n).padStart(12,'0');
+ const buyer={app:'ZIPPLE',organizationId:id(1),siteId:id(2),memberId:id(3),configured:true,business_access:true,space:'restaurant',bar_enabled:true,purchaseAccess:true};
+ const seller={app:'BOOTIK',organizationId:id(4),siteId:id(5),activityId:id(6),profile:'boissons_brasseries',universe:'distributor',stockAccess:true};
+ const relationship={id:id(7),buyerOrganizationId:id(1),buyerSiteId:id(2),sellerOrganizationId:id(4),sellerSiteId:id(5),sellerActivityId:id(6),active:true,buyerConsent:true,sellerConsent:true,family:'beverages'};
+ const line={ingredientId:id(8),unit:'bouteille',qtyMilli:24000,totalXaf:12000};
+ const order={id:id(9),requestId:id(10),buyerOrganizationId:id(1),buyerSiteId:id(2),lines:[line]};
+ const map={ingredientId:id(8),relationshipId:id(7),active:true,bootikBalanceId:id(11),bootikItemId:id(12),buyerSiteId:id(2),sellerSiteId:id(5),sellerActivityId:id(6),family:'beverages',zippleUnit:'bouteille',bootikBaseUnit:'casier',zippleMilliPerBootikUnit:12000,priceFcfa:6000};
+ const input={buyer,seller,relationship,order,mappings:[map]};
+ const plan=planZipplePurchase(input);
+ assert.equal(plan.state,'requires_supplier_approval');assert.equal(plan.lines[0].quantity,'2');
+ assert.equal(plan.lines[0].total_fcfa,'12000');assert.equal(plan.lines[0].zipple_qty_milli,24000);
+ assert.deepEqual(planZipplePurchase(input),plan);
+ assert.deepEqual(planZipplePurchase({...input,buyer:{...buyer,space:'snack_bar',bar_enabled:false}}).lines,plan.lines);
+ for(const delta of [{bar_enabled:false},{space:'bar'},{business_access:false},{purchaseAccess:false},{configured:false},{siteId:id(99)}])
+  assert.throws(()=>planZipplePurchase({...input,buyer:{...buyer,...delta}}),{message:'BRIDGE_SCOPE_DENIED'});
+ for(const delta of [{active:false},{buyerConsent:false},{sellerConsent:false},{sellerSiteId:id(99)}])
+  assert.throws(()=>planZipplePurchase({...input,relationship:{...relationship,...delta}}),{message:'BRIDGE_SCOPE_DENIED'});
+ assert.throws(()=>planZipplePurchase({...input,seller:{...seller,profile:'gaz_energie'}}),{message:'BRIDGE_SCOPE_DENIED'});
+ assert.throws(()=>planZipplePurchase({...input,mappings:[map,map]}),{message:'BRIDGE_MAPPING_REQUIRED'});
+ assert.throws(()=>planZipplePurchase({...input,mappings:[{...map,sellerSiteId:id(99)}]}),{message:'BRIDGE_MAPPING_REQUIRED'});
+ assert.throws(()=>planZipplePurchase({...input,order:{...order,lines:[{...line,qtyMilli:25000}]}}),{message:'BRIDGE_FRACTIONAL_PACKAGE'});
+ assert.throws(()=>planZipplePurchase({...input,order:{...order,lines:[{...line,totalXaf:11999}]}}),{message:'BRIDGE_PRICE_MISMATCH'});
+ assert.throws(()=>planZipplePurchase({...input,order:{...order,lines:[line,line]}}),{message:'BRIDGE_ORDER_INVALID'});
+});
