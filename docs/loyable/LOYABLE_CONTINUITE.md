@@ -3708,3 +3708,7 @@ Remplace les clauses précédentes incompatibles. Réutiliser registre d'alias e
 
 ### 08/12/2026 — Android Stable : qualification Living Experience 9/10
 47998662518 : build vert, recette native rouge (seul livingOwnerDashboardCapture échoue sur property-field-7 ; vidéo H264 2,261222 s sur seuil >=4 s). Correctifs candidats cf02bab5 (fixture propriétaire autonome) et 3588c67e (champ scoped route active, diagnostics, transitions espacées avant saisie des secrets, seuil vidéo inchangé). Nouvelle CI [{"id":48001007508,"name":"LOYABLE Android — Navigation 3 isolated qualification","status":"in_progress","conclusion":null}] ; attendre preuve, ne pas déclarer 10/10. Aucune publication ou mutation de comptes réels.
+
+
+### 08/12/2026 — Android Stable : contre-vérification CI 48001007508
+Build SUCCESS ; native-real-auth FAILURE, 8/10 parcours (contre 9/10 précédemment). Timeout property-field-7 (ligne 449) et tenantUniversalAccountAndMembership (ligne 287). Le nouveau compte de fixture et la vérification de route ne suffisent pas ; cause à confirmer, aucun correctif Android apporté dans cette passe. Ne pas certifier 10/10 ni publier. Aucun compte réel modifié.
