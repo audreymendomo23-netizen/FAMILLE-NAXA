@@ -283,10 +283,14 @@ test("Android ALPHA keeps Material You primary and a role-scoped responsive home
  assert.match(root,/SDK_INT>=31/);
  assert.match(root,/if\(dark\)dynamicDarkColorScheme\(context\)else dynamicLightColorScheme\(context\)/);
  const native=readRegressionSource("apps/android/zipple/src/main/java/cm/naxa/zipple/ZippleBusinessWorkspace.kt","utf8");
- assert.match(native,/val primary=priority\.filter\{it!="profile"\}\.distinct\(\)\.mapNotNull\{id->destinations\.firstOrNull\{it.id==id\}\}\.take\(4\)/);
+ const policy=readRegressionSource("apps/android/zipple/src/main/java/cm/naxa/zipple/ZippleNavigationPolicy.kt","utf8");
+ assert.match(native,/val projection=zippleNavigationProjection\(destinations.map\{it.id\},priority\)/);
+ assert.match(policy,/distinct\(\)\.filter \{ it in allowed && it != ZippleRoute.PROFILE \}\.take\(4\)/);
+ assert.match(native,/val primary=projection.primary.mapNotNull/);
  assert.match(native,/val essentials=primary\.filter/);
  assert.match(native,/if\(maxWidth<320.dp\)/);
- assert.match(native,/when\(if\(tab in allowedIds\)tab else "home"\)/);
+ assert.match(native,/when\(zippleSafeRoute\(route,projection.allowed\).id\)/);
+ assert.match(policy,/requested.takeIf \{ it in allowed \} \?: ZippleRoute.HOME/);
  assert.match(native,/secondary\.forEach/);
 });
 
@@ -310,7 +314,9 @@ test("Android bounded drawer and bottom navigation preserve site and account con
  assert.match(native,/ModalNavigationDrawer\(drawerState=drawerState/);
  assert.match(native,/NavigationBarItem\(selected=tab==d.id,onClick=d.action/);
  assert.match(native,/accountControls\(\)/);
- assert.match(native,/BackHandler\(enabled=!drawerState.isOpen&&tab!="home"\)/);
+ assert.match(native,/PredictiveBackHandler\(enabled=zippleShouldHandleBack\(route,drawerState.isOpen\)\)/);
+ const policy=readRegressionSource("apps/android/zipple/src/main/java/cm/naxa/zipple/ZippleNavigationPolicy.kt","utf8");
+ assert.match(policy,/!drawerOpen && route != ZippleRoute.HOME/);
 });
 
 import {ActivityChoice,ActivityGate,localExperienceCandidate,verifiedActivity,personalContextAction} from "./ActivityGate";
