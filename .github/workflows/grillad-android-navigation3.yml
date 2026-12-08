@@ -64,7 +64,8 @@ jobs:
           disable-animations: true
           script: |
             bash scripts/grillad/android-connected-recipe.sh
-            grep -q 'NAVIGATION_PASS' <(adb logcat -d -s GRILLAD_RECIPE_STAGE:I)
+            adb logcat -d -s GRILLAD_RECIPE_STAGE:I > "$RUNNER_TEMP/grillad-navigation-stage.log"
+            grep -q 'NAVIGATION_PASS' "$RUNNER_TEMP/grillad-navigation-stage.log"
       - name: Destroy isolated stack and credentials
         if: always()
         run: |
