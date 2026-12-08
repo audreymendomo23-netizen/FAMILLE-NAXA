@@ -203,3 +203,20 @@ test("candidate QR explicitly preserves historical path and waits for server adm
  assert.match(source,/collaborationCandidate&&!demo&&menu\?\.channel==="table"/);
  assert.match(source,/collaboration&&!admittedOrder&&!pending/);
 });
+
+import {CollaborativeTableStaff,validAdmissionChallenge} from "./CollaborativeTableStaff";
+test("staff admission candidate waits for explicit activation, preserves historical table operations",()=>{
+ assert.equal(validAdmissionChallenge("10000000-0000-0000-0000-000000000001"),true);
+ for(const bad of ["", "123456","https://example.test","10000000-0000-0000-0000-00000000000Z"])assert.equal(validAdmissionChallenge(bad),false);
+ const html=renderToStaticMarkup(<CollaborativeTableStaff sessionId="10000000-0000-0000-0000-000000000001" call={async()=>{throw Error("no network in render")}} en={false} disabled={false}/>);
+ assert.match(html,/Activer ou retrouver la session collaborative/);
+ assert.match(html,/disabled=""/);
+ assert.doesNotMatch(html,/Participant validé/);
+ const source=readRegressionSource("apps/web/zipple/src/business/Workspace.tsx","utf8");
+ assert.match(source,/collaborationCandidate=false/);
+ assert.match(source,/collaborationCandidate&&canTables&&x.session_id&&x.kind==="table"/);
+ assert.match(source,/x.session_id\?"table_close":"table_open"/);
+ const native=readRegressionSource("apps/android/zipple/src/main/java/cm/naxa/zipple/ZippleBusinessWorkspace.kt","utf8");
+ assert.match(native,/collaborationCandidate:Boolean=false/);
+ assert.match(native,/collaborationCandidate&&canTable&&active!=null&&x.optString\("kind"\)=="table"/);
+});
