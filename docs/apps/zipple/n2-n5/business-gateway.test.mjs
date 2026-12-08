@@ -130,3 +130,12 @@ test("avatar structural validation rejects wrong dimensions and metadata",async(
  assert.equal((await handler(request("own_preferences",{operation:"put_photo",photo:jpeg(384,true)}))).status,400);
  assert.equal(calls.length,1);
 });
+
+test("personal history only exposes own scoped events and refuses caller identity",async()=>{
+ const calls=[];const handler=createBusinessGateway({origins:[origin],rpc:async(name,args)=>{calls.push({name,args});return {events:[]}}});
+ assert.equal((await handler(request("own_history"))).status,200);
+ assert.deepEqual(calls,[{name:"zp_own_history",args:{p_access:digest,p_site:site}}]);
+ for(const body of [{member_id:randomUUID()},{org_id:randomUUID()},{limit:1000}])assert.equal((await handler(request("own_history",body))).status,400);
+ assert.equal((await handler(request("own_history",{},"Guest "+raw))).status,401);
+ assert.equal(calls.length,1);
+});
