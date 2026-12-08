@@ -38,10 +38,10 @@ jobs:
         run: |
           node -e 'require("esbuild").buildSync({entryPoints:["apps/web/zipple/src/business/GuestStudio.test.tsx"],bundle:true,platform:"node",format:"cjs",loader:{".css":"empty"},outfile:"/tmp/zipple-guest-studio.cjs"})'
           node --test /tmp/zipple-guest-studio.cjs
-      - name: Collect approved reference photography (non-blocking source audit)
+      - name: Collect approved reference photography (strict source audit)
         run: |
           python3 -m pip install --break-system-packages Pillow==11.3.0
-          python3 scripts/zipple/build-dining-reference.py
+          python3 scripts/zipple/build-dining-reference.py --strict
       - uses: actions/upload-artifact@v4
         if: always()
         with:

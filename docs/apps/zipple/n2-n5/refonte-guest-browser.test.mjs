@@ -19,6 +19,7 @@ try{
    await page.getByRole("button",{name:"Voir la carte",exact:true}).click();
    if(width===412){const download=page.waitForEvent("download");await page.getByRole("button",{name:"Télécharger la carte PDF",exact:true}).click();const file=await download;const p=await file.path();assert.equal((await readFile(p)).subarray(0,5).toString(),"%PDF-");assert.match(file.suggestedFilename(),/\.pdf$/);await file.saveAs("zipple-browser-proof/carte-demo.pdf");}
    const experiences=page.getByRole("group",{name:"Expériences de la carte"});
+   if(width===412){const pack=await page.request.get(base+"/assets/dining-reference/index.json");assert.equal(pack.status(),200);const index=await pack.json();assert.ok(index.references.length>=18,"photo pack missing");for(const row of index.references){const photo=await page.request.get(base+row.path);assert.equal(photo.status(),200);const data=await photo.body();assert.equal(data.subarray(0,4).toString(),"RIFF");assert.equal(data.subarray(8,12).toString(),"WEBP")}}
    await experiences.getByRole("button",{name:/Comptoir virtuel/}).click();
    const drink=page.getByRole("spinbutton",{name:/Jus de gingembre/});
    await drink.fill("1");
