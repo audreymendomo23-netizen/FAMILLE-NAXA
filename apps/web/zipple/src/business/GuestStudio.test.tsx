@@ -24,7 +24,7 @@ test("studio uses only catalogue choices, prices and stock",async()=>{
  assert.match(html,/aria-pressed="true"/);
  assert.match(html,/Aperçu des choix/);
  const snack=renderToStaticMarkup(<GuestStudio itemName={item.name} groups={groups} selected={{}} onChange={()=>{}} en={false} disabled={true} snack={true} price={item.price_xaf}/>);
- assert.match(snack,/Votre formule/);
+ assert.match(snack,/Votre grillade/);
  assert.match(snack,/Choix requis restants/);
  const body={request_id:"studio-test",lines:[{item_id:item.id,qty:2,choices:serializeChoices(groups,selected)}]};
  const result=await api("guest_order_create",body);
@@ -140,7 +140,7 @@ test("home shortcuts are limited to three authorized role priorities and exclude
  assert.deepEqual(homeDestinations({priority:["home","profile","cash","cash","erp","orders","station"]},["home","profile","orders","station"]),["orders","station"]);
 });
 
-import {menuCategories,visibleMenuItems,diningUniverses,diningUniverseItems} from "./guest-menu-view.mjs";
+import {menuCategories,visibleMenuItems,diningUniverses,diningUniverseItems,beverageFamily,beverageFamilies,isGrillItem} from "./guest-menu-view.mjs";
 import {readFileSync as readRegressionSource} from "node:fs";
 test("table bill capability stays available without granting floor management",()=>{
  for(const role of ["server","cashier"]){
@@ -290,14 +290,14 @@ test("Android ALPHA keeps Material You primary and a role-scoped responsive home
  assert.match(native,/secondary\.forEach/);
 });
 
-test("dining universes are derived only from actual published posts and preserve all items",()=>{
+test("dining universes use published posts or explicit category and preserve all items",()=>{
  const items=[{id:"a",post:"kitchen"},{id:"b",post:"bar"},{id:"c"},{id:"d",post:"bar",available:false}];
  assert.deepEqual(diningUniverses(items,"restaurant"),["all","kitchen","bar"]);
  assert.deepEqual(diningUniverseItems(items,"restaurant","bar").map(i=>i.id),["b","d"]);
  assert.deepEqual(diningUniverseItems(items,"restaurant","all"),items);
- assert.deepEqual(diningUniverses(items,"snack_bar"),["all"]);
- assert.deepEqual(diningUniverseItems(items,"snack_bar","bar"),items);
- assert.deepEqual(diningUniverses([{id:"b",category:"Boissons"}],"restaurant"),["all"]);
+ assert.deepEqual(diningUniverses(items,"snack_bar"),["all","bar"]);
+ assert.deepEqual(diningUniverseItems(items,"snack_bar","bar").map(i=>i.id),["b","d"]);
+ assert.deepEqual(diningUniverses([{id:"b",category:"Boissons"}],"restaurant"),["all","bar"]);
 });
 test("Android bounded drawer and bottom navigation preserve site and account controls",()=>{
  const root=readRegressionSource("apps/android/zipple/src/main/java/cm/naxa/zipple/MainActivity.kt","utf8");
@@ -390,3 +390,5 @@ test("supervised cash review requires explicit action, no automatic refund or re
 
 import {ExperienceHome} from "./ExperienceShell";
 test("polished home presents at most three authorized actions and accessible empty state",()=>{const actions=[{id:"cash",title:"Caisse",desc:"Encaisser"},{id:"orders",title:"Commandes",desc:"Servir"},{id:"attendance",title:"Pointage",desc:"Présence"},{id:"other",title:"Ne pas afficher",desc:"Other"}];const v=renderToStaticMarkup(<ExperienceHome actions={actions} en={false} onNavigate={()=>{}}/>);assert.match(v,/À portée de main/);assert.match(v,/Caisse/);assert.match(v,/Commandes/);assert.doesNotMatch(v,/Ne pas afficher/);assert.match(renderToStaticMarkup(<ExperienceHome actions={[]} en={false} onNavigate={()=>{}}/>),/espaces attribués/)});
+
+test("Cameroon dining: grill-only snack builder and published beverage families",()=>{const items=[{id:"fish",category:"Grillades",post:"snack"},{id:"burger",category:"Sandwichs",post:"snack"},{id:"beer",category:"Boissons",subcategory:"Bières",post:"snack"},{id:"juice",category:"Jus naturels",post:"snack"},{id:"wine",category:"Champagnes",post:"snack"},{id:"whisky",category:"Spiritueux",post:"snack"},{id:"unknown",name:"Whisky surprise",category:"Plats",post:"snack"}];assert.deepEqual(diningUniverses(items,"snack_bar"),["all","grill","bar"]);assert.deepEqual(diningUniverseItems(items,"snack_bar","grill").map(i=>i.id),["fish"]);assert.deepEqual(beverageFamilies(items),["cold","juice","wine","spirits"]);assert.equal(beverageFamily(items[6]),null);assert.equal(isGrillItem(items[1]),false);assert.deepEqual(diningUniverseItems(items,"snack_bar","all"),items);assert.deepEqual(diningUniverses([items[1]],"snack_bar"),["all"]);});

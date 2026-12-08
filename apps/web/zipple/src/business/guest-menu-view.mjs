@@ -7,11 +7,34 @@ export function visibleMenuItems(items,search,category){
  return items.filter(i=>(!category||i.category?.trim()===category)&&[i.name,i.category,i.subcategory,i.variant].map(v=>String(v??"")).join(" ").toLocaleLowerCase("fr").includes(query));
 }
 
-// Only published preparation posts define the visual universe. All remains available.
+// Presentation only. Exact category/subcategory labels, never guess from a product name.
+const normalize=value=>String(value??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+const families={
+ cold:["bieres","biere","beer","beers","sodas","soda","boissons gazeuses","eaux","eau","eau minerale","boissons maltees","boissons energetisantes","soft drinks","water"],
+ spirits:["spiritueux","whisky","whiskies","whiskey","cognac","rhum","vodka","gin","liqueurs","spirits"],
+ wine:["vin","vins","vin rouge","vins rouges","vin blanc","vins blancs","vin rose","vins roses","champagne","champagnes","effervescents","vins et champagnes","wine","wines","sparkling wine"],
+ juice:["jus","jus naturels","jus naturel","jus frais","jus de fruits","jus maison","cocktails sans alcool","mocktails","fresh juices","juice","juices"],
+ other:["boisson","boissons","drinks","beverages","cocktails","bar","boissons alcoolisees","boissons non alcoolisees"]
+};
+export function beverageFamily(item){
+ for(const value of [item.subcategory,item.category]){
+  const key=normalize(value);
+  for(const [family,labels] of Object.entries(families))if(labels.includes(key)&&family!=="other")return family;
+ }
+ return item.post==="bar"||[item.category,item.subcategory].some(v=>families.other.includes(normalize(v)))?"other":null;
+}
+export function isGrillItem(item){return !beverageFamily(item)&&[item.category,item.subcategory].some(v=>["grillade","grillades","braise","braises","grillades et braises","grill","barbecue","soya","grilled food"].includes(normalize(v)))}
 export function diningUniverses(items,space){
- return space==="restaurant"&&items.some(i=>i.post==="bar")?["all","kitchen","bar"]:["all"];
+ const result=["all"];
+ if(space==="restaurant"&&items.some(i=>i.post==="kitchen"&&!beverageFamily(i)))result.push("kitchen");
+ if(space==="snack_bar"&&items.some(isGrillItem))result.push("grill");
+ if(["restaurant","snack_bar"].includes(space)&&items.some(i=>beverageFamily(i)))result.push("bar");
+ return result;
 }
 export function diningUniverseItems(items,space,universe){
  if(!diningUniverses(items,space).includes(universe)||universe==="all")return items;
- return items.filter(i=>i.post===universe);
+ if(universe==="bar")return items.filter(i=>beverageFamily(i));
+ if(universe==="grill")return items.filter(isGrillItem);
+ return items.filter(i=>i.post==="kitchen"&&!beverageFamily(i));
 }
+export function beverageFamilies(items){return ["cold","juice","wine","spirits","other"].filter(f=>items.some(i=>beverageFamily(i)===f))}
