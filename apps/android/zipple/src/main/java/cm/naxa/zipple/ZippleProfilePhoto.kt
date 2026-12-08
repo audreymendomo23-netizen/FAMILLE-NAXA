@@ -108,3 +108,30 @@ internal suspend fun zippleOwnPreferences(api:ZippleBusiness,s:Session,site:Stri
  if(state.failed)Text(t("Photo indisponible. Réessayez en ligne.","Photo unavailable. Try again online."))
  if(message.isNotEmpty())Text(message)
 }
+
+@Composable internal fun ZipplePersonalHistory(api:ZippleBusiness,session:Session,site:String,en:Boolean,online:Boolean){
+ val t:(String,String)->String={fr,eng->if(en)eng else fr}
+ var refresh by remember{mutableIntStateOf(0)}
+ var rows by remember(session.member,site){mutableStateOf<List<org.json.JSONObject>>(emptyList())}
+ var status by remember{mutableStateOf("loading")}
+ LaunchedEffect(session.member,site,session.token,online,refresh){
+  rows=emptyList();status=if(online)"loading" else "offline"
+  if(online)try{
+   val d=api.call(session,site,"own_history") as? org.json.JSONObject?:error("HISTORY")
+   val events=d.getJSONArray("events");rows=(0 until events.length()).map{events.getJSONObject(it)};status="ready"
+  }catch(c:CancellationException){throw c}catch(_:Exception){status="error"}
+ }
+ Text(t("Mon activité de profil","My profile activity"),style=MaterialTheme.typography.titleMedium)
+ Text(t("Derniers changements personnels sur cet établissement.","Recent personal changes at this site."))
+ TextButton(enabled=online&&status!="loading",onClick={refresh++}){Text(t("Actualiser","Refresh"))}
+ if(status!="ready")Text(if(status=="loading")t("Chargement…","Loading…")else t("Historique indisponible. Réessayez en ligne.","History unavailable. Try again online."))
+ else if(rows.isEmpty())Text(t("Aucune modification enregistrée.","No recorded changes."))
+ else rows.forEach{row->
+  val label=when(row.optString("event")){"photo_updated"->t("Photo de profil modifiée","Profile photo updated");"photo_deleted"->t("Photo de profil supprimée","Profile photo removed");"accessibility_updated"->t("Préférences d’accessibilité modifiées","Accessibility preferences updated");else->null}
+  if(label!=null){
+   val raw=row.optString("created_at")
+   val date=runCatching{java.time.OffsetDateTime.parse(raw).atZoneSameInstant(java.time.ZoneId.of("Africa/Douala")).format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"))}.getOrDefault("")
+   Text(label,style=MaterialTheme.typography.bodyLarge);if(date.isNotEmpty())Text(date,style=MaterialTheme.typography.bodySmall)
+  }
+ }
+}
