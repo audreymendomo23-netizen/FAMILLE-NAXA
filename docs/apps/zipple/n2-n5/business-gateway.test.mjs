@@ -227,3 +227,18 @@ test("exact collection status is read-only, scoped and candidate gated",async()=
  assert.equal((await on(request("collaboration_collection_status",{request_id:"invalid"}))).status,400);
  assert.equal(calls.length,1);
 });
+
+test("specialist delegation is isolated from existing operational grants",async()=>{
+ const calls=[];const rpc=async(name,args)=>{calls.push({name,args});return true};
+ const off=createBusinessGateway({rpc,origins:[origin]});
+ const on=createBusinessGateway({rpc,origins:[origin],allowExperienceCandidate:true});
+ const body={member_id:site,role:"stock",enabled:true};
+ assert.equal((await off(request("specialist_grant",body))).status,403);
+ assert.equal((await off(request("specialist_workspace"))).status,403);
+ assert.equal((await on(request("specialist_workspace"))).status,200);
+ assert.equal((await on(request("specialist_grant",body))).status,200);
+ assert.deepEqual(calls,[{name:"zp_specialist_workspace",args:{p_access:digest,p_site:site}},{name:"zp_specialist_grant",args:{p_access:digest,p_site:site,p_member:site,p_role:"stock",p_enabled:true}}]);
+ for(const invalid of [{...body,role:"manager"},{...body,enabled:"true"},{...body,org_id:site}])assert.equal((await on(request("specialist_grant",invalid))).status,400);
+ assert.equal((await on(request("specialist_workspace",{member_id:site}))).status,400);
+ assert.equal(calls.length,2);
+});

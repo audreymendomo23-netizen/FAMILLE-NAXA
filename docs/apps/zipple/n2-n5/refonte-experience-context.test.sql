@@ -38,7 +38,29 @@ begin
  if public.zp_can_operate('32000000-0000-0000-0000-000000000002',s,'stock') or public.zp_can_operate('32000000-0000-0000-0000-000000000002',s,'security') or public.zp_can_operate('32000000-0000-0000-0000-000000000002',s,'plonge') then raise exception 'UNPROVEN_SPECIALIZED_GRANT';end if;
  begin perform public.zp_experience_context(repeat('b',64),gen_random_uuid());raise exception 'FOREIGN_SITE';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
  if public.zp_experience_context(repeat('a',64),s)->>'role'<>'promoteur' then raise exception 'OWNER_CONTEXT';end if;
+
+ if public.zp_specialist_workspace(repeat('b',64),s)->'roles' is distinct from '[]'::jsonb then raise exception 'IMPLICIT_SPECIALIST';end if;
+ begin perform public.zp_specialist_grant(repeat('b',64),s,'32000000-0000-0000-0000-000000000002','stock',true);raise exception 'SELF_GRANT';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
+ perform public.zp_specialist_grant(repeat('a',64),s,'32000000-0000-0000-0000-000000000002','stock',true);
+ perform public.zp_specialist_grant(repeat('a',64),s,'32000000-0000-0000-0000-000000000002','stock',true);
+ perform public.zp_specialist_grant(repeat('a',64),s,'32000000-0000-0000-0000-000000000002','plonge',true);
+ perform public.zp_specialist_grant(repeat('a',64),s,'32000000-0000-0000-0000-000000000002','security',true);
+ insert into public.zp_ingredients(id,org_id,site_id,name,sku,unit,reorder_milli) values('92000000-0000-0000-0000-000000000001','22000000-0000-0000-0000-000000000001',s,'Rice','RICE','kg',2000);
+ insert into public.zp_work_items(org_id,site_id,author_id,assignee_id,kind,title,detail,category,priority) values
+ ('22000000-0000-0000-0000-000000000001',s,'32000000-0000-0000-0000-000000000001','32000000-0000-0000-0000-000000000002','incident','Assigned safety','Fixture','safety','normal'),
+ ('22000000-0000-0000-0000-000000000001',s,'32000000-0000-0000-0000-000000000001','32000000-0000-0000-0000-000000000001','incident','Other safety','Fixture','safety','normal');
+ v:=public.zp_specialist_workspace(repeat('b',64),s);
+ if v->'roles' is distinct from '["plonge","security","stock"]'::jsonb or jsonb_array_length(v->'stock')<>1 or v->'stock'->0 ? 'remaining_cost' or jsonb_array_length(v->'tasks')<>1 or v->'tasks'->0->>'title'<>'Assigned safety' then raise exception 'SPECIALIST_SCOPE';end if;
+ if jsonb_array_length(v->'members')<>0 or jsonb_array_length(v->'sites')<>0 then raise exception 'STAFF_DIRECTORY_LEAK';end if;
+ if (select count(*) from public.zp_specialist_grant_events where site_id=s)<>3 then raise exception 'GRANT_DUPLICATE_EVENT';end if;
+ begin perform public.zp_erp_snapshot(repeat('b',64),s);raise exception 'ERP_ELEVATION';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
+ begin perform public.zp_specialist_workspace(repeat('b',64),gen_random_uuid());raise exception 'FOREIGN_SPECIALIST';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
+ if jsonb_array_length(public.zp_specialist_workspace(repeat('a',64),s)->'sites')<>2 then raise exception 'OWNER_SCOPES';end if;
+ perform public.zp_specialist_grant(repeat('a',64),s,'32000000-0000-0000-0000-000000000002','stock',false);
+ if jsonb_array_length(public.zp_specialist_workspace(repeat('b',64),s)->'stock')<>0 then raise exception 'REVOKED_STOCK';end if;
  update public.zp_site_modes set space='snack_bar',bar_enabled=false,delivery_enabled=false where site_id=s;
+ if public.zp_specialist_workspace(repeat('b',64),s)->'roles' ? 'plonge' then raise exception 'SNACK_PLONGE';end if;
+ begin perform public.zp_specialist_grant(repeat('a',64),s,'32000000-0000-0000-0000-000000000002','plonge',true);raise exception 'SNACK_GRANT';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
  if public.zp_experience_context(repeat('b',64),s)->>'space'<>'snack_bar' then raise exception 'SNACK_CONTEXT';end if;
 end$$;
 reset role;
