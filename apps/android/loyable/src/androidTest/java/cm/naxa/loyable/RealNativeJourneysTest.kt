@@ -354,6 +354,9 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
      rule.mainClock.autoAdvance=true
      rule.waitUntil(15000){toggle.fetchSemanticsNode().config[SemanticsProperties.StateDescription]=="Mode nuit"&&rule.onAllNodesWithTag("living-theme-transition").fetchSemanticsNodes().isEmpty()}
      captureLivingPng("login-night.png")
+     // Separate both actual transitions in wall-clock time for the recorder.
+     // Credentials are still absent. Keep the >=4 second evidence requirement.
+     Thread.sleep(3000)
      rule.mainClock.autoAdvance=false
      toggle.performClick();advanceMotion()
      rule.mainClock.autoAdvance=true
@@ -441,8 +444,15 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.waitForIdle()
   rule.onNodeWithTag("living-route-heading-1",useUnmergedTree=true).assertExists()
   if(role=="owner"){
-   readyTag("property-field-7")
-   val field=rule.onNodeWithTag("property-field-7")
+   // Scope the lookup to the placed route, not hidden route descendants.
+   val propertyField=hasTestTag("property-field-7") and hasAnyAncestor(hasTestTag("living-route-1"))
+   try{rule.waitUntil(30000){rule.onAllNodes(propertyField and isEnabled(),useUnmergedTree=true).fetchSemanticsNodes().size==1}}catch(e:Exception){
+    val tags=listOf("living-route-1","living-route-heading-1","property-field-7")
+    val counts=tags.joinToString(","){tag->tag+"="+rule.onAllNodesWithTag(tag,useUnmergedTree=true).fetchSemanticsNodes().size}
+    val unavailable=rule.onAllNodesWithText("Demande indisponible").fetchSemanticsNodes().size
+    throw AssertionError("Property shortcut readiness: "+counts+" unavailable="+unavailable,e)
+   }
+   val field=rule.onNode(propertyField,useUnmergedTree=true)
    field.performScrollTo().assertIsDisplayed().performTextReplacement("Brouillon synthétique non enregistré")
    rule.onNodeWithTag("living-nav-2").performClick()
    rule.waitForIdle()
@@ -496,7 +506,7 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   preview.assertIsDisplayed()
  }
  @Test fun livingOwnerDashboardCapture(){
-  val f=fixture();val api=api(f);val v=f.getJSONObject("architecture").getJSONObject("owner")
+  val f=fixture();val api=api(f);val v=f.getJSONObject("dashboardOwner")
   captureLivingDashboard(api,v.getString("login"),v.getString("password"),"owner")
  }
  @Test fun livingTenantDashboardCapture(){
