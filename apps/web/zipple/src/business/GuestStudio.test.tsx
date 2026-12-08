@@ -411,7 +411,16 @@ test("cutout media rejects opaque JPEG and arbitrary input; explicit PNG signatu
 
 test("real transparent PNG fixture passes the frontend signature check",()=>assert.equal(pngCutout("iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAYAAABccqhmAAABPklEQVR42u3UMQ0AAAjAMKQhDedggI+LpE1mYdGVfSmAvwwADMAAwAAMAAzAAMAADAAMwADAAAwADMAAwAAMAAzAAMAAAAMADAAwAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADYDFNQvh9e5MnvAAAAAElFTkSuQmCC"),true));
 
-import {referenceId,approvedReferences,referenceCandidates} from "./DiningReferences";
+import {referenceId,approvedReferences,referenceCandidates,createReferenceLoader} from "./DiningReferences";
 test("reference catalog is distinct from commerce; exact matching and provenance enforced",()=>{assert.equal(referenceId("Ndolé"),"ndole");assert.equal(referenceId("Ndolé royal de la maison"),null);assert.equal(referenceId("Whisky marque"),null);assert.ok(referenceCandidates.length>=90);assert.deepEqual(approvedReferences({references:[{id:"ndole",path:"https://untrusted.test/a.jpg"}]}),[]);});
 
 test("reference packs never substitute branded beverages with generic glasses",()=>{assert.equal(referenceId("Whisky"),"whisky-glass");assert.equal(referenceId("Johnnie Walker Black Label"),null);assert.equal(referenceId("Castel Beer"),null);assert.equal(referenceId("Champagne"),"champagne-glass");});
+
+test("reference manifest retries transient errors and caches only a validated pack",async()=>{
+ const good={id:"ndole",file:"Plat de ndolè au poulet dans un restaurant camerounais.jpg",author:"Mbiappa William",license:"CC0-1.0",path:"/assets/dining-reference/ndole-51979e71bbe46a6b.webp",source:"https://commons.wikimedia.org/wiki/File:Plat_de_ndol%C3%A8_au_poulet_dans_un_restaurant_camerounais.jpg",license_url:"https://creativecommons.org/publicdomain/zero/1.0/",modifications:"WebP"};
+ let calls=0;
+ const load=createReferenceLoader(async()=>{calls++;if(calls===1)return new Response(null,{status:503});if(calls===2)return new Response(JSON.stringify({references:[]}));return new Response(JSON.stringify({references:[good]}));});
+ assert.deepEqual(await load(),[]);assert.deepEqual(await load(),[]);
+ const p=load();assert.equal(load(),p);
+ assert.equal((await p)[0].id,"ndole");assert.equal((await load())[0].id,"ndole");assert.equal(calls,3);
+});
