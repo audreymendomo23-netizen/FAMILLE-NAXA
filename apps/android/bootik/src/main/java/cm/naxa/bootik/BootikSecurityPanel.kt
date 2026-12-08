@@ -52,7 +52,7 @@ import java.util.UUID
  Button(enabled=!busy&&reason.trim().length>=3&&(limit.toIntOrNull()?:0) in 1..50,onClick={task{change("session-limit",JSONObject().put("limit",limit.toInt()))}}){Text("Enregistrer le plafond")}
  Text("Employé à déléguer")
  members.filter{it.getString("user_id")!=session.member&&it.getString("role")!="promoteur"&&it.optBoolean("active")}.forEach{x->Row{RadioButton(target==x.getString("user_id"),{target=x.getString("user_id");selected=emptySet()},enabled=!busy);Text(x.getString("user_id").take(8)+" • "+x.optString("function_code",x.getString("role")))}}
- listOf("director" to "Directeur","site_manager" to "Responsable site","stock_manager" to "Stock","buyer" to "Achats","cashier" to "Caissier","accountant" to "Comptable","auditor" to "Auditeur","delivery" to "Livreur","territory_manager" to "Territoire","sales" to "Commercial","picker" to "Préparateur","collection" to "Recouvrement","crm" to "CRM").forEach{(k,n)->Row{RadioButton(profile==k,{profile=k},enabled=!busy);Text(n)}}
+ BootikAccountCatalog.nativeFunctions.forEach{(k,n)->Row{RadioButton(profile==k,{profile=k},enabled=!busy);Text(n)}}
  Button(enabled=!busy&&target.isNotBlank()&&reason.trim().length>=3,onClick={task{change("member-role",JSONObject().put("member_id",target).put("function_code",profile))}}){Text("Attribuer la fonction")}
  Text("Activités autorisées (liste vide = aucun accès métier)")
  acts.forEach{x->val id=x.getString("id");Row{Checkbox(id in selected,{selected=if(it)selected+id else selected-id},enabled=!busy&&target.isNotBlank());Text(x.getString("display_name"))}}

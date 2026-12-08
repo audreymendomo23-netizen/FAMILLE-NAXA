@@ -1,0 +1,22 @@
+package cm.naxa.bootik
+import org.junit.Test
+import org.junit.Assert.*
+import cm.naxa.bootik.domain.RetailProfileCode
+import cm.naxa.bootik.domain.DistributorProfileCode
+class BootikAccountCatalogTest {
+ @Test fun accountsReuseNativeFunctions(){
+  assertEquals(9,BootikAccountCatalog.accounts("retailer").size)
+  assertEquals(13,BootikAccountCatalog.accounts("distributor").size)
+  assertEquals(13,BootikAccountCatalog.nativeFunctions.size)
+  for(u in listOf("retailer","distributor")){
+   val rows=BootikAccountCatalog.accounts(u)
+   assertEquals(rows.size,rows.map{it.code}.distinct().size)
+   assertEquals(1,rows.count{it.code=="promoteur"})
+   assertTrue(rows.filter{it.code!="promoteur"}.all{x->BootikAccountCatalog.nativeFunctions.any{it.first==x.code}})
+  }
+  assertTrue(BootikAccountCatalog.accounts("unknown").isEmpty())
+  assertTrue(RetailProfileCode.entries.all{BootikAccountCatalog.stockFocus(it.code)!=null})
+  assertTrue(DistributorProfileCode.entries.all{BootikAccountCatalog.stockFocus(it.code)!=null})
+  assertNull(BootikAccountCatalog.stockFocus("unknown"))
+ }
+}

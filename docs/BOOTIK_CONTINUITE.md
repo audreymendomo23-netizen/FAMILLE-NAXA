@@ -723,3 +723,36 @@ Références : ZIPPLE dc7ab01a / naxa-startup.ts et CSS (blobs identiques à LOY
 
 ### Contradiction ZIPPLE — 08/12/2026
 Source native : branche work/zipple-refonte-experiences-metier-20261208, 149f54e5, ExperienceShell.tsx et ZIPPLE_REFONTE_EXPERIENCES_V1_0.md. Deux univers seulement : restaurant (Restaurant-Bar, module Bar activable) et snack_bar. Pas de troisième espace bar ni de code restaurant_bar inventé ; candidat de compatibilité rectifié en conséquence. La preuve de Bar activé doit être fournie côté serveur, jamais par une déclaration client. Pont non raccordé. Le chantier ZIPPLE parallèle est préservé (aucune écriture sur sa branche).
+
+
+## 08/12/2026 — D6 : comptes professionnels par univers et continuité simultanée
+Mandat fondateur : lister les comptes Détaillants/Distributeurs et poursuivre en parallèle refonte, stocks, B2B, pont ZIPPLE et démarrage ; rôle Principal ERP Product & Identity Architect, UX/IAM/QA. Baseline 3b8778db, CI 48038096650 SUCCESS et frontière same-origin 48038096788 SUCCESS ; le lot animation et contrat B2B précédent est donc qualifié par cette CI isolée, pas en production ni visuellement sur appareil réel. Source normative cahier V1.1 §§4.2–4.3 et 16–19 ; codes natifs contrôlés dans bootik_auth.sql et SecurityPanel. Ne pas assimiler 22 profils d'activité à des comptes ni les rôles techniques promoteur/manager/staff à la fonction fine.
+
+### Comptes de référence Détaillants (9)
+1. Promoteur / Propriétaire — promoteur — Pilotage et organisation
+2. Directeur / Gérant — director — Gestion opérationnelle
+3. Responsable de site — site_manager — Équipe et opérations du site
+4. Responsable de stock — stock_manager — Stocks, inventaires, ruptures
+5. Responsable achats — buyer — Approvisionnement et réception
+6. Caissier / Vendeur — cashier — Ventes et caisse
+7. Comptable — accountant — Lecture financière selon droits
+8. Livreur — delivery — Missions et réception
+9. Auditeur / Contrôleur — auditor — Contrôle en lecture limitée
+
+### Comptes de référence Distributeurs (13)
+1. Promoteur / Administrateur — promoteur — Pilotage de l'organisation
+2. Directeur commercial — director — Objectifs et performance
+3. Responsable régional / Territorial — territory_manager — Supervision des zones
+4. Responsable dépôt / Entrepôt — site_manager — Opérations du dépôt
+5. Approvisionneur / Acheteur — buyer — Achats et réceptions
+6. Gestionnaire de stock — stock_manager — Disponibilités et inventaires
+7. Responsable CRM — crm — Portefeuille et réseau de commerces
+8. Commercial terrain — sales — Prospection et commandes
+9. Préparateur de commandes — picker — Picking et chargement
+10. Chauffeur / Livreur — delivery — Tournées et preuves de réception
+11. Caissier / Agent de recouvrement — collection — Créances et encaissements autorisés
+12. Comptable — accountant — Lecture financière selon droits
+13. Auditeur / Contrôleur — auditor — Contrôle en lecture limitée
+
+Caissier distinct du recouvrement possible via cashier (code existant) ; support interne dédié sans code natif : à spécifier, pas de compte fictif. Promoteur créé par administration centrale My NAXA, demandes nominatives employé par promoteur via member-request existant et affectations activité/site/ressource ; aucune inscription autonome, aucun compte réel créé. Codes conservés : 13 fonctions employé ; rôle technique manager pour director/site_manager/stock_manager/buyer/accountant/auditor/territory_manager/picker, staff pour cashier/delivery/sales/collection/crm. Les fonctions territory_manager/sales/delivery/collection/crm sont actuellement limitées à activities/catalog et opérations communes (B2B non raccordé) ; accountant/auditor sont principalement lecture ; aucun élargissement implicite ni promesse de droits complets. Le contrat session actuel ne transmet pas la fonction fine : ne pas déduire depuis l'intitulé ou choix client. Exiger claims serveur/endpoint de contexte et vérification autorisée avant les dashboards spécialisés.
+Lot Web/Android : catalogue comptes par univers dans Équipe du promoteur, lien vers demande de comptes existante, noms/fonctions issus de team, libellés des 13 fonctions harmonisés, aperçu des activités autorisées et repères stock pour 22 profils (intitulés cibles et non capacités attestées). Tests unitaires Web/Kotlin ajoutés. Aucun changement des permissions SQL, données, tarifs, Identity V2, autres applications ni publication volontaire. Restent D4B/D5/D6 : dashboards selon fonction authentifiée, navigation et stock isolés par activité, compte/photo, RC et rendu réel, B2B/stock temps réel/livraison, gaz et pont ZIPPLE ; tâches ouvertes, ne pas les clôturer sur ce commit ni créer de compte fictif. CI à vérifier sur nouvelle révision ; continuer sur branche BOOTIK existante et protéger les travaux concurrents par SHA.
