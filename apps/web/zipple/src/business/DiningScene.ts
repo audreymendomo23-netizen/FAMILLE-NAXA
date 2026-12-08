@@ -15,7 +15,7 @@ export function fitScenePhoto(width:number,height:number,maxWidth:number,maxHeig
  const scale=Math.min(maxWidth/width,maxHeight/height);return [width*scale,height*scale]
 }
 export function localReferenceTexture(path:string){return /^\/assets\/dining-reference\/[a-z0-9-]+-[a-f0-9]{16}\.webp$/.test(path)}
-export function createDiningScene(canvas:HTMLCanvasElement,mode:string,cards:SceneCard[],onLost:()=>void){
+export function createDiningScene(canvas:HTMLCanvasElement,mode:string,cards:SceneCard[],onLost:()=>void,onScans?:(assets:string[])=>void){
  const gl=canvas.getContext("webgl",{alpha:false,antialias:true,depth:true,preserveDrawingBuffer:false,powerPreference:"low-power"});
  if(!gl)throw Error("WEBGL_UNAVAILABLE");
  let disposed=false,angle=0,zoom=1,lift=0,frame=0;const scanAbort=new AbortController(),scanUrls=new Set<string>();canvas.dataset.scanCount="0";const reduced=typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -32,7 +32,7 @@ export function createDiningScene(canvas:HTMLCanvasElement,mode:string,cards:Sce
  gl.vertexAttribPointer(position,3,gl.FLOAT,false,32,0);gl.vertexAttribPointer(uv,2,gl.FLOAT,false,32,12);gl.vertexAttribPointer(normal,3,gl.FLOAT,false,32,20);gl.uniform1i(uTex,0);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
  const blank=gl.createTexture();if(!blank)throw Error("TEXTURE");textures.push(blank);gl.bindTexture(gl.TEXTURE_2D,blank);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([255,255,255,255]));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
  const photos=new Map<string,{texture:WebGLTexture;width:number;height:number}>();
- const meshCache=new Map<number[],Float32Array>();const scans=new Map<string,{vertices:number[];texture:WebGLTexture}>();
+ const meshCache=new Map<number[],Float32Array>();const scans=new Map<string,{vertices:number[];texture:WebGLTexture;asset:string}>();
  function draw(vertices:number[],color:C,texture?:WebGLTexture,gloss=.1,grain=.03){let data=meshCache.get(vertices);if(!data){const v:number[]=[];for(let i=0;i<vertices.length;i+=15){const ax=vertices[i+5]-vertices[i],ay=vertices[i+6]-vertices[i+1],az=vertices[i+7]-vertices[i+2],bx=vertices[i+10]-vertices[i],by=vertices[i+11]-vertices[i+1],bz=vertices[i+12]-vertices[i+2];const n=[ay*bz-az*by,az*bx-ax*bz,ax*by-ay*bx];const len=Math.hypot(...n)||1;for(let j=0;j<3;j++)v.push(...vertices.slice(i+j*5,i+j*5+5),...n.map(k=>k/len));}data=new Float32Array(v);if(meshCache.size<300)meshCache.set(vertices,data)}gl.bindTexture(gl.TEXTURE_2D,texture??blank);gl.uniform3fv(uColor,color);gl.uniform1f(uPhoto,texture?1:0);gl.uniform1f(uGloss,gloss);gl.uniform1f(uGrain,grain);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STREAM_DRAW);gl.drawArrays(gl.TRIANGLES,0,data.length/8);}
  function quad(a:V,b:V,c:V,d:V,col:C,texture?:WebGLTexture){draw([...a,0,0,...b,1,0,...c,1,1,...a,0,0,...c,1,1,...d,0,1],col,texture)}
  function box(x:number,y:number,z:number,w:number,h:number,depth:number,col:C){
@@ -79,7 +79,7 @@ export function createDiningScene(canvas:HTMLCanvasElement,mode:string,cards:Sce
     const url=URL.createObjectURL(texture);scanUrls.add(url);const img=new Image();images.push(img);
     const release=()=>{URL.revokeObjectURL(url);scanUrls.delete(url)};
     img.onerror=release;img.onload=()=>{release();if(disposed||gl.isContextLost()||img.naturalWidth>768||img.naturalHeight>768||!img.naturalWidth||!img.naturalHeight)return;let t:WebGLTexture|null=null;
-     try{t=gl.createTexture();if(!t)return;gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);if(gl.getError()!==gl.NO_ERROR)throw Error("SCAN_TEXTURE");textures.push(t);scans.set(card.id,{vertices,texture:t});t=null;canvas.dataset.scanCount=String(scans.size);render()}catch{if(t)gl.deleteTexture(t)}
+     try{t=gl.createTexture();if(!t)return;gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);if(gl.getError()!==gl.NO_ERROR)throw Error("SCAN_TEXTURE");textures.push(t);scans.set(card.id,{vertices,texture:t,asset:row.asset});t=null;canvas.dataset.scanCount=String(scans.size);onScans?.([...new Set([...scans.values()].map(s=>s.asset))]);render()}catch{if(t)gl.deleteTexture(t)}
     };img.src=url
    }).catch(()=>{/* photo or procedural fallback stays visible */})
   }
