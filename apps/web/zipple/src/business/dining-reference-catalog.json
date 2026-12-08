@@ -275,6 +275,312 @@
       "aliases": [
         "Jus de tamarin"
       ]
+    },
+    {
+      "id": "okra-sauce",
+      "file": "Sauce gombo togo.jpg",
+      "author": "Alicepegie",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Sauce gombo"
+      ]
+    },
+    {
+      "id": "pistachio-sauce",
+      "file": "Sauce pistache au poulet.jpg",
+      "author": "Cyriac Gbogou",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Sauce pistache"
+      ]
+    },
+    {
+      "id": "beans",
+      "file": "Cooked sorana beans with olive oil and pepper 1.jpg",
+      "author": "Valereee",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Haricots"
+      ]
+    },
+    {
+      "id": "grilled-bass",
+      "file": "Plat de piron au bar braisé @.jpg",
+      "author": "Chado07",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Bar braisé"
+      ]
+    },
+    {
+      "id": "tilapia",
+      "file": "Grilled Tilapia - Winneba.jpg",
+      "author": "Noahalorwu",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Tilapia braisé"
+      ]
+    },
+    {
+      "id": "chicken-skewers",
+      "file": "Brochettes de poulet mariné en fin de cuisson au barbecue (avril 2020).jpg",
+      "author": "Benoît Prieur",
+      "license": "CC0-1.0",
+      "aliases": [
+        "Brochettes de poulet"
+      ]
+    },
+    {
+      "id": "pork-ribs",
+      "file": "Balinese Roasted Pork Ribs - Iga Babi Panggang Bali.JPG",
+      "author": "Gunawan Kartapranata",
+      "license": "CC-BY-SA-3.0",
+      "aliases": [
+        "Travers de porc"
+      ]
+    },
+    {
+      "id": "chops",
+      "file": "Côtelettes de mouton accompagnement légumes.jpg",
+      "author": "Ourytima",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Côtelettes"
+      ]
+    },
+    {
+      "id": "grilled-shrimp",
+      "file": "Crevettes grillées - Le Harenguier (Beynost).jpg",
+      "author": "Benoît Prieur",
+      "license": "CC0-1.0",
+      "aliases": [
+        "Crevettes grillées"
+      ]
+    },
+    {
+      "id": "boiled-plantains",
+      "file": "Plantain demi-mûr bouilli.jpg",
+      "author": "Kondah",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Plantains bouillis"
+      ]
+    },
+    {
+      "id": "fried-rice",
+      "file": "Riz sauté à la tchadienne.jpg",
+      "author": "Fatakaya",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Riz sauté"
+      ]
+    },
+    {
+      "id": "fufu",
+      "file": "Fufu 1.jpg",
+      "author": "HarunaSylvester",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Fufu"
+      ]
+    },
+    {
+      "id": "corn-couscous",
+      "file": "Plat de couscous de maïs accompagné de légumes.jpg",
+      "author": "Geugeor",
+      "license": "CC-BY-SA-3.0",
+      "aliases": [
+        "Couscous de maïs"
+      ]
+    },
+    {
+      "id": "potatoes",
+      "file": "Pommes de terre sarladaises 02.jpg",
+      "author": "Arnaud 25",
+      "license": "CC0-1.0",
+      "aliases": [
+        "Pommes de terre"
+      ]
+    },
+    {
+      "id": "sandwich",
+      "file": "Sandwich on a cutting board.jpg",
+      "author": "Revital Salomon",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Sandwich"
+      ]
+    },
+    {
+      "id": "omelette",
+      "file": "Omelette 1.jpg",
+      "author": "Gaurav Dhwaj Khadka",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Omelette"
+      ]
+    },
+    {
+      "id": "roast-chicken",
+      "file": "Poulet rôti aux pommes de terre.jpg",
+      "author": "Cheikh cherif",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Poulet rôti"
+      ]
+    },
+    {
+      "id": "steak",
+      "file": "Steak and onions.jpg",
+      "author": "E4024",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Steak"
+      ]
+    },
+    {
+      "id": "mixed-salad",
+      "file": "Mixed-Salad-German-Cuisine.JPG",
+      "author": "GeoTrinity",
+      "license": "CC-BY-SA-3.0",
+      "aliases": [
+        "Salade composée"
+      ]
+    },
+    {
+      "id": "soup",
+      "file": "Asparagus soup (spargelsuppe).jpg",
+      "author": "Petar Milošević",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Soupe"
+      ]
+    },
+    {
+      "id": "fried-fish",
+      "file": "Fried Fish 2.jpg",
+      "author": "Gaurav Dhwaj Khadka",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Poisson frit"
+      ]
+    },
+    {
+      "id": "crepes",
+      "file": "Crepes dsc07085.jpg",
+      "author": "David Monniaux",
+      "license": "CC-BY-SA-3.0",
+      "aliases": [
+        "Crêpes"
+      ]
+    },
+    {
+      "id": "beignets",
+      "file": "Beignets at Pastis (15057250578).jpg",
+      "author": "Jun Seita",
+      "license": "CC-BY-2.0",
+      "aliases": [
+        "Beignets"
+      ]
+    },
+    {
+      "id": "croissant",
+      "file": "Croissants au beurre (18953292873).jpg",
+      "author": "Herry Wibisono (herryway)",
+      "license": "CC0-1.0",
+      "aliases": [
+        "Croissant"
+      ]
+    },
+    {
+      "id": "fruit-salad",
+      "file": "Dessert salade de fruits.jpg",
+      "author": "Mendel264",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Salade de fruits"
+      ]
+    },
+    {
+      "id": "mango-juice",
+      "file": "Jus de mangue naturel (Tchad).jpg",
+      "author": "Abdeldjelil Souleyman",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Jus de mangue"
+      ]
+    },
+    {
+      "id": "passion-juice",
+      "file": "Passion Fruit juice.jpg",
+      "author": "Dr. Chinchu C.",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Jus de passion"
+      ]
+    },
+    {
+      "id": "watermelon-juice",
+      "file": "Watermelon juice in glass.jpg",
+      "author": "Brindhashanmugam312",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Jus de pastèque"
+      ]
+    },
+    {
+      "id": "soursop-juice",
+      "file": "Jus de corossol dans un hôtel au Bénin.jpg",
+      "author": "Adoscam",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Jus de corossol"
+      ]
+    },
+    {
+      "id": "orange-juice",
+      "file": "Jus d'orange naturel.jpg",
+      "author": "Saidriame081",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Jus d'orange"
+      ]
+    },
+    {
+      "id": "coffee",
+      "file": "A small cup of coffee.JPG",
+      "author": "Julius Schorzman",
+      "license": "CC-BY-SA-2.0",
+      "aliases": [
+        "Café"
+      ]
+    },
+    {
+      "id": "mocktail",
+      "file": "Mocktail Margarita - Food for Friends 2026-03-09.jpg",
+      "author": "Andy Li",
+      "license": "CC0-1.0",
+      "aliases": [
+        "Cocktail sans alcool"
+      ]
+    },
+    {
+      "id": "smoothie",
+      "file": "Kiwi Smoothie.jpg",
+      "author": "rawpixel.com",
+      "license": "CC0-1.0",
+      "aliases": [
+        "Smoothie"
+      ]
+    },
+    {
+      "id": "cocktail",
+      "file": "IBA Cocktail Angel Face (28068833805).jpg",
+      "author": "Michael Styne from Averill Park, NY, USA",
+      "license": "CC-BY-SA-2.0",
+      "aliases": [
+        "Cocktail"
+      ]
     }
   ],
   "candidates": {

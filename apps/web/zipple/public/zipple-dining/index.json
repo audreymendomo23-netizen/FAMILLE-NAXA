@@ -448,6 +448,516 @@
       "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
       "sha256": "99821d8028a9d4866b1ab8213b2e4ee0a14edb888c7a8e4eaff37d2700f48834",
       "bytes": 22978
+    },
+    {
+      "id": "okra-sauce",
+      "file": "Sauce gombo togo.jpg",
+      "author": "Alicepegie",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Sauce gombo"
+      ],
+      "path": "/zipple-dining/okra-sauce-38e14691b67643bf.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Sauce_gombo_togo.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "38e14691b67643bf29881a5a4c4ee47f6a95b4b0a7ef3153fc5ffab1521c1904",
+      "bytes": 16460
+    },
+    {
+      "id": "pistachio-sauce",
+      "file": "Sauce pistache au poulet.jpg",
+      "author": "Cyriac Gbogou",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Sauce pistache"
+      ],
+      "path": "/zipple-dining/pistachio-sauce-a003687c81601bde.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Sauce_pistache_au_poulet.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "a003687c81601bde0c7b2ffbfaefdc2a97778082851baba417a31dbe360474b9",
+      "bytes": 120000
+    },
+    {
+      "id": "beans",
+      "file": "Cooked sorana beans with olive oil and pepper 1.jpg",
+      "author": "Valereee",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Haricots"
+      ],
+      "path": "/zipple-dining/beans-33b8b893e4269bc6.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Cooked_sorana_beans_with_olive_oil_and_pepper_1.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "33b8b893e4269bc64c7e251fb02e630664d7c1fba5ae0cbb6eb28b46d7dbbbb3",
+      "bytes": 109248
+    },
+    {
+      "id": "grilled-bass",
+      "file": "Plat de piron au bar braisé @.jpg",
+      "author": "Chado07",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Bar braisé"
+      ],
+      "path": "/zipple-dining/grilled-bass-4f211358d156a4d5.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Plat_de_piron_au_bar_brais%C3%A9_%40.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "4f211358d156a4d5dc85cafd7251644363c1c008dcb77b361c66c796b8d376c9",
+      "bytes": 166000
+    },
+    {
+      "id": "tilapia",
+      "file": "Grilled Tilapia - Winneba.jpg",
+      "author": "Noahalorwu",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Tilapia braisé"
+      ],
+      "path": "/zipple-dining/tilapia-24137f3bd5ed543f.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Grilled_Tilapia_-_Winneba.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "24137f3bd5ed543f1c94d59ba821a5aa6c6156c03d6770d112c739762dbff85c",
+      "bytes": 77362
+    },
+    {
+      "id": "chicken-skewers",
+      "file": "Brochettes de poulet mariné en fin de cuisson au barbecue (avril 2020).jpg",
+      "author": "Benoît Prieur",
+      "license": "CC0-1.0",
+      "aliases": [
+        "Brochettes de poulet"
+      ],
+      "path": "/zipple-dining/chicken-skewers-f89c76f17720fa25.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Brochettes_de_poulet_marin%C3%A9_en_fin_de_cuisson_au_barbecue_%28avril_2020%29.jpg",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "f89c76f17720fa25cec41365b95b8cc8bad2d6f2289356dba1ceb1ecf3bf14ad",
+      "bytes": 220256
+    },
+    {
+      "id": "pork-ribs",
+      "file": "Balinese Roasted Pork Ribs - Iga Babi Panggang Bali.JPG",
+      "author": "Gunawan Kartapranata",
+      "license": "CC-BY-SA-3.0",
+      "aliases": [
+        "Travers de porc"
+      ],
+      "path": "/zipple-dining/pork-ribs-1d822140470c09a8.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Balinese_Roasted_Pork_Ribs_-_Iga_Babi_Panggang_Bali.JPG",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "1d822140470c09a8563a2329115edb6597510e8a9c6399e475fe399ec393a51f",
+      "bytes": 188048
+    },
+    {
+      "id": "chops",
+      "file": "Côtelettes de mouton accompagnement légumes.jpg",
+      "author": "Ourytima",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Côtelettes"
+      ],
+      "path": "/zipple-dining/chops-42ae34e480bb419d.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:C%C3%B4telettes_de_mouton_accompagnement_l%C3%A9gumes.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "42ae34e480bb419d0ed18cccf8a560555d872472b901c1448c0ae4deeb333c91",
+      "bytes": 110316
+    },
+    {
+      "id": "grilled-shrimp",
+      "file": "Crevettes grillées - Le Harenguier (Beynost).jpg",
+      "author": "Benoît Prieur",
+      "license": "CC0-1.0",
+      "aliases": [
+        "Crevettes grillées"
+      ],
+      "path": "/zipple-dining/grilled-shrimp-ec4af45000b9ccaa.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Crevettes_grill%C3%A9es_-_Le_Harenguier_%28Beynost%29.jpg",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "ec4af45000b9ccaae47b23d7c50896ac3064bad0baf0de6ecf9d8c71e18d3358",
+      "bytes": 130712
+    },
+    {
+      "id": "boiled-plantains",
+      "file": "Plantain demi-mûr bouilli.jpg",
+      "author": "Kondah",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Plantains bouillis"
+      ],
+      "path": "/zipple-dining/boiled-plantains-041f5058831e6d3f.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Plantain_demi-m%C3%BBr_bouilli.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "041f5058831e6d3f0665e8b8ef529abe31dd84f80443fe22673f3e1bc9166d75",
+      "bytes": 55924
+    },
+    {
+      "id": "fried-rice",
+      "file": "Riz sauté à la tchadienne.jpg",
+      "author": "Fatakaya",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Riz sauté"
+      ],
+      "path": "/zipple-dining/fried-rice-ea680530b2aa471b.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Riz_saut%C3%A9_%C3%A0_la_tchadienne.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "ea680530b2aa471b98c2b7fd19b5c36ecca93d2792535f7c0f9033523a7ce7f0",
+      "bytes": 69212
+    },
+    {
+      "id": "fufu",
+      "file": "Fufu 1.jpg",
+      "author": "HarunaSylvester",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Fufu"
+      ],
+      "path": "/zipple-dining/fufu-c969d48dceeb3268.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Fufu_1.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "c969d48dceeb32681a400e2e8844a87ed162bda477d72c58d827556b4feb449a",
+      "bytes": 39938
+    },
+    {
+      "id": "corn-couscous",
+      "file": "Plat de couscous de maïs accompagné de légumes.jpg",
+      "author": "Geugeor",
+      "license": "CC-BY-SA-3.0",
+      "aliases": [
+        "Couscous de maïs"
+      ],
+      "path": "/zipple-dining/corn-couscous-b065c08f8cb52f6b.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Plat_de_couscous_de_ma%C3%AFs_accompagn%C3%A9_de_l%C3%A9gumes.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "b065c08f8cb52f6b679541b511e43ad17cc06aa5ae92489e3cd21ccee1055c00",
+      "bytes": 72928
+    },
+    {
+      "id": "potatoes",
+      "file": "Pommes de terre sarladaises 02.jpg",
+      "author": "Arnaud 25",
+      "license": "CC0-1.0",
+      "aliases": [
+        "Pommes de terre"
+      ],
+      "path": "/zipple-dining/potatoes-04fcd5fb77ecaca5.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Pommes_de_terre_sarladaises_02.jpg",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "04fcd5fb77ecaca51403b56854e8ce0a466ece7fc0fbb165914509d5d78e20ec",
+      "bytes": 134946
+    },
+    {
+      "id": "sandwich",
+      "file": "Sandwich on a cutting board.jpg",
+      "author": "Revital Salomon",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Sandwich"
+      ],
+      "path": "/zipple-dining/sandwich-a8ec5d18c4c31ff0.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Sandwich_on_a_cutting_board.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "a8ec5d18c4c31ff0a4bb65a4a70def84601b667d87bbbdc3952f8a1d38721493",
+      "bytes": 136602
+    },
+    {
+      "id": "omelette",
+      "file": "Omelette 1.jpg",
+      "author": "Gaurav Dhwaj Khadka",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Omelette"
+      ],
+      "path": "/zipple-dining/omelette-e9cbe7cc2c90cd4f.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Omelette_1.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "e9cbe7cc2c90cd4f09f5506184f7147489cf65f82da44cbfe709afea007c41f8",
+      "bytes": 97486
+    },
+    {
+      "id": "roast-chicken",
+      "file": "Poulet rôti aux pommes de terre.jpg",
+      "author": "Cheikh cherif",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Poulet rôti"
+      ],
+      "path": "/zipple-dining/roast-chicken-b20c3baf90a95a00.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Poulet_r%C3%B4ti_aux_pommes_de_terre.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "b20c3baf90a95a0079edf5bf4e5e78dc985a5984e50d06120549ccacbaab0190",
+      "bytes": 98220
+    },
+    {
+      "id": "steak",
+      "file": "Steak and onions.jpg",
+      "author": "E4024",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Steak"
+      ],
+      "path": "/zipple-dining/steak-7a02f649aede73de.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Steak_and_onions.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "7a02f649aede73de6d0ee33db6f07f432f05cb9d696d3aa5d7a92d830b86022f",
+      "bytes": 142248
+    },
+    {
+      "id": "mixed-salad",
+      "file": "Mixed-Salad-German-Cuisine.JPG",
+      "author": "GeoTrinity",
+      "license": "CC-BY-SA-3.0",
+      "aliases": [
+        "Salade composée"
+      ],
+      "path": "/zipple-dining/mixed-salad-b4764c422b12a632.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Mixed-Salad-German-Cuisine.JPG",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "b4764c422b12a632a74a203620b7a74cb414408b8831629687db1d5dcc3ab645",
+      "bytes": 131228
+    },
+    {
+      "id": "soup",
+      "file": "Asparagus soup (spargelsuppe).jpg",
+      "author": "Petar Milošević",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Soupe"
+      ],
+      "path": "/zipple-dining/soup-efc387ae934d62b7.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Asparagus_soup_%28spargelsuppe%29.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "efc387ae934d62b7eca152e144879e2ef12b4950806618169417c704e004bbcd",
+      "bytes": 265282
+    },
+    {
+      "id": "fried-fish",
+      "file": "Fried Fish 2.jpg",
+      "author": "Gaurav Dhwaj Khadka",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Poisson frit"
+      ],
+      "path": "/zipple-dining/fried-fish-f1ae0956b2fff218.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Fried_Fish_2.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "f1ae0956b2fff218ba61cbc21f3e2838cfc83b97e7d8b1ae7fa2fe4a584fc791",
+      "bytes": 112504
+    },
+    {
+      "id": "crepes",
+      "file": "Crepes dsc07085.jpg",
+      "author": "David Monniaux",
+      "license": "CC-BY-SA-3.0",
+      "aliases": [
+        "Crêpes"
+      ],
+      "path": "/zipple-dining/crepes-15d188db3a97437a.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Crepes_dsc07085.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "15d188db3a97437ae2ed02732293c344fe9dc66cafd7db50e2b9f0c076d08925",
+      "bytes": 70852
+    },
+    {
+      "id": "beignets",
+      "file": "Beignets at Pastis (15057250578).jpg",
+      "author": "Jun Seita",
+      "license": "CC-BY-2.0",
+      "aliases": [
+        "Beignets"
+      ],
+      "path": "/zipple-dining/beignets-e2f955c6c1a372e0.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Beignets_at_Pastis_%2815057250578%29.jpg",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "e2f955c6c1a372e05f3c4abde326c3ffbc6d81bfad42f35017252109817c2a66",
+      "bytes": 74652
+    },
+    {
+      "id": "croissant",
+      "file": "Croissants au beurre (18953292873).jpg",
+      "author": "Herry Wibisono (herryway)",
+      "license": "CC0-1.0",
+      "aliases": [
+        "Croissant"
+      ],
+      "path": "/zipple-dining/croissant-84da71013a5180a8.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Croissants_au_beurre_%2818953292873%29.jpg",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "84da71013a5180a83bc4c8f86967d837017e2a976231a90376b570af09dfdc89",
+      "bytes": 89958
+    },
+    {
+      "id": "fruit-salad",
+      "file": "Dessert salade de fruits.jpg",
+      "author": "Mendel264",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Salade de fruits"
+      ],
+      "path": "/zipple-dining/fruit-salad-4eb9f8ddd4fbfe9a.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Dessert_salade_de_fruits.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "4eb9f8ddd4fbfe9ad3cf9eb1b700bc5ba3f8061cc06f803a78685a68803df895",
+      "bytes": 46978
+    },
+    {
+      "id": "mango-juice",
+      "file": "Jus de mangue naturel (Tchad).jpg",
+      "author": "Abdeldjelil Souleyman",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Jus de mangue"
+      ],
+      "path": "/zipple-dining/mango-juice-a082ede54fc6e668.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Jus_de_mangue_naturel_%28Tchad%29.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "a082ede54fc6e6685e77449ccb654a289583e341c5bc048f77f6da933b3803c4",
+      "bytes": 86764
+    },
+    {
+      "id": "passion-juice",
+      "file": "Passion Fruit juice.jpg",
+      "author": "Dr. Chinchu C.",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Jus de passion"
+      ],
+      "path": "/zipple-dining/passion-juice-e5958e1cf0054d06.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Passion_Fruit_juice.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "e5958e1cf0054d06e1bd513a1ab0dcfb34a2a32806106b01beaff445f048fd07",
+      "bytes": 85282
+    },
+    {
+      "id": "watermelon-juice",
+      "file": "Watermelon juice in glass.jpg",
+      "author": "Brindhashanmugam312",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Jus de pastèque"
+      ],
+      "path": "/zipple-dining/watermelon-juice-c649a0c8729f7c6f.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Watermelon_juice_in_glass.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "c649a0c8729f7c6f3290349cf7ee2038a7e6298e164e786fc39a77e837ba1b6b",
+      "bytes": 31604
+    },
+    {
+      "id": "soursop-juice",
+      "file": "Jus de corossol dans un hôtel au Bénin.jpg",
+      "author": "Adoscam",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Jus de corossol"
+      ],
+      "path": "/zipple-dining/soursop-juice-d1038fba9531147b.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Jus_de_corossol_dans_un_h%C3%B4tel_au_B%C3%A9nin.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "d1038fba9531147b31dada6e001711f56bcd7e08677bbf1e1dc060a4fbffb812",
+      "bytes": 99808
+    },
+    {
+      "id": "orange-juice",
+      "file": "Jus d'orange naturel.jpg",
+      "author": "Saidriame081",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Jus d'orange"
+      ],
+      "path": "/zipple-dining/orange-juice-923c8cae860e740e.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Jus_d%27orange_naturel.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "923c8cae860e740e732074e7aa7ac7ee2eec552c68dd439621f2df1390e795e3",
+      "bytes": 86596
+    },
+    {
+      "id": "coffee",
+      "file": "A small cup of coffee.JPG",
+      "author": "Julius Schorzman",
+      "license": "CC-BY-SA-2.0",
+      "aliases": [
+        "Café"
+      ],
+      "path": "/zipple-dining/coffee-cc40a7f8a16e2f87.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:A_small_cup_of_coffee.JPG",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "cc40a7f8a16e2f879c505255f4793e72f42cb2d0512ffa27aebc35906f3b1689",
+      "bytes": 45988
+    },
+    {
+      "id": "mocktail",
+      "file": "Mocktail Margarita - Food for Friends 2026-03-09.jpg",
+      "author": "Andy Li",
+      "license": "CC0-1.0",
+      "aliases": [
+        "Cocktail sans alcool"
+      ],
+      "path": "/zipple-dining/mocktail-5ee7c4d42596e86d.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Mocktail_Margarita_-_Food_for_Friends_2026-03-09.jpg",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "5ee7c4d42596e86dd0fb2a1f1ced8f3803f2d4ec67e46cb6f30fab97db0fa9e1",
+      "bytes": 81486
+    },
+    {
+      "id": "smoothie",
+      "file": "Kiwi Smoothie.jpg",
+      "author": "rawpixel.com",
+      "license": "CC0-1.0",
+      "aliases": [
+        "Smoothie"
+      ],
+      "path": "/zipple-dining/smoothie-bbf6315de3cb5f54.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Kiwi_Smoothie.jpg",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "bbf6315de3cb5f54a4f0d03b183122136f8d9f9e9ae9a4969844ddc4712c7544",
+      "bytes": 83464
+    },
+    {
+      "id": "cocktail",
+      "file": "IBA Cocktail Angel Face (28068833805).jpg",
+      "author": "Michael Styne from Averill Park, NY, USA",
+      "license": "CC-BY-SA-2.0",
+      "aliases": [
+        "Cocktail"
+      ],
+      "path": "/zipple-dining/cocktail-af4644ce8b4ef6ba.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:IBA_Cocktail_Angel_Face_%2828068833805%29.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
+      "sha256": "af4644ce8b4ef6bacba7422ca76a10e16377a28c6120a50b228cf8e9088c77bf",
+      "bytes": 102706
     }
   ]
 }

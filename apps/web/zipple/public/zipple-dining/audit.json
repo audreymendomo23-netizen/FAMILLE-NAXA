@@ -1,15 +1,20 @@
 {
-  "requested": 29,
-  "downloaded": 29,
+  "requested": 63,
+  "downloaded": 63,
   "errors": [],
   "expansion": {
-    "reviewed": 12,
-    "accepted": 10,
+    "reviewed": 41,
+    "accepted": 34,
     "excluded": [
-      "bobolo",
-      "nkui"
+      "cassava-stick",
+      "chilli",
+      "fish-sauce-dish",
+      "peanut-sauce",
+      "pepper-soup",
+      "ripe-plantains",
+      "spaghetti"
     ],
-    "source_run": 48067446403,
-    "artifact": 16168999072
+    "source_run": 48069101713,
+    "artifact": 16169614848
   }
 }
