@@ -1,0 +1,84 @@
+name: GRILLAD — Navigation 3 isolated Android qualification
+on:
+  push:
+    branches: [work/grillad-foundation-20261127]
+    paths:
+      - 'scripts/grillad/gradle-ci.sh'
+      - 'supabase/drafts/grillad*.sql'
+      - 'supabase/functions/grillad/**'
+      - 'supabase/functions/grillad-drive/**'
+      - 'apps/web/grillad/src/**'
+      - 'apps/web/admin-console/src/GrilladAdmin.tsx'
+      - 'supabase/local-tests/grillad_transverse_assertions.sql'
+      - 'apps/android/grillad/**'
+      - 'apps/android/grillad-navigation3/**'
+      - 'scripts/grillad/android-connected-recipe.sh'
+      - '.github/workflows/grillad-*.yml'
+      - 'apps/web/grillad/e2e-local-real/**'
+      - 'scripts/grillad/local-real-*'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  nav3-native-connected:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: supabase/setup-cli@v3
+        with:
+          version: '2.122.1'
+      - run: bash scripts/grillad/local-real-setup.sh
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+      - uses: android-actions/setup-android@v4
+      - run: sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
+      - name: Validate offline recipe shell before execution
+        run: bash -n scripts/grillad/android-connected-recipe.sh
+      - name: Build recipe-only debug APK and instrumentation
+        env:
+          GRILLAD_LOCAL_RECIPE: '1'
+        run: |
+          export GRILLAD_PUBLIC_KEY="$GRILLAD_LOCAL_ANON"
+          gradle -p apps/android/grillad-navigation3 --no-daemon --stacktrace :grillad:testDebugUnitTest :grillad:assembleDebug :grillad:assembleDebugAndroidTest
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: |
+            bash scripts/grillad/android-connected-recipe.sh
+            grep -q 'NAVIGATION_PASS' <(adb logcat -d -s GRILLAD_RECIPE_STAGE:I)
+      - name: Destroy isolated stack and credentials
+        if: always()
+        run: |
+          set -euo pipefail
+          trap 'rm -f "$RUNNER_TEMP/grillad-local.env" "$RUNNER_TEMP/grillad-real-accounts.json"' EXIT
+          if [ -d "$RUNNER_TEMP/grillad-local-stack/supabase" ]; then
+            (cd "$RUNNER_TEMP/grillad-local-stack" && supabase stop --no-backup)
+          fi
+          if docker ps -a --format '{{.Names}}' | grep -E '^supabase_.*_grillad-local-stack$'; then
+            echo 'BLOCKED: isolated stack containers remain'; exit 1
+          fi
+          if docker volume ls --format '{{.Name}}' | grep -E '^supabase_.*_grillad-local-stack$'; then
+            echo 'BLOCKED: isolated stack volumes remain'; exit 1
+          fi
+          rm -f "$RUNNER_TEMP/grillad-local.env" "$RUNNER_TEMP/grillad-real-accounts.json"
+          test ! -e "$RUNNER_TEMP/grillad-real-accounts.json" && test ! -e "$RUNNER_TEMP/grillad-local.env"
+          echo 'PASS: isolated stack and credential files removed'
