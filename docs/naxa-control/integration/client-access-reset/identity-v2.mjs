@@ -1,10 +1,10 @@
 // V2 candidate. Keep historical aliases and adapters intact until each engine is qualified.
 import {prefixes,loginBase} from './identity-standard.mjs';
-export const v2Prefixes=Object.freeze({...prefixes,'naxa-control':'MN'});
+export const v2Prefixes=Object.freeze({...prefixes,'naxa-control':'MN','naxa360':'N360'});
 export const ACTIVATION=Object.freeze({codeDigits:6,codeTtlSeconds:600,sessionTtlSeconds:300,attempts:5});
 export function initialLogin(app,name,sequence=1){
  if(!Number.isSafeInteger(sequence)||sequence<1||sequence>999999)throw Error('COLLISION_SEQUENCE');
- const base=app==='naxa-control'?loginBase('naxa',name).replace(/^NX-/,'MN-'):loginBase(app,name);
+ const base=app==='naxa-control'||app==='naxa360'?loginBase('naxa',name).replace(/^NX-/,v2Prefixes[app]+'-'):loginBase(app,name);
  return base+(sequence===1?'':String(sequence));
 }
 export function canonicalPersonalLogin(app,value){
