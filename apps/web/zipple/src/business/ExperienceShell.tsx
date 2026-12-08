@@ -40,9 +40,9 @@ export function experienceProfile(role:string,roles:string[],en:boolean,cap:Expe
  return {title:t("Mon espace professionnel","My workspace"),intro:t("Retrouvez vos tâches et votre équipe","Your tasks and team"),priority:["home","attendance","profile","notifications"]};
 }
 export function ExperienceNavigation({profile,destinations,groups,active,onNavigate,en}:{profile:ReturnType<typeof experienceProfile>;destinations:Destination[];groups:ExperienceGroup[];active:string;onNavigate:(id:string)=>void;en:boolean}){
- const quick=profile.priority.flatMap(id=>destinations.filter(d=>d.id===id)).slice(0,4);
- const rest=groups.map(g=>({...g,entries:destinations.filter(d=>g.ids.includes(d.id)&&!quick.some(q=>q.id===d.id))})).filter(g=>g.entries.length);
- const other=destinations.filter(d=>!quick.some(q=>q.id===d.id)&&!rest.some(g=>g.entries.some(e=>e.id===d.id)));
+ const quick=profile.priority.filter(id=>id!=="profile").flatMap(id=>destinations.filter(d=>d.id===id)).slice(0,4);
+ const rest=groups.map(g=>({...g,entries:destinations.filter(d=>d.id!=="profile"&&g.ids.includes(d.id)&&!quick.some(q=>q.id===d.id))})).filter(g=>g.entries.length);
+ const other=destinations.filter(d=>d.id!=="profile"&&!quick.some(q=>q.id===d.id)&&!rest.some(g=>g.entries.some(e=>e.id===d.id)));
  const button=(d:Destination)=><button type="button" key={d.id} aria-pressed={active===d.id} onClick={()=>onNavigate(d.id)}>{d.label}</button>;
  return <nav className="business-tabs zp-experience-nav" aria-label={en?"Workspace navigation":"Navigation métier"}>
   {quick.length>0&&<section className="zp-priority-nav"><h3>{en?"Your essentials":"Vos essentiels"}</h3>{quick.map(button)}</section>}
@@ -50,9 +50,9 @@ export function ExperienceNavigation({profile,destinations,groups,active,onNavig
   {other.length>0&&<details className="zp-nav-category" open={other.some(d=>d.id===active)||undefined}><summary>{en?"Other destinations":"Autres destinations"}</summary><div>{other.map(button)}</div></details>}
  </nav>
 }
-export function ExperienceHeading({profile,mode,online,en,onRefresh,busy}:{profile:ReturnType<typeof experienceProfile>;mode:string;online:boolean;en:boolean;onRefresh:()=>void;busy:boolean}){
+export function ExperienceHeading({profile,mode,online,en,onRefresh,busy,onProfile}:{profile:ReturnType<typeof experienceProfile>;mode:string;online:boolean;en:boolean;onRefresh:()=>void;busy:boolean;onProfile?:()=>void}){
  return <header className="zipple-workspace-heading zp-experience-heading">
  <div><span className="zp-experience-eyebrow" data-testid="zipple-site-mode">{mode}</span><h2>{profile.title}</h2><p>{profile.intro}</p></div>
- <div className="zp-experience-actions"><span className="zp-connection" data-online={online}>{online?(en?"Connected":"Connecté"):(en?"Offline":"Hors connexion")}</span><button type="button" disabled={busy||!online} onClick={onRefresh}>{en?"Refresh":"Actualiser"}</button></div>
+ <div className="zp-experience-actions">{onProfile&&<button type="button" className="zp-profile-entry" aria-label={en?"My profile":"Mon profil"} onClick={onProfile}><span aria-hidden="true">●</span> {en?"My profile":"Mon profil"}</button>}<span className="zp-connection" data-online={online}>{online?(en?"Connected":"Connecté"):(en?"Offline":"Hors connexion")}</span><button type="button" disabled={busy||!online} onClick={onRefresh}>{en?"Refresh":"Actualiser"}</button></div>
  </header>
 }
