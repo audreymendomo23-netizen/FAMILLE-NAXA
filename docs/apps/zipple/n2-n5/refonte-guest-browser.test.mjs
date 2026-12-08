@@ -83,6 +83,15 @@ try{
     await context.route("**/*",route=>new URL(route.request().url()).origin===base?route.continue():route.abort());
     const page=await context.newPage();await page.setContent(html,{waitUntil:"load"});
     assert.equal(await page.locator(".zp-bento-grid button").count(),3);
+    const expectedTone=id.startsWith("stock")?"stock":id.startsWith("security")?"security":id==="plonge"?"plonge":id.startsWith("owner")||id==="multi-site"?"owner":id.startsWith("manager")?"manager":id.startsWith("cashier")?"cash":id==="courier"?"courier":["kitchen","bar","bar-snack","snack-prep"].includes(id)?"station":"service";
+    assert.equal(await page.locator(".zp-experience-heading").getAttribute("data-dashboard"),expectedTone);
+    const expectedHeading=expectedTone==="stock"?"Gestion des stocks":expectedTone==="security"?"Espace sécurité":expectedTone==="plonge"?"Espace plonge":null;
+    if(expectedHeading)assert.equal(await page.locator(".zp-experience-heading h2").innerText(),expectedHeading);
+    if(id==="multi-site")assert.match(await page.locator(".zp-experience-copy p").innerText(),/établissements autorisés/);
+    const priorities=await page.locator(".zp-priority-nav button").allTextContents();
+    assert.ok(priorities.length>=1&&priorities[0]==="Accueil");
+    const cards=await page.locator(".zp-bento-grid button").evaluateAll(nodes=>nodes.map(n=>n.getAttribute("data-action")));
+    assert.equal(new Set(cards).size,cards.length);
     assert.ok(await page.locator(".zp-priority-nav button").count()<=4);
     assert.equal(await page.locator(".zp-experience-nav [aria-current=page]").count(),1);
     assert.equal(await page.getByRole("button",{name:"Mon profil",exact:true}).count(),1);
