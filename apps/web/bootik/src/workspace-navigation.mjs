@@ -1,0 +1,19 @@
+// Presentation only: server authorization and activity scope remain authoritative.
+const operational=['cash','stock','catalog','purchases','customers','finance','team'];
+const management=['catalog','purchases','customers','finance'];
+const order={
+ promoteur:['overview','finance','customers','purchases','catalog','stock','cash','team','billing','security','profile','assistance'],
+ manager:['overview','cash','stock','purchases','catalog','customers','finance','team','security','billing','profile','assistance'],
+ staff:['overview','cash','stock','team','profile','security','billing','assistance']
+};
+const headings={
+ promoteur:{title:'Pilotage de votre entreprise',description:'Suivez les résultats et les décisions de vos activités autorisées.',quick:['finance','stock','customers','team']},
+ manager:{title:'Gestion de votre site',description:'Organisez les opérations, les stocks et votre équipe selon vos délégations.',quick:['cash','stock','purchases','team']},
+ staff:{title:'Votre espace de travail',description:'Retrouvez les opérations de votre poste et vos informations personnelles.',quick:['cash','stock','team','profile']}
+};
+export function routeIds(role){return Object.hasOwn(order,role)?[...order[role]]:[]}
+export function safeWorkspaceRoute(route,role){return routeIds(role).includes(route)?route:'overview'}
+export function workspaceGroup(id){return id==='overview'?'Accueil':operational.includes(id)?'Activité professionnelle':id==='billing'?'Abonnement et droits':id==='security'||id==='profile'?'Compte et sécurité':'Aide'}
+export function workspaceLabel(id,label,role){return id==='billing'&&role==='staff'?'Mes droits':id==='team'&&role==='staff'?'Mon pointage':label}
+export function workspaceHome(role){return Object.hasOwn(headings,role)?{...headings[role],quick:[...headings[role].quick]}:null}
+export function activityGroups(rows,profiles){if(!Array.isArray(rows))throw Error('INVALID_ACTIVITIES');const known=new Map(profiles);const groups={retailer:[],distributor:[]};for(const row of rows){if(!row||typeof row.id!=='string'||!row.id||typeof row.display_name!=='string'||!known.has(row.profile_code)||!Object.hasOwn(groups,row.universe_code))continue;const expected=profiles.findIndex(([code])=>code===row.profile_code)<14?'retailer':'distributor';if(row.universe_code!==expected)continue;groups[expected].push({id:row.id,name:row.display_name,profile:known.get(row.profile_code)});}return groups}
