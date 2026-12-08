@@ -1,0 +1,114 @@
+{
+  "scope": "Reviewed file-page metadata, isolated acquisition only; no automatic commercial publication",
+  "references": [
+    {
+      "id": "okok",
+      "file": "Okok and kassava.jpg",
+      "author": "Minette Lontsie",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Okok"
+      ]
+    },
+    {
+      "id": "ekwang",
+      "file": "Ekwang.jpg",
+      "author": "Eliane donchi",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Ekwang"
+      ]
+    },
+    {
+      "id": "nkui",
+      "file": "Nkui.jpg",
+      "author": "Tatoute",
+      "license": "CC-BY-SA-3.0",
+      "aliases": [
+        "Nkui"
+      ]
+    },
+    {
+      "id": "ndomba",
+      "file": "Ndomba de poulet.jpg",
+      "author": "Alicepegie",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Ndomba"
+      ]
+    },
+    {
+      "id": "miondo",
+      "file": "Miondo.jpg",
+      "author": "FishEye",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Miondo"
+      ]
+    },
+    {
+      "id": "bobolo",
+      "file": "Le bobolo.jpg",
+      "author": "BACHELOR45",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Bobolo",
+        "Bâton de manioc"
+      ]
+    },
+    {
+      "id": "rice-white",
+      "file": "White Rice.jpg",
+      "author": "Aderiqueza",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Riz blanc"
+      ]
+    },
+    {
+      "id": "fries",
+      "file": "French Fries.jpg",
+      "author": "Gastya Eka putra & Ifanto Dhiya Rahmat Diansyah & Adam Firdaus",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Frites"
+      ]
+    },
+    {
+      "id": "pizza",
+      "file": "Pizza food.jpg",
+      "author": "Arungupta408",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Pizza"
+      ]
+    },
+    {
+      "id": "grilled-pork",
+      "file": "Grilled Pork.jpg",
+      "author": "Eximiousincorp",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Porc braisé"
+      ]
+    },
+    {
+      "id": "pineapple-juice",
+      "file": "Refreshing, golden pineapple juice.jpg",
+      "author": "Black Lyn",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Jus d'ananas"
+      ]
+    },
+    {
+      "id": "tamarind-juice",
+      "file": "Jus de tamarin.jpg",
+      "author": "Eltia Aimée",
+      "license": "CC-BY-SA-4.0",
+      "aliases": [
+        "Jus de tamarin"
+      ]
+    }
+  ]
+}
