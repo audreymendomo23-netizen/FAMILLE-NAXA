@@ -137,6 +137,11 @@ export async function handle(request,env,fetcher=fetch){
    const response=reply(200,{result:{user_id:uid,access:s.access_token,refresh:s.refresh_token,...w}});delivered=true;return response;
    }finally{if(!delivered)await closeDeniedSession(s?.access_token)}
   }
+  if(body.action==='menu_public_read'){
+   if(!env.service||!uuid.test(body.slug))return reply(403,{error:'MENU_UNAVAILABLE'});
+   const r=await fetcher(base+'/rest/v1/rpc/grillad_menu_public_read',{method:'POST',headers:{apikey:env.service,Authorization:'Bearer '+env.service,'Content-Type':'application/json'},body:JSON.stringify({p_slug:body.slug}),redirect:'error',signal:AbortSignal.timeout(15000)});
+   return upstream({ok:r.ok,status:r.status,result:await r.json().catch(()=>null)});
+  }
   if(['market_list','market_request'].includes(body.action)){
    if(!env.service||typeof body.table!=='string'||!/^[a-f0-9]{64}$/.test(body.table))return reply(403,{error:'PARTNER_UNAVAILABLE'});
    const raw=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(body.table));const p_table=Array.from(new Uint8Array(raw),x=>x.toString(16).padStart(2,'0')).join('');
@@ -195,6 +200,7 @@ const c=ctx.result;const parsed=parsePromoteurPaymentSms(body.sms,c.channel,leve
   if(body.action==='workspace')return upstream(await post('/rest/v1/rpc/grillad_workspace',{},token));
   if(!uuid.test(body.org)||!uuid.test(body.site))return reply(400,{error:'SCOPE'});
   const scope={p_org:body.org,p_site:body.site};
+  if(body.action==='menu_public_toggle'&&typeof body.enabled==='boolean')return upstream(await post('/rest/v1/rpc/grillad_menu_public_toggle',{...scope,p_enabled:body.enabled},token));
   if(body.action==='menu_design_read')return upstream(await post('/rest/v1/rpc/grillad_menu_design_read',scope,token));
   if(body.action==='menu_design_write'&&Number.isSafeInteger(body.revision)&&body.revision>=0&&typeof body.publish==='boolean'&&body.design&&typeof body.design==='object'&&!Array.isArray(body.design)&&JSON.stringify(body.design).length<=690000)return upstream(await post('/rest/v1/rpc/grillad_menu_design_write',{...scope,p_revision:body.revision,p_design:body.design,p_publish:body.publish},token));
   if(body.action==='referral'&&['list','generate','attach'].includes(body.operation)&&(body.code==null||typeof body.code==='string'&&body.code.length<=40))return upstream(await post('/rest/v1/rpc/grillad_referral',{...scope,p_action:body.operation,p_code:body.code??null},token));

@@ -2,7 +2,7 @@
 begin;
 create table grillad_private.menu_design(
  org uuid not null,site uuid not null,revision bigint not null default 0,
- draft jsonb not null,published jsonb,published_revision bigint,
+ draft jsonb not null,published jsonb,published_revision bigint,public_slug uuid unique,
  updated_at timestamptz not null default now(),
  primary key(org,site),foreign key(org,site) references grillad_private.enabled_sites(org,site),
  check(revision>=1),check(published_revision is null or published_revision<=revision)
@@ -32,7 +32,7 @@ declare m grillad_private.menu_design%rowtype;
 begin
  if grillad_private.scope(p_org,p_site) not in ('owner','manager') then raise exception 'GRILLAD_ROLE' using errcode='42501';end if;
  select * into m from grillad_private.menu_design where org=p_org and site=p_site;
- return jsonb_build_object('revision',coalesce(m.revision,0),'draft',m.draft,'published_revision',m.published_revision);
+ return jsonb_build_object('revision',coalesce(m.revision,0),'draft',m.draft,'published_revision',m.published_revision,'public_slug',m.public_slug);
 end $$;
 create function grillad_private.menu_design_write(p_org uuid,p_site uuid,p_revision bigint,p_design jsonb,p_publish boolean) returns jsonb
 language plpgsql security definer set search_path=pg_catalog as $$
@@ -109,4 +109,38 @@ create function public.grillad_menu_design_public(p_hash text) returns jsonb lan
 revoke all on function grillad_private.menu_design_validate(jsonb),grillad_private.menu_design_read(uuid,uuid),grillad_private.menu_design_write(uuid,uuid,bigint,jsonb,boolean),grillad_private.menu_design_public(text),public.grillad_menu_design_read(uuid,uuid),public.grillad_menu_design_write(uuid,uuid,bigint,jsonb,boolean),public.grillad_menu_design_public(text) from public,anon,authenticated;
 grant execute on function grillad_private.menu_design_read(uuid,uuid),grillad_private.menu_design_write(uuid,uuid,bigint,jsonb,boolean),public.grillad_menu_design_read(uuid,uuid),public.grillad_menu_design_write(uuid,uuid,bigint,jsonb,boolean) to authenticated;
 grant execute on function grillad_private.menu_design_public(text),public.grillad_menu_design_public(text) to service_role;
+-- Autonomous public menu is deliberately read-only; no partner/order/payment credentials.
+create function grillad_private.menu_public_toggle(p_org uuid,p_site uuid,p_enabled boolean) returns jsonb
+language plpgsql security definer set search_path=pg_catalog as $
+begin
+ if grillad_private.scope(p_org,p_site)<>'owner' then raise exception 'GRILLAD_ROLE' using errcode='42501';end if;
+ if p_enabled is null then raise exception 'MENU_INVALID' using errcode='22023';end if;
+ perform pg_advisory_xact_lock(hashtextextended('grillad-menu:'||p_org::text||':'||p_site::text,0));
+ update grillad_private.menu_design set public_slug=case when p_enabled then coalesce(public_slug,gen_random_uuid()) else null end,updated_at=now()
+ where org=p_org and site=p_site and published is not null;
+ if not found then raise exception 'MENU_NOT_PUBLISHED' using errcode='22023';end if;
+ return grillad_private.menu_design_read(p_org,p_site);
+end $;
+create function grillad_private.menu_public_read(p_slug uuid) returns jsonb
+language plpgsql stable security definer set search_path=pg_catalog as $
+declare m grillad_private.menu_design%rowtype;site_name text;items jsonb;
+begin
+ select d.* into m from grillad_private.menu_design d
+ join grillad_private.enabled_sites e on e.org=d.org and e.site=d.site and e.enabled
+ join famille_core.locations l on l.id=d.site and l.organization_id=d.org and l.status='active'
+ join famille_core.organizations o on o.id=d.org and o.status='active'
+ join famille_core.applications a on a.code='grillad' and a.status='active'
+ join famille_core.organization_apps oa on oa.organization_id=d.org and oa.app_id=a.id and oa.status='active'
+ where d.public_slug=p_slug and d.published is not null and famille_core.subscription_allows_workspace(d.org,a.id);
+ if not found then raise exception 'MENU_UNAVAILABLE' using errcode='42501';end if;
+ select name into site_name from famille_core.locations where id=m.site and organization_id=m.org;
+ select coalesce(jsonb_agg(jsonb_build_object('id',i.id,'name',i.name,'family',i.family,'price',i.price,'available',i.prepared-i.sold-i.connect_reserved>0) order by i.family,i.name),'[]'::jsonb)
+ into items from grillad_private.items i where i.org=m.org and i.site=m.site and i.active;
+ return jsonb_build_object('site_name',site_name,'revision',m.published_revision,'design',m.published,'items',items);
+end $;
+create function public.grillad_menu_public_toggle(p_org uuid,p_site uuid,p_enabled boolean) returns jsonb language sql security invoker set search_path=pg_catalog as $select grillad_private.menu_public_toggle(p_org,p_site,p_enabled)$;
+create function public.grillad_menu_public_read(p_slug uuid) returns jsonb language sql stable security invoker set search_path=pg_catalog as $select grillad_private.menu_public_read(p_slug)$;
+revoke all on function grillad_private.menu_public_toggle(uuid,uuid,boolean),grillad_private.menu_public_read(uuid),public.grillad_menu_public_toggle(uuid,uuid,boolean),public.grillad_menu_public_read(uuid) from public,anon,authenticated;
+grant execute on function grillad_private.menu_public_toggle(uuid,uuid,boolean),public.grillad_menu_public_toggle(uuid,uuid,boolean) to authenticated;
+grant execute on function grillad_private.menu_public_read(uuid),public.grillad_menu_public_read(uuid) to service_role;
 commit;

@@ -32,6 +32,7 @@ begin
  if (v->>'revision')::int<>1 or (v->>'published_revision')::int<>1 then raise exception 'menu publish';end if;
  v:=public.grillad_menu_design_write(o,s,1,'{"title":"Brouillon test","accent":"#251A12","photos":false,"logo":null,"cover":null}',false);
  if (v->>'revision')::int<>2 or (v->>'published_revision')::int<>1 then raise exception 'menu draft replaced published version';end if;
+ v:=public.grillad_menu_public_toggle(o,s,true);if v->>'public_slug' is null then raise exception 'public menu slug missing';end if;perform set_config('grillad.test.public_menu_slug',v->>'public_slug',true);
  begin perform public.grillad_menu_design_write(o,s,1,'{"title":"Conflict","accent":"#C2410C","photos":true,"logo":null,"cover":null}',true);raise exception 'stale revision accepted';exception when serialization_failure then null;end;
  begin perform public.grillad_menu_design_write(o,s,2,'{"title":"Bad","accent":"javascript","photos":true,"logo":null,"cover":null}',true);raise exception 'invalid design accepted';exception when invalid_parameter_value then null;end;
  begin perform public.grillad_menu_design_read(o,gen_random_uuid());raise exception 'foreign scope accepted';exception when insufficient_privilege then null;end;
@@ -101,6 +102,8 @@ do $test$ declare o uuid:=current_setting('grillad.test.org')::uuid;s uuid:=curr
  if not public.grillad_connect_pair_set(e,repeat('9',64),op,repeat('8',64),true) then raise exception 'pair registration';end if;
  v:=public.grillad_connect_pair_check(repeat('c',64),repeat('9',64));if v->>'approved'<>'true' then raise exception 'paired QR';end if;
  if public.grillad_menu_design_public(repeat('c',64))->'design'->>'title'<>'Carte test' then raise exception 'draft leaked into public menu';end if;
+ if public.grillad_menu_public_read(current_setting('grillad.test.public_menu_slug')::uuid)->'design'->>'title'<>'Carte test' then raise exception 'public classic menu';end if;
+ begin perform public.grillad_menu_public_read(gen_random_uuid());raise exception 'invalid public slug';exception when insufficient_privilege then null;end;
  if jsonb_array_length(public.grillad_market_list(repeat('9',64))->'partners')<>1 then raise exception 'market directory missing';end if;
  if public.grillad_market_request(repeat('9',64),e,'design',null,null)->'design'->>'title'<>'Carte test' then raise exception 'market design';end if;
  begin perform public.grillad_market_request(repeat('7',64),e,'catalog',null,null);raise exception 'other table accessed partner';exception when insufficient_privilege then null;end;
