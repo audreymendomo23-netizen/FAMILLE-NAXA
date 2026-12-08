@@ -233,3 +233,15 @@ test("cash candidate requires server quote, exact order identity and preserves h
  assert.match(source,/collaborationCandidate&&canCash&&<CollaborativeCash/);
  assert.match(source,/<SplitBillWorkspace/);assert.match(source,/<CashDeskWorkspace/);assert.match(source,/call\("cash_record"/);
 });
+
+import {CollaborativeGuestBill,validGuestBill} from "./CollaborativeGuestBill";
+test("guest bill has no invented payment state and retains individual receipt flow",()=>{
+ const q={enabled:true,mode:"M3",order_count:2,paid_count:2,ordered_total_xaf:null,own_orders:[],groups:[]};
+ assert.equal(validGuestBill(q),true);
+ for(const bad of [{...q,paid_count:3},{...q,mode:"M4"},{...q,ordered_total_xaf:-1},{...q,groups:null}])assert.equal(validGuestBill(bad),false);
+ const html=renderToStaticMarkup(<CollaborativeGuestBill call={async()=>{throw Error("no network in render")}} en={false} online={true}/>);
+ assert.doesNotMatch(html,/Règlement commun confirmé/);
+ const source=readRegressionSource("apps/web/zipple/src/business/GuestWorkspace.tsx","utf8");
+ assert.match(source,/guest&&collaboration&&<CollaborativeGuestBill/);
+ assert.match(source,/downloadGuestReceipt\(r.data,en\)/);
+});
