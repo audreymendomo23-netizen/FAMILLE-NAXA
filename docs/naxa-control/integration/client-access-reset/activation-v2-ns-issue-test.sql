@@ -46,6 +46,21 @@ begin
   if not exists(select 1 from naxa_control_private.ns_v2_pending_issue where request_id=req and state='setup' and code_digest is null and ticket_digest=repeat('c',64) and ticket_until>now() and failures=1) then raise exception 'ticket scope';end if;
   if naxa_control_private.ns_v2_exchange(v,repeat('a',64),repeat('d',64)) then raise exception 'code replay';end if;
   if naxa_control_private.ns_v2_prepare(actor,sess,req,u,org,native,'MENDOMO') is not null then raise exception 'consumed code reissue';end if;
+  if naxa_control_private.ns_v2_reserve(repeat('d',64),'NS-FINAL') is not null then raise exception 'foreign ticket';end if;
+  if naxa_control_private.ns_v2_reserve(repeat('c',64),native) is not null then raise exception 'reserved namespace';end if;
+  update naxa_control_private.ns_v2_pending_issue set ticket_until=clock_timestamp()-interval '1 second' where request_id=req;
+  if naxa_control_private.ns_v2_reserve(repeat('c',64),'NS-FINAL') is not null then raise exception 'expired ticket';end if;
+  update naxa_control_private.ns_v2_pending_issue set ticket_until=clock_timestamp()+interval '1 minute' where request_id=req;
+  p:=naxa_control_private.ns_v2_reserve(repeat('c',64),'NS-FINAL');
+  if p->>'ok' is distinct from 'true' or p->>'account_id' is distinct from acc::text or p->>'organization_id' is distinct from org::text then raise exception 'reservation';end if;
+  if naxa_control_private.ns_v2_reserve(repeat('c',64),'NS-OTHER') is not null then raise exception 'ticket replay';end if;
+  begin
+   insert into public.ns_accounts(id,login_id,status) values(gen_random_uuid(),'NS-FINAL','active');
+   raise exception 'final alias claimed';
+  exception when unique_violation then null;end;
+  if not naxa_control_private.ns_v2_review((p->>'operation')::uuid) then raise exception 'review';end if;
+  if not exists(select 1 from naxa_control_private.ns_v2_pending_issue where request_id=req and state='review' and ticket_digest is null and next_identifier='NS-FINAL') then raise exception 'review state';end if;
+  if public.naxa_control_resolve_client_login_alias('naxa_services','NS-FINAL') is not null then raise exception 'premature final alias';end if;
  else
   for j in 1..5 loop
    if naxa_control_private.ns_v2_exchange(v,repeat('b',64),repeat('d',64)) then raise exception 'wrong code';end if;
