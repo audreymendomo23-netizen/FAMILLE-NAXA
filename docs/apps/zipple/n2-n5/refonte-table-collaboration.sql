@@ -20,6 +20,7 @@ declare g public.zp_guest_sessions;c public.zp_table_collaboration;
 begin
  select x.* into g from public.zp_guest_sessions x
  join public.zp_table_sessions t on t.id=x.table_session_id and t.org_id=x.org_id and t.site_id=x.site_id
+ join public.zp_tables tbl on tbl.id=t.table_id and tbl.org_id=x.org_id and tbl.site_id=x.site_id and tbl.kind='table'
  join public.zp_sites s on s.id=x.site_id and s.org_id=x.org_id
  join public.zp_organizations o on o.id=x.org_id
  where x.token_hash=p_guest_hash and x.expires_at>now() and t.closed_at is null and s.active and o.active
