@@ -27,6 +27,15 @@ select set_config('request.jwt.claims','{"session_id":"c1000000-0000-0000-0000-0
 do $test$ declare o uuid:=current_setting('grillad.test.org')::uuid;s uuid:=current_setting('grillad.test.site')::uuid;i uuid:=gen_random_uuid();e uuid:=gen_random_uuid();l jsonb;v jsonb;d date:=(now() at time zone 'Africa/Douala')::date;
 begin
  if jsonb_array_length(public.grillad_workspace())<>1 then raise exception 'workspace after payment';end if;
+ if (public.grillad_menu_design_read(o,s)->>'revision')::int<>0 then raise exception 'menu initial revision';end if;
+ v:=public.grillad_menu_design_write(o,s,0,'{"title":"Carte test","accent":"#C2410C","photos":true,"logo":null,"cover":null}',true);
+ if (v->>'revision')::int<>1 or (v->>'published_revision')::int<>1 then raise exception 'menu publish';end if;
+ v:=public.grillad_menu_design_write(o,s,1,'{"title":"Brouillon test","accent":"#251A12","photos":false,"logo":null,"cover":null}',false);
+ if (v->>'revision')::int<>2 or (v->>'published_revision')::int<>1 then raise exception 'menu draft replaced published version';end if;
+ begin perform public.grillad_menu_design_write(o,s,1,'{"title":"Conflict","accent":"#C2410C","photos":true,"logo":null,"cover":null}',true);raise exception 'stale revision accepted';exception when serialization_failure then null;end;
+ begin perform public.grillad_menu_design_write(o,s,2,'{"title":"Bad","accent":"javascript","photos":true,"logo":null,"cover":null}',true);raise exception 'invalid design accepted';exception when invalid_parameter_value then null;end;
+ begin perform public.grillad_menu_design_read(o,gen_random_uuid());raise exception 'foreign scope accepted';exception when insufficient_privilege then null;end;
+
  begin perform public.grillad_payment_prepare(gen_random_uuid(),'mtn_momo');raise exception 'client payment admin';exception when insufficient_privilege then null;end;
  perform public.grillad_action(o,s,i,'add_item','{"name":"Poulet test","family":"Poulet","price":1000,"cost":400}');
  l:=jsonb_build_array(jsonb_build_object('event',gen_random_uuid(),'operation','prepare','payload',jsonb_build_object('item',i,'qty',2)),jsonb_build_object('event',gen_random_uuid(),'operation','prepare','payload',jsonb_build_object('item',i,'qty',3)));
@@ -61,6 +70,8 @@ do $test$ declare e uuid:='c2000000-0000-0000-0000-000000000002';v jsonb;begin
  begin perform public.grillad_employee_accept(e,repeat('z',40));raise exception 'wrong invitation accepted';exception when insufficient_privilege then null;end;
  begin perform public.grillad_employee_accept(e,repeat('b',40));raise exception 'old token accepted';exception when insufficient_privilege then null;end;
  v:=public.grillad_employee_accept(e,repeat('d',40));
+ begin perform public.grillad_menu_design_write(current_setting('grillad.test.org')::uuid,current_setting('grillad.test.site')::uuid,2,'{"title":"Bad","accent":"#C2410C","photos":true,"logo":null,"cover":null}',true);raise exception 'seller published menu';exception when insufficient_privilege then null;end;
+
  if v->>'status'<>'processed' or public.grillad_employee_accept(e,repeat('d',40))<>v then raise exception 'employee accept replay';end if;
 end $test$;
 reset role;
@@ -89,8 +100,17 @@ do $test$ declare o uuid:=current_setting('grillad.test.org')::uuid;s uuid:=curr
  begin perform public.grillad_connect_pair_check(repeat('c',64),repeat('9',64));raise exception 'unpaired table accepted';exception when insufficient_privilege then null;end;
  if not public.grillad_connect_pair_set(e,repeat('9',64),op,repeat('8',64),true) then raise exception 'pair registration';end if;
  v:=public.grillad_connect_pair_check(repeat('c',64),repeat('9',64));if v->>'approved'<>'true' then raise exception 'paired QR';end if;
+ if public.grillad_menu_design_public(repeat('c',64))->'design'->>'title'<>'Carte test' then raise exception 'draft leaked into public menu';end if;
+ if jsonb_array_length(public.grillad_market_list(repeat('9',64))->'partners')<>1 then raise exception 'market directory missing';end if;
+ if public.grillad_market_request(repeat('9',64),e,'design',null,null)->'design'->>'title'<>'Carte test' then raise exception 'market design';end if;
+ begin perform public.grillad_market_request(repeat('7',64),e,'catalog',null,null);raise exception 'other table accessed partner';exception when insufficient_privilege then null;end;
+ begin perform public.grillad_market_request(repeat('9',64),gen_random_uuid(),'catalog',null,null);raise exception 'other partner accessed';exception when insufficient_privilege then null;end;
+
  if not public.grillad_connect_pair_set(e,repeat('9',64),op,repeat('8',64),false) then raise exception 'pair revocation';end if;
  begin perform public.grillad_connect_pair_check(repeat('c',64),repeat('9',64));raise exception 'revoked pair accepted';exception when insufficient_privilege then null;end;
+ if jsonb_array_length(public.grillad_market_list(repeat('9',64))->'partners')<>0 then raise exception 'revoked market still visible';end if;
+ begin perform public.grillad_market_request(repeat('9',64),e,'catalog',null,null);raise exception 'revoked market accessible';exception when insufficient_privilege then null;end;
+
  perform public.grillad_partner_approval('security',o,s,so,ss,op,repeat('d',64),repeat('e',64));
  if not public.grillad_security_bind(o,s,so,ss,so,ss) then raise exception 'security bind';end if;
  v:=public.grillad_security_project(o,s,so,ss);if (v->>'cameras')::int<>1 or (v->>'incidents')::int<>0 or (v->>'live_available')::boolean then raise exception 'security projection';end if;
