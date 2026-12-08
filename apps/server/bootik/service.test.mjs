@@ -843,7 +843,7 @@ test('real PostgreSQL scoped API: login, trial, catalog, sale, consent, revoke, 
  for(const [id,code,label,category] of [[cashAccount,'C01-CASH','Caisse C01','cash'],[revenueAccount,'C01-REV','Produits C01','revenue'],[expenseAccount,'C01-EXP','Charges C01','expense']]){
   assert.equal((await netCall(netA,'finance-account-create',{activity_id:netActivity,request_id:id,code,label,category})).status,200);
  }
- const post=async(site,amount,dr,cr)=>netCall(site,'finance-post',{activity_id:netActivity,request_id:randomUUID(),journal:'general',label:'Écriture C01',source_kind:'manual',lines:[{account_id:dr,debit_fcfa:amount,credit_fcfa:'0'},{account_id:cr,debit_fcfa:'0',credit_fcfa:amount}]});
+ const post=async(site,amount,dr,cr)=>netCall(site,'finance-post',{activity_id:netActivity,request_id:randomUUID(),journal:'general',label:'Écriture C01',source_kind:'manual',entry_date:today,lines:[{account_id:dr,debit_fcfa:amount,credit_fcfa:'0'},{account_id:cr,debit_fcfa:'0',credit_fcfa:amount}]});
  assert.equal((await post(netA,'1000',cashAccount,revenueAccount)).status,200);
  assert.equal((await post(netB,'200',expenseAccount,cashAccount)).status,200);
  const ledgerA=(await netCall(netA,'site-summary',{universe:'retailer',days:30})).body.result.consolidation.ledger;
