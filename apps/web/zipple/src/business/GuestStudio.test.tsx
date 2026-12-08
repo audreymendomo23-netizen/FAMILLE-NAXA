@@ -44,7 +44,7 @@ test("original demo order remains usable",async()=>{
  assert.equal(result.data.total_xaf,3500);
 });
 
-import {ExperienceHeading,ExperienceNavigation,experienceProfile,experienceAccess,emptyCapabilities,courierEvidence,homeDestinations} from "./ExperienceShell";
+import {ExperienceHeading,ExperienceNavigation,experienceProfile,experienceAccess,emptyCapabilities,courierEvidence,homeDestinations,experienceFocuses} from "./ExperienceShell";
 test("professional navigation prioritizes only existing destinations",()=>{
  const profile=experienceProfile("staff",["cashier"],false);
  const html=renderToStaticMarkup(<ExperienceNavigation profile={profile} destinations={[{id:"orders",label:"Commandes"},{id:"cash",label:"Caisse"},{id:"profile",label:"Profil"},{id:"attendance",label:"Pointage"},{id:"station",label:"Préparation"}]} groups={[{title:"Service",ids:["orders","cash","station"]}]} active="cash" onNavigate={()=>{}} en={false}/>);
@@ -176,4 +176,18 @@ test("public menu filtering preserves every catalog item including sold-out and 
  assert.deepEqual(visibleMenuItems(items,"","Boissons").map(i=>i.id),["b"]);
  assert.deepEqual(visibleMenuItems(items,"grande","Plats").map(i=>i.id),["d"]);
  assert.equal(items.length,4);
+});
+
+test("multiple assignments offer independent focus without granting new permissions",()=>{
+ const cap={station:true,courier:true,posts:["kitchen"]};
+ const roles=["server","cashier"];
+ const f=experienceFocuses("staff",roles,cap,false);
+ assert.deepEqual(f.map(x=>x.id),["service","cash","station","courier"]);
+ assert.equal(f.find(x=>x.id==="station")?.profile.title,"Espace cuisine");
+ assert.deepEqual(homeDestinations(f.find(x=>x.id==="cash")!.profile,["home","orders","cash","attendance","station","missions"]),["cash","orders","attendance"]);
+ assert.equal(experienceAccess("staff",roles,"restaurant",cap,"station",false,false),true);
+ assert.equal(experienceAccess("staff",roles,"restaurant",cap,"erp",false,false),false);
+ assert.deepEqual(experienceFocuses("staff",[],emptyCapabilities,false),[]);
+ assert.deepEqual(experienceFocuses("manager",roles,cap,false),[]);
+ assert.deepEqual(experienceFocuses("staff",["cashier"],emptyCapabilities,false).map(x=>x.id),["cash"]);
 });
