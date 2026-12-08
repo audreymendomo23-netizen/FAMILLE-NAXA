@@ -41,6 +41,16 @@ test('configured public fish composition retains exact SKU and revision after an
  });
  await page.goto('/#connect='+qr);
  await page.getByRole('button',{name:'Composer avec le Grill Builder'}).click();
+ const composer=page.getByRole('region',{name:'Composer une grillade'});
+ for(const width of [320,390,768,1024,1440]){
+  await page.setViewportSize({width,height:900});
+  await expect(composer).toBeVisible();
+  expect(await composer.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBeTruthy();
+  const choice=composer.getByRole('button',{name:'Tilapia',exact:true});
+  expect((await choice.boundingBox())!.height).toBeGreaterThanOrEqual(48);
+  await choice.focus();await expect(choice).toBeFocused();
+ }
+ await page.setViewportSize({width:390,height:900});
  await page.getByRole('button',{name:'Tilapia',exact:true}).click();
  await page.getByRole('button',{name:/Tilapia entier braisé/}).filter({hasText:'FCFA'}).click();
  await page.getByRole('button',{name:'Ajouter cette composition au panier'}).click();
