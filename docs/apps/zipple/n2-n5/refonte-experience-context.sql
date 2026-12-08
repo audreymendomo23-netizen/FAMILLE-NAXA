@@ -16,7 +16,7 @@ revoke all on function public.zp_experience_context(text,uuid) from public,anon,
 grant execute on function public.zp_experience_context(text,uuid) to service_role;
 -- Separate candidate delegations: never alter zp_can_operate, zp_erp_actor or commercial offers.
 create table public.zp_specialist_grants(
- org_id uuid not null,site_id uuid not null,member_id uuid not null,role text not null check(role in ('stock','plonge','security')),
+ org_id uuid not null,site_id uuid not null,member_id uuid not null,role text not null check(role in ('stock','plonge','security','accountant','sales')),
  granted_by uuid not null,granted_at timestamptz not null default now(),
  primary key(site_id,member_id,role),
  foreign key(site_id,org_id) references public.zp_site_modes(site_id,org_id),
@@ -25,7 +25,7 @@ create table public.zp_specialist_grants(
 );
 create table public.zp_specialist_grant_events(
  id uuid primary key default gen_random_uuid(),org_id uuid not null,site_id uuid not null,member_id uuid not null,
- role text not null check(role in ('stock','plonge','security')),enabled boolean not null,actor_id uuid not null,created_at timestamptz not null default now(),
+ role text not null check(role in ('stock','plonge','security','accountant','sales')),enabled boolean not null,actor_id uuid not null,created_at timestamptz not null default now(),
  foreign key(site_id,org_id) references public.zp_site_modes(site_id,org_id),
  foreign key(member_id,org_id) references public.zp_members(id,org_id),
  foreign key(actor_id,org_id) references public.zp_members(id,org_id)
@@ -40,7 +40,7 @@ language plpgsql security invoker set search_path=pg_catalog,public as $f$
 declare m public.zp_members;space text;changed integer;
 begin
  m:=public.zp_actor(p_access,p_site);
- if m.role_code<>'promoteur' or p_role is null or p_role not in ('stock','plonge','security') or p_enabled is null then raise exception 'DENIED';end if;
+ if m.role_code<>'promoteur' or p_role is null or p_role not in ('stock','plonge','security','accountant','sales') or p_enabled is null then raise exception 'DENIED';end if;
  -- Serializes grant decisions with site mode changes. Revocation is possible after expiry.
  select sm.space into space from public.zp_site_modes sm where sm.site_id=p_site and sm.org_id=m.org_id for update;
  if space is null then raise exception 'DENIED';end if;
@@ -196,4 +196,35 @@ begin
 end $f$;
 revoke all on function public.zp_specialist_actor(text,uuid,text),public.zp_specialist_count_snapshot(text,uuid),public.zp_specialist_count_submit(text,uuid,uuid,uuid,bigint,bigint,text),public.zp_specialist_count_decide(text,uuid,uuid,text,text),public.zp_specialist_task_advance(text,uuid,text,uuid,uuid,text,text) from public,anon,authenticated;
 grant execute on function public.zp_specialist_actor(text,uuid,text),public.zp_specialist_count_snapshot(text,uuid),public.zp_specialist_count_submit(text,uuid,uuid,uuid,bigint,bigint,text),public.zp_specialist_count_decide(text,uuid,uuid,text,text),public.zp_specialist_task_advance(text,uuid,text,uuid,uuid,text,text) to service_role;
+-- Delegated accounting read: canonical lines and pending sources, never owner permissions.
+create function public.zp_accountant_workspace(p_access text,p_site uuid,p_from date,p_to date) returns jsonb
+language plpgsql stable security invoker set search_path=pg_catalog,public as $f$
+declare m public.zp_members;entries jsonb;accounts jsonb;pending jsonb;
+begin
+ m:=public.zp_specialist_actor(p_access,p_site,'accountant');
+ if p_from is null or p_to is null or p_from>p_to or p_to>(now() at time zone 'Africa/Douala')::date or p_to-p_from>365 then raise exception 'INVALID_STATEMENT_PERIOD';end if;
+ select coalesce(jsonb_agg(to_jsonb(x) order by x.entry_date desc,x.id),'[]') into entries from (
+ select e.id,e.entry_date,e.journal_code,e.label,e.amount_xaf::text amount_xaf,public.zp_ledger_lines_for(e.id) lines from public.zp_ledger_entries e where e.org_id=m.org_id and e.site_id=p_site and e.entry_date between p_from and p_to order by e.entry_date desc,e.id limit 200)x;
+ select coalesce(jsonb_agg(to_jsonb(x) order by x.code),'[]') into accounts from (
+ select a.id,a.code,a.label,c.kind,coalesce(sum(case l->>'side' when 'debit' then (l->>'amount_xaf')::numeric else -(l->>'amount_xaf')::numeric end),0)::text balance_xaf
+ from public.zp_ledger_accounts a left join public.zp_ledger_classifications c on c.account_id=a.id
+ left join lateral (select value l from public.zp_ledger_entries e cross join lateral jsonb_array_elements(public.zp_ledger_lines_for(e.id)) where e.org_id=m.org_id and e.site_id=p_site and e.entry_date<=p_to and (value->>'account_id')::uuid=a.id) q on true
+ where a.org_id=m.org_id and a.site_id=p_site group by a.id,a.code,a.label,c.kind)x;
+ select coalesce(jsonb_agg(to_jsonb(x) order by x.entry_date desc,x.source_id),'[]') into pending from (
+ select s.source_id,s.kind,s.entry_date,s.amount_xaf::text amount_xaf,s.label from public.zp_ledger_sources s where s.org_id=m.org_id and s.site_id=p_site and s.entry_date between p_from and p_to and not exists(select 1 from public.zp_ledger_entries e where e.org_id=s.org_id and e.site_id=s.site_id and e.source_kind=s.kind and e.source_id=s.source_id) order by s.entry_date desc,s.source_id limit 200)x;
+ return jsonb_build_object('accounts',accounts,'entries',entries,'pending',pending,'closed_through',(select max(through_date) from public.zp_ledger_closures where org_id=m.org_id and site_id=p_site),'from',p_from,'to',p_to,'entry_count',(select count(*) from public.zp_ledger_entries where org_id=m.org_id and site_id=p_site and entry_date between p_from and p_to));
+end $f$;
+-- Continue original multi-site work, no duplicated financial calculations.
+create function public.zp_experience_multisite(p_access text,p_site uuid,p_from date,p_to date) returns jsonb
+language plpgsql stable security invoker set search_path=pg_catalog,public as $f$
+declare m public.zp_members;rows jsonb;
+begin
+ m:=public.zp_business_actor(p_access,p_site);
+ if m.role_code<>'promoteur' then raise exception 'DENIED';end if;
+ if p_from is null or p_to is null or p_from>p_to or p_to>(now() at time zone 'Africa/Douala')::date or p_to-p_from>365 then raise exception 'INVALID_PERIOD';end if;
+ select coalesce(jsonb_agg(jsonb_build_object('id',s.id,'name',s.name,'space',sm.space,'metrics',public.zp_pilotage(p_access,s.id,p_from,p_to)) order by s.name,s.id),'[]') into rows from public.zp_sites s join public.zp_site_scopes sc on sc.site_id=s.id and sc.org_id=s.org_id join public.zp_site_modes sm on sm.site_id=s.id and sm.org_id=s.org_id where s.org_id=m.org_id and sc.member_id=m.id and s.active;
+ return jsonb_build_object('sites',rows,'from',p_from,'to',p_to);
+end $f$;
+revoke all on function public.zp_accountant_workspace(text,uuid,date,date),public.zp_experience_multisite(text,uuid,date,date) from public,anon,authenticated;
+grant execute on function public.zp_accountant_workspace(text,uuid,date,date),public.zp_experience_multisite(text,uuid,date,date) to service_role;
 commit;

@@ -89,7 +89,19 @@ begin
  update public.zp_site_modes set space='snack_bar',bar_enabled=false,delivery_enabled=false where site_id=s;
  if public.zp_specialist_workspace(repeat('b',64),s)->'roles' ? 'plonge' then raise exception 'SNACK_PLONGE';end if;
  begin perform public.zp_specialist_grant(repeat('a',64),s,'32000000-0000-0000-0000-000000000002','plonge',true);raise exception 'SNACK_GRANT';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
+
  if public.zp_experience_context(repeat('b',64),s)->>'space'<>'snack_bar' then raise exception 'SNACK_CONTEXT';end if;
+ declare today date:=(now() at time zone 'Africa/Douala')::date;
+ begin
+  begin perform public.zp_accountant_workspace(repeat('b',64),s,today,today);raise exception 'UNGRANTED_ACCOUNTANT';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
+  perform public.zp_specialist_grant(repeat('a',64),s,'32000000-0000-0000-0000-000000000002','accountant',true);
+  if public.zp_accountant_workspace(repeat('b',64),s,today,today)->>'entry_count' is distinct from '0' then raise exception 'ACCOUNTANT_SCOPE';end if;
+  begin perform public.zp_ledger_snapshot(repeat('b',64),s);raise exception 'LEDGER_OWNER_ELEVATION';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
+  begin perform public.zp_experience_multisite(repeat('b',64),s,today,today);raise exception 'MULTISITE_STAFF';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
+  if jsonb_array_length(public.zp_experience_multisite(repeat('a',64),s,today,today)->'sites')<>1 then raise exception 'MULTISITE_SCOPE';end if;
+  perform public.zp_specialist_grant(repeat('a',64),s,'32000000-0000-0000-0000-000000000002','accountant',false);
+  begin perform public.zp_accountant_workspace(repeat('b',64),s,today,today);raise exception 'REVOKED_ACCOUNTANT';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
+ end;
 end$$;
 reset role;
 do $$begin if has_function_privilege('anon','public.zp_experience_context(text,uuid)','EXECUTE') then raise exception 'PUBLIC_SCOPE';end if;end$$;
