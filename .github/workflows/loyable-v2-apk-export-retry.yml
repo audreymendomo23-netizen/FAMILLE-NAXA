@@ -1,0 +1,64 @@
+name: LOYABLE Android V2 — isolated APK export retry
+on:
+  push:
+    branches: [work/loyable-android-identity-v2-20261208]
+    paths:
+      - '.github/workflows/loyable-v2-apk-export-retry.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  LOYABLE_NAV3_PROJECT: '1'
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Verify or install isolated stable compile SDK 36
+        run: |
+          set -euo pipefail
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          test -d "$sdk"
+          if ! test -f "$sdk/platforms/android-36/android.jar"; then
+            manager="$sdk/cmdline-tools/latest/bin/sdkmanager"
+            if ! test -x "$manager"; then
+              manager="$(find "$sdk/cmdline-tools" -type f -name sdkmanager -executable | sort -V | tail -1)"
+            fi
+            test -x "$manager"
+            "$manager" --sdk_root="$sdk" --install 'platforms;android-36'
+          fi
+          test -f "$sdk/platforms/android-36/android.jar"
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$sdk" >> "$GITHUB_ENV"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Build and test Android with bounded Maven Central retry
+        run: |
+          set -euo pipefail
+          log="$(mktemp "$RUNNER_TEMP/loyable-gradle.XXXXXX")"
+          trap 'rm -f "$log"' EXIT
+          for attempt in 1 2 3; do
+            set +e
+            gradle -p apps/android/loyable-navigation3 --no-daemon --stacktrace :loyable:testDebugUnitTest :loyable:assembleDebug 2>&1 | tee "$log"
+            status=${PIPESTATUS[0]}
+            set -e
+            if test "$status" -eq 0; then break; fi
+            if test "$attempt" -eq 3 || ! grep -Eq 'repo\.maven\.apache\.org/.*(429|Too Many Requests)' "$log"; then exit "$status"; fi
+            echo "LOYABLE_MAVEN_429_RETRY: transient Maven Central dependency download; attempt $attempt/3"
+            sleep "$((attempt * 20))"
+          done
+      - run: test -s apps/android/loyable/build/outputs/apk/debug/loyable-debug.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: loyable-nav3-isolated-debug-apk
+          path: apps/android/loyable/build/outputs/apk/debug/loyable-debug.apk
+          if-no-files-found: error
