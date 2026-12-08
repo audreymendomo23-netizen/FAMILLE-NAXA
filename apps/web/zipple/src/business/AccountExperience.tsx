@@ -1,10 +1,10 @@
 import React,{useState} from "react";
 import "./account-experience.css";
-export function PersonalActions({en,onNavigate,onLogout,largeText,onLargeText}:{en:boolean;onNavigate:(id:string)=>void;onLogout?:()=>void;largeText:boolean;onLargeText:(v:boolean)=>void}){
+export function PersonalActions({en,onNavigate,onLogout,largeText,onLargeText,preferenceStatus}:{en:boolean;onNavigate:(id:string)=>void;onLogout?:()=>void;largeText:boolean;onLargeText:(v:boolean)=>void;preferenceStatus?:string}){
  const t=(fr:string,eng:string)=>en?eng:fr;
  return <section className="zp-personal-actions" aria-label={t("Mon compte","My account")}>
   <h3>{t("Préférences et assistance","Preferences and help")}</h3>
-  <label><input type="checkbox" checked={largeText} onChange={e=>onLargeText(e.target.checked)}/>{t("Agrandir le texte","Larger text")}</label>
+  <label><input type="checkbox" checked={largeText} onChange={e=>onLargeText(e.target.checked)}/>{t("Agrandir le texte","Larger text")}</label>{preferenceStatus&&<small>{preferenceStatus}</small>}
   <button type="button" onClick={()=>onNavigate("tickets")}>{t("FAQ et historique de mes demandes","FAQ and support history")}</button>
   <button type="button" onClick={()=>onNavigate("notifications")}>{t("Mes notifications","My notifications")}</button>
   {onLogout&&<button type="button" onClick={onLogout}>{t("Déconnexion","Sign out")}</button>}
