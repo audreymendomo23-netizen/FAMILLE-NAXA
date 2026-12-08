@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
-      CANDIDATE: efd2e843e168490613b7d92ce6d7a6bcbfb37da6
+      CANDIDATE: 658be16739d2cbdb0e4ab0ae69544894bad3fd03
       # Only the dedicated or account-wide Pages credential; never borrow another product token. Exact project and repository verified below.
       CF_ACCOUNT: ${{ secrets.NAXA_CONTROL_CLOUDFLARE_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
       CF_TOKEN: ${{ secrets.NAXA_CONTROL_CLOUDFLARE_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
@@ -25,13 +25,16 @@ jobs:
         run: |
           python - <<'PY'
           import os,json,urllib.request
-          root="https://api.github.com/repos/"+os.environ["GITHUB_REPOSITORY"]+"/actions/runs/47840070857"
+          root="https://api.github.com/repos/"+os.environ["GITHUB_REPOSITORY"]+"/actions/runs/47952928446"
           def get(url):
               with urllib.request.urlopen(urllib.request.Request(url,headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"]}),timeout=25) as r:return json.load(r)
           d=get(root)
           assert d["head_sha"]==os.environ["CANDIDATE"] and d["conclusion"]=="success"
           jobs=get(root+"/jobs")["jobs"]
           assert all(any(j["name"]==name and j["conclusion"]=="success" for j in jobs) for name in ["web","sql"])
+          real=get("https://api.github.com/repos/"+os.environ["GITHUB_REPOSITORY"]+"/actions/runs/47952928297")
+          assert real["head_sha"]==os.environ["CANDIDATE"] and real["conclusion"]=="success", "Real Supabase Auth acceptance missing"
+          print("Exact candidate qualified: Web, SQL and real Auth")
           PY
       - uses: actions/checkout@v4
         with:
