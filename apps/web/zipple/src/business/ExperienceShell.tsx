@@ -50,9 +50,9 @@ export function ExperienceNavigation({profile,destinations,groups,active,onNavig
   {other.length>0&&<details className="zp-nav-category" open={other.some(d=>d.id===active)||undefined}><summary>{en?"Other destinations":"Autres destinations"}</summary><div>{other.map(button)}</div></details>}
  </nav>
 }
-export function ExperienceHeading({profile,mode,online,en,onRefresh,busy,onProfile}:{profile:ReturnType<typeof experienceProfile>;mode:string;online:boolean;en:boolean;onRefresh:()=>void;busy:boolean;onProfile?:()=>void}){
+export function ExperienceHeading({profile,mode,online,en,onRefresh,busy,onProfile,photo}:{profile:ReturnType<typeof experienceProfile>;mode:string;online:boolean;en:boolean;onRefresh:()=>void;busy:boolean;onProfile?:()=>void;photo?:string|null}){
  return <header className="zipple-workspace-heading zp-experience-heading">
  <div><span className="zp-experience-eyebrow" data-testid="zipple-site-mode">{mode}</span><h2>{profile.title}</h2><p>{profile.intro}</p></div>
- <div className="zp-experience-actions">{onProfile&&<button type="button" className="zp-profile-entry" aria-label={en?"My profile":"Mon profil"} onClick={onProfile}><span aria-hidden="true">●</span> {en?"My profile":"Mon profil"}</button>}<span className="zp-connection" data-online={online}>{online?(en?"Connected":"Connecté"):(en?"Offline":"Hors connexion")}</span><button type="button" disabled={busy||!online} onClick={onRefresh}>{en?"Refresh":"Actualiser"}</button></div>
+ <div className="zp-experience-actions">{onProfile&&<button type="button" className="zp-profile-entry" aria-label={en?"My profile":"Mon profil"} onClick={onProfile}>{photo?<img className="zp-avatar-small" src={"data:image/jpeg;base64,"+photo} alt="" width={32} height={32}/>:<span aria-hidden="true">●</span>} {en?"My profile":"Mon profil"}</button>}<span className="zp-connection" data-online={online}>{online?(en?"Connected":"Connecté"):(en?"Offline":"Hors connexion")}</span><button type="button" disabled={busy||!online} onClick={onRefresh}>{en?"Refresh":"Actualiser"}</button></div>
  </header>
 }
