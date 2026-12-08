@@ -36,7 +36,7 @@ const server=createServer({key:await readFile(process.env.LOYABLE_TEST_TLS_KEY),
  try{if(req.url==="/ready"&&req.method==="GET"){res.end("ready");return}if(req.url!=="/auth"||req.method!=="POST"){res.statusCode=404;res.end();return}
   const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>3*1024*1024)throw Error();chunks.push(chunk)}
   const raw=Buffer.concat(chunks);let action="invalid";try{const candidate=JSON.parse(raw.toString("utf8")).action;if(["operator_mfa_setup","operator_mfa_verify","provision_owner","billing_referral_review","property_workspace","login","list_recovery_requests","complete_recovery"].includes(candidate))action=candidate;else action="other"}catch{};
-  const response=await handler(new Request("https://localhost:4444/auth",{method:"POST",headers:req.headers,body:raw}));console.log("NATIVE_AUTH_RESULT",action,response.status);res.statusCode=response.status;for(const [k,v] of response.headers)res.setHeader(k,v);res.end(Buffer.from(await response.arrayBuffer()));
+  const response=await handler(new Request("https://localhost:4444/auth",{method:"POST",headers:req.headers,body:raw}));let readKind="";if(action==="property_workspace"){try{const op=JSON.parse(raw.toString("utf8")).operation;readKind=op==="list"?"property-list":op==="owner_profile_get"?"profile-read":"other-property";}catch{readKind="invalid";}}console.log("NATIVE_AUTH_RESULT",action,response.status,readKind);res.statusCode=response.status;for(const [k,v] of response.headers)res.setHeader(k,v);res.end(Buffer.from(await response.arrayBuffer()));
  }catch{res.statusCode=400;res.end()}
 });
 await new Promise((ok,fail)=>{server.once("error",fail);server.listen(4444,"127.0.0.1",ok)});
