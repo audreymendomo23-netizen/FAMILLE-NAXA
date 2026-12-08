@@ -648,6 +648,14 @@ test('real PostgreSQL scoped API: login, trial, catalog, sale, consent, revoke, 
  assert.equal((await handle('change-password',{app_id:'BOOTIK',current_password:central.body.temporary_password,new_password:'central-owner-password'},ownerLogin.body.access_token)).status,204);
  const owner=await handle('login',{app_id:'BOOTIK',installation_id:randomUUID(),platform:'test',identifier:orgEvent.identifier,password:'central-owner-password'},null,'central-test');assert.equal(owner.status,200);
  const centralCall=(action,payload)=>handle('operation',{app_id:'BOOTIK',site_id:centralSite,action,payload},owner.body.access_token);
+
+ // C04/P4: a separate organization cannot import into or read the first organization's activity.
+ const crossTenantImport={activity_id:v,csv:openingCsv,batch_id:randomUUID()};
+ assert.equal((await centralCall('stock-import-preview',{activity_id:v,csv:openingCsv})).status,403);
+ assert.equal((await centralCall('stock-import-apply',crossTenantImport)).status,403);
+ assert.equal((await call('stock-import-apply',{...crossTenantImport,activity_id:centralAct},centralSite)).status,403);
+ assert.equal(Number((await one('select count(*) from bootik.bk_stock_imports where id=$1',[crossTenantImport.batch_id])).count),0);
+
  assert.equal((await centralCall('admin-action',{kind:'offline-policy',request_id:randomUUID(),minutes:3,reason:'Politique offline test'})).status,200);
  const memberReq={request_id:randomUUID(),name:'Caissier test',function_code:'cashier',activities:[centralAct],reason:'Recrutement validé'};
  assert.equal((await centralCall('member-request',memberReq)).status,200);
