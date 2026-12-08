@@ -371,3 +371,11 @@ test("physical count conversion and supervised controls are explicit",()=>{
  assert.match(renderToStaticMarkup(<SpecialistCounts call={call} en={false} manage/>),/Inventaires à contrôler/);
  assert.match(renderToStaticMarkup(<SpecialistTask task={{id:"task",state:"open",title:"Ronde",detail:"Fixture"}} role="security" call={call} en={false} onChange={()=>{}}/>),/Commencer/);
 });
+
+import {FinanceRead,SalesRead} from "./SpecialistOffice";
+test("accountant and commercial candidate cards are distinct",()=>{
+ assert.deepEqual(specialistRoles({space:"snack_bar",roles:["accountant","sales","plonge"]}),["accountant","sales"]);
+ const call=async()=>{throw Error("no call during render")};
+ assert.match(renderToStaticMarkup(<FinanceRead call={call} en={false}/>),/Journaux et balance/);
+ assert.match(renderToStaticMarkup(<SalesRead call={call} en={false} manage={false}/>),/Mon portefeuille commercial/);
+});
