@@ -342,8 +342,8 @@ console.log('CONTROL_STAFF_GOVERNANCE_REAL_AUTH_PASS');
     await page.waitForFunction(()=>!document.querySelector('main.workspace button[disabled][type=submit]')&&Array.from(document.querySelectorAll('main.workspace button')).some(b=>b.textContent==='Actualiser'&&!b.disabled));
     if(role==='finance'){
      await page.getByRole('button',{name:'Diagnostic abonnements',exact:true}).click();
-     await page.getByRole('heading',{name:'Diagnostic des abonnements',exact:true}).waitFor();
-     await page.getByText(/Aucune intention accessible|200 intentions récentes au maximum/).waitFor();
+     await page.getByRole('heading',{name:'Suivi des abonnements',exact:true}).waitFor();
+     await page.getByText(/Aucune demande de paiement disponible\.|Les 200 dernières demandes de paiement\./).waitFor();
      assert.ok(seen.has('/rest/v1/rpc/naxa_control_billing_reconciliation'));
      assert.equal(await page.getByRole('button',{name:'Livechat',exact:true}).count(),0);
     }else{
