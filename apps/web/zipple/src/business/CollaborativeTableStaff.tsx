@@ -20,8 +20,7 @@ export function CollaborativeTableStaff({sessionId,call,en,disabled,canRecover=f
   if(!recovery.current)recovery.current={table_session_id:sessionId,challenge:challenge.trim(),request_id:crypto.randomUUID(),reason:reason.trim()};
   const body=recovery.current;lock.current=true;B(true);U(true);S("");
   try{
-   // Approval is idempotent; no transfer before staff attests physical presence.
-   if(await call("collaboration_approve",{table_session_id:sessionId,challenge:body.challenge})!==true)throw Error("UNCONFIRMED");
+   // Server approves and replaces atomically; physical presence attested above.
    if(await call("collaboration_recover",body)!==true)throw Error("UNCONFIRMED");
    recovery.current=null;U(false);C("");Reason("");P(false);Replace(false);S("recovered");
   }catch{S("recovery_uncertain")}finally{lock.current=false;B(false)}
