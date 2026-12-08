@@ -7,6 +7,17 @@ import {qualifyDashboards} from "./refonte-dashboard-interactive.test.mjs";
 const base="http://127.0.0.1:4173";
 const browser=await chromium.launch({headless:true,args:["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]});
 await mkdir("zipple-browser-proof",{recursive:true});
+const perf=[];
+async function qualifyScene(page,view,label){
+ await view.getByRole("button",{name:"Explorer en 3D",exact:true}).click();
+ const canvas=view.locator("canvas[data-render-ready=true]");await canvas.waitFor();await page.waitForFunction(()=>!!document.querySelector("canvas[data-frame-count]"));
+ const sample=()=>canvas.evaluate(c=>({width:c.width,height:c.height,frame:Number(c.dataset.frameCount),cacheBytes:Number(c.dataset.gpuGeometryBytes),uploads:Number(c.dataset.gpuUploads),drawCalls:Number(c.dataset.drawCalls),cpuMs:Number(c.dataset.cpuRenderMs)}));
+ let prev=await sample();const samples=[];
+ for(let i=0;i<5;i++){await view.getByRole("button",{name:"Tourner à droite"}).click();await page.waitForFunction(frame=>Number(document.querySelector("canvas[data-frame-count]")?.dataset.frameCount)>frame,prev.frame);prev=await sample();samples.push(prev)}
+ assert.ok(samples.every(s=>s.width<=720&&s.height<=475&&s.cacheBytes<=16*1024*1024&&s.drawCalls>0&&Number.isFinite(s.cpuMs)));assert.equal(samples.at(-1).uploads,0,label+" steady-state rotation geometry uploads");assert.equal(await page.locator("canvas.zp-scene-canvas").count(),1);
+ perf.push({label,viewport:412,backend:"Chromium SwiftShader",samples});await page.screenshot({path:"zipple-browser-proof/perf-"+label+".png",fullPage:true});
+ await view.getByRole("button",{name:"Vue photo",exact:true}).click();assert.equal(await view.locator("canvas").count(),0);
+}
 try{
  for(const width of [320,360,412,768,1024,1440]){
   const context=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce",serviceWorkers:"block"});
@@ -25,8 +36,8 @@ try{
    await experiences.getByRole("button",{name:/Comptoir virtuel/}).click();
    const drink=page.getByRole("spinbutton",{name:/Jus de gingembre/});
    await drink.fill("1");
-   await page.getByRole("group",{name:"Espaces boissons"}).getByRole("button",{name:"Bar à jus",exact:true}).click();assert.equal(await drink.inputValue(),"1");await page.screenshot({path:"zipple-browser-proof/juice-"+width+".png",fullPage:true});
-   await experiences.getByRole("button",{name:/Snack Builder/}).click();assert.equal(await page.getByRole("spinbutton",{name:/Poisson braisé/}).count(),1);assert.equal(await page.getByRole("spinbutton",{name:/Ndolé/}).count(),0);await page.screenshot({path:"zipple-browser-proof/grill-"+width+".png",fullPage:true});
+   await page.getByRole("group",{name:"Espaces boissons"}).getByRole("button",{name:"Bar à jus",exact:true}).click();assert.equal(await drink.inputValue(),"1");await page.screenshot({path:"zipple-browser-proof/juice-"+width+".png",fullPage:true});if(width===412)await qualifyScene(page,page.locator(".zp-dining-display").getByRole("region",{name:"Vue immersive"}),"bar-jus");
+   await experiences.getByRole("button",{name:/Snack Builder · Grillades/}).click();assert.equal(await page.getByRole("spinbutton",{name:/Poisson braisé/}).count(),1);assert.equal(await page.getByRole("spinbutton",{name:/Ndolé/}).count(),0);await page.screenshot({path:"zipple-browser-proof/grill-"+width+".png",fullPage:true});if(width===412)await qualifyScene(page,page.locator(".zp-dining-display").getByRole("region",{name:"Vue immersive"}),"grill");
    await experiences.getByRole("button",{name:/Salad Builder/}).click();
    const saladCounter=page.locator('[data-counter="salad"]');
    assert.equal(await saladCounter.getByRole("button",{name:"Augmenter la quantité : Salade de fruits",exact:true}).isDisabled(),true);
@@ -41,6 +52,7 @@ try{
    assert.match((await page.locator(".zp-guest-total").innerText()).replace(/\s/g,""),/3400FCFA/);
    await saladStudio.getByRole("button",{name:"Retirer Tomate",exact:true}).click();
    assert.match((await page.locator(".zp-guest-total").innerText()).replace(/\s/g,""),/3200FCFA/);
+   if(width===412)await qualifyScene(page,saladStudio.getByRole("region",{name:"Vue immersive"}),"salad");
    if(width===412){const view=saladStudio.getByRole("region",{name:"Vue immersive"});await view.getByRole("button",{name:"Explorer en 3D",exact:true}).click();await view.locator("canvas[data-render-ready=true]").waitFor();const before=await view.locator("canvas").screenshot();await view.getByRole("button",{name:"Tourner à droite"}).click();await page.waitForTimeout(100);assert.notDeepEqual(before,await view.locator("canvas").screenshot());await page.screenshot({path:"zipple-browser-proof/salad-bowl-412.png",fullPage:true});}
    await saladCounter.getByRole("button",{name:"Diminuer la quantité : Salade à composer",exact:true}).click();
    await experiences.getByRole("button",{name:/Atelier du chef/}).click();
@@ -58,6 +70,7 @@ try{
    await workbench.getByRole("button",{name:"Inspecter",exact:true}).click();assert.equal(await workbench.locator(".zp-chef-plate-grid").count(),0);
    await workbench.getByRole("button",{name:"Composer",exact:true}).click();assert.equal(await workbench.locator(".zp-chef-plate-grid").count(),1);
 
+   if(width===412)await qualifyScene(page,studio.getByRole("region",{name:"Vue immersive"}),"chef");
    if(width===412){const immersive=studio.getByRole("region",{name:"Vue immersive"});await immersive.getByRole("button",{name:"Explorer en 3D",exact:true}).click();await immersive.locator("canvas[data-render-ready=true]").waitFor();const canvas=immersive.locator("canvas");const scanManifest=await page.request.get(base+"/assets/dining-scans/index.json");assert.ok(scanManifest.ok(),"approved scan pack required");{const pack=await scanManifest.json();assert.equal(pack.scans.length,4);await studio.locator(".zp-studio-options").getByRole("button",{name:/Croissant/}).click();await canvas.locator("xpath=..").locator('canvas[data-scan-count="1"]').waitFor();await immersive.getByText("Sources des scans 3D réels",{exact:true}).waitFor();await page.screenshot({path:"zipple-browser-proof/studio-photogrammetry-412.png",fullPage:true});await workbench.getByRole("button",{name:"Retirer Croissant",exact:true}).click();await immersive.locator('canvas[data-scan-count="0"][data-render-ready=true]').waitFor();}const initial=await canvas.screenshot();await immersive.getByRole("button",{name:"Tourner à droite"}).click();await page.waitForTimeout(100);const rotated=await canvas.screenshot();assert.notDeepEqual(initial,rotated,"rotation must change rendered pixels");assert.ok(await canvas.evaluate(c=>c.width<=720));await page.screenshot({path:"zipple-browser-proof/studio-webgl-412.png",fullPage:true});await canvas.evaluate(c=>{const gl=c.getContext("webgl");const ext=gl?.getExtension("WEBGL_lose_context");if(!ext)throw Error("NO_LOSS_EXTENSION");ext.loseContext()});await immersive.getByText("Vue 3D indisponible sur cet appareil.",{exact:false}).waitFor();assert.equal(await immersive.getByRole("button",{name:"Vue photo",exact:true}).getAttribute("aria-pressed"),"true");await page.screenshot({path:"zipple-browser-proof/studio-photo-fallback-412.png",fullPage:true});}
    const total=page.locator(".zp-guest-total");
    assert.match((await total.innerText()).replace(/\s/g,""),/9400FCFA/);
@@ -96,6 +109,7 @@ try{
    await universe.getByRole("button",{name:/Salad Builder/}).click();assert.equal(await page.locator('[data-counter="salad"] [data-item="demo-9"]').count(),1);
    await universe.getByRole("button",{name:/Snack Builder · Comptoir/}).click();
    const counter=page.locator('[data-counter="snack"]');
+   if(width===412)await qualifyScene(page,page.locator(".zp-dining-display").getByRole("region",{name:"Vue immersive"}),"snack");
    await counter.getByRole("button",{name:"Augmenter la quantité : Plantains frits",exact:true}).click();
    assert.equal(await page.getByRole("spinbutton",{name:/Plantains frits/}).inputValue(),"1");
    await counter.getByRole("button",{name:"Diminuer la quantité : Plantains frits",exact:true}).click();
@@ -171,5 +185,6 @@ try{
   await page.screenshot({path:"zipple-browser-proof/offline-pwa-shell.png",fullPage:true});
   console.log("ZIPPLE_PWA_CACHED_SHELL_OFFLINE_PASS");
  }finally{await pwa.close()}
+ assert.equal(perf.length,5);await writeFile("zipple-browser-proof/immersive-performance.json",JSON.stringify(perf,null,2));
  await qualifyDashboards(browser,base);
 }finally{await browser.close()}
