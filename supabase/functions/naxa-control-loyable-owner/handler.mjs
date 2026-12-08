@@ -3,7 +3,7 @@ const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const login=/^LY-[A-Z0-9]{12}$/;
 const valid=(x,min,max)=>typeof x==='string'&&x.trim().length>=min&&x.trim().length<=max;
 function claims(t){const b=t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(atob(b.padEnd(Math.ceil(b.length/4)*4,'=')))}
-export function createLoyableOwnerHandler({url,anon,service,fetcher=fetch,origins=['https://naxa-control.pages.dev','https://control.naxa.cm']}){
+export function createLoyableOwnerHandler({url,anon,service,fetcher=fetch,activationV2=null,origins=['https://naxa-control.pages.dev','https://control.naxa.cm']}){
  if(!url||!anon||!service||anon===service)throw Error('CONFIG');
  async function request(path,body,token,key=anon,method='POST'){
   const r=await fetcher(url+path,{method,headers:{apikey:key,authorization:'Bearer '+token,'content-type':'application/json'},...(body===undefined?{}:{body:JSON.stringify(body)}),cache:'no-store',redirect:'error',signal:AbortSignal.timeout(15000)});
@@ -21,6 +21,9 @@ export function createLoyableOwnerHandler({url,anon,service,fetcher=fetch,origin
    if(c.aal==='aal1'){if(await rpc('loyable_password_allowed',{},token)!==true)throw Error('DENIED');}else if((await rpc('dashboard',{p_app:null},token))?.role!=='administrator')throw Error('DENIED');
    const raw=await req.text();if(raw.length>10000)throw Error('INPUT');const b=JSON.parse(raw);
    if(b.app!=='loyable'||b.kind!=='owner'||!uuid.test(b.request_id??'')||!valid(b.name,1,120)||!valid(b.organization,1,160)||!valid(b.identity_note,15,500)||b.identity_verified!==true||b.customer_consent!==true)throw Error('INPUT');
+   const v2=b.identity_version===2;
+   if((v2&&(!activationV2||typeof activationV2.issue!=='function'||!valid(b.family_name,2,120)))||(!v2&&b.identity_version!==undefined))throw Error('INPUT');
+   if(v2){const family=b.family_name.trim().normalize('NFKD').replace(/\p{M}/gu,'').toUpperCase();const normalized=family.replace(/[^A-Z]+/g,'-').replace(/-$/,'');if(!/^[A-Z][A-Z '\u2019-]*$/.test(family)||normalized.length<2||normalized.length>40)throw Error('INPUT');}
    const reservation=await rpc('loyable_owner_reserve',{p_id:b.request_id,p_name:b.name,p_org:b.organization,p_note:b.identity_note},token);
    const expectedAlias='ly-'+b.request_id.toLowerCase()+'@example.invalid',expectedLogin='LY-'+b.request_id.replaceAll('-','').slice(0,12).toUpperCase();
    if(reservation?.auth_alias!==expectedAlias||reservation?.login_id!==expectedLogin||!login.test(expectedLogin))throw Error('RESERVATION');
@@ -30,6 +33,11 @@ export function createLoyableOwnerHandler({url,anon,service,fetcher=fetch,origin
    if(!uuid.test(created?.id??''))throw Error('REVIEW');
    const data=await rpc('loyable_owner_finish',{p_id:b.request_id,p_actor:u.id,p_session:c.session_id,p_user:created.id},service,service);
    if(data?.status!=='onboarding_required'||data.login_id!==expectedLogin||data.account_id!==b.request_id.toLowerCase()||!uuid.test(data.organization_id??''))throw Error('REVIEW');
+   if(v2){
+    const issued=await activationV2.issue({id:u.id,session:c.session_id},{id:b.request_id.toLowerCase(),familyName:b.family_name.trim()});
+    if(issued?.ok!==true||!/^LY-[A-Z0-9]+(?:-[A-Z0-9]+)*$/.test(issued.identifier??'')||!/^\d{6}$/.test(issued.code??'')||issued.expiresIn!==600)throw Error('REVIEW');
+    return reply(200,{ok:true,identity_version:2,login_id:issued.identifier,activation_code:issued.code,expires_in:issued.expiresIn,require_password_change:true,request_id:b.request_id});
+   }
    return reply(200,{ok:true,login_id:data.login_id,temporary_password:temporaryPassword,require_password_change:true,request_id:b.request_id});
   }catch{return reply(403,{ok:false,message:'Création non confirmée. Ne pas réessayer avant rapprochement administrateur.'})}
  };
