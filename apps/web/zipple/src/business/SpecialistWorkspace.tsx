@@ -3,12 +3,13 @@ import {SpecialistCounts,SpecialistTask} from "./SpecialistOperations";
 import {SpecialistReceipts} from "./SpecialistReceipts";
 import React,{useEffect,useState,useRef} from "react";
 import {businessRequest} from "./client";
+import {specialistDashboardLabels,type DashboardContext} from "./ExperienceShell";
 const roles=["stock","plonge","security","accountant","sales"] as const;
 type SpecialistRole=typeof roles[number];
 const labels:Record<SpecialistRole,[string,string]>={stock:["Gestionnaire de stock","Stock manager"],plonge:["Plonge","Dishwashing"],security:["Sécurité","Security"],accountant:["Comptable","Accountant"],sales:["Commercial","Salesperson"]};
 export function specialistRoleAllowed(role:SpecialistRole,space:string){return !["plonge","sales"].includes(role)||space==="restaurant"}
 export function specialistRoles(data:any):SpecialistRole[]{return roles.filter(r=>Array.isArray(data?.roles)&&data.roles.includes(r)&&specialistRoleAllowed(r,data.space))}
-export function SpecialistWorkspace({base,token,site,role,online,en}:{base:string;token:string;site:string;role:string;online:boolean;en:boolean}){
+export function SpecialistWorkspace({base,token,site,role,online,en,onContext}:{base:string;token:string;site:string;role:string;online:boolean;en:boolean;onContext?:(value:DashboardContext|null)=>void}){
  const [data,D]=useState<any>(null),[error,E]=useState(false),[busy,B]=useState(false),[member,M]=useState(""),[selected,S]=useState<SpecialistRole>("stock"),[refresh,R]=useState(0);
  const live=useRef(0),locked=useRef(false);
  const t=(a:string,b:string)=>en?b:a;
@@ -20,6 +21,12 @@ export function SpecialistWorkspace({base,token,site,role,online,en}:{base:strin
   void load();const timer=setInterval(load,15000);
   return()=>{++live.current;clearInterval(timer)};
  },[base,token,site,online,refresh]);
+ useEffect(()=>{
+  if(!onContext)return;
+  if(!online||!data||!["restaurant","snack_bar"].includes(data.space)){onContext(null);return}
+  onContext({space:data.space,roles:role==="staff"?specialistRoles(data):[],siteCount:role==="promoteur"?new Set(data.sites.map((s:any)=>s.id).filter((id:unknown)=>typeof id==="string"&&id)).size:0});
+  return()=>onContext(null);
+ },[data,role,online,onContext]);
  async function grant(id:string,r:SpecialistRole,enabled:boolean){
   if(!online||role!=="promoteur"||locked.current||enabled&&(!data?.can_grant||!specialistRoleAllowed(r,data.space)))return;
   locked.current=true;B(true);E(false);const generation=live.current;
@@ -40,8 +47,8 @@ export function SpecialistWorkspace({base,token,site,role,online,en}:{base:strin
  const assigned=specialistRoles(data);if(!assigned.length)return null;
  return <section className="business-panel zp-specialist-home" aria-label={t("Mes affectations métier","My business assignments")}>
  <h2>{t("Mes espaces métier","My specialist workspaces")}</h2>
- {assigned.map(r=><section className="zp-specialist-card" data-assignment={r} key={site+":"+token+":"+data.space+":"+r}><header><span className="zp-action-kicker">{t("Mon activité","My assignment")}</span><h3>{name(r)}</h3></header>
- {r==="accountant"?<FinanceRead call={call} en={en}/>:r==="sales"?<SalesRead call={call} en={en} manage={false}/>:r==="stock"?<>{data.stock.length===0&&<p>{t("Aucun article enregistré.","No stock items recorded.")}</p>}{data.stock.map((x:any)=><div key={x.id}><strong>{x.name}</strong><p>{Number(x.available_milli)/1000} {x.unit} · {Number(x.available_milli)<=Number(x.reorder_milli)?t("Au seuil","At threshold"):t("Disponible","Available")}</p></div>)}<SpecialistCounts call={call} en={en} manage={false}/><SpecialistReceipts call={call} en={en} manage={false}/></>:<>{data.tasks.filter((x:any)=>r==="security"?x.category==="safety":["plonge","cleaning"].includes(x.category)).map((x:any)=><SpecialistTask key={x.id+":"+x.state} task={x} role={r} call={call} en={en} onChange={()=>R(v=>v+1)}/>)}<p>{t("Consultez également vos tâches et consignes dans les espaces personnels.","See your personal workspaces for assignments and instructions.")}</p></>}
+ {assigned.map(r=><section className="zp-specialist-card" data-assignment={r} key={site+":"+token+":"+data.space+":"+r}><header><span className="zp-action-kicker">{t("Mon activité","My assignment")}</span><h3>{name(r)}</h3><p>{specialistDashboardLabels[r][en?3:2]}</p></header>
+ {r==="accountant"?<FinanceRead call={call} en={en}/>:r==="sales"?<SalesRead call={call} en={en} manage={false}/>:r==="stock"?<><p className="zp-specialist-summary">{data.stock.length} {t("articles dans votre périmètre","items in your scope")}</p>{data.stock.length===0&&<p>{t("Aucun article enregistré.","No stock items recorded.")}</p>}{data.stock.map((x:any)=><div key={x.id}><strong>{x.name}</strong><p>{Number(x.available_milli)/1000} {x.unit} · {Number(x.available_milli)<=Number(x.reorder_milli)?t("Au seuil","At threshold"):t("Disponible","Available")}</p></div>)}<SpecialistCounts call={call} en={en} manage={false}/><SpecialistReceipts call={call} en={en} manage={false}/></>:<>{data.tasks.filter((x:any)=>r==="security"?x.category==="safety":["plonge","cleaning"].includes(x.category)).map((x:any)=><SpecialistTask key={x.id+":"+x.state} task={x} role={r} call={call} en={en} onChange={()=>R(v=>v+1)}/>)}<p>{t("Consultez également vos tâches et consignes dans les espaces personnels.","See your personal workspaces for assignments and instructions.")}</p></>}
  </section>)}
  <button type="button" onClick={()=>R(x=>x+1)}>{t("Actualiser","Refresh")}</button></section>
 }
