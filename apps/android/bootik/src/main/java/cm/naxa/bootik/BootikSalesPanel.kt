@@ -24,9 +24,11 @@ private fun decodeItems(a:JSONArray):List<CachedSaleItem> = (0 until a.length())
  var events by remember(org,member,site){mutableStateOf<List<BootikScopedEvent>>(emptyList())}
  var saleUnit by remember(site){mutableStateOf("")};var setupKind by remember(site){mutableStateOf("lot")};var setupCode by remember(site){mutableStateOf("")};var setupExpiry by remember(site){mutableStateOf("")};var setupOrigin by remember(site){mutableStateOf("")};var setupFactor by remember(site){mutableStateOf("1")}
  var search by remember(org,member,site){mutableStateOf("")};var page by remember(org,member,site){mutableStateOf(0)}
- val matches=remember(items,search){items.filter{v->listOf(v.name,v.sku,v.barcode,v.lot,v.location,v.activity).any{BootikCatalogSearch.matches(it,search)}}}
+ var activityFilter by remember(org,member,site){mutableStateOf("")}
+ val activityOptions=items.filter{it.activityId.isNotBlank()&&it.activity.isNotBlank()}.distinctBy{it.activityId}
+ val matches=remember(items,search,activityFilter){items.filter{v->(activityFilter.isBlank()||v.activityId==activityFilter)&&listOf(v.name,v.sku,v.barcode,v.lot,v.location,v.activity).any{BootikCatalogSearch.matches(it,search)}}}
  var selected by remember(site){mutableStateOf("")};var quantity by remember(site){mutableStateOf("1")}
- var stockKind by remember(site){mutableStateOf("receipt")};var reason by remember(site){mutableStateOf("")};var landedCost by remember(site){mutableStateOf("")};var health by remember(site){mutableStateOf<List<JSONObject>>(emptyList())}
+ var stockKind by remember(site){mutableStateOf("receipt")};var reason by remember(site){mutableStateOf("")};var landedCost by remember(site){mutableStateOf("")};var health by remember(site){mutableStateOf<List<JSONObject>>(emptyList())};var healthAt by remember(site){mutableStateOf("")}
  var batch by remember(org,member,site){mutableStateOf<List<JSONObject>>(emptyList())};var batchReason by remember(site){mutableStateOf("")}
  var dest by remember(site){mutableStateOf("")};var transfers by remember(site){mutableStateOf<List<JSONObject>>(emptyList())};var transferId by remember(site){mutableStateOf("")};var transferQty by remember(site){mutableStateOf("")};var transferReason by remember(site){mutableStateOf("")}
  val requests=remember(org,member,site){mutableMapOf<String,Pair<String,String>>()}
@@ -40,13 +42,16 @@ private fun decodeItems(a:JSONArray):List<CachedSaleItem> = (0 until a.length())
  Text("Catalogue, caisse et synchronisation",style=MaterialTheme.typography.titleMedium)
  LaunchedEffect(session,site){while(session.permitsOffline(site))kotlinx.coroutines.delay(1000);items=emptyList();selected="";cacheTime=0}
  Text(if(cacheTime>0)"Catalogue local disponible" else "Aucun catalogue local")
- Button(enabled=!busy,onClick={task{val a=api.fetchCatalog(session,site);val decoded=decodeItems(a);val now=System.currentTimeMillis();dao.cache(BootikCatalogCache(org,cacheMember,site,a.toString(),now));items=decoded;cacheTime=now;selected="";search="";page=0;status="Catalogue actualisé"}}){Text("Actualiser le catalogue")}
+ Button(enabled=!busy,onClick={task{val a=api.fetchCatalog(session,site);val decoded=decodeItems(a);val now=System.currentTimeMillis();dao.cache(BootikCatalogCache(org,cacheMember,site,a.toString(),now));items=decoded;cacheTime=now;selected="";search="";activityFilter="";page=0;status="Catalogue actualisé"}}){Text("Actualiser le catalogue")}
+ Text("Activité du stock")
+ Row{RadioButton(activityFilter.isBlank(),{activityFilter="";page=0;selected="";saleUnit=""},enabled=!busy);Text("Toutes mes activités")}
+ activityOptions.forEach{a->Row{RadioButton(activityFilter==a.activityId,{activityFilter=a.activityId;page=0;selected="";saleUnit=""},enabled=!busy);Text(a.activity)}}
  OutlinedTextField(search,{search=it;page=0;selected=""},label={Text("Nom, SKU, code-barres ou emplacement")},singleLine=true,enabled=!busy)
  Text("${matches.size} référence(s) • page ${page+1} / ${maxOf(1,(matches.size+99)/100)}")
  Row{TextButton(enabled=page>0&&!busy,onClick={page--;selected=""}){Text("Précédent")};TextButton(enabled=(page+1)*100<matches.size&&!busy,onClick={page++;selected=""}){Text("Suivant")}}
  matches.drop(page*100).take(100).forEach{i->Row{RadioButton(selected==i.balanceId,{selected=i.balanceId;saleUnit=""},enabled=!busy);Text(i.name+(if(i.lot.isNotBlank()&&i.lot!="null")" / "+i.lot else "")+" • "+i.price+" FCFA • stock "+i.available)}}
  OutlinedTextField(quantity,{quantity=it},label={Text("Quantité")},singleLine=true,enabled=!busy)
- val n=quantity.toDoubleOrNull();val item=items.firstOrNull{it.balanceId==selected}
+ val n=quantity.toDoubleOrNull();val item=matches.firstOrNull{it.balanceId==selected}
  val chosenUnit=item?.units?.firstOrNull{it.first==saleUnit}?.first?:item?.baseUnit.orEmpty();val groupSale=item!=null&&item.itemId.isNotBlank()&&chosenUnit.isNotBlank()&&((item.lot.isNotBlank()&&item.lot!="null")||chosenUnit!=item.baseUnit||items.count{it.itemId==item.itemId}>1)
  item?.units?.forEach{(code,factor)->Row{RadioButton(chosenUnit==code,{saleUnit=code},enabled=!busy);Text("$code × $factor")}}
  if(groupSale)Text("Allocation automatique FEFO. Mouvements et transferts en unité de base.")
@@ -74,9 +79,11 @@ private fun decodeItems(a:JSONArray):List<CachedSaleItem> = (0 until a.length())
  }
  if(session.role!="staff"){
   Text("Indicateurs et valorisation du stock",style=MaterialTheme.typography.titleMedium)
-  Button(enabled=!busy,onClick={task{val a=api.operation(session,site,"stock-health",JSONObject()).getJSONArray("items");health=(0 until a.length()).map{a.getJSONObject(it)}}}){Text("Actualiser les alertes stock")}
-  Text("${health.size} articles • ${health.count{it.optBoolean("low_stock")}} seuils atteints")
-  health.filter{it.optBoolean("low_stock")||it.optInt("expiring_balances")>0||it.optInt("blocked_balances")>0||it.optInt("uncosted_balances")>0}.take(100).forEach{x->Text(x.getString("display_name")+" • disponible "+x.getString("available")+" • réassort "+x.optString("suggested_quantity","—")+" • lots proches échéance "+x.optInt("expiring_balances")+" • valeur "+if(x.isNull("valuation_fcfa"))"inconnue" else x.getString("valuation_fcfa")+" FCFA")}
+  Button(enabled=!busy,onClick={task{val result=api.operation(session,site,"stock-health",JSONObject());val a=result.getJSONArray("items");health=(0 until a.length()).map{a.getJSONObject(it)};healthAt=result.optString("as_of")}}){Text("Actualiser les alertes stock")}
+  val scopedHealth=health.filter{activityFilter.isBlank()||it.optString("activity_id")==activityFilter}
+   Text(if(healthAt.isBlank())"Date du relevé non disponible" else "Relevé : $healthAt — actualisez avant décision")
+   Text("${scopedHealth.size} articles • ${scopedHealth.count{it.optBoolean("low_stock")}} seuils atteints")
+  scopedHealth.filter{it.optBoolean("low_stock")||it.optInt("expiring_balances")>0||it.optInt("blocked_balances")>0||it.optInt("uncosted_balances")>0}.take(100).forEach{x->Text(x.getString("display_name")+" • disponible "+x.getString("available")+" • réassort "+x.optString("suggested_quantity","—")+" • lots proches échéance "+x.optInt("expiring_balances")+" • valeur "+if(x.isNull("valuation_fcfa"))"inconnue" else x.getString("valuation_fcfa")+" FCFA")}
   Text("Inventaire groupé (30 lignes maximum)",style=MaterialTheme.typography.titleMedium)
   Button(enabled=!busy&&item!=null&&item.activityId.isNotBlank()&&item.version.isNotBlank()&&!item.serialized&&n!=null&&n.isFinite()&&n>=0&&batch.size<30&&batch.none{it.optString("balance_id")==item.balanceId}&&(batch.isEmpty()||batch.first().optString("activity_id")==item.activityId),onClick={val it=item!!;batch=batch+JSONObject().put("balance_id",it.balanceId).put("activity_id",it.activityId).put("event_id",UUID.randomUUID().toString()).put("quantity",n!!).put("expected_version",it.version).put("name",it.name)}){Text("Ajouter au comptage groupé")}
   batch.forEach{x->Row{Text(x.getString("name")+" : "+x.getString("quantity"));TextButton(enabled=!busy,onClick={batch=batch.filter{it.getString("balance_id")!=x.getString("balance_id")}}){Text("Retirer")}}}

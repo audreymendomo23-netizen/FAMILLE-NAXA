@@ -18,12 +18,15 @@ internal object BootikOrganizationPolicy {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable internal fun BootikOrganizationMode(session:BootikSession,site:String,busy:Boolean,onRoute:(String)->Unit,onSite:(String)->Unit){
  if(session.role!="promoteur")return
- var selected by remember(session.organization,session.member,session.token){mutableStateOf("")}
+ val context=androidx.compose.ui.platform.LocalContext.current
+ val prefs=remember(context){context.getSharedPreferences("bootik_organization_mode",0)}
+ val preferenceKey=android.net.Uri.encode(session.organization)+":"+android.net.Uri.encode(session.member)
+ var selected by remember(session.organization,session.member,session.token){mutableStateOf(runCatching{prefs.getString(preferenceKey,"").orEmpty()}.getOrDefault("").takeIf{v->BootikOrganizationPolicy.choices(session.role).any{it.id==v}}.orEmpty())}
  val routes=BootikWorkspacePolicy.routes(session.role)
  Text("Comment travaillez-vous ?",style=MaterialTheme.typography.titleMedium)
  Text("Choisissez votre mode de travail, sans modifier votre compte, abonnement ou droits.")
  BootikOrganizationPolicy.choices(session.role).forEach{m->
-  Card(Modifier.fillMaxWidth()){Column(Modifier.padding(12.dp)){Row{RadioButton(selected==m.id,{selected=m.id});Text(m.title,style=MaterialTheme.typography.titleSmall)};Text(m.description)}}
+  Card(Modifier.fillMaxWidth()){Column(Modifier.padding(12.dp)){Row{RadioButton(selected==m.id,{selected=m.id;runCatching{prefs.edit().putString(preferenceKey,m.id).apply()}});Text(m.title,style=MaterialTheme.typography.titleSmall)};Text(m.description)}}
  }
  BootikOrganizationPolicy.resolve(session.role,selected,routes.map{it.id})?.let{m->
   FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){m.quick.forEach{id->OutlinedButton(onClick={onRoute(id)}){Text(routes.first{it.id==id}.label)}}}
@@ -33,5 +36,5 @@ internal object BootikOrganizationPolicy {
    Text("Les sites supplémentaires sont ajoutés par l’administration autorisée.")
   }
  }
- Text("Préférence de présentation pour cette session.",style=MaterialTheme.typography.bodySmall)
+ Text("Préférence de présentation mémorisée sur cet appareil.",style=MaterialTheme.typography.bodySmall)
 }

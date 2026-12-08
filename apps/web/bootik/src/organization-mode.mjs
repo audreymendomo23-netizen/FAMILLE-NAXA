@@ -3,3 +3,8 @@ const definitions=[["solo","Je travaille seul","Pilotez directement votre activi
 export function organizationModes(role){return role==='promoteur'?definitions.map(([id,title,description,quick])=>({id,title,description,quick:[...quick]})):[]}
 export function organizationMode(role,requested,allowedRoutes){const m=organizationModes(role).find(x=>x.id===requested);if(!m||!Array.isArray(allowedRoutes))return null;return {...m,quick:m.quick.filter(r=>allowedRoutes.includes(r))}}
 export function authorizedSiteSelection(sites,requested){return Array.isArray(sites)&&sites.some(s=>s&&typeof s.id==='string'&&s.id&&s.id===requested)?requested:null}
+
+// Device-local presentation only: no credential, role or entitlement is persisted here.
+export function modePreferenceKey(org,member){return typeof org==='string'&&org&&typeof member==='string'&&member?'bootik:organization-mode:'+encodeURIComponent(org)+':'+encodeURIComponent(member):null}
+export function readModePreference(store,org,member){try{const k=modePreferenceKey(org,member);const v=k?store.getItem(k):null;return organizationModes('promoteur').some(m=>m.id===v)?v:''}catch{return ''}}
+export function writeModePreference(store,org,member,value){try{const k=modePreferenceKey(org,member);if(!k||!organizationModes('promoteur').some(m=>m.id===value))return false;store.setItem(k,value);return true}catch{return false}}
