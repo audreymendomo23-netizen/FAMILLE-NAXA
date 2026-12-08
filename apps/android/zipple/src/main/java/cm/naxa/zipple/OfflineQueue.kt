@@ -14,11 +14,13 @@ data class OfflineEvent(@PrimaryKey val eventId:String,val appId:String="ZIPPLE"
  @Query("SELECT COUNT(*) FROM offline_events WHERE appId='ZIPPLE' AND organizationId=:org AND memberId=:member AND siteId=:site AND state IN ('conflict','rejected')") suspend fun blocked(org:String,member:String,site:String):Int
  @Transaction suspend fun enqueue(event:OfflineEvent):Boolean{
   require(event.appId=="ZIPPLE"&&event.organizationId.isNotBlank()&&event.memberId.isNotBlank()&&event.siteId.isNotBlank()&&event.eventId.isNotBlank()&&event.deviceSequence>=0&&event.state=="queued")
-  val inserted=insert(event)
-  if(inserted!=-1L)return true
-  val old=get(event.eventId)?:error("EVENT_MISSING")
-  require(old.copy(state="queued")==event){"EVENT_CONFLICT"}
-  return false
+  val old=get(event.eventId)
+  if(old!=null){require(old.copy(state="queued")==event){"EVENT_CONFLICT"};return false}
+  require(blocked(event.organizationId,event.memberId,event.siteId)==0){"REVIEW_REQUIRED"}
+  // The check and insert run in the same Room transaction. A live session is
+  // checked again at the queue boundary and by the worker before transmission.
+  require(insert(event)!=-1L){"EVENT_CONFLICT"}
+  return true
  }
  @Query("UPDATE offline_events SET state=:state WHERE eventId=:id AND appId='ZIPPLE' AND organizationId=:org AND memberId=:member AND siteId=:site AND state='queued'") suspend fun updateReceipt(id:String,org:String,member:String,site:String,state:String):Int
  @Transaction suspend fun applyReceipt(id:String,org:String,member:String,site:String,state:String):Boolean {require(state in setOf("acknowledged","conflict","rejected"));return updateReceipt(id,org,member,site,state)==1}
