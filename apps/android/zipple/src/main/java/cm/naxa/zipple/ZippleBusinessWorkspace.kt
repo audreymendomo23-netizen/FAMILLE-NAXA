@@ -37,9 +37,10 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
     val scope=rememberCoroutineScope()
     var snapshot by remember(session.member,site,session.token) { mutableStateOf<JSONObject?>(null) }
     var erp by remember(session.member,site,session.token) { mutableStateOf<JSONObject?>(null) }
-    var tab by remember(session.member,site) { mutableStateOf("home") }
+    var route by remember(session.member,site,session.token) { mutableStateOf(ZippleRoute.HOME) }
+    val tab=route.id
     val focusManager=LocalFocusManager.current
-    fun navigate(next:String){if(tab!=next){focusManager.clearFocus();tab=next}}
+    fun navigate(next:String){val key=ZippleRoute.parse(next)?:return;if(route!=key){focusManager.clearFocus();route=key}}
     var busy by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf("") }
     var cart by remember(session.member,site) { mutableStateOf<Map<String,Int>>(emptyMap()) }
@@ -176,14 +177,15 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
         assignedCourier->listOf("home","missions","attendance","notifications")
         else->listOf("home","attendance","notifications","planning")
     }
-    val primary=priority.filter{it!="profile"}.distinct().mapNotNull{id->destinations.firstOrNull{it.id==id}}.take(4)
-    val secondary=destinations.filter{d->d.id!="profile"&&primary.none{it.id==d.id}}
-    val allowedIds=destinations.map{it.id}
-    LaunchedEffect(tab,allowedIds){if(tab !in allowedIds)navigate("home")}
+    val projection=zippleNavigationProjection(destinations.map{it.id},priority)
+    val primary=projection.primary.mapNotNull{key->destinations.firstOrNull{it.id==key.id}}
+    val secondary=projection.secondary.mapNotNull{key->destinations.firstOrNull{it.id==key.id}}
+    val allowedIds=projection.allowed.map{it.id}
+    LaunchedEffect(route,projection.allowed){val safe=zippleSafeRoute(route,projection.allowed);if(safe!=route)navigate(safe.id)}
     LaunchedEffect(supportRequest){if(supportRequest>0&&"tickets" in allowedIds)navigate("tickets")}
-    var backProgress by remember(session.member,site,tab){mutableFloatStateOf(0f)}
-    PredictiveBackHandler(enabled=!drawerState.isOpen&&tab!="home"){ events ->
-        try { events.collect { event -> backProgress=if(android.animation.ValueAnimator.areAnimatorsEnabled())event.progress.coerceIn(0f,1f) else 0f }; navigate("home") }
+    var backProgress by remember(session.member,site,session.token,route){mutableFloatStateOf(0f)}
+    PredictiveBackHandler(enabled=zippleShouldHandleBack(route,drawerState.isOpen)){ events ->
+        try { events.collect { event -> backProgress=zippleBackProgress(event.progress,android.animation.ValueAnimator.areAnimatorsEnabled()) }; navigate("home") }
         catch(c:CancellationException){throw c}
         finally {backProgress=0f}
     }
@@ -233,7 +235,7 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
         }
     }
 
-    when(if(tab in allowedIds)tab else "home"){
+    when(zippleSafeRoute(route,projection.allowed).id){
         "home"->{
             val specialistFirst=experienceCandidate&&!canManage&&!canServe&&!canCash&&!assignedStation&&!assignedCourier
             if(specialistFirst)ZippleSpecialistWorkspace(api,session,site,en,online){dashboardContext=it}
