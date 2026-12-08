@@ -29,9 +29,37 @@ export function createGrilladIdentityRuntime({url,key,service,hmacHex,enabled,fe
   finish:(p_user,p_request,p_attempt)=>rpc('grillad_first_use_finish',{p_user,p_request,p_attempt})
  };
  const core=createGrilladActivationCandidate({privateCall,provider,key:hmac,crypto});
+ // A central issuer must pass a verified administrator identity and session to issue().
+ // The durable SQL function independently rechecks the native admin role.
+
  return {...core,ready:async()=>{try{return (await rpc('grillad_activation_v2_ready',{}))===true}catch{return false}}};
 }
 // The rate service uses independent, durable keys. Installation is NOT trusted as an IP address.
 export async function activationRateKey(crypto,scope,value){
  return hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('grillad:v2:'+scope+':'+value)));
+}
+
+// Check only a SHA-1 prefix against the Pwned Passwords range API; never send the password or full hash.
+// Unavailable or malformed responses fail closed before ticket reservation.
+export async function passwordNotCompromised(password,{fetcher=fetch,crypto=globalThis.crypto}={}){
+ try{
+  const hash=hex(await crypto.subtle.digest('SHA-1',new TextEncoder().encode(password))).toUpperCase();
+  const r=await fetcher('https://api.pwnedpasswords.com/range/'+hash.slice(0,5),{headers:{'Add-Padding':'true'},redirect:'error',signal:AbortSignal.timeout(5000)});
+  if(!r.ok)return false;
+  const raw=await r.text();if(!raw||raw.length>200000)return false;
+  const rows=raw.trim().split(/\r?\n/);
+  if(!rows.length||rows.some(s=>! /^[A-F0-9]{35}:\d+$/.test(s)))return false;
+  return !rows.some(s=>s.slice(0,35)===hash.slice(5)&&Number(s.slice(36))>0);
+ }catch{return false}
+}
+export function makeActivationAttemptGuard({url,service,fetcher=fetch,crypto=globalThis.crypto}){
+ return async(context,login)=>{
+  if(!uuid.test(context?.installation??'')||typeof context?.trustedNetworkKey!=='string'||context.trustedNetworkKey.length<1||context.trustedNetworkKey.length>128)return false;
+  for(const [scope,value] of [['account',login],['installation',context.installation],['network',context.trustedNetworkKey]]){
+   const p_hash=await activationRateKey(crypto,scope,value);
+   const r=await fetcher(url+'/rest/v1/rpc/grillad_auth_begin',{method:'POST',headers:{apikey:service,Authorization:'Bearer '+service,'Content-Type':'application/json'},body:JSON.stringify({p_hash,p_recovery:false}),redirect:'error',signal:AbortSignal.timeout(10000)});
+   if(!r.ok||await r.json()!==true)return false;
+  }
+  return true;
+ };
 }
