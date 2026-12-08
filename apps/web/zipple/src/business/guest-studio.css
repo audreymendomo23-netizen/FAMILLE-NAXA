@@ -13,3 +13,15 @@
 .zp-guest-studio .zp-studio-options button:disabled{opacity:.55;cursor:not-allowed}.zp-studio-options small{font-weight:500}.zp-guest-studio p{margin:0;font-size:.9rem}.zp-guest-studio summary{cursor:pointer}
 @keyframes zp-studio-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.zp-guest-studio *{animation:none!important;transition:none!important}}
+
+/* Shared dining hierarchy around the existing menu and order engine. */
+main.zp-guest-experience{background:#f2e9df;padding:16px 12px 32px;align-items:start}
+main.zp-guest-experience>article{max-width:760px;background:#fff;border:0;box-shadow:0 12px 40px #14274412;border-radius:24px;padding:clamp(14px,4vw,32px)}
+.zp-guest-experience h1{margin:14px 0 20px;font-size:clamp(1.55rem,5vw,2.1rem);color:#142744}
+.zp-guest-welcome{padding:22px;border-radius:20px;background:linear-gradient(135deg,#142744,#284c67);color:white;overflow-wrap:anywhere}
+[data-activity=snack_bar] .zp-guest-welcome{background:linear-gradient(135deg,#743108,#a43b08)}
+.zp-guest-welcome span{color:#ffd5b6;font-weight:700;font-size:.78rem;letter-spacing:.045em}.zp-guest-welcome h2{margin:6px 0;color:white;font-size:1.4rem}.zp-guest-welcome p{margin:0;color:white}
+.zp-guest-menu{gap:12px}.zp-guest-item{display:grid;gap:9px;padding:16px;border-radius:18px;border:1px solid #e3d9cf;background:#fff;min-width:0;overflow-wrap:anywhere}
+.zp-guest-item>label:first-child{grid-template-columns:minmax(0,1fr) 78px;align-items:center;gap:8px;color:#142744}.zp-guest-item>p{margin:0;color:#536278;font-size:.87rem;line-height:1.5}
+.zp-guest-total{position:sticky;bottom:0;z-index:2;display:flex;justify-content:space-between;gap:10px;align-items:center;background:#142744;color:#fff;border-radius:12px;padding:13px 16px;margin:0;box-shadow:0 -4px 16px #14274414}.zp-guest-total strong{color:#ffcfad}
+@media(max-width:360px){.zp-guest-item{padding:11px}.zp-guest-item>label:first-child{grid-template-columns:minmax(0,1fr) 65px}}
