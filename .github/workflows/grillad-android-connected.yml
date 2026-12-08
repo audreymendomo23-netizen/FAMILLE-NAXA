@@ -42,6 +42,8 @@ jobs:
           gradle-version: '8.7'
       - uses: android-actions/setup-android@v4
       - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Validate offline recipe shell before execution
+        run: bash -n scripts/grillad/android-connected-recipe.sh
       - name: Build recipe-only debug APK and instrumentation
         env:
           GRILLAD_LOCAL_RECIPE: '1'
