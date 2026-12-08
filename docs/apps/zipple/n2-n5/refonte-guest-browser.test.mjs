@@ -1,0 +1,53 @@
+// Real Chromium, isolated in-memory demo only. No hosted API or actual financial operation.
+import assert from "node:assert/strict";
+import {mkdir} from "node:fs/promises";
+import {chromium} from "playwright";
+const base="http://127.0.0.1:4173";
+const browser=await chromium.launch({headless:true});
+await mkdir("zipple-browser-proof",{recursive:true});
+try{
+ for(const width of [320,360,412,768,1024,1440]){
+  const context=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce",serviceWorkers:"block"});
+  try{
+   const external=[];
+   await context.route("**/*",route=>{
+    if(new URL(route.request().url()).origin===base)return route.continue();
+    external.push(route.request().url());return route.abort();
+   });
+   const page=await context.newPage();const errors=[];page.on("pageerror",e=>errors.push(e.message));
+   await page.goto(base+"/#demo=table");
+   await page.getByRole("button",{name:"Voir la carte",exact:true}).click();
+   const experiences=page.getByRole("group",{name:"Expériences de la carte"});
+   await experiences.getByRole("button",{name:/Comptoir virtuel/}).click();
+   const drink=page.getByRole("spinbutton",{name:/Jus de gingembre/});
+   await drink.fill("1");
+   await experiences.getByRole("button",{name:/Atelier du chef/}).click();
+   const meal=page.getByRole("spinbutton",{name:/Assiette à composer/});
+   await meal.fill("2");
+   const studio=page.getByRole("region",{name:"Composer Assiette à composer"});
+   await studio.getByRole("button",{name:/Plantains/}).click();
+   await studio.getByRole("button",{name:/Sauce maison/}).click();
+   assert.equal(await studio.getByRole("button",{name:/Frites/}).isDisabled(),true);
+   const total=page.locator(".zp-guest-total");
+   assert.match((await total.innerText()).replace(/\s/g,""),/9400FCFA/);
+   await experiences.getByRole("button",{name:/Toute la carte/}).click();
+   assert.equal(await drink.inputValue(),"1");assert.equal(await meal.inputValue(),"2");
+   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);
+   assert.equal(overflow,false,"horizontal overflow "+width);
+   await page.screenshot({path:"zipple-browser-proof/menu-"+width+".png",fullPage:true});
+   await context.setOffline(true);
+   const confirm=page.getByRole("button",{name:"Confirmer ma commande",exact:true});
+   await page.waitForFunction(()=>[...document.querySelectorAll("button")].some(b=>b.textContent==="Confirmer ma commande"&&b.disabled));
+   assert.equal(await confirm.isDisabled(),true);
+   assert.equal(await drink.inputValue(),"1");
+   await context.setOffline(false);
+   await confirm.click();
+   await page.getByRole("heading",{name:"Commande confirmée",exact:true}).waitFor();
+   assert.match((await page.locator("article").innerText()).replace(/\s/g,""),/9400FCFA/);
+   assert.equal(await page.getByRole("button",{name:/Télécharger.*reçu/i}).count(),0);
+   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
+   await page.screenshot({path:"zipple-browser-proof/confirmation-"+width+".png",fullPage:true});
+   console.log("ZIPPLE_QR_DEMO_BROWSER_PASS width="+width);
+  }finally{await context.close()}
+ }
+}finally{await browser.close()}
