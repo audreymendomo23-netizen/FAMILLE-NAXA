@@ -81,5 +81,10 @@ grep -E '^GRILLAD_LOCAL_HTTP [a-z_]+ [1-5][0-9]{2}$' "$RUNNER_TEMP/grillad-andro
 grep -Eq 'OK \(1 test\)' "$RUNNER_TEMP/grillad-native-instrumentation.log"
 has_stage MENU_MEDIA_ENCODING_PASS
 has_stage AUTH_ROTATION_PASS
+mkdir -p "$RUNNER_TEMP/grillad-visual-reception"
+for name in grillad-auth-landscape.png grillad-auth-portrait.png; do
+ adb exec-out run-as cm.naxa.grillad cat "files/$name" > "$RUNNER_TEMP/grillad-visual-reception/$name"
+ test -s "$RUNNER_TEMP/grillad-visual-reception/$name"
+done
 has_stage OFFLINE_UI_SYNC_PASS
 wait "$watcher"
