@@ -2,6 +2,8 @@ package cm.naxa.grillad
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.foundation.background
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.animation.core.*
@@ -26,7 +28,8 @@ import androidx.compose.ui.unit.dp
  val fallback=if(dark)GrilladEmberDark else GrilladEmberLight
  val context=LocalContext.current
  val dynamic=grilladDynamicPalette()
- val scheme=if(dynamic&&android.os.Build.VERSION.SDK_INT>=31){if(dark)dynamicDarkColorScheme(context)else dynamicLightColorScheme(context)}else fallback
+ val baseScheme=if(dynamic&&android.os.Build.VERSION.SDK_INT>=31){if(dark)dynamicDarkColorScheme(context)else dynamicLightColorScheme(context)}else fallback
+ val scheme=if(dark)baseScheme else grilladWhiteSurfaces(baseScheme)
  val typography=androidx.compose.runtime.remember{grilladTypography()}
  MaterialTheme(colorScheme=scheme,typography=typography,shapes=Shapes(extraSmall=RoundedCornerShape(8.dp),small=RoundedCornerShape(12.dp),medium=RoundedCornerShape(16.dp),large=RoundedCornerShape(22.dp),extraLarge=RoundedCornerShape(28.dp)),content=content)
 }
@@ -35,21 +38,26 @@ import androidx.compose.ui.unit.dp
  val motion=android.provider.Settings.Global.getFloat(context.contentResolver,android.provider.Settings.Global.ANIMATOR_DURATION_SCALE,1f)>0f
  val ratio=if(target>0)(ca.toDouble()/target).coerceIn(0.0,1.0).toFloat()else 0f
  val animated by animateFloatAsState(targetValue=ratio,animationSpec=if(motion)spring(dampingRatio=Spring.DampingRatioNoBouncy,stiffness=Spring.StiffnessLow)else snap(),label="grillad-target")
- Card(Modifier.fillMaxWidth(),colors=CardDefaults.cardColors(containerColor=Color(0xFFFF6A00),contentColor=Color(0xFF291200)),shape=RoundedCornerShape(24.dp)){
-  Column(Modifier.fillMaxWidth().background(Brush.horizontalGradient(listOf(Color(0xFFFF6A00),Color(0xFFFFCC36)))).padding(20.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
+ val c=MaterialTheme.colorScheme
+ val dark=c.surface.luminance()<0.5f
+ val progressColor=if(dark)Color(0xFFFF9A36)else Color(0xFFC2410C)
+ OutlinedCard(Modifier.fillMaxWidth(),colors=CardDefaults.outlinedCardColors(containerColor=c.surface,contentColor=c.onSurface),border=BorderStroke(1.dp,c.outlineVariant),shape=RoundedCornerShape(24.dp)){
+  Box(Modifier.fillMaxWidth().height(5.dp).background(Brush.horizontalGradient(listOf(Color(0xFFFF6A00),Color(0xFFFFCC36)))))
+  Column(Modifier.fillMaxWidth().padding(20.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
    Text(tr("Chiffre d’affaires"),style=MaterialTheme.typography.labelLarge)
    Text("${ca} F",style=MaterialTheme.typography.headlineLarge,fontWeight=FontWeight.Bold)
-   if(target>0){Text(tr("Objectif")+" : $target F");LinearProgressIndicator(progress={animated.coerceIn(0f,1f)},modifier=Modifier.fillMaxWidth(),color=Color(0xFF291200),trackColor=Color(0xFF291200).copy(alpha=.18f))}
+   if(target>0){Text(tr("Objectif")+" : $target F");LinearProgressIndicator(progress={animated.coerceIn(0f,1f)},modifier=Modifier.fillMaxWidth(),color=progressColor,trackColor=c.surfaceVariant)}
    else Text(tr("Objectif non défini"),style=MaterialTheme.typography.bodySmall)
   }
  }
 }
-@Composable internal fun GrilladMetric(label:String,value:String,modifier:Modifier=Modifier){Card(modifier,colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.surfaceContainerLow)){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){Text(label,style=MaterialTheme.typography.labelMedium);Text(value,style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.SemiBold)}}}
+@Composable internal fun GrilladMetric(label:String,value:String,modifier:Modifier=Modifier){OutlinedCard(modifier,colors=CardDefaults.outlinedCardColors(containerColor=MaterialTheme.colorScheme.surface),border=BorderStroke(1.dp,MaterialTheme.colorScheme.outlineVariant)){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){Text(label,style=MaterialTheme.typography.labelMedium);Text(value,style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.SemiBold)}}}
 
 @Composable internal fun GrilladAuthHero(subtitle:String,photoDescription:String="Grillade sur braises"){
- Card(Modifier.fillMaxWidth(),colors=CardDefaults.cardColors(containerColor=Color(0xFF32150A),contentColor=Color(0xFFFFF3E8)),shape=RoundedCornerShape(26.dp)){
+ val c=MaterialTheme.colorScheme
+ OutlinedCard(Modifier.fillMaxWidth(),colors=CardDefaults.outlinedCardColors(containerColor=c.surface,contentColor=c.onSurface),border=BorderStroke(1.dp,c.outlineVariant),shape=RoundedCornerShape(26.dp)){
   Column(Modifier.padding(24.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
-   GrilladBrandMark(light=true)
+   GrilladBrandMark(light=c.surface.luminance()<0.5f)
    Text(subtitle,style=MaterialTheme.typography.titleMedium)
    Box(Modifier.fillMaxWidth().aspectRatio(4f/3f).clip(RoundedCornerShape(14.dp))){
     Image(painter=painterResource(R.drawable.grillad_auth_braise),contentDescription=photoDescription,modifier=Modifier.matchParentSize(),contentScale=ContentScale.Fit)

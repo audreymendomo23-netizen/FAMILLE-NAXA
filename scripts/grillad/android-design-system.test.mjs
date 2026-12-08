@@ -22,13 +22,21 @@ test('official rounded vector resources and license are bundled locally',()=>{
 });
 test('confirmed fallback text and container pairs meet WCAG AA contrast',()=>{
  function lum(hex){const [r,g,b]=hex.match(/../g).map(s=>parseInt(s,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b}
- for(const [a,b] of [["FF6A00","291200"],["FF9A36","291200"],["FFC400","2D2100"],["C92C19","FFFFFF"],["FF7566","360900"],["FFE0C2","451B00"],["FFF0AA","302300"],["783000","FFE0C2"],["5C4500","FFF0AA"],["FFF4E8","251A12"],["2C1B12","FFF3E8"],["FF6A00","291200"],["FFCC36","291200"]]){
+ for(const [a,b] of [["FF6A00","291200"],["FF9A36","291200"],["FFC400","2D2100"],["C92C19","FFFFFF"],["FF7566","360900"],["FFE0C2","451B00"],["FFF0AA","302300"],["783000","FFE0C2"],["5C4500","FFF0AA"],["FFFFFF","251A12"],["F5F5F5","4C4540"],["FFFFFF","C2410C"],["2C1B12","FFF3E8"],["FF6A00","291200"],["FFCC36","291200"]]){
   const v=[lum(a),lum(b)].sort((x,y)=>y-x);assert.ok((v[0]+.05)/(v[1]+.05)>=4.5,a+' / '+b);
  }
 });
 
 test('vivid palette stays selectable and system colors stay default',()=>{
  const palette=read('java/cm/naxa/grillad/GrilladPalette.kt').toString();const theme=read('java/cm/naxa/grillad/GrilladTheme.kt').toString();
- assert.match(palette,/getBoolean\(PALETTE_KEY,true\)/);assert.match(theme,/if\(dynamic&&android.os.Build.VERSION.SDK_INT>=31\)/);
+ assert.match(palette,/getBoolean\(PALETTE_KEY,true\)/);assert.match(theme,/if\(dynamic&&android.os.Build.VERSION.SDK_INT>=31\)/);assert.match(theme,/if\(dark\)baseScheme else grilladWhiteSurfaces\(baseScheme\)/);
  for(const color of ['FF6A00','FFC400','C92C19','FF9A36','FF7566'])assert.ok(palette.includes('0xFF'+color));
+});
+
+test('white is dominant in light mode and hero and login use theme surfaces',()=>{
+ const palette=read('java/cm/naxa/grillad/GrilladPalette.kt').toString();const theme=read('java/cm/naxa/grillad/GrilladTheme.kt').toString();
+ assert.match(palette,/background=Color.White,surface=Color.White,surfaceBright=Color.White/);
+ assert.match(theme,/containerColor=c.surface,contentColor=c.onSurface/);
+ assert.match(theme,/height\(5.dp\).background\(Brush.horizontalGradient/);
+ assert.doesNotMatch(theme,/containerColor=Color\(0xFFFF6A00\)/);
 });

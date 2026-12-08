@@ -44,13 +44,13 @@ internal val GrilladEmberLight=lightColorScheme(
  secondaryContainer=Color(0xFFFFF0AA),onSecondaryContainer=Color(0xFF302300),
  tertiary=Color(0xFFC92C19),onTertiary=Color.White,
  tertiaryContainer=Color(0xFFFFDAD5),onTertiaryContainer=Color(0xFF410900),
- background=Color(0xFFFFFAF5),onBackground=Color(0xFF251A12),
+ background=Color(0xFFFFFFFF),onBackground=Color(0xFF251A12),
  surface=Color.White,onSurface=Color(0xFF251A12),surfaceTint=Color(0xFFFF6A00),
- surfaceContainerLowest=Color.White,surfaceContainerLow=Color(0xFFFFF4E8),
- surfaceContainer=Color(0xFFFFEDDC),surfaceContainerHigh=Color(0xFFFFE7CE),surfaceContainerHighest=Color(0xFFFFDDBB),
- surfaceBright=Color(0xFFFFFAF5),surfaceDim=Color(0xFFF0D9C4),
- surfaceVariant=Color(0xFFFFE9D4),onSurfaceVariant=Color(0xFF523725),
- outline=Color(0xFF886A53),outlineVariant=Color(0xFFE2BFA3),
+ surfaceContainerLowest=Color.White,surfaceContainerLow=Color(0xFFFFFFFF),
+ surfaceContainer=Color(0xFFF8F8F8),surfaceContainerHigh=Color(0xFFF3F3F3),surfaceContainerHighest=Color(0xFFECECEC),
+ surfaceBright=Color(0xFFFFFFFF),surfaceDim=Color(0xFFE5E5E5),
+ surfaceVariant=Color(0xFFF5F5F5),onSurfaceVariant=Color(0xFF4C4540),
+ outline=Color(0xFF817870),outlineVariant=Color(0xFFE0DDDA),
  error=Color(0xFFBA1A1A),onError=Color.White,errorContainer=Color(0xFFFFDAD6),onErrorContainer=Color(0xFF410002)
 )
 internal val GrilladEmberDark=darkColorScheme(
@@ -68,4 +68,15 @@ internal val GrilladEmberDark=darkColorScheme(
  surfaceVariant=Color(0xFF4B3020),onSurfaceVariant=Color(0xFFFFD9B9),
  outline=Color(0xFFD1A989),outlineVariant=Color(0xFF6B4A34),
  error=Color(0xFFFFB4AB),onError=Color(0xFF410002),errorContainer=Color(0xFF93000A),onErrorContainer=Color(0xFFFFDAD6)
+)
+
+/** White-first light surfaces in both phone-color and GRILLAD modes. Keep dynamic accents. */
+internal fun grilladWhiteSurfaces(scheme:ColorScheme):ColorScheme=scheme.copy(
+ background=Color.White,surface=Color.White,surfaceBright=Color.White,
+ surfaceContainerLowest=Color.White,surfaceContainerLow=Color.White,
+ surfaceContainer=Color(0xFFF8F8F8),surfaceContainerHigh=Color(0xFFF3F3F3),
+ surfaceContainerHighest=Color(0xFFECECEC),surfaceDim=Color(0xFFE5E5E5),
+ surfaceVariant=Color(0xFFF5F5F5),onBackground=Color(0xFF251A12),
+ onSurface=Color(0xFF251A12),onSurfaceVariant=Color(0xFF4C4540),
+ outline=Color(0xFF817870),outlineVariant=Color(0xFFE0DDDA)
 )
