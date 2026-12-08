@@ -448,3 +448,11 @@ test("dashboard presentation distinguishes confirmed specialist roles without ch
  assert.equal(dashboardPresentation(experienceProfile("promoteur",[],false),"promoteur","restaurant",{...ctx,siteCount:2},false).intro,"Pilotez vos établissements autorisés.");
  assert.equal(experienceAccess("staff",[],"restaurant",emptyCapabilities,"cash",false,false),false);
 });
+
+// P2 pin acceptance: exact new references and existing alias; brand gap remains intentionally unresolved.
+test("reviewed Bulk 2 photos map exact labels, not an unknown dish or drink brand",()=>{
+ const expected:Record<string,string>={"Sauce arachide":"p1-03-2","Bâton de manioc":"p1-14-1","Water fufu":"p1-15-2","Macabo":"p1-16-1","Ignames":"p1-17-1","Hamburger":"p1-21-1","Spaghetti":"p1-22-1","Glace":"p1-24-1","Eau minérale":"p1-25-1","Thé":"p1-29-2","Vin blanc":"p1-41-1","Vin rosé":"p1-42-2","Cognac":"p1-43-2","Rhum":"p1-44-1","Liqueur":"p1-47-1","Salade":"mixed-salad"};
+ for(const [label,id] of Object.entries(expected))assert.equal(referenceId(label),id,label);
+ assert.ok(referenceCandidates.filter(x=>referenceId(x)!==null).length>=81);
+ for(const label of ["33 Export","Castel Beer","Beaufort","Mützig","Guinness","Isenbeck","Doppel Munich","TOP","D'jino","Malta Guinness","Vimto","Sauce maison"])assert.equal(referenceId(label),null,label);
+});
