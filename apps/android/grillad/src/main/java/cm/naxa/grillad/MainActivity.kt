@@ -17,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import java.util.UUID
+import kotlinx.coroutines.launch
 class MainActivity:FragmentActivity(){
  private var sharedSms by mutableStateOf("")
  private fun readShare(i:android.content.Intent?){if(i?.action==android.content.Intent.ACTION_SEND&&i.type=="text/plain"){val value=i.getCharSequenceExtra(android.content.Intent.EXTRA_TEXT)?.toString().orEmpty();sharedSms=value.takeIf{it.length in 12..8000}.orEmpty();i.removeExtra(android.content.Intent.EXTRA_TEXT)}}
@@ -27,19 +28,23 @@ class MainActivity:FragmentActivity(){
  val ledger=remember{Ledger()};var revision by remember{mutableIntStateOf(0)}
  var page by remember{mutableStateOf("Accueil")};var site by remember{mutableStateOf(ledger.sites.first())};var message by remember{mutableStateOf("")}
  var actor by remember(site){mutableStateOf("manager-demo")};var reportPeriod by remember{mutableStateOf("jour")};var networkReport by remember{mutableStateOf(false)};var reason by remember(page,site){mutableStateOf("")};var name by remember(page){mutableStateOf("")};var value by remember(page){mutableStateOf("")};var cost by remember(page){mutableStateOf("")};var family by remember(page){mutableStateOf(families.first())};var selected by remember(page,site){mutableStateOf("")}
- val groups=linkedMapOf("Accueil" to listOf("Accueil"),"Vente" to listOf("Ventes","Catalogue"),"Activité" to listOf("Préparations","Caisse","Dépenses","Rapports","Prévisions","Point journalier"),"Plus" to listOf("Équipe","Points de vente","Notifications","Vidéosurveillance","ZIPPLE Connect","Abonnement","Profil","Aide"))
- val group=groups.entries.firstOrNull{page in it.value}?.key?:"Accueil"
+ val groups=linkedMapOf("Accueil" to listOf("Accueil"),"Vente" to listOf("Ventes","Catalogue"),"Préparations" to listOf("Préparations"),"Activité" to listOf("Caisse","Dépenses","Rapports","Prévisions","Point journalier"))
+ val secondary=listOf("Équipe","Points de vente","Notifications","Vidéosurveillance","ZIPPLE Connect","Abonnement","Profil","Aide")
+ val drawer=rememberDrawerState(DrawerValue.Closed);val scope=rememberCoroutineScope()
+ androidx.activity.compose.BackHandler(drawer.isOpen||page!="Accueil"){if(drawer.isOpen)scope.launch{drawer.close()}else page="Accueil"}
+ val group=groups.entries.firstOrNull{page in it.value}?.key
  fun go(p:String){page=p;message=""}
  fun act(f:()->Unit){try{f();revision++;message="Opération démo enregistrée"}catch(e:Exception){message=e.message?:"Opération refusée"}}
  val current=remember(revision,site){ledger.items.filter{it.site==site}};val r=remember(revision,site){ledger.report(site,dayKey())}
+ ModalNavigationDrawer(drawerState=drawer,drawerContent={ModalDrawerSheet{Column(Modifier.fillMaxHeight().verticalScroll(rememberScrollState()).padding(12.dp)){GrilladBrandMark();secondary.forEach{p->NavigationDrawerItem(label={Text(p)},selected=page==p,onClick={go(p);scope.launch{drawer.close()}})}}}}){
  Scaffold(containerColor=MaterialTheme.colorScheme.background,bottomBar={
-  NavigationBar(containerColor=MaterialTheme.colorScheme.surface){groups.entries.forEachIndexed{i,g->NavigationBarItem(selected=group==g.key,onClick={go(g.value.first())},icon={Text(listOf("⌂","＋","▥","⋯")[i],style=MaterialTheme.typography.titleLarge)},label={Text(g.key)},alwaysShowLabel=true)}}
+  NavigationBar(containerColor=MaterialTheme.colorScheme.surface){groups.entries.forEach{g->NavigationBarItem(selected=group==g.key,onClick={go(g.value.first())},icon={GrilladBetaTabIcon(g.key)},label={Text(g.key,maxLines=2)},alwaysShowLabel=true)}}
  }){insets->
  Column(Modifier.fillMaxSize().padding(insets).padding(horizontal=16.dp)){
-  Row(Modifier.fillMaxWidth().padding(vertical=12.dp),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){Column(Modifier.weight(1f)){Text("GrillaD",style=MaterialTheme.typography.headlineMedium,fontWeight=FontWeight.Bold,color=MaterialTheme.colorScheme.primary);Text("Votre activité, simplement",style=MaterialTheme.typography.bodySmall)};OutlinedButton({go("Notifications")}){Text("Alertes")}}
+  Row(Modifier.fillMaxWidth().padding(vertical=12.dp),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){TextButton({scope.launch{drawer.open()}}){Text("☰")};Column(Modifier.weight(1f)){Text("GrillaD",style=MaterialTheme.typography.headlineMedium,fontWeight=FontWeight.Bold,color=MaterialTheme.colorScheme.primary);Text("Votre activité, simplement",style=MaterialTheme.typography.bodySmall)};OutlinedButton({go("Notifications")}){Text("Alertes")}}
   Surface(color=MaterialTheme.colorScheme.surfaceVariant,shape=RoundedCornerShape(12.dp)){Text("Démo locale — aucune donnée réelle. Données effacées à la fermeture.",Modifier.padding(10.dp),style=MaterialTheme.typography.bodySmall)}
   if(ledger.sites.size>1)Row(Modifier.horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(6.dp)){ledger.sites.forEach{p->TextButton({site=p;message=""},modifier=Modifier.heightIn(min=48.dp)){Text(if(site==p)"✓ "+p else p)}}}else Text(site,Modifier.padding(vertical=8.dp),style=MaterialTheme.typography.bodySmall)
-  if(group!="Accueil")Row(Modifier.horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(6.dp)){groups.getValue(group).forEach{p->if(page==p)Button({go(p)},modifier=Modifier.heightIn(min=48.dp)){Text(p)}else OutlinedButton({go(p)},modifier=Modifier.heightIn(min=48.dp)){Text(p)}}}
+  if(group!=null&&group!="Accueil"&&groups.getValue(group).size>1)Row(Modifier.horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(6.dp)){groups.getValue(group).forEach{p->if(page==p)Button({go(p)},modifier=Modifier.heightIn(min=48.dp)){Text(p)}else OutlinedButton({go(p)},modifier=Modifier.heightIn(min=48.dp)){Text(p)}}}
   Text(page,Modifier.padding(top=8.dp,bottom=8.dp),style=MaterialTheme.typography.headlineSmall,fontWeight=FontWeight.SemiBold)
   if(message.isNotEmpty())Surface(color=MaterialTheme.colorScheme.surfaceVariant,shape=RoundedCornerShape(12.dp)){Text(message,Modifier.padding(12.dp))}
   key(page,site){Column(Modifier.weight(1f).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(12.dp)){
@@ -64,3 +69,4 @@ class MainActivity:FragmentActivity(){
 }
  }
  }
+}
