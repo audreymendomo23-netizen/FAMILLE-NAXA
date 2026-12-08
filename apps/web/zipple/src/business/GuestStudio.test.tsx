@@ -275,3 +275,16 @@ test("organizer recovery is restricted to management and retains the normal admi
  assert.match(native,/pendingRecovery\?:JSONObject/);
  assert.match(native,/api.call\(session,site,"collaboration_recover",body\)==true/);
 });
+
+test("Android ALPHA keeps Material You primary and a role-scoped responsive home",()=>{
+ const root=readRegressionSource("apps/android/zipple/src/main/java/cm/naxa/zipple/MainActivity.kt","utf8");
+ assert.match(root,/MaterialTheme\(colorScheme=zippleExperienceColors\(context,dark\)\)/);
+ assert.match(root,/SDK_INT>=31/);
+ assert.match(root,/if\(dark\)dynamicDarkColorScheme\(context\)else dynamicLightColorScheme\(context\)/);
+ const native=readRegressionSource("apps/android/zipple/src/main/java/cm/naxa/zipple/ZippleBusinessWorkspace.kt","utf8");
+ assert.match(native,/val primary=priority\.filter\{it!="profile"\}\.distinct\(\)\.mapNotNull\{id->destinations\.firstOrNull\{it.id==id\}\}\.take\(4\)/);
+ assert.match(native,/val essentials=primary\.filter/);
+ assert.match(native,/if\(maxWidth<320.dp\)/);
+ assert.match(native,/when\(if\(tab in allowedIds\)tab else "home"\)/);
+ assert.match(native,/secondary\.forEach/);
+});
