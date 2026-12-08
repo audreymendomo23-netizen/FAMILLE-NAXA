@@ -56,6 +56,24 @@ try{
    console.log("ZIPPLE_QR_DEMO_BROWSER_PASS width="+width);
   }finally{await context.close()}
  }
+ // Snack-Bar public QR demo: isolated transport, no restaurant-only universe or real mutation.
+ for(const width of [320,360,412,768,1024,1440]){
+  const context=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce",serviceWorkers:"block"});
+  try{
+   await context.route("**/*",route=>new URL(route.request().url()).origin===base?route.continue():route.abort());
+   const page=await context.newPage();const errors=[];page.on("pageerror",e=>errors.push(e.message));
+   await page.goto(base+"/#demo=snack");await page.getByRole("button",{name:"Voir la carte",exact:true}).click();
+   assert.equal(await page.locator("main").getAttribute("data-activity"),"snack_bar");
+   assert.equal(await page.getByRole("button",{name:/Atelier du chef/}).count(),0);
+   assert.equal(await page.getByRole("spinbutton",{name:/Ndolé/}).count(),0);
+   const food=page.getByRole("spinbutton",{name:/Poulet braisé/});await food.fill("1");
+   assert.match((await page.locator(".zp-guest-total").innerText()).replace(/\s/g,""),/3500FCFA/);
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+   await context.setOffline(true);await page.waitForFunction(()=>[...document.querySelectorAll("button")].some(b=>b.textContent==="Confirmer ma commande"&&b.disabled));assert.equal(await food.inputValue(),"1");await context.setOffline(false);
+   await page.getByRole("button",{name:"Confirmer ma commande",exact:true}).click();await page.getByRole("heading",{name:"Commande confirmée",exact:true}).waitFor();
+   assert.deepEqual(errors,[]);await page.screenshot({path:"zipple-browser-proof/snack-qr-"+width+".png",fullPage:true});
+  }finally{await context.close()}
+ }
  // Static professional visual shells (not authenticated workflows); real CSS, local image and actual components.
  for(const id of ["owner","cashier","kitchen","manager","server","snack-server","bar","snack-prep","courier","service-cash","owner-snack","manager-snack","cashier-restaurant","bar-snack","multi-site","plonge","security-restaurant","security-snack","stock-restaurant","stock-snack"]){
   const html=await readFile("zipple-browser-proof/fixtures/"+id+".html","utf8");
