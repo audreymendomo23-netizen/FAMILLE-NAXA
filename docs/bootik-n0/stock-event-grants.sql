@@ -68,3 +68,6 @@ grant execute on function bootik.bk_purchase_group_scope(uuid,uuid,uuid,uuid,uui
 
 create policy bk_runtime_payment_refs on bootik.bk_cash_payment_references to bootik_runtime using(true) with check(true);
 grant select,insert on bootik.bk_cash_payment_references to bootik_runtime;
+
+-- Only the scoped function; no direct grant on trade links or compatibility rules.
+grant execute on function bootik.bk_network_links(uuid,uuid,uuid,uuid,uuid) to bootik_runtime;

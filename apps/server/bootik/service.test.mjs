@@ -794,5 +794,17 @@ test('real PostgreSQL scoped API: login, trial, catalog, sale, consent, revoke, 
  assert.equal((await netCall(s,'stock-forecast',{activity_id:netActivity,days:7,lead_days:3})).status,403);
  assert.equal((await netCall(netB,'stock-forecast',{activity_id:netActivity,days:7,lead_days:3})).body.result.items.length,0);
 
+ // Read-only B2B: active compatible relation only; no direct table or foreign activity access.
+ const netRule=await one("select id from bootik.bk_profile_compatibility_rules where retailer_profile_code='boutique' and distributor_profile_code='alimentaire_fmcg' and product_family_code='dry_food'");
+ const netLink=randomUUID();
+ await one("insert into bootik.bk_trade_links(id,app_id,buyer_organization_id,buyer_activity_id,seller_organization_id,seller_activity_id,compatibility_rule_id,status,activated_at) values($1,$2,$3,$4,$5,$6,$7,'active',now())",[netLink,a,netOrg,netActivity,o,dist,netRule.id]);
+ const netList=await netCall(netA,'network-links',{activity_id:netActivity});assert.equal(netList.status,200);assert.equal(netList.body.result.items.length,1);assert.equal(netList.body.result.items[0].id,netLink);assert.equal(netList.body.result.items[0].product_family_code,'dry_food');assert.equal(netList.body.result.items[0].seller_organization_id,undefined);
+ assert.equal((await netCall(netA,'network-links',{activity_id:dist})).status,403);
+ assert.equal((await netCall(s,'network-links',{activity_id:netActivity})).status,403);
+ await assert.rejects(db.query('select * from bootik.bk_trade_links'));
+ await one("update bootik.bk_trade_links set status='suspended' where id=$1",[netLink]);
+ assert.equal((await netCall(netA,'network-links',{activity_id:netActivity})).body.result.items.length,0);
+
+
  }finally{await provisionDb.end();await securityDb.end();await refundDb.end();await paymentDb.end();await db.end();await admin.end()}
 });

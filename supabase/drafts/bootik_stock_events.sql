@@ -1017,4 +1017,34 @@ begin
 end $$;
 revoke all on function bootik.bk_purchase_group_scope(uuid,uuid,uuid,uuid,uuid,text),bootik.bk_purchase_group_create(uuid,uuid,uuid,uuid,uuid,uuid,uuid,text,jsonb),bootik.bk_purchase_group_list(uuid,uuid,uuid,uuid,uuid) from public,anon,authenticated;
 
+
+-- Restricted read surface for an existing, active bilateral network relationship.
+-- No directory, invitation, order, prices, counterpart inventory or cross-tenant grants.
+create function bootik.bk_network_links(p_org uuid,p_app uuid,p_actor uuid,p_site uuid,p_activity uuid)
+returns jsonb language plpgsql stable security definer set search_path=pg_catalog,bootik as $
+declare u text; answer jsonb;
+begin
+ u:=bootik.bk_assert_business_scope(p_org,p_app,p_actor,p_site,p_activity,'partners');
+ with permitted as (
+  select l.id,case when u='retailer' then seller.display_name else buyer.display_name end as partner_name,
+    case when u='retailer' then seller.profile_code else buyer.profile_code end as partner_profile,
+    r.product_family_code,l.activated_at
+  from bootik.bk_trade_links l
+  join bootik.bk_activities buyer on (buyer.id,buyer.organization_id,buyer.app_id)=(l.buyer_activity_id,l.buyer_organization_id,l.app_id)
+  join bootik.bk_activities seller on (seller.id,seller.organization_id,seller.app_id)=(l.seller_activity_id,l.seller_organization_id,l.app_id)
+  join bootik.bk_profile_compatibility_rules r on r.id=l.compatibility_rule_id
+  where l.app_id=p_app and l.status='active' and r.active and buyer.status='active' and seller.status='active'
+    and r.retailer_profile_code=buyer.profile_code and r.distributor_profile_code=seller.profile_code
+    and buyer.universe_code='retailer' and seller.universe_code='distributor'
+    and ((u='retailer' and l.buyer_organization_id=p_org and l.buyer_activity_id=p_activity)
+      or (u='distributor' and l.seller_organization_id=p_org and l.seller_activity_id=p_activity))
+  order by l.id limit 201
+ ), shown as (select * from permitted order by id limit 200)
+ select jsonb_build_object('activity_id',p_activity,'universe',u,'as_of',now(),
+  'items',coalesce((select jsonb_agg(to_jsonb(shown) order by id) from shown),'[]'::jsonb),
+  'truncated',(select count(*)>200 from permitted)) into answer;
+ return answer;
+end $;
+revoke all on function bootik.bk_network_links(uuid,uuid,uuid,uuid,uuid) from public,anon,authenticated,service_role;
+
 commit;

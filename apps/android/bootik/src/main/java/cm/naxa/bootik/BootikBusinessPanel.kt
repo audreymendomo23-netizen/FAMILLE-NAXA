@@ -13,7 +13,7 @@ import java.util.UUID
 
 @Composable fun BootikBusinessPanel(api:BootikApi,session:BootikSession,site:String,activity:String,activityName:String){
  val scope=rememberCoroutineScope();val context=LocalContext.current
- var forecast by remember{mutableStateOf<JSONObject?>(null)};var lead by remember{mutableStateOf("3")};var history by remember{mutableStateOf(7)}
+ var network by remember{mutableStateOf<JSONObject?>(null)};var forecast by remember{mutableStateOf<JSONObject?>(null)};var lead by remember{mutableStateOf("3")};var history by remember{mutableStateOf(7)}
  var days by remember{mutableStateOf(7)};var overview by remember{mutableStateOf<JSONObject?>(null)}
  var tasks by remember{mutableStateOf<JSONObject?>(null)};var partners by remember{mutableStateOf<List<Triple<String,String,String>>>(emptyList())}
  var partner by remember{mutableStateOf<Pair<String,String>?>(null)};var due by remember{mutableStateOf("")};var note by remember{mutableStateOf("")}
@@ -53,6 +53,9 @@ import java.util.UUID
  Button(enabled=!busy&&lead.toIntOrNull()?.let{it in 1..90}==true,onClick={run{forecast=null;forecast=call("stock-forecast",JSONObject().put("days",history).put("lead_days",lead.toInt()))}}){Text("Calculer les prévisions")}
  forecast?.let{f->Text("Relevé : "+f.getString("as_of")+" · "+f.getInt("history_days")+" jours complets");val items=f.getJSONArray("items");for(i in 0 until items.length()){val x=items.getJSONObject(i);Text(x.getString("display_name")+" — "+(if(x.getString("status")=="estimate")(if(x.optBoolean("at_risk"))"Risque de rupture · " else "")+x.getString("days_to_stockout")+" jours estimés · besoin avant arrivages : "+x.getString("suggested_before_inbound")+" "+x.getString("base_unit_code") else "Historique insuffisant"))};if(f.optBoolean("truncated"))Text("200 premiers articles")}
  Text("Estimation sur ventes enregistrées, sans arrivages, saisonnalité ni demande non satisfaite. Validation humaine obligatoire.")
+ Text("Mon réseau de distribution",style=MaterialTheme.typography.titleMedium)
+ Button(enabled=!busy,onClick={run{network=null;network=call("network-links")}}){Text("Actualiser les partenaires du réseau")}
+ network?.let{n->val items=n.getJSONArray("items");Text("${items.length()} relation(s) active(s)");if(items.length()==0)Text("Aucun partenaire actif pour cette activité.");for(i in 0 until items.length()){val x=items.getJSONObject(i);Text(x.getString("partner_name")+" · "+x.getString("partner_profile")+" · "+x.getString("product_family_code"))};if(n.optBoolean("truncated"))Text("200 premières relations")}
  Text("Agenda CRM — clients et fournisseurs",style=MaterialTheme.typography.titleMedium)
  Button(enabled=!busy,onClick={run{val a=call("partners");val t=call("followup-list");partners=listOf("customers" to "customer","suppliers" to "supplier").flatMap{(k,kind)->val rows=a.getJSONArray(k);(0 until rows.length()).map{val x=rows.getJSONObject(it);Triple(kind,x.getString("id"),x.getString("display_name"))}};tasks=t}}){Text("Charger le suivi CRM")}
  partners.forEach{(kind,id,label)->Row{RadioButton(partner==(kind to id),{partner=kind to id},enabled=!busy);Text((if(kind=="customer")"Client : " else "Fournisseur : ")+label)}}
