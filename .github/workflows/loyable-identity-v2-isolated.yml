@@ -43,7 +43,7 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -f docs/naxa-control/integration/client-access-reset/activation-v2-loyable-native.sql
           psql -X -v ON_ERROR_STOP=1 -f docs/naxa-control/integration/client-access-reset/activation-v2-loyable-native-test.sql
       - name: Verify central owner API candidate and legacy compatibility
-        run: node --test supabase/functions/naxa-control-loyable-owner/handler.test.mjs
+        run: node --test supabase/functions/naxa-control-loyable-owner/handler.test.mjs supabase/functions/naxa-control-client-provision/handler.test.mjs
       - name: Compile My NAXA candidate
         run: |
           npm install --workspace @famille/naxa-control --include-workspace-root=false --ignore-scripts
