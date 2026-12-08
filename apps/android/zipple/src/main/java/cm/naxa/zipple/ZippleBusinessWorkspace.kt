@@ -1,5 +1,9 @@
 package cm.naxa.zipple
 import androidx.activity.compose.PredictiveBackHandler
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.graphics.graphicsLayer
 import kotlinx.coroutines.flow.collect
 import androidx.compose.foundation.rememberScrollState
@@ -183,11 +187,30 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
     val allowedIds=projection.allowed.map{it.id}
     LaunchedEffect(route,projection.allowed){val safe=zippleSafeRoute(route,projection.allowed);if(safe!=route)navigate(safe.id)}
     LaunchedEffect(supportRequest){if(supportRequest>0&&"tickets" in allowedIds)navigate("tickets")}
-    var backProgress by remember(session.member,site,session.token,route){mutableFloatStateOf(0f)}
+    val effectiveRoute=zippleSafeRoute(route,projection.allowed)
+    val currentRoute by rememberUpdatedState(effectiveRoute)
+    val currentAllowed by rememberUpdatedState(projection.allowed)
+    val entrance=remember(session.member,site,session.token,effectiveRoute){Animatable(0f)}
+    val backMotion=remember(session.member,site,session.token,effectiveRoute){Animatable(0f)}
+    LaunchedEffect(entrance){
+        if(android.animation.ValueAnimator.areAnimatorsEnabled())entrance.animateTo(1f,tween(180))
+        else entrance.snapTo(1f)
+    }
     PredictiveBackHandler(enabled=zippleShouldHandleBack(route,drawerState.isOpen)){ events ->
-        try { events.collect { event -> backProgress=zippleBackProgress(event.progress,android.animation.ValueAnimator.areAnimatorsEnabled()) }; navigate("home") }
-        catch(c:CancellationException){throw c}
-        finally {backProgress=0f}
+        val start=currentRoute
+        try {
+            backMotion.snapTo(0f)
+            events.collect { event -> backMotion.snapTo(zippleBackProgress(event.progress,android.animation.ValueAnimator.areAnimatorsEnabled())) }
+            if(zippleCanCommitBack(start,currentRoute,currentAllowed,drawerState.isOpen))navigate("home")
+            else backMotion.snapTo(0f)
+        } catch(c:CancellationException){
+            // Only the current route can recover visually; cancellation never changes navigation.
+            scope.launch {
+                if(start==currentRoute && android.animation.ValueAnimator.areAnimatorsEnabled())backMotion.animateTo(0f,tween(140))
+                else backMotion.snapTo(0f)
+            }
+            throw c
+        }
     }
     ModalNavigationDrawer(drawerState=drawerState,gesturesEnabled=drawerState.isOpen,drawerContent={
         ModalDrawerSheet(windowInsets=WindowInsets(0,0,0,0)){
@@ -216,8 +239,9 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
             },
             floatingActionButton={if(onHelp!=null)SmallFloatingActionButton(onClick=onHelp){Text(tr("Aide","Help"),modifier=Modifier.padding(horizontal=8.dp))}}
         ){insets->
-            val workspaceScroll=remember(tab,session.member,site){androidx.compose.foundation.ScrollState(0)}
-            Column(Modifier.fillMaxSize().padding(insets).graphicsLayer { alpha=1f-0.15f*backProgress;scaleX=1f-0.035f*backProgress;scaleY=scaleX }.verticalScroll(workspaceScroll).padding(horizontal=12.dp).padding(bottom=if(onHelp!=null)80.dp else 16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
+            val workspaceScroll=remember(effectiveRoute,session.member,site,session.token){androidx.compose.foundation.ScrollState(0)}
+            val routeLabel=destinations.firstOrNull{it.id==effectiveRoute.id}?.label?:tr("Accueil","Home")
+            Column(Modifier.fillMaxSize().padding(insets).graphicsLayer { val frame=zippleMotionFrame(entrance.value,backMotion.value,android.animation.ValueAnimator.areAnimatorsEnabled());alpha=frame.alpha;scaleX=frame.scale;scaleY=frame.scale;translationY=frame.offsetDp.dp.toPx() }.semantics { paneTitle=routeLabel }.verticalScroll(workspaceScroll).padding(horizontal=12.dp).padding(bottom=if(onHelp!=null)80.dp else 16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
     Card(colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.primaryContainer),modifier=Modifier.fillMaxWidth()){
         Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
             if(tab=="home")Image(painterResource(zippleHeroPhoto()),null,Modifier.fillMaxWidth().heightIn(min=84.dp,max=144.dp).aspectRatio(3f).clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp)),contentScale=ContentScale.Crop)
