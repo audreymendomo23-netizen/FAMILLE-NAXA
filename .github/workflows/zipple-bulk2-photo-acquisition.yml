@@ -1,0 +1,80 @@
+name: ZIPPLE Bulk 2 P1 — remaining photo acquisition
+on:
+  push:
+    branches: [work/zipple-refonte-experiences-metier-20261208]
+    paths:
+      - '.github/workflows/zipple-bulk2-photo-acquisition.yml'
+      - 'scripts/zipple/acquire-remaining-dining.py'
+      - 'docs/apps/zipple/R04_REMAINING_PHOTO_QUERIES_20261208.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    if: github.ref == 'refs/heads/work/zipple-refonte-experiences-metier-20261208'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0,1,2,3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0
+      - run: python scripts/zipple/acquire-remaining-dining.py ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zipple-bulk2-p1-shard-${{ matrix.shard }}
+          path: zipple-photo-bulk2-p1/${{ matrix.shard }}/
+          if-no-files-found: error
+          retention-days: 14
+  reconcile:
+    needs: acquire
+    if: always() && github.ref == 'refs/heads/work/zipple-refonte-experiences-metier-20261208'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: zipple-bulk2-p1-shard-*
+          path: /tmp/zipple-photo-shards
+      - name: Reconcile exact coverage and verified binary integrity
+        run: |
+          python3 - <<'PY'
+          import json,pathlib,hashlib
+          root=pathlib.Path('/tmp/zipple-photo-shards')
+          plan=json.loads(pathlib.Path('docs/apps/zipple/R04_REMAINING_PHOTO_QUERIES_20261208.json').read_text())['queries']
+          reports=[];records=[]
+          for shard in range(4):
+              p=root/f'zipple-bulk2-p1-shard-{shard}'
+              report=json.loads((p/'report.json').read_text())
+              assert report['shard']==shard
+              rows=json.loads((p/'candidate-pack/index.json').read_text())['references']
+              for r in rows:
+                  b=(p/'candidate-pack'/pathlib.Path(r['path']).name).read_bytes()
+                  assert len(b)==r['bytes'] and len(b)<=350000 and hashlib.sha256(b).hexdigest()==r['sha256']
+                  assert b[:4]==b'RIFF' and b[8:12]==b'WEBP'
+              assert set(r['id'] for r in rows)==set(x for item in report['results'] for x in item['downloaded'])
+              assert not any(item['downloaded'] for item in report['results'] if item['policy']!='candidate-only')
+              reports.extend(report['results']);records.extend(rows)
+          assert len(reports)==50 and set(r['label'] for r in reports)==set(r['label'] for r in plan)
+          counts={s:sum(r['status']==s for r in reports) for s in sorted(set(r['status'] for r in reports))}
+          summary={'searched_labels':len(reports),'statuses':counts,'candidate_photos':len(records),'published':0,'labels_with_candidates':sum(bool(r['candidates']) for r in reports),'labels_with_downloads':sum(bool(r['downloaded']) for r in reports),'search_errors':sum(len(r['errors']) for r in reports),'results':reports}
+          pathlib.Path('zipple-bulk2-p1-summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2))
+          print({k:v for k,v in summary.items() if k!='results'})
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zipple-bulk2-p1-summary
+          path: zipple-bulk2-p1-summary.json
+          retention-days: 14
