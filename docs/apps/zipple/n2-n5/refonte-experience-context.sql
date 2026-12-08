@@ -227,4 +227,69 @@ begin
 end $f$;
 revoke all on function public.zp_accountant_workspace(text,uuid,date,date),public.zp_experience_multisite(text,uuid,date,date) from public,anon,authenticated;
 grant execute on function public.zp_accountant_workspace(text,uuid,date,date),public.zp_experience_multisite(text,uuid,date,date) to service_role;
+-- Commercial: explicit customer portfolio, using existing CRM contacts and followups.
+create table public.zp_sales_portfolios(
+ org_id uuid not null,site_id uuid not null,member_id uuid not null,customer_id uuid not null,assigned_by uuid not null,created_at timestamptz not null default now(),
+ primary key(site_id,member_id,customer_id),foreign key(site_id,org_id) references public.zp_site_modes(site_id,org_id),foreign key(member_id,org_id) references public.zp_members(id,org_id),foreign key(customer_id,org_id) references public.zp_customers(id,org_id),foreign key(assigned_by,org_id) references public.zp_members(id,org_id)
+);
+alter table public.zp_sales_portfolios enable row level security;
+revoke all on public.zp_sales_portfolios from public,anon,authenticated;
+grant select,insert,delete on public.zp_sales_portfolios to service_role;
+create function public.zp_sales_workspace(p_access text,p_site uuid) returns jsonb
+language plpgsql stable security invoker set search_path=pg_catalog,public as $f$
+declare m public.zp_members;customers jsonb;followups jsonb;objectives jsonb;assignments jsonb;employees jsonb;manage boolean;
+begin
+ m:=public.zp_business_actor(p_access,p_site);manage:=m.role_code in ('promoteur','manager');
+ if manage then
+ select coalesce(jsonb_agg(to_jsonb(x) order by x.display_name,x.id),'[]') into customers from (
+ select c.id,c.display_name from public.zp_customers c where c.org_id=m.org_id and (exists(select 1 from public.zp_customer_order_links l where l.customer_id=c.id and l.org_id=m.org_id and l.site_id=p_site) or exists(select 1 from public.zp_customer_followups f where f.customer_id=c.id and f.org_id=m.org_id and f.site_id=p_site) or exists(select 1 from public.zp_sales_portfolios p where p.customer_id=c.id and p.org_id=m.org_id and p.site_id=p_site)) order by c.display_name,c.id limit 200)x;
+ select coalesce(jsonb_agg(to_jsonb(x) order by x.label,x.id),'[]') into employees from (select u.id,coalesce(d.display_name,u.login_id) label from public.zp_specialist_grants g join public.zp_members u on u.id=g.member_id and u.org_id=g.org_id join public.zp_site_scopes sc on sc.member_id=u.id and sc.org_id=u.org_id and sc.site_id=g.site_id left join public.zp_profile_details d on d.member_id=u.id where g.org_id=m.org_id and g.site_id=p_site and g.role='sales' and u.active and not u.reset_pending and u.role_code='staff')x;
+ select coalesce(jsonb_agg(jsonb_build_object('customer_id',p.customer_id,'member_id',p.member_id) order by p.customer_id,p.member_id),'[]') into assignments from public.zp_sales_portfolios p where p.org_id=m.org_id and p.site_id=p_site;
+ return jsonb_build_object('manage',true,'customers',customers,'employees',employees,'assignments',assignments,'followups','[]'::jsonb,'objectives','[]'::jsonb);
+ end if;
+ m:=public.zp_specialist_actor(p_access,p_site,'sales');
+ select coalesce(jsonb_agg(to_jsonb(x) order by x.display_name,x.id),'[]') into customers from (
+ select c.id,c.display_name,c.phone from public.zp_sales_portfolios p join public.zp_customers c on c.id=p.customer_id and c.org_id=p.org_id where p.org_id=m.org_id and p.site_id=p_site and p.member_id=m.id order by c.display_name,c.id limit 200)x;
+ select coalesce(jsonb_agg(to_jsonb(x) order by x.completed_at nulls first,x.due_on,x.id),'[]') into followups from (
+ select f.id,f.customer_id,f.title,f.channel,f.due_on,f.completed_at from public.zp_customer_followups f join public.zp_sales_portfolios p on p.customer_id=f.customer_id and p.org_id=f.org_id and p.site_id=f.site_id and p.member_id=m.id where f.org_id=m.org_id and f.site_id=p_site and f.member_id=m.id order by f.completed_at nulls first,f.due_on,f.id limit 200)x;
+ select coalesce(jsonb_agg(to_jsonb(x) order by x.due_at nulls last,x.id),'[]') into objectives from (
+ select w.id,w.title,w.detail,w.state,w.due_at from public.zp_work_items w where w.org_id=m.org_id and w.site_id=p_site and w.assignee_id=m.id and w.kind='objective' order by w.due_at nulls last,w.id limit 100)x;
+ return jsonb_build_object('manage',false,'customers',customers,'followups',followups,'objectives',objectives,'employees','[]'::jsonb,'assignments','[]'::jsonb);
+end $f$;
+create function public.zp_sales_assign(p_access text,p_site uuid,p_member uuid,p_customer uuid,p_enabled boolean) returns boolean
+language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare m public.zp_members;
+begin
+ m:=public.zp_erp_actor(p_access,p_site);
+ if p_enabled is null then raise exception 'INVALID_INPUT';end if;
+ perform 1 from public.zp_site_modes where site_id=p_site and org_id=m.org_id for update;
+ if p_enabled then
+ if not exists(select 1 from public.zp_specialist_grants g join public.zp_members u on u.id=g.member_id and u.org_id=g.org_id join public.zp_site_scopes sc on sc.member_id=u.id and sc.org_id=u.org_id and sc.site_id=g.site_id where g.org_id=m.org_id and g.site_id=p_site and g.member_id=p_member and g.role='sales' and u.active and not u.reset_pending and u.role_code='staff') or not exists(select 1 from public.zp_customers c where c.id=p_customer and c.org_id=m.org_id and (exists(select 1 from public.zp_customer_order_links l where l.customer_id=c.id and l.org_id=m.org_id and l.site_id=p_site) or exists(select 1 from public.zp_customer_followups f where f.customer_id=c.id and f.org_id=m.org_id and f.site_id=p_site) or exists(select 1 from public.zp_sales_portfolios p where p.customer_id=c.id and p.org_id=m.org_id and p.site_id=p_site))) then raise exception 'DENIED';end if;
+ insert into public.zp_sales_portfolios(org_id,site_id,member_id,customer_id,assigned_by) values(m.org_id,p_site,p_member,p_customer,m.id) on conflict do nothing;
+ else delete from public.zp_sales_portfolios where org_id=m.org_id and site_id=p_site and member_id=p_member and customer_id=p_customer;end if;
+ return true;
+end $f$;
+create function public.zp_sales_followup(p_access text,p_site uuid,p_customer uuid,p_request uuid,p_title text,p_channel text,p_due date) returns uuid
+language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare m public.zp_members;x public.zp_customer_followups;rid uuid;title text:=trim(coalesce(p_title,''));
+begin
+ m:=public.zp_actor(p_access,p_site);perform 1 from public.zp_site_modes where site_id=p_site and org_id=m.org_id for update;
+ m:=public.zp_specialist_actor(p_access,p_site,'sales');
+ if not exists(select 1 from public.zp_sales_portfolios p where p.org_id=m.org_id and p.site_id=p_site and p.member_id=m.id and p.customer_id=p_customer) then raise exception 'DENIED';end if;
+ if p_request is null or length(title) not between 1 and 160 or p_channel is null or p_channel not in ('telephone','whatsapp','in_person') or p_due is null then raise exception 'INVALID_INPUT';end if;
+ select * into x from public.zp_customer_followups where member_id=m.id and request_id=p_request;
+ if x.id is not null then if (x.site_id,x.customer_id,x.title,x.channel,x.due_on) is distinct from (p_site,p_customer,title,p_channel,p_due) then raise exception 'IDEMPOTENCY_CONFLICT';end if;return x.id;end if;
+ insert into public.zp_customer_followups(org_id,site_id,customer_id,member_id,request_id,title,channel,due_on) values(m.org_id,p_site,p_customer,m.id,p_request,title,p_channel,p_due) returning id into rid;return rid;
+end $f$;
+create function public.zp_sales_followup_complete(p_access text,p_site uuid,p_followup uuid) returns boolean
+language plpgsql security invoker set search_path=pg_catalog,public as $f$
+declare m public.zp_members;
+begin
+ m:=public.zp_actor(p_access,p_site);perform 1 from public.zp_site_modes where site_id=p_site and org_id=m.org_id for update;
+ m:=public.zp_specialist_actor(p_access,p_site,'sales');
+ update public.zp_customer_followups f set completed_at=coalesce(f.completed_at,now()),completed_by=coalesce(f.completed_by,m.id) where f.id=p_followup and f.org_id=m.org_id and f.site_id=p_site and f.member_id=m.id and exists(select 1 from public.zp_sales_portfolios p where p.org_id=f.org_id and p.site_id=f.site_id and p.member_id=m.id and p.customer_id=f.customer_id);
+ if not found then raise exception 'DENIED';end if;return true;
+end $f$;
+revoke all on function public.zp_sales_workspace(text,uuid),public.zp_sales_assign(text,uuid,uuid,uuid,boolean),public.zp_sales_followup(text,uuid,uuid,uuid,text,text,date),public.zp_sales_followup_complete(text,uuid,uuid) from public,anon,authenticated;
+grant execute on function public.zp_sales_workspace(text,uuid),public.zp_sales_assign(text,uuid,uuid,uuid,boolean),public.zp_sales_followup(text,uuid,uuid,uuid,text,text,date),public.zp_sales_followup_complete(text,uuid,uuid) to service_role;
 commit;

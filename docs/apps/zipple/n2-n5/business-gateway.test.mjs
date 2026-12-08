@@ -271,3 +271,16 @@ test("specialist count and assigned task actions are exact and opt-in",async()=>
  assert.equal((await on(request("specialist_count_decide",{count_id:site,decision:"approved",evidence:"Checked count"}))).status,200);
  assert.deepEqual(calls.map(x=>x.name),["zp_specialist_count_submit","zp_specialist_task_advance","zp_specialist_count_decide"]);
 });
+
+test("accountant sales and multisite routes remain scoped candidate-only",async()=>{
+ const calls=[];const rpc=async(name,args)=>{calls.push({name,args});return true};
+ const off=createBusinessGateway({rpc,origins:[origin]});const on=createBusinessGateway({rpc,origins:[origin],allowExperienceCandidate:true});
+ const range={from:"2026-12-01",to:"2026-12-08"};
+ assert.equal((await off(request("accountant_workspace",range))).status,403);
+ assert.equal((await on(request("accountant_workspace",range))).status,200);
+ assert.equal((await on(request("accountant_workspace",{...range,org_id:site}))).status,400);
+ assert.equal((await on(request("sales_assign",{member_id:site,customer_id:site,enabled:true}))).status,200);
+ assert.equal((await on(request("sales_workspace",{member_id:site}))).status,400);
+ assert.equal((await on(request("experience_multisite",range))).status,200);
+ assert.deepEqual(calls.map(x=>x.name),["zp_accountant_workspace","zp_sales_assign","zp_experience_multisite"]);
+});

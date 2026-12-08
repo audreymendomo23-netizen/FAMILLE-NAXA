@@ -102,7 +102,24 @@ begin
   perform public.zp_specialist_grant(repeat('a',64),s,'32000000-0000-0000-0000-000000000002','accountant',false);
   begin perform public.zp_accountant_workspace(repeat('b',64),s,today,today);raise exception 'REVOKED_ACCOUNTANT';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
  end;
-end$$;
+
+ declare cust uuid;unassigned uuid;follow uuid;today date:=(now() at time zone 'Africa/Douala')::date;req uuid:=gen_random_uuid();
+ begin
+  perform public.zp_specialist_grant(repeat('a',64),s,'32000000-0000-0000-0000-000000000002','sales',true);
+  cust:=public.zp_customer_add(repeat('a',64),s,'Assigned customer',null);
+  unassigned:=public.zp_customer_add(repeat('a',64),s,'Unassigned customer',null);
+  perform public.zp_followup_create(repeat('a',64),s,cust,gen_random_uuid(),'Initial contact','telephone',today);
+  perform public.zp_sales_assign(repeat('a',64),s,'32000000-0000-0000-0000-000000000002',cust,true);
+  if jsonb_array_length(public.zp_sales_workspace(repeat('b',64),s)->'customers')<>1 then raise exception 'SALES_CUSTOMER_LEAK';end if;
+  begin perform public.zp_sales_followup(repeat('b',64),s,unassigned,req,'Contact','telephone',today);raise exception 'UNASSIGNED_CUSTOMER';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
+  follow:=public.zp_sales_followup(repeat('b',64),s,cust,req,'Contact','telephone',today);
+  if follow is distinct from public.zp_sales_followup(repeat('b',64),s,cust,req,'Contact','telephone',today) then raise exception 'FOLLOWUP_DUPLICATE';end if;
+  perform public.zp_sales_followup_complete(repeat('b',64),s,follow);
+  if not exists(select 1 from public.zp_customer_followups where id=follow and completed_at is not null) then raise exception 'FOLLOWUP_NOT_DONE';end if;
+  perform public.zp_sales_assign(repeat('a',64),s,'32000000-0000-0000-0000-000000000002',cust,false);
+  if jsonb_array_length(public.zp_sales_workspace(repeat('b',64),s)->'customers')<>0 then raise exception 'SALES_REVOKED';end if;
+ end;
+end$;
 reset role;
 do $$begin if has_function_privilege('anon','public.zp_experience_context(text,uuid)','EXECUTE') then raise exception 'PUBLIC_SCOPE';end if;end$$;
 rollback;
