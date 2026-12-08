@@ -173,5 +173,39 @@ begin
  return naxa_control_private.activation_v2_issue(p_actor,p_session,p_user,p_digest);
 end $grv2$;
 revoke all on function naxa_control_private.gr_v2_prepare_issue(uuid,uuid,uuid,uuid,text,text),naxa_control_private.gr_v2_issue_bound(uuid,uuid,uuid,uuid,text,text) from public,anon,authenticated,service_role;
+-- The provisioning record and the native operation must agree on organization and user.
+create function naxa_control_private.gr_v2_native_org_matches(p_request uuid,p_user uuid,p_org uuid)
+returns boolean language sql stable security definer set search_path=pg_catalog as $org$
+ select p_org is not null and exists(
+  select 1 from naxa_control_private.client_provision_requests r
+  join grillad_private.central_operations o on o.id=r.id and o.kind='owner' and o.operator_id=r.actor
+  join famille_core.applications a on a.code='grillad'
+  join famille_core.memberships m on m.app_id=a.id and m.user_id=r.target_user and m.organization_id=p_org and m.status='active'
+  join famille_core.organization_apps oa on oa.organization_id=p_org and oa.app_id=a.id and oa.status='active'
+  where r.id=p_request and r.target_user=p_user and r.state='complete'
+   and r.result->>'org'=p_org::text and r.result->>'request'=p_request::text and r.result->>'status'='billing_only'
+   and o.result=r.result and o.payload->>'user'=p_user::text
+ )
+$org$;
+create function naxa_control_private.gr_v2_prepare_scoped(p_actor uuid,p_session uuid,p_request uuid,p_user uuid,p_org uuid,p_native text,p_stem text)
+returns jsonb language plpgsql security definer set search_path=pg_catalog as $org$
+declare v jsonb;
+begin
+ if not coalesce(naxa_control_private.native_client_admin(p_actor,p_session),false) then return null;end if;
+ perform pg_advisory_xact_lock(hashtextextended('control-public-login:grillad',0));
+ if not naxa_control_private.gr_v2_native_org_matches(p_request,p_user,p_org) then return null;end if;
+ v:=naxa_control_private.gr_v2_prepare_issue(p_actor,p_session,p_request,p_user,p_native,p_stem);
+ if v is null then return null;end if;
+ return v||jsonb_build_object('organization_id',p_org);
+end $org$;
+create function naxa_control_private.gr_v2_issue_scoped(p_actor uuid,p_session uuid,p_request uuid,p_user uuid,p_org uuid,p_identifier text,p_digest text)
+returns boolean language plpgsql security definer set search_path=pg_catalog as $org$
+begin
+ if not coalesce(naxa_control_private.native_client_admin(p_actor,p_session),false) then return false;end if;
+ perform pg_advisory_xact_lock(hashtextextended('control-public-login:grillad',0));
+ if not naxa_control_private.gr_v2_native_org_matches(p_request,p_user,p_org) then return false;end if;
+ return naxa_control_private.gr_v2_issue_bound(p_actor,p_session,p_request,p_user,p_identifier,p_digest);
+end $org$;
+revoke all on function naxa_control_private.gr_v2_native_org_matches(uuid,uuid,uuid),naxa_control_private.gr_v2_prepare_scoped(uuid,uuid,uuid,uuid,uuid,text,text),naxa_control_private.gr_v2_issue_scoped(uuid,uuid,uuid,uuid,uuid,text,text) from public,anon,authenticated,service_role;
 -- No external RPC or service grants until native gate and role isolation pass.
 commit;
