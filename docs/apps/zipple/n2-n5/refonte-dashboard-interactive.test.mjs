@@ -29,6 +29,7 @@ export async function qualifyDashboards(browser,base){
    if(!c||auth!=="Bearer fixture-"+c.id||body.site_id!==c.site||body.app_id!=="ZIPPLE"){violations.push("scope");return reply(route,null,403)}
    if(revoked&&c.id==="server")return reply(route,null,403);
    const manage=c.role!=="staff",courier=c.id==="courier";
+   if(action==="snapshot"&&(!manage&&!c.ops.length))return reply(route,null,403);
    if(action==="snapshot")return reply(route,{operation_roles:c.ops,mode:{space:c.space,bar_enabled:c.space==="restaurant"},items:[],orders:[],tables:[],cash_session:null});
    if(action==="station_snapshot")return c.post?reply(route,{posts:[c.post],items:[],lines:[]}):reply(route,null,403);
    if(action==="connection_snapshot")return courier?reply(route,{restaurant:true,can_courier:true}):reply(route,null,403);
@@ -43,8 +44,9 @@ export async function qualifyDashboards(browser,base){
   const nav=page.getByRole("navigation",{name:"Navigation métier"});
   for(const c of cases){
    await page.evaluate(x=>window.mountDashboard(x),c);
-   await page.locator(".zp-experience-heading h2").getByText(c.title,{exact:true}).waitFor();
-   await page.waitForFunction(()=>document.querySelector(".zipple-home-status")?.textContent?.includes("Établissement configuré"));
+   await page.waitForFunction(title=>document.querySelector(".zp-experience-heading h2")?.textContent===title,c.title);
+   if(c.role!=="staff"||c.ops.length)await page.waitForFunction(()=>document.querySelector(".zipple-home-status")?.textContent?.includes("Établissement configuré"));
+   else await page.waitForFunction(()=>{const s=document.querySelector(".zipple-home-status")?.textContent??"";return !s.includes("Vérification")&&s.length>0});
    if(c.special.length)await page.locator(".zp-specialist-card[data-assignment="+c.special[0]+"]").waitFor();
    if(c.id==="multi-site")await page.getByText("Snack témoin",{exact:false}).waitFor();
    const labels=await nav.locator("button").allTextContents(),manage=c.role!=="staff";
@@ -57,9 +59,9 @@ export async function qualifyDashboards(browser,base){
    await page.screenshot({path:"zipple-browser-proof/live-dashboard-"+c.id+".png",fullPage:true});
    console.log("ZIPPLE_INTERACTIVE_DASHBOARD_PASS "+c.id);
   }
-  const server=cases.find(c=>c.id==="server");await page.evaluate(x=>window.mountDashboard(x),server);await page.locator(".zp-experience-heading h2").getByText("Espace service",{exact:true}).waitFor();
+  const server=cases.find(c=>c.id==="server");await page.evaluate(x=>window.mountDashboard(x),server);await page.waitForFunction(()=>document.querySelector(".zp-experience-heading h2")?.textContent==="Espace service");
   revoked=true;await page.locator(".zp-experience-actions").getByRole("button",{name:"Actualiser",exact:true}).click();
-  await page.locator(".zp-experience-heading h2").getByText("Mon espace professionnel",{exact:true}).waitFor();
+  await page.waitForFunction(()=>document.querySelector(".zp-experience-heading h2")?.textContent==="Mon espace professionnel");
   assert.equal(await nav.getByRole("button",{name:"Commandes",exact:true}).count(),0);
   assert.equal(await nav.getByRole("button",{name:"Tables",exact:true}).count(),0);
   assert.ok(requests.some(r=>r.id==="server"&&r.action==="snapshot"));
