@@ -27,7 +27,7 @@ export function isGrillItem(item){return !beverageFamily(item)&&[item.category,i
 export function diningUniverses(items,space){
  const result=["all"];
  if(space==="restaurant"&&items.some(i=>i.post==="kitchen"&&!beverageFamily(i)))result.push("kitchen");
- if(space==="snack_bar"&&items.some(isGrillItem))result.push("grill");
+ if(["restaurant","snack_bar"].includes(space)&&items.some(isGrillItem))result.push("grill");
  if(["restaurant","snack_bar"].includes(space)&&items.some(i=>beverageFamily(i)))result.push("bar");
  return result;
 }

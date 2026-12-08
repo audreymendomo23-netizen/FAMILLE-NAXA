@@ -14,7 +14,7 @@ export function GuestStudio({itemName,groups,selected,onChange,en,disabled,snack
   <header className="zp-studio-heading"><div><span>{bar?t("Comptoir virtuel","Virtual bar"):snack?t("Votre grillade · Snack Builder","Your grill · Snack Builder"):t("Atelier du chef","Chef's studio")}</span><h3>{itemName}</h3></div><strong>{money(price+choiceDelta(groups,selected))}</strong></header>
   <div className="zp-studio-preview" aria-live="polite">
    <span>{t("Votre composition","Your selection")}</span>
-   <div className="zp-studio-plate" aria-hidden="true"><span>+</span></div>
+   <div className="zp-studio-plate" aria-hidden="true"><span>{snack?"":bar?"":"+"}</span>{snack&&<div className="zp-grill-progress" data-selected={Math.min(chosen.length,4)}>{chosen.slice(0,4).map(c=><i key={c.group}/>)}</div>}</div>
    <div className="zp-studio-layers">{chosen.length?chosen.map(c=><span key={c.group} data-available={c.available}>{c.name}</span>):<span>{t("Choisissez vos options","Choose your options")}</span>}</div>
    <small>{t("Aperçu des choix, pas une photo du plat.","Selection preview, not a food photo.")}</small>
   </div>

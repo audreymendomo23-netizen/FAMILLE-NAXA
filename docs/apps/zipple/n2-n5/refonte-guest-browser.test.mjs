@@ -21,6 +21,8 @@ try{
    await experiences.getByRole("button",{name:/Comptoir virtuel/}).click();
    const drink=page.getByRole("spinbutton",{name:/Jus de gingembre/});
    await drink.fill("1");
+   await page.getByRole("group",{name:"Espaces boissons"}).getByRole("button",{name:"Bar à jus",exact:true}).click();assert.equal(await drink.inputValue(),"1");await page.screenshot({path:"zipple-browser-proof/juice-"+width+".png",fullPage:true});
+   await experiences.getByRole("button",{name:/Snack Builder/}).click();assert.equal(await page.getByRole("spinbutton",{name:/Poisson braisé/}).count(),1);assert.equal(await page.getByRole("spinbutton",{name:/Ndolé/}).count(),0);await page.screenshot({path:"zipple-browser-proof/grill-"+width+".png",fullPage:true});
    await experiences.getByRole("button",{name:/Atelier du chef/}).click();
    const meal=page.getByRole("spinbutton",{name:/Assiette à composer/});
    await meal.fill("2");
@@ -32,6 +34,7 @@ try{
    assert.match((await total.innerText()).replace(/\s/g,""),/9400FCFA/);
    await experiences.getByRole("button",{name:/Toute la carte/}).click();
    assert.equal(await drink.inputValue(),"1");assert.equal(await meal.inputValue(),"2");
+   const appearance=page.getByRole("group",{name:"Présentation de la carte"});for(const title of ["Carte visuelle","Carte express","Carte classique"]){await appearance.getByRole("button",{name:title,exact:true}).click();assert.equal(await drink.inputValue(),"1");assert.equal(await meal.inputValue(),"2");assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);await page.screenshot({path:"zipple-browser-proof/"+title.replaceAll(" ","-")+"-"+width+".png",fullPage:true});}
    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);
    assert.equal(overflow,false,"horizontal overflow "+width);
    await page.screenshot({path:"zipple-browser-proof/menu-"+width+".png",fullPage:true});
