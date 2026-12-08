@@ -118,7 +118,7 @@ import org.json.JSONObject
  var route by remember(current.organization,current.member,site){mutableStateOf("overview")}
  fun selectRoute(next:String){focus.clearFocus();route=BootikWorkspacePolicy.safe(current.role,next);scope.launch{scroll.scrollTo(0)}}
  BackHandler(enabled=route!="overview"){selectRoute("overview")}
- BootikWorkspaceNav(current.role,route,::selectRoute)
+ BootikWorkspaceNav(current.role,route,::selectRoute,current.functionCode)
  Text(BootikWorkspacePolicy.routes(current.role).firstOrNull{it.id==route}?.label?:"Accueil",style=MaterialTheme.typography.headlineSmall)
  var requestId by remember(site){mutableStateOf("")}
  var consent by remember(site){mutableStateOf(false)}

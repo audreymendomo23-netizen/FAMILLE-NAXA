@@ -18,12 +18,13 @@ internal object BootikWorkspacePolicy {
  fun routes(role:String)=orders[role].orEmpty().map { id->BootikNavItem(id,if(role=="staff"&&id=="billing")"Mes droits" else if(role=="staff"&&id=="team")"Mon pointage" else items.getValue(id)) }
  private val professionalQuick=mapOf("director" to listOf("finance","customers","stock","team"),"site_manager" to listOf("stock","cash","purchases","team"),"stock_manager" to listOf("stock","catalog","purchases"),"buyer" to listOf("purchases","catalog","stock"),"cashier" to listOf("cash","stock","team"),"accountant" to listOf("finance","cash","purchases"),"auditor" to listOf("finance","stock","security"),"delivery" to listOf("stock","team","assistance"),"territory_manager" to listOf("customers","team","stock"),"sales" to listOf("stock","team","assistance"),"picker" to listOf("stock","catalog"),"collection" to listOf("cash","team"),"crm" to listOf("stock","team","assistance"))
  fun quick(role:String,functionCode:String?)=if(role=="promoteur"||functionCode==null)routes(role).drop(1).take(3) else (professionalQuick[functionCode]?:emptyList()).mapNotNull{id->routes(role).firstOrNull{it.id==id}}
+ fun ordered(role:String,functionCode:String?):List<BootikNavItem>{val original=routes(role);if(role=="promoteur"||!professionalQuick.containsKey(functionCode))return original;return (original.filter{it.id=="overview"}+quick(role,functionCode)+original).distinctBy{it.id}}
  fun safe(role:String,id:String)=if(routes(role).any{it.id==id})id else "overview"
  fun title(role:String)=when(role){"promoteur"->"Pilotage de votre entreprise";"manager"->"Gestion de votre site";else->"Votre espace de travail"}
 }
 @OptIn(ExperimentalLayoutApi::class)
-@Composable internal fun BootikWorkspaceNav(role:String,route:String,onSelect:(String)->Unit){
- val items=BootikWorkspacePolicy.routes(role)
+@Composable internal fun BootikWorkspaceNav(role:String,route:String,onSelect:(String)->Unit,functionCode:String?=null){
+ val items=BootikWorkspacePolicy.ordered(role,functionCode)
  var expanded by remember{mutableStateOf(false)}
  Text("Rubriques principales",style=MaterialTheme.typography.titleMedium)
  FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
