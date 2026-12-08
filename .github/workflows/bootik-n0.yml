@@ -117,15 +117,32 @@ jobs:
       - name: Rehearse guarded migration and restore populated isolated database
         env:
           PGPASSWORD: test
+          BOOTIK_POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
         shell: bash
         run: |
           set -euo pipefail
+          # Use the PostgreSQL service image's own clients, not the runner's older pg_dump.
+          test -n "$BOOTIK_POSTGRES_CONTAINER"
+          pg17() { docker exec -i -e PGPASSWORD "$BOOTIK_POSTGRES_CONTAINER" "$@"; }
+          server_version="$(pg17 psql -h 127.0.0.1 -U postgres -Atq -v ON_ERROR_STOP=1 -c 'show server_version_num')"
+          [[ "$server_version" =~ ^[0-9]+$ ]]
+          server_major="$((server_version / 10000))"
+          test "$server_major" = 17
+          for tool in pg_dump pg_restore; do
+            version="$(pg17 "$tool" --version)"
+            printf '%s\n' "$version"
+            [[ "$version" =~ [[:space:]]([0-9]+)\. ]]
+            test "${BASH_REMATCH[1]}" = "$server_major"
+          done
+          echo BOOTIK_POSTGRES_CLIENT_MAJOR_MATCH
           psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f docs/bootik-n0/incremental-opening-value.rehearsal.sql
           backup="$(mktemp)"
           trap 'rm -f "$backup"; dropdb -h localhost -U postgres --if-exists bootik_restore_rehearsal' EXIT
-          pg_dump -h localhost -U postgres -Fc -f "$backup" postgres
+          pg17 pg_dump -h 127.0.0.1 -U postgres -Fc postgres > "$backup"
+          test -s "$backup"
+          pg17 pg_restore --list < "$backup" > /dev/null
           createdb -h localhost -U postgres bootik_restore_rehearsal
-          pg_restore -h localhost -U postgres --exit-on-error -d bootik_restore_rehearsal "$backup"
+          pg17 pg_restore -h 127.0.0.1 -U postgres --exit-on-error -d bootik_restore_rehearsal < "$backup"
           query="select jsonb_build_array((select count(*) from bootik.bk_members),(select count(*) from bootik.bk_stock_imports),(select count(*) from bootik.bk_inventory_movements),(select coalesce(md5(string_agg(to_jsonb(t)::text,',' order by id)),md5('')) from bootik.bk_stock_imports t),(select count(*) from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='bootik' and c.relkind='r' and c.relrowsecurity and c.relforcerowsecurity));"
           original="$(psql -h localhost -U postgres -d postgres -At -v ON_ERROR_STOP=1 -c "$query")"
           restored="$(psql -h localhost -U postgres -d bootik_restore_rehearsal -At -v ON_ERROR_STOP=1 -c "$query")"
