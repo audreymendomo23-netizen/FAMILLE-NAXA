@@ -1,0 +1,42 @@
+// Local GoTrue qualification of the GRILLAD native adapter; the SQL context is synthetic.
+import assert from 'node:assert/strict';
+import {randomUUID,randomBytes,createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {createGrilladV2AuthProvider} from './grillad-v2-auth-provider.mjs';
+import {createGrilladV2NativeRotation} from './grillad-v2-native-rotation.mjs';
+const base=process.env.API_URL,db=process.env.DB_URL,anon=process.env.ANON_KEY,service=process.env.SERVICE_ROLE_KEY;
+assert.equal(base,'http://127.0.0.1:54321');
+assert.match(db??'',/^postgresql:\/\/postgres:[^@]+@127\.0\.0\.1:54322\/postgres$/);
+assert.ok(anon&&service&&anon!==service);
+const hash=s=>createHash('sha256').update(s).digest('hex');
+const provision_id=randomUUID(),operation=randomUUID(),identifier='GR-FIXTURE';
+const native_login='gr-'+provision_id.replaceAll('-','').slice(0,20);
+const auth_alias='grillad-'+hash('grillad:internal:'+native_login).slice(0,48)+'@accounts.grillad.invalid';
+const temporary='Unused!'+randomBytes(24).toString('hex'),password='Fixture!'+randomBytes(18).toString('hex');
+const metadata={grillad_internal:true,grillad_username:native_login,control_client_request:provision_id,grillad_central_phone_hash:hash('fixture'),must_change_password:true,fixture:true};
+async function auth(path,{method='POST',key=service,token=key,body}={}){
+ const r=await fetch(base+path,{method,headers:{apikey:key,authorization:'Bearer '+token,'content-type':'application/json'},...(body===undefined?{}:{body:JSON.stringify(body)}),signal:AbortSignal.timeout(15000)});
+ assert.ok(r.ok,'Local Auth HTTP '+r.status+' '+path.split('?')[0]);
+ return r.status===204?null:r.json();
+}
+const user=await auth('/auth/v1/admin/users',{body:{email:auth_alias,password:temporary,email_confirm:true,app_metadata:metadata}});
+const user_id=user.id;assert.match(user_id,/^[a-f0-9-]{36}$/);
+const reserved={operation,user_id,provision_id,identifier};
+const store={rotationContext:async(o,u,p)=>o===operation&&u===user_id&&p===provision_id?{...reserved,native_login,auth_alias}:null};
+const provider=createGrilladV2AuthProvider({url:'https://fixture.invalid',anon,service,fetcher:(u,opts)=>{const target=new URL(u);assert.equal(target.origin,'https://fixture.invalid');return fetch(base+target.pathname+target.search,opts);}});
+const rotation=createGrilladV2NativeRotation({store,provider,passwordAllowed:async p=>p===password});
+await assert.rejects(()=>rotation.rotateAndVerify({...reserved,user_id:randomUUID()},password));
+assert.equal((await provider.read(user_id)).app_metadata.must_change_password,true);
+assert.deepEqual(await rotation.rotateAndVerify(reserved,password),{verified:true,operation});
+const after=await provider.read(user_id);
+assert.equal(after.app_metadata.grillad_first_use_attempt,operation);assert.equal(after.app_metadata.must_change_password,false);assert.equal(after.app_metadata.fixture,true);
+const sessionCount=()=>execFileSync('psql',[db,'-X','-qAt','-v','ON_ERROR_STOP=1','-v','uid='+user_id,'-f','-'],{input:"select count(*) from auth.sessions where user_id=:'uid';",encoding:'utf8',stdio:['pipe','pipe','pipe']}).trim();
+assert.equal(sessionCount(),'0','Proof session must be globally revoked');
+const stale=await fetch(base+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:anon,'content-type':'application/json'},body:JSON.stringify({email:auth_alias,password:temporary})});
+assert.equal(stale.ok,false);
+const fresh=await auth('/auth/v1/token?grant_type=password',{key:anon,body:{email:auth_alias,password}});
+assert.equal(fresh.user.id,user_id);
+await auth('/auth/v1/logout?scope=global',{key:anon,token:fresh.access_token});
+assert.equal(sessionCount(),'0');
+await assert.rejects(()=>rotation.rotateAndVerify(reserved,password));
+console.log('GRILLAD_V2_REAL_AUTH_PROVIDER_PASS');
