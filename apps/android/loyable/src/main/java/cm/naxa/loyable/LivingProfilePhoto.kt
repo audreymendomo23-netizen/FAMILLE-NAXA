@@ -121,9 +121,9 @@ internal suspend fun readOwnProfile(api:LoyableAuth,s:NativeSession):String?=wit
   }catch(e:CancellationException){throw e}catch(_:Exception){state.failed=true;message=w[5]}finally{state.busy=false}
  }}
  val picker=rememberLauncherForActivityResult(ActivityResultContracts.GetContent()){uri->
-  if(uri!=null&&!state.busy){state.busy=true;message="";scope.launch{try{state.draft=withContext(Dispatchers.IO){normalizeProfile(context,uri)}}catch(e:CancellationException){throw e}catch(_:Exception){message=w[5]}finally{state.busy=false}}}
+  if(uri!=null&&!state.busy&&authorized()){state.busy=true;message="";scope.launch{try{val next=withContext(Dispatchers.IO){normalizeProfile(context,uri)};if(authorized())state.draft=next}catch(e:CancellationException){throw e}catch(_:Exception){message=w[5]}finally{state.busy=false}}}
  }
- if(cameraOpen&&authorized())LivingProfileCamera(cameraLabels,authorized,{cameraOpen=false},{value->if(authorized()){draft=value;message=""};cameraOpen=false},{message=cameraLabels[2];cameraOpen=false})
+ if(cameraOpen&&authorized())LivingProfileCamera(cameraLabels,authorized,{cameraOpen=false},{value->if(authorized()){state.draft=value;message=""};cameraOpen=false},{message=cameraLabels[2];cameraOpen=false})
  LivingSectionTitle(w[0],compact=true)
  val image=remember(state.draft,photo){runCatching{profileImage(state.draft?:photo)}.getOrNull()}
   if(image!=null)Image(image.asImageBitmap(),w[0],Modifier.size(112.dp).clip(CircleShape).testTag("living-profile-photo"),contentScale=ContentScale.Crop)
