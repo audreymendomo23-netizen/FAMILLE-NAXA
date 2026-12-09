@@ -612,7 +612,28 @@
       "id": "MKT-03",
       "baseline": "launch quote; contrats réels à construire",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "exchange.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeExchange.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "cl02_exchange.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeExchangeTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -626,7 +647,28 @@
       "id": "MKT-04",
       "baseline": "market order",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "exchange.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeExchange.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "cl02_exchange.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeExchangeTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -668,7 +710,28 @@
       "id": "MKT-07",
       "baseline": "launch dispute",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "exchange.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeExchange.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "cl02_exchange.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeExchangeTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -787,7 +850,28 @@
       "id": "TRACE-01",
       "baseline": "supply passport + launch traceLabel; QR rendu/signature non construits",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "exchange.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeExchange.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "cl02_exchange.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeExchangeTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -1425,7 +1509,28 @@
       "id": "EQP-02",
       "baseline": "launch dispute/transport + supply booking",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "exchange.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeExchange.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "cl02_exchange.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeExchangeTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -1439,7 +1544,28 @@
       "id": "COM-01",
       "baseline": "launch community/report, locaux",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "exchange.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeExchange.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "cl02_exchange.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeExchangeTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -1940,16 +2066,18 @@
   ],
   "lastClosureReview": {
     "date": "2026-12-09",
-    "baseSha": "0aad3d98e2d93027b05958bd2630821ee6e8e23a",
+    "baseSha": "8b59ea3c1fda1bd6b3448c527256f03c655210b6",
     "verdict": "OPEN",
-    "verifiedIndividualRequirements": 0,
     "inventory": 76,
-    "candidateEvidenceRequirements": 24,
-    "latestGeneralRun": 48348936894,
-    "latestGeneralStatus": "pending",
-    "olderRun": 48342979415,
-    "olderInitialJobsPassed": 5,
-    "olderInstrumentedStatus": "in_progress",
-    "reason": "No exact cumulative SHA execution proof or complete individual G1-G3/local security evidence. Do not infer failed functional tests from canceled pending campaigns."
+    "candidateEvidenceRequirements": 45,
+    "verifiedIndividualRequirements": 0,
+    "latestCorrectionRun": 48352823334,
+    "latestCorrectionStatus": "queued",
+    "olderWebRun": 48349592462,
+    "olderWebTestsPassed": 172,
+    "olderWebTestsTotal": 173,
+    "olderWebFailure": "Stock error precedence; corrected in 8b59ea3c, requalification pending.",
+    "olderInstrumentedRun": 48342979415,
+    "olderInstrumentedStatus": "in_progress"
   }
 }

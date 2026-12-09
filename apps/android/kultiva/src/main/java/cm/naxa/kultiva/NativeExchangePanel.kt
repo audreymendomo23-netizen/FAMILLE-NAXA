@@ -1,0 +1,35 @@
+package cm.naxa.kultiva
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.unit.dp
+import java.util.UUID
+@Composable fun NativeExchangePanel(s:FarmState,enabled:Boolean,submit:(FarmCommand)->Unit){
+ var date by rememberSaveable{mutableStateOf("")};var ref by rememberSaveable{mutableStateOf("")};var note by rememberSaveable{mutableStateOf("")};var buyer by rememberSaveable{mutableStateOf("")};var qty by rememberSaveable{mutableStateOf("")};var price by rememberSaveable{mutableStateOf("")};var expiry by rememberSaveable{mutableStateOf("")};var confirm by rememberSaveable{mutableStateOf(false)}
+ fun id()=UUID.randomUUID().toString()
+ Column(verticalArrangement=Arrangement.spacedBy(6.dp)){
+  Text("Négociations, litiges, interventions et communauté",style=MaterialTheme.typography.titleLarge)
+  Text("Registres locaux, sans contrat, paiement ou publication externe.")
+  OutlinedTextField(date,{date=it.take(10)},label={Text("Date")});OutlinedTextField(ref,{ref=it.take(120)},label={Text("Référence")});OutlinedTextField(note,{note=it.take(120)},label={Text("Objet / motif / observation")});OutlinedTextField(buyer,{buyer=it.take(120)},label={Text("Alias acheteur")});OutlinedTextField(qty,{qty=it.take(16)},label={Text("Quantité (g)")});OutlinedTextField(price,{price=it.take(16)},label={Text("Prix FCFA/kg")});OutlinedTextField(expiry,{expiry=it.take(10)},label={Text("Validité du devis")});Row{Checkbox(confirm,{confirm=it});Text("Confirmation explicite")}
+  for(f in s.farms){
+   Text(f.name,style=MaterialTheme.typography.titleMedium)
+   fun send(kind:String,entity:String=id(),version:Int=0,plot:String="",lot:String="",offer:String="",type:String=""){submit(FarmCommand(id(),kind,f.id,entity,plotId=plot,lotId=lot,offerId=offer,expectedVersion=version,type=type,name=note,buyerAlias=buyer,date=date,reference=ref,crop=expiry,quantity=qty.toLongOrNull(),priceXafPerKg=price.toLongOrNull()?:0,structure=if(confirm)"confirmed" else ""));confirm=false}
+   s.events.filter{it.farmId==f.id&&it.type=="harvest"&&it.unit=="g"}.forEach{h->
+    val crop=s.cycles.find{it.id==h.cycleId&&it.farmId==f.id}?.crop?:""
+    Text("Passeport local "+h.id+" · "+crop+" · "+h.date+" · "+h.quantity+" g · "+(if(NativeRecall.held(s,f.id,h.id))"RAPPEL" else "non certifié"))
+    s.nativeBatches.filter{it.farmId==f.id&&it.lotId==h.id}.forEach{b->Text(b.product+" · "+b.outputG+" g · "+(if(NativeRecall.held(s,f.id,h.id))"held_by_recall" else b.quality))}
+    OutlinedButton(enabled=enabled,onClick={send("exchange.quote",lot=h.id)}){Text("Préparer un devis")}
+   }
+   s.nativeQuotes.filter{it.farmId==f.id}.forEach{q->Text(q.title+" · "+q.quantityG+" g · "+q.price+" FCFA/kg · "+q.status+" · "+q.history.size+" révisions")
+    if(q.status=="proposed"){OutlinedButton(enabled=enabled,onClick={send("exchange.counter",q.id,q.version)}){Text("Contre-offre")};Button(enabled=enabled&&confirm,onClick={send("exchange.accept",q.id,q.version,lot=id(),offer=id())}){Text("Accepter et réserver")};OutlinedButton(enabled=enabled,onClick={send("exchange.reject",q.id,q.version)}){Text("Refuser")}}}
+   s.orders.filter{it.farmId==f.id&&it.state!="cancelled"}.forEach{o->OutlinedButton(enabled=enabled,onClick={send("exchange.dispute",plot=o.id)}){Text("Ouvrir un litige "+o.id)}}
+   s.nativeDisputes.filter{it.farmId==f.id}.forEach{x->Text(x.reason+" · "+x.status);if(x.status=="open")listOf("agreement_declared" to "Accord déclaré","unresolved_closed" to "Clore sans accord").forEach{(v,l)->OutlinedButton(enabled=enabled&&confirm,onClick={send("exchange.resolve",x.id,x.version,type=v)}){Text(l)}}}
+   s.nativeBookings.filter{it.farmId==f.id&&it.status in setOf("reserved","completed_declared")}.forEach{b->OutlinedButton(enabled=enabled,onClick={send("exchange.intervention",plot=b.id)}){Text("Consigner intervention "+b.id)}}
+   s.nativeInterventions.filter{it.farmId==f.id}.forEach{Text(it.date+" · "+it.note+" · "+it.reference)}
+   Button(enabled=enabled&&confirm,onClick={send("exchange.post")}){Text("Ajouter une publication locale")}
+   s.nativePosts.filter{it.farmId==f.id}.forEach{x->Text(if(x.hidden)"Publication masquée" else x.note);if(!x.hidden)OutlinedButton(enabled=enabled,onClick={send("exchange.report",plot=x.id)}){Text("Signaler")}}
+   s.nativeReports.filter{it.farmId==f.id}.forEach{x->Text(x.reason+" · "+x.status);if(x.status=="pending")listOf("hide" to "Masquer localement","dismiss" to "Classer").forEach{(v,l)->OutlinedButton(enabled=enabled&&confirm,onClick={send("exchange.moderate",x.id,x.version,type=v)}){Text(l)}}}
+  }
+ }
+}

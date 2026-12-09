@@ -42,6 +42,7 @@ private fun commerceId()=UUID.randomUUID().toString()
     LazyColumn(state=rememberLazyListState(),contentPadding=PaddingValues(16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
         item{Text("Marché agricole",style=MaterialTheme.typography.headlineMedium);Text("Carnet local fictif. Aucun paiement confirmé ni publication externe.")}
         item{NativeRecallPanel(s,enabled&&!saving,commit)}
+        item{NativeExchangePanel(s,enabled&&!saving){command->if(!saving){saving=true;scope.launch{try{error=commit(command)}finally{saving=false}}}};if(action.isEmpty())error?.let{Text(it,color=MaterialTheme.colorScheme.error)}}
         item{Text("Lots disponibles",style=MaterialTheme.typography.titleLarge)}
         items(s.events.filter{it.type=="harvest"&&(Commerce.availableLot(s,it.farmId,it.id)?:0)>0},key={"lot-"+it.id}){h->
             Card{Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){

@@ -1,0 +1,51 @@
+package cm.naxa.kultiva
+import kotlinx.serialization.Serializable
+@Serializable data class NativeQuoteRevision(val date:String,val reference:String,val quantityG:Long,val price:Long,val expiry:String)
+@Serializable data class NativeQuote(val id:String,val farmId:String,val lotId:String,val title:String,val buyer:String,val quantityG:Long,val price:Long,val expiry:String,val date:String,val reference:String,val status:String="proposed",val version:Int=1,val history:List<NativeQuoteRevision> = emptyList(),val orderId:String?=null,val decisionDate:String?=null,val decisionReference:String?=null)
+@Serializable data class NativeDispute(val id:String,val farmId:String,val orderId:String,val reason:String,val date:String,val reference:String,val status:String="open",val version:Int=1,val resolutionDate:String?=null,val resolutionReference:String?=null)
+@Serializable data class NativeIntervention(val id:String,val farmId:String,val bookingId:String,val equipmentId:String,val note:String,val date:String,val reference:String)
+@Serializable data class NativeLocalPost(val id:String,val farmId:String,val note:String,val date:String,val reference:String,val hidden:Boolean=false)
+@Serializable data class NativeLocalReport(val id:String,val farmId:String,val postId:String,val reason:String,val date:String,val reference:String,val status:String="pending",val version:Int=1,val reviewDate:String?=null,val reviewReference:String?=null)
+object NativeExchange{
+ private fun label(x:String)=x.trim().length in 1..120
+ private val id=Regex("^[A-Za-z0-9_-]{1,100}$")
+ fun apply(s:FarmState,c:FarmCommand):FarmResult{
+  fun no()=FarmResult(null,"INVALID_EXCHANGE")
+  if(s.farms.none{it.id==c.farmId}||!Agriculture.date(c.date)||!label(c.reference))return no()
+  val q=s.nativeQuotes.find{it.id==c.entityId&&it.farmId==c.farmId}
+  val qty=c.quantity?:0L
+  fun terms()=Commerce.total(qty,c.priceXafPerKg)!=null&&Agriculture.date(c.crop)&&c.crop>=c.date
+  fun match(x:NativeQuote?)=x!=null&&x.status=="proposed"&&x.version==c.expectedVersion&&x.version<Int.MAX_VALUE&&c.date>=x.date
+  val next=when(c.kind){
+   "exchange.quote"->{val h=s.events.find{it.id==c.lotId&&it.farmId==c.farmId&&it.type=="harvest"&&it.unit=="g"}?:return no()
+    if(c.expectedVersion!=0||s.nativeQuotes.any{it.id==c.entityId}||c.date<h.date||!terms()||qty>(h.quantity?:0)||!label(c.name)||!label(c.buyerAlias))return no()
+    s.copy(nativeQuotes=s.nativeQuotes+NativeQuote(c.entityId,c.farmId,h.id,c.name.trim(),c.buyerAlias.trim(),qty,c.priceXafPerKg,c.crop,c.date,c.reference.trim()))}
+   "exchange.counter"->{if(q==null||!match(q)||c.date>q.expiry||!terms()||qty>(s.events.find{it.id==q.lotId&&it.farmId==c.farmId}?.quantity?:0))return no()
+    s.copy(nativeQuotes=s.nativeQuotes.map{if(it.id==q.id)it.copy(quantityG=qty,price=c.priceXafPerKg,expiry=c.crop,date=c.date,reference=c.reference.trim(),version=q.version+1,history=q.history+NativeQuoteRevision(q.date,q.reference,q.quantityG,q.price,q.expiry))else it})}
+   "exchange.accept"->{if(q==null||!match(q)||c.date>q.expiry||c.structure!="confirmed"||!id.matches(c.offerId)||!id.matches(c.lotId)||c.offerId==c.lotId)return no()
+    val offered=Commerce.apply(s,c.copy(kind="offer.create",entityId=c.offerId,expectedVersion=0,lotId=q.lotId,name=q.title,quantity=q.quantityG,priceXafPerKg=q.price)).state?:return no()
+    val booked=Commerce.apply(offered.copy(outbox=s.outbox),c.copy(kind="order.reserve",entityId=c.lotId,expectedVersion=1,offerId=c.offerId,buyerAlias=q.buyer,quantity=q.quantityG)).state?:return no()
+    booked.copy(nativeQuotes=s.nativeQuotes.map{if(it.id==q.id)it.copy(status="accepted_local",version=q.version+1,orderId=c.lotId,decisionDate=c.date,decisionReference=c.reference.trim())else it})}
+   "exchange.reject"->{if(q==null||!match(q))return no();s.copy(nativeQuotes=s.nativeQuotes.map{if(it.id==q.id)it.copy(status="rejected_local",version=q.version+1,decisionDate=c.date,decisionReference=c.reference.trim())else it})}
+   "exchange.dispute"->{val o=s.orders.find{it.id==c.plotId&&it.farmId==c.farmId&&it.state!="cancelled"}?:return no()
+    if(c.expectedVersion!=0||!label(c.name)||s.nativeDisputes.any{it.id==c.entityId||it.farmId==c.farmId&&it.orderId==o.id&&it.status=="open"})return no()
+    s.copy(nativeDisputes=s.nativeDisputes+NativeDispute(c.entityId,c.farmId,o.id,c.name.trim(),c.date,c.reference.trim()))}
+   "exchange.resolve"->{val x=s.nativeDisputes.find{it.id==c.entityId&&it.farmId==c.farmId}?:return no()
+    if(x.status!="open"||x.version!=c.expectedVersion||x.version==Int.MAX_VALUE||c.date<x.date||c.structure!="confirmed"||c.type !in setOf("agreement_declared","unresolved_closed"))return no()
+    s.copy(nativeDisputes=s.nativeDisputes.map{if(it.id==x.id)it.copy(status=c.type,version=x.version+1,resolutionDate=c.date,resolutionReference=c.reference.trim())else it})}
+   "exchange.intervention"->{val b=s.nativeBookings.find{it.id==c.plotId&&it.farmId==c.farmId&&it.status in setOf("reserved","completed_declared")}?:return no()
+    if(c.expectedVersion!=0||c.date<b.start||c.date>b.end||!label(c.name)||s.nativeInterventions.any{it.id==c.entityId||it.farmId==c.farmId&&it.bookingId==b.id&&it.reference.equals(c.reference.trim(),ignoreCase=true)})return no()
+    s.copy(nativeInterventions=s.nativeInterventions+NativeIntervention(c.entityId,c.farmId,b.id,b.equipmentId,c.name.trim(),c.date,c.reference.trim()))}
+   "exchange.post"->{if(c.expectedVersion!=0||!label(c.name)||c.structure!="confirmed"||s.nativePosts.any{it.id==c.entityId})return no()
+    s.copy(nativePosts=s.nativePosts+NativeLocalPost(c.entityId,c.farmId,c.name.trim(),c.date,c.reference.trim()))}
+   "exchange.report"->{val p=s.nativePosts.find{it.id==c.plotId&&it.farmId==c.farmId&&!it.hidden}?:return no()
+    if(c.expectedVersion!=0||c.date<p.date||!label(c.name)||s.nativeReports.any{it.id==c.entityId})return no()
+    s.copy(nativeReports=s.nativeReports+NativeLocalReport(c.entityId,c.farmId,p.id,c.name.trim(),c.date,c.reference.trim()))}
+   "exchange.moderate"->{val r=s.nativeReports.find{it.id==c.entityId&&it.farmId==c.farmId&&it.status=="pending"}?:return no()
+    if(r.version!=c.expectedVersion||r.version==Int.MAX_VALUE||c.date<r.date||c.structure!="confirmed"||c.type !in setOf("hide","dismiss")||s.nativePosts.none{it.id==r.postId&&it.farmId==c.farmId})return no()
+    s.copy(nativeReports=s.nativeReports.map{if(it.id==r.id)it.copy(status=c.type,version=r.version+1,reviewDate=c.date,reviewReference=c.reference.trim())else it},nativePosts=if(c.type=="hide")s.nativePosts.map{if(it.id==r.postId&&it.farmId==c.farmId)it.copy(hidden=true)else it}else s.nativePosts)}
+   else->return no()
+  }
+  return FarmResult(next.copy(outbox=s.outbox+c))
+ }
+}
