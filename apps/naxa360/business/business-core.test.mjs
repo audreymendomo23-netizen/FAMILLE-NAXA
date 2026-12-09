@@ -547,7 +547,15 @@ await check('organization cohort candidate generated from live roster and indepe
  await assert.rejects(()=>run('organization-cohort-decide',r,{...approver,eligibleLearners:[roster[1]]}),/CONFIGURATION_REQUIRED/);
  await run('organization-cohort-decide',r,approver);
  assert.equal(businessView(s,approver).organizationCohortProposals[0].status,'approved');
+ assert.equal(businessView(s,approver).organizationCohortProposals[0].exportEligible,true);
+ const stale=businessView(s,{...approver,eligibleLearners:[roster[1]]}).organizationCohortProposals[0];assert.equal(stale.exportEligible,false);assert.equal(stale.classification,'COHORT_APPROVAL_STALE_NOT_PROVISIONABLE');
+ await assert.rejects(()=>run('organization-cohort-propose',{...d,id:'cohort-duplicate'},author),/ALREADY_EXISTS/);
  assert.equal(businessView(s,{...author,capabilities:['commercial']}).organizationCohortProposals.length,0);
  assert.equal(s.organizationCohortProposals[0].classification,'COHORT_CANDIDATE_NOT_PROVISIONED');
+ await run('policy-save',{id:'org-projection',kind:'organization-projection',version:2,value:{assignmentsId:'org-assignment',assignmentsVersion:1,rootId:'root',productId:'P',profile:'supervisor'}},ctx);
+ await run('policy-publish',{id:'org-projection',version:2},other);
+ assert.equal(businessView(s,approver).organizationCohortProposals[0].exportEligible,false);
+ await run('organization-cohort-propose',{...d,id:'cohort-renewed',version:2},author);
+ assert.equal(businessView(s,author).organizationCohortProposals.find(x=>x.id==='cohort-renewed').status,'pending');
 });
 console.log('NAXA360_BUSINESS_CORE_PASS '+n);
