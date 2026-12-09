@@ -202,6 +202,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
    for(const [kind,label] of [['portfolio-delegation','Délégation temporaire CRM'],['appointment-catalogue','Agenda terrain'],['document-retention','Gouvernance documentaire']])form(label,[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind,version:numeric(v.version),value:JSON.parse(v.configuration)}));
    for(const [kind,label] of [['staff-review','Rapports et évaluations commerciales'],['discount-policy','Politique de remise']])form(label,[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind,version:numeric(v.version),value:JSON.parse(v.configuration)}));
    for(const [kind,label] of [['organization-assignments','Affectations temporelles'],['contract-recurrence','Échéancier contractuel']])form(label,[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind,version:numeric(v.version),value:JSON.parse(v.configuration)}));
+   form('Raccord organisation et projection',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'organization-projection',version:numeric(v.version),value:JSON.parse(v.configuration)}));
    form('Catalogue de sites et relations',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'relationship-catalogue',version:numeric(v.version),value:JSON.parse(v.configuration)}));
    for(const [kind,label] of [['field-source-report','Rapport Smart Collect'],['score-source-preview','Score de performance source']])form(label,[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind,version:numeric(v.version),value:JSON.parse(v.configuration)}));
    form('Liaison preuve et évaluation',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'staff-evidence-binding',version:numeric(v.version),value:JSON.parse(v.configuration)}));
@@ -247,6 +248,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
    if(steps.length)form(label,[['step','Étape','select',steps],['evidence','Preuve ou commentaire']],action,v=>{const [id,stepId]=v.step.split('|');return {id,stepId,evidence:v.evidence}});
   }
  }else if(active==='cockpit'){
+  for(const p of state.availablePolicies.filter(x=>x.kind==='organization-projection'))form('Vérifier organisation et objectifs — '+p.id,[['asOf','Date UTC','datetime-local']],'organization-projection-read',v=>({policyId:p.id,version:p.version,asOf:at(v.asOf)}));
   for(const p of state.availablePolicies.filter(x=>x.kind==='field-source-report'))form('Activités Smart Collect — '+p.id,[['periodStart','Début UTC','datetime-local'],['periodEnd','Fin UTC','datetime-local']],'field-source-read',v=>({policyId:p.id,version:p.version,periodStart:at(v.periodStart),periodEnd:at(v.periodEnd)}));
   for(const p of state.availablePolicies.filter(x=>x.kind==='score-source-preview'))form('Score sur indicateurs — '+p.id,[['asOf','Date UTC','datetime-local']],'score-source-read',v=>({policyId:p.id,version:p.version,asOf:at(v.asOf)}));
   list('Rapports et évaluations',state.staffReviews??[],x=>x.mode+' · '+x.subjectId+' · '+x.periodStart+' · '+x.status+(x.scoreBps===null?'':' · '+x.scoreBps+' / 10000'));
@@ -330,6 +332,12 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
  if(command.action==='dashboard-layout-read'){
   for(const section of r.sections??[]){body.append(el('h3',section.label));for(const m of section.rows)body.append(el('p',m.label+' · '+describeMetric(m)))}
   status.textContent='Tableau configuré selon vos droits.';return;
+ }
+ if(command.action==='organization-projection-read'){
+  body.append(el('h3','Concordance organisation et projection'));
+  if(r.status==='OK')body.append(el('p',r.units+' unités · '+r.commercials+' commerciaux · Réalisé '+r.actual+' / Objectif '+r.target+' · '+r.coverageId));
+  else body.append(el('p','Concordance non démontrée : '+(r.reason??r.status)));
+  status.textContent='Contrôle sans modification des droits.';return;
  }
  if(command.action==='organization-active-read'){
   body.append(el('h3','Affectations configurées'));for(const x of r.assignments??[])body.append(el('p',x.actorId+' · '+x.profile+' · '+x.unitId+' · '+x.start));

@@ -489,4 +489,16 @@ await check('KYC source-required fails closed and bounds validity by trusted evi
  await run('kyc-review',r,reviewer,{kycEvidence:verify});const row=businessView(s,reviewer).kycCases.find(x=>x.id===d.id);
  assert.equal(row.verificationClassification,'TRUSTED_SOURCE_ATTESTATION_OBSERVED');assert.equal(row.validUntil,'2026-12-08T00:00:00.000Z');assert.equal(row.sourceAttestations[0].attestationId,'synthetic-attestation');assert.equal(businessView(s,{...reviewer,now:row.validUntil}).kycCases.find(x=>x.id===d.id).effectiveStatus,'expired');
 });
+
+await check('organization projection checks temporal assignments against authorized source cohort',async()=>{
+ await publish('org-projection','organization-projection',{assignmentsId:'org-assignment',assignmentsVersion:1,rootId:'root',productId:'P',profile:'supervisor'});
+ const roster=[{actorId:'a',profile:'commercial'},{actorId:'b',profile:'supervisor'}],supervisor={...other,accessMode:'scoped',capabilities:['supervisor'],eligibleLearners:roster};
+ const row=(kind,id,parentId)=>({kind,id,parentId,actual:'2',target:'10',coverageId:'cover',calculation:{policy:{tenantId:'A',scope:{productId:'P',[kind==='unit'?'unitId':'assignmentId']:id}}}});
+ const source={status:'OK',rootId:'root',asOf:now,knownAt:now,periodStart:'2026-12-01T00:00:00.000Z',periodEnd:now,consistency:'REPEATABLE_READ',metric:'net_count',currency:'XAF',cohortVersion:1,rows:[row('unit','root',null),row('unit','unit','root'),row('personal','a','unit')]};
+ const d={policyId:'org-projection',version:1,asOf:now},ports={cascade:async()=>source};
+ const r=await run('organization-projection-read',d,supervisor,ports);assert.equal(r.status,'OK');assert.equal(r.commercials,1);
+ assert.equal((await run('organization-projection-read',d,supervisor,{cascade:async()=>({...source,rows:source.rows.slice(0,2)})})).status,'ALLOCATION_MISMATCH');
+ assert.equal((await run('organization-projection-read',d,supervisor,{cascade:async()=>({status:'FORBIDDEN'})})).status,'FORBIDDEN');
+ await assert.rejects(()=>run('organization-projection-read',d,{...supervisor,now:'2026-12-07T00:00:00.000Z'},ports),/FORBIDDEN/);
+});
 console.log('NAXA360_BUSINESS_CORE_PASS '+n);

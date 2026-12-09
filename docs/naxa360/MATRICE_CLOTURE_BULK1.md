@@ -16,7 +16,7 @@ P = acquis partiels en référence, pas de conformité intégrale. O = lacune ma
 | CONFIG-07 | P | 1,2 | domain,workflow-reference | Calendriers SLA, rythme et relances | Fuseaux, congés, mois calendaires, fréquence et règles stop complètes |
 | CONFIG-08 | P | 1 | collect-browser | Import XLSX Form Studio et politiques | Profils secteur, import/export configuration transversal et réversibilité |
 | CONFIG-09 | P | 1,4 | domain,api-postgres-reference | Tests de calcul, rôles et version | Matrice complète deux tenants, calendrier, rollback et non-duplication |
-| ORG-01 | P | 1 | domain,provenance-reference | Plan arbre, délégations CRM ; candidat affectations temporelles et lien examen | Qualification candidat, intégration organigramme aux sources et IAM, matriciel, 2/10 niveaux |
+| ORG-01 | P | 1 | domain,provenance-reference | Plan arbre, délégations CRM ; candidat affectations temporelles et lien examen | Affectations qualifiées (48326197683), candidat concordance cascade ; génération source/IAM, matriciel, 2/10 niveaux |
 | ORG-02 | P | 1,2 | domain,crm-reference | Cockpit personnel, agenda et portefeuille | Itinéraires, rapports terrain et auto-évaluation |
 | ORG-03 | P | 1 | domain,provenance-reference | Cockpit superviseur, coaching et alertes | Validation rapports terrain, absences, distribution et comparaison complète |
 | ORG-04 | P | 1,2 | provenance-reference | Cascade et cockpit responsable | Arbitrage capacité, rentabilité et supervision réelle |
@@ -173,3 +173,7 @@ Projection support générique : suppression des champs internes privacyProposal
 
 ### 09/12/2026 — BULK 1 passe K : KYC source obligatoire
 R : KYC scoped, rôles soumission/examen et politique publiée, référence de pièce. C : mode configurable source-required, port serveur kycEvidence, approbation interdite si source absente/non vérifiée/hors tenant/workspace/fiche/produit/dossier/type/référence ou expirée ; attestation minimale persistée, durée d'approbation plafonnée par validité de toutes les preuves, classification explicite des anciennes approbations déclaratives. Une recette domaine avec port synthétique de référence. UI/API/port réutilisable. Limites : aucun fournisseur d'attestation KYC ni pièce réelle identifié/provisionné, mode source-required demeure bloquant sans intégration ; aucun contrôle biométrique ni activation automatique. Ne pas assimiler la qualification du port à la vérification de documents réels. BULK 1 reste non clôturé. Aucun autre produit ni déploiement.
+
+
+### 09/12/2026 — BULK 1 passe L : concordance organisation/projection
+R : plan et affectations temporelles, rôle courant serveur, cascade autorisée repeatable read. C : politique publiée reliant affectations, unité racine, produit et profil ; contrôle d'affectation du demandeur à date et maintenant, lecture cascade native sans élargir les droits, concordance exhaustive des unités/commerciaux/parents et périmètre des politiques de calcul, rejet des périodes instables, incohérences explicites, restitution agrégée uniquement si concordance. UI/API et une recette domaine. Limites : contrôle de concordance, pas d'écriture/activation IAM ni génération des cohortes, pas de gestion matricielle ou mutation intra-période ; source hébergée non qualifiée. BULK 1 toujours partiel. Aucun autre produit, ni fusion, ni production.

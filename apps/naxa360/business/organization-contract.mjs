@@ -6,13 +6,14 @@ const iso=x=>typeof x==='string'&&Number.isFinite(Date.parse(x))&&new Date(x).to
 const exact=(x,k)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===k.length&&k.every(y=>Object.hasOwn(x,y));
 const need=(x,e='INVALID_INPUT')=>{if(!x)throw Error(e)};
 const profiles=['commercial','supervisor','manager','director'];
-export const governanceKinds=['organization-assignments','contract-recurrence'];
+export const governanceKinds=['organization-assignments','contract-recurrence','organization-projection'];
 export function validateGovernance(kind,v){
  if(kind==='organization-assignments'){
   need(exact(v,['planId','planVersion','assignments'])&&id(v.planId)&&ver(v.planVersion)&&Array.isArray(v.assignments)&&v.assignments.length>0&&v.assignments.length<=200);
   const seen=new Set();for(const x of v.assignments){need(exact(x,['id','actorId','profile','unitId','start','end'])&&id(x.id)&&!seen.has(x.id)&&id(x.actorId)&&profiles.includes(x.profile)&&id(x.unitId)&&iso(x.start)&&(x.end===null||iso(x.end)&&x.start<x.end));seen.add(x.id)}
   for(let i=0;i<v.assignments.length;i++)for(let j=i+1;j<v.assignments.length;j++){const a=v.assignments[i],b=v.assignments[j];need(!(a.actorId===b.actorId&&(a.end===null||b.start<a.end)&&(b.end===null||a.start<b.end)))}
- }else if(kind==='contract-recurrence')need(exact(v,['intervalMonths','maxOccurrences'])&&ver(v.intervalMonths)&&v.intervalMonths<=12&&ver(v.maxOccurrences)&&v.maxOccurrences<=120);
+ }else if(kind==='organization-projection')need(exact(v,['assignmentsId','assignmentsVersion','rootId','productId','profile'])&&id(v.assignmentsId)&&ver(v.assignmentsVersion)&&id(v.rootId)&&id(v.productId)&&['supervisor','manager','director'].includes(v.profile));
+ else if(kind==='contract-recurrence')need(exact(v,['intervalMonths','maxOccurrences'])&&ver(v.intervalMonths)&&v.intervalMonths<=12&&ver(v.maxOccurrences)&&v.maxOccurrences<=120);
  else throw Error('INVALID_CONFIGURATION');
 }
 export function organizationAt(s,ctx,p,asOf){
@@ -49,3 +50,32 @@ export function recurringContract(s,ctx,d,p){
  rows.push(row);return {status:'CREATED',id:row.id,count:row.occurrences.length,classification:row.classification};
 }
 export function contractScheduleView(s,allowed){return (s.contractSchedules??[]).filter(x=>allowed(x.partyId,'documents')&&!(s.partyLinks??[]).some(l=>l.sourceId===x.partyId&&l.status==='active'))}
+
+// Validate that the configured temporal organization and the authorized canonical cascade agree.
+// Does not grant access, rebuild source facts or silently reconcile mismatched cohorts.
+export async function organizationProjection(s,ctx,d,p,read){
+ need(exact(d,['policyId','version','asOf'])&&iso(d.asOf)&&d.asOf<=ctx.now&&ctx.accessMode==='scoped'&&ctx.capabilities.includes(p.value.profile),'FORBIDDEN');
+ const v=p.value,a=s.policies.find(x=>x.id===v.assignmentsId&&x.version===v.assignmentsVersion&&x.kind==='organization-assignments'&&x.status==='published');
+ need(a&&!s.policies.some(x=>x.id===a.id&&x.kind===a.kind&&x.status==='published'&&x.version>a.version),'CONFIGURATION_REQUIRED');
+ const at=organizationAt(s,ctx,a,d.asOf),current=organizationAt(s,ctx,a,ctx.now);
+ const matches=x=>x.actorId===ctx.actorId&&x.profile===v.profile&&x.unitId===v.rootId;
+ need(at.assignments.some(matches)&&current.assignments.some(matches),'FORBIDDEN');
+ if(typeof read!=='function')return {status:'DATA_UNAVAILABLE'};
+ const r=await read(ctx,{rootId:v.rootId,productId:v.productId,asOf:d.asOf});
+ if(r?.status!=='OK')return {status:['FORBIDDEN','FORBIDDEN_OR_UNCONFIGURED'].includes(r?.status)?'FORBIDDEN':['ALLOCATION_MISMATCH','CONFIGURATION_REQUIRED'].includes(r?.status)?r.status:'DATA_UNAVAILABLE'};
+ if(r.rootId!==v.rootId||r.asOf!==d.asOf||r.consistency!=='REPEATABLE_READ'||!iso(r.periodStart)||!iso(r.periodEnd)||!iso(r.knownAt)||r.periodStart>=r.periodEnd||r.periodEnd>r.asOf||r.knownAt<r.asOf||r.knownAt>ctx.now||!Array.isArray(r.rows))return {status:'DATA_UNAVAILABLE'};
+ const desc=x=>{let n=at.nodes.get(x);while(n){if(n.id===v.rootId)return true;n=at.nodes.get(n.parentId)}return false};
+ const expected=new Map([...at.nodes.values()].filter(n=>desc(n.id)).map(n=>['unit:'+n.id,n.id===v.rootId?null:n.parentId]));
+ const members=a.value.assignments.filter(x=>x.profile==='commercial'&&desc(x.unitId)&&x.start<r.periodEnd&&(x.end===null||r.periodStart<x.end));
+ // No current or historical grant is inferred from the plan. Refuse periods with mutations.
+ if(!members.length||members.some(x=>x.start>r.periodStart||x.end!==null&&x.end<=d.asOf||!at.assignments.some(y=>y.id===x.id)))return {status:'CONFIGURATION_REQUIRED',reason:'ORGANIZATION_PERIOD_NOT_STABLE'};
+ for(const x of members)expected.set('personal:'+x.actorId,x.unitId);
+ const seen=new Set();for(const x of r.rows){
+  const key=x.kind+':'+x.id,policy=x.calculation?.policy;
+  if(seen.has(key)||!expected.has(key)||expected.get(key)!==x.parentId||policy?.tenantId!==ctx.tenantId||policy.scope?.productId!==v.productId||policy.scope?.[x.kind==='unit'?'unitId':'assignmentId']!==x.id)return {status:'ALLOCATION_MISMATCH',reason:'CONFIGURED_ORGANIZATION_DIFFERS_FROM_SOURCE'};
+  seen.add(key);
+ }
+ if(seen.size!==expected.size)return {status:'ALLOCATION_MISMATCH',reason:'CONFIGURED_ORGANIZATION_DIFFERS_FROM_SOURCE'};
+ const root=r.rows.find(x=>x.kind==='unit'&&x.id===v.rootId);need(root&&typeof root.actual==='string'&&typeof root.target==='string','DATA_UNAVAILABLE');
+ return {status:'OK',classification:'AUTHORIZED_COHORT_MATCH_NO_IAM_GRANT',rootId:v.rootId,productId:v.productId,asOf:d.asOf,knownAt:r.knownAt,cohortVersion:r.cohortVersion??null,assignmentVersion:a.version,units:[...expected.keys()].filter(x=>x.startsWith('unit:')).length,commercials:members.length,actual:root.actual,target:root.target,currency:r.currency,metric:r.metric,coverageId:root.coverageId};
+}
