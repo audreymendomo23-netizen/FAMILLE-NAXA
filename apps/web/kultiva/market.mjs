@@ -5,18 +5,22 @@ const text=v=>typeof v==='string'&&v.trim().length>0&&v.trim().length<=120;
 const positive=v=>Number.isSafeInteger(v)&&v>0;
 const no=reason=>({ok:false,reason});
 const stable=v=>Array.isArray(v)?v.map(stable):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,stable(v[k])])):v;
+export const lotHeld=(s,farmId,lotId)=>(s.launchDossiers??[]).some(x=>x.farmId===farmId&&x.domain==='recall'&&x.fields.f0===lotId&&x.status==='reviewed_local');
+export const deliveredQuantity=o=>o.deliveredG??(o.state==='delivered'?o.quantityG:0);
+export const deliveredAmount=o=>o.deliveredXaf??(o.state==='delivered'?o.totalXaf:0);
 export const marketState=s=>({offers:s.offers??[],orders:s.orders??[]});
 export function lotAvailability(s,farmId,lotId){
  const harvest=s.events.find(x=>x.id===lotId&&x.farmId===farmId&&x.type==='harvest'&&x.unit==='g');
  if(!harvest)return null;
  const {offers}=marketState(s);
- const allocated=offers.filter(x=>x.farmId===farmId&&x.lotId===lotId&&x.state==='open').reduce((n,x)=>n+BigInt(x.quantityG),0n);
+ const allocated=offers.filter(x=>x.farmId===farmId&&x.lotId===lotId).reduce((n,x)=>n+(x.state==='open'?BigInt(x.quantityG):x.state==='closed'?(s.orders??[]).filter(o=>o.farmId===farmId&&o.offerId===x.id).reduce((a,o)=>a+BigInt(deliveredQuantity(o)),0n):0n),0n);
  const transformed=(s.batches??[]).filter(x=>x.farmId===farmId&&x.lotId===lotId).reduce((n,x)=>n+BigInt(x.inputG),0n);
  const free=BigInt(harvest.quantity)-allocated-transformed;
  if(free<0n)return null;
- return {lotId,farmId,harvestG:harvest.quantity,availableG:Number(free),cycleId:harvest.cycleId};
+ return {lotId,farmId,harvestG:harvest.quantity,availableG:lotHeld(s,farmId,lotId)?0:Number(free),held:lotHeld(s,farmId,lotId),cycleId:harvest.cycleId};
 }
 export function offerAvailability(s,offer){
+ if(offer.state!=='open'||lotHeld(s,offer.farmId,offer.lotId))return 0;
  const {orders}=marketState(s);
  const used=orders.filter(x=>x.offerId===offer.id&&x.farmId===offer.farmId&&x.state!=='cancelled').reduce((n,x)=>n+BigInt(x.quantityG),0n);
  const free=BigInt(offer.quantityG)-used;
@@ -46,6 +50,9 @@ export function applyMarket(s,c){
   if(offer.version!==c.expectedVersion)return no('VERSION_CONFLICT');
   if(orders.some(x=>x.offerId===offer.id&&x.state!=='cancelled'))return no('ORDER_EXISTS');
   offers=offers.map(x=>x.id===offer.id?{...x,state:'cancelled',version:x.version+1}:x);break;
+ case 'offer.close':
+  if(!offer||offer.id!==c.entityId||offer.state!=='open'||offer.version!==c.expectedVersion||orders.some(x=>x.offerId===offer.id&&['reserved','partial'].includes(x.state))||!text(p.reference))return no('OFFER_NOT_READY');
+  offers=offers.map(x=>x.id===offer.id?{...x,state:'closed',version:x.version+1,closeReference:p.reference.trim()}:x);break;
  case 'order.reserve':{
   if(!offer||offer.state!=='open'||orders.some(x=>x.id===c.entityId)||!text(p.buyerAlias)||!positive(p.quantityG))return no('INVALID_ORDER');
   if(offer.version!==c.expectedVersion)return no('VERSION_CONFLICT');
@@ -53,10 +60,17 @@ export function applyMarket(s,c){
   if(remaining===null||p.quantityG>remaining||total===null)return no('INSUFFICIENT_OR_INVALID_QUANTITY');
   orders=[...orders,{id:c.entityId,farmId:c.farmId,offerId:offer.id,lotId:offer.lotId,buyerAlias:p.buyerAlias.trim(),quantityG:p.quantityG,totalXaf:total,state:'reserved',paymentState:'unverified',version:1}];
   offers=offers.map(x=>x.id===offer.id?{...x,version:x.version+1}:x);break;}
+ case 'order.partial':{
+  if(!order||!['reserved','partial'].includes(order.state)||order.version!==c.expectedVersion||lotHeld(s,c.farmId,order.lotId)||!positive(p.quantityG)||!text(p.reference))return no('INVALID_PARTIAL_DELIVERY');
+  const offer=offers.find(x=>x.id===order.offerId&&x.farmId===c.farmId),prior=deliveredQuantity(order),remaining=order.quantityG-prior;
+  const amount=offer?priceTotal(p.quantityG,offer.priceXafPerKg):null;
+  if(p.quantityG>remaining||amount===null||!Number.isSafeInteger(deliveredAmount(order)+amount)||(order.deliveryParts??[]).some(x=>x.reference===p.reference.trim()))return no('INVALID_PARTIAL_QUANTITY');
+  const deliveredG=prior+p.quantityG,deliveredXaf=deliveredAmount(order)+amount;
+  orders=orders.map(x=>x.id===order.id?{...x,state:deliveredG===order.quantityG?'delivered':'partial',deliveredG,deliveredXaf,deliveryReference:p.reference.trim(),deliveryParts:[...(x.deliveryParts??[]),{quantityG:p.quantityG,amountXaf:amount,reference:p.reference.trim()}],version:x.version+1}:x);break;}
  case 'order.cancel':case 'order.deliver':{
   if(!order||order.state!=='reserved')return no('INVALID_ORDER');
   if(order.version!==c.expectedVersion)return no('VERSION_CONFLICT');
-  if(c.kind==='order.deliver'&&!text(p.reference))return no('DELIVERY_REFERENCE_REQUIRED');
+  if(c.kind==='order.deliver'&&(lotHeld(s,c.farmId,order.lotId)||!text(p.reference)))return no('DELIVERY_REFERENCE_REQUIRED');
   const next=c.kind==='order.cancel'?'cancelled':'delivered';
   orders=orders.map(x=>x.id===order.id?{...x,state:next,version:x.version+1,...(next==='delivered'?{deliveryReference:p.reference.trim()}:{} )}:x);
   if(next==='cancelled')offers=offers.map(x=>x.id===order.offerId?{...x,version:x.version+1}:x);
@@ -71,5 +85,5 @@ export function lotTrace(s,farmId,lotId){
  const cycle=s.cycles.find(x=>x.id===lot.cycleId&&x.farmId===farmId);
  const plot=cycle?s.plots.find(x=>x.id===cycle.plotId&&x.farmId===farmId):null;
  const {offers,orders}=marketState(s);
- return {lotId,harvestDate:harvest.date,crop:cycle?.crop??null,plot:plot?.name??null,harvestG:lot.harvestG,availableG:lot.availableG,offers:offers.filter(x=>x.farmId===farmId&&x.lotId===lotId).map(x=>({id:x.id,state:x.state})),deliveries:orders.filter(x=>x.farmId===farmId&&x.lotId===lotId&&x.state==='delivered').map(x=>({id:x.id,quantityG:x.quantityG,reference:x.deliveryReference})),verification:'local_declaration'};
+ return {lotId,harvestDate:harvest.date,crop:cycle?.crop??null,plot:plot?.name??null,harvestG:lot.harvestG,availableG:lot.availableG,offers:offers.filter(x=>x.farmId===farmId&&x.lotId===lotId).map(x=>({id:x.id,state:x.state})),deliveries:orders.filter(x=>x.farmId===farmId&&x.lotId===lotId&&x.state==='delivered').map(x=>({id:x.id,quantityG:x.quantityG,reference:x.deliveryReference})),held:lot.held,verification:'local_declaration'};
 }

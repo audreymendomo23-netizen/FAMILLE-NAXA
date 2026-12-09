@@ -1,4 +1,4 @@
-import {marketState,lotAvailability,offerAvailability,lotTrace} from './market.mjs';
+import {marketState,lotAvailability,offerAvailability,lotTrace,deliveredQuantity} from './market.mjs';
 const el=(tag,value)=>{const n=document.createElement(tag);if(value!==undefined)n.textContent=value;return n};
 export function mountMarket(host,state,commit,enabled){
  host.append(el('h1','Marché agricole'),el('p','Carnet commercial local — aucune publication, aucun acheteur connecté, aucun paiement confirmé.'));
@@ -12,16 +12,20 @@ export function mountMarket(host,state,commit,enabled){
  const lots=state.events.filter(x=>x.type==='harvest').map(x=>lotAvailability(state,x.farmId,x.id)).filter(x=>x&&x.availableG>0);
  if(lots.length)form('Préparer une offre',[['lotId','Lot de récolte',lots.map(x=>[x.lotId,(state.farms.find(f=>f.id===x.farmId)?.name??'')+' · '+x.availableG+' g disponibles'])],['title','Produit'],['quantityG','Quantité (g)','number'],['priceXafPerKg','Prix FCFA/kg','number']],v=>{const l=lots.find(x=>x.lotId===v.lotId);return send('offer.create',l.farmId,crypto.randomUUID(),{...v,quantityG:Number(v.quantityG),priceXafPerKg:Number(v.priceXafPerKg)})});
  else host.append(el('p','Enregistrez une récolte disponible dans Exploitation pour préparer une offre.'));
- for(const o of offers){const card=el('section');card.className='panel';card.append(el('h2',o.title),el('p',o.state+' · '+offerAvailability(state,o)+' g libres · '+o.priceXafPerKg+' FCFA/kg'));const trace=lotTrace(state,o.farmId,o.lotId);if(trace)card.append(el('p','Origine déclarée : '+(trace.crop??'Culture inconnue')+' · '+trace.harvestDate));host.append(card);}
+ for(const o of offers){const card=el('section');card.className='panel';card.append(el('h2',o.title),el('p',o.state+' · '+offerAvailability(state,o)+' g libres · '+o.priceXafPerKg+' FCFA/kg'));const trace=lotTrace(state,o.farmId,o.lotId);if(trace)card.append(el('p','Origine déclarée : '+(trace.crop??'Culture inconnue')+' · '+trace.harvestDate+(trace.held?' · LOT BLOQUÉ':'')));host.append(card);}
  const open=offers.filter(o=>o.state==='open'&&offerAvailability(state,o)>0);
  if(open.length)form('Réserver une commande locale',[['offerId','Offre',open.map(o=>[o.id,o.title+' · '+offerAvailability(state,o)+' g'])],['buyerAlias','Alias fictif de l’acheteur'],['quantityG','Quantité (g)','number']],v=>{const o=open.find(x=>x.id===v.offerId);return send('order.reserve',o.farmId,crypto.randomUUID(),{...v,quantityG:Number(v.quantityG)},o.version)});
- for(const o of orders){const card=el('section');card.className='panel';card.append(el('h2','Commande locale'),el('p',o.state+' · '+o.quantityG+' g · '+o.totalXaf+' FCFA'),el('p','Paiement non vérifié'));if(o.deliveryReference)card.append(el('p','Référence déclarée : '+o.deliveryReference));host.append(card);}
+ for(const o of orders){const card=el('section');card.className='panel';card.append(el('h2','Commande locale'),el('p',o.state+' · '+o.quantityG+' g · '+o.totalXaf+' FCFA'),el('p','Paiement non vérifié'));if(o.state==='partial')card.append(el('p','Livré : '+deliveredQuantity(o)+' g / '+o.quantityG+' g'));if(o.deliveryReference)card.append(el('p','Référence déclarée : '+o.deliveryReference));host.append(card);}
  const reserved=orders.filter(o=>o.state==='reserved');
  if(reserved.length){
   const opts=reserved.map(o=>[o.id,o.buyerAlias+' · '+o.quantityG+' g']);
   form('Déclarer une livraison',[['orderId','Commande',opts],['reference','Référence fictive de livraison']],v=>{const o=reserved.find(x=>x.id===v.orderId);return send('order.deliver',o.farmId,o.id,{reference:v.reference},o.version)});
   form('Annuler une réservation',[['orderId','Commande',opts]],v=>{const o=reserved.find(x=>x.id===v.orderId);return send('order.cancel',o.farmId,o.id,{},o.version)});
  }
+ const partial=orders.filter(o=>['reserved','partial'].includes(o.state));
+ if(partial.length)form('Déclarer une livraison partielle',[['orderId','Commande',partial.map(o=>[o.id,o.buyerAlias+' · '+(o.quantityG-deliveredQuantity(o))+' g restants'])],['quantityG','Quantité livrée (g)','number'],['reference','Référence de livraison partielle']],v=>{const o=partial.find(x=>x.id===v.orderId);return send('order.partial',o.farmId,o.id,{quantityG:Number(v.quantityG),reference:v.reference},o.version)});
+ const closable=offers.filter(o=>o.state==='open'&&!orders.some(x=>x.offerId===o.id&&['reserved','partial'].includes(x.state)));
+ if(closable.length)form('Clôturer une offre',[['offerId','Offre',closable.map(o=>[o.id,o.title])],['reference','Référence de clôture']],v=>{const o=closable.find(x=>x.id===v.offerId);return send('offer.close',o.farmId,o.id,{reference:v.reference},o.version)});
  const cancellable=offers.filter(o=>o.state==='open'&&!orders.some(x=>x.offerId===o.id&&x.state!=='cancelled'));
  if(cancellable.length)form('Annuler une offre',[['offerId','Offre',cancellable.map(o=>[o.id,o.title])]],v=>{const o=cancellable.find(x=>x.id===v.offerId);return send('offer.cancel',o.farmId,o.id,{},o.version)});
 }

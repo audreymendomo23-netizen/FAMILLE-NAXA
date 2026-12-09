@@ -1,3 +1,4 @@
+import {deliveredAmount} from './market.mjs';
 // BOOTIK-derived movement guards + DUO work-order transition patterns.
 // Local journal only: no supplier payment, stock valuation or remote authority.
 const id=x=>typeof x==='string'&&/^[a-zA-Z0-9_-]{1,100}$/.test(x);
@@ -49,6 +50,6 @@ export function cycleEconomics(s,farmId,cycleId){
  const harvest=events.filter(x=>x.type==='harvest');
  const lots=new Set(harvest.map(x=>x.id));
  const quantity=sum(harvest.map(x=>x.quantity)),expenses=sum(events.filter(x=>x.type==='expense').map(x=>x.quantity));
- const delivered=sum((s.orders??[]).filter(x=>x.farmId===farmId&&lots.has(x.lotId)&&x.state==='delivered').map(x=>x.totalXaf));
+ const delivered=sum((s.orders??[]).filter(x=>x.farmId===farmId&&lots.has(x.lotId) ).map(deliveredAmount));
  return {cycleId,harvestG:quantity.toString(),declaredExpensesXaf:expenses.toString(),declaredDeliveredXaf:delivered.toString(),indicativeDifferenceXaf:(delivered-expenses).toString(),verifiedProfitXaf:null,breakEvenXafPerKg:quantity>0n?((expenses*1000n+quantity-1n)/quantity).toString():null,limitations:['Dépenses déclarées seulement','Livraisons non encaissées par preuve','Pas de valorisation des stocks ni amortissement']};
 }

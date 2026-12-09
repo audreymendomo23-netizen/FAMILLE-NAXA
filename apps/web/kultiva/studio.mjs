@@ -81,6 +81,11 @@ export function applyStudio(s,c){
  const cycle=s.cycles.find(x=>x.id===p.cycleId&&x.farmId===c.farmId);
  if(!fresh('cases')||!cycle||!label(p.subject)||!day(p.date)||p.date<cycle.start||!label(p.symptoms)||!['self','expert'].includes(p.mode))return fail('INVALID_CASE');
  add('cases',{cycleId:cycle.id,subject:p.subject.trim(),symptoms:p.symptoms.trim(),date:p.date,mode:p.mode,status:'open',diagnosis:null});break;}
+ case 'case.mode':{
+ const x=get('cases');if(!match(x)||x.status!=='open'||!['self','expert'].includes(p.mode)||x.mode===p.mode||p.consent!==true||!label(p.reference))return fail('INVALID_CARE_MODE');
+ patch('cases',x,{mode:p.mode,modeReference:p.reference.trim()});
+ if(p.mode==='self')n.grants=n.grants.map(g=>g.caseId===x.id&&g.farmId===x.farmId&&g.status==='draft_local'?{...g,status:'revoked',remoteAccess:false,version:g.version+1}:g);
+ break;}
  case 'case.photoCheck':{
  const x=get('cases',p.caseId);if(!fresh('photoChecks')||!x||x.status!=='open'||!day(p.date)||p.date<x.date)return fail('INVALID_PHOTO_CHECK');
  const metadata={mime:p.mime,bytes:p.bytes,width:p.width,height:p.height},result=photoAdmission(metadata);
@@ -104,7 +109,7 @@ export function applyStudio(s,c){
  add('experts',{name:p.name.trim(),specialty:p.specialty,lat:p.lat,lon:p.lon,contactAlias:p.contactAlias.trim(),verified:false,mode:'fixture_only'});break;
  case 'grant.create':{
  const x=get('cases',p.caseId),e=get('experts',p.expertId);
- if(!fresh('grants')||!x||x.status!=='open'||!e||p.consent!==true||!day(p.expires)||p.expires<x.date||!Array.isArray(p.fields)||!p.fields.length||p.fields.some(f=>!['subject','observations'].includes(f)))return fail('INVALID_GRANT');
+ if(!fresh('grants')||!x||x.status!=='open'||x.mode!=='expert'||!e||p.consent!==true||!day(p.expires)||p.expires<x.date||!Array.isArray(p.fields)||!p.fields.length||p.fields.some(f=>!['subject','observations'].includes(f)))return fail('INVALID_GRANT');
  add('grants',{caseId:x.id,expertId:e.id,fields:[...new Set(p.fields)],expires:p.expires,status:'draft_local',remoteAccess:false});break;}
  case 'grant.revoke':{
  const g=get('grants');if(!match(g)||g.status!=='draft_local')return fail('INVALID_GRANT');

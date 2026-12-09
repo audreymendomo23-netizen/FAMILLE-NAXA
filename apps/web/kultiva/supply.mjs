@@ -1,5 +1,5 @@
 import {boundary} from './geo.mjs';
-import {lotAvailability,lotTrace} from './market.mjs';
+import {lotAvailability,lotTrace,lotHeld} from './market.mjs';
 const id=x=>typeof x==='string'&&/^[a-zA-Z0-9_-]{1,100}$/.test(x);
 const label=x=>typeof x==='string'&&x.trim().length>0&&x.trim().length<=120;
 const pos=x=>Number.isSafeInteger(x)&&x>0;
@@ -28,7 +28,7 @@ export function applySupply(s,c){
   add('batches',{lotId:p.lotId,product:p.product.trim(),date:p.date,inputG:p.inputG,outputG:p.outputG,lossG:p.inputG-p.outputG,reference:p.reference.trim(),quality:'held',verification:'local_declaration'});break;}
  case 'batch.review':{
   const b=get('batches');if(!match(b))return no('SCOPE_OR_VERSION');
-  if(b.quality!=='held'||!['released_declared','rejected'].includes(p.decision)||!label(p.reference))return no('INVALID_REVIEW');
+  if(b.quality!=='held'||p.decision==='released_declared'&&lotHeld(s,c.farmId,b.lotId)||!['released_declared','rejected'].includes(p.decision)||!label(p.reference))return no('INVALID_REVIEW');
   patch('batches',b,{quality:p.decision,reviewReference:p.reference.trim()});break;}
  case 'cold.record':{
   const b=get('batches',p.batchId);if(!fresh('coldEvents')||!b||!day(p.date)||p.date<b.date||!Number.isSafeInteger(p.temperatureDeciC)||p.temperatureDeciC< -1000||p.temperatureDeciC>1000||!label(p.reference))return no('INVALID_COLD_EVENT');
@@ -54,5 +54,5 @@ export function applySupply(s,c){
 }
 export function passport(s,farmId,lotId){
  const t=lotTrace(s,farmId,lotId);if(!t)return null;
- return {schema:'kultiva.local.passport.v1',lotId:t.lotId,crop:t.crop,harvestDate:t.harvestDate,harvestG:t.harvestG,availableG:t.availableG,batches:(s.batches??[]).filter(x=>x.farmId===farmId&&x.lotId===lotId).map(x=>({id:x.id,product:x.product,inputG:x.inputG,outputG:x.outputG,lossG:x.lossG,quality:x.quality})),verification:'local_declaration',certified:false};
+ return {schema:'kultiva.local.passport.v1',lotId:t.lotId,crop:t.crop,harvestDate:t.harvestDate,harvestG:t.harvestG,availableG:t.availableG,batches:(s.batches??[]).filter(x=>x.farmId===farmId&&x.lotId===lotId).map(x=>({id:x.id,product:x.product,inputG:x.inputG,outputG:x.outputG,lossG:x.lossG,quality:x.quality})),held:t.held,verification:'local_declaration',certified:false};
 }

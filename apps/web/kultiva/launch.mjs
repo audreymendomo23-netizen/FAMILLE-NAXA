@@ -1913,17 +1913,24 @@ export function applyLaunch(s,c){
   if(d.key==='quote'){const demand=candidates(s,c.farmId,'demand').find(x=>x.id===v.f0);if(v.f1>demand.fields.f1||BigInt(v.f1)*BigInt(v.f2)%1000n!==0n||BigInt(v.f1)*BigInt(v.f2)/1000n>BigInt(Number.MAX_SAFE_INTEGER))return reject('INVALID_QUOTE')}
   if(d.key==='payment'||d.key==='transport'){const order=candidates(s,c.farmId,'order').find(x=>x.id===v.f0);if(order.state==='cancelled'||d.key==='payment'&&v.f1!==order.totalXaf||d.key==='transport'&&v.f3<order.quantityG)return reject('ORDER_MISMATCH')}
   if(d.key==='warehouse'){const lot=candidates(s,c.farmId,'harvest').find(x=>x.id===v.f0);if(v.f3>lot.quantity)return reject('QUANTITY_EXCEEDS_LOT')}
-  if(d.key==='journal'||d.key==='payment'){const ref=d.key==='journal'?v.f3:v.f2;if(rows.some(x=>x.farmId===c.farmId&&x.domain===d.key&&x.fields[d.key==='journal'?'f3':'f2']===ref&&x.status!=='cancelled'))return reject('DUPLICATE_REFERENCE')}
+  if(d.key==='journal'||d.key==='payment'){const ref=(d.key==='journal'?v.f3:v.f2).trim();if(rows.some(x=>x.farmId===c.farmId&&x.domain===d.key&&x.fields[d.key==='journal'?'f3':'f2']===ref&&x.status!=='cancelled'))return reject('DUPLICATE_REFERENCE')}
   if(d.key==='harvestGrade'){const lot=candidates(s,c.farmId,'harvest').find(x=>x.id===v.f0);if(v.f2>lot.quantity||v.f3>v.f2)return reject('INVALID_GRADE')}
   if(d.key==='animalCare'&&v.f4<v.f3||d.key==='pondWater'&&v.f2>1400||d.key==='assessment'&&v.f1>100)return reject('INVALID_RANGE');
   if(d.key==='partialDelivery'){const order=candidates(s,c.farmId,'order').find(x=>x.id===v.f0);if(order.state==='cancelled'||v.f1>order.quantityG)return reject('ORDER_MISMATCH')}
-  if(d.key==='ballot'){const vote=candidates(s,c.farmId,'vote').find(x=>x.id===v.f0),member=candidates(s,c.farmId,'member').find(x=>x.id===v.f1);if(member.groupId!==vote.fields.f0||member.status!=='active'||rows.some(x=>x.domain==='ballot'&&x.farmId===c.farmId&&x.fields.f0===v.f0&&x.fields.f1===v.f1&&x.status!=='cancelled'))return reject('INVALID_BALLOT')}
+  if(d.key==='ballot'){const vote=candidates(s,c.farmId,'vote').find(x=>x.id===v.f0),member=candidates(s,c.farmId,'member').find(x=>x.id===v.f1);if(vote.closedLocal===true||v.f3<vote.fields.f4||member.groupId!==vote.fields.f0||member.status!=='active'||rows.some(x=>x.domain==='ballot'&&x.farmId===c.farmId&&x.fields.f0===v.f0&&x.fields.f1===v.f1&&x.status!=='cancelled'))return reject('INVALID_BALLOT')}
   if(d.key==='traceLabel'&&rows.some(x=>x.domain==='traceLabel'&&x.farmId===c.farmId&&x.fields.f1===v.f1&&x.status!=='cancelled'))return reject('DUPLICATE_LABEL');
   next=[...rows,{id:c.entityId,farmId:c.farmId,domain:d.key,fields:Object.fromEntries(d.fields.map(f=>[f.key,typeof v[f.key]==='string'?v[f.key].trim():v[f.key]])),status:'draft_local',version:1,verified:false,externalEffect:false}];
  }else if(c.kind==='launch.transition'){
   const x=rows.find(x=>x.id===c.entityId&&x.farmId===c.farmId&&x.domain===d.key);
+  if(x?.domain==='ballot'&&rows.some(v=>v.domain==='vote'&&v.id===x.fields.f0&&v.farmId===c.farmId&&v.closedLocal))return reject('VOTE_CLOSED');
   if(!x||x.version!==c.expectedVersion||!label(p.reference)||!['reviewed_local','cancelled'].includes(p.to)||x.status!=='draft_local')return reject('INVALID_TRANSITION');
   next=rows.map(y=>y.id===x.id?{...y,status:p.to,reference:p.reference.trim(),version:y.version+1}:y);
+ }else if(c.kind==='launch.closeVote'){
+  const x=rows.find(x=>x.id===c.entityId&&x.farmId===c.farmId&&x.domain==='vote');
+  if(!x||d.key!=='vote'||x.version!==c.expectedVersion||x.status!=='reviewed_local'||x.closedLocal||!day(p.date)||p.date<x.fields.f4||!label(p.reference))return reject('INVALID_VOTE_CLOSE');
+  const result=localBallotSummary(s,c.farmId,x.id);if(!result?.quorumReached||result.total>x.fields.f2)return reject('QUORUM_OR_CAPACITY');
+  if(rows.some(b=>b.domain==='ballot'&&b.farmId===c.farmId&&b.fields.f0===x.id&&b.status!=='cancelled'&&b.fields.f3>p.date))return reject('FUTURE_BALLOT');
+  next=rows.map(y=>y.id===x.id?{...y,closedLocal:true,closedDate:p.date,closeReference:p.reference.trim(),result:{...result,official:false},version:y.version+1}:y);
  }else return reject('UNKNOWN_KIND');
  return {ok:true,state:{...s,launchDossiers:next,outbox:[...s.outbox,{id:c.id,command:JSON.parse(JSON.stringify(c)),state:'local_only'}]}};
 }
