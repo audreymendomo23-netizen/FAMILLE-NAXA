@@ -29,6 +29,14 @@ class RoomFarmRepository(private val db:KultivaRoom,private val scope:String){
         val state=legacy();require(state.schema==1)
         val row=FarmSnapshotRow(scope,0,Json.encodeToString(state));dao.insert(row);decode(row)
     }
+    // Explicit restore is local-only, refuses overwrite; existing schema and storage key unchanged.
+    suspend fun restoreEmpty(backup:NativeLocalBackup):Boolean=db.withTransaction {
+        if(backup.format!="agricolte-native-local-backup-v1"||backup.remoteConfirmed||!NativeLocalRecovery.verify(backup.agriculture))return@withTransaction false
+        val current=dao.get(scope)
+        if(current==null){dao.insert(FarmSnapshotRow(scope,0,Json.encodeToString(backup.agriculture)));true}
+        else if(decode(current).state!=FarmState()||current.revision==Long.MAX_VALUE)false
+        else dao.replace(scope,current.revision,current.revision+1,Json.encodeToString(backup.agriculture))==1
+    }
     suspend fun save(expected:Long,next:FarmState):Boolean {
         require(expected>=0&&expected<Long.MAX_VALUE&&next.schema==1)
         return dao.replace(scope,expected,expected+1,Json.encodeToString(next))==1

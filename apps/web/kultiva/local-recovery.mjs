@@ -24,3 +24,22 @@ export function createLocalBackup(agriculture,tasks){
  const ids=new Set();for(const t of tasks){if(!t||typeof t.id!=='string'||!t.id||ids.has(t.id)||typeof t.title!=='string'||!t.title.trim()||t.title.length>120||typeof t.completed!=='boolean'||typeof t.createdAt!=='string'||!Number.isFinite(Date.parse(t.createdAt)))return null;ids.add(t.id)}
  return {format:'agricolte-local-backup-v1',agriculture:JSON.parse(JSON.stringify(agriculture)),tasks:JSON.parse(JSON.stringify(tasks)),remoteConfirmed:false};
 }
+
+export function validateLocalBackup(value){
+ if(!value||value.format!=='agricolte-local-backup-v1'||value.remoteConfirmed!==false||Object.keys(value).sort().join(',')!=='agriculture,format,remoteConfirmed,tasks')return null;
+ const copy=createLocalBackup(value.agriculture,value.tasks);return copy&&equal(copy,value)?copy:null;
+}
+// Restore two stores atomically; never overwrite a populated or incompatible notebook.
+export function restoreEmptyNotebook(db,value){
+ const backup=validateLocalBackup(value);if(!backup)return Promise.resolve(false);
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('state','readwrite'),os=tx.objectStore('state');
+  let conflict=false,agReady=false,tasksReady=false,ag,tasks;
+  const check=()=>{if(!agReady||!tasksReady)return;if(!equal(ag??initial(),initial())||!equal(tasks??[],[])){conflict=true;tx.abort();return}
+   os.put(backup.agriculture,'agriculture');os.put(backup.tasks,'tasks');
+  };
+  const a=os.get('agriculture'),t=os.get('tasks');
+  a.onsuccess=()=>{ag=a.result;agReady=true;check()};t.onsuccess=()=>{tasks=t.result;tasksReady=true;check()};
+  tx.oncomplete=()=>resolve(true);tx.onabort=()=>conflict?resolve(false):reject(tx.error);tx.onerror=()=>reject(tx.error);
+ });
+}
