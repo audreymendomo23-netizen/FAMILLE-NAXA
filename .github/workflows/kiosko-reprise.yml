@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'docs/apps/kiosko/RECETTES_FONCTIONNELLES.json'
       - 'apps/web/kiosko/**'
       - '.github/workflows/kiosko-reprise.yml'
 permissions:
@@ -22,5 +23,6 @@ jobs:
           node-version: '22'
       - run: node --test apps/web/kiosko/test/*.test.mjs
       - run: npm install --workspace @famille/kiosko-web --include-workspace-root=false --ignore-scripts
+      - run: npm run typecheck --workspace @famille/kiosko-web
       - run: npm run build --workspace @famille/kiosko-web
       - run: test -f apps/web/kiosko/dist/index.html

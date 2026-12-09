@@ -13,3 +13,6 @@ create or replace function auth.jwt() returns jsonb language sql stable as $$
   select coalesce(nullif(current_setting('request.jwt.claims', true), '')::jsonb, '{}'::jsonb)
 $$;
 grant execute on function auth.jwt() to authenticated;
+
+-- Local test analogue of Auth-owned app_metadata (never client-writable in production).
+alter table auth.users add column if not exists raw_app_meta_data jsonb not null default '{}'::jsonb;

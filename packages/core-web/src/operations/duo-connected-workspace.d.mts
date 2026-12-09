@@ -1,0 +1,4 @@
+export interface CommandReference {appId:'naxa-hotel'|'campus237';organizationId:string;siteId:string;aggregateId:string;commandId:string;action:string;expectedVersion:number}
+export interface WorkspaceSnapshot {available:Array<{command:CommandReference;kind:'room'|'linen'|'lesson'|'library'}>;pending:Array<{command:CommandReference;status:string}>}
+export interface ConnectedWorkspace {list():Promise<WorkspaceSnapshot>;enqueue(id:string):Promise<{status:string}>;sync(id:string):Promise<{status:string;removed?:boolean}>}
+export function createConnectedWorkspace(input:{appId:'naxa-hotel'|'campus237';siteId:string;getSession:()=>Promise<unknown>;loadReferences:(scope:{appId:string;siteId:string})=>Promise<unknown>;queue:unknown;send:(command:CommandReference)=>Promise<unknown>;clock?:()=>number}):ConnectedWorkspace;

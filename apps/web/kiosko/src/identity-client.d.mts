@@ -1,0 +1,1 @@
+export function createIdentityClient(config:{endpoint:string;sessionPath:string;origin:string;fetcher?:typeof fetch}):Readonly<{begin(identifier:string,code:string):Promise<string>;complete(ticket:string,fields:{identifier:string;password:string;confirmation:string}):Promise<string>;login(identifier:string,password:string):Promise<boolean>;hasSession():Promise<boolean>}>;

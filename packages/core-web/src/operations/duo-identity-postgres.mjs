@@ -2,9 +2,9 @@
 export function identitySession({claims,command,rows,now}={}){
  const uuid=x=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(x);
  const codes={'naxa-hotel':'naxa_hotel',campus237:'campus237'};
- const roles={'linen.transfer':['housekeeping','governor','manager'],'room.transition':['housekeeping','governor','manager'],'teacher.transition':['teacher','director','academic_supervisor'],'library.return':['librarian']};
+ const roles={'linen.transfer':['housekeeping','governor','manager'],'room.transition':['housekeeping','governor','manager'],'teacher.transition':['teacher','director','academic_supervisor'],'library.return':['librarian'],'reception.checkin':['reception','manager'],'reception.checkout':['reception','manager'],'night.close':['night_reception','manager'],'school.payment':['accountant','finance_manager'],'transfer.repair':['director']};
  if(!claims||claims.verified!==true||!uuid(claims.sub)||!uuid(claims.session_id)||!Number.isSafeInteger(claims.exp)||!Number.isSafeInteger(now)||now<0||claims.exp<=Math.floor(now/1000)||!command||!Object.hasOwn(codes,command.appId)||!Object.hasOwn(roles,command.action)||!uuid(command.organizationId)||!uuid(command.siteId)||!Array.isArray(rows)||!rows.length)return null;
- const expected=codes[command.appId],appActions={'naxa-hotel':['linen.transfer','room.transition'],campus237:['teacher.transition','library.return']};if(!appActions[command.appId].includes(command.action))return null;
+ const expected=codes[command.appId],appActions={'naxa-hotel':['linen.transfer','room.transition','reception.checkin','reception.checkout','night.close'],campus237:['teacher.transition','library.return','school.payment','transfer.repair']};if(!appActions[command.appId].includes(command.action))return null;
  const devices=new Set(rows.map(x=>x.device_id));if(devices.size!==1)return null;
  const eligible=rows.filter(x=>x&&x.user_id===claims.sub&&x.session_id===claims.session_id&&x.app_code===expected&&x.app_status==='active'&&x.organization_id===command.organizationId&&x.site_id===command.siteId&&x.device_status==='active'&&uuid(x.device_id)&&roles[command.action].includes(x.role_code)&&(x.expires_ms==null||typeof x.expires_ms==='string'&&/^\d+$/.test(x.expires_ms)&&Number.isSafeInteger(Number(x.expires_ms))&&Number(x.expires_ms)>now));
  if(!eligible.length)return null;

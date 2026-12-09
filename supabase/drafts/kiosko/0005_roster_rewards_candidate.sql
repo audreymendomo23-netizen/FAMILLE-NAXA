@@ -108,6 +108,8 @@ declare r kiosko_private.loyalty_consents%rowtype;
 begin
  if not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
  if p_id is null or p_customer is null or p_rule is null or p_consent is null then raise exception 'invalid_consent' using errcode='22023';end if;
+ perform 1 from kiosko_private.customers where org_id=p_org and app_id=p_app and site_id=p_site and customer_id=p_customer for update;
+ if not found or not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
  insert into kiosko_private.loyalty_consents(org_id,app_id,site_id,event_id,customer_id,rule_id,consent,actor) values(p_org,p_app,p_site,p_id,p_customer,p_rule,p_consent,auth.uid()) on conflict(org_id,app_id,event_id) do nothing;
  select * into r from kiosko_private.loyalty_consents where org_id=p_org and app_id=p_app and event_id=p_id;
  if r.actor<>auth.uid() or r.site_id<>p_site or r.customer_id<>p_customer or r.rule_id<>p_rule or r.consent<>p_consent then raise exception 'event_conflict' using errcode='23505';end if;

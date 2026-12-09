@@ -90,15 +90,60 @@ begin
  if s.actor<>auth.uid() or s.name<>trim(p_name) then raise exception 'event_conflict' using errcode='23505';end if;return to_jsonb(s);
 end;
 $body$;
+-- Staff account association is not a grant of roles or access.
+create table kiosko_private.staff_member_links(org_id uuid not null,app_id uuid not null,site_id uuid not null,event_id uuid not null,staff_id uuid not null,member_id uuid not null,actor uuid not null references auth.users(id),created_at timestamptz not null default clock_timestamp(),primary key(org_id,app_id,event_id),unique(org_id,app_id,site_id,staff_id),unique(org_id,app_id,site_id,member_id),foreign key(org_id,app_id,site_id,staff_id) references kiosko_private.staff_profiles(org_id,app_id,site_id,staff_id),foreign key(member_id,app_id,org_id) references famille_core.memberships(id,app_id,organization_id));
+alter table kiosko_private.staff_member_links enable row level security;
+revoke all on kiosko_private.staff_member_links from public,anon,authenticated;
+create function kiosko_private.link_staff_member(p_org uuid,p_app uuid,p_site uuid,p_id uuid,p_staff uuid,p_member uuid) returns jsonb language plpgsql security definer set search_path=pg_catalog as $body$
+declare r kiosko_private.staff_member_links%rowtype;
+begin
+ if not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
+ if p_id is null or p_staff is null or p_member is null then raise exception 'invalid_link' using errcode='22023';end if;
+ perform 1 from famille_core.memberships where id=p_member and organization_id=p_org and app_id=p_app and status='active' for update;
+ if not found or not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
+ insert into kiosko_private.staff_member_links(org_id,app_id,site_id,event_id,staff_id,member_id,actor) values(p_org,p_app,p_site,p_id,p_staff,p_member,auth.uid()) on conflict(org_id,app_id,event_id) do nothing;
+ select * into r from kiosko_private.staff_member_links where org_id=p_org and app_id=p_app and event_id=p_id;
+ if r.site_id<>p_site or r.staff_id<>p_staff or r.member_id<>p_member or r.actor<>auth.uid() then raise exception 'event_conflict' using errcode='23505';end if;
+ return to_jsonb(r);
+end $body$;
+
+-- D: revocation is a durable event; historical attendance and original link are preserved.
+create table kiosko_private.staff_link_revocations(
+ org_id uuid not null,app_id uuid not null,site_id uuid not null,event_id uuid not null,link_id uuid not null,actor uuid not null references auth.users(id),created_at timestamptz not null default clock_timestamp(),
+ primary key(org_id,app_id,event_id),unique(org_id,app_id,link_id),foreign key(org_id,app_id,link_id) references kiosko_private.staff_member_links(org_id,app_id,event_id));
+alter table kiosko_private.staff_link_revocations enable row level security;
+revoke all on kiosko_private.staff_link_revocations from public,anon,authenticated;
+create function kiosko_private.revoke_staff_link(p_org uuid,p_app uuid,p_site uuid,p_id uuid,p_link uuid) returns jsonb
+language plpgsql security definer set search_path=pg_catalog as $body$
+declare l kiosko_private.staff_member_links%rowtype;r kiosko_private.staff_link_revocations%rowtype;
+begin
+ if not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
+ if p_id is null or p_link is null then raise exception 'invalid_link' using errcode='22023';end if;
+ select * into l from kiosko_private.staff_member_links where org_id=p_org and app_id=p_app and site_id=p_site and event_id=p_link;
+ if not found then raise exception 'scope_denied' using errcode='42501';end if;
+ perform 1 from kiosko_private.staff_profiles where org_id=p_org and app_id=p_app and site_id=p_site and staff_id=l.staff_id for update;
+ if not found or not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
+ insert into kiosko_private.staff_link_revocations(org_id,app_id,site_id,event_id,link_id,actor) values(p_org,p_app,p_site,p_id,p_link,auth.uid()) on conflict(org_id,app_id,event_id) do nothing;
+ select * into r from kiosko_private.staff_link_revocations where org_id=p_org and app_id=p_app and event_id=p_id;
+ if r.site_id<>p_site or r.link_id<>p_link or r.actor<>auth.uid() then raise exception 'event_conflict' using errcode='23505';end if;
+ return to_jsonb(r)||jsonb_build_object('status','revoked');
+end $body$;
+revoke all on function kiosko_private.revoke_staff_link(uuid,uuid,uuid,uuid,uuid) from public,anon,authenticated;
+grant execute on function kiosko_private.revoke_staff_link(uuid,uuid,uuid,uuid,uuid) to authenticated;
+create function kiosko_private.self_attendance_scope(p_org uuid,p_app uuid,p_site uuid,p_staff uuid) returns boolean language sql stable security definer set search_path=pg_catalog as $body$
+select kiosko_private.authorized(p_org,p_app,p_site,false) and exists(select 1 from kiosko_private.staff_member_links l join famille_core.memberships m on (m.id,m.app_id,m.organization_id)=(l.member_id,l.app_id,l.org_id) where l.org_id=p_org and l.app_id=p_app and l.site_id=p_site and l.staff_id=p_staff and m.user_id=auth.uid() and m.status='active' and not exists(select 1 from kiosko_private.staff_link_revocations r where r.org_id=l.org_id and r.app_id=l.app_id and r.site_id=l.site_id and r.link_id=l.event_id))
+$body$;
+revoke all on function kiosko_private.self_attendance_scope(uuid,uuid,uuid,uuid),kiosko_private.link_staff_member(uuid,uuid,uuid,uuid,uuid,uuid) from public,anon,authenticated;
+grant execute on function kiosko_private.link_staff_member(uuid,uuid,uuid,uuid,uuid,uuid) to authenticated;
 create function kiosko_private.post_attendance(p_org uuid,p_app uuid,p_site uuid,p_id uuid,p_staff uuid,p_kind text,p_version bigint) returns jsonb
 language plpgsql security definer set search_path=pg_catalog as $body$
 declare s kiosko_private.staff_profiles%rowtype;e kiosko_private.attendance_events%rowtype;
 begin
- if not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
+ if not (kiosko_private.owner_scope(p_org,p_app,p_site) or kiosko_private.self_attendance_scope(p_org,p_app,p_site,p_staff)) then raise exception 'scope_denied' using errcode='42501';end if;
  if p_id is null or p_staff is null or p_kind is null or p_kind not in ('in','out') or p_version is null or p_version not between 0 and 9007199254740990 then raise exception 'invalid_attendance' using errcode='22023';end if;
  select * into s from kiosko_private.staff_profiles where org_id=p_org and app_id=p_app and site_id=p_site and staff_id=p_staff for update;
  if not found then raise exception 'staff_not_found' using errcode='P0002';end if;
- if not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
+ if not (kiosko_private.owner_scope(p_org,p_app,p_site) or kiosko_private.self_attendance_scope(p_org,p_app,p_site,p_staff)) then raise exception 'scope_denied' using errcode='42501';end if;
  select * into e from kiosko_private.attendance_events where org_id=p_org and app_id=p_app and event_id=p_id;
  if found then if e.actor<>auth.uid() or e.site_id<>p_site or e.staff_id<>p_staff or e.kind<>p_kind or e.expected_version<>p_version then raise exception 'event_conflict' using errcode='23505';end if;return to_jsonb(e);end if;
  if s.version<>p_version then raise exception 'version_conflict' using errcode='40001';end if;
@@ -107,6 +152,13 @@ begin
  insert into kiosko_private.attendance_events(org_id,app_id,site_id,event_id,staff_id,actor,kind,expected_version,result_version) values(p_org,p_app,p_site,p_id,p_staff,auth.uid(),p_kind,p_version,p_version+1) returning * into e;return to_jsonb(e);
 end;
 $body$;
+create function kiosko_private.post_self_attendance(p_org uuid,p_app uuid,p_site uuid,p_id uuid,p_staff uuid,p_kind text,p_version bigint) returns jsonb language plpgsql security definer set search_path=pg_catalog as $body$
+begin
+ if not kiosko_private.self_attendance_scope(p_org,p_app,p_site,p_staff) then raise exception 'scope_denied' using errcode='42501';end if;
+ return kiosko_private.post_attendance(p_org,p_app,p_site,p_id,p_staff,p_kind,p_version);
+end $body$;
+revoke all on function kiosko_private.post_self_attendance(uuid,uuid,uuid,uuid,uuid,text,bigint) from public,anon,authenticated;
+grant execute on function kiosko_private.post_self_attendance(uuid,uuid,uuid,uuid,uuid,text,bigint) to authenticated;
 create function kiosko_private.declare_expense(p_org uuid,p_app uuid,p_site uuid,p_id uuid,p_amount bigint,p_reference text,p_category text) returns jsonb
 language plpgsql security definer set search_path=pg_catalog as $body$
 declare e kiosko_private.expenses%rowtype;
@@ -122,7 +174,7 @@ create function kiosko_private.management_summary(p_org uuid,p_app uuid,p_site u
 language plpgsql stable security definer set search_path=pg_catalog as $body$
 begin
  if not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
- return jsonb_build_object('commerce',kiosko_private.commercial_summary(p_org,p_app,p_site),
+ return jsonb_build_object('org_id',p_org,'app_id',p_app,'site_id',p_site,'commerce',kiosko_private.commercial_summary(p_org,p_app,p_site),
  'declared_commissions_xaf',(select coalesce(sum(amount),0)::text from kiosko_private.commissions where org_id=p_org and app_id=p_app and site_id=p_site),
  'declared_expenses_xaf',(select coalesce(sum(amount),0)::text from kiosko_private.expenses where org_id=p_org and app_id=p_app and site_id=p_site),
  'outstanding_credit_xaf',(select coalesce(sum(outstanding),0)::text from kiosko_private.customers where org_id=p_org and app_id=p_app and site_id=p_site),

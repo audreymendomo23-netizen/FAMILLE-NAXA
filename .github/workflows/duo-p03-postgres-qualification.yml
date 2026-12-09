@@ -1,0 +1,49 @@
+name: DUO — P03 PostgreSQL partenaires isolé
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/duo-p03-postgres-qualification.yml'
+      - 'supabase/drafts/duo_partner_p03_candidate.sql'
+      - 'supabase/local-tests/duo_partner_p03_lab_role.sql'
+      - 'supabase/local-tests/duo-partner-p03.integration.mjs'
+      - 'packages/core-web/src/operations/duo-partner-*.mjs'
+      - 'packages/core-web/src/operations/duo-security-*.mjs'
+      - 'apps/web/naxa-hotel/server/partner-p03.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: duo_ci
+          POSTGRES_PASSWORD: disposable_ci_fixture
+          POSTGRES_DB: duo_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U duo_ci -d duo_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: 5432
+      PGUSER: duo_ci
+      PGDATABASE: duo_ci
+      PGPASSWORD: disposable_ci_fixture
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          psql -X -v ON_ERROR_STOP=1 -f supabase/drafts/duo_partner_p03_candidate.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/local-tests/duo_partner_p03_lab_role.sql
+      - run: npm install --prefix "$RUNNER_TEMP/duo-pg" --no-save --package-lock=false --ignore-scripts pg@8.16.3
+      - run: DUO_PG_MODULE="$RUNNER_TEMP/duo-pg/node_modules/pg" node --test supabase/local-tests/duo-partner-p03.integration.mjs

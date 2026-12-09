@@ -49,7 +49,7 @@ as $$
            else famille_core.can_read_transaction_details(p_org,p_app,p_site) end,false)
 $$;
 revoke all on function kiosko_private.authorized(uuid,uuid,uuid,boolean) from public,anon,authenticated;
-create function kiosko_private.post_manual(p_org uuid,p_app uuid,p_site uuid,p_event uuid,p_kind text,p_network text,p_amount bigint,p_version bigint)
+create function kiosko_private.post_manual_internal(p_org uuid,p_app uuid,p_site uuid,p_event uuid,p_kind text,p_network text,p_amount bigint,p_version bigint)
 returns jsonb language plpgsql security definer set search_path=pg_catalog
 as $$
 declare t kiosko_private.treasury%rowtype; j kiosko_private.journal%rowtype; v_sign bigint; v_count bigint; v_variance bigint;
@@ -88,6 +88,23 @@ begin
  values(p_org,p_app,p_site,p_event,auth.uid(),p_kind,p_network,p_amount,p_version,p_version+1,t.cash,t.om,t.mtn,v_count,v_variance,t.shift_open) returning * into j;
  return to_jsonb(j);
 end $$;
+revoke all on function kiosko_private.post_manual_internal(uuid,uuid,uuid,uuid,text,text,bigint,bigint) from public,anon,authenticated;
+create table kiosko_private.declaration_policies(
+ org_id uuid not null,app_id uuid not null,site_id uuid not null,event_id uuid not null,
+ mode text not null check(mode in ('solo','team','multisite')),review_above bigint not null check(review_above between 0 and 9007199254740991),om_bps integer not null check(om_bps between 0 and 10000),mtn_bps integer not null check(mtn_bps between 0 and 10000),actor uuid not null references auth.users(id),created_at timestamptz not null default clock_timestamp(),
+ primary key(org_id,app_id,event_id),foreign key(org_id,app_id,site_id) references kiosko_private.treasury(org_id,app_id,site_id));
+alter table kiosko_private.declaration_policies enable row level security;
+revoke all on kiosko_private.declaration_policies from public,anon,authenticated;
+-- Legacy command remains available for unconfigured local fixtures and open/close. Replay of old exact receipts is allowed.
+create function kiosko_private.post_manual(p_org uuid,p_app uuid,p_site uuid,p_event uuid,p_kind text,p_network text,p_amount bigint,p_version bigint) returns jsonb language plpgsql security definer set search_path=pg_catalog as $body$
+begin
+ if not kiosko_private.authorized(p_org,p_app,p_site,true) then raise exception 'scope_denied' using errcode='42501';end if;
+ perform 1 from kiosko_private.treasury where org_id=p_org and app_id=p_app and site_id=p_site for update;
+ if not kiosko_private.authorized(p_org,p_app,p_site,true) then raise exception 'scope_denied' using errcode='42501';end if;
+ if p_kind not in ('open','close') and exists(select 1 from kiosko_private.declaration_policies where org_id=p_org and app_id=p_app and site_id=p_site)
+ and not exists(select 1 from kiosko_private.journal where org_id=p_org and app_id=p_app and site_id=p_site and event_id=p_event) then raise exception 'declaration_required' using errcode='22023';end if;
+ return kiosko_private.post_manual_internal(p_org,p_app,p_site,p_event,p_kind,p_network,p_amount,p_version);
+end $body$;
 revoke all on function kiosko_private.post_manual(uuid,uuid,uuid,uuid,text,text,bigint,bigint) from public,anon,authenticated;
 grant execute on function kiosko_private.post_manual(uuid,uuid,uuid,uuid,text,text,bigint,bigint) to authenticated;
 create function kiosko_private.read_treasury(p_org uuid,p_app uuid,p_site uuid)
@@ -98,7 +115,7 @@ begin
  if not kiosko_private.authorized(p_org,p_app,p_site,false) then raise exception 'scope_denied' using errcode='42501'; end if;
  select * into t from kiosko_private.treasury where org_id=p_org and app_id=p_app and site_id=p_site;
  if not found then raise exception 'treasury_not_configured' using errcode='P0002';end if;
- return to_jsonb(t);
+ return to_jsonb(t)||jsonb_build_object('declarative_enabled',exists(select 1 from kiosko_private.declaration_policies where org_id=p_org and app_id=p_app and site_id=p_site));
 end $$;
 revoke all on function kiosko_private.read_treasury(uuid,uuid,uuid) from public,anon,authenticated;
 grant execute on function kiosko_private.read_treasury(uuid,uuid,uuid) to authenticated;

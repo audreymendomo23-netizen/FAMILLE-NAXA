@@ -6,6 +6,9 @@ on:
     paths:
       - '.github/workflows/reprise-duo-browser.yml'
       - 'tests/reprise-duo-browser.cjs'
+      - 'tests/duo-*-browser.cjs'
+      - 'packages/core-web/src/operations/duo-*.mjs'
+      - 'packages/core-web/src/operations/Duo*.tsx'
       - 'apps/web/campus237/**'
       - 'apps/web/naxa-hotel/**'
 permissions:

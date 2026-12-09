@@ -1,0 +1,15 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {createCommandTransport} from '../../src/operations/duo-command-transport.mjs';
+const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
+const c={appId:'campus237',organizationId:id(1),siteId:id(2),commandId:id(3),aggregateId:id(4),action:'library.return',expectedVersion:1};
+const s={appId:c.appId,organizationId:c.organizationId,userId:id(5),deviceId:id(6),status:'active',deviceActive:true,siteIds:[c.siteId],permissions:[c.action],expiresAt:200};
+const ack={status:'committed',command:c,actorId:s.userId,deviceId:s.deviceId,version:2};
+const reply=(a=ack,status=200)=>new Response(JSON.stringify(a),{status,headers:{'content-type':'application/json'}});
+const opts={endpoint:'/command',origin:'https://test.invalid',getSession:async()=>s,getToken:async()=>'synthetic',clock:()=>100};
+test('valid full acknowledgement',async()=>assert.deepEqual(await createCommandTransport({...opts,fetchImpl:async(url,init)=>{assert.equal(init.redirect,'error');assert.equal(init.credentials,'omit');return reply()}})(c),ack));
+test('cross origin refused',()=>assert.throws(()=>createCommandTransport({...opts,endpoint:'https://foreign.invalid/command'})));
+test('bad version retained',async()=>assert.equal(await createCommandTransport({...opts,fetchImpl:async()=>reply({...ack,version:9})})(c),null));
+test('foreign device retained',async()=>assert.equal(await createCommandTransport({...opts,fetchImpl:async()=>reply({...ack,deviceId:id(9)})})(c),null));
+test('session change during response retained',async()=>{let current=s;const send=createCommandTransport({...opts,getSession:async()=>current,fetchImpl:async()=>{current={...s,userId:id(9)};return reply()}});assert.equal(await send(c),null)});
+test('server unavailable retained',async()=>assert.equal(await createCommandTransport({...opts,fetchImpl:async()=>reply({},503)})(c),null));
+test('conflict acknowledged without removal',async()=>assert.equal((await createCommandTransport({...opts,fetchImpl:async()=>reply({...ack,status:'conflict'},409)})(c)).status,'conflict'));
+test('oversize response retained',async()=>assert.equal(await createCommandTransport({...opts,fetchImpl:async()=>reply({...ack,extra:'x'.repeat(5000)})})(c),null));

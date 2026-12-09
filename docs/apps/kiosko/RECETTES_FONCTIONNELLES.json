@@ -1,0 +1,852 @@
+{
+  "baseline": "029d885e1a91905a50bc2625b5e1979cd543ea15",
+  "scope": "KIOSKO 2.0 section 13 + section 4.1 F, hors SMS",
+  "statusLegend": {
+    "L": "critère attesté localement, non production",
+    "P": "partiel",
+    "N": "non attesté/non construit",
+    "S": "suspendu SMS",
+    "R": "correctif en requalification"
+  },
+  "modules": [
+    {
+      "id": "M01",
+      "name": "Organisation, comptes et configuration",
+      "tests": [
+        "identity-central.test.mjs",
+        "identity-client.test.mjs",
+        "identity-integration.test.mjs",
+        "session-broker.test.mjs",
+        "rpc-transport.test.mjs",
+        "bulk-contracts.test.mjs",
+        "workspace-bridge.test.mjs"
+      ],
+      "server": "identity registry, identity E2E, gateway E2E",
+      "reserve": "Provisionnement central hébergé, délégations et droits réels"
+    },
+    {
+      "id": "M02",
+      "name": "Réseaux et opérateurs",
+      "tests": [
+        "cash-float-preview.test.mjs",
+        "treasury-contract.test.mjs",
+        "balance-reconciliation.test.mjs"
+      ],
+      "server": "manual treasury, float commission",
+      "reserve": "Multi-wallet, barèmes et réseau externe"
+    },
+    {
+      "id": "M03",
+      "name": "Transactions hors SMS",
+      "tests": [
+        "balance-reconciliation.test.mjs",
+        "treasury-contract.test.mjs",
+        "durable-treasury.test.mjs"
+      ],
+      "server": "manual treasury, concurrency, gateway E2E",
+      "reserve": "Compensation, référence opérateur persistante, C2C/déstockage"
+    },
+    {
+      "id": "M04",
+      "name": "Caisse et floats",
+      "tests": [
+        "manual-domain.test.mjs",
+        "cash-float-preview.test.mjs",
+        "treasury-contract.test.mjs",
+        "workspace-bridge.test.mjs",
+        "durable-treasury.test.mjs"
+      ],
+      "server": "manual treasury, concurrency, gateway E2E",
+      "reserve": "Motif d'écart, rapprochement et comptabilité unifiée"
+    },
+    {
+      "id": "M05",
+      "name": "Catalogue et POS",
+      "tests": [
+        "manual-domain.test.mjs",
+        "business-bridge.test.mjs",
+        "business-extended.test.mjs"
+      ],
+      "server": "commerce, margin, gateway E2E",
+      "reserve": "Prestations, panier, retours et règlement effectif"
+    },
+    {
+      "id": "M06",
+      "name": "Stocks, achats et fournisseurs",
+      "tests": [
+        "manual-domain.test.mjs",
+        "recovered.test.mjs",
+        "business-bridge.test.mjs",
+        "durable-business.test.mjs"
+      ],
+      "server": "commerce, margin, gateway E2E",
+      "reserve": "Achats multi-lignes, réceptions partielles, inventaire et import persistant"
+    },
+    {
+      "id": "M07",
+      "name": "CRM, crédits et fidélité",
+      "tests": [
+        "manual-domain.test.mjs",
+        "business-bridge.test.mjs",
+        "business-extended.test.mjs",
+        "durable-business.test.mjs"
+      ],
+      "server": "crm staff finance, roster rewards, gateway E2E",
+      "reserve": "Échéances, consommation et LOYABLE"
+    },
+    {
+      "id": "M08",
+      "name": "Équipes et RH",
+      "tests": [
+        "manual-domain.test.mjs",
+        "business-extended.test.mjs",
+        "operations-bulk.test.mjs"
+      ],
+      "server": "crm staff finance, roster rewards, gateway E2E",
+      "reserve": "Absences, délégations, paie effective"
+    },
+    {
+      "id": "M09",
+      "name": "Finance et comptabilité",
+      "tests": [
+        "manual-domain.test.mjs",
+        "recovered.test.mjs",
+        "expanded-center.test.mjs",
+        "connected-report.test.mjs"
+      ],
+      "server": "margin, budget group, gateway E2E",
+      "reserve": "Grand livre complet, bénéfice, certification"
+    },
+    {
+      "id": "M10",
+      "name": "Logistique float",
+      "tests": [
+        "transfer-bridge.test.mjs",
+        "operations-bulk.test.mjs",
+        "treasury-contract.test.mjs"
+      ],
+      "server": "float commission, gateway E2E",
+      "reserve": "Transit/livraison et confirmation expéditeur/destinataire exhaustive"
+    },
+    {
+      "id": "M11",
+      "name": "Multisite",
+      "tests": [
+        "recovered.test.mjs",
+        "recovered-bulk.test.mjs",
+        "operations-bulk.test.mjs",
+        "rpc-transport.test.mjs"
+      ],
+      "server": "budget group, gateway E2E",
+      "reserve": "Modes organisationnels persistants, quotas, délégations"
+    },
+    {
+      "id": "M12",
+      "name": "Notifications",
+      "tests": [
+        "expanded-center.test.mjs",
+        "durable-business.test.mjs"
+      ],
+      "server": "gateway E2E",
+      "reserve": "FCM réel et diffusion en arrière-plan"
+    },
+    {
+      "id": "M13",
+      "name": "Assistance",
+      "tests": [
+        "central-contract.test.mjs",
+        "recovered-bulk.test.mjs",
+        "durable-business.test.mjs"
+      ],
+      "server": "gateway E2E",
+      "reserve": "Cycle complet, console support et accès distant"
+    },
+    {
+      "id": "M14",
+      "name": "NAXA SECURITY",
+      "tests": [
+        "central-contract.test.mjs",
+        "expanded-center.test.mjs"
+      ],
+      "server": "gateway E2E",
+      "reserve": "Transport canonique, équipement, audio et autorisations"
+    },
+    {
+      "id": "M15",
+      "name": "Parrainage et partenaires",
+      "tests": [
+        "recovered-bulk.test.mjs",
+        "expanded-center.test.mjs"
+      ],
+      "server": "gateway E2E",
+      "reserve": "Récompense, plafonds et preuve de paiement réelle"
+    },
+    {
+      "id": "M16",
+      "name": "Assistant et BI",
+      "tests": [
+        "recovered.test.mjs",
+        "recovered-bulk.test.mjs"
+      ],
+      "server": "gateway E2E (agrégats uniquement)",
+      "reserve": "Assistant connecté, motifs complets et contrôle des actions"
+    },
+    {
+      "id": "M17",
+      "name": "Administration et abonnements",
+      "tests": [
+        "bulk-contracts.test.mjs",
+        "central-contract.test.mjs",
+        "workspace-bridge.test.mjs",
+        "identity-integration.test.mjs",
+        "expanded-center.test.mjs"
+      ],
+      "server": "central billing, identity E2E, gateway E2E",
+      "reserve": "Paiement et activation réels, administration centrale"
+    },
+    {
+      "id": "M18",
+      "name": "Rapports et documents",
+      "tests": [
+        "connected-report.test.mjs",
+        "recovered.test.mjs",
+        "expanded-center.test.mjs"
+      ],
+      "server": "gateway E2E",
+      "reserve": "Ouverture indépendante PDF/XLSX, autres rapports et droits comptables détaillés"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "RF-01",
+      "criterion": "Un même SMS reçu deux fois ne génère qu'une seule transaction.",
+      "status": "S",
+      "module": "M03",
+      "evidence": "SMS suspendu"
+    },
+    {
+      "id": "RF-02",
+      "criterion": "Un SMS reçu hors connexion est traité localement et synchronisé sans doublon.",
+      "status": "S",
+      "module": "M03",
+      "evidence": "SMS suspendu"
+    },
+    {
+      "id": "RF-03",
+      "criterion": "Un message contenant un PIN ou un OTP n'est ni persisté ni synchronisé ni affiché.",
+      "status": "S",
+      "module": "M03",
+      "evidence": "SMS suspendu"
+    },
+    {
+      "id": "RF-04",
+      "criterion": "Un SMS non reconnu arrive dans la file « À classer ».",
+      "status": "S",
+      "module": "M03",
+      "evidence": "SMS suspendu"
+    },
+    {
+      "id": "RF-05",
+      "criterion": "Un SMS partagé deux fois ne crée qu'une opération.",
+      "status": "S",
+      "module": "M03",
+      "evidence": "SMS suspendu"
+    },
+    {
+      "id": "RF-06",
+      "criterion": "Un SMS partagé n'active jamais un abonnement.",
+      "status": "S",
+      "module": "M17",
+      "evidence": "SMS suspendu"
+    },
+    {
+      "id": "RF-07",
+      "criterion": "Une opération incohérente est marquée « à vérifier ».",
+      "status": "P",
+      "module": "M03",
+      "evidence": "0019 : file persistante écart/historique/nature non mappée, SQL 48325372329 SUCCESS ; UI spécifique et résolution complète restantes"
+    },
+    {
+      "id": "RF-08",
+      "criterion": "Une transaction corrigée conserve l'opération initiale et ajoute une écriture compensatoire.",
+      "status": "P",
+      "module": "M03",
+      "evidence": "48320498199 / 148361388277 PASS RF08 : compensation dépôt/retrait, second acteur, conservation initiale et rejeu ; autres familles et interface restantes"
+    },
+    {
+      "id": "RF-09",
+      "criterion": "Un identifiant opérateur déjà utilisé ne peut pas être rapproché une seconde fois.",
+      "status": "P",
+      "module": "M03",
+      "evidence": "Référence unique org/app/réseau, blocage nouvelles écritures directes après politique, replay exact ; SQL 48326713074 SUCCESS ; ancien historique non relié, multi-wallet restant"
+    },
+    {
+      "id": "RF-10",
+      "criterion": "Les opérations reçues dans le désordre ne créent pas de fausse rupture de solde.",
+      "status": "P",
+      "module": "M03",
+      "evidence": "0019 historique antérieur à dernière écriture mis en revue sans mouvement ; SQL 48322836224 PASS ; reconstruction chronologique complète restante"
+    },
+    {
+      "id": "RF-11",
+      "criterion": "Les soldes espèces et floats sont tenus dans des livres distincts.",
+      "status": "L",
+      "module": "M04",
+      "evidence": "manual treasury + gateway : espèces/OM/MTN séparés"
+    },
+    {
+      "id": "RF-12",
+      "criterion": "Une clôture compare le théorique et le réel et trace le motif de tout écart.",
+      "status": "P",
+      "module": "M04",
+      "evidence": "Écart réel/théorique attesté, motif non enregistré"
+    },
+    {
+      "id": "RF-13",
+      "criterion": "Un employé ne peut pas supprimer librement une opération financière.",
+      "status": "L",
+      "module": "M04",
+      "evidence": "Refus accès tables et opérations hors allowlist"
+    },
+    {
+      "id": "RF-14",
+      "criterion": "Une vente d'article décrémente le stock du bon site.",
+      "status": "L",
+      "module": "M05",
+      "evidence": "commerce + gateway : vente et stock site"
+    },
+    {
+      "id": "RF-15",
+      "criterion": "Une réception partielle d'achat ne crédite que la quantité réellement reçue.",
+      "status": "L",
+      "module": "M06",
+      "evidence": "48320498199 / 148361388277 PASS RF15 : réception 4/10 puis 6/10, stock exact, rejeu, refus dépassement ; UI et achat multi-lignes distincts"
+    },
+    {
+      "id": "RF-16",
+      "criterion": "Une dépense est rattachée au site et à une catégorie.",
+      "status": "L",
+      "module": "M09",
+      "evidence": "crm staff finance + gateway : charge catégorie/site"
+    },
+    {
+      "id": "RF-17",
+      "criterion": "La marge d'une prestation et d'un produit est calculée à partir des coûts disponibles.",
+      "status": "P",
+      "module": "M09",
+      "evidence": "FIFO produit attesté, commission estimée et réelle distinctes pour services 48327654740 ; coûts prestation, marge certifiée et rapprochement fonds restant"
+    },
+    {
+      "id": "RF-18",
+      "criterion": "Les transferts intersites sont confirmés par l'expéditeur et le destinataire.",
+      "status": "P",
+      "module": "M10",
+      "evidence": "Deux acteurs et versions, identité expéditeur/destinataire et transit restant"
+    },
+    {
+      "id": "RF-19",
+      "criterion": "Un responsable ne consulte pas les établissements non autorisés.",
+      "status": "L",
+      "module": "M11",
+      "evidence": "gateway, contexte site et refus site étranger"
+    },
+    {
+      "id": "RF-20",
+      "criterion": "Le compte mère consolide correctement les établissements de son organisation.",
+      "status": "L",
+      "module": "M11",
+      "evidence": "budget group : total exact et données incomplètes non inventées"
+    },
+    {
+      "id": "RF-21",
+      "criterion": "Une organisation ne peut jamais consulter les données d'une autre organisation.",
+      "status": "L",
+      "module": "M01",
+      "evidence": "SQL RLS et gateway refus org étrangère"
+    },
+    {
+      "id": "RF-22",
+      "criterion": "La révocation d'un appareil bloque ses accès serveur lors de la prochaine communication.",
+      "status": "P",
+      "module": "M01",
+      "evidence": "Révocation session prouvée, révocation appareil spécifique restante"
+    },
+    {
+      "id": "RF-23",
+      "criterion": "Une délégation expirée ne donne plus accès aux ressources.",
+      "status": "L",
+      "module": "M11",
+      "evidence": "48326713074 PASS droit manager actif puis refus après échéance et révocation, SQL local"
+    },
+    {
+      "id": "RF-24",
+      "criterion": "Un changement de rôle est journalisé et effectif côté serveur.",
+      "status": "L",
+      "module": "M01",
+      "evidence": "48326713074 PASS rôle manager accordé/révoqué, permissions effectives et 2 audits ; autres rôles non modifiés"
+    },
+    {
+      "id": "RF-25",
+      "criterion": "Une panne réseau ne bloque pas les fonctions locales prévues.",
+      "status": "P",
+      "module": "M04",
+      "evidence": "Capture Web chiffrée sous lease 8h, test mémoire WebCrypto 48326582457 SUCCESS ; PWA boot offline, Android hors réseau et synchronisation appareil réelle non prouvés"
+    },
+    {
+      "id": "RF-26",
+      "criterion": "Une synchronisation répétée ne crée pas de doublons.",
+      "status": "L",
+      "module": "M03",
+      "evidence": "replay SQL, HTTP et Chromium sans doublon"
+    },
+    {
+      "id": "RF-27",
+      "criterion": "Un conflit est présenté et résolu selon la règle métier ; aucune écriture financière n'est écrasée silencieusement.",
+      "status": "P",
+      "module": "M03",
+      "evidence": "Journal conservé, contrôle version/raison et blocage contournement 48325372329 SUCCESS ; résolution finale et ajout référence brouillon restant"
+    },
+    {
+      "id": "RF-28",
+      "criterion": "La dernière synchronisation et le nombre d'opérations en attente sont visibles.",
+      "status": "P",
+      "module": "M04",
+      "evidence": "Demande en attente visible, date dernière sync et compteur global manquants"
+    },
+    {
+      "id": "RF-29",
+      "criterion": "Les sauvegardes sont restaurables sur un nouvel appareil.",
+      "status": "N",
+      "module": "M01",
+      "evidence": "Restauration nouvel appareil non attestée"
+    },
+    {
+      "id": "RF-30",
+      "criterion": "Un ticket suit son cycle complet de création à fermeture.",
+      "status": "P",
+      "module": "M13",
+      "evidence": "0020 ticket propre résolu clôturable, replay et refus ouverture non résolue 48325372329 SUCCESS ; transitions opérateur support encore non raccordées"
+    },
+    {
+      "id": "RF-31",
+      "criterion": "Un accès support distant n'est possible qu'après autorisation explicite et traçable.",
+      "status": "P",
+      "module": "M13",
+      "evidence": "0020 consentement demandeur 15min, scope support only, finance/audio/transport false, accès tiers refusé 48325372329 ; accès distant réel et retrait consentement non livrés"
+    },
+    {
+      "id": "RF-32",
+      "criterion": "Une caméra non compatible ne produit aucune fausse alerte.",
+      "status": "P",
+      "module": "M14",
+      "evidence": "Fail closed sans équipement, caméra réelle non testée"
+    },
+    {
+      "id": "RF-33",
+      "criterion": "Les événements de sécurité ne donnent pas accès aux livres financiers.",
+      "status": "P",
+      "module": "M14",
+      "evidence": "Contrat sans accès finance, service canonique non raccordé"
+    },
+    {
+      "id": "RF-34",
+      "criterion": "L'audio est désactivé par défaut.",
+      "status": "P",
+      "module": "M14",
+      "evidence": "0020 audio_enabled false dans contrat consentement, 48325372329 SUCCESS ; matériel et transport audio non attestés"
+    },
+    {
+      "id": "RF-35",
+      "criterion": "L'IA ne valide pas de paiement, ne modifie pas un solde et ne change pas les droits seule.",
+      "status": "P",
+      "module": "M16",
+      "evidence": "Conseiller pur sans mutation, assistant connecté non attesté"
+    },
+    {
+      "id": "RF-36",
+      "criterion": "Chaque recommandation importante expose son motif.",
+      "status": "P",
+      "module": "M16",
+      "evidence": "Motif local coût manquant, couverture recommandation incomplète"
+    },
+    {
+      "id": "RF-37",
+      "criterion": "Aucun SMS brut ni PIN/OTP ne doit être envoyé au fournisseur IA.",
+      "status": "S",
+      "module": "M16",
+      "evidence": "Exclusion SMS/secret, envoi IA non raccordé"
+    },
+    {
+      "id": "RF-38",
+      "criterion": "Un abonnement n'est activé qu'après rapprochement confirmé.",
+      "status": "P",
+      "module": "M17",
+      "evidence": "Lecture rapprochement et expiration, activation réelle non raccordée"
+    },
+    {
+      "id": "RF-39",
+      "criterion": "Un paiement ambigu est soumis à validation manuelle.",
+      "status": "P",
+      "module": "M17",
+      "evidence": "0020 déclaration d'intention centrale avec montant ambigu pending_manual_review, rejet doublon, aucune activation 48325372329 SUCCESS ; revue centrale réelle restante"
+    },
+    {
+      "id": "RF-40",
+      "criterion": "Un paiement déjà utilisé ne peut pas activer un second abonnement.",
+      "status": "P",
+      "module": "M17",
+      "evidence": "0020 référence de déclaration paiement unique app/provider et lecture correspondance canonique ; aucune consommation/activation réelle testée"
+    },
+    {
+      "id": "RF-41",
+      "criterion": "Les exports PDF et Excel portent le nom du site et la date.",
+      "status": "L",
+      "module": "M18",
+      "evidence": "48319276492 independent PDF/XLSX; prior scope and read-right tests 48318822883"
+    },
+    {
+      "id": "RF-42",
+      "criterion": "Les droits d'export sont contrôlés.",
+      "status": "L",
+      "module": "M18",
+      "evidence": "48319276492 independent PDF/XLSX; prior scope and read-right tests 48318822883"
+    },
+    {
+      "id": "RF-43",
+      "criterion": "Une version APK inférieure à la version minimale est bloquée après information et procédure de mise à jour.",
+      "status": "N",
+      "module": "M01",
+      "evidence": "Version APK minimale non raccordée"
+    },
+    {
+      "id": "RF-44",
+      "criterion": "Une APK dont la signature n'est pas reconnue ne peut pas synchroniser et déclenche une alerte.",
+      "status": "N",
+      "module": "M01",
+      "evidence": "Signature APK vérifiée serveur/alerte non raccordée"
+    },
+    {
+      "id": "RF-45",
+      "criterion": "Les contrats et consentements requis sont disponibles avant les fonctions qui les nécessitent.",
+      "status": "P",
+      "module": "M07",
+      "evidence": "Consentements fidélité/support, contrats complets manquants"
+    },
+    {
+      "id": "REUSE-01",
+      "criterion": "Source donneur et SHA identifiés, compatibilité/licence/dépendances vérifiées, périmètre importé et exclusions documentés",
+      "status": "P",
+      "module": "M01",
+      "evidence": "Relecture 5 SHA historiques conformes, imports externes directs absents ; licence explicite non trouvée racine donneur, autres portages non intégralement audités"
+    },
+    {
+      "id": "REUSE-02",
+      "criterion": "Calculs FCFA exacts, bornes, montants invalides, aucune fuite de principal vers le CA",
+      "status": "L",
+      "module": "M09",
+      "evidence": "Montants sûrs, principal exclu, tests SQL/Web"
+    },
+    {
+      "id": "REUSE-03",
+      "criterion": "Auth et accès KIOSKO uniquement ; comptes d'autres apps et sites non autorisés refusés côté serveur",
+      "status": "L",
+      "module": "M01",
+      "evidence": "Refus autre app/site/acteur, Auth synthétique"
+    },
+    {
+      "id": "REUSE-04",
+      "criterion": "Réception SMS avec consentement, permission et provenance ; message PIN/OTP rejeté sans stockage/affichage ; notification seule non vérifiante",
+      "status": "S",
+      "module": "M03",
+      "evidence": "SMS suspendu"
+    },
+    {
+      "id": "REUSE-05",
+      "criterion": "Corpus agent OM/MoMo et réseaux compatibles : dépôt/retrait/approvisionnement/déstockage/C2C, ordre perturbé, doublon, faux SMS, contrôle du solde et file à classer",
+      "status": "P",
+      "module": "M03",
+      "evidence": "0019 et 0021 : registre déclaratif principal et services configurables, références uniques dans chaque périmètre, SQL 48327654740 ; rapprochement entre registres, C2C et déstockage complets restant"
+    },
+    {
+      "id": "REUSE-06",
+      "criterion": "Caisse commerciale, espèces et wallets séparés ; double confirmation intersite, écarts et écritures compensatoires ; pas de double consolidation",
+      "status": "P",
+      "module": "M04",
+      "evidence": "Livres principaux séparés, compensation et caisse commerciale complète restantes"
+    },
+    {
+      "id": "REUSE-07",
+      "criterion": "POS produit/prestation, achats multi-lignes, réception partielle, inventaire, sérialisation/validité, export/import contrôlé, aucune donnée pharma/resto",
+      "status": "P",
+      "module": "M06",
+      "evidence": "Stock/vente/import aperçu; achats complexes restants"
+    },
+    {
+      "id": "REUSE-08",
+      "criterion": "CRM, créances, crédit partiel et fidélité éligible ; dépôt/retrait brut ne crée aucun point",
+      "status": "P",
+      "module": "M07",
+      "evidence": "48327654740 PASS CRM échéances CANAL+/ENEO, consentement retrait/rejeu, prépayé sans rappel récurrent ; relances in-app, fidélité interne, récupération brouillon et règlement fournisseur non livrés"
+    },
+    {
+      "id": "REUSE-09",
+      "criterion": "Shifts, rôle, pointage facultatif et délégation ; preuve GPS soumise à politique, aucune collecte permanente",
+      "status": "P",
+      "module": "M08",
+      "evidence": "48328384226 PASS self attendance linked account, own profile only, sequence, replay, role revocation ; planning et pointage administratif repris, GPS facultatif non intégré, réassociation RH et appareil restant"
+    },
+    {
+      "id": "REUSE-10",
+      "criterion": "Multisite modes indépendant/centralisé/hybride, quotas propres, hors périmètre refusé, agrégats justes",
+      "status": "P",
+      "module": "M11",
+      "evidence": "Modes UI et agrégats; quotas persistants restants"
+    },
+    {
+      "id": "REUSE-11",
+      "criterion": "Offline Android/Web : idempotence, conflit durable, redémarrage, changement de compte, recul horloge et retour réseau sans mélange",
+      "status": "P",
+      "module": "M04",
+      "evidence": "48321246806 tests instrumentés Room/Keystore; 48326582457 capture Web chiffrée, recul horloge et reprise simulée ; boot offline et Android capture non attestés"
+    },
+    {
+      "id": "REUSE-12",
+      "criterion": "Support FAQ/ticket/média autorisé et journalisé ; accès financier interdit par défaut, une conversation ne s'ouvre pas au mauvais tenant",
+      "status": "P",
+      "module": "M13",
+      "evidence": "0020 demande assistance consentie scope support uniquement et clôture ticket résolu, 48325372329 ; médias et cycle opérateur restant"
+    },
+    {
+      "id": "REUSE-13",
+      "criterion": "Connecteur NAXA SECURITY : équipements compatibles uniquement, scopes par site, aucune alerte inventée, audio off, qualification physique distincte",
+      "status": "P",
+      "module": "M14",
+      "evidence": "Contrat consentement audio off, finance false, aucun transport ; matériel canonique non raccordé"
+    },
+    {
+      "id": "REUSE-14",
+      "criterion": "Parrainage idempotent après paiement réel, aucun auto-parrainage, règles KIOSKO sans reprise de barème voisin",
+      "status": "P",
+      "module": "M15",
+      "evidence": "Registre et éligibilité lecture, récompense réelle absente"
+    },
+    {
+      "id": "REUSE-15",
+      "criterion": "IA avec motif et données insuffisantes signalées ; refus de modifier solde, droits ou paiement sans action humaine",
+      "status": "P",
+      "module": "M16",
+      "evidence": "Signaux locaux, intégration assistant restante"
+    },
+    {
+      "id": "REUSE-16",
+      "criterion": "Facturation quatre prix, cycle 1/12 uniquement, rejet 3/6, preuve de paiement canonique et activation après contrôle ; tests concurrence et replay",
+      "status": "P",
+      "module": "M17",
+      "evidence": "0020 déclaration paiement liée intention centrale, référence unique, ambiguïté en revue 48325372329 ; consommation preuve et activation atomique non construites"
+    },
+    {
+      "id": "REUSE-17",
+      "criterion": "Exports PDF/Excel réellement générés et ouverts, métadonnées, total rapprochement, accès comptable limité",
+      "status": "P",
+      "module": "M18",
+      "evidence": "Independent open SUCCESS 48319276492; total reconciliation and detailed accounting rights incomplete"
+    },
+    {
+      "id": "REUSE-18",
+      "criterion": "Parité Android natif/Web/PWA, aucun texte technique ou donnée de démo exposé en parcours commercial, aucune régression donneur/backend partagé",
+      "status": "P",
+      "module": "M01",
+      "evidence": "Android déclaration 9 natures construite; 48326582369 8/8 SUCCESS, parité intégrale et appareil physique non attestés"
+    }
+  ],
+  "latestEvidence": {
+    "sql": 48320498199,
+    "sqlJob": 148361388277,
+    "modules": 48320498094,
+    "previousInstrumented": 48319276665
+  },
+  "declarativeProposal": {
+    "status": "APPROVED",
+    "originalSmsCriteriaUnchanged": true,
+    "substitutes": [
+      {
+        "id": "DEC-01",
+        "source": "RF-01/RF-05",
+        "criterion": "Identifiant idempotent + référence unique",
+        "status": "P"
+      },
+      {
+        "id": "DEC-02",
+        "source": "RF-02",
+        "criterion": "Déclaration hors ligne chiffrée, synchronisation et droits bornés",
+        "status": "P"
+      },
+      {
+        "id": "DEC-03",
+        "source": "RF-03/RF-37",
+        "criterion": "Champs fermés sans SMS brut ni PIN/OTP ; aucune transmission IA",
+        "status": "P"
+      },
+      {
+        "id": "DEC-04",
+        "source": "RF-04",
+        "criterion": "File de classement persistante",
+        "status": "P"
+      },
+      {
+        "id": "DEC-05",
+        "source": "RF-06",
+        "criterion": "Déclaration de paiement sans activation automatique",
+        "status": "P"
+      },
+      {
+        "id": "DEC-06",
+        "source": "REUSE-04",
+        "criterion": "Provenance manuelle et consentements appropriés",
+        "status": "P"
+      }
+    ],
+    "groups": [
+      {
+        "name": "A — Collecte déclarative, caisse et rapprochement",
+        "ids": [
+          "RF-07",
+          "RF-08",
+          "RF-09",
+          "RF-10",
+          "RF-12",
+          "RF-17",
+          "RF-18",
+          "RF-27",
+          "REUSE-05",
+          "REUSE-06"
+        ],
+        "description": "Fintech, comptabilité, trésorerie : 0019 qualifié pour dépôt/retrait/approvisionnement; référence et incohérence. Motifs de clôture, autres mouvements, rapprochement historique, multi-wallet et règles commissions à terminer."
+      },
+      {
+        "name": "B — Identités, droits et appareils",
+        "ids": [
+          "RF-22",
+          "RF-23",
+          "RF-24",
+          "RF-43",
+          "RF-44",
+          "REUSE-09",
+          "REUSE-10"
+        ],
+        "description": "IAM, Android release : délégations à expiration serveur et journal des rôles, preuve d'attestation signée et politique version APK; ne jamais croire une signature déclarée par client."
+      },
+      {
+        "name": "C — Offline, reprise et sauvegarde",
+        "ids": [
+          "RF-25",
+          "RF-28",
+          "RF-29",
+          "REUSE-11",
+          "REUSE-18"
+        ],
+        "description": "Offline-first : lease borné, queue chiffrée, contrôle du temps, réconciliation sans doublon, restauration autorisée sur nouvel appareil; 2 tests instrumentés Room/Keystore réussis, pas de lease ni parité complète."
+      },
+      {
+        "name": "D — Commerce, fidélité et rapports",
+        "ids": [
+          "REUSE-07",
+          "REUSE-08",
+          "REUSE-17"
+        ],
+        "description": "ERP et comptabilité : achats multi-lignes, prestations, consommation des points et export complet; réceptions partielles et exports existants repris."
+      },
+      {
+        "name": "E — Support, sécurité physique et IA",
+        "ids": [
+          "RF-30",
+          "RF-31",
+          "RF-32",
+          "RF-33",
+          "RF-34",
+          "RF-35",
+          "RF-36",
+          "RF-45",
+          "REUSE-12",
+          "REUSE-13",
+          "REUSE-15"
+        ],
+        "description": "Cybersécurité, support, IA : tickets complets et consentement; aucune caméra/audio ou accès distant sans preuve et autorisation; assistant explicatif sans écriture financière."
+      },
+      {
+        "name": "F — Paiements, abonnement et croissance",
+        "ids": [
+          "RF-38",
+          "RF-39",
+          "RF-40",
+          "REUSE-14",
+          "REUSE-16"
+        ],
+        "description": "Fintech et My NAXA : déclaration séparée des opérations agents, revue manuelle des ambiguïtés, preuve canonique et consommation unique atomique; aucun déclenchement de récompense avant preuve."
+      },
+      {
+        "name": "G — Capitalisation",
+        "ids": [
+          "REUSE-01"
+        ],
+        "description": "Architecte plateforme : provenance SHA, droits et dépendances donneurs."
+      }
+    ],
+    "evidence": {
+      "sql": 48322836224,
+      "web": 48322836176,
+      "instrumented": 48321246806,
+      "policySql": 48325372329,
+      "nativeMatrix": 48326582369,
+      "webCapture": 48326582457,
+      "finalSql": 48326713074
+    },
+    "approved": {
+      "independent": "direct",
+      "missingReference": "draft",
+      "validation": "exceptions",
+      "commissions": "mixed",
+      "offline": "secure"
+    }
+  },
+  "serviceExtension": {
+    "status": "PARTIAL",
+    "scope": "Catalogue extensible, CRM et pointage ; critères d'extension distincts du dénominateur RF/REUSE",
+    "evidence": {
+      "sql": 48328384226,
+      "previousSql": 48327654740,
+      "web": 48328384154,
+      "androidPrevious": 48327916470
+    },
+    "checks": [
+      {
+        "criterion": "Catalogue services paramétrable, service récurrent ou ponctuel",
+        "status": "L"
+      },
+      {
+        "criterion": "CANAL+ échéance client, rappel, renouvellement déclaré et dédoublonnage",
+        "status": "L"
+      },
+      {
+        "criterion": "ENEO facture, retrait et rétablissement des relances, recharge prépayée sans rappel",
+        "status": "L"
+      },
+      {
+        "criterion": "Pointage individuel et administratif, isolation et révocation",
+        "status": "L"
+      },
+      {
+        "criterion": "Commission estimée distincte de la commission réelle, référence facultative en brouillon",
+        "status": "L"
+      },
+      {
+        "criterion": "UI et parité complète Web/Android, push et test appareil",
+        "status": "P"
+      },
+      {
+        "criterion": "Règlement fournisseur, rapprochement financier global et résolution brouillons",
+        "status": "P"
+      }
+    ]
+  }
+}

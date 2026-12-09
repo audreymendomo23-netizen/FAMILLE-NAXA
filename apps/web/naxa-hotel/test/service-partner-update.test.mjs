@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+const eq=assert.equal;
+import {servicePartnerUpdate} from '../src/service-partner-update.mjs';
+const grant={"status":"active","sourceApp":"naxa-services","targetApp":"naxa-hotel","organizationId":"o","siteId":"s","providerId":"p","transportVerified":true,"expiresAt":200};
+const ev={"id":"e","sourceApp":"naxa-services","requestRef":"ref","providerId":"p","offerId":"of","organizationId":"o","siteId":"s","expectedVersion":1,"evidenceRef":"proof","occurredAt":95,"type":"accepted"};
+const sx={"handoff":{"id":"h","organizationId":"o","siteId":"s","providerId":"p","offerId":"of","partnerRequestRef":"ref","ownerApp":"naxa-services","version":1,"updatedAt":90,"state":"submitted"},"event":{"id":"e","sourceApp":"naxa-services","requestRef":"ref","providerId":"p","offerId":"of","organizationId":"o","siteId":"s","expectedVersion":1,"evidenceRef":"proof","occurredAt":95,"type":"accepted"},"grant":{"status":"active","sourceApp":"naxa-services","targetApp":"naxa-hotel","organizationId":"o","siteId":"s","providerId":"p","transportVerified":true,"expiresAt":200},"now":100};
+test("accepted partner request",()=>eq(servicePartnerUpdate(sx).to,'accepted'));
+test("unverified transport denied",()=>eq(servicePartnerUpdate({...sx,grant:{...grant,transportVerified:false}}).reason,'PARTNER_GRANT_REQUIRED'));
+test("foreign provider denied",()=>eq(servicePartnerUpdate({...sx,event:{...ev,providerId:'other'}}).reason,'EVENT_SCOPE'));
+test("completion cannot skip execution",()=>eq(servicePartnerUpdate({...sx,event:{...ev,type:'completed'}}).reason,'TRANSITION_DENIED'));
+test("no automatic charge",()=>eq(servicePartnerUpdate(sx).chargeConfirmed,false));

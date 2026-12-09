@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+const eq=assert.equal;
+import {reconcileSchoolPayment} from '../server/payment-transaction.mjs';
+const pc={"id":"p","schoolId":"s","studentId":"st","yearId":"y","claimId":"cl","expectedVersion":1};
+const px={"authorized":true,"claim":{"id":"cl","schoolId":"s","studentId":"st","yearId":"y","feeId":"f","beneficiaryRef":"b","transactionRef":"t","amountXaf":500},"source":{"id":"cl","schoolId":"s","studentId":"st","yearId":"y","feeId":"f","beneficiaryRef":"b","transactionRef":"t","amountXaf":500,"verified":true,"kind":"official_statement","evidenceRef":"statement","status":"settled"},"actor":{"id":"a","deviceId":"d","schoolId":"s","role":"accountant"},"fee":{"id":"f","schoolId":"s","studentId":"st","yearId":"y","outstanding":1000,"version":1},"priorRefs":[]};
+const repo=(x,prior=null)=>({transaction:async run=>run({lockAuthorizedPaymentContext:async()=>x,findPaymentCommit:async()=>prior,commitPaymentAndReceipt:async y=>({receiptRef:'receipt',feeVersion:y.fee.version})})});
+test("verified payment and receipt",async()=>eq((await reconcileSchoolPayment({command:pc,repository:repo(px)})).receiptRef,'receipt'));
+test("photo insufficient",async()=>eq((await reconcileSchoolPayment({command:pc,repository:repo({...px,source:{...px.source,kind:'photo'}})})).reason,'UNCONFIRMED_EVIDENCE'));
+test("surplus not diverted",async()=>eq((await reconcileSchoolPayment({command:pc,repository:repo({...px,fee:{...px.fee,outstanding:100}})})).reason,'SURPLUS_REQUIRES_REVIEW'));
+test("replayed provider ref rejected",async()=>eq((await reconcileSchoolPayment({command:pc,repository:repo({...px,priorRefs:['t']})})).reason,'SCOPE_OR_DUPLICATE'));
+test("foreign device replay denied",async()=>eq((await reconcileSchoolPayment({command:pc,repository:repo(px,{command:pc,actorId:'a',deviceId:'x'})})).reason,'COMMAND_COLLISION'));

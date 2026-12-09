@@ -1,0 +1,44 @@
+name: KIOSKO — independent PDF XLSX functional opening
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/apps/kiosko/RECETTES_FONCTIONNELLES.json'
+      - 'apps/web/kiosko/src/connected-report.mjs'
+      - 'apps/web/kiosko/test/export-functional-fixture.mjs'
+      - '.github/workflows/kiosko-export-functional.yml'
+permissions:
+  contents: read
+jobs:
+  documents:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - name: Generate and open both formats independently
+        run: |
+          set -euo pipefail
+          node apps/web/kiosko/test/export-functional-fixture.mjs /tmp/kiosko-exports
+          pdfinfo /tmp/kiosko-exports/journal.pdf
+          pdftotext /tmp/kiosko-exports/journal.pdf /tmp/kiosko-exports/journal.txt
+          python3 - <<'PY'
+          import zipfile, pathlib, xml.etree.ElementTree as ET
+          p=pathlib.Path('/tmp/kiosko-exports')
+          expected=['Site Alpha','2026-12-10','1000','recorded_unverified']
+          text=(p/'journal.txt').read_text()
+          assert all(x in text for x in expected), text
+          with zipfile.ZipFile(p/'journal.xlsx') as z:
+              assert z.testzip() is None
+              for f in z.namelist(): ET.fromstring(z.read(f))
+              sheet=ET.fromstring(z.read('xl/worksheets/sheet1.xml'))
+              cells=[x.text for x in sheet.iter('{http://schemas.openxmlformats.org/spreadsheetml/2006/main}t')]
+              assert all(x in cells for x in expected), cells
+          print('PASS independent PDF and OOXML opening, site name, Douala date, amount and status')
+          PY

@@ -1,0 +1,10 @@
+import {readFileSync,existsSync} from 'node:fs';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+const root=new URL('../../../../',import.meta.url);
+const registry=JSON.parse(readFileSync(new URL('docs/apps/kiosko/RECETTES_FONCTIONNELLES.json',root),'utf8'));
+if(registry.criteria.length!==63||new Set(registry.criteria.map(x=>x.id)).size!==63||registry.modules.length!==18)throw Error('INVALID_REGISTRY');
+const m=registry.modules.find(x=>x.id===process.argv[2]);if(!m||!m.tests.length)throw Error('INVALID_MODULE');
+const files=m.tests.map(x=>{if(!/^[a-z0-9-]+\.test\.mjs$/.test(x)||x.includes('sms-intake'))throw Error('INVALID_TEST');const f=fileURLToPath(new URL(x,import.meta.url));if(!existsSync(f))throw Error('MISSING_TEST '+x);return f});
+console.log('FUNCTIONAL MODULE '+m.id+' '+m.name+' — existing tests only; remaining: '+m.reserve);
+const r=spawnSync(process.execPath,['--test',...files],{stdio:'inherit'});if(r.error)throw r.error;process.exitCode=r.status??1;

@@ -1,0 +1,27 @@
+name: DUO — P03 qualification partenaires
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/duo-p03-partner-qualification.yml'
+      - 'packages/core-web/src/operations/duo-partner-*.mjs'
+      - 'packages/core-web/src/operations/duo-security-*.mjs'
+      - 'packages/core-web/test/operations/duo-partner-p03.test.mjs'
+      - 'apps/web/naxa-hotel/server/partner-p03.mjs'
+      - 'apps/web/naxa-hotel/src/folio-policy.mjs'
+      - 'apps/web/naxa-hotel/src/service-partner-update.mjs'
+      - 'apps/web/campus237/server/*meeting*.mjs'
+      - 'apps/web/campus237/src/meeting-access.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  partners:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test packages/core-web/test/operations/duo-partner-p03.test.mjs

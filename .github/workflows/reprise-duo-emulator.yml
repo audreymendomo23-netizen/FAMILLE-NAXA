@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/reprise-duo-emulator.yml'
+      - 'scripts/duo/boot-lab-emulator.sh'
       - 'packages/duo-android/**'
       - 'apps/android/campus237/**'
       - 'apps/android/naxa-hotel/**'
@@ -14,7 +15,7 @@ jobs:
   room:
     name: "Room / ${{ matrix.app }}"
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 55
     strategy:
       fail-fast: false
       matrix:
@@ -42,37 +43,45 @@ jobs:
           ls -l /dev/kvm
           test -r /dev/kvm
           test -w /dev/kvm
-      - name: Install Android SDK and boot test device
+      - name: Install Android SDK and build test APKs before boot
         shell: bash
         run: |
           set -euo pipefail
           sdk="${ANDROID_SDK_ROOT:-${ANDROID_HOME:?SDK absent}}"
           manager="$sdk/cmdline-tools/latest/bin/sdkmanager"
-          "$manager" --sdk_root="$sdk" "platforms;android-35" "build-tools;35.0.0" "platform-tools" "emulator" "system-images;android-35;google_apis;x86_64"
-          "$sdk/emulator/emulator" -accel-check
-          echo no | "$sdk/cmdline-tools/latest/bin/avdmanager" create avd -n duo_ci -k "system-images;android-35;google_apis;x86_64" --force
-          "$sdk/emulator/emulator" -avd duo_ci -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > "$RUNNER_TEMP/duo-emulator.log" 2>&1 &
-          adb="$sdk/platform-tools/adb"
-          timeout 300 "$adb" wait-for-device
-          ready=0
-          for i in $(seq 1 120); do
-            if [ "$("$adb" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ]; then ready=1; break; fi
-            sleep 2
-          done
-          test "$ready" = 1
-          "$adb" shell input keyevent 82
+          "$manager" --sdk_root="$sdk" "platforms;android-35" "build-tools;35.0.0" "platform-tools" "emulator" "system-images;android-35;google_apis;x86_64" "system-images;android-34;default;x86_64"
+          gradle --no-daemon ":${{ matrix.app }}:assembleDebug" ":${{ matrix.app }}:assembleDebugAndroidTest"
+      - name: Verify and install emulator native runtime dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk="${ANDROID_SDK_ROOT:-${ANDROID_HOME:?SDK absent}}"
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libpulse0 libnss3 libx11-6 libxcb1 libxcomposite1 libxcursor1 libxi6 libxrandr2 libxrender1 libxext6 libxfixes3 libxdamage1 libxkbcommon0 libxkbcommon-x11-0 libgl1 libegl1 libgbm1 libdrm2 libasound2t64 libdbus-1-3 libfontconfig1 libfreetype6
+          qemu="$sdk/emulator/qemu/linux-x86_64/qemu-system-x86_64"
+          test -x "$qemu"
+          export LD_LIBRARY_PATH="$sdk/emulator/lib64:$sdk/emulator/lib64/qt/lib:${LD_LIBRARY_PATH:-}"
+          ldd "$qemu" | tee "$RUNNER_TEMP/duo-emulator-dependencies.log"
+          if grep -q 'not found' "$RUNNER_TEMP/duo-emulator-dependencies.log"; then exit 1; fi
+          "$sdk/emulator/emulator" -version
+      - name: Boot explicit emulator and verify ADB
+        shell: bash
+        run: |
+          bash scripts/duo/boot-lab-emulator.sh
       - name: Execute instrumented Room tests
-        run: gradle --no-daemon ":${{ matrix.app }}:connectedDebugAndroidTest"
-      - name: Verify actual execution of all three tests
+        run: ANDROID_SERIAL=emulator-5554 gradle --no-daemon ":${{ matrix.app }}:connectedDebugAndroidTest"
+      - name: Verify actual execution of both Room suites
         shell: bash
         run: |
           python3 - <<'PY'
           import pathlib, xml.etree.ElementTree as ET
           root=pathlib.Path("apps/android/${{ matrix.app }}/build/outputs/androidTest-results")
-          cases=[x for p in root.rglob("*.xml") for x in ET.parse(p).iter("testcase") if x.get("classname","").endswith("ScopedOutboxInstrumentedTest")]
-          assert len(cases)==3, f"expected exactly 3 tests, got {len(cases)}"
+          cases=[x for p in root.rglob("*.xml") for x in ET.parse(p).iter("testcase") if x.get("classname","").endswith(("ScopedOutboxInstrumentedTest","CommandOutboxV2InstrumentedTest","NativeWorkspaceInstrumentedTest"))]
+          assert len(cases)==9, f"expected exactly 9 tests, got {len(cases)}"
+          assert sum(x.get("classname","").endswith("CommandOutboxV2InstrumentedTest") for x in cases)==3
           assert all(not any(x.find(tag) is not None for tag in ("failure","error","skipped")) for x in cases)
-          print("3 instrumented Room tests passed")
+          assert sum(x.get("classname","").endswith("NativeWorkspaceInstrumentedTest") for x in cases)==3
+          print("9 instrumented Room/workspace tests passed")
           PY
       - uses: actions/upload-artifact@v4
         if: always()
@@ -80,6 +89,7 @@ jobs:
           name: room-results-${{ matrix.app }}
           path: |
             apps/android/${{ matrix.app }}/build/outputs/androidTest-results/
-            ${{ runner.temp }}/duo-emulator.log
+            ${{ runner.temp }}/duo-emulator*.log
+            ${{ runner.temp }}/duo-adb*.log
           if-no-files-found: warn
           retention-days: 7

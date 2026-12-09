@@ -1,0 +1,33 @@
+name: KIOSKO — Chromium recovery and responsive
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/apps/kiosko/RECETTES_FONCTIONNELLES.json'
+      - 'apps/web/kiosko/**'
+      - '.github/workflows/kiosko-browser.yml'
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --workspace @famille/kiosko-web --include-workspace-root=false --ignore-scripts
+      - run: |
+          npm install --prefix /tmp/kiosko-browser --no-audit --no-fund playwright@1.51.1
+          /tmp/kiosko-browser/node_modules/.bin/playwright install --with-deps chromium
+      - run: |
+          set -euo pipefail
+          npm run dev --workspace @famille/kiosko-web -- --host 127.0.0.1 --port 4173 --strictPort > /tmp/kiosko-vite.log 2>&1 &
+          trap 'kill $! || true; cat /tmp/kiosko-vite.log' EXIT
+          for i in $(seq 1 40); do if curl -fsS http://127.0.0.1:4173/test/browser-fixture.html >/dev/null; then break; fi; sleep 1; done
+          cp apps/web/kiosko/test/browser-qualification.mjs /tmp/kiosko-browser/qualification.mjs
+          node /tmp/kiosko-browser/qualification.mjs

@@ -558,4 +558,24 @@ await check('organization cohort candidate generated from live roster and indepe
  await run('organization-cohort-propose',{...d,id:'cohort-renewed',version:2},author);
  assert.equal(businessView(s,author).organizationCohortProposals.find(x=>x.id==='cohort-renewed').status,'pending');
 });
+
+// Requalify main's dual-control onboarding and classification in an isolated workspace fixture.
+{
+ let s=emptyBusinessState(),seq=0;
+ const run=async(action,data,c=ctx,ports={},requestId='merge'+(++seq))=>{const r=await applyBusinessCommand(s,c,{requestId,action,data},ports);s=r.state;return r.result};
+ const publish=async(id,kind,value)=>{await run('policy-save',{id,kind,version:1,value});await run('policy-publish',{id,version:1},other)};
+ await run('party-create',party);
+const cRule={pairs:[{segmentId:'sme',territoryId:'north'},{segmentId:'retail',territoryId:'south'}]};
+const classification={partyId:'org',policyId:'classification',version:1,segmentId:'sme',territoryId:'north',expectedRevision:0,reason:'Synthetic qualification'};
+await check('classification policy and permitted pair only',async()=>{await assert.rejects(()=>run('policy-save',{id:'bad-classification',kind:'classification',version:1,value:{pairs:[cRule.pairs[0],cRule.pairs[0]]}}),/INVALID_INPUT/);await publish('classification','classification',cRule);await assert.rejects(()=>run('party-classify',{...classification,territoryId:'south'}),/CONFIGURATION_REQUIRED/);assert.equal((await run('party-classify',classification,ctx,{},'classify')).revision,1);assert.equal((await run('party-classify',classification,ctx,{},'classify')).replayed,true);await assert.rejects(()=>run('party-classify',classification),/STALE_REVISION/)});
+await check('classification scoped denial including replay',async()=>{await assert.rejects(()=>run('party-classify',classification,{...ctx,accessMode:'scoped',objectGrants:[]},{},'classify'),/FORBIDDEN/);assert.equal(businessView(s,{...ctx,capabilities:['support']}).parties[0].classification,undefined);assert.equal(s.parties[0].classificationHistory.length,1)});
+const onboarding={productId:'P',title:'Synthetic onboarding',steps:[{id:'welcome',label:'Welcome',dueMinutes:60},{id:'setup',label:'Setup',dueMinutes:120}]};
+const plan={id:'onboard',partyId:'org',policyId:'onboarding',version:1};
+await check('onboarding published plan, exact deadlines and duplicate prevention',async()=>{await publish('onboarding','onboarding',onboarding);assert.equal((await run('onboarding-start',plan)).status,'STARTED');assert.equal(s.onboardingPlans[0].steps[0].dueAt,'2026-12-06T01:00:00.000Z');await assert.rejects(()=>run('onboarding-start',{...plan,id:'duplicate'}),/ALREADY_EXISTS/);assert.equal(businessView(s,{...ctx,now:'2026-12-06T01:01:00.000Z'}).onboardingPlans[0].steps[0].overdue,true)});
+const step={id:'onboard',partyId:'org',stepId:'welcome',expectedRevision:1,evidenceRef:'proof'};
+await check('onboarding dual control, return and revision',async()=>{await run('onboarding-submit',step);await assert.rejects(()=>run('onboarding-approve',{...step,expectedRevision:2}),/SELF_APPROVAL/);await run('onboarding-return',{...step,expectedRevision:2},other);await assert.rejects(()=>run('onboarding-submit',step),/STALE_REVISION/);await run('onboarding-submit',{...step,expectedRevision:3});await run('onboarding-approve',{...step,expectedRevision:4},other)});
+await check('onboarding completes only with all independent approvals',async()=>{const next={...step,stepId:'setup',expectedRevision:5};await run('onboarding-submit',next);assert.equal((await run('onboarding-approve',{...next,expectedRevision:6},other)).status,'COMPLETED');assert.equal(s.onboardingPlans[0].history.length,6);assert.equal(businessView(s,{...ctx,capabilities:['support']}).onboardingPlans.length,0)});
+await check('onboarding access revoked and forged party rejected',async()=>{await assert.rejects(()=>run('onboarding-start',{...plan,id:'blocked'},{...ctx,accessMode:'scoped',objectGrants:[]}),/FORBIDDEN/);await run('party-create',{id:'org3',kind:'organization',name:'Other synthetic',sourceRef:null});await assert.rejects(()=>run('onboarding-submit',{...step,partyId:'org3'}),/FORBIDDEN/)});
+
+}
 console.log('NAXA360_BUSINESS_CORE_PASS '+n);

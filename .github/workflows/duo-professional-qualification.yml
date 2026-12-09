@@ -1,0 +1,27 @@
+name: DUO — qualification ciblée des interfaces professionnelles
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/duo-professional-qualification.yml'
+      - 'packages/core-web/src/operations/duo-workspace-*.mjs'
+      - 'packages/core-web/src/operations/duo-professional-http.mjs'
+      - 'packages/core-web/src/operations/duo-browser-host.mjs'
+      - 'packages/core-web/test/operations/duo-workspace-*.test.mjs'
+      - 'packages/core-web/test/operations/duo-professional-http.test.mjs'
+      - 'apps/web/naxa-hotel/server/professional-http.mjs'
+      - 'apps/web/campus237/server/professional-http.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gateway:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify server-only gateway and reference directory
+        run: node --test packages/core-web/test/operations/duo-workspace-http.test.mjs packages/core-web/test/operations/duo-professional-http.test.mjs packages/core-web/test/operations/duo-connected-workspace.test.mjs

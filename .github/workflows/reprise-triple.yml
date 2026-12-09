@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/reprise-triple.yml'
       - 'packages/duo-android/**'
+      - 'packages/core-web/src/operations/duo-*.mjs'
+      - 'packages/core-web/test/operations/duo-*.test.mjs'
       - 'packages/core-web/src/inventory/duo-stock-import.mjs'
       - 'packages/core-web/test/duo-stock-import.test.mjs'
       - 'packages/core-web/src/billing/duo-receipt.mjs'
@@ -78,6 +80,10 @@ jobs:
           assert len(cases)==5, f"expected 5, got {len(cases)}"
           assert all(not any(x.find(tag) is not None for tag in ("failure","error","skipped")) for x in cases)
           print("5 shared JVM tests passed")
+          online=[x for p in root.rglob("*.xml") for x in ET.parse(p).iter("testcase") if x.get("classname","").endswith("NativeOnlineBusinessTest")]
+          assert len(online)==5, f"expected 5 online business tests, got {len(online)}"
+          assert all(not any(x.find(tag) is not None for tag in ("failure","error","skipped")) for x in online)
+          print("5 online business JVM tests passed")
           PY
   common:
     name: "Contrats et ressources communes — qualification technique"

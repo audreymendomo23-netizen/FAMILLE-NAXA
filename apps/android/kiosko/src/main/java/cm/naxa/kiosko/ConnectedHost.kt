@@ -33,8 +33,9 @@ object NativeSitePolicy {
    sites=NativeSitePolicy.authorized(app,actor,values);status=if(sites.isEmpty())"Aucun établissement autorisé. Consultez My NAXA." else "Sélectionnez votre établissement."
   }catch(e:Exception){sites=emptyList();chosen=null;status="Session indisponible ou accès refusé."}
  }
+ var business by remember{mutableStateOf(false)}
  val current=chosen
- if(current!=null)ConnectedTreasuryScreen(current.scope,gateway,current.canWrite)
+ if(current!=null) { if(business) ConnectedBusinessReadScreen(current.scope,gateway,current.canWrite){business=false} else ConnectedTreasuryScreen(current.scope,gateway,current.canWrite,onBusiness={business=true}) }
  else Column(Modifier.fillMaxSize().padding(20.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
   Text("KIOSKO",style=MaterialTheme.typography.headlineMedium);Text(status)
   sites.forEach{s->Button(onClick={chosen=s},modifier=Modifier.fillMaxWidth()){Text(s.name)}}

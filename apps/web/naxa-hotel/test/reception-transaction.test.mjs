@@ -1,0 +1,12 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {executeReception} from '../server/reception-transaction.mjs';
+const eq=assert.equal;
+const command={"organizationId":"o","siteId":"s","id":"c","stayId":"st","roomId":"r","action":"checkin","expectedVersion":1,"roomVersion":2};
+const ctx={"authorized":true,"stay":{"organizationId":"o","siteId":"s","id":"st","roomId":"r","version":1,"status":"confirmed","tariffConfirmed":true,"registrationVerified":true,"customerRef":"cust"},"room":{"organizationId":"o","siteId":"s","id":"r","version":2,"status":"vacant_clean"},"actor":{"organizationId":"o","siteId":"s","id":"u","deviceId":"d","role":"reception"}};
+const checkout={"authorized":true,"stay":{"organizationId":"o","siteId":"s","id":"st","roomId":"r","version":1,"status":"open","tariffConfirmed":true,"registrationVerified":true,"customerRef":"cust"},"room":{"organizationId":"o","siteId":"s","id":"r","version":2,"status":"occupied"},"actor":{"organizationId":"o","siteId":"s","id":"u","deviceId":"d","role":"reception"},"ledgerComplete":true,"entries":[],"key":{"organizationId":"o","siteId":"s","stayId":"st","status":"returned"}};
+const repo=(ctx,prior=null)=>({transaction:async run=>run({lockAuthorizedReceptionContext:async()=>ctx,findCommittedReception:async()=>prior,commitReceptionPair:async x=>({stayVersion:x.stay.version,roomVersion:x.room.version})})});
+test("checkin pair",async()=>eq((await executeReception({command,repository:repo(ctx)})).roomVersion,3));
+test("dirty room denied",async()=>eq((await executeReception({command,repository:repo({...ctx,room:{...ctx.room,status:'vacant_dirty'}})})).reason,'CHECKIN_NOT_READY'));
+test("checkout requires complete ledger",async()=>eq((await executeReception({command:{...command,action:'checkout'},repository:repo({...checkout,ledgerComplete:false})})).reason,'LEDGER_NOT_SETTLED'));
+test("settled checkout pair",async()=>eq((await executeReception({command:{...command,action:'checkout'},repository:repo(checkout)})).status,'committed'));
+test("lost key denies departure",async()=>eq((await executeReception({command:{...command,action:'checkout'},repository:repo({...checkout,key:{...checkout.key,status:'lost'}})})).reason,'CHECKOUT_NOT_READY'));
+test("foreign device replay denied",async()=>eq((await executeReception({command,repository:repo(ctx,{command,actorId:'u',deviceId:'other'})})).reason,'COMMAND_COLLISION'));

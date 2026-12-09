@@ -64,7 +64,7 @@ export function healthRead(s,ctx,d,p,sat){
  const score=Number(roundRatio(progress*BigInt(p.value.weights.onboarding)+satisfaction*BigInt(p.value.weights.satisfaction),10000n,'half_up'));
  return {status:'OK',classification:'DECLARED_FEEDBACK_AND_INTERNAL_PROGRESS',scoreBps:score,signal:score<=p.value.riskAtOrBelowBps?'AT_RISK':score>=p.value.healthyAtBps?'HEALTHY':'WATCH',components:{onboardingBps:Number(progress),satisfactionBps:Number(satisfaction)},references:{planId:plan.id,planRevision:plan.revision,feedbackId:feedback.feedbackId},suggestions:p.value.offers.filter(o=>score>=o.minHealthBps).map(o=>({...o,classification:'REVIEW_ONLY_PURCHASE_ELIGIBILITY_UNVERIFIED'}))};
 }
-export function lifecycleView(s,allowed){
+export function lifecycleView(s,allowed,now){
  const visible=x=>allowed(x.partyId)&&!(s.partyLinks??[]).some(l=>l.sourceId===x.partyId&&l.status==='active');
- return {onboardingPlans:(s.onboardingPlans??[]).filter(visible)};
+ return {onboardingPlans:(s.onboardingPlans??[]).filter(visible).map(p=>p.title===undefined?p:{...p,startedAt:p.startedAt??p.createdAt,steps:p.steps.map(t=>({...t,overdue:t.status!=='approved'&&typeof now==='string'&&now>t.dueAt}))})};
 }

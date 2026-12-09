@@ -1,0 +1,9 @@
+// Provider remains source of truth; server must authenticate transport and lock event identity.
+export function servicePartnerUpdate({handoff,event,grant,now}={}){
+ const id=x=>typeof x==='string'&&x.trim()===x&&x.length>0,fail=reason=>({status:'review_required',reason});
+ if(!handoff||!['id','organizationId','siteId','providerId','offerId','partnerRequestRef'].every(k=>id(handoff[k]))||handoff.ownerApp!=='naxa-services'||!Number.isSafeInteger(handoff.version)||handoff.version<0||handoff.version>=Number.MAX_SAFE_INTEGER||!event||!id(event.id)||event.sourceApp!=='naxa-services'||event.requestRef!==handoff.partnerRequestRef||event.providerId!==handoff.providerId||event.offerId!==handoff.offerId||event.organizationId!==handoff.organizationId||event.siteId!==handoff.siteId||event.expectedVersion!==handoff.version||!id(event.evidenceRef)||!Number.isSafeInteger(event.occurredAt)||!Number.isSafeInteger(handoff.updatedAt)||event.occurredAt<=handoff.updatedAt||!Number.isSafeInteger(now)||now<event.occurredAt)return fail('EVENT_SCOPE');
+ if(!grant||grant.status!=='active'||grant.sourceApp!=='naxa-services'||grant.targetApp!=='naxa-hotel'||grant.organizationId!==handoff.organizationId||grant.siteId!==handoff.siteId||grant.providerId!==handoff.providerId||grant.transportVerified!==true||!Number.isSafeInteger(grant.expiresAt)||now>=grant.expiresAt)return fail('PARTNER_GRANT_REQUIRED');
+ const rules={accepted:['submitted','accepted'],declined:['submitted','declined'],started:['accepted','in_progress'],completed:['in_progress','completed'],cancelled:['accepted','cancelled']};
+ if(!Object.hasOwn(rules,event.type)||handoff.state!==rules[event.type][0])return fail('TRANSITION_DENIED');
+ return {status:'ready_for_atomic_partner_update',handoffId:handoff.id,eventId:event.id,expectedVersion:handoff.version,to:rules[event.type][1],updatedAt:event.occurredAt,evidenceRef:event.evidenceRef,chargeConfirmed:false,notifyGuestAfterCommit:true};
+}
