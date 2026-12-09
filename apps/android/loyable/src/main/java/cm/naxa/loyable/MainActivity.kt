@@ -276,7 +276,7 @@ class MainActivity:ComponentActivity(){
   finally{backProgress=0f}
  }
  // Explicit root entry starts at the top; back and direct overlay dismissal keep the origin position.
- LaunchedEffect(roleNav,rootNavigation.scrollResetSerial){if(roleNav)entryScroll.scrollTo(0)}
+ LaunchedEffect(roleNav,rootNavigation.scrollResetSerial){if(roleNav&&secondaryRequest==null)entryScroll.scrollTo(0)}
  LaunchedEffect(roleNav,landlordFocus,referralFocus){if(roleNav){if(session?.role=="tenant"&&landlordFocus!=null)navigateLiving(1) else if(session?.role=="owner"&&referralFocus.isNotBlank())openDirect(LivingDirectDestination.SUBSCRIPTION)}}
  // Material You has priority on supported Android versions; brand palette is a compatibility fallback only.
  val colors=if(android.os.Build.VERSION.SDK_INT>=31){if(dark)dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)}else if(dark)LoyableDark else LoyableLight
@@ -550,6 +550,8 @@ class MainActivity:ComponentActivity(){
   // Measured siblings: scroll viewport never extends beneath fixed navigation or assistance controls.
   Column(Modifier.fillMaxWidth().testTag("living-fixed-dock"),verticalArrangement=Arrangement.spacedBy(4.dp)){
    Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.End){
+    if(session!=null)LivingContextMenu(session!!.role,rootNavigation.root,locale,active=canNavigate()&&!drawerState.isOpen&&!assistantOpen,onShortcut={shortcut->navigateLiving(shortcut.destination.index,shortcut.id)},onDirect={destination->openDirect(destination)})
+
  if(roleNav&&activeDirect==null&&session?.role=="tenant"){
   val supportLabel=when(locale){"en"->"Support";"ar"->"الدعم";"ff-CM"->"Ballal";else->"Assistance"}
   FilledTonalButton(onClick={openDirect(LivingDirectDestination.SUPPORT)},modifier=Modifier.testTag("living-tenant-support"),shape=MaterialTheme.shapes.large){Text(supportLabel)}
@@ -733,20 +735,15 @@ private fun loyableNavLabels(role:String,locale:String):List<String> = when(loca
 }
 
 @Composable private fun LivingQuickActions(owner:Boolean,locale:String,active:Boolean,onNavigate:(Int,String)->Unit){
- val labels=when(locale){
-  "en"->if(owner)listOf("Rent receipts","Add a property","Record an expense") else listOf("Rent","My home","Report a problem")
-  "ar"->if(owner)listOf("إيصالات الإيجار","إضافة عقار","تسجيل مصروف") else listOf("الإيجار","مسكني","الإبلاغ عن مشكلة")
-  "ff-CM"->if(owner)listOf("Seedeeji","Ɓeydu suudu","Winndu ceede jaltuɗe") else listOf("Njoɓdi","Suudu am","Ɗaɓɓitanɗe")
-  else->if(owner)listOf("Quittances","Ajouter un bien","Enregistrer une dépense") else listOf("Mes loyers","Mon logement","Signalement")
- }
+ val shortcuts=LivingShortcut.available(if(owner)"owner" else "tenant")
  Text(when(locale){"en"->"Quick access";"ar"->"وصول سريع";"ff-CM"->"Naatgol yaawngol";else->"Accès rapides"},style=MaterialTheme.typography.titleLarge)
  Column(verticalArrangement=Arrangement.spacedBy(6.dp)){
-  labels.forEachIndexed{i,label->
+  shortcuts.forEachIndexed{i,shortcut->
    val interaction=remember{MutableInteractionSource()}
    val pressed by interaction.collectIsPressedAsState()
    val motion=livingMotionEnabled()
    val scale by animateFloatAsState(if(pressed&&motion).97f else 1f,animationSpec=livingMotionSpec(motion,120),label="quick-action")
-   FilledTonalButton(enabled=active,onClick={val targets=if(owner)listOf(2 to "receipt",1 to "unit",2 to "expense") else listOf(2 to "rent",1 to "home",3 to "maintenance");val target=targets[i];onNavigate(target.first,target.second)},interactionSource=interaction,modifier=Modifier.fillMaxWidth().testTag("living-quick-"+i).graphicsLayer{scaleX=scale;scaleY=scale}){Text(label)}
+   FilledTonalButton(enabled=active,onClick={onNavigate(shortcut.destination.index,shortcut.id)},interactionSource=interaction,modifier=Modifier.fillMaxWidth().testTag("living-quick-"+i).graphicsLayer{scaleX=scale;scaleY=scale}){Text(shortcut.title(locale))}
   }
  }
 }
@@ -764,5 +761,23 @@ private fun loyableNavLabels(role:String,locale:String):List<String> = when(loca
     if(target!=selected)navigate(target)
    }
   },onDragCancel={distance=0f}){change,amount->change.consume();distance+=amount}
+ }
+}
+
+/** Root-scoped action menu; uses the same typed navigation and permission gates as the drawer. */
+@Composable private fun LivingContextMenu(role:String,root:LivingRootDestination,locale:String,active:Boolean,onShortcut:(LivingShortcut)->Unit,onDirect:(LivingDirectDestination)->Unit){
+ val shortcuts=LivingShortcut.contextual(role,root)
+ val destinations=LivingDirectDestination.contextual(role,root)
+ var open by remember(role,root){mutableStateOf(false)}
+ LaunchedEffect(active){if(!active)open=false}
+ if(shortcuts.isEmpty()&&destinations.isEmpty())return
+ val title=when(locale){"en"->"More actions";"ar"->"إجراءات إضافية";"ff-CM"->"Goɗɗum";else->"Autres actions"}
+ Box{
+  IconButton(enabled=active,onClick={open=true},modifier=Modifier.testTag("living-context-menu").semantics{contentDescription=title}){Text("⋮",style=MaterialTheme.typography.headlineMedium)}
+  DropdownMenu(expanded=open&&active,onDismissRequest={open=false}){
+   shortcuts.forEach{shortcut->DropdownMenuItem(text={Text(shortcut.title(locale))},onClick={open=false;if(active)onShortcut(shortcut)},modifier=Modifier.testTag("living-context-shortcut-"+shortcut.id))}
+   if(shortcuts.isNotEmpty()&&destinations.isNotEmpty())HorizontalDivider()
+   destinations.forEach{destination->DropdownMenuItem(text={Text(destination.title(locale))},onClick={open=false;if(active)onDirect(destination)},modifier=Modifier.testTag("living-context-direct-"+destination.id))}
+  }
  }
 }
