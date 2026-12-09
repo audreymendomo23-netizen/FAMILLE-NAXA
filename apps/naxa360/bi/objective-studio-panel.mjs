@@ -20,6 +20,16 @@ export function mountObjectiveStudio(root,{request}){
  for(const key of ['target','priority']){const td=el('td'),input=el('input');input.type='number';input.min='0';input.step='1';input.required=true;input.value=prior?String(prior[key]):'';input.setAttribute('aria-label',(key==='target'?'Objectif ':'Priorité ')+row.kind+' '+row.id);input.disabled=r.closed||r.published||!r.capabilities.includes('author');td.append(input);tr.append(td);cells.push(input)}
  inputs.push({row,cells});tb.append(tr)}
  table.append(tb);const wrap=el('div');wrap.style.overflowX='auto';wrap.append(table);body.append(wrap);
+ if(!r.closed&&!r.published&&r.capabilities.includes('author')){
+  const label=el('label','Plan JSON issu de la simulation'),field=el('textarea'),apply=el('button','Charger le plan candidat');apply.type='button';field.maxLength=262144;label.append(field);body.append(label,apply);
+  apply.addEventListener('click',()=>{if(locked||busy||state!==r)return;try{
+   const plan=JSON.parse(field.value),keys=new Set(),priorities=new Set();
+   if(!Array.isArray(plan)||plan.length!==inputs.length||!plan.every(x=>x&&Object.keys(x).length===4&&['unit','personal'].includes(x.kind)&&typeof x.id==='string'&&Number.isSafeInteger(x.target)&&x.target>=0&&Number.isSafeInteger(x.priority)&&x.priority>=0&&!keys.has(x.kind+':'+x.id)&&!priorities.has(x.priority)&&(keys.add(x.kind+':'+x.id),priorities.add(x.priority),true)))throw Error('INVALID_PLAN');
+   if(!inputs.every(x=>keys.has(x.row.kind+':'+x.row.id)))throw Error('INVALID_PLAN');
+   for(const x of inputs){const row=plan.find(y=>y.kind===x.row.kind&&y.id===x.row.id);x.cells[0].value=String(row.target);x.cells[1].value=String(row.priority)}
+   status.textContent='Plan chargé. Enregistrez puis simulez avant publication.';
+  }catch{status.textContent='Plan incompatible avec le périmètre courant.'}});
+ }
  const actions=el('div'),buttons=[];
  function add(action,label,allowed){const b=el('button',label);b.type='button';b.disabled=!allowed;b.addEventListener('click',()=>void submit(action));buttons.push(b);actions.append(b)}
  add('save','Enregistrer le brouillon',!r.closed&&!r.published&&r.capabilities.includes('author'));

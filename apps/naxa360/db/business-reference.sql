@@ -11,7 +11,7 @@ create table naxa360_ref.business_workspace(
 );
 create table naxa360_ref.business_access(
  tenant_id text not null,workspace_id text not null,actor_id text not null,
- capability text not null check(capability in ('crm','support','documents','config-author','config-approve','finance-estimate','finance-approve','portfolio-admin','coaching-admin','workflow','commercial','supervisor','manager','director')),
+ capability text not null check(capability in ('privacy-review','kyc-submit','kyc-review','crm','support','documents','config-author','config-approve','finance-estimate','finance-approve','portfolio-admin','coaching-admin','workflow','commercial','supervisor','manager','director')),
  primary key(tenant_id,workspace_id,actor_id,capability),
  foreign key(tenant_id,workspace_id) references naxa360_ref.business_workspace
 );
@@ -42,7 +42,7 @@ grant select,insert on naxa360_ref.business_commission_claim to n360_business_se
 -- Scoped grants are administratively provisioned. Service can read but not modify them.
 create table naxa360_ref.business_object_grant(
  tenant_id text not null,workspace_id text not null,actor_id text not null,party_id text not null,
- capability text not null check(capability in ('crm','support','documents','workflow')),
+ capability text not null check(capability in ('privacy-review','kyc-submit','kyc-review','crm','support','documents','workflow')),
  primary key(tenant_id,workspace_id,actor_id,party_id,capability),
  foreign key(tenant_id,workspace_id,actor_id,capability) references naxa360_ref.business_access(tenant_id,workspace_id,actor_id,capability) on delete cascade
 );

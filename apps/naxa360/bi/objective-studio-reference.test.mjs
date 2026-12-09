@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {signedFixture} from '../api/signed-session-fixture.mjs';
+import {capacityObjectiveDraft} from '../business/closure-lots.mjs';
 import {createObjectiveStudioHandler} from './objective-studio-reference.mjs';
 const sql=q=>execFileSync('psql',['-X','-q','-A','-t','-v','ON_ERROR_STOP=1','-c',q],{encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
 sql("alter role n360_obj_author password 'disposable-ci-only'; alter role n360_obj_approver password 'disposable-ci-only'; insert into naxa360_ref.identity_session values ('studio-author','studio-a','STUDIO','phone',true,'2027-01-01'),('studio-approver','studio-b','STUDIO','phone',true,'2027-01-01')");
@@ -9,7 +10,11 @@ const clock=()=>new Date('2026-12-06T00:00:00.000Z'),a=signedFixture({subject:'s
 const handler=createObjectiveStudioHandler({authenticate:async jwt=>await a.authenticate(jwt)??await b.authenticate(jwt),roleFor:async p=>({'studio-author':'n360_obj_author','studio-approver':'n360_obj_approver'})[p.subject],clock});
 const url='https://reference.test/v1/tenants/STUDIO/performance/objective-studio/root/P?asOf=2026-12-03T00%3A00%3A00.000Z';
 const call=async (command=null,jwt=a.token(),path=url)=>{const r=await handler(new Request(path,{method:command?'POST':'GET',headers:{authorization:'Bearer '+jwt,'content-type':'application/json'},...(command?{body:JSON.stringify(command)}:{})}));return {code:r.status,...await r.json()}};
-const plan=[{kind:'unit',id:'root',target:10,priority:100},{kind:'personal',id:'alice',target:10,priority:101}];
+const time='2026-12-06T00:00:00.000Z',start='2026-11-01T00:00:00.000Z',end='2026-12-01T00:00:00.000Z';
+const cp={id:'capacity',kind:'capacity-allocation',version:1,status:'published',value:{assignmentsId:'assignments',assignmentsVersion:1,rootId:'root',productId:'P',periodStart:start,periodEnd:end,members:[{actorId:'alice',plannedMinutes:100,absenceMinutes:20,potentialBps:10000}]}};
+const candidate=capacityObjectiveDraft({policies:[{id:'plan',kind:'organization-plan',version:1,status:'published',value:{nodes:[{id:'root',parentId:null,label:'Root'}],delegations:[]}},{id:'assignments',kind:'organization-assignments',version:1,status:'published',value:{planId:'plan',planVersion:1,assignments:[{id:'alice-assignment',actorId:'alice',profile:'commercial',unitId:'root',start,end:null}]}},cp]},{tenantId:'STUDIO',workspaceId:'studio-workspace',actorId:'studio-author',now:time,accessMode:'scoped',capabilities:['config-author'],eligibleLearners:[{actorId:'alice',profile:'commercial'}]},{policyId:'capacity',version:1,total:'10',priorityBase:100},cp);
+const plan=candidate.plan;
+assert.deepEqual(plan,[{kind:'unit',id:'root',target:10,priority:100},{kind:'personal',id:'alice',target:10,priority:101}]);
 const cmd=(action,expectedRevision,plan=null)=>({action,expectedRevision,plan});
 let n=0;async function check(name,f){await f();n++;console.log('PASS',name)}
 await check('signed state provides authorized roster',async()=>{const r=await call();assert.equal(r.code,200);assert.equal(r.revision,0);assert.equal(r.roster.length,2)});

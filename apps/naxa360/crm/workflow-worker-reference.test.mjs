@@ -33,4 +33,12 @@ await check('uncertain never auto resent',async()=>assert.equal((await run({asOf
 await check('reactivation before delivery cancels pending',async()=>{setCustomer({...base,relationship:{...base.relationship,referenceId:'act4'}});await run({asOf:'2026-12-06T00:05:00.000Z'});setCustomer({...base,relationship:{referenceId:'new',at}});const r=await run({asOf:'2026-12-06T00:06:00.000Z',outcome:'delivered'});assert.equal(r.executed,null);assert.equal(state(),'cancelled')});
 await check('attempt log immutable',()=>assert.throws(()=>sql('delete from naxa360_ref.workflow_attempt','n360_work_a'),/permission denied/));
 await check('all attempts preserved without duplicates',()=>{assert.equal(count('workflow_attempt'),4);assert.equal(count('workflow_outbox'),4)});
+await check('calendar lifecycle accepted by PostgreSQL and worker plans exact month anniversary',async()=>{
+ const c={...base,customerId:'calendar',productId:'P-CALENDAR',sourceAsOf:at,relationship:{referenceId:'calendar-origin',at:'2026-09-06T00:00:00.000Z'}};
+ const p={...policy,policyId:'calendar-life',payload:{...policy.payload,unit:'calendar_months',dormantAfter:3,inactiveAfter:5}};
+ sql("insert into naxa360_ref.policy_version(tenant_id,policy_id,version,policy_type,scope,priority,effective,payload,authored_by) values('A','calendar-life',1,'lifecycle','{\"productId\":\"P-CALENDAR\"}',20,'[2026-01-01,2027-01-01)',"+js(p.payload)+",'fixture-author'); insert into naxa360_ref.publication(tenant_id,policy_id,version) values('A','calendar-life',1)");
+ sql("insert into naxa360_ref.workflow_context(tenant_id,customer_id,product_id,customer,policies,rules,max_source_age_days,max_attempts,retry_delay_seconds) values('A','calendar','P-CALENDAR',"+js(c)+",'[]',"+js([{...rule,productId:'P-CALENDAR'}])+",2,2,60)");
+ const r=await run({customerId:'calendar',productId:'P-CALENDAR',publishedPolicies:true});assert.equal(r.status,'OK');assert.equal(r.mutations,1);
+ assert.equal(sql("select job->>'dueAt' from naxa360_ref.workflow_outbox where customer_id='calendar'"),at);
+});
 console.log('NAXA360_WORKFLOW_DURABLE_PASS '+n);

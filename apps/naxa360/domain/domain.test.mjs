@@ -14,6 +14,7 @@ check("lower target",()=>calculate(make("target",{target:100,direction:"lower"})
 check("invalid value",()=>rejects(()=>calculate(target,{actual:-1}),"INVALID_ACTUAL"));
 check("dormant configurable",()=>calculate(life,input).state==="dormant");
 check("same elapsed other config",()=>calculate({...life,payload:{...life.payload,dormantAfter:90,inactiveAfter:150}},input).state==="active");
+check("calendar month thresholds clamp from original UTC anniversary",()=>{const p={...life,payload:{...life.payload,unit:"calendar_months",dormantAfter:1,inactiveAfter:2}},x={referenceAt:"2026-01-31T12:00:00.000Z",reference:"last_significant_activity"};return calculate(p,{...x,asOf:"2026-02-28T11:59:59.999Z"}).state==="active"&&calculate(p,{...x,asOf:"2026-02-28T12:00:00.000Z"}).state==="dormant"&&calculate(p,{...x,asOf:"2026-03-31T12:00:00.000Z"}).state==="inactive"});
 check("invalid lifecycle",()=>rejects(()=>validatePolicy({...life,payload:{...life.payload,inactiveAfter:30}}),"INVALID_LIFECYCLE"));
 check("reference separate",()=>rejects(()=>calculate(life,{...input,reference:"subscription_expiry"}),"REFERENCE_MISMATCH"));
 check("commission 5%",()=>calculate(c,{eligibleMinor:10000,currency:"XAF"}).amountMinor==="500");

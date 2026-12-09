@@ -38,7 +38,7 @@ begin
  select count(*) into n from jsonb_object_keys(p);
  case t
  when 'target' then return n=2 and p ?& array['target','direction'] and naxa360_ref.uint(p->'target',9007199254740991) and p->>'direction' in ('higher','lower');
- when 'lifecycle' then return n=4 and p ?& array['dormantAfter','inactiveAfter','unit','reference'] and naxa360_ref.uint(p->'dormantAfter',9007199254740991) and naxa360_ref.uint(p->'inactiveAfter',9007199254740991) and case when jsonb_typeof(p->'dormantAfter')='number' and jsonb_typeof(p->'inactiveAfter')='number' then (p->>'dormantAfter')::numeric>0 and (p->>'inactiveAfter')::numeric>(p->>'dormantAfter')::numeric else false end and p->>'unit'='elapsed_days' and p->>'reference' in ('last_significant_activity','subscription_expiry');
+ when 'lifecycle' then return n=4 and p ?& array['dormantAfter','inactiveAfter','unit','reference'] and naxa360_ref.uint(p->'dormantAfter',9007199254740991) and naxa360_ref.uint(p->'inactiveAfter',9007199254740991) and case when jsonb_typeof(p->'dormantAfter')='number' and jsonb_typeof(p->'inactiveAfter')='number' then (p->>'dormantAfter')::numeric>0 and (p->>'inactiveAfter')::numeric>(p->>'dormantAfter')::numeric else false end and (p->>'unit'='elapsed_days' or (p->>'unit'='calendar_months' and naxa360_ref.uint(p->'inactiveAfter',1200))) and p->>'reference' in ('last_significant_activity','subscription_expiry');
  when 'commission' then return n=3 and p ?& array['rateBps','currency','rounding'] and naxa360_ref.uint(p->'rateBps',10000) and jsonb_typeof(p->'currency')='string' and p->>'currency' ~ '^[A-Z]{3}$' and p->>'rounding' in ('down','half_up');
  when 'score' then
   if n<>1 or jsonb_typeof(p->'weights') is distinct from 'object' then return false; end if;
