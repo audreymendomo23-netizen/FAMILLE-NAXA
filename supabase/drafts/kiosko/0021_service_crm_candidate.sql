@@ -54,6 +54,10 @@ begin
  return to_jsonb(r)||jsonb_build_object('provider_verified',false,'treasury_changed',false);
  end if;
  select * into s from kiosko_private.service_catalog where org_id=p_org and app_id=p_app and site_id=p_site and event_id=a.service_id;
+ if ref is not null then
+  perform pg_advisory_xact_lock(hashtextextended(p_org::text||':'||p_app::text||':'||s.provider||':'||ref,0));
+  if exists(select 1 from kiosko_private.service_draft_evidence e where e.org_id=p_org and e.app_id=p_app and e.provider=s.provider and e.reference=ref) then raise exception 'reference_reserved_for_draft' using errcode='23505';end if;
+ end if;
  select * into c from kiosko_private.declaration_policies where org_id=p_org and app_id=p_app and site_id=p_site order by created_at desc,event_id desc limit 1;
  why:=case when ref is null then 'missing_reference' when a.version<>p_version then 'version_conflict' when s.recurring and (n is null or n<=a.due_on or n<=p_occurred) then 'due_review' when not s.recurring and n is not null then 'due_review' when c.mode='solo' and kiosko_private.owner_scope(p_org,p_app,p_site) and (select count(*) from famille_core.memberships where organization_id=p_org and app_id=p_app and status in ('active','invited'))=1 and (select count(*) from kiosko_private.treasury where org_id=p_org and app_id=p_app)=1 then 'coherent' when c.mode in ('team','multisite') and p_amount<=c.review_above then 'coherent' else 'threshold_or_policy_review' end;
  insert into kiosko_private.service_payments(org_id,app_id,site_id,event_id,account_id,actor,provider,amount,reference,channel,occurred_on,next_due,expected_version,commission_estimate,status,reason,reviewer,reviewed_at) values(p_org,p_app,p_site,p_id,p_account,auth.uid(),s.provider,p_amount,ref,p_channel,p_occurred,n,p_version,floor(p_amount::numeric*s.commission_bps/10000)::bigint,case when why='coherent' then 'recorded_internal' else 'needs_review' end,why,case when why='coherent' then auth.uid() end,case when why='coherent' then clock_timestamp() end) returning * into r;
@@ -161,6 +165,7 @@ begin
   if r.site_id<>p_site or r.draft_id<>p_draft or r.reference<>ref or r.actor<>auth.uid() then raise exception 'event_conflict' using errcode='23505';end if;
  else
   if d.status<>'needs_review' or d.reason<>'missing_reference' or d.reference is not null then raise exception 'not_missing_reference_draft' using errcode='22023';end if;
+  perform pg_advisory_xact_lock(hashtextextended(p_org::text||':'||p_app::text||':'||d.provider||':'||ref,0));
   if exists(select 1 from kiosko_private.service_payments where org_id=p_org and app_id=p_app and provider=d.provider and reference=ref) then raise exception 'reference_used' using errcode='23505';end if;
   insert into kiosko_private.service_draft_evidence(org_id,app_id,site_id,event_id,draft_id,provider,reference,actor) values(p_org,p_app,p_site,p_id,p_draft,d.provider,ref,auth.uid()) returning * into r;
  end if;
