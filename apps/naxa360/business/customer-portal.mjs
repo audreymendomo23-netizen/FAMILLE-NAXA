@@ -66,9 +66,9 @@ export function staffPortalCommand(s,ctx,a,d){
  return {status:r.status==='closed'?'CLOSED':'RECORDED',id:r.id};
 }
 export function staffPortalView(s,ctx){
- return {portalRequests:ctx.capabilities.includes('support')?(s.portalRequests??[]).filter(r=>partyAccess(s,ctx,r.partyId,'support')):[],portalShares:ctx.capabilities.includes('documents')?(s.portalShares??[]).filter(r=>s.documents.some(d=>d.id===r.id&&d.version===r.version&&partyAccess(s,ctx,d.partyId,'documents'))):[]};
+ return {portalRequests:ctx.capabilities.includes('support')?(s.portalRequests??[]).filter(r=>partyAccess(s,ctx,r.partyId,'support')).map(r=>{if(r.kind!=='privacy')return r;const {privacyProposal,privacyReview,privacyHistory,privacyRevision,...publicCase}=r;return publicCase}):[],portalShares:ctx.capabilities.includes('documents')?(s.portalShares??[]).filter(r=>s.documents.some(d=>d.id===r.id&&d.version===r.version&&partyAccess(s,ctx,d.partyId,'documents'))):[]};
 }
 export function checkPortalStaffAccess(s,ctx,a,d){
  if(a==='portal-share'||a==='portal-unshare'){const doc=s.documents.find(x=>x.id===d.id&&x.version===d.version);need(doc&&partyAccess(s,ctx,doc.partyId,'documents'));}
- if(a==='portal-request-reply'||a==='portal-request-close')need(partyAccess(s,ctx,d.partyId,'support'));
+ if(a==='portal-request-reply'||a==='portal-request-close'){need(partyAccess(s,ctx,d.partyId,'support'));if(a==='portal-request-close')need(!(s.portalRequests??[]).some(r=>r.partyId===d.partyId&&r.id===d.id&&r.kind==='privacy'));}
 }

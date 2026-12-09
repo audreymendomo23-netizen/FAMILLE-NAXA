@@ -262,5 +262,23 @@ await check('portal privacy requests and direct withdrawal are scoped and block 
  const req=(await call(null,a.token(),path)).requests.find(x=>x.id==='privacy-access');assert.equal(req.classification,'REQUEST_ONLY');assert.equal(req.category,'access');
  sql("update naxa360_ref.business_portal_access set active=false where tenant_id='A' and workspace_id='W' and actor_id='alice'");assert.equal((await call(withdraw,a.token(),path)).code,403);
 });
+await check('signed privacy disposition requires scoped independent reviewer and keeps evidence internal',async()=>{
+ const workspace='PRIVACY-REF',path=url.replace('/W','/'+workspace),customerPath=path.replace('/business/','/portal/');
+ sql("insert into naxa360_ref.business_workspace(tenant_id,workspace_id,access_mode,state) values('A','"+workspace+"','scoped',"+lit(JSON.stringify(emptyBusinessState()))+"::jsonb); insert into naxa360_ref.business_access values ('A','"+workspace+"','alice','crm'),('A','"+workspace+"','alice','support'),('A','"+workspace+"','alice','privacy-review'),('A','"+workspace+"','bob','privacy-review')");
+ const ca=c=>call(c,a.token(),path),cb=c=>call(c,b.token(),path),cp=c=>call(c,a.token(),customerPath);
+ assert.equal((await ca(cmd('privacy-party','party-create',{id:'client',kind:'person',name:'Synthetic customer',sourceRef:null}))).status,'CREATED');
+ sql("insert into naxa360_ref.business_portal_access values('A','"+workspace+"','alice','client',true); insert into naxa360_ref.business_object_grant values('A','"+workspace+"','alice','client','support'),('A','"+workspace+"','alice','client','privacy-review'),('A','"+workspace+"','bob','client','privacy-review')");
+ assert.equal((await cp(cmd('privacy-access-1','portal-data-request',{category:'access'}))).status,'REQUESTED');
+ const p={partyId:'client',id:'privacy-access-1',expectedRevision:0,outcome:'fulfilled',evidenceRef:'internal-reference',customerMessage:'Processed by authorized team'};
+ assert.equal((await ca(cmd('privacy-proposal','privacy-propose',p))).status,'UPDATED');
+ assert.ok(!(await ca(null)).portalRequests.some(x=>x.privacyProposal));
+ assert.ok(!JSON.stringify(await cp(null)).includes('internal-reference'));
+ assert.equal((await ca(cmd('privacy-close-bypass','portal-request-close',{partyId:p.partyId,id:p.id,body:'Bypass'}))).code,403);
+ const d=cmd('privacy-review','privacy-decide',{partyId:p.partyId,id:p.id,expectedRevision:1,decision:'accept',reason:'Reviewed'});
+ assert.equal((await ca(d)).code,403);assert.equal((await cb(d)).status,'UPDATED');
+ assert.equal((await cp(null)).requests.find(x=>x.id===p.id).status,'closed');
+ sql("delete from naxa360_ref.business_object_grant where tenant_id='A' and workspace_id='"+workspace+"' and actor_id='bob' and capability='privacy-review'");
+ assert.equal((await cb(null)).privacyCases.length,0);assert.equal((await cb(d)).code,403);
+});
 await check('revoked workspace access blocks replay',async()=>{sql("delete from naxa360_ref.business_access where tenant_id='A' and actor_id='alice'");assert.equal((await call(party)).code,403)});
 console.log('NAXA360_BUSINESS_POSTGRES_PASS '+n);
