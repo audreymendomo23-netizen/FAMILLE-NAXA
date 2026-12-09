@@ -19,7 +19,7 @@ select format('select %L, count(*), md5(coalesce(string_agg(to_jsonb(t)::text, c
 from pg_tables where schemaname in ('public','sec_private','auth') order by schemaname,tablename
 \gexec
 select n.nspname||'.'||c.relname,c.relrowsecurity,c.relforcerowsecurity from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname in ('public','sec_private','auth') and c.relkind in ('r','p','v') order by 1;
-select n.nspname,c.relname,k.conname,k.convalidated,pg_get_constraintdef(k.oid) from pg_constraint k join pg_class c on c.oid=k.conrelid join pg_namespace n on n.oid=c.relnamespace where n.nspname in ('public','sec_private','auth') order by 1,2,3;
+select n.nspname,c.relname,k.conname,k.convalidated,pg_get_constraintdef(k.oid,true) from pg_constraint k join pg_class c on c.oid=k.conrelid join pg_namespace n on n.oid=c.relnamespace where n.nspname in ('public','sec_private','auth') order by 1,2,3;
 select schemaname,tablename,policyname,permissive,roles,cmd,qual,with_check from pg_policies where schemaname in ('public','sec_private','auth') order by 1,2,3;
 select n.nspname,p.proname,pg_get_function_identity_arguments(p.oid),md5(pg_get_functiondef(p.oid)),(select coalesce(jsonb_agg(to_jsonb(a) order by a.grantor,a.grantee,a.privilege_type,a.is_grantable),'[]'::jsonb) from aclexplode(coalesce(p.proacl,acldefault('f',p.proowner))) a) from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname in ('public','sec_private','auth') and p.prokind='f' order by 1,2,3;
 SQL
