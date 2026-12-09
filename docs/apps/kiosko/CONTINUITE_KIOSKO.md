@@ -302,7 +302,7 @@ Pilotage : Principal Fintech Closure & Release Architect. Périmètre exclusif K
 - 48328384226 SQL, 48328384154 Web, 48328384181 Chromium : SUCCESS ; 48328384329 modules : FAILURE (18 jobs réussis, registre fonctionnel rouge). Ne pas neutraliser cette porte.
 ### Correctif exécuté
 - 8fd684b2 : mark_service_contacted verrouille le compte CRM avant mutation, contrôle de nouveau owner_scope et refuse une relance devenue inactive (consentement retiré, échéance remplacée), sans supprimer l'historique. Le renouvellement et le changement de consentement verrouillent ce même compte. Le rejeu exact reste idempotent tant que la relance est active.
-- b20941c3 : trois assertions HTTP/PostgreSQL ajoutées : rejeu du contact actif identique, refus du contact périmé après renouvellement, refus après retrait de consentement. Campagne SQL 48330183739 déclenchée, verdict non encore attesté à l'instant du relevé. Campagne du correctif seul 48330149473 également déclenchée.
+- b20941c3 : trois assertions HTTP/PostgreSQL ajoutées : rejeu du contact actif identique, refus du contact périmé après renouvellement, refus après retrait de consentement. Campagne SQL 48330183739 SUCCESS (job 148396206713), journal contrôlé : PASS ENEO invoice reminder, consent opt-out/replay, prepaid no recurring reminder, stale contact rejected after opt-out or renewal ; PASS services CRM et PASS self attendance. Correctif attesté localement, sans promotion globale du critère REUSE-08. Campagne du correctif seul 48330149473 également déclenchée.
 ### Matrice exhaustive de fermeture (40 critères actifs encore ouverts)
 | Chantier | Responsable technique | Critères | Condition de sortie |
 |---|---|---|---|
