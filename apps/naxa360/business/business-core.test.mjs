@@ -332,4 +332,26 @@ await check('discount requires governed catalogue and independent finance approv
  assert.equal(s.documents.some(x=>x.id===d.id),false);await run('discount-decide',u,other);
  const q=s.documents.find(x=>x.id===d.id);assert.equal(q.totalMinor,'2250');assert.equal(q.discountRef.grossMinor,'2500');assert.equal(q.discountRef.approvedBy,'b');
 });
+
+await check('temporal organization scopes a review to current authorized ancestor',async()=>{
+ await publish('org-assignment','organization-assignments',{planId:'org-plan',planVersion:1,assignments:[{id:'a1',actorId:'a',profile:'commercial',unitId:'unit',start:'2026-12-01T00:00:00.000Z',end:null},{id:'a2',actorId:'b',profile:'supervisor',unitId:'root',start:'2026-12-01T00:00:00.000Z',end:'2026-12-07T00:00:00.000Z'}]});
+ const roster=[{actorId:'a',profile:'commercial'},{actorId:'b',profile:'supervisor'}];
+ const admin={...ctx,eligibleLearners:roster};
+ assert.equal((await run('organization-active-read',{policyId:'org-assignment',version:1,asOf:now},admin)).assignments.length,2);
+ const v={mode:'score',subjectId:'a',subjectProfile:'commercial',reviewerId:'b',reviewerProfile:'supervisor',weights:{results:10000},metrics:null,maxPeriodDays:7,organization:{id:'org-assignment',version:1}};
+ await publish('scoped-score','staff-review',v);
+ const author={...ctx,accessMode:'scoped',eligibleLearners:roster,capabilities:['commercial']},reviewer={...author,actorId:'b',capabilities:['supervisor']};
+ assert.ok(businessView(s,author).availablePolicies.some(x=>x.id==='scoped-score'));assert.ok(!businessView(s,{...reviewer,now:'2026-12-07T00:00:00.000Z'}).availablePolicies.some(x=>x.id==='scoped-score'));
+});
+await check('contract recurrence anchors month end without payment or invoice',async()=>{
+ await publish('recurrence','contract-recurrence',{intervalMonths:1,maxOccurrences:12});
+ const d={id:'rec-contract',partyId:'org',kind:'contract',version:1,title:'Contract',currency:'XAF',lines:[{label:'Service',quantity:1,unitMinor:'500'}]};
+ await run('document-draft',d);await run('document-issue',{id:d.id,version:1});const q={id:'schedule',documentId:d.id,documentVersion:1,policyId:'recurrence',version:1,anchor:'2026-12-31T00:00:00.000Z',count:4};
+ await run('contract-schedule-create',q);const r=s.contractSchedules[0];assert.deepEqual(r.occurrences.map(x=>x.at.slice(0,10)),['2026-12-31','2027-01-31','2027-02-28','2027-03-31']);assert.equal(r.classification,'CONTRACTUAL_FORECAST_NOT_INVOICE_OR_PAYMENT');await assert.rejects(()=>run('contract-schedule-create',{...q,id:'duplicate'}),/ALREADY_EXISTS/);
+});
+await check('restore policy is new draft and requires independent publication',async()=>{
+ await run('policy-save',{id:'recurrence',kind:'contract-recurrence',version:2,value:{intervalMonths:3,maxOccurrences:12}});await run('policy-publish',{id:'recurrence',version:2},other);
+ await run('policy-restore-draft',{id:'recurrence',sourceVersion:1,newVersion:3,reason:'Restore monthly'});const p=s.policies.find(x=>x.id==='recurrence'&&x.version===3);assert.equal(p.status,'draft');assert.equal(p.value.intervalMonths,1);assert.equal(p.restoredFrom,1);
+ await assert.rejects(()=>run('policy-publish',{id:'recurrence',version:3}),/SELF_APPROVAL/);await run('policy-publish',{id:'recurrence',version:3},other);assert.equal(s.policies.find(x=>x.id==='recurrence'&&x.version===1).value.intervalMonths,1);
+});
 console.log('NAXA360_BUSINESS_CORE_PASS '+n);

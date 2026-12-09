@@ -1,5 +1,6 @@
 // BULK1 staff reporting and commercial review reference. No payroll, employment decision, or automatic source assertion.
 import {calculate,validatePolicy,roundRatio} from '../domain/domain.mjs';
+import {authorizedReviewPair} from './organization-contract.mjs';
 import {activeParty} from './business-extension.mjs';
 const id=x=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(x);
 const uint=x=>Number.isSafeInteger(x)&&x>=0;
@@ -13,7 +14,7 @@ const scorePolicy=(tenant,p)=>({tenantId:tenant,policyId:p.id,version:p.version,
 export const residualKinds=['staff-review','discount-policy'];
 export function validateResidual(kind,v){
  if(kind==='staff-review'){
-  need(exact(v,['mode','subjectId','subjectProfile','reviewerId','reviewerProfile','weights','metrics','maxPeriodDays'])&&['field','score'].includes(v.mode)&&id(v.subjectId)&&id(v.reviewerId)&&v.subjectId!==v.reviewerId&&profiles.includes(v.subjectProfile)&&profiles.indexOf(v.reviewerProfile)>profiles.indexOf(v.subjectProfile)&&ver(v.maxPeriodDays)&&v.maxPeriodDays<=366);
+  need((exact(v,['mode','subjectId','subjectProfile','reviewerId','reviewerProfile','weights','metrics','maxPeriodDays'])||exact(v,['mode','subjectId','subjectProfile','reviewerId','reviewerProfile','weights','metrics','maxPeriodDays','organization'])&&exact(v.organization,['id','version'])&&id(v.organization.id)&&ver(v.organization.version))&&['field','score'].includes(v.mode)&&id(v.subjectId)&&id(v.reviewerId)&&v.subjectId!==v.reviewerId&&profiles.includes(v.subjectProfile)&&profiles.indexOf(v.reviewerProfile)>profiles.indexOf(v.subjectProfile)&&ver(v.maxPeriodDays)&&v.maxPeriodDays<=366);
   if(v.mode==='score'){
    need(v.metrics===null&&v.weights&&typeof v.weights==='object'&&!Array.isArray(v.weights)&&Object.keys(v.weights).length<=32&&Object.entries(v.weights).every(([k,w])=>id(k)&&ver(w)&&w<=10000));
    try{validatePolicy(scorePolicy('validation',{id:'validation',version:1,publishedAt:'2026-01-01T00:00:00.000Z',value:v}))}catch{throw Error('INVALID_INPUT')}
@@ -22,15 +23,15 @@ export function validateResidual(kind,v){
   need(exact(v,['catalogueId','catalogueVersion','maxBps'])&&id(v.catalogueId)&&ver(v.catalogueVersion)&&ver(v.maxBps)&&v.maxBps<=10000);
  }else throw Error('INVALID_CONFIGURATION');
 }
-function staffAccess(ctx,p){
+function staffAccess(s,ctx,p){
  const v=p.value,roster=ctx.eligibleLearners??[];
- return ctx.accessMode==='scoped'&&roster.some(x=>x.actorId===v.subjectId&&x.profile===v.subjectProfile)&&roster.some(x=>x.actorId===v.reviewerId&&x.profile===v.reviewerProfile)&&((ctx.actorId===v.subjectId&&ctx.capabilities.includes(v.subjectProfile))||(ctx.actorId===v.reviewerId&&ctx.capabilities.includes(v.reviewerProfile)));
+ return authorizedReviewPair(s,ctx,p)&&ctx.accessMode==='scoped'&&roster.some(x=>x.actorId===v.subjectId&&x.profile===v.subjectProfile)&&roster.some(x=>x.actorId===v.reviewerId&&x.profile===v.reviewerProfile)&&((ctx.actorId===v.subjectId&&ctx.capabilities.includes(v.subjectProfile))||(ctx.actorId===v.reviewerId&&ctx.capabilities.includes(v.reviewerProfile)));
 }
-export function reviewPolicyVisible(ctx,p){return staffAccess(ctx,p)}
+export function reviewPolicyVisible(s,ctx,p){return staffAccess(s,ctx,p)}
 function currentPolicy(s,row){const p=s.policies.find(x=>x.kind==='staff-review'&&x.id===row.policyId&&x.version===row.version&&x.status==='published');return p&&!s.policies.some(x=>x.id===p.id&&x.kind===p.kind&&x.status==='published'&&x.version>p.version)?p:null}
-export function staffReviewView(s,ctx){return (s.staffReviews??[]).filter(x=>{const p=currentPolicy(s,x);return p&&staffAccess(ctx,p)})}
+export function staffReviewView(s,ctx){return (s.staffReviews??[]).filter(x=>{const p=currentPolicy(s,x);return p&&staffAccess(s,ctx,p)})}
 export function checkStaffReview(s,ctx,a,d,p){
- need(staffAccess(ctx,p),'FORBIDDEN');
+ need(staffAccess(s,ctx,p),'FORBIDDEN');
  if(a==='staff-review-submit'){need(ctx.actorId===p.value.subjectId,'FORBIDDEN');return}
  const row=(s.staffReviews??[]).find(x=>x.id===d.id&&x.policyId===p.id&&x.version===p.version);need(row,'FORBIDDEN');
  need(ctx.actorId===(['staff-review-dispute','staff-review-resubmit'].includes(a)?p.value.subjectId:p.value.reviewerId),'FORBIDDEN');

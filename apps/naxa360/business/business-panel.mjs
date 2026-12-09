@@ -128,6 +128,8 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
   form('Répondre',[['id','Ticket','select',open],['body','Réponse']],'ticket-reply',v=>v);
   form('Clôturer',[['id','Ticket','select',open],['reason','Motif']],'ticket-close',v=>v);
  }else if(active==='documents'){
+  list('Échéanciers contractuels prévisionnels',state.contractSchedules??[],x=>x.documentId+' · '+x.occurrences.length+' échéances · '+x.currency);
+  for(const p of state.availablePolicies.filter(x=>x.kind==='contract-recurrence'))form('Planifier les échéances — '+p.id,[['doc','Contrat émis','select',state.documents.filter(x=>x.kind==='contract'&&x.status==='issued').map(x=>[x.id+'|'+x.version,x.title])],['anchor','Première échéance UTC','datetime-local'],['count','Nombre','number']],'contract-schedule-create',v=>{const [documentId,version]=v.doc.split('|');return {id:newId(),documentId,documentVersion:Number(version),policyId:p.id,version:p.version,anchor:at(v.anchor),count:numeric(v.count)}});
   list('Demandes de remise',state.discountRequests??[],x=>x.title+' · '+x.grossMinor+' → '+x.netMinor+' '+x.currency+' · '+x.status);
   for(const p of state.availablePolicies.filter(x=>x.kind==='discount-policy')){
    const c=state.availablePolicies.find(x=>x.kind==='product-catalogue'&&x.id===p.catalogue.catalogueId&&x.version===p.catalogue.catalogueVersion);if(!c)continue;
@@ -155,6 +157,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
    form('Enregistrer une décision sur devis',[['doc','Devis émis','select',state.documents.filter(d=>d.kind==='quote'&&d.status==='issued'&&d.issuedDigest).map(d=>[d.id+'|'+d.version,d.title])],['decision','Décision','select',[['accepted','Accepté'],['declined','Refusé']]],['evidenceRef','Référence de la preuve']],'document-decision',v=>{const [id,version]=v.doc.split('|');return {id,version:Number(version),decision:v.decision,evidenceRef:v.evidenceRef}});
  }else if(active==='config'){
   list('Configurations',state.policies,p=>p.id+' · '+p.kind+' · v'+p.version+' · '+p.status);
+  for(const p of state.availablePolicies.filter(x=>x.kind==='organization-assignments'))form('Consulter les affectations — '+p.id,[['asOf','Date UTC','datetime-local']],'organization-active-read',v=>({policyId:p.id,version:p.version,asOf:at(v.asOf)}));
   if(has('config-author')){
    const base=[['id','Identifiant de la règle'],['version','Version','number']];
    form('Barème de commission',[...base,['commercialId','Commercial'],['productId','Produit'],['currency','Devise'],['validFrom','Début UTC','datetime-local'],['validToOptional','Fin UTC (facultatif)','datetime-local'],['threshold','Limite premier palier'],['rate1','Taux 1 (points de base)','number'],['rate2','Taux 2 (points de base)','number'],['minimumNetCount','Ventes minimales'],['bonusMinor','Bonus'],['bonusNetCount','Seuil du bonus'],['capOptional','Plafond (facultatif)'],['rounding','Arrondi','select',[['down','Inférieur'],['half_up','Au plus proche']]]],'policy-save',v=>({id:v.id,kind:'commission',version:numeric(v.version),value:{commercialId:v.commercialId,productId:v.productId,currency:v.currency,rounding:v.rounding,bands:[{upToMinor:v.threshold,rateBps:numeric(v.rate1)},{upToMinor:null,rateBps:numeric(v.rate2)}],minimumNetCount:v.minimumNetCount,bonusMinor:v.bonusMinor,bonusNetCount:v.bonusNetCount,capMinor:v.capOptional||null,validFrom:at(v.validFrom),validTo:v.validToOptional?at(v.validToOptional):null}}));
@@ -170,6 +173,8 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
    for(const [kind,label] of [['kyc-checklist','Configuration KYC'],['product-catalogue','Catalogue produits/services'],['support-knowledge','Base de connaissances support']])form(label,[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind,version:numeric(v.version),value:JSON.parse(v.configuration)}));
    for(const [kind,label] of [['portfolio-delegation','Délégation temporaire CRM'],['appointment-catalogue','Agenda terrain'],['document-retention','Gouvernance documentaire']])form(label,[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind,version:numeric(v.version),value:JSON.parse(v.configuration)}));
    for(const [kind,label] of [['staff-review','Rapports et évaluations commerciales'],['discount-policy','Politique de remise']])form(label,[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind,version:numeric(v.version),value:JSON.parse(v.configuration)}));
+   for(const [kind,label] of [['organization-assignments','Affectations temporelles'],['contract-recurrence','Échéancier contractuel']])form(label,[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind,version:numeric(v.version),value:JSON.parse(v.configuration)}));
+   form('Restaurer une version en brouillon',[['id','Règle'],['sourceVersion','Version source','number'],['newVersion','Nouvelle version','number'],['reason','Motif']],'policy-restore-draft',v=>({id:v.id,sourceVersion:numeric(v.sourceVersion),newVersion:numeric(v.newVersion),reason:v.reason}));
    form('Règles de qualification',[...base,['weights','Pondérations JSON (10000 au total)'],['bands','Seuils JSON (minBps, segmentId)']],'policy-save',v=>({id:v.id,kind:'crm-qualification',version:numeric(v.version),value:{weights:JSON.parse(v.weights),bands:JSON.parse(v.bands)}}));
    form('Territory Studio',[...base,['territories','Territoires JSON (id, label, owners)']],'policy-save',v=>({id:v.id,kind:'territory-routing',version:numeric(v.version),value:{territories:JSON.parse(v.territories)}}));
    form('Configuration satisfaction et fidélisation',[...base,['productId','Produit'],['scaleMax','Note maximale','number'],['satisfiedAt','Seuil satisfait','number'],['riskAtOrBelow','Seuil de risque inclusif','number'],['maxAgeDays','Fraîcheur maximale (jours)','number'],['catalogueId','Catalogue CRM'],['catalogueVersion','Version catalogue','number'],['kindId','Type de tâche'],['priorityId','Priorité'],['delayDays','Délai du suivi (jours)','number']],'policy-save',v=>({id:v.id,kind:'satisfaction',version:numeric(v.version),value:{productId:v.productId,scaleMax:numeric(v.scaleMax),satisfiedAt:numeric(v.satisfiedAt),riskAtOrBelow:numeric(v.riskAtOrBelow),maxAgeDays:numeric(v.maxAgeDays),followUp:{catalogueId:v.catalogueId,catalogueVersion:numeric(v.catalogueVersion),kindId:v.kindId,priorityId:v.priorityId,delayDays:numeric(v.delayDays)}}}));
@@ -261,6 +266,10 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
  if(command.action==='dashboard-layout-read'){
   for(const section of r.sections??[]){body.append(el('h3',section.label));for(const m of section.rows)body.append(el('p',m.label+' · '+describeMetric(m)))}
   status.textContent='Tableau configuré selon vos droits.';return;
+ }
+ if(command.action==='organization-active-read'){
+  body.append(el('h3','Affectations configurées'));for(const x of r.assignments??[])body.append(el('p',x.actorId+' · '+x.profile+' · '+x.unitId+' · '+x.start));
+  status.textContent='Affectations avec contrôle des rôles actuels.';return;
  }
  if(command.action==='organization-plan-preview'){
   body.append(el('h3','Plan organisationnel — sans attribution de droits'));

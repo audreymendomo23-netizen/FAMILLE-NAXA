@@ -10,13 +10,13 @@ P = acquis partiels en référence, pas de conformité intégrale. O = lacune ma
 | CONFIG-01 | P | 1 | domain | Politiques versionnées et catalogues | Inventorier chaque constante adaptable et prouver changement sans redéploiement |
 | CONFIG-02 | P | 1 | domain | Validation typée et publication indépendante | Catalogue transversal avec unités, dépendances, date effet, propriétaire et retrait |
 | CONFIG-03 | P | 1 | domain,api-postgres-reference | Résolution de politique et contrôles de périmètre | Priorités de toutes dimensions et chevauchements pour tous studios |
-| CONFIG-04 | P | 1 | provenance-reference | Simulation et publication des objectifs | Rollback prospectif, simulation et audit de chaque type de politique |
+| CONFIG-04 | P | 1 | provenance-reference | Simulation/publication des objectifs ; candidat restauration en brouillon | Qualification candidat, simulation/rollback complet et audit de chaque type |
 | CONFIG-05 | P | 1,2 | provenance-reference,sales-vertical | Projection et objectifs publiés | Snapshot canonique de tous KPI, périodes closes et ajustements |
 | CONFIG-06 | P | 1 | domain | Calculs déterministes, ratios et commissions | AST déclaratif générique borné et validations dimensionnelles |
 | CONFIG-07 | P | 1,2 | domain,workflow-reference | Calendriers SLA, rythme et relances | Fuseaux, congés, mois calendaires, fréquence et règles stop complètes |
 | CONFIG-08 | P | 1 | collect-browser | Import XLSX Form Studio et politiques | Profils secteur, import/export configuration transversal et réversibilité |
 | CONFIG-09 | P | 1,4 | domain,api-postgres-reference | Tests de calcul, rôles et version | Matrice complète deux tenants, calendrier, rollback et non-duplication |
-| ORG-01 | P | 1 | domain,provenance-reference | Plan arbre, délégations CRM limitées | Organigramme actif, affectations historiques, matriciel et 2/10 niveaux |
+| ORG-01 | P | 1 | domain,provenance-reference | Plan arbre, délégations CRM ; candidat affectations temporelles et lien examen | Qualification candidat, intégration organigramme aux sources et IAM, matriciel, 2/10 niveaux |
 | ORG-02 | P | 1,2 | domain,crm-reference | Cockpit personnel, agenda et portefeuille | Itinéraires, rapports terrain et auto-évaluation |
 | ORG-03 | P | 1 | domain,provenance-reference | Cockpit superviseur, coaching et alertes | Validation rapports terrain, absences, distribution et comparaison complète |
 | ORG-04 | P | 1,2 | provenance-reference | Cascade et cockpit responsable | Arbitrage capacité, rentabilité et supervision réelle |
@@ -35,7 +35,7 @@ P = acquis partiels en référence, pas de conformité intégrale. O = lacune ma
 | CRM-02 | P | 1,2 | crm-reference,domain | Prospect natif, pipeline, scoring et territoire | Round-robin, SLA prospect, dates, probabilités et attributs opportunité |
 | CRM-03 | P | 1,2 | sales-vertical,domain | Chaîne de référence LOYABLE et onboarding | Cycle B2B crédit, autres modèles, activation et réactivation natives |
 | CRM-04 | P | 1,2 | domain,provenance-reference | Timeline contacts, notes, tâches et qualifications | Historique omnicanal, multi-sites/produits, facturation et filtres |
-| CRM-05 | P | 1,2 | domain,provenance-reference | Catalogue, devis versionné, documents et suggestions ; candidat remise avec approbation | Qualification candidat, remise universelle, récurrence, taxes, signature et éligibilité |
+| CRM-05 | P | 1,2 | domain,provenance-reference | Catalogue, devis versionné, documents et suggestions ; candidat remise avec approbation | Qualification candidat, remise universelle, échéancier candidat non facturant, taxes, signature et éligibilité |
 | CRM-06 | P | 1,2 | domain,provenance-reference | Audience consentie et tâches marketing | Campagnes autonomes, leads web, funnel, ROI, import/export CSV |
 | FIELD-01 | P | 1,3 | collect-reference,collect-browser | Formulaires versionnés, règles et XLSX partiel | Répétitions, médias, signature, QR, calculs, XLSForm et Kobo |
 | FIELD-02 | P | 3,4 | collect-reference,collect-browser | File chiffrée Web et idempotence | Android natif, pièces reprises, conflits, pertes réseau réelles |
