@@ -35,3 +35,6 @@ Web minimisation 48251925534 SUCCESS ; matrice 48251925358 SUCCESS. Campagne fam
 
 ## B17–B19 — budgets et contrats centraux
 0007 budgets et consolidation (ZIPPLE), 0008 lecture abonnement famille_core, contrat Web support/LOYABLE/SECURITY (ZIPPLE supportDraft). Aucune activation, aucune récompense, aucun accès caméra ; intégrations réelles restent à qualifier. Tests nouveaux non attestés.
+
+## B20–B22 — checkpoint
+Workspace bridge réutilise treasury-contract/central-contract ; Room dédiée et chiffrement natif reprennent le modèle treasury-outbox Web. Tests Web/JVM et matrice étendue. Aucun raccordement UI ou gateway actif ; test appareil et recette métier intégrale restent ouverts. B17 SQL 48293997024 SUCCESS.

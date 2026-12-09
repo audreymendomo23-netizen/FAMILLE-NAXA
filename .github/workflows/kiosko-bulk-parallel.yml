@@ -29,7 +29,7 @@ jobs:
           - bulk: B05 Multisite & logistics
             files: operations-bulk.test.mjs recovered-bulk.test.mjs
           - bulk: B06 Support, AI & subscriptions
-            files: recovered-bulk.test.mjs bulk-contracts.test.mjs
+            files: recovered-bulk.test.mjs bulk-contracts.test.mjs central-contract.test.mjs workspace-bridge.test.mjs
           - bulk: B07 Reports & web build
             files: recovered.test.mjs
     steps:
@@ -75,3 +75,4 @@ jobs:
       - run: |
           test -f apps/android/kiosko/build/test-results/testDebugUnitTest/TEST-cm.naxa.kiosko.ManualTreasuryTest.xml
           test -f apps/android/kiosko/build/test-results/testDebugUnitTest/TEST-cm.naxa.kiosko.TreasuryContractTest.xml
+          test -f apps/android/kiosko/build/test-results/testDebugUnitTest/TEST-cm.naxa.kiosko.SecureTreasuryQueueTest.xml

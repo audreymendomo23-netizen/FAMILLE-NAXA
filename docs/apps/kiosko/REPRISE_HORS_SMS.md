@@ -37,3 +37,6 @@ Web minimisation 48251925534 SUCCESS ; matrice 48251925358 SUCCESS. Campagne fam
 
 ## B17–B19 — checkpoint
 M09 budget et consolidation 0007 ; M17 lecture centralisée 0008 ; M07/M13/M14 contrats de capacité et support brouillon, pas de connexion donneuse. PARTIEL, aucune production ou SMS.
+
+## B20–B22 — checkpoint
+Contrats Web et stockage Android chiffré candidat, tests ciblés ; UI connectée, authentification réelle, lease/rotation clés et qualification Room appareil non attestées. B17 preuve locale réussie, intégrations centrales B18/B19 en qualification. Aucun SMS ni production. PARTIEL.
