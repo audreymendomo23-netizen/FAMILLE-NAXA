@@ -1,0 +1,9 @@
+import React,{useState} from 'react';
+import {previewDuoStock,stockProfiles} from './duo-stock-import.mjs';
+export function DuoStockPreview({appId,lang}:{appId:'campus237'|'naxa-hotel',lang:'fr'|'en'}){
+ const fr=lang==='fr';const profiles=stockProfiles(appId);
+ const [profile,setProfile]=useState(profiles[0]);const [csv,setCsv]=useState('nom;sku;unite;prix_fcfa;quantite_initiale\nArticle fictif;TEST01;piece;100;5');
+ const [rows,setRows]=useState<any[]>([]);const [error,setError]=useState(false);
+ const labels:Record<string,string[]>={school_supplies:['Fournitures scolaires','School supplies'],office_supplies:['Fournitures de bureau','Office supplies'],maintenance:['Maintenance','Maintenance'],housekeeping:['Ménage','Housekeeping'],linen:['Linge','Linen'],food_beverage:['Restauration','Food and beverage']};
+ return <section><h2>{fr?'Économat — aperçu des articles':'Inventory — item preview'}</h2><p>{fr?'Données fictives uniquement. Aucun import enregistré.':'Synthetic data only. No import saved.'}</p><label>{fr?'Catégorie de stock':'Inventory category'}<select value={profile} onChange={e=>{setProfile(e.target.value);setRows([]);setError(false)}}>{profiles.map((p:string)=><option key={p} value={p}>{labels[p][fr?0:1]}</option>)}</select></label><label>CSV<textarea rows={4} value={csv} maxLength={10000} onChange={e=>{setCsv(e.target.value);setRows([]);setError(false)}}/></label><button type="button" onClick={()=>{try{setRows(previewDuoStock(appId,profile,csv));setError(false)}catch{setRows([]);setError(true)}}}>{fr?'Vérifier les articles':'Check items'}</button>{error&&<p role="alert">{fr?'Fichier invalide':'Invalid file'}</p>}{rows.length>0&&<ul aria-live="polite">{rows.map((row:any)=><li key={row.row}>{row.row} : {row.status==='preview'?row.item.sku+' — '+row.item.quantityMilli/1000:fr?'Ligne refusée':'Row rejected'}</li>)}</ul>}</section>
+}
