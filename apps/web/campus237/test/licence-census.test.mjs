@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {campusCountCore,prepareCampusCensus} from '../src/licence-census.mjs';
+const eq=assert.equal;const x={"contract":{"organizationId":"o","id":"ct","schoolIds":["s","s2"]},"cycle":{"id":"cy","contractId":"ct","period":"monthly","start":100,"end":200,"snapshotAt":100,"inventoryComplete":true,"complete":true},"students":[{"organizationId":"o","recordId":"r1","studentId":"st","schoolId":"s","asOf":100,"active":true,"source":"native","identityVerified":true},{"organizationId":"o","recordId":"r2","studentId":"st","schoolId":"s2","asOf":100,"active":true,"source":"native","identityVerified":true}],"actor":{"organizationId":"o","role":"billing_admin"},"policy":{"contractId":"ct","status":"approved","version":"v","countBasis":"cycle_opening","censusAt":100,"thirdPartyStudents":"exclude","lateChangeTreatment":"next_cycle"}};
+const cp=x=>({activeStudents:x.length,monthly:15000,annual:180000,currency:'XAF'});
+test("distinct student count",()=>(x=>eq(campusCountCore(x,cp).activeStudents,1))(x));
+test("unapproved census blocks",()=>(x=>eq(campusCountCore({...x,policy:{...x.policy,status:'draft'}},cp).reason,'CENSUS_POLICY_REQUIRED'))(x));
+test("foreign school blocked",()=>(x=>eq(campusCountCore({...x,students:[{...x.students[0],schoolId:'other'}]},cp).reason,'INVALID_STUDENT_SNAPSHOT'))(x));
+test('real campus tariff',()=>assert.equal(prepareCampusCensus(x).monthly,15000));

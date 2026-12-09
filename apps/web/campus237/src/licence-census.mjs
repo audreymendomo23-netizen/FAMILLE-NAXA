@@ -1,0 +1,11 @@
+import {schoolLicence} from './licence-pricing.mjs';
+// Campus A-002/A-037: census requires approved policy; reuse schoolLicence.
+export function campusCountCore({contract,cycle,students,actor,policy}={},calculate){
+ const id=x=>typeof x==='string'&&x.trim()===x&&x.length>0,fail=reason=>({status:'review_required',reason});
+ if(!contract||!id(contract.id)||!id(contract.organizationId)||!Array.isArray(contract.schoolIds)||!contract.schoolIds.length||!contract.schoolIds.every(id)||new Set(contract.schoolIds).size!==contract.schoolIds.length||!cycle||!id(cycle.id)||cycle.contractId!==contract.id||!Number.isSafeInteger(cycle.start)||cycle.start<0||!Number.isSafeInteger(cycle.end)||cycle.end<=cycle.start||cycle.complete!==true||!actor||actor.role!=='billing_admin'||actor.organizationId!==contract.organizationId||!Array.isArray(students)||typeof calculate!=='function')return fail('INVALID_SCOPE');
+ if(!policy||policy.status!=='approved'||policy.contractId!==contract.id||!id(policy.version)||!['cycle_opening','approved_census'].includes(policy.countBasis)||!Number.isSafeInteger(policy.censusAt)||policy.censusAt<cycle.start||policy.censusAt>=cycle.end||policy.countBasis==='cycle_opening'&&policy.censusAt!==cycle.start||!['include','exclude'].includes(policy.thirdPartyStudents)||!['next_cycle','review_current_cycle'].includes(policy.lateChangeTreatment))return fail('CENSUS_POLICY_REQUIRED');
+ const seen=new Set(),ids=new Set();
+ for(const s of students){if(!s||!id(s.recordId)||seen.has(s.recordId)||!id(s.studentId)||s.organizationId!==contract.organizationId||!contract.schoolIds.includes(s.schoolId)||s.asOf!==policy.censusAt||typeof s.active!=='boolean'||!['native','certified_partner'].includes(s.source)||s.identityVerified!==true)return fail('INVALID_STUDENT_SNAPSHOT');seen.add(s.recordId);if(s.active&&(s.source==='native'||policy.thirdPartyStudents==='include'))ids.add(s.studentId)}
+ const quote=calculate([...ids]);return {status:'ready_for_billing_review',contractId:contract.id,cycleId:cycle.id,censusAt:policy.censusAt,policyVersion:policy.version,lateChangeTreatment:policy.lateChangeTreatment,...quote,invoiceIssued:false};
+}
+export const prepareCampusCensus=input=>campusCountCore(input,schoolLicence);

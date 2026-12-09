@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {publishPolicy} from '../../src/operations/duo-policy-publication.mjs';
+const eq=assert.equal;const x={"draft":{"appId":"naxa-hotel","organizationId":"o","scopeId":"s","domain":"booking","id":"p","contentHash":"hash","schemaVersion":"v1","version":2,"status":"draft","authorId":"a","effectiveFrom":200,"effectiveUntil":300},"actor":{"appId":"naxa-hotel","organizationId":"o","id":"a","role":"configuration_admin","scopeIds":["s"]},"review":{"appId":"naxa-hotel","organizationId":"o","scopeId":"s","approverId":"b","role":"configuration_approver","draftId":"p","contentHash":"hash","schemaVersion":"v1","status":"approved","domainValidationVerified":true,"ref":"r"},"active":[],"now":100};
+test("approved distinct actors",()=>(x=>eq(publishPolicy(x).status,'ready_for_atomic_policy_publication'))(x));
+test("self approval denied",()=>(x=>eq(publishPolicy({...x,review:{...x.review,approverId:'a'}}).status,'review_required'))(x));
+test("retroactive blocked",()=>(x=>eq(publishPolicy({...x,draft:{...x.draft,effectiveFrom:50}}).status,'review_required'))(x));
+test("overlapping policies blocked",()=>(x=>eq(publishPolicy({...x,active:[{...x.draft,version:1,effectiveFrom:150,effectiveUntil:250}]}).reason,'VERSION_OR_INTERVAL_CONFLICT'))(x));
