@@ -84,6 +84,9 @@ jobs:
           assert len(online)==5, f"expected 5 online business tests, got {len(online)}"
           assert all(not any(x.find(tag) is not None for tag in ("failure","error","skipped")) for x in online)
           print("5 online business JVM tests passed")
+          p04=[x for p in root.rglob("*.xml") for x in ET.parse(p).iter("testcase") if x.get("classname","").endswith("NativeP04StatusTest")]
+          assert len(p04)==1 and all(not any(x.find(tag) is not None for tag in ("failure","error","skipped")) for x in p04)
+          print("1 P04 status JVM test passed")
           PY
   common:
     name: "Contrats et ressources communes — qualification technique"
