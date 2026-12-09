@@ -18,7 +18,7 @@ export async function executeFormStudio({role,tenantId,actorId,asOf,command}){
   const cap=action==='publish'?'approve':action==='list'||action==='simulate'?'read':'author';
   const granted=await db.json("select to_json(exists(select 1 from naxa360_ref.collect_studio_access where "+where+" and actor_id="+lit(actorId)+" and db_login=current_user and capability="+lit(cap)+"))");
   need(granted,'FORBIDDEN');
-  if(action==='list'){need(exact(d,[]));const rows=await db.json("select coalesce(jsonb_agg(to_jsonb(x) order by form_id,version),'[]'::jsonb) from (select d.*,f.version is not null as published from naxa360_ref.collect_form_draft d left join naxa360_ref.collect_form f using(tenant_id,form_id,version) where d.tenant_id="+lit(tenantId)+") x");await db.query('commit');return {status:'OK',forms:rows}}
+  if(action==='list'){need(exact(d,[]));const capabilities=await db.json("select coalesce(jsonb_agg(capability order by capability),'[]'::jsonb) from naxa360_ref.collect_studio_access where "+where+" and actor_id="+lit(actorId)+" and db_login=current_user");const rows=await db.json("select coalesce(jsonb_agg(to_jsonb(x) order by form_id,version),'[]'::jsonb) from (select d.*,f.version is not null as published from naxa360_ref.collect_form_draft d left join naxa360_ref.collect_form f using(tenant_id,form_id,version) where d.tenant_id="+lit(tenantId)+") x");await db.query('commit');return {status:'OK',forms:rows,capabilities}}
   need(d&&id(d.formId)&&ver(d.version));
   const scope=where+' and form_id='+lit(d.formId);
   await db.query("select pg_advisory_xact_lock(hashtextextended("+lit(JSON.stringify(['form-studio',tenantId,d.formId]))+",0))");
@@ -27,6 +27,9 @@ export async function executeFormStudio({role,tenantId,actorId,asOf,command}){
    need(exact(d,keys)&&id(d.productId)&&iso(d.validFrom)&&iso(d.validTo)&&d.validFrom>=asOf&&d.validFrom<d.validTo&&Number.isSafeInteger(d.maxOfflineDays)&&d.maxOfflineDays>=0&&d.maxOfflineDays<=365);
    const {fields,labels}=action==='import'?importXlsFormRows({survey:d.survey,choices:d.choices}):d;
    validateFormSchema(fields);need(labels&&typeof labels==='object'&&!Array.isArray(labels)&&Object.keys(labels).length===fields.length&&fields.every(f=>Object.hasOwn(labels,f.id)&&typeof labels[f.id]==='string'&&labels[f.id].trim()&&labels[f.id].length<=200));
+   const identical=await db.json("select coalesce((select to_json(author_id="+lit(actorId)+" and product_id="+lit(d.productId)+" and effective=tstzrange("+t(d.validFrom)+","+t(d.validTo)+",'[)') and fields="+j(fields)+" and labels="+j(labels)+" and max_offline_days="+d.maxOfflineDays+") from naxa360_ref.collect_form_draft where "+scope+" and version="+d.version+"),'null'::json)");
+   if(identical===true){await db.query('commit');return {status:'DRAFT',formId:d.formId,version:d.version,replayed:true}}
+   need(identical===null,'STALE_REVISION');
    const expected=await db.json("select to_json(coalesce(max(version),0)+1) from (select version from naxa360_ref.collect_form_draft where "+scope+" union all select version from naxa360_ref.collect_form where "+scope+") v");
    need(d.version===expected,'STALE_REVISION');
    await db.query("insert into naxa360_ref.collect_form_draft(tenant_id,form_id,version,product_id,effective,fields,labels,max_offline_days,author_id,authored_at) values("+[tenantId,d.formId].map(lit).concat(d.version,lit(d.productId),"tstzrange("+t(d.validFrom)+","+t(d.validTo)+",'[)')",j(fields),j(labels),d.maxOfflineDays,lit(actorId),t(asOf)).join(',')+")");

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
+import {createFormStudioHandler} from './form-studio-http.mjs';
 import {executeFormStudio} from './form-studio-reference.mjs';
 import {ingestCollectReference} from './collect-reference.mjs';
 import {importXlsFormRows,validateFields} from './form-schema.mjs';
@@ -17,4 +18,12 @@ await check('self approval and foreign tenant refused',async()=>{await assert.re
 await check('independent publication and replay',async()=>{assert.equal((await run('publish',{formId:'studio',version:1},'approver')).status,'PUBLISHED');assert.equal((await run('publish',{formId:'studio',version:1},'approver')).replayed,true)});
 await check('real collect runtime consumes publication and conditions',async()=>{const principal={tenantId:'A',actorId:'alice',deviceId:'phone'},event={...principal,appId:'naxa360',schemaVersion:1,eventId:'studio-1',deviceSequence:200,formId:'studio',formVersion:1,productId:'P',occurredAt:asOf,payload:{kind:'other'}};
  const ingest=e=>ingestCollectReference({role:'n360_collect_a',principal,event:e,asOf});assert.equal((await ingest(event)).reason,'INVALID_FIELDS');assert.equal((await ingest({...event,payload:{kind:'other',reason:'valid'}})).status,'ACKNOWLEDGED')});
+await check('HTTP boundary and replay of identical drafts',async()=>{
+ const h=createFormStudioHandler({authenticate:async token=>token==='author-token'?{subject:'author',tenantId:'A'}:token==='approver-token'?{subject:'approver',tenantId:'A'}:null,roleFor:async()=> 'n360_form_ci',clock:()=>new Date(asOf)});
+ const call=async(command=null,token='author-token',tenant='A')=>{const r=await h(new Request('https://reference.test/v1/tenants/'+tenant+'/form-studio',{method:command?'POST':'GET',headers:{authorization:'Bearer '+token,'content-type':'application/json'},...(command?{body:JSON.stringify(command)}:{})}));return {code:r.status,...await r.json()}};
+ assert.equal((await call(null,'bad')).code,401);assert.equal((await call(null,'author-token','B')).code,403);assert.deepEqual((await call()).capabilities,['approve','author','read']);
+ const d={...form,formId:'http-studio'};assert.equal((await call({action:'import',data:d})).status,'DRAFT');assert.equal((await call({action:'import',data:d})).replayed,true);
+ assert.equal((await call({action:'publish',data:{formId:'http-studio',version:1}})).code,403);
+ assert.equal((await call({action:'publish',data:{formId:'http-studio',version:1}},'approver-token')).status,'PUBLISHED');
+});
 console.log('NAXA360_FORM_STUDIO_PASS '+n);
