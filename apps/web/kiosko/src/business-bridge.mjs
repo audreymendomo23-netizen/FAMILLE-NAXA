@@ -1,7 +1,8 @@
 import {validateArgs} from './rpc-transport.mjs';
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const sections=['products','suppliers','customers','staff','planning','pay','loyalty','journal','expenses','commissions','transfers','sales','settlements','declarations','declaration_policy','services','service_accounts','service_payments','attendance','staff_members','staff_self'];
+const sections=['products','suppliers','customers','staff','planning','pay','loyalty','journal','expenses','commissions','transfers','sales','settlements','declarations','declaration_policy','services','service_accounts','service_payments','attendance','staff_members','staff_self','remote_consents'];
 const writes={
+ request_remote_consent:['event_id','p_id',{ticket_id:'p_ticket'}],
  attach_service_draft_evidence:['event_id','p_id',{draft_id:'p_draft',reference:'p_reference'},'evidence_pending_review'],
  revoke_staff_link:['event_id','p_id',{link_id:'p_link'},'revoked'],
  revoke_remote_consent:['event_id','p_id',{}],
@@ -49,6 +50,7 @@ export function createBusinessBridge(s,invoke){
  async submit(request){const {op,args}=request;const spec=Object.hasOwn(writes,op)?writes[op]:null;if(!spec||args.p_org!==s.orgId||args.p_app!==s.appId||args.p_site!==s.siteId)throw Error('INVALID_SCOPE');validateArgs(op,args);const r=await invoke(op,args);if(r?.org_id!==s.orgId||r.app_id!==s.appId||r.site_id!==s.siteId||r[spec[4]??'actor']!==s.userId||r[spec[0]]!==args[spec[1]]||spec[3]&&r.status!==spec[3])throw Error('RECEIPT_MISMATCH');
  for(const [key,param] of Object.entries(spec[2])){let expected=args[param];if(typeof expected==='string'&&['p_name','p_reference','p_sku','p_ref','p_terms','p_reason','p_subject','p_description'].includes(param))expected=(param==='p_sku'||op==='declare_operation'&&param==='p_reference')?expected.trim().toUpperCase():expected.trim();if(op==='declare_operation'&&param==='p_reference'&&expected==='')expected=null;if((op==='attach_service_draft_evidence'&&param==='p_reference')||(op==='create_service'&&param==='p_provider')||(op==='link_service_customer'&&param==='p_account')||(op==='declare_service_payment'&&param==='p_reference'))expected=expected.trim().toUpperCase();if(['p_due','p_next_due','p_reference'].includes(param)&&['link_service_customer','declare_service_payment'].includes(op)&&expected==='')expected=null;if(r[key]!==expected)throw Error('RECEIPT_MISMATCH')}
  if(op==='attach_service_draft_evidence'&&(r.provider_verified!==false||r.treasury_changed!==false))throw Error('RECEIPT_MISMATCH');
+ if(op==='request_remote_consent'&&(args.p_consent!==true||r.scope!=='support_only'||r.finance_access!==false||r.audio_enabled!==false||r.transport_available!==false||!Number.isFinite(Date.parse(r.expires_at))))throw Error('RECEIPT_MISMATCH');
  if(op==='revoke_remote_consent'&&(!Number.isFinite(Date.parse(r.revoked_at))||r.scope!=='support_only'||r.finance_access!==false||r.audio_enabled!==false||r.transport_available!==false))throw Error('RECEIPT_MISMATCH');
  if(op==='declare_operation'&&(Date.parse(r.occurred_at)!==Date.parse(args.p_occurred)||r.source!=='manual_declaration'||r.operator_verified!==false||!['ready_for_review','needs_review','recorded_internal','rejected'].includes(r.status)))throw Error('RECEIPT_MISMATCH');
  if(op==='review_declaration'&&(r.operator_verified!==false||r.source!=='manual_declaration'||(args.p_decision==='record'?r.status!=='recorded_internal'||r.journal_id!==args.p_id:r.status!=='rejected'||r.reason!==args.p_decision)))throw Error('RECEIPT_MISMATCH');
