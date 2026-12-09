@@ -16,7 +16,7 @@ class NativeTreasuryGateway(origin:String,private val publishableKey:String,priv
   endpoint=URL(u,"/rest/v1/rpc/kiosko_gateway")
  }
  private suspend fun call(op:String,args:JSONObject,actor:String?):JSONObject{
-  require(op in setOf("workspace_context","read_treasury","post_manual","workspace_records","service_reminder_center","mark_service_contacted","support_snapshot","service_financial_summary")||op in NativeBusinessWritePolicy.fields)
+  require(op in setOf("workspace_context","read_treasury","post_manual","workspace_records","service_reminder_center","mark_service_contacted","support_snapshot","service_financial_summary","billing_snapshot","billing_history","billing_claim_snapshot","declare_billing_claim","acknowledge_billing_match")||op in NativeBusinessWritePolicy.fields)
   val access=token();require(access.length>=20&&access.none{it.isWhitespace()})
   val body=JSONObject().put("p_operation",op).put("p_args",args).put("p_actor",actor?:JSONObject.NULL).toString().toByteArray(Charsets.UTF_8)
   return withContext(Dispatchers.IO){
@@ -54,6 +54,25 @@ class NativeTreasuryGateway(origin:String,private val publishableKey:String,priv
   check(j.get("truncated") is Boolean)
   val fields=NativeBusinessPolicy.fields.getValue(section)
   return NativeBusinessRecords((0 until rows.length()).map{i->val row=rows.getJSONObject(i);fields.associateWith{k->val v=row.get(k);check(v==JSONObject.NULL||v is String||v is Int||v is Long||v is Boolean);if(v==JSONObject.NULL)"—" else if(v is Boolean)if(v)"Oui" else "Non" else v.toString()}},j.getBoolean("truncated"))
+ }
+ private fun billingArgs(s:NativeBillingScope):JSONObject{require(NativeBillingPolicy.validScope(s));return JSONObject().put("p_org",s.orgId).put("p_app",s.appId)}
+ private fun scopedBilling(s:NativeBillingScope,j:JSONObject):JSONObject{check(j.getString("org_id")==s.orgId&&j.getString("app_id")==s.appId);return j}
+ suspend fun billingAllowed(s:NativeBillingScope):Boolean{val j=scopedBilling(s,call("billing_snapshot",billingArgs(s),s.userId));check(j.getString("source")=="famille_core"&&j.get("workspace_allowed") is Boolean);return j.getBoolean("workspace_allowed")}
+ suspend fun billingHistory(s:NativeBillingScope):List<NativeBillingIntent>{
+  val j=scopedBilling(s,call("billing_history",billingArgs(s),s.userId));check(j.getString("source")=="famille_core"&&j.get("submission_available")==false);val rows=j.getJSONArray("rows");check(rows.length()<=100)
+  return (0 until rows.length()).map{i->val r=rows.getJSONObject(i);val id=r.getString("id");val amount=r.get("amount_xaf");val status=r.getString("status");val verified=r.get("verified");check(NativeBillingPolicy.validId(id)&&amount is String&&NativeBillingPolicy.validMoney(amount)&&verified is Boolean&&(!verified||status=="matched"));NativeBillingIntent(id,amount,status,verified)}
+ }
+ suspend fun billingClaims(s:NativeBillingScope):List<NativeBillingClaim>{
+  val j=scopedBilling(s,call("billing_claim_snapshot",billingArgs(s),s.userId));check(j.get("activation_available")==false);val rows=j.getJSONArray("rows");check(rows.length()<=100)
+  return (0 until rows.length()).map{i->val r=rows.getJSONObject(i);val id=r.getString("event_id");val intent=r.getString("intent_id");val provider=r.getString("provider");val reference=r.getString("reference");val amount=r.get("amount_xaf");val status=r.getString("status");check(NativeBillingPolicy.validId(id)&&NativeBillingPolicy.validId(intent)&&provider in listOf("OM","MTN")&&NativeBillingPolicy.validReference(reference)&&amount is String&&NativeBillingPolicy.validMoney(amount)&&status in listOf("pending_manual_review","canonical_match")&&r.has("acknowledged_at"));if(!r.isNull("acknowledged_at"))java.time.OffsetDateTime.parse(r.getString("acknowledged_at"));NativeBillingClaim(id,intent,provider,reference,amount,status,!r.isNull("acknowledged_at"))}
+ }
+ suspend fun submitBillingClaim(s:NativeBillingScope,c:NativeBillingCommand):Boolean{
+  check(NativeBillingPolicy.prepare(s,c.intentId,c.provider,c.reference,c.amount)==c)
+  val j=scopedBilling(s,call("declare_billing_claim",billingArgs(s).put("p_id",c.id).put("p_intent",c.intentId).put("p_provider",c.provider).put("p_reference",c.reference).put("p_amount",c.amount),s.userId))
+  val r=j.keys().asSequence().associateWith{if(j.isNull(it))null else j.get(it)};check(NativeBillingPolicy.accepts(s,c,r));return j.getBoolean("amount_matches")
+ }
+ suspend fun acknowledgeBillingClaim(s:NativeBillingScope,id:String){
+  require(NativeBillingPolicy.validId(id));val j=scopedBilling(s,call("acknowledge_billing_match",billingArgs(s).put("p_id",id).put("p_claim",id),s.userId));val r=j.keys().asSequence().associateWith{if(j.isNull(it))null else j.get(it)};check(NativeBillingPolicy.acceptsAcknowledgement(s,id,r))
  }
  suspend fun supportTickets(s:TreasuryScope):List<Map<String,String>>{
   val j=call("support_snapshot",args(s),s.userId);check(j.getString("org_id")==s.orgId&&j.getString("app_id")==s.appId&&j.getString("site_id")==s.siteId)
