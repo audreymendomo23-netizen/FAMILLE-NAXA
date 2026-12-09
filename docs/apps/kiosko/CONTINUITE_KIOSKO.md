@@ -59,3 +59,6 @@ Preuves vérifiées sur 6a14d4ff : campagne ciblée 48247556352 SUCCESS ; matric
 
 ## 09/12/2026 — Corrections sécurité et concurrence
 Preuves antérieures : 8/8 jobs 48247556455 SUCCESS, PostgreSQL 48248124947 SUCCESS. Famille 48248125000 annulée, pas de validation globale. Corrections : session signée liée à auth.sessions et UID obligatoire, recontrôle après verrou, test de révocation ; concurrence PostgreSQL deux connexions, même version, un seul commit attendu et contrôle des soldes. Nouvelle recette indépendante déclenchée par commit, non attestée. Pas d'application hébergée. Les garanties de révocation concurrente et compatibilité Auth réelle restent à qualifier. SMS exclus. Baseline 4bbd2b49e62747024c58f1543fcdc0274df5c672.
+
+## 09/12/2026 — Correction raccordement transactionnel / reçus
+Contrat Web candidat treasury-contract : correspondance stricte des huit paramètres RPC, acteur, app, org, site, réseau, montant, version, état déclaratif et clôture ; injection transport sans URL ni clé, échec non transformé en confirmation. Correction offline receiptMatches : liaison réseau/article/référence/cible. Cinq nouveaux tests Node et contre-test wallet. Aucune activation du gateway, persistance offline ou production ; le contrat reste à raccorder à Auth et Android. CI nouvelle en attente. SMS inchangés. Baseline 068b245992fd58a433ef15f021bad5afb8e497c1.

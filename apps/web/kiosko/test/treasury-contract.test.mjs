@@ -1,0 +1,12 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {treasuryCommand,submitTreasury,validateTreasuryReceipt} from '../src/treasury-contract.mjs';
+const u=n=>'11111111-1111-4111-8111-'+String(n).padStart(12,'0');
+const scope={appCode:'kiosko',orgId:u(1),appId:u(2),siteId:u(3),userId:u(4)};
+const cmd={eventId:u(5),kind:'deposit',network:'OM',amount:5000,version:1};
+const p=treasuryCommand(scope,cmd);
+const r={org_id:p.p_org,app_id:p.p_app,site_id:p.p_site,event_id:p.p_event,actor:scope.userId,kind:'deposit',network:'OM',amount:5000,expected_version:1,result_version:2,status:'recorded_unverified',cash_after:55000,om_after:45000,mtn_after:50000,shift_open:true,counted:null,variance:null};
+test('transport uses fixed scope and exact replay id',async()=>{let calls=[];const invoke=async(name,args)=>{calls.push([name,args]);return r};assert.deepEqual(await submitTreasury(scope,cmd,invoke),r);await submitTreasury(scope,cmd,invoke);assert.deepEqual(calls[0],calls[1]);assert.equal(calls[0][0],'post_manual')});
+test('rejects unsupported operations and foreign scope',()=>{assert.throws(()=>treasuryCommand({...scope,appCode:'bootik'},cmd));assert.throws(()=>treasuryCommand(scope,{...cmd,network:'OTHER'}));assert.throws(()=>treasuryCommand(scope,{...cmd,amount:-1}));assert.throws(()=>treasuryCommand(scope,{...cmd,kind:'sale'}));assert.throws(()=>treasuryCommand(scope,{...cmd,version:Number.MAX_SAFE_INTEGER}))});
+test('never accepts receipt for another event, site, actor, wallet, version or status',()=>{for(const [k,v] of Object.entries({event_id:u(9),site_id:u(9),actor:u(9),network:'MTN',amount:5001,result_version:3,status:'verified',cash_after:-1,shift_open:false,counted:5}))assert.throws(()=>validateTreasuryReceipt(scope,p,{...r,[k]:v}),/RECEIPT_MISMATCH/)});
+test('gateway failure cannot fabricate confirmation',async()=>{await assert.rejects(submitTreasury(scope,cmd,async()=>{throw Error('offline')}),/offline/);await assert.rejects(submitTreasury(scope,cmd),/GATEWAY_UNAVAILABLE/)});
+test('closing count remains distinct from theoretical balance',()=>{const close=treasuryCommand(scope,{...cmd,kind:'close',network:null,amount:54900,version:2});const rr={...r,kind:'close',network:null,amount:54900,expected_version:2,result_version:3,shift_open:false,counted:54900,variance:-100};assert.equal(validateTreasuryReceipt(scope,close,rr).variance,-100);assert.throws(()=>validateTreasuryReceipt(scope,close,{...rr,variance:0}))});

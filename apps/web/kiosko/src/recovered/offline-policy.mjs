@@ -7,4 +7,4 @@ export function manualDraft(scope,c){
  for(const k of ['network','item','ref','target'])if(c[k]!==undefined){if(typeof c[k]!=='string'||c[k].length>64)throw Error('INVALID_FIELD');fields[k]=c[k]}
  return {appId:'kiosko',orgId:scope.orgId,memberId:scope.memberId,siteId:scope.siteId,scopeStamp:scope.scopeStamp,eventId:c.id,payload:fields,state:'queued'};
 }
-export function receiptMatches(d,r){return !!d&&!!r&&d.appId==='kiosko'&&r.appId==='kiosko'&&['orgId','memberId','siteId','scopeStamp','eventId'].every(k=>r[k]===d[k])&&r.state==='acknowledged'&&r.kind===d.payload.kind&&r.amount===d.payload.amount}
+export function receiptMatches(d,r){return !!d&&!!r&&d.appId==='kiosko'&&r.appId==='kiosko'&&['orgId','memberId','siteId','scopeStamp','eventId'].every(k=>r[k]===d[k])&&r.state==='acknowledged'&&r.kind===d.payload.kind&&r.amount===d.payload.amount&&['network','item','ref','target'].every(k=>(r[k]??null)===(d.payload[k]??null))}
