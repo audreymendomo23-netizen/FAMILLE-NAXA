@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {depreciationSchedule} from '../../src/billing/duo-depreciation.mjs';
+const eq=assert.equal;const x={"asset":{"appId":"naxa-hotel","organizationId":"o","siteId":"s","id":"a","status":"in_service","costXaf":1000,"residualXaf":100,"inServiceAt":0},"policy":{"assetId":"a","status":"approved","professionalApprovalRef":"p","version":"v","method":"straight_line_full_periods","lifePeriods":4},"actor":{"appId":"naxa-hotel","organizationId":"o","siteId":"s","role":"finance_manager"},"periods":[{"id":"1","start":0,"end":10},{"id":"2","start":10,"end":20},{"id":"3","start":20,"end":30},{"id":"4","start":30,"end":40}]};
+test("exact residual",()=>(x=>eq(depreciationSchedule(x).rows.at(-1).bookValueXaf,100))(x));
+test("unapproved policy",()=>(x=>eq(depreciationSchedule({...x,policy:{...x.policy,status:'draft'}}).status,'review_required'))(x));
+test("partial period requires review",()=>(x=>eq(depreciationSchedule({...x,asset:{...x.asset,inServiceAt:1}}).reason,'PRORATION_REVIEW_REQUIRED'))(x));

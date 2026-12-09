@@ -13,14 +13,14 @@ Révision antérieure vérifiée f83d753752182eb4c4e5579daa0b86a43aef1d9c. CDC H
 | 8 Prestations | A portail 4 entrées, demande partenaire | API NAXA SERVICES et confirmation réelle |
 | 9 Économat | A stock/import/achats/transfert, lots/péremption, inventaire, réception partielle, règlement dette | rapprochement facture/commande/réception construit; écritures réelles |
 | 10 Maintenance | A intervention et maintenance préventive candidates | planification effective et coût consolidé |
-| 11 RH | A congé, planning, paie aperçu | pointage et passation candidats; dossiers, contrats, calcul social validé |
-| 12 Finance | A journal candidat, mouvements grand livre, résultat par département et contrôle budget | soldes d'ouverture, états officiels, fiscalité et clôtures |
+| 11 RH | A congé, planning, paie aperçu | pointage, passation et cycle contrats candidats; dossiers sécurisés, paie légale, signature et persistance |
+| 12 Finance | A journal candidat, mouvements grand livre, résultat par département et contrôle budget | balance ouverture/fermeture, amortissement linéaire et clôture candidats; états officiels, fiscalité, prorata, persistance |
 | 13 Caisse | A folio, reçu, nuit | calcul devis/proforma/facture, avoir et entreprise construits; paiements, numérotation et émission réelle |
 | 14 Audit | A versions/commandes | journal persistant, délégations et audit métier |
 | 15 Sécurité | A clés, incidents partiels | coffre et cycle incident candidats; liaison NAXA SECURITY et révocation réelle |
 | 16 Portail | A projection quatre entrées et résolution QR candidate | génération/stockage et accès public réel |
 | 17 Énergie | N lecture compteur | coût estimé sur historique complet construit; reset et tableaux réels |
-| 18 BI/IA | A occupation/BI; N briefing | prévision demande, pricing, rapports soir/nuit |
+| 18 BI/IA | A occupation/BI; N briefing | prévision historique indicative et pricing candidats; modèles avancés et rapports soir/nuit |
 | 19 Livechat | A contrat support et cycle chat/agents/pièces candidat | transport réel, présence, persistance |
 | 20 Support | N reprise draft ZIPPLE | projection de statut central construite; service central réel, escalade et SLA |
 
@@ -39,7 +39,7 @@ Révision antérieure vérifiée f83d753752182eb4c4e5579daa0b86a43aef1d9c. CDC H
 | 17 Knowledge | A droits, catalogue filtré | acquisition/licences, indexation et téléchargement réel autorisé |
 | 18 Opportunities | A publication/candidature, calcul affiliation conditionnel | arbitrage et activation affiliation, catalogue et paiement réel |
 | 19/40/41 Transferts, livret, Finder | A moteurs | signature, transfert réel, retour dossier, visites/replanification |
-| 20 Administration | A journal/RH/achats, mouvements grand livre, budget, règlements fournisseur | contrats, fiscalité, paie légale, approbations réelles |
+| 20 Administration | A journal/RH/achats, mouvements grand livre, budget, règlements fournisseur | cycle contrats, balance, amortissement et clôture candidats; fiscalité, paie légale, signatures et approbations réelles |
 | 21–22 IA/BI | A radar et intelligence | agenda Premium et résumé factuel candidats; IA assistée, contenus, audio et exports |
 | 23–24 Économie | A licence et Premium | moteur de partage net et frais datés construit; conventions 80/20, ventilation, taux réels et reversements à arbitrer |
 | 30 Connect | A projection 4 catégories | cycle de certification candidat; API, mapping complet et retrait effectif |
@@ -92,3 +92,7 @@ Hôtel : registre petit-déjeuner par chambre (hypothèse matin suivant nuit jus
 
 ### BULK métier — communications, QR public, cantine et contre-audit (09/12/2026)
 Commun : cycle Livechat avec affectation agent, participants, pièces contrôlées; appels professionnels avec accord du destinataire adulte et prestataire approuvé (aucun média/transport réel). Hôtel : résolution QR chambre opaque vers 4 entrées publiques, aucun droit séjour/folio. Campus : consommation d'ingrédients cantine conditionnée au repas et stock vérifiés. Contre-audit : correction récupération pédagogique cumulative avec séances distinctes et interdiction de dépasser minutes restantes; correction roue gratuite qui exigeait auparavant séjour clôturé, désormais entrée gratuite vérifiée indépendante d'achat, juridique et budget restent préalables. 15/15 cas JS isolés pour les cinq fonctions testées; 16 tests Node nouveaux dont 1 roue non exécuté; tests antérieurs adaptés, pas de preuve de recette réelle. Cumul intervention 33/33 contrôles isolés, 35 tests Node ajoutés. Les intégrations de communication, persistance, QR sécurisé et contrôle réel des autorisations restent à construire/raccorder. Aucun arbitrage du questionnaire présumé, pas de déploiement/migration/activation commerciale. Acquis préservés.
+
+
+### BULK métier — comptabilité, immobilisations, contrats RH et prévision (09/12/2026)
+Commun : balance avec ouverture/fermeture exacte et reprise ledgerSummary; clôture candidate avec rapprochements et approbateur indépendant; amortissement linéaire sur périodes complètes et politique professionnelle approuvée (prorata/autres méthodes restent ouverts); cycle contrat RH avec modèle validé juridiquement, signatures et départ. Hôtel : prévision indicative par occupation historique pondérée jour de semaine, plancher réservations confirmées, absence de résultat si historique insuffisant; pas IA causale ni tarif automatique. 15/15 cas JS isolés, dont 3 balance sur double; 16 tests Node ajoutés, intégration réelle non exécutée ici. Pas de bilan officiel, publication fiscale, signature réelle ni clôture persistée. Aucun arbitrage présumé. Acquis conservés, aucune migration ni déploiement ni relance CI manuelle.
