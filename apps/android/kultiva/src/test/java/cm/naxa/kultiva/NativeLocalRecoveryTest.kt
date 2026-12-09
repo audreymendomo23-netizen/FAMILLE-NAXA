@@ -20,7 +20,7 @@ class NativeLocalRecoveryTest{
   val bytes=checkNotNull(NativeLocalRecovery.encode(s))
   assertEquals(s,NativeLocalRecovery.decode(bytes)?.agriculture)
   assertNull(NativeLocalRecovery.decode(String(bytes,Charsets.UTF_8).replace("\"remoteConfirmed\":false","\"remoteConfirmed\":true").toByteArray()))
-  assertNull(NativeLocalRecovery.decode(String(bytes,Charsets.UTF_8).replace("\"name\":\"Ferme\"","\"name\":\"Changed\"").toByteArray()))
+  assertNull(NativeLocalRecovery.decode(String(bytes,Charsets.UTF_8).replaceFirst("\"name\":\"Ferme\"","\"name\":\"Changed\"").toByteArray()))
   assertNull(NativeLocalRecovery.decode("{\"agriculture\":{}}".toByteArray()))
   assertNull(NativeLocalRecovery.decode(byteArrayOf(0xC3.toByte(),0x28)))
   assertNull(NativeLocalRecovery.decode(ByteArray(NativeLocalRecovery.MAX_BYTES+1)))
