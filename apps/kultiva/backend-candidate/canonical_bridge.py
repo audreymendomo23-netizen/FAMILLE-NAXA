@@ -1,0 +1,46 @@
+"""Disposable trusted bridge. Never deploy; client supplies commands, never snapshots."""
+import json, subprocess, base64, re
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from isolated_bridge import authenticate, uuid, literal
+ROOT=Path(__file__).parent
+def trusted_db(container,sql):
+    r=subprocess.run(["docker","exec","-i",container,"psql","-X","-qAt","-U","postgres","-d","postgres","-v","ON_ERROR_STOP=1"],input=sql,text=True,capture_output=True,timeout=15)
+    if r.returncode: raise PermissionError("trusted database rejected")
+    return json.loads(r.stdout.strip().splitlines()[-1])
+def jsonarg(v):
+    # Only base64 alphabet enters SQL literal. All names are static.
+    enc=base64.b64encode(json.dumps(v,ensure_ascii=False,separators=(",",":")).encode()).decode()
+    return "convert_from(decode('"+enc+"','base64'),'UTF8')::jsonb"
+def make_canonical_server(container,secret):
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self,*args): pass
+        def send(self,code,obj):
+            raw=json.dumps(obj,separators=(",",":")).encode()
+            self.send_response(code);self.send_header("Content-Type","application/json");self.send_header("Cache-Control","no-store");self.send_header("Content-Length",str(len(raw)));self.end_headers();self.wfile.write(raw)
+        def do_POST(self):
+            try: actor,org=authenticate(secret,self.headers.get("Authorization",""))
+            except Exception: return self.send(401,{"error":"unauthorized"})
+            try:
+                n=int(self.headers.get("Content-Length","0"))
+                if not 0<n<=8192: raise ValueError("body")
+                p=json.loads(self.rfile.read(n))
+                site=uuid(p["siteId"])
+                args=",".join(literal(x)+"::uuid" for x in (site,org,actor))
+                if self.path not in ("/v1/canonical/read","/v1/canonical/push"): return self.send(404,{"error":"unknown route"})
+                before=trusted_db(container,"select agricolte_candidate.canonical_read("+args+");")
+                if self.path=="/v1/canonical/read":
+                    if set(p)!={"siteId"}: raise ValueError("shape")
+                    return self.send(200,before)
+                if set(p)!={"siteId","revision","command"} or type(p["revision"]) is not int or not 0<=p["revision"]<=1000 or not isinstance(p["command"],dict): raise ValueError("shape")
+                command=p["command"]
+                result=subprocess.run(["node",str(ROOT/"canonical_apply.mjs")],input=json.dumps({"state":before["snapshot"],"siteId":site,"command":command}),text=True,capture_output=True,timeout=10,check=True)
+                applied=json.loads(result.stdout)
+                if not applied["ok"]: return self.send(409,{"error":applied["reason"]})
+                if not applied.get("duplicate") and p["revision"]!=before["revision"]: return self.send(409,{"error":"revision conflict"})
+                try: receipt=trusted_db(container,"select agricolte_candidate.canonical_commit("+args+","+str(p["revision"])+","+jsonarg(command)+","+jsonarg(applied["state"])+");")
+                except PermissionError: return self.send(409,{"error":"commit rejected; reload scope"})
+                return self.send(200,receipt)
+            except PermissionError: return self.send(403,{"error":"denied"})
+            except (ValueError,TypeError,KeyError,subprocess.SubprocessError): return self.send(400,{"error":"invalid request"})
+    return ThreadingHTTPServer(("127.0.0.1",0),Handler)

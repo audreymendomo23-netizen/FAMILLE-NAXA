@@ -113,6 +113,11 @@ jobs:
         run: python3 apps/kultiva/backend-candidate/activity_http_test.py ${{ job.services.postgres.id }}
       - name: My NAXA donor subscription contract candidate
         run: node --test apps/kultiva/backend-candidate/subscription-candidate.test.mjs
+      - name: Canonical site journal and shared reducer HTTP qualification
+        run: |
+          set -euo pipefail
+          cat apps/kultiva/backend-candidate/canonical.sql | docker exec -i ${{ job.services.postgres.id }} psql -U postgres -d postgres -v ON_ERROR_STOP=1
+          python3 apps/kultiva/backend-candidate/canonical_http_test.py ${{ job.services.postgres.id }}
       - name: Vision evaluation metrics fixture
         run: python3 apps/kultiva/backend-candidate/vision_eval_test.py
 
