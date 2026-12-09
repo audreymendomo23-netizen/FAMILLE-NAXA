@@ -36,3 +36,8 @@ Le périmètre intégral de récupération B01 reste à inventorier module par m
 - COTIZ apps/android/cotiz/src/main/java/cm/naxa/cotiz/Finance.kt (bdc1ed3e) et docs/cotiz/b1/candidat-2026-11-29/docs/cotiz/b1/capacity-and-suspended-history.sql (4d8d0fc2): garde capacité et séparation des engagements/paiements; adaptation locale, pas de SQL déployé.
 - CAMPUS237 apps/web/campus237/src/enrolment-transition.mjs (85f827c9): transitions bornées, référence de preuve; adaptation à formation déclarative sans diplôme ni validation officielle.
 - JOBLY lib/applicationEngine.ts (94a107eb) et lib/careerJourney.ts (be6a4513): distinction canal externe vérifié/indisponible et décision humaine. Candidature KULTIVA brouillon seulement; aucun adaptateur JOBLY raccordé.
+
+## Géométrie et supply chain — 09/12/2026
+- packages/core-web/src/inventory/duo-stock-movement.mjs (7704cc82432fc8b1dfc9960978c7a810ab4fb072) : adaptation du contrôle stock/version/direction au bilan matière et à l'allocation commune des récoltes. Source de vérité locale market.mjs (e88c3bd0) réutilisée et étendue.
+- packages/core-web/src/operations/duo-maintenance.mjs (ec7fa2e0b87b90563227010866b39df0cb6cf2ba) : reprise des transitions maintenance, référence et blocage disponibilité; pas de faux rôle manager authentifié.
+- Recherche des donneurs geo/QR/logistique sur la branche : aucun composant source pertinent confirmé dans les chemins inspectés. Géométrie locale originale et passeport JSON minimal; QR non construit. Aucun donneur modifié.

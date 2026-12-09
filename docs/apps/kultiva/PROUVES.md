@@ -49,3 +49,13 @@ Les cas de marché prouvent règles locales d'allocation, réservation, annulati
 | 593405b0 | 13 tests secteurs et 3 parsings V8 | 16/16 PASS |
 | 4989c72c | E2E secteurs offline et reload | écrit, non attesté au checkpoint |
 | nouveaux SHA | [{"sha":"593405b0e39475c7ff543c42183eb0d6a7deb2ec","runs":[{"id":48251328871,"status":"in_progress","conclusion":null}]},{"sha":"4989c72cce8015f34ec2bb14f145a5359643f2bf","runs":[{"id":48251445234,"status":"pending","conclusion":null}]}] | état observé, pas de vert anticipé |
+
+## Géométrie et supply chain
+| SHA | Contrôle | Résultat |
+|---|---|---|
+| 593405b0 | run 48251328871 | Web et Android SUCCESS |
+| 4989c72c | run 48251445234 | Android SUCCESS, Web FAIL : select Événement inaccessible au locator, job 148123418755; commerce/intrants PASS |
+| 502ada1a | 10 tests métier + 4 parsings directs V8 | 14/14 PASS |
+| 502ada1a | CI [{"id":48254485277,"status":"in_progress","conclusion":null}] | état observé |
+| commit suivant | E2E géométrie, transformation, température, équipement et persistance | écrit, non exécuté au checkpoint |
+Contrôle de masse entre marché et transformation, consentement et géométrie simple, scope/version/rejeu, passeport sans coordonnées ni identité, chevauchement réservation et maintenance. Aucune qualification scientifique/cadastrale, sanitaire ou QR. Le nouveau test E2E est distinct des tests V8.

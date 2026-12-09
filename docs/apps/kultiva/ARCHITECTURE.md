@@ -11,3 +11,6 @@ Stocks intrants et plans intégrés par commandes à la même transaction Indexe
 
 ## Diversification locale
 sectors.mjs complète le journal par herds/animalEvents, ponds/fishCycles/fishEvents, groups/members/pledges, jobs/applications/learning. Même transaction IndexedDB, validation d'identité logique exploitation, version optimiste et outbox local_only; aucun privilège serveur implicite. Les nombres d'animaux ne sont pas des masses vendables; les cotisations ne sont pas de l'argent reçu, les candidatures ne sont pas transmises. Extension additive des états Web, parité native et contrat canonique à compléter.
+
+## Géométrie, transformation, équipement
+GeoJSON Polygon WGS84, coordonnées manuelles, 3–200 sommets, emprise limitée et contrôle intersections; estimation plane locale, pas de cadastre. La surface estimée n'écrase pas la surface déclarée. Une transformation consomme le lot brut dans le calcul unique lotAvailability; sortie et perte sont enregistrées en grammes, sans commercialisation du produit transformé dans cette passe. Qualité et température déclaratives, non certifiées; passeport JSON sans coordonnées ni identité, aucun QR signé. Équipements : créneaux inclusifs, pas de chevauchement et maintenance bloquante. Commandes intégrées au journal transactionnel local Web, Android et sync non raccordés pour ces nouveaux métiers.
