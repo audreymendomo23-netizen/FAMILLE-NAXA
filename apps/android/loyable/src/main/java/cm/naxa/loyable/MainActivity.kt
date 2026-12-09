@@ -144,7 +144,12 @@ class MainActivity:ComponentActivity(){
  var session by remember{mutableStateOf<NativeSession?>(null)}
  LaunchedEffect(lockGeneration,session?.member,session?.org){themeJob?.cancel();themeJob=null}
  var assistantOpen by remember(session?.org,session?.member,session?.device,lockGeneration){mutableStateOf(false)}
- val roleNav=session?.let{it.role in setOf("owner","tenant")&&!it.mustChange&&unlocked==localScope(it)&&it.expiresAt>System.currentTimeMillis()&&(it.role=="owner"||(it.discoveryCompleted&&it.tourCompleted))}==true
+ val navigationScope=session?.let{localScope(it) to it.role}
+ val latestNavigationGeneration by rememberUpdatedState(lockGeneration)
+ fun canNavigate():Boolean=session?.let{
+  latestNavigationGeneration==lockGeneration&&navigationScope==(localScope(it) to it.role)&&it.role in setOf("owner","tenant")&&!it.mustChange&&unlocked==localScope(it)&&it.expiresAt>System.currentTimeMillis()&&(it.role=="owner"||(it.discoveryCompleted&&it.tourCompleted))
+ }==true
+ val roleNav=canNavigate()
  var rootNavigation by remember(session?.org,session?.member,session?.device,session?.role,roleNav,lockGeneration){mutableStateOf(LivingRootNavigation())}
  val selectedNav=rootNavigation.selected
  var dashboardPhoto by remember(session?.org,session?.member,session?.device,lockGeneration){mutableStateOf<Pair<androidx.compose.ui.graphics.ImageBitmap,String>?>(null)}
@@ -234,7 +239,6 @@ class MainActivity:ComponentActivity(){
  val entryScroll=key(roleNav,selectedNav,lockGeneration){rememberScrollState()}
  val focusManager=LocalFocusManager.current
  // Recheck current authorization at each route boundary; UI visibility alone is not authority.
- fun canNavigate():Boolean=session?.let{it.role in setOf("owner","tenant")&&!it.mustChange&&unlocked==localScope(it)&&it.expiresAt>System.currentTimeMillis()&&(it.role=="owner"||(it.discoveryCompleted&&it.tourCompleted))}==true
  fun navigateLiving(target:Int,shortcut:String?=null){
   if(!canNavigate())return
   if(shortcut!=null&&session?.role?.let{LivingShortcut.allowed(shortcut,target,it)}!=true)return
