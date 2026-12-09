@@ -1,3 +1,4 @@
+import {packagePrice,validateMonthlyPrice} from './recovered/billing-core.mjs';
 export function createDemo(){return {sites:[{id:'A',cash:50000,float:{OM:50000,MTN:50000},pos:0,open:false},{id:'B',cash:30000,float:{OM:25000,MTN:25000},pos:0,open:false}],items:[{id:'P1',name:'Câble USB',price:2000,cost:1200,stock:{A:10,B:5}}],credits:[],staff:[],suppliers:[],requests:[],tickets:[],referrals:[],journal:[]}}
 
 export function command(state,c,preview){
@@ -26,4 +27,4 @@ export function command(state,c,preview){
 
 export function report(state,site){const s=state.sites.find(x=>x.id===site);if(!s)throw Error('UNKNOWN_SITE');const j=state.journal.filter(x=>x.site===site),sum=(kind,key='amount')=>j.filter(x=>x.kind===kind).reduce((a,x)=>{const n=a+x[key];if(!Number.isSafeInteger(n))throw Error('OVERFLOW');return n},0);const revenue=sum('sale'),commission=sum('commission'),expense=sum('expense'),cost=sum('sale','cost'),margin=revenue+commission-expense-cost;if(!Number.isSafeInteger(margin))throw Error('OVERFLOW');return {revenue,commission,expense,cost,margin,alerts:Object.keys(s.float).filter(k=>s.float[k]<10000),journal:j}}
 
-export function quote(plan,months){const prices={ESSENTIEL:2000,PLUS:2500,RESEAU:5000,ENTREPRISE:15000};if(!Object.hasOwn(prices,plan)||![1,12].includes(months))throw Error('INVALID_PLAN');return prices[plan]*(months===12?10:1)}
+export function quote(plan,months){const prices={ESSENTIEL:2000,PLUS:2500,RESEAU:5000,ENTREPRISE:15000};if(!Object.hasOwn(prices,plan)||![1,12].includes(months))throw Error('INVALID_PLAN');return months===1?validateMonthlyPrice(prices[plan]):packagePrice(prices[plan],12)}
