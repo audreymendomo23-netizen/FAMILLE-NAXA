@@ -75,7 +75,7 @@ private fun eventId()=UUID.randomUUID().toString()
  }
  var categoryOpen by remember{mutableStateOf(false)}
  Box(Modifier.fillMaxWidth()){
-  OutlinedButton(onClick={categoryOpen=true},modifier=Modifier.fillMaxWidth().testTag("living-support-category")){Text(t[32]+ " : "+categoryLabels[categoryIds.indexOf(category)])}
+  OutlinedButton(onClick={categoryOpen=true},modifier=Modifier.fillMaxWidth().testTag("living-support-category")){Text(t[33]+ " : "+categoryLabels[categoryIds.indexOf(category)])}
   DropdownMenu(expanded=categoryOpen,onDismissRequest={categoryOpen=false}){
    categoryIds.forEachIndexed{i,id->DropdownMenuItem(text={Text(categoryLabels[i])},onClick={category=id;categoryOpen=false})}
   }

@@ -518,7 +518,10 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
    when(id){
     "notifications"->rule.onNodeWithTag("living-notification-refresh").assertIsDisplayed().assertHasClickAction()
     "archive"->rule.onNodeWithTag("living-archive-refresh").assertIsDisplayed().assertHasClickAction()
-    "support"->rule.onNodeWithTag("living-support-subject").assertIsDisplayed()
+    "support"->{
+     rule.onNodeWithTag("living-support-category").assertIsDisplayed().assertHasClickAction().assertTextContains("Catégorie : Compte")
+     rule.onNodeWithTag("living-support-subject").assertIsDisplayed()
+    }
     "security"->rule.onNodeWithTag("living-security-gateway").assertIsDisplayed()
     "backup"->rule.onNodeWithText("Connecter Google Drive").assertIsDisplayed().assertHasClickAction()
     "subscription"->rule.onNodeWithText("Choisissez votre formule").assertIsDisplayed()

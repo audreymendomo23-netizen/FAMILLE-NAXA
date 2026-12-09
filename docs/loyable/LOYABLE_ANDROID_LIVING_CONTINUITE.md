@@ -1,5 +1,18 @@
 # LOYABLE Android — Living Experience (07/12/2026)
 
+## PRIORITÉ BLOQUANTE DU FONDATEUR — BULK 1 / PASSE 1 — 09/12/2026
+
+**Instruction applicable à toute reprise humaine ou IA de LOYABLE Android : clôturer intégralement la passe 1 AVANT d'engager la passe 2.** Cette priorité prévaut sur les anciennes feuilles de route concernant l'ordre d'exécution, sans supprimer les exigences métier, graphiques ou de sécurité déjà validées.
+
+- Périmètre actif exclusif : huit destinations secondaires autonomes, accès direct au contenu métier, retours à l'origine, isolation bailleur/locataire, correction des régressions de navigation (notamment Ajouter un bien) et preuves de recette.
+- Cycle obligatoire : lire les résultats des campagnes existantes et leurs journaux ; identifier la cause des échecs ; corriger en bulk les causes établies ; relancer sur le SHA corrigé ; contrôler les résultats et les preuves. Ne pas créer de relance identique si la recette est toujours en cours ; ne pas attribuer les preuves d'une ancienne révision au nouveau candidat.
+- La passe 1 n'est VERTE que si la compilation, les tests unitaires et **tous** les parcours instrumentés requis passent sans échec ni saut ; les douze captures directes obligatoires (8 propriétaire, 4 locataire), les preuves historiques encore exigées et les résultats CI du même candidat sont disponibles et effectivement inspectés ; le comportement des destinations et le retour sont conformes.
+- Interdiction de supprimer, neutraliser ou affaiblir les assertions pour passer au vert, de masquer les échecs par un défilement correctif, de confondre build réussi et conformité, ou de promouvoir un APK hébergé avant son gate natif et sa recette propre. Aucun achat, déploiement commercial, mutation backend ou modification des droits hors mandat.
+- Les passes 2 et 3 du BULK 1, et les BULK 2 et 3, sont GELÉS jusqu'à clôture documentée de P1. Conserver leur périmètre prévu sans anticiper leur implémentation.
+- Rôle de clôture : Principal Android Navigation & Independent Release Assurance Architect. Tout compte rendu doit indiquer SHA, run, résultat réel, causes démontrées, hypothèses distinctes, preuves manquantes et statut de clôture. En cas de runner actif, signaler le blocage, ne pas inventer de résultat ou promettre une exécution différée.
+
+**Statut au relevé : P1 NON CLÔTURÉE.** Campagne 48209526899 (93b81f59) et campagne 48210163833 (bb3897ed) : deux builds verts, recettes natives en cours, APK isolés 16238629252 et 16240046681, aucun des deux lots de preuves visuelles encore disponible au relevé. Les logs natifs ne sont pas encore récupérables (404 BlobNotFound). Dernier résultat complet connu : 9/10 du run 48207804384 ; régression du raccourci Patrimoine à confirmer sur les candidats suivants.
+
 ## POLITIQUE ANDROID — CANAL STABLE — LOYABLE
 
 **Mandat fondateur — 07/12/2026 — lecture obligatoire par toute IA avant toute action.**
@@ -285,3 +298,6 @@ Run précédent 48207804384 : build vert, native encore en cours au relevé. Can
 
 ### BULK 1 P1 — correction ciblée et non-régression, 09/12/2026
 Run 48207804384 : 9/10 parcours natifs ; livingOwnerDashboardCapture échoue L465, Selected=false sur Patrimoine après raccourci « Ajouter un bien » ; locataire et 8 autres parcours réussis. Les huit accès secondaires de la boucle owner et les quatre tenant ont été traversés avant l'échec ultérieur, sans preuve PNG individuelle de ce premier SHA. Run 48209526899 sur 93b81f59 encore en cours au contrôle, non annulé. Correction préventive ciblée : LivingRootNavigation regroupe sélection, origine, requête secondaire et numéro de révision dans une transition atomique ; retour prédictif ignore un ancien geste si une nouvelle action a changé la révision ; raccourcis Accueil désactivés quand non actifs et garde au callback ; nouvelle assertion Selected=true immédiatement après clic sur Ajouter un bien (ancienne conservée), trois tests unitaires de transition. Hypothèse de concurrence retour/état et action cachée, non démontrée comme cause unique de l'échec ; qualification requise. Assistance : sept catégories en sélecteur compact localisé, mêmes clés backend, champ sujet immédiatement après le sélecteur, sans changer envoi ni permissions. Nouvelle campagne dédiée à ce SHA ; aucun APK connecté ni GO. Navigation 3 complète des racines reste P2, ne pas assimiler correction atomique à cette migration. Les preuves et le résultat final de P1 restent à réceptionner.
+
+### P1 — priorité de clôture confirmée par le fondateur
+Correction statique confirmée : le sélecteur Assistance utilisait t[32] (Confirmer) au lieu de t[33] (Catégorie) dans les quatre langues. Index corrigé et assertion instrumentée sur le vrai libellé français « Catégorie : Compte », sans toucher aux clés d'API, droits ni envoi. Une campagne sur ce candidat est nécessaire ; les deux campagnes précédentes sont conservées pour diagnostic. Cette modification ne vaut ni clôture P1 ni début P2. Aucun résultat natif ni preuve visuelle annoncé avant contrôle.
