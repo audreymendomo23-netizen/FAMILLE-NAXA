@@ -1130,7 +1130,7 @@ try{
   await hPost.getByText("Commentaire réel Chromium",{exact:true}).waitFor();
   const commentLostPattern="**/widemeet-auth/identity";let commentLost=false;const commentAttempts=[];
   await hp.route(commentLostPattern,async route=>{const payload=route.request().postDataJSON();if(payload?.action==="center-company-comment"&&payload?.data?.body==="Commentaire V2 réponse perdue"){commentAttempts.push(payload.data.comment_id);if(!commentLost){commentLost=true;const committed=await route.fetch();assert.equal(committed.status(),200);await route.abort();return;}}await route.continue();});
-  try{await hPost.getByLabel("Votre commentaire").fill("Commentaire V2 réponse perdue");await hPost.getByRole("button",{name:"Commenter",exact:true}).click();await hf.getByRole("alert").waitFor();await hf.getByRole("button",{name:"Réessayer le commentaire",exact:true}).click();await hPost.getByText("Commentaire V2 réponse perdue",{exact:true}).waitFor();assert.equal(commentLost,true);assert.equal(commentAttempts.length,2);assert.equal(commentAttempts[0],commentAttempts[1]);assert.equal(await hPost.getByText("Commentaire V2 réponse perdue",{exact:true}).count(),1);pass("PASS V2 Chromium company comment committed lost response and idempotent retry");}finally{await hp.unroute(commentLostPattern)}
+  try{await hPost.getByLabel("Votre commentaire").fill("Commentaire V2 réponse perdue");await hPost.getByRole("button",{name:"Commenter",exact:true}).click();await hf.getByRole("alert").waitFor();await hf.getByRole("button",{name:"Réessayer le commentaire",exact:true}).click();await hPost.getByText("Commentaire V2 réponse perdue",{exact:true}).waitFor();assert.equal(commentLost,true);assert.equal(commentAttempts.length,2);assert.equal(commentAttempts[0],commentAttempts[1]);assert.equal(await hPost.getByText("Commentaire V2 réponse perdue",{exact:true}).count(),1);pass("PASS V2 Chromium company comment committed lost response and idempotent retry");}finally{await hp.unrouteAll({behavior:"wait"})}
   await hPost.getByRole("button",{name:/Commentaires \(/}).click();
   await hf.getByRole("button",{name:"Mes favoris",exact:true}).click();
   await hf.getByText("Actualité réelle Chromium",{exact:true}).waitFor();
@@ -1194,9 +1194,19 @@ try{
   console.log("PASS V2 Chromium private professional video upload and actual playback");
 
   // A delayed announcement list must never expose the old news publication form.
-  const announcementRoute="**/widemeet-auth/identity";let announcementEntered=false;let releaseAnnouncement;
+  const announcementRoute="**/widemeet-auth/identity";let announcementEntered=false;let releaseAnnouncement,completeAnnouncement;
   const announcementGate=new Promise(resolve=>{releaseAnnouncement=resolve});
-  await hp.route(announcementRoute,async route=>{const payload=route.request().postDataJSON();if(payload?.action==="center-company-list"&&payload?.data?.kind==="announcement"&&!announcementEntered){announcementEntered=true;await announcementGate;}await route.continue()});
+  const announcementForwarded=new Promise(resolve=>{completeAnnouncement=resolve});
+  const isAnnouncementList=req=>{if(req.method()!=="POST"||!req.url().endsWith("/widemeet-auth/identity"))return false;const p=req.postDataJSON();return p?.action==="center-company-list"&&p?.data?.kind==="announcement"};
+  // Keep the interceptor installed until the held request is forwarded and the real response has arrived.
+  await hp.route(announcementRoute,async route=>{
+   if(isAnnouncementList(route.request())&&!announcementEntered){
+    announcementEntered=true;
+    try{await announcementGate;await route.continue()}finally{completeAnnouncement()}
+    return;
+   }
+   await route.continue();
+  });
   try{
    await hf.getByRole("button",{name:"Annonces",exact:true}).click();
    for(let i=0;i<100&&!announcementEntered;i++)await wait(50);
@@ -1204,7 +1214,19 @@ try{
    assert.equal(await hf.getByLabel("Votre annonce").count(),0);
    assert.equal(await hf.getByLabel("Votre actualité").count(),0);
    assert.equal(await hf.getByRole("button",{name:"Publier",exact:true}).count(),0);
-  }finally{releaseAnnouncement();await hp.unroute(announcementRoute)}
+   const responsePending=hp.waitForResponse(r=>isAnnouncementList(r.request()),{timeout:20000});
+   releaseAnnouncement();
+   await announcementForwarded;
+   const announcementResponse=await responsePending;
+   assert.equal(announcementResponse.status(),200);
+   await hf.getByLabel("Votre annonce",{exact:true}).waitFor();
+   pass("PASS V2 Chromium announcement transition: stale form absent, real authorized response received");
+  }finally{
+   releaseAnnouncement();
+   if(announcementEntered)await announcementForwarded;
+   // The test page has no persistent routes. Drain any concurrent identity handlers instead of removing an active route.
+   await hp.unrouteAll({behavior:"wait"});
+  }
   await hf.getByLabel("Votre annonce").fill("Annonce réelle Chromium");
   assert.equal(await hf.getByLabel("Votre annonce").inputValue(),"Annonce réelle Chromium");
   await hf.getByRole("button",{name:"Publier",exact:true}).click();
@@ -1276,7 +1298,7 @@ try{
   await hp.getByText("B2 lost response fixture",{exact:true}).waitFor();
   const b2checkSession=independentHost;assert.equal((await centerOk(b2checkSession.access_token,"thread",{peer_id:g.id,query:"B2 lost response fixture"})).items.length,1);
   pass("B2 direct chat committed lost response, polling remains active and retry stays idempotent");
- }finally{await hp.unroute(lostPattern)}
+ }finally{await hp.unrouteAll({behavior:"wait"})}
  // V2-02.3 — exercise the actual private chat page and propagation in two authenticated browsers.
  const directDeleteRow=p=>p.locator("article").filter({has:p.getByText("B2 lost response fixture",{exact:true})});
  assert.equal(await directDeleteRow(gp).getByRole("button",{name:"Effacer pour tous",exact:true}).count(),0);
