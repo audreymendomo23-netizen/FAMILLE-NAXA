@@ -575,6 +575,13 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.onNodeWithTag("living-drawer-secondary-faq").performScrollTo().performClick()
   rule.waitForIdle()
   rule.onNodeWithTag("living-faq-search").assertIsDisplayed()
+  // Stack a second real direct destination, then return through both layers.
+  rule.onNodeWithTag("living-notifications").assertHasClickAction().performClick()
+  rule.waitForIdle()
+  rule.onNodeWithTag("living-direct-title-notifications").assertIsDisplayed()
+  rule.runOnIdle{rule.activity.onBackPressedDispatcher.onBackPressed()}
+  rule.waitForIdle()
+  rule.onNodeWithTag("living-faq-search").assertIsDisplayed()
   rule.onNodeWithTag("living-direct-back").performClick()
   rule.waitForIdle()
   rule.onNodeWithTag("living-route-heading-2").assertIsDisplayed()
