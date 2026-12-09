@@ -613,6 +613,12 @@ await check('organization cohort candidate generated from live roster and indepe
  const r={id:d.id,policyId:d.policyId,version:1,expectedRevision:1,decision:'approve',reason:'Reviewed'};
  await assert.rejects(()=>run('organization-cohort-decide',r,author),/SELF_APPROVAL/);
  await assert.rejects(()=>run('organization-cohort-decide',r,{...approver,eligibleLearners:[roster[1]]}),/CONFIGURATION_REQUIRED/);
+ // Model the JSONB round trip, including nested objects, before approval.
+ const reorder=x=>JSON.parse(JSON.stringify(x,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().reverse().map(k=>[k,v[k]])):v));
+ const original=s.organizationCohortProposals[0].candidate;s.organizationCohortProposals[0].candidate=reorder(original);
+ const bad=structuredClone(s.organizationCohortProposals[0].candidate);bad.assignments[0].unitId='tampered-unit';s.organizationCohortProposals[0].candidate=bad;
+ await assert.rejects(()=>run('organization-cohort-decide',r,approver),/STALE_REVISION/);
+ s.organizationCohortProposals[0].candidate=reorder(original);
  await run('organization-cohort-decide',r,approver);
  assert.equal(businessView(s,approver).organizationCohortProposals[0].status,'approved');
  assert.equal(businessView(s,approver).organizationCohortProposals[0].exportEligible,true);

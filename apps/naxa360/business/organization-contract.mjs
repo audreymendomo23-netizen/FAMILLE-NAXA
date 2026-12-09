@@ -98,11 +98,13 @@ function cohortCandidate(s,ctx,d,p){
  return {tenantId:ctx.tenantId,rootId:v.rootId,productId:v.productId,asOf:d.asOf,currency:d.currency,periodStart:d.periodStart,periodEnd:d.periodEnd,knownAt:d.knownAt,metric:d.metric,nodes,assignments,planId:a.value.planId,planVersion:a.value.planVersion,assignmentsId:a.id,assignmentsVersion:a.version};
 }
 // An approval is a historical decision, not a perpetual authorization to provision.
+// JSONB canonicalizes object key order; compare recursively sorted objects, preserving array order and values.
+const canonicalCohort=x=>JSON.stringify(x,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
 function cohortStillCurrent(s,ctx,row){
  try{
   const p=s.policies.find(x=>x.id===row.policyId&&x.kind==='organization-projection'&&x.version===row.version&&x.status==='published');
   if(!p||s.policies.some(x=>x.id===p.id&&x.kind===p.kind&&x.status==='published'&&x.version>p.version))return false;
-  return JSON.stringify(cohortCandidate(s,ctx,row.input,p))===JSON.stringify(row.candidate);
+  return canonicalCohort(cohortCandidate(s,ctx,row.input,p))===canonicalCohort(row.candidate);
  }catch{return false}
 }
 export function cohortProposalView(s,ctx){
@@ -118,7 +120,7 @@ export function cohortProposalCommand(s,ctx,a,d,p){
  }
  need(exact(d,['id','policyId','version','expectedRevision','decision','reason'])&&id(d.id)&&ver(d.expectedRevision)&&['approve','reject'].includes(d.decision)&&typeof d.reason==='string'&&d.reason.trim()&&d.reason.length<=500);
  const row=rows.find(x=>x.id===d.id);need(row,'NOT_FOUND');need(row.author!==ctx.actorId,'SELF_APPROVAL');need(row.policyId===p.id&&row.version===p.version&&row.revision===d.expectedRevision,'STALE_REVISION');need(row.status==='pending','INVALID_TRANSITION');
- if(d.decision==='approve')need(JSON.stringify(cohortCandidate(s,ctx,row.input,p))===JSON.stringify(row.candidate),'STALE_REVISION');
+ if(d.decision==='approve')need(canonicalCohort(cohortCandidate(s,ctx,row.input,p))===canonicalCohort(row.candidate),'STALE_REVISION');
  row.status=d.decision==='approve'?'approved':'rejected';row.revision++;row.reviewedBy=ctx.actorId;row.reviewedAt=ctx.now;row.reason=d.reason;return {status:'UPDATED',id:row.id,revision:row.revision,classification:row.classification};
 }
 
