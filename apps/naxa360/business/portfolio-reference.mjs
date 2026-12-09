@@ -40,7 +40,7 @@ export function checkObjectCommand(s,ctx,a,d,cap){
  if(a==='party-create'){if(s.parties.some(x=>x.id===d.id))verify(d.id,'crm');return;}
  if(a.startsWith('portfolio-')){need(ctx.capabilities.includes('portfolio-admin'));return;}
  if(a==='party-merge'||a==='party-restore'){need(ctx.capabilities.includes('portfolio-admin'));if(a==='party-merge'){verify(d.sourceId,'crm');verify(d.targetId,'crm');}return;}
- if(a==='segment-set'||a==='task-create'||a==='task-update'||a==='party-timeline'||a==='contact-create'||a==='party-note'||a==='ticket-create'||a==='document-draft'||a==='workflow-simulate'||a==='workflow-activate'){verify(d.partyId);return;}
+ if(a==='qualification-record'||a==='segment-set'||a==='task-create'||a==='task-update'||a==='party-timeline'||a==='contact-create'||a==='party-note'||a==='ticket-create'||a==='document-draft'||a==='workflow-simulate'||a==='workflow-activate'){verify(d.partyId);return;}
  if(a.startsWith('ticket-')){verify(s.tickets.find(x=>x.id===d.id)?.partyId);return;}
  if(a==='document-issue'||a==='document-decision'){verify(s.documents.find(x=>x.id===d.id&&x.version===d.version)?.partyId);return;}
 }

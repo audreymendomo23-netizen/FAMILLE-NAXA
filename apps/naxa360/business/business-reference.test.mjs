@@ -168,7 +168,11 @@ await check('signed CRM catalogue and tasks persist with scoped transfer and rep
  const task=cmd('task','task-create',{id:'task',partyId:'client',policyId:'cat',version:1,kindId:'visit',priorityId:'p',title:'Visit client',dueAt:'2026-12-07T00:00:00.000Z'});
  assert.equal((await callA(task)).status,'CREATED');assert.equal((await callA(task)).replayed,true);
  assert.equal((await callA(null)).crmTasks.length,1);assert.equal((await callA(null)).segments.length,1);
+ // Portfolio admins may inspect all CRM objects in the scoped workspace; ordinary former owners may not.
+ assert.equal((await callB(null)).crmTasks.length,1);
+ sql("delete from naxa360_ref.business_access where tenant_id='A' and workspace_id='CRM-ACTIVITY' and actor_id='bob' and capability='portfolio-admin'");
  assert.equal((await callB(null)).crmTasks.length,0);
+ sql("insert into naxa360_ref.business_access values('A','CRM-ACTIVITY','bob','portfolio-admin')");
  assert.equal((await callB(cmd('move','portfolio-transfer',{partyId:'client',expectedRevision:1,actorId:'bob',reason:'Transfer'}))).status,'UPDATED');
  assert.equal((await callA(task)).code,403);assert.equal((await callA(segment)).code,403);assert.equal((await callA(null)).crmTasks.length,0);
  assert.equal((await callB(null)).crmTasks.length,1);assert.equal((await callB(null)).segments.length,1);

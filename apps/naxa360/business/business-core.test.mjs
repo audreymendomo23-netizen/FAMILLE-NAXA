@@ -57,4 +57,27 @@ await check('follow-up task lifecycle, authorization, and revision',async()=>{
  assert.equal(businessView(s,ctx).crmTasks.find(x=>x.id===d.id).status,'completed');
 });
 
+
+await check('declared qualification uses published weighted score and deterministic segment thresholds',async()=>{
+ const value={weights:{need:6000,budget:4000},bands:[{minBps:0,segmentId:'low'},{minBps:7000,segmentId:'high'}]};
+ await assert.rejects(()=>run('policy-save',{id:'bad-qual',kind:'crm-qualification',version:1,value:{...value,weights:{need:9999}}}),/INVALID_INPUT/);
+ await publish('qual','crm-qualification',value);
+ const d={id:'assessment',partyId:'org',policyId:'qual',version:1,scoresBps:{need:10000,budget:2500},evidenceRef:'visit-1'};
+ await assert.rejects(()=>run('qualification-record',{...d,scoresBps:{need:10000}}),/INVALID_INPUT/);
+ const result=await run('qualification-record',d);assert.equal(result.scoreBps,'7000');assert.equal(result.recommendedSegmentId,'high');assert.equal(result.classification,'DECLARED_ASSESSMENT');
+ const denied={...ctx,accessMode:'scoped',objectGrants:[]};assert.equal(businessView(s,denied).qualifications.length,0);await assert.rejects(()=>run('qualification-record',d,denied),/FORBIDDEN/);
+ assert.equal(businessView(s,ctx).qualifications.length,1);
+});
+await check('territory routing uses only eligible actors and existing versioned transfer',async()=>{
+ await publish('territory','territory-routing',{territories:[{id:'north',label:'North',owners:['a','b','revoked']}]});
+ const admin={...ctx,accessMode:'scoped',capabilities:[...ctx.capabilities,'portfolio-admin'],eligibleOwners:['a','b']};
+ await run('party-create',{id:'route-client',kind:'person',name:'Route',sourceRef:null},admin);
+ await run('party-create',{id:'other-client',kind:'person',name:'Other',sourceRef:null},admin);
+ const d={partyId:'route-client',policyId:'territory',version:1,territoryId:'north',expectedRevision:1,reason:'Verified territory'};
+ await assert.rejects(()=>run('territory-route',d,ctx),/FORBIDDEN/);
+ const r=await run('territory-route',d,admin);assert.equal(r.ownerId,'b');assert.equal(r.revision,2);
+ await assert.rejects(()=>run('territory-route',d,admin),/STALE_REVISION/);
+ assert.equal(businessView(s,{...ctx,accessMode:'scoped'}).territoryRouting.length,0);
+ assert.equal(businessView(s,{...admin,actorId:'b',capabilities:['crm']}).territoryRouting.length,1);
+});
 console.log('NAXA360_BUSINESS_CORE_PASS '+n);
