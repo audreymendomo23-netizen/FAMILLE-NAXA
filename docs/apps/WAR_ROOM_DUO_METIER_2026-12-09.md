@@ -1,0 +1,15 @@
+# War room métier — NAXA HOTEL et CAMPUS237 — 09/12/2026
+Objectif : couvrir le cahier maître par extraction ciblée, intégration contractuelle, construction des invariants spécifiques, puis preuve. Référentiels : Campus §30/§51 (50 regroupements de réemploi, pas 50 fonctionnalités closes) et Hôtel §17/§25 (20 domaines). Sources lues par sections, pas exhaustivité atomique attestée. Aucun arbitrage ouvert inventé. Mandat analytique, pas d'agents indépendants déclarés.
+## Lots parallèles
+- B0 normes/contrats : architecte principal + leads PMS/EdTech ; matrice V/P/O, versions, décisions, dépendances et preuve par exigence ; aucune mesure globale avant dénominateur.
+- B1 comptes et sécurité : Identity V2/My NAXA, NAXA Services IAM, organisation, droits et RLS, appareils, abonnement et offline. Accès parent selon enfant/école et droit légal, jamais selon payeur. Tests isolation/révocation/rejeu.
+- B2 Hôtel PMS : chambre/calendrier/tarif, réception, folio, caisse, caution, ménage/linge, maintenance, audit de nuit. Donneurs LOYABLE, NAXA SERVICES, ZIPPLE ; séparation des rôles et confirmation atomique, pas de réservation confirmée offline.
+- B3 Campus scolarité : inscriptions et transferts, matricules, Teacher Space, présence, Smart Grading, bulletin, Academic Radar, livret unique. Récupérer formulaires/flux documentaires et audit ; construire les règles pédagogiques configurables, publication distincte de validation, accès aux seuls enfants autorisés.
+- B4 finances et ERP : BOOTIK stock/achats, ZIPPLE/GRILLAD caisse, LOYABLE reçus, NAXA compta, RH/planning, clôtures, entitlements. Moteurs de licence corrigés/ajoutés dans cette passe ; aucune facture réelle. SMS KIOSKO suspendu, preuve de règlement obligatoire.
+- B5 services et intégrations : Hôtel ZIPPLE commandes/folio, LOYABLE marketplace, NAXA SERVICES prestations, NAXA SECURITY, portail QR ; Campus gate/transport/cantine/internat/patrimoine, Family/Connect, Community, Knowledge, Opportunities, APE, WideMeet, School Finder. Contrats propriétaires, événements idempotents, aucune donnée mineur ou séjour partagée hors droit.
+- B6 BI/IA, expérience : tableaux de bord, prévisions, briefing, IA supervisée, responsive FR/EN, accessibilité, Web/PWA/Android. NAXA 360/NAXA BI/assistant comme candidats, pas d'import aveugle.
+- B7 preuves : E2E positifs/négatifs, concurrence, hors connexion réelle et émulateur, migration Replay, vérification des résultats, mise à jour continuité. Production exclue sans autorisation.
+## Contradictions
+Socle vert != application livrée. Ancien tarif parent contredit décision V3.0.3, corrigé. Tarifs hôtel mensuels uniquement et devis 50+/groupe. Donneur qualifié != cible qualifiée. Pas de duplication de domaines ZIPPLE, My NAXA, NAXA SECURITY. Émulateur rouge ne doit pas geler les modules purs.
+## État
+Implémentation locale de calculs licence et droits parent, tests ajoutés. Les autres lots restent à construire/intégrer ; aucune clôture de bulk sans preuves. Documents de continuité liés. Recettes techniques précédentes 5/5, émulateur 0/2 ; vérifier nouvelle CI.

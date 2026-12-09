@@ -5,7 +5,8 @@ const app=process.argv[2];const base=process.env.DEMO_URL;
  if(app==='campus237'){
  await loc('check-access').click();await attr('access-result','data-decision','allowed');
  await loc('parent-context').selectOption('other');await loc('check-access').click();await attr('access-result','data-decision','denied');
- await loc('parent-context').selectOption('linked');await loc('parent-resource').selectOption('grades');await loc('check-access').click();await attr('access-result','data-decision','denied');
+ await loc('parent-context').selectOption('linked');await loc('parent-resource').selectOption('grades');await loc('check-access').click();await attr('access-result','data-decision','allowed');
+ await loc('parent-resource').selectOption('family_ai');await loc('check-access').click();await attr('access-result','data-decision','denied');
  await loc('parent-subscription').check();await loc('check-access').click();await attr('access-result','data-decision','allowed');
  await loc('parent-context').selectOption('level1');await loc('parent-resource').selectOption('receipt');await loc('check-access').click();await attr('access-result','data-decision','denied');
  await loc('allocate-fee').click();await attr('fee-registration','data-value','2000');await attr('fee-tuition','data-value','1000');

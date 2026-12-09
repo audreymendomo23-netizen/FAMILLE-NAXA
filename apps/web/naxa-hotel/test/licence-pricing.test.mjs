@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {hotelLicence} from '../src/licence-pricing.mjs';
+test('approved rate table and boundaries',()=>{for(const [rooms,a,b] of [[5,7500,10000],[10,15000,20000],[11,15000,20000],[14,15000,21000],[16,16000,24000],[20,20000,24000],[21,20000,24000],[25,20000,25000],[26,20800,25000],[30,24000,25000],[31,24000,26000],[40,24000,26000],[49,24500,26000]]){assert.equal(hotelLicence({rooms,restaurant:false}).monthly,a);assert.equal(hotelLicence({rooms,restaurant:true}).monthly,b)}});
+test('no price reduction at boundaries',()=>{for(const restaurant of [true,false])for(let rooms=2;rooms<=49;rooms++)assert.ok(hotelLicence({rooms,restaurant}).monthly>=hotelLicence({rooms:rooms-1,restaurant}).monthly)});
+test('50 rooms and groups require a monthly negotiated quote',()=>{for(const q of [hotelLicence({rooms:50,restaurant:false}),hotelLicence({rooms:10,restaurant:true,hotelCount:2})]){assert.equal(q.monthly,null);assert.equal(q.status,'negotiated_quote_required');assert.equal(q.period,'monthly')}});
+test('invalid capacity and restaurant status rejected',()=>{assert.throws(()=>hotelLicence({rooms:0,restaurant:false}));assert.throws(()=>hotelLicence({rooms:10,restaurant:'yes'}))});
