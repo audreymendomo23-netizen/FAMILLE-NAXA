@@ -10,7 +10,11 @@ export function applyLearningFlow(s,c){
  const p=c.payload??{},plans=s.studyPlans??[],attempts=s.planAttempts??[];
  if(!s.farms.some(x=>x.id===c.farmId)||!day(p.date)||!label(p.reference))return no('INVALID_PLAN');
  let next;
- if(c.kind==='learningflow.plan'){
+ if(c.kind==='learningflow.coachLink'){
+  const project=(s.coach??[]).find(x=>x.id===p.projectId&&x.farmId==='personal'),cycle=s.cycles.find(x=>x.id===p.cycleId&&x.farmId===c.farmId),links=s.coachLinks??[];
+  if(c.expectedVersion!==0||!project||project.stage<7||!cycle||p.date<cycle.start||links.some(x=>x.id===c.entityId||x.projectId===project.id))return no('INVALID_COACH_LINK');
+  next={...s,coachLinks:[...links,{id:c.entityId,farmId:c.farmId,projectId:project.id,cycleId:cycle.id,date:p.date,reference:p.reference.trim()}]};
+ }else if(c.kind==='learningflow.plan'){
   if(c.expectedVersion!==0||!label(p.learner)||!assessAcademy(p.topic,0)||plans.some(x=>x.id===c.entityId))return no('INVALID_PLAN');
   next={...s,studyPlans:[...plans,{id:c.entityId,farmId:c.farmId,topic:p.topic,learner:p.learner.trim(),due:p.date,reference:p.reference.trim(),version:1,completedDate:null}]};
  }else if(c.kind==='learningflow.assess'||c.kind==='learningflow.assessedComplete'){

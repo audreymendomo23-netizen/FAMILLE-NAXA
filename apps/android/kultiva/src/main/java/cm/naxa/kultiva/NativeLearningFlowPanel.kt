@@ -23,6 +23,15 @@ import java.util.UUID
    }else Text("Achèvement déclaré, sans diplôme.")
   }
   s.nativeCoaches.filter{it.stage>=7&&s.nativeCoachLinks.none{l->l.coachId==it.id}}.forEach{coach->s.cycles.filter{it.farmId==farmId}.forEach{cy->OutlinedButton(enabled=enabled,onClick={submit(FarmCommand(id(),"learningflow.coachLink",farmId,id(),plotId=coach.id,cycleId=cy.id,date=date,reference=ref))}){Text("Relier "+coach.goal+" à "+cy.crop)}}}
-  s.nativeCoachLinks.filter{it.farmId==farmId}.forEach{l->Text("Projet "+(s.nativeCoaches.find{it.id==l.coachId}?.goal?:"")+" · cycle "+(s.cycles.find{it.id==l.cycleId}?.crop?:"")+" · "+l.reference)}
+  s.nativeCoachLinks.filter{it.farmId==farmId}.forEach{l->
+   val cy=s.cycles.find{it.id==l.cycleId&&it.farmId==farmId}
+   val value=NativeCycleCosts.summary(s,farmId,l.cycleId)
+   Text("Projet "+(s.nativeCoaches.find{it.id==l.coachId}?.goal?:"")+" · cycle "+(cy?.crop?:"")+" · "+l.reference)
+   if(cy!=null&&value!=null){
+    Text("Suivi : "+s.events.count{it.farmId==farmId&&it.cycleId==cy.id&&it.type=="observation"}+" observations ; "+s.nativeCare.count{it.farmId==farmId&&it.cycleId==cy.id}+" dossiers Doctor")
+    Text("Récolte "+value.harvestG+" g · valeur livrée "+value.deliveredXaf+" FCFA")
+    Text("Solde indicatif "+value.indicativeDifferenceXaf+" FCFA, non assimilable au bénéfice. Aucun avancement automatique.")
+   }
+  }
  }
 }

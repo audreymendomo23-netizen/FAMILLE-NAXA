@@ -1,3 +1,4 @@
+import {cycleCostSummary} from './cycle-costs.mjs';
 import {academyQuestions} from './knowledge.mjs';
 export function mountLearningFlow(root,s,commit,enabled){
  const el=(tag,t)=>{const x=document.createElement(tag);if(t)x.textContent=t;return x};
@@ -13,6 +14,15 @@ export function mountLearningFlow(root,s,commit,enabled){
    const attempts=(s.planAttempts??[]).filter(x=>x.farmId===f.id&&x.planId===p.id),last=attempts.at(-1),q=academyQuestions.find(x=>x.topic===p.topic);
    box.append(el('p',p.learner+' · '+p.topic+' · '+(p.completedDate?'Achevé le '+p.completedDate:'Échéance '+p.due)),el('p',attempts.length+' tentative(s) · '+(last?last.correct?'Dernière réponse correcte':'À revoir':'Non évalué')));
    if(!p.completedDate&&q){box.append(el('p',q.question));q.choices.forEach((choice,i)=>button(choice,()=>send('learningflow.assess',f.id,crypto.randomUUID(),p.version,{planId:p.id,answer:i})));const b=button('Clôturer après évaluation',()=>send('learningflow.assessedComplete',f.id,p.id,p.version,{}));b.disabled=!enabled||!last?.correct;}
+  }
+ }
+ const section=el('h2','Coach — installation et suivi réel déclaré');box.append(section);
+ for(const project of (s.coach??[]).filter(x=>x.farmId==='personal')){
+  const link=(s.coachLinks??[]).find(x=>x.projectId===project.id);
+  box.append(el('h3',project.goal+' · étape '+project.stage+'/12'));
+  if(!link&&project.stage>=7){for(const cy of s.cycles)button('Relier à '+(s.farms.find(f=>f.id===cy.farmId)?.name??'')+' / '+cy.crop,()=>send('learningflow.coachLink',cy.farmId,crypto.randomUUID(),0,{projectId:project.id,cycleId:cy.id}));}
+  if(link){const cy=s.cycles.find(x=>x.farmId===link.farmId&&x.id===link.cycleId),v=cycleCostSummary(s,link.farmId,link.cycleId);if(!cy||!v)continue;
+   box.append(el('p','Cycle '+cy.crop+' · '+link.reference+' · '+cy.status),el('p','Suivi : '+s.events.filter(e=>e.farmId===cy.farmId&&e.cycleId===cy.id&&e.type==='observation').length+' observations ; '+(s.cases??[]).filter(e=>e.farmId===cy.farmId&&e.cycleId===cy.id).length+' dossiers Doctor'),el('p','Récolte '+v.harvestG+' g · valeur livrée '+v.deliveredXaf+' FCFA'),el('p','Solde indicatif '+v.indicativeDifferenceXaf+' FCFA, non assimilable au bénéfice'),el('p','Ces éléments éclairent les étapes de suivi, récolte, vente et bilan ; aucun avancement automatique.'));
   }
  }root.append(box);
 }

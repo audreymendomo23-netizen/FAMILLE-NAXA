@@ -205,7 +205,28 @@
       "id": "FARM-10",
       "baseline": "lab scenario + coach",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "cycle-costs.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeCycleCosts.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "cl02_cycle_costs.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeCycleCostsTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -753,6 +774,26 @@
           "file": "NativeStockValueTest.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
+        },
+        {
+          "file": "cycle-costs.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeCycleCosts.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "cl02_cycle_costs.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeCycleCostsTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
         }
       ],
       "gates": {
@@ -826,6 +867,26 @@
         },
         {
           "file": "NativeStockValueTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "cycle-costs.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeCycleCosts.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "cl02_cycle_costs.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeCycleCostsTest.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
         }
@@ -947,7 +1008,28 @@
       "id": "FIN-09",
       "baseline": "lab scenario + launch funding; aucun crédit automatisé",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "cycle-costs.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeCycleCosts.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "cl02_cycle_costs.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeCycleCostsTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -1366,6 +1448,26 @@
           "file": "NativeLearningFlow.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
+        },
+        {
+          "file": "learning-flow.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "learning-flow-ui.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeLearningFlowPanel.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "cl02_cycle_costs.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
         }
       ],
       "gates": {
@@ -1381,7 +1483,28 @@
       "id": "COACH-10",
       "baseline": "coachNext suivi + doctor",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "learning-flow.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "learning-flow-ui.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeLearningFlowPanel.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "cl02_cycle_costs.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -1395,7 +1518,28 @@
       "id": "COACH-11",
       "baseline": "coachNext récolte/market",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "learning-flow.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "learning-flow-ui.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeLearningFlowPanel.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "cl02_cycle_costs.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -1409,7 +1553,28 @@
       "id": "COACH-12",
       "baseline": "coachNext commercialisation/bilan",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "learning-flow.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "learning-flow-ui.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeLearningFlowPanel.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "cl02_cycle_costs.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
