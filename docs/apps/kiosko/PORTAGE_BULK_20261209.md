@@ -21,3 +21,6 @@ Baseline f085a9610a4d4a7e4de93afdba0996231bed1a10. SMS exclus. Passe 1 : sept co
 - B07 : exports existants, build Web dans matrice.
 - B08 : Compose natif (18 entrées de navigation, caisse/transactions exécutables en mémoire), deux tests JVM et garde scope offline Web candidate. Les autres écrans natifs ne sont pas raccordés. Pas de persistance hors ligne ni de migration Room.
 Campagne dédiée 8 jobs indépendants, fail-fast false. Tests candidats, pas de verdict sur nouveau SHA. Aucun SMS nouveau, aucune publication APK, aucun déploiement.
+
+## BULK 12–16 — 09/12/2026
+B12–14 : draft 0004 CRM, présence, dépenses et synthèse partielle ; preuves précédentes 0001–0003 48250937206 SUCCESS. B15 : contrat natif TreasuryContract aligné Web, pas de gateway réel. B16 : file IndexedDB KIOSKO dédiée, chiffrement AES-GCM 256 et AAD portée/event, insertion non écrasante, relecture ordonnée, suppression après reçu exact, lease injectée ; tests avec WebCrypto et magasin mémoire, pas de recette navigateur IndexedDB ni gestion réelle des clés/lease. Aucun SMS. Restent fidélité, planning, paie, coût/règlement et comptabilité complète, intégration UI/gateway, Room chiffré et qualification hébergée. PARTIEL.

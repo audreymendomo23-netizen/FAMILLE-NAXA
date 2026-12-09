@@ -19,7 +19,7 @@ jobs:
       matrix:
         include:
           - bulk: B01 Identity & scope
-            files: bulk-contracts.test.mjs
+            files: bulk-contracts.test.mjs treasury-contract.test.mjs treasury-outbox.test.mjs
           - bulk: B02 Finance & treasury
             files: manual-domain.test.mjs cash-float-preview.test.mjs
           - bulk: B03 Commerce & inventory
@@ -72,4 +72,6 @@ jobs:
           "$sdk/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$sdk" "platforms;android-35" "build-tools;35.0.0" "platform-tools"
           test -f "$sdk/platforms/android-35/android.jar"
       - run: gradle --no-daemon :kiosko:assembleDebug :kiosko:testDebugUnitTest
-      - run: test -f apps/android/kiosko/build/test-results/testDebugUnitTest/TEST-cm.naxa.kiosko.ManualTreasuryTest.xml
+      - run: |
+          test -f apps/android/kiosko/build/test-results/testDebugUnitTest/TEST-cm.naxa.kiosko.ManualTreasuryTest.xml
+          test -f apps/android/kiosko/build/test-results/testDebugUnitTest/TEST-cm.naxa.kiosko.TreasuryContractTest.xml
