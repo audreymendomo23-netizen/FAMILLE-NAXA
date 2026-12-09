@@ -99,4 +99,61 @@ create function kiosko_private.identity_review(p_operation uuid) returns boolean
 begin update kiosko_private.identity_activation set state='review' where operation=p_operation and state='rotating';return found;end;
 $body$;
 revoke all on function kiosko_private.identity_issuer(uuid,uuid,uuid),kiosko_private.identity_prepare(uuid,uuid,uuid,text),kiosko_private.identity_issue(uuid,uuid,uuid,uuid,uuid,text,text),kiosko_private.identity_exchange(text,text,text),kiosko_private.identity_reserve(text,text),kiosko_private.identity_finish(uuid),kiosko_private.identity_review(uuid) from public,anon,authenticated;
+-- For V2 internal accounts, require completed identity registry and post-completion Auth session.
+-- Legacy accounts are preserved unless flagged as KIOSKO internal by Auth-owned metadata.
+create function kiosko_private.identity_ready() returns boolean
+language plpgsql stable security definer set search_path=pg_catalog as $body$
+declare m jsonb;r kiosko_private.identity_activation%rowtype;
+begin
+ select raw_app_meta_data into m from auth.users where id=auth.uid();
+ if not found then return false;end if;
+ select * into r from kiosko_private.identity_activation where user_id=auth.uid();
+ if not found then return not coalesce(m->'kiosko_internal'='true'::jsonb,false);end if;
+ return coalesce(r.state='complete' and r.completed_at is not null and m->'kiosko_internal'='true'::jsonb and m->'must_change_password'='false'::jsonb and m->>'control_client_request'=r.request_id::text and m->>'kiosko_first_use_attempt'=r.operation::text and m->>'kiosko_identifier'=r.identifier and exists(select 1 from auth.sessions s where s.user_id=r.user_id and s.id::text=auth.jwt()->>'session_id' and s.created_at>=r.completed_at),false);
+end;
+$body$;
+revoke all on function kiosko_private.identity_ready() from public,anon,authenticated;
+create or replace function kiosko_private.authorized(p_org uuid,p_app uuid,p_site uuid,p_write boolean)
+returns boolean language sql stable security definer set search_path=pg_catalog
+as $$
+ select coalesce(auth.uid() is not null and kiosko_private.identity_ready() and coalesce(auth.jwt()->'app_metadata'->>'must_change_password','false')<>'true' and famille_core.current_app_id()=p_app
+  and exists(select 1 from auth.sessions sess where sess.user_id=auth.uid() and sess.id::text=auth.jwt()->>'session_id')
+  and exists(select 1 from famille_core.applications a where a.id=p_app and a.code='kiosko' and a.status='active')
+  and exists(select 1 from famille_core.organizations o where o.id=p_org and o.status='active')
+  and exists(select 1 from famille_core.identities i where i.user_id=auth.uid() and i.status='active')
+  and exists(select 1 from famille_core.client_app_access a where a.user_id=auth.uid() and a.app_id=p_app and a.status='granted')
+  and case when p_write then famille_core.can_write_transactions(p_org,p_app,p_site)
+           else famille_core.can_read_transaction_details(p_org,p_app,p_site) end,false)
+$$;
+create or replace function kiosko_private.billing_snapshot(p_org uuid,p_app uuid) returns jsonb
+language plpgsql stable security definer set search_path=pg_catalog as $body$
+begin
+ if auth.uid() is null or not kiosko_private.identity_ready() or auth.jwt()->'app_metadata'->>'must_change_password'='true' or famille_core.current_app_id() is distinct from p_app
+ or not exists(select 1 from auth.sessions s where s.user_id=auth.uid() and s.id::text=auth.jwt()->>'session_id')
+ or not exists(select 1 from famille_core.identities i where i.user_id=auth.uid() and i.status='active')
+ or not exists(select 1 from famille_core.client_app_access c where c.user_id=auth.uid() and c.app_id=p_app and c.status='granted')
+ or not exists(select 1 from famille_core.applications a where a.id=p_app and a.code='kiosko' and a.status='active')
+ or not exists(select 1 from famille_core.organization_apps oa join famille_core.organizations o on o.id=oa.organization_id where oa.organization_id=p_org and oa.app_id=p_app and oa.status in ('active','suspended','pending') and o.status in ('active','pending','suspended'))
+ or not famille_core.can_manage_billing(p_org,p_app) then raise exception 'scope_denied' using errcode='42501';end if;
+ return (select jsonb_build_object('org_id',p_org,'app_id',p_app,'source','famille_core','subscriptions',
+ coalesce(jsonb_agg(jsonb_build_object('id',s.id,'status',s.status,'plan_code',p.code,'billing_period',p.billing_period,'amount_xaf',p.amount_fcfa::text,'starts_at',s.starts_at,'ends_at',s.ends_at,'grace_until',s.grace_until) order by s.created_at desc),'[]'::jsonb),
+ 'workspace_allowed',famille_core.subscription_allows_workspace(p_org,p_app))
+ from famille_core.subscriptions s join famille_core.plans p on p.id=s.plan_id and p.app_id=s.app_id where s.organization_id=p_org and s.app_id=p_app);
+end;
+$body$;
+create or replace function kiosko_private.workspace_context() returns jsonb
+language plpgsql stable security definer set search_path=pg_catalog as $body$
+declare a uuid:=famille_core.current_app_id(); u uuid:=auth.uid();
+begin
+ if u is null or not kiosko_private.identity_ready() or a is null or not exists(select 1 from auth.sessions s where s.user_id=u and s.id::text=auth.jwt()->>'session_id')
+ or not exists(select 1 from famille_core.applications x where x.id=a and x.code='kiosko' and x.status='active')
+ or not exists(select 1 from famille_core.identities i where i.user_id=u and i.status='active')
+ or not exists(select 1 from famille_core.client_app_access c where c.user_id=u and c.app_id=a and c.status='granted') then raise exception 'scope_denied' using errcode='42501';end if;
+ if auth.jwt()->'app_metadata'->>'must_change_password'='true' then raise exception 'setup_required' using errcode='42501';end if;
+ return jsonb_build_object('app_code','kiosko','app_id',a,'actor',u,'billing_orgs',coalesce((select jsonb_agg(jsonb_build_object('org_id',oa.organization_id,'name',o.legal_name) order by o.legal_name) from famille_core.organization_apps oa join famille_core.organizations o on o.id=oa.organization_id where oa.app_id=a and oa.status in ('active','pending','suspended') and o.status in ('active','pending','suspended') and famille_core.can_manage_billing(oa.organization_id,a)),'[]'::jsonb),'sites',coalesce((
+ select jsonb_agg(jsonb_build_object('org_id',t.org_id,'site_id',t.site_id,'name',l.name,'read',kiosko_private.authorized(t.org_id,a,t.site_id,false),'write',kiosko_private.authorized(t.org_id,a,t.site_id,true)) order by l.name,t.site_id)
+ from kiosko_private.treasury t join famille_core.locations l on l.id=t.site_id and l.organization_id=t.org_id
+ where t.app_id=a and (kiosko_private.authorized(t.org_id,a,t.site_id,false) or kiosko_private.authorized(t.org_id,a,t.site_id,true))), '[]'::jsonb));
+end;
+$body$;
 commit;

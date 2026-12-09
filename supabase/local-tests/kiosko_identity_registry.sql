@@ -31,6 +31,23 @@ begin
  if not exists(select 1 from kiosko_private.identity_aliases where identifier='KS-DEMO' and retired) then raise exception 'old alias not retired';end if;
 end;
 $test$;
+-- Simulate stale and fresh sessions only after the verified registry commit.
+insert into auth.sessions(id,user_id,created_at) values
+('97000000-0000-0000-0000-000000000091','91000000-0000-0000-0000-000000000091',clock_timestamp()-interval '1 hour'),
+('97000000-0000-0000-0000-000000000092','91000000-0000-0000-0000-000000000091',clock_timestamp()+interval '1 second'),
+('97000000-0000-0000-0000-000000000093','91000000-0000-0000-0000-000000000092',clock_timestamp());
+do $guard$
+begin
+ perform set_config('request.jwt.claim.sub','91000000-0000-0000-0000-000000000091',true);
+ perform set_config('request.jwt.claims','{"session_id":"97000000-0000-0000-0000-000000000091"}',true);
+ if kiosko_private.identity_ready() then raise exception 'stale session accepted';end if;
+ perform set_config('request.jwt.claims','{"session_id":"97000000-0000-0000-0000-000000000092"}',true);
+ if not kiosko_private.identity_ready() then raise exception 'fresh verified session denied';end if;
+ perform set_config('request.jwt.claim.sub','91000000-0000-0000-0000-000000000092',true);
+ perform set_config('request.jwt.claims','{"session_id":"97000000-0000-0000-0000-000000000093"}',true);
+ if kiosko_private.identity_ready() then raise exception 'unactivated user accepted';end if;
+end;
+$guard$;
 set role authenticated;
 do $test$ begin
  begin perform kiosko_private.identity_exchange('KS-DEMO',repeat('a',64),repeat('b',64));raise exception 'public activation access';exception when insufficient_privilege then null;end;
