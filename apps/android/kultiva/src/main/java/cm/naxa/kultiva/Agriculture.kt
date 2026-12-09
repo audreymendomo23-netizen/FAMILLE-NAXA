@@ -10,7 +10,7 @@ import java.util.TimeZone
 @Serializable data class CycleRecord(val id:String,val farmId:String,val plotId:String,val crop:String,val start:String,val end:String?=null,val version:Int=1)
 @Serializable data class FarmEvent(val id:String,val farmId:String,val cycleId:String,val type:String,val date:String,val note:String,val quantity:Long?=null,val unit:String?=null)
 @Serializable data class FarmCommand(val id:String,val kind:String,val farmId:String,val entityId:String,val name:String="",val structure:String="",val areaM2:Long=0,val plotId:String="",val crop:String="",val cycleId:String="",val date:String="",val type:String="",val quantity:Long?=null,val unit:String?=null,val expectedVersion:Int=0,val lotId:String="",val offerId:String="",val buyerAlias:String="",val priceXafPerKg:Long=0,val reference:String="",val studioValue:Long=0,val studioSecond:Long=0)
-@Serializable data class FarmState(val schema:Int=1,val farms:List<FarmRecord> = emptyList(),val plots:List<PlotRecord> = emptyList(),val cycles:List<CycleRecord> = emptyList(),val events:List<FarmEvent> = emptyList(),val outbox:List<FarmCommand> = emptyList(),val offers:List<OfferRecord> = emptyList(),val orders:List<OrderRecord> = emptyList(),val nativeTrials:List<NativeTrial> = emptyList(),val nativeCoaches:List<NativeCoach> = emptyList(),val nativeWater:List<NativeWater> = emptyList())
+@Serializable data class FarmState(val schema:Int=1,val farms:List<FarmRecord> = emptyList(),val plots:List<PlotRecord> = emptyList(),val cycles:List<CycleRecord> = emptyList(),val events:List<FarmEvent> = emptyList(),val outbox:List<FarmCommand> = emptyList(),val offers:List<OfferRecord> = emptyList(),val orders:List<OrderRecord> = emptyList(),val nativeTrials:List<NativeTrial> = emptyList(),val nativeCoaches:List<NativeCoach> = emptyList(),val nativeWater:List<NativeWater> = emptyList(),val nativeCare:List<NativeCare> = emptyList())
 data class FarmResult(val state:FarmState?,val reason:String?=null,val duplicate:Boolean=false)
 object Agriculture {
     private val idPattern=Regex("[a-zA-Z0-9_-]{1,100}")
@@ -38,7 +38,7 @@ object Agriculture {
                 s.copy(cycles=s.cycles+CycleRecord(c.entityId,c.farmId,c.plotId,c.crop.trim(),c.date))}
             "cycle.close"->{val cycle=s.cycles.find{it.id==c.entityId&&it.farmId==c.farmId&&it.end==null}?:return reject("INVALID_CYCLE")
                 if(cycle.version!=c.expectedVersion)return reject("VERSION_CONFLICT")
-                if(!date(c.date)||c.date<cycle.start||(s.events.any{it.cycleId==cycle.id&&it.date>c.date}||s.nativeWater.any{it.cycleId==cycle.id&&it.farmId==cycle.farmId&&it.date>c.date}))return reject("INVALID_DATE")
+                if(!date(c.date)||c.date<cycle.start||(s.events.any{it.cycleId==cycle.id&&it.date>c.date}||s.nativeWater.any{it.cycleId==cycle.id&&it.farmId==cycle.farmId&&it.date>c.date}||s.nativeCare.any{it.cycleId==cycle.id&&it.farmId==cycle.farmId&&it.date>c.date}))return reject("INVALID_DATE")
                 s.copy(cycles=s.cycles.map{if(it.id==cycle.id)it.copy(end=c.date,version=cycle.version+1) else it})}
             "event.record"->{val cycle=s.cycles.find{it.id==c.cycleId&&it.farmId==c.farmId&&it.end==null}?:return reject("INVALID_EVENT")
                 if(s.events.any{it.id==c.entityId}||c.expectedVersion!=0||!date(c.date)||c.date<cycle.start||!label(c.name)||c.type !in setOf("observation","input","harvest","expense"))return reject("INVALID_EVENT")

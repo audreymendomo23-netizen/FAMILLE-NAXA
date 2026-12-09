@@ -49,7 +49,7 @@ export function caseSummary(s,farmId,caseId){
 export function applyStudio(s,c){
  if(!s||s.schema!==1||!c||!['id','farmId','entityId'].every(k=>id(c[k]))||!int(c.expectedVersion))return fail('INVALID_COMMAND');
  const prior=s.outbox.find(x=>x.id===c.id);if(prior)return JSON.stringify(canonical(prior.command))===JSON.stringify(canonical(c))?{ok:true,state:s,duplicate:true}:fail('EVENT_ID_COLLISION');
- const n=studioState(s),p=c.payload??{},global=['coach.create','coach.advance','resource.add','study.complete','resource.review','coach.ask'].includes(c.kind);
+ const n=studioState(s),p=c.payload??{},global=['coach.create','coach.advance','resource.add','study.complete','resource.review','coach.ask','resource.batch'].includes(c.kind);
  if(global?c.farmId!=='personal':!s.farms.some(f=>f.id===c.farmId))return fail('UNKNOWN_SCOPE');
  const get=(k,eid=c.entityId)=>n[k].find(x=>x.id===eid&&x.farmId===c.farmId);
  const fresh=k=>c.expectedVersion===0&&!n[k].some(x=>x.id===c.entityId);
@@ -144,6 +144,15 @@ export function applyStudio(s,c){
  const x=get('resources');
  if(!match(x)||x.status!=='pending_review'||!['accepted_link_local','rejected_local'].includes(p.decision)||!label(p.reference)||p.confirm!==true)return fail('INVALID_RESOURCE_REVIEW');
  patch('resources',x,{status:p.decision,reviewReference:p.reference.trim(),offlineAllowed:false,rightsVerified:false});break;}
+ case 'resource.batch':{
+ if(c.expectedVersion!==0||!Array.isArray(p.items)||!p.items.length||p.items.length>200||p.confirm!==true)return fail('INVALID_RESOURCE_BATCH');
+ const seen=new Set([...n.resources.map(x=>x.key),...references.map(x=>resourceKey(x.url)).filter(Boolean)]),rows=[];
+ for(const [i,item] of p.items.entries()){
+  const key=resourceKey(item?.url),rid=c.entityId+'-'+i;
+  if(!key||seen.has(key)||!id(rid)||n.resources.some(x=>x.id===rid)||!label(item.title)||!label(item.topic)||!label(item.publisher))return fail('INVALID_OR_DUPLICATE_RESOURCE');
+  seen.add(key);rows.push({id:rid,farmId:c.farmId,version:1,key,title:item.title.trim(),topic:item.topic.trim(),publisher:item.publisher.trim(),url:'https://www.youtube.com/watch?v='+key.slice(8),status:'pending_review',offlineAllowed:false});
+ }
+ n.resources=[...n.resources,...rows];break;}
  case 'resource.add':{
  const key=resourceKey(p.url);if(!fresh('resources')||!key||!label(p.title)||!label(p.topic)||!label(p.publisher)||(n.resources.some(x=>x.key===key)||references.some(x=>resourceKey(x.url)===key)))return fail('INVALID_OR_DUPLICATE_RESOURCE');
  add('resources',{key,title:p.title.trim(),topic:p.topic.trim(),publisher:p.publisher.trim(),url:'https://www.youtube.com/watch?v='+key.slice(8),status:'pending_review',offlineAllowed:false});break;}
