@@ -2,7 +2,7 @@ package cm.naxa.grillad
 import java.time.Instant
 import java.time.ZoneId
 import java.util.UUID
-internal val families=listOf("Porc","Poulet","Poisson","Brochettes","Omelettes")
+internal val families=listOf("Porc","Poulet","Poisson","Brochettes","Omelettes","Accompagnements")
 internal fun planPrice(plan:String,annual:Boolean):Long=when(plan){"ACCESS"->if(annual)24000L else 2000L;"PREMIUM"->if(annual)60000L else 6000L;else->error("Formule invalide")}
 internal data class Item(val id:String,val site:String,val name:String,val family:String,val price:Long,val cost:Long?,val prepared:Long=0,val sold:Long=0)
 internal data class Sale(val id:String,val site:String,val item:String,val qty:Long,val total:Long,val cost:Long?,val at:Long=System.currentTimeMillis(),val actor:String="manager-demo",val cancelled:Boolean=false,val reason:String?=null)
