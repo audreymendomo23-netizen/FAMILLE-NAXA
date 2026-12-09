@@ -1,6 +1,9 @@
 package cm.naxa.loyable
 
 import android.content.Context
+import android.Manifest
+import android.content.pm.PackageManager
+import androidx.core.content.ContextCompat
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
@@ -41,13 +44,23 @@ private fun normalizeProfile(context:Context,uri:Uri):String{
  require(bounds.outWidth in 1..20000&&bounds.outHeight in 1..20000)
  var sample=1;while(maxOf(bounds.outWidth,bounds.outHeight)/sample>2048)sample*=2
  val raw=requireNotNull(BitmapFactory.decodeByteArray(bytes,0,bytes.size,BitmapFactory.Options().apply{inSampleSize=sample}))
+ try{return normalizeProfileBitmap(raw)}finally{raw.recycle()}
+}
+
+/** Reuse existing bounded JPEG normalization for camera and imported files. Caller owns raw. */
+internal fun normalizeProfileBitmap(raw:Bitmap):String{
+ require(raw.width in 1..20000&&raw.height in 1..20000)
+ val n=minOf(raw.width,raw.height)
+ val crop=Bitmap.createBitmap(raw,(raw.width-n)/2,(raw.height-n)/2,n,n)
  try{
-  val n=minOf(raw.width,raw.height);val crop=Bitmap.createBitmap(raw,(raw.width-n)/2,(raw.height-n)/2,n,n)
-  try{val scaled=Bitmap.createScaledBitmap(crop,384,384,true);try{
-   val out=ByteArrayOutputStream();require(scaled.compress(Bitmap.CompressFormat.JPEG,82,out));require(out.size()<=262144)
+  val scaled=Bitmap.createScaledBitmap(crop,384,384,true)
+  try{
+   val out=ByteArrayOutputStream()
+   require(scaled.compress(Bitmap.CompressFormat.JPEG,82,out))
+   require(out.size()<=262144)
    return Base64.encodeToString(out.toByteArray(),Base64.NO_WRAP)
-  }finally{if(scaled!==crop)scaled.recycle()}}finally{if(crop!==raw)crop.recycle()}
- }finally{raw.recycle()}
+  }finally{if(scaled!==crop)scaled.recycle()}
+ }finally{if(crop!==raw)crop.recycle()}
 }
 private fun profileImage(value:String?):Bitmap?{
  if(value==null)return null
@@ -74,12 +87,12 @@ internal suspend fun readOwnProfile(api:LoyableAuth,s:NativeSession):String?=wit
  val photo=state.photo
  val image=remember(photo){runCatching{profileImage(photo)}.getOrNull()}
  val title=when(locale){"en"->"My profile";"ar"->"ملفي الشخصي";"ff-CM"->"Heftinirde am";else->"Mon profil"}
- IconButton(onClick=onOpen,modifier=Modifier.size(44.dp).testTag("living-profile-avatar").semantics{contentDescription=title}){
+ IconButton(onClick=onOpen,modifier=Modifier.size(48.dp).testTag("living-profile-avatar").semantics{contentDescription=title}){
   if(image!=null)Image(image.asImageBitmap(),title,Modifier.size(36.dp).clip(CircleShape),contentScale=ContentScale.Crop)
   else Surface(Modifier.size(36.dp),shape=CircleShape,color=MaterialTheme.colorScheme.secondaryContainer){Box(contentAlignment=androidx.compose.ui.Alignment.Center){Text("●",color=MaterialTheme.colorScheme.onSecondaryContainer)}}
  }
 }
-@Composable internal fun LivingProfilePhoto(api:LoyableAuth,s:NativeSession,locale:String,state:LivingProfileState){
+@Composable internal fun LivingProfilePhoto(api:LoyableAuth,s:NativeSession,locale:String,state:LivingProfileState,isAuthorized:()->Boolean){
  val context=LocalContext.current;val scope=rememberCoroutineScope()
  val w=when(locale){
   "en"->listOf("Profile photo","Choose a photo","Remove photo","Confirm photo","Cancel","Photo unavailable. Try again.","Saved","Refresh")
@@ -88,23 +101,45 @@ internal suspend fun readOwnProfile(api:LoyableAuth,s:NativeSession):String?=wit
   else->listOf("Photo de profil","Choisir une photo","Supprimer la photo","Confirmer la photo","Annuler","Photo indisponible. Réessayez.","Photo enregistrée","Actualiser")
  }
  var message by remember{mutableStateOf("")}
+ var cameraOpen by remember{mutableStateOf(false)}
+ val authorized by rememberUpdatedState(isAuthorized)
+ val cameraLabels=when(locale){
+  "en"->listOf("Take a photo","Camera permission denied","Camera unavailable","Capture","Close camera")
+  "ar"->listOf("التقاط صورة","تم رفض إذن الكاميرا","الكاميرا غير متاحة","التقاط","إغلاق الكاميرا")
+  "ff-CM"->listOf("Ƴettude natal","Yamiroore kamera salaama","Kamera heɓotaako","Ƴettu natal","Uddu kamera")
+  else->listOf("Prendre une photo","Autorisation caméra refusée","Caméra indisponible","Capturer","Fermer la caméra")
+ }
+ val permission=rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()){granted->
+  if(authorized()&&!state.busy){if(granted)cameraOpen=true else message=cameraLabels[1]}
+ }
  val photo=state.photo
  val busy=state.busy
- fun submit(action:String,value:String?=null){if(state.busy)return;state.busy=true;state.failed=false;message="";scope.launch{
+ fun submit(action:String,value:String?=null){if(state.busy||!authorized())return;state.busy=true;state.failed=false;message="";scope.launch{
   try{val next=withContext(Dispatchers.IO){val result=api.ownProfile(s,action,value);require(result.has("photo"));val candidate=if(result.isNull("photo"))null else result.getString("photo");profileImage(candidate)?.recycle();candidate}
+   if(!authorized())return@launch
    state.photo=next;if(action!="get"){state.draft=null;message=w[6]}
   }catch(e:CancellationException){throw e}catch(_:Exception){state.failed=true;message=w[5]}finally{state.busy=false}
  }}
  val picker=rememberLauncherForActivityResult(ActivityResultContracts.GetContent()){uri->
   if(uri!=null&&!state.busy){state.busy=true;message="";scope.launch{try{state.draft=withContext(Dispatchers.IO){normalizeProfile(context,uri)}}catch(e:CancellationException){throw e}catch(_:Exception){message=w[5]}finally{state.busy=false}}}
  }
+ if(cameraOpen&&authorized())LivingProfileCamera(cameraLabels,authorized,{cameraOpen=false},{value->if(authorized()){draft=value;message=""};cameraOpen=false},{message=cameraLabels[2];cameraOpen=false})
  LivingSectionTitle(w[0],compact=true)
  val image=remember(state.draft,photo){runCatching{profileImage(state.draft?:photo)}.getOrNull()}
   if(image!=null)Image(image.asImageBitmap(),w[0],Modifier.size(112.dp).clip(CircleShape).testTag("living-profile-photo"),contentScale=ContentScale.Crop)
  else Surface(Modifier.size(112.dp),shape=CircleShape,color=MaterialTheme.colorScheme.secondaryContainer){Box(contentAlignment=androidx.compose.ui.Alignment.Center){Text(w[0],modifier=Modifier.padding(10.dp),style=MaterialTheme.typography.labelSmall)}}
  if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
  if(state.draft!=null){Button(enabled=!busy,onClick={submit("put",state.draft)},modifier=Modifier.fillMaxWidth()){Text(w[3])};TextButton(enabled=!busy,onClick={state.draft=null}){Text(w[4])}}
- else{Button(enabled=!busy,onClick={picker.launch("image/*")},modifier=Modifier.fillMaxWidth().testTag("living-profile-choose")){Text(w[1])};if(photo!=null)OutlinedButton(enabled=!busy,onClick={submit("delete")},modifier=Modifier.fillMaxWidth()){Text(w[2])}}
+ else{Button(enabled=!busy,onClick={if(authorized())picker.launch("image/*")},modifier=Modifier.fillMaxWidth().testTag("living-profile-choose")){Text(w[1])}
+ Button(enabled=!busy&&!cameraOpen,onClick={
+  if(authorized()){
+   message=""
+   if(!context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY))message=cameraLabels[2]
+   else if(ContextCompat.checkSelfPermission(context,Manifest.permission.CAMERA)==PackageManager.PERMISSION_GRANTED)cameraOpen=true
+   else permission.launch(Manifest.permission.CAMERA)
+  }
+ },modifier=Modifier.fillMaxWidth().testTag("living-profile-camera")){Text(cameraLabels[0])}
+ if(photo!=null)OutlinedButton(enabled=!busy,onClick={submit("delete")},modifier=Modifier.fillMaxWidth()){Text(w[2])}}
  TextButton(enabled=!busy,onClick={submit("get")}){Text(w[7])}
  if(message.isNotBlank()||state.failed)Text(if(message.isNotBlank())message else w[5],color=if(state.failed||message==w[5])MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface)
 }
