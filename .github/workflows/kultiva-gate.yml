@@ -49,6 +49,10 @@ jobs:
           python3 test/cl01_shell_e2e.py
           python3 test/cl01_recovery_e2e.py
   android:
+    # Avoid a burst of Gradle downloads across consecutive revisions.
+    concurrency:
+      group: agricolte-android-build-${{ github.ref }}
+      cancel-in-progress: false
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:

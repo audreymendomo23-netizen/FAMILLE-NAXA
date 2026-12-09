@@ -16,6 +16,12 @@ export function mountLearningFlow(root,s,commit,enabled){
    if(!p.completedDate&&q){box.append(el('p',q.question));q.choices.forEach((choice,i)=>button(choice,()=>send('learningflow.assess',f.id,crypto.randomUUID(),p.version,{planId:p.id,answer:i})));const b=button('Clôturer après évaluation',()=>send('learningflow.assessedComplete',f.id,p.id,p.version,{}));b.disabled=!enabled||!last?.correct;}
   }
  }
+ const lab=el('h2','Laboratoire — propositions à examiner');box.append(lab,el('p','Une expérience mesurée clôturée peut donner lieu à un brouillon local. Aucun résultat n’est promu automatiquement en recommandation ou opération de production.'));
+ const labNote=field('Objet de la proposition expérimentale');
+ for(const e of (s.experiments??[]).filter(x=>x.status==='closed'&&x.closureMode==='declared_measurements'))for(const cy of s.cycles.filter(x=>x.farmId===e.farmId&&x.status==='active')){
+  if(!(s.labProposals??[]).some(x=>x.farmId===e.farmId&&x.experimentId===e.id&&x.cycleId===cy.id))button('Préparer un brouillon pour '+cy.crop,()=>send('exchange.labProposal',e.farmId,crypto.randomUUID(),0,{experimentId:e.id,cycleId:cy.id,note:labNote.value,confirm:true}));
+ }
+ for(const x of s.labProposals??[])box.append(el('p',x.note+' · '+x.reference+' · examen nécessaire, sans effet sur la production'));
  const section=el('h2','Coach — installation et suivi réel déclaré');box.append(section);
  for(const project of (s.coach??[]).filter(x=>x.farmId==='personal')){
   const link=(s.coachLinks??[]).find(x=>x.projectId===project.id);

@@ -1,4 +1,4 @@
-import {publicLocalPassport} from './exchange.mjs';
+import {publicLocalPassport,localPriceSummary} from './exchange.mjs';
 export function mountExchange(root,s,commit,enabled){
  const el=(tag,t)=>{const n=document.createElement(tag);if(t)n.textContent=t;return n};
  const box=el('section');box.className='panel';box.append(el('h2','Négociations, litiges, interventions et communauté'),el('p','Registres locaux. Aucun contrat, paiement, publication externe ou médiation officielle.'));
@@ -9,6 +9,9 @@ export function mountExchange(root,s,commit,enabled){
  const btn=(title,fn)=>{const b=el('button',title);b.type='button';b.disabled=!enabled;b.onclick=fn;box.append(b)};
  for(const f of s.farms){
   box.append(el('h3',f.name));
+  const today=new Date().toISOString().slice(0,10);
+  box.append(el('p','Observatoire : relevés examinés, datés et sourcés ; médiane entière indicative, aucune prévision.'));
+  for(const x of localPriceSummary(s,f.id,today))box.append(el('p',x.product+' · '+x.market+' · '+x.count+' relevés · '+x.min+'–'+x.max+' FCFA/kg · médiane '+x.medianXaf+' · '+x.firstDate+' à '+x.lastDate+' · sources '+x.sources.join(', ')));
   for(const h of s.events.filter(x=>x.farmId===f.id&&x.type==='harvest'&&x.unit==='g')){
    const p=publicLocalPassport(s,f.id,h.id);if(p){box.append(el('p','Passeport local '+p.lotId+' · '+p.crop+' · '+p.harvestDate+' · '+p.harvestG+' g · livré '+p.deliveredG+' g'+(p.held?' · RAPPEL':'')+' · non certifié'));for(const b of p.batches)box.append(el('p',b.product+' · '+b.outputG+' g · '+b.quality));}
    btn('Préparer un devis pour '+h.id,()=>send(f.id,'exchange.quote',crypto.randomUUID(),0,{lotId:h.id,title:note.value,buyerAlias:buyer.value,...terms()}));

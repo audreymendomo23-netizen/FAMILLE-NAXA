@@ -9,6 +9,17 @@ export function publicLocalPassport(s,farmId,lotId){
  const p=passport(s,farmId,lotId);if(!p)return null;
  return {schema:'agricolte.local.trace.v2',lotId:p.lotId,crop:p.crop,harvestDate:p.harvestDate,harvestG:p.harvestG,availableG:p.availableG,held:p.held,batches:p.batches.map(b=>({id:b.id,product:b.product,inputG:b.inputG,outputG:b.outputG,quality:b.quality})),deliveredG:p.deliveries.reduce((n,x)=>n+x.quantityG,0),certified:false};
 }
+// Reviewed observations only; a descriptive median is not a market forecast.
+export function localPriceSummary(s,farmId,asOf){
+ if(!day(asOf)||!s.farms.some(x=>x.id===farmId))return [];
+ const groups=new Map();
+ for(const x of (s.launchDossiers??[]).filter(x=>x.farmId===farmId&&x.domain==='prices'&&x.status==='reviewed_local')){
+  const p=x.fields;if(!label(p.f0)||!label(p.f2)||!label(p.f4)||!day(p.f3)||p.f3>asOf||!Number.isSafeInteger(p.f1)||p.f1<=0)continue;
+  const k=JSON.stringify([p.f0.trim().toLowerCase(),p.f2.trim().toLowerCase()]),g=groups.get(k)??{product:p.f0,market:p.f2,rows:[]};
+  g.rows.push({price:p.f1,date:p.f3,source:p.f4});groups.set(k,g);
+ }
+ return [...groups.values()].map(g=>{const v=g.rows.map(x=>x.price).sort((a,b)=>a-b),n=v.length,m=Math.floor(n/2);return {product:g.product,market:g.market,count:n,min:v[0],max:v[n-1],medianXaf:n%2?String(v[m]):((BigInt(v[m-1])+BigInt(v[m]))/2n).toString(),firstDate:g.rows.map(x=>x.date).sort()[0],lastDate:g.rows.map(x=>x.date).sort().at(-1),sources:[...new Set(g.rows.map(x=>x.source))],verified:false};});
+}
 export function applyExchange(s,c){
  if(s?.schema!==1||![c?.id,c?.farmId,c?.entityId].every(id)||!Number.isSafeInteger(c.expectedVersion)||c.expectedVersion<0)return no('INVALID_COMMAND');
  const old=s.outbox.find(x=>x.id===c.id);if(old)return JSON.stringify(stable(old.command))===JSON.stringify(stable(c))?{ok:true,state:s,duplicate:true}:no('EVENT_ID_COLLISION');
@@ -44,6 +55,12 @@ export function applyExchange(s,c){
   const b=(s.bookings??[]).find(x=>x.id===p.bookingId&&x.farmId===c.farmId&&['reserved','completed_declared'].includes(x.status));
   if(!fresh('exchangeInterventions')||!b||p.date<b.start||p.date>b.end||!label(p.note)||own('exchangeInterventions').some(x=>x.bookingId===b.id&&x.reference.toUpperCase()===p.reference.trim().toUpperCase()))return no('INVALID_INTERVENTION');
   add('exchangeInterventions',{bookingId:b.id,equipmentId:b.equipmentId,note:p.note.trim()});break;}
+ case 'exchange.labProposal':{
+  const trial=(s.experiments??[]).find(x=>x.id===p.experimentId&&x.farmId===c.farmId&&x.status==='closed'&&x.closureMode==='declared_measurements');
+  const cycle=s.cycles.find(x=>x.id===p.cycleId&&x.farmId===c.farmId&&x.status==='active');
+  const rows=(s.fieldTrials??[]).filter(x=>x.farmId===c.farmId&&x.experimentId===trial?.id);
+  if(!fresh('labProposals')||!trial||!cycle||p.date<trial.closedDate||p.date<cycle.start||!['control','variant'].every(a=>rows.filter(x=>x.arm===a).length>=2)||p.confirm!==true||!label(p.note)||own('labProposals').some(x=>x.experimentId===trial.id&&x.cycleId===cycle.id))return no('MEASURED_TRIAL_REVIEW_REQUIRED');
+  add('labProposals',{experimentId:trial.id,cycleId:cycle.id,note:p.note.trim(),status:'draft_review_required',scientificValidation:false,productionEffect:false});break;}
  case 'exchange.post':{if(!fresh('exchangePosts')||!label(p.note)||p.confirm!==true)return no('INVALID_POST');add('exchangePosts',{note:p.note.trim(),status:'visible_local'});break;}
  case 'exchange.report':{const x=own('exchangePosts').find(x=>x.id===p.postId&&x.status==='visible_local');if(!fresh('exchangeReports')||!x||p.date<x.date||!label(p.reason))return no('INVALID_REPORT');add('exchangeReports',{postId:x.id,reason:p.reason.trim(),status:'pending'});break;}
  case 'exchange.moderate':{const x=get('exchangeReports'),post=x&&own('exchangePosts').find(y=>y.id===x.postId);if(!match(x)||x.status!=='pending'||!post||!['hide','dismiss'].includes(p.outcome)||p.confirm!==true)return no('INVALID_MODERATION');patch('exchangeReports',x,{status:p.outcome,reviewDate:p.date,reviewReference:p.reference.trim()});if(p.outcome==='hide'&&post.status!=='hidden_local')patch('exchangePosts',post,{status:'hidden_local'});break;}

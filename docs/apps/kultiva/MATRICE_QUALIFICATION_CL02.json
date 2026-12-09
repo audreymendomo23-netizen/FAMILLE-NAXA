@@ -113,7 +113,23 @@
       "id": "FARM-04",
       "baseline": "farm event journal; photo metadata",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "farm.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "advanced.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "AgricultureTest.kt",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -212,7 +228,23 @@
       "id": "FARM-06",
       "baseline": "market lot + launch harvestGrade",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "market.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "launch.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "CommerceTest.kt",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -226,7 +258,23 @@
       "id": "FARM-07",
       "baseline": "lab bilan eau + launch soil",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "launch.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "advanced.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "NativeIrrigationTest.kt",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -275,7 +323,23 @@
       "id": "FARM-09",
       "baseline": "supply equipment + launch assetCost",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "supply.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "launch.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "NativeOrganizationTest.kt",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -324,7 +388,23 @@
       "id": "BIO-03",
       "baseline": "launch focus + studio expert",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "launch.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "studio.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "NativeDoctorContextTest.kt",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -363,7 +443,23 @@
       "id": "BIO-09",
       "baseline": "launch focus",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "launch.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "studio.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "NativeCareTest.kt",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -377,7 +473,23 @@
       "id": "BIO-11",
       "baseline": "studio case",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "studio.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "advanced.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "NativeCareTest.kt",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -496,7 +608,23 @@
       "id": "ANI-03",
       "baseline": "launch animalProduct + herd feed",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "sectors.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "cl02_health.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "NativeHerdCoopTest.kt",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -510,7 +638,23 @@
       "id": "ANI-04",
       "baseline": "launch animalProduct/cold",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "cl02_health.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "launch.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "NativeHerdCoopTest.kt",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -584,7 +728,23 @@
       "id": "MKT-01",
       "baseline": "market offer + launch demand",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "market.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "deep.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "CommerceTest.kt",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -598,7 +758,18 @@
       "id": "MKT-02",
       "baseline": "launch demand",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "launch.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "deep.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -682,7 +853,23 @@
       "id": "MKT-05",
       "baseline": "market allocation + launch partialDelivery, pas de mouvement partiel réel",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "deep.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "pass10-market.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "CommercePartialTest.kt",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -696,7 +883,18 @@
       "id": "MKT-06",
       "baseline": "launch prices",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "cl02_last_residuals.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "NativeLastResidualsTest.kt",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -745,7 +943,23 @@
       "id": "MKT-08",
       "baseline": "launch purchase/demand",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "deep.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "cl02_partial_procurement.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "NativePartialProcurementTest.kt",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -759,7 +973,23 @@
       "id": "LOG-01",
       "baseline": "market delivery + launch transport/partialDelivery",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "market.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "deep.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "NativeLogisticsTest.kt",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -773,7 +1003,18 @@
       "id": "LOG-02",
       "baseline": "launch transport",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "pass9-logistics.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "NativeLogisticsTest.kt",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -822,7 +1063,18 @@
       "id": "FACT-01",
       "baseline": "supply batch",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "supply.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "NativeFactoryTest.kt",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -836,7 +1088,23 @@
       "id": "FACT-02",
       "baseline": "supply batch.review + launch harvestGrade",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "supply.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "pass9-logistics.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "NativeFactoryTest.kt",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -1160,7 +1428,23 @@
       "id": "FIN-06",
       "baseline": "sectors pledge + launch vote; pas fonds",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "sectors.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "deep.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "NativeOrganizationTest.kt",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -1369,7 +1653,23 @@
       "id": "ACA-03",
       "baseline": "studio catalogue + launch assessment",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "pass5.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "cl02_learning_flow.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "NativeLearningAssessmentTest.kt",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -1383,7 +1683,23 @@
       "id": "ACA-04",
       "baseline": "studio resource.add + canonical URL",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "studio.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "field.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "NativeKnowledgeTest.kt",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -1397,7 +1713,23 @@
       "id": "ACA-05",
       "baseline": "knowledge search + catalogue",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "advanced.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "pass5.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "NativeAgriculturalSearchTest.kt",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -1446,7 +1778,23 @@
       "id": "ACA-11",
       "baseline": "coachNext liens pédagogiques; personnalisation avancée ouverte",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "pass4-completion.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "field.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "NativeKnowledgeTest.kt",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -1495,7 +1843,18 @@
       "id": "EQP-01",
       "baseline": "supply equipment/booking/hold + assetCost",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "supply.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "NativeOrganizationTest.kt",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -1604,7 +1963,18 @@
       "id": "COACH-01",
       "baseline": "studio coach.create",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "studio.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "NativeStudioTest.kt",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -1618,7 +1988,23 @@
       "id": "COACH-02",
       "baseline": "coachNext marché + launch demand",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "studio.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "deep.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "NativeStudioTest.kt",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -1702,7 +2088,23 @@
       "id": "COACH-05",
       "baseline": "coachNext sol/eau + launch soil",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "studio.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "field.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "NativeStudioTest.kt",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -1716,7 +2118,23 @@
       "id": "COACH-06",
       "baseline": "coachNext choix",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "studio.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "field.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "NativeStudioTest.kt",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -1730,7 +2148,23 @@
       "id": "COACH-07",
       "baseline": "coach budget + launch journal",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "studio.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "cl02_cycle_costs.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "NativeCycleCostsTest.kt",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -1744,7 +2178,23 @@
       "id": "COACH-08",
       "baseline": "coachNext préparation",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "studio.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "cl02_cycle_costs.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "NativeStudioTest.kt",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -2028,7 +2478,18 @@
       "id": "LAB-08",
       "baseline": "simulation isolée; promotion à construire",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "cl02_last_residuals.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "NativeLastResidualsTest.kt",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -2066,18 +2527,21 @@
   ],
   "lastClosureReview": {
     "date": "2026-12-09",
-    "baseSha": "8b59ea3c1fda1bd6b3448c527256f03c655210b6",
+    "baseSha": "15c3569c4c4680b71e122f8550be5d9e7f4e6d81",
     "verdict": "OPEN",
     "inventory": 76,
-    "candidateEvidenceRequirements": 45,
+    "candidateEvidenceRequirements": 76,
     "verifiedIndividualRequirements": 0,
-    "latestCorrectionRun": 48352823334,
-    "latestCorrectionStatus": "queued",
-    "olderWebRun": 48349592462,
-    "olderWebTestsPassed": 172,
-    "olderWebTestsTotal": 173,
-    "olderWebFailure": "Stock error precedence; corrected in 8b59ea3c, requalification pending.",
-    "olderInstrumentedRun": 48342979415,
-    "olderInstrumentedStatus": "in_progress"
+    "priorWebRun": 48351638688,
+    "priorWebTestsPassed": 175,
+    "priorWebTestsTotal": 176,
+    "priorWebFailure": "stock error precedence corrected in 8b59ea3c; exact corrected SHA pending",
+    "priorAndroidRun": 48349592462,
+    "priorAndroidFailure": "Maven HTTP 429 dependency resolution",
+    "priorInstrumentedRun": 48342979415,
+    "priorInstrumentedStatus": "cancelled",
+    "latestRun": 48353760028,
+    "latestStatus": "queued",
+    "qualificationRule": "Candidate association is not coverage of every subcriterion; verify exact revision, role, UI, replay and scope before green."
   }
 }

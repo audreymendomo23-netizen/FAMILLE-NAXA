@@ -14,6 +14,9 @@ import java.util.UUID
   OutlinedTextField(date,{date=it.take(10)},label={Text("Date")});OutlinedTextField(ref,{ref=it.take(120)},label={Text("Référence")});OutlinedTextField(note,{note=it.take(120)},label={Text("Objet / motif / observation")});OutlinedTextField(buyer,{buyer=it.take(120)},label={Text("Alias acheteur")});OutlinedTextField(qty,{qty=it.take(16)},label={Text("Quantité (g)")});OutlinedTextField(price,{price=it.take(16)},label={Text("Prix FCFA/kg")});OutlinedTextField(expiry,{expiry=it.take(10)},label={Text("Validité du devis")});Row{Checkbox(confirm,{confirm=it});Text("Confirmation explicite")}
   for(f in s.farms){
    Text(f.name,style=MaterialTheme.typography.titleMedium)
+   Text("Observatoire : objet=produit, alias acheteur=marché pour ce relevé, référence=source. Prix déclaré, pas une prévision.")
+   OutlinedButton(enabled=enabled&&confirm,onClick={submit(FarmCommand(id(),"exchange.price",f.id,id(),name=note,crop=buyer,priceXafPerKg=price.toLongOrNull()?:0,date=date,reference=ref,structure="confirmed"));confirm=false}){Text("Consigner un prix")}
+   NativeExchange.priceSummary(s,f.id,date).forEach{x->Text(x.product+" · "+x.market+" · "+x.count+" relevés · "+x.min+"–"+x.max+" FCFA/kg · médiane "+x.median+" · "+x.firstDate+" à "+x.lastDate)}
    fun send(kind:String,entity:String=id(),version:Int=0,plot:String="",lot:String="",offer:String="",type:String=""){submit(FarmCommand(id(),kind,f.id,entity,plotId=plot,lotId=lot,offerId=offer,expectedVersion=version,type=type,name=note,buyerAlias=buyer,date=date,reference=ref,crop=expiry,quantity=qty.toLongOrNull(),priceXafPerKg=price.toLongOrNull()?:0,structure=if(confirm)"confirmed" else ""));confirm=false}
    s.events.filter{it.farmId==f.id&&it.type=="harvest"&&it.unit=="g"}.forEach{h->
     val crop=s.cycles.find{it.id==h.cycleId&&it.farmId==f.id}?.crop?:""

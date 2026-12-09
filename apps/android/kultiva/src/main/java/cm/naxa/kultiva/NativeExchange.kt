@@ -6,7 +6,17 @@ import kotlinx.serialization.Serializable
 @Serializable data class NativeIntervention(val id:String,val farmId:String,val bookingId:String,val equipmentId:String,val note:String,val date:String,val reference:String)
 @Serializable data class NativeLocalPost(val id:String,val farmId:String,val note:String,val date:String,val reference:String,val hidden:Boolean=false)
 @Serializable data class NativeLocalReport(val id:String,val farmId:String,val postId:String,val reason:String,val date:String,val reference:String,val status:String="pending",val version:Int=1,val reviewDate:String?=null,val reviewReference:String?=null)
+@Serializable data class NativePriceObservation(val id:String,val farmId:String,val product:String,val market:String,val price:Long,val date:String,val source:String)
+@Serializable data class NativeLabProposal(val id:String,val farmId:String,val protocolId:String,val cycleId:String,val note:String,val date:String,val reference:String,val status:String="draft_review_required",val productionEffect:Boolean=false)
+data class LocalPriceSummary(val product:String,val market:String,val count:Int,val min:Long,val max:Long,val median:Long,val firstDate:String,val lastDate:String)
 object NativeExchange{
+ fun priceSummary(s:FarmState,farmId:String,asOf:String):List<LocalPriceSummary>{
+  if(!Agriculture.date(asOf)||s.farms.none{it.id==farmId})return emptyList()
+  return s.nativePriceObservations.filter{it.farmId==farmId&&it.date<=asOf&&it.price>0}.groupBy{it.product.lowercase(java.util.Locale.ROOT) to it.market.lowercase(java.util.Locale.ROOT)}.values.map{rows->
+   val values=rows.map{it.price}.sorted();val n=values.size;val m=n/2;val med=if(n%2==1)values[m] else (java.math.BigInteger.valueOf(values[m-1])+java.math.BigInteger.valueOf(values[m])).divide(java.math.BigInteger.valueOf(2)).toLong()
+   LocalPriceSummary(rows.first().product,rows.first().market,n,values.first(),values.last(),med,rows.minOf{it.date},rows.maxOf{it.date})
+  }
+ }
  private fun label(x:String)=x.trim().length in 1..120
  private val id=Regex("^[A-Za-z0-9_-]{1,100}$")
  fun apply(s:FarmState,c:FarmCommand):FarmResult{
@@ -36,6 +46,14 @@ object NativeExchange{
    "exchange.intervention"->{val b=s.nativeBookings.find{it.id==c.plotId&&it.farmId==c.farmId&&it.status in setOf("reserved","completed_declared")}?:return no()
     if(c.expectedVersion!=0||c.date<b.start||c.date>b.end||!label(c.name)||s.nativeInterventions.any{it.id==c.entityId||it.farmId==c.farmId&&it.bookingId==b.id&&it.reference.equals(c.reference.trim(),ignoreCase=true)})return no()
     s.copy(nativeInterventions=s.nativeInterventions+NativeIntervention(c.entityId,c.farmId,b.id,b.equipmentId,c.name.trim(),c.date,c.reference.trim()))}
+   "exchange.price"->{
+    if(c.expectedVersion!=0||!label(c.name)||!label(c.crop)||c.priceXafPerKg !in 1..9007199254740991L||c.structure!="confirmed"||s.nativePriceObservations.any{it.id==c.entityId||it.farmId==c.farmId&&it.product.equals(c.name.trim(),ignoreCase=true)&&it.market.equals(c.crop.trim(),ignoreCase=true)&&it.date==c.date&&it.source.equals(c.reference.trim(),ignoreCase=true)})return no()
+    s.copy(nativePriceObservations=s.nativePriceObservations+NativePriceObservation(c.entityId,c.farmId,c.name.trim(),c.crop.trim(),c.priceXafPerKg,c.date,c.reference.trim()))}
+   "exchange.labProposal"->{
+    val p=s.nativeProtocols.find{it.id==c.plotId&&it.farmId==c.farmId&&it.status=="closed"}?:return no()
+    val cy=s.cycles.find{it.id==c.cycleId&&it.farmId==c.farmId&&it.end==null}?:return no()
+    if(c.expectedVersion!=0||p.statusDate==null||c.date<p.statusDate||c.date<cy.start||!label(c.name)||c.structure!="confirmed"||listOf("control","variant").any{a->p.measures.count{it.arm==a}<2}||s.nativeLabProposals.any{it.id==c.entityId||it.farmId==c.farmId&&it.protocolId==p.id&&it.cycleId==cy.id})return no()
+    s.copy(nativeLabProposals=s.nativeLabProposals+NativeLabProposal(c.entityId,c.farmId,p.id,cy.id,c.name.trim(),c.date,c.reference.trim()))}
    "exchange.post"->{if(c.expectedVersion!=0||!label(c.name)||c.structure!="confirmed"||s.nativePosts.any{it.id==c.entityId})return no()
     s.copy(nativePosts=s.nativePosts+NativeLocalPost(c.entityId,c.farmId,c.name.trim(),c.date,c.reference.trim()))}
    "exchange.report"->{val p=s.nativePosts.find{it.id==c.plotId&&it.farmId==c.farmId&&!it.hidden}?:return no()

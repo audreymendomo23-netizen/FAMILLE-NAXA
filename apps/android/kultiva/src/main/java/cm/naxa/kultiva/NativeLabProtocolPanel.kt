@@ -22,6 +22,10 @@ import java.util.UUID
     "paused"->Button(enabled=enabled,onClick={send("labprotocol.resume")}){Text("Reprendre")}
     "running"->{Button(enabled=enabled,onClick={send("labprotocol.measure")}){Text("Consigner la mesure")};OutlinedButton(enabled=enabled,onClick={send("labprotocol.pause")}){Text("Suspendre")};OutlinedButton(enabled=enabled&&listOf("control","variant").all{a->p.measures.count{it.arm==a}>=2},onClick={send("labprotocol.close")}){Text("Clôturer")}}
    }
+   if(p.status=="closed")s.cycles.filter{it.farmId==farmId&&it.end==null}.forEach{cy->
+    if(s.nativeLabProposals.none{it.farmId==farmId&&it.protocolId==p.id&&it.cycleId==cy.id})OutlinedButton(enabled=enabled,onClick={submit(FarmCommand(id(),"exchange.labProposal",farmId,id(),plotId=p.id,cycleId=cy.id,name=title,date=date,reference=ref,structure="confirmed"))}){Text("Préparer une proposition à examiner pour "+cy.crop)}
+   }
+   s.nativeLabProposals.filter{it.farmId==farmId&&it.protocolId==p.id}.forEach{Text(it.note+" · "+it.reference+" · brouillon, sans effet sur la production")}
    listOf("control","variant").forEach{a->val rows=p.measures.filter{it.arm==a};Text(a+" · "+rows.size+" mesures"+(if(rows.isNotEmpty())" · moyenne indicative "+rows.map{it.value.toDouble()}.average()+" "+p.unit else ""))}
   }
  }

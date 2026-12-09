@@ -54,7 +54,7 @@ jobs:
           test "$(adb shell settings get global airplane_mode_on | tr -d '\r')" = "1"
           adb shell dumpsys connectivity > /tmp/agricolte-connectivity.txt
           adb install /tmp/agricolte-apks/app.apk
-          adb install /tmp/agricolte-apks/test.apk
+          adb install -t /tmp/agricolte-apks/test.apk
           timeout 600 adb shell am instrument -w -r cm.naxa.kultiva.test/androidx.test.runner.AndroidJUnitRunner | tee /tmp/agricolte-instrumentation.txt
           grep -Eq 'OK \([2-9][0-9]* tests?\)|OK \(1[0-9]+ tests?\)' /tmp/agricolte-instrumentation.txt
           if grep -Eq 'FAILURES!!!|INSTRUMENTATION_FAILED|INSTRUMENTATION_ABORTED|shortMsg=' /tmp/agricolte-instrumentation.txt; then exit 1; fi
