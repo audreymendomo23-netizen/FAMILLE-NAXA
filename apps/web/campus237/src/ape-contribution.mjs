@@ -1,0 +1,6 @@
+// §38.6: association ledger separate from school fee ledger.
+export function apeContribution({call,receipt,actor,mandate,priorRefs}={}){
+ const id=x=>typeof x==='string'&&x.trim()===x&&x.length>0,fail=reason=>({status:'review_required',reason});
+ if(!call||!['id','schoolId','apeId','beneficiaryRef'].every(k=>id(call[k]))||call.status!=='authorized'||call.statutoryApprovalVerified!==true||call.schoolApprovalVerified!==true||!Number.isSafeInteger(call.amountXaf)||call.amountXaf<=0||!receipt||receipt.callId!==call.id||receipt.apeId!==call.apeId||receipt.beneficiaryRef!==call.beneficiaryRef||receipt.amountXaf!==call.amountXaf||receipt.currency!=='XAF'||receipt.status!=='confirmed'||!id(receipt.transactionRef)||!Array.isArray(priorRefs)||priorRefs.includes(receipt.transactionRef)||!actor||!id(actor.id)||!mandate||mandate.actorId!==actor.id||mandate.schoolId!==call.schoolId||mandate.apeId!==call.apeId||mandate.role!=='ape_treasurer'||mandate.active!==true)return fail('ASSOCIATION_RECONCILIATION_REQUIRED');
+ return {status:'ready_for_atomic_server_reconciliation',callId:call.id,apeId:call.apeId,schoolId:call.schoolId,transactionRef:receipt.transactionRef,amountXaf:receipt.amountXaf,ledger:'association_only',actorId:actor.id,publicIndividualContribution:false};
+}

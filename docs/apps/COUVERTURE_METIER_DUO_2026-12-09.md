@@ -1,0 +1,50 @@
+# Matrice de couverture métier — NAXA HOTEL / CAMPUS237
+Révision antérieure vérifiée f83d753752182eb4c4e5579daa0b86a43aef1d9c. CDC Hôtel v2.1 (H1–H15 et §17–19,24), Campus V3 avec addenda §38–47 et matrice §51. Ce regroupement par domaine n'est pas la recette exhaustive de chaque exigence. A = moteur candidat existant, N = construit dans les deux passes résiduelles, O = sous-fonctions encore ouvertes. Aucune ligne ne vaut qualification opérationnelle.
+
+| Hôtel §17 domaine | Acquis / nouveau | Reste ouvert |
+|---|---|---|
+| 1 Organisation | A identité, consolidation, licence | Administration réelle, rôles configurables |
+| 2 PMS | A réservation, tarification, chambre, clé; N réception | prolongation, changement, liste attente, no-show, registre légal |
+| 3 Commercial | A groupes, salles | devis événement complet, contrats, participants |
+| 4 Distribution | A calendrier normalisé, projection | parseur/export iCal, publication catalogue, tarif dynamique |
+| 5 CRM | A historique, points | préférences, avis, plaintes, parrainage, roue et règles |
+| 6 Housekeeping | A linge, nettoyage; N objets trouvés | affectation quotidienne, productivité |
+| 7 Restauration | A folio ZIPPLE; N room service | catalogue/menus, petit-déjeuner par chambre, API ZIPPLE |
+| 8 Prestations | A portail 4 entrées | commandes NAXA SERVICES, API réelle |
+| 9 Économat | A stock/import/achats/transfert | lots/péremption, inventaire, réception partielle, dettes |
+| 10 Maintenance | A intervention | calendrier préventif, coût consolidé |
+| 11 RH | A congé, planning, paie aperçu | dossiers, contrats, pointage, passation, calcul social validé |
+| 12 Finance | A journal candidat | grand livre, états, fiscalité et clôtures |
+| 13 Caisse | A folio, reçu, nuit | paiements réels, factures, avoirs, entreprise |
+| 14 Audit | A versions/commandes | journal persistant, délégations et audit métier |
+| 15 Sécurité | A clés, incidents partiels | coffre, liaison NAXA SECURITY, révocation réelle |
+| 16 Portail | A projection quatre entrées | QR réel et catalogue public |
+| 17 Énergie | N lecture compteur | coûts, tableaux historiques, reset compteur |
+| 18 BI/IA | A occupation/BI; N briefing | prévision demande, pricing, rapports soir/nuit |
+| 19 Livechat | N contrat support | échanges et pièces, présence, canal réel |
+| 20 Support | N reprise draft ZIPPLE | helpdesk central et escalade, SLA |
+
+| Campus chapitre | Acquis / nouveau | Reste ouvert |
+|---|---|---|
+| 2–4 Organisation/pédagogie | A droits candidats et consolidation | référentiels, calendrier, affectations, rôles |
+| 5–6 Enrol/identité | A parcours nominal | exceptions, réinscription, carte signée, fratries |
+| 7 Paiement | A allocation/reçu; N audit | intégrations opérateur, preuve OCR/SMS, corrections, reversement |
+| 8 Cours | A teacher session; N capsule | programme, devoirs, progression, capture vidéo, études supervisées |
+| 9 Grading | A publication/radar/bulletin; N correction | scan/OCR copies, clôture officielle, recalcul temps réel |
+| 10–11 Family/Gate | A droits et scan | vrais liens familles, badge signé, révocation, notifications |
+| 12 Sécurité | N revue signal normalisé | connecteur caméra, zones, protocoles et alertes réelles |
+| 13 Vie scolaire | N présence et discipline | infirmerie cloisonnée, recours complet, urgences/mesures positives |
+| 14–15 Communication | A modération; N messagerie | messages réels, appels, pièces, signalement/recours |
+| 16 Services | A cantine, bibliothèque, transport, internat, patrimoine | boutique, repas/stock, incidents, réservations bibliothèque |
+| 17 Knowledge | A droits | catalogue, acquisition/licences, recherche, téléchargement autorisé |
+| 18 Opportunities | A publication/candidature | affiliation après arbitrage, catalogue et paiement |
+| 19/40/41 Transferts, livret, Finder | A moteurs | signature, transfert réel, retour dossier, visites/replanification |
+| 20 Administration | A journal/RH/achats | contrats, fiscalité, paie, budget, approbations |
+| 21–22 IA/BI | A radar et intelligence | IA assistée, contenus, scores agrégés conformes, exports |
+| 23–24 Économie | A licence et Premium | conventions 80/20, partage multi-écoles, frais et reversements à arbitrer |
+| 30 Connect | A projection 4 catégories | certification, API, mapping complet, retrait |
+| 38–39 APE/convocation | A PV et convocation; N contribution | réunion, visioconférence, vote juridiquement validé, rappels |
+| 47 Addenda | A bulletin, radar, transport, prix | couverture exhaustive, actualisation, services Premium |
+
+## Portes communes
+Persistance, endpoints, Identity V2 serveur, RLS, offline, Android, UI, intégrations, tests Node/E2E restent indispensables. Les règles ouvertes ne sont pas inventées. Les candidats ne peuvent être qualifiés de fonctionnalité livrée de bout en bout. Cette matrice doit être décomposée en critères atomiques des chapitres de recette avant clôture.

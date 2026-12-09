@@ -1,0 +1,6 @@
+// §13.2: human authorization and appeals; no automatic sanction.
+export function disciplineDecision({incident,actor,decision,policy}={}){
+ const id=x=>typeof x==='string'&&x.trim()===x&&x.length>0,fail=reason=>({status:'rejected',reason});
+ if(!incident||!['id','schoolId','studentId'].every(k=>id(incident[k]))||incident.status!=='reviewed'||!Number.isSafeInteger(incident.version)||incident.version<0||!actor||actor.schoolId!==incident.schoolId||!id(actor.id)||actor.role!=='director'||actor.delegationVerified!==true||!decision||!id(decision.id)||decision.incidentId!==incident.id||decision.expectedVersion!==incident.version||!id(decision.reasonRef)||!id(decision.evidenceRef)||decision.humanApproved!==true||!policy||policy.schoolId!==incident.schoolId||policy.status!=='approved'||!id(policy.version)||!Array.isArray(policy.allowedMeasures)||!policy.allowedMeasures.includes(decision.measure))return fail('HUMAN_AUTHORIZED_REVIEW_REQUIRED');
+ return {status:'ready_for_server_transaction',incidentId:incident.id,studentId:incident.studentId,schoolId:incident.schoolId,decisionId:decision.id,actorId:actor.id,expectedVersion:incident.version,measure:decision.measure,reasonRef:decision.reasonRef,policyVersion:policy.version,appealAvailable:true,notification:{afterCommit:true,template:'school_update',containsSensitiveDetails:false}};
+}

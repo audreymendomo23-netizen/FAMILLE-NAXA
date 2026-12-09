@@ -1,0 +1,6 @@
+// §12.5: NAXA SECURITY normalized alert reviewed by human; no camera or biometrics.
+export function safetyReview({signal,zone,actor,review}={}){
+ const id=x=>typeof x==='string'&&x.trim()===x&&x.length>0,fail=reason=>({status:'rejected',reason});
+ if(!signal||!['id','schoolId','cameraId','zoneId','eventType'].every(k=>id(signal[k]))||signal.sourceApp!=='naxa-security'||signal.sourceVerified!==true||!['fall','smoke','fire','intrusion','physical_incident'].includes(signal.eventType)||!Number.isFinite(signal.confidence)||signal.confidence<0||signal.confidence>1||!zone||zone.id!==signal.zoneId||zone.schoolId!==signal.schoolId||zone.videoAuthorized!==true||!Array.isArray(zone.cameraIds)||!zone.cameraIds.includes(signal.cameraId)||!actor||actor.schoolId!==signal.schoolId||actor.role!=='security_reviewer'||!id(actor.id)||!review||review.signalId!==signal.id||review.humanVerified!==true||!['confirmed','false_positive','monitor'].includes(review.outcome)||!id(review.ref))return fail('REVIEW_OR_ZONE_REQUIRED');
+ return {status:'ready_for_server_transaction',signalId:signal.id,schoolId:signal.schoolId,zoneId:zone.id,actorId:actor.id,outcome:review.outcome,reviewRef:review.ref,automaticEmergencyCall:false,automaticParentNotification:false,biometricIdentification:false};
+}
