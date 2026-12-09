@@ -23,3 +23,12 @@ Les contrôles directs V8 ne remplacent pas npm test, CI ni les recettes natives
 | 06a049fe | job 148111962312 | Android FAIL: sdkmanager introuvable, exit 127 |
 | correctif suivant | SDK par chemin explicite, licences, SDK36, test unitaire et build inchangés | nouvelle CI à contrôler |
 Le scénario navigateur démontre le stockage réel IndexedDB et une récolte saisie hors ligne puis relue après reload. Les 100 opérations V8 sont une sérialisation simulée, pas une recette 72h. Le stockage Android reste de démonstration (SharedPreferences), pas Room/WorkManager. Aucune intégration serveur/RLS testée. Aucun statut de recette finale attribué à l'ensemble du bulk.
+
+## Qualification du checkpoint commerce
+| Source | Preuve | Résultat |
+|---|---|---|
+| 3a0954b2 | https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48248514763 | SUCCESS Web + Android testDebugUnitTest/assembleDebug |
+| f7f0f692 | 30 cas unitaires JS (17 nouveaux) et 4 parsings directs V8 | 34/34 PASS |
+| f7f0f692 | https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48249317799 | queued au dernier contrôle |
+| e11ac172 | https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48249623375 | pending au dernier contrôle; 6 JUnit commerce ajoutés non attestés |
+Les cas de marché prouvent règles locales d'allocation, réservation, annulation, exactitude XAF, rejeu et trace sans identité acheteur; Twin en lecture seule et reçu à scope strict. Pas de connexion réelle ni de confirmation de paiement. Les tests navigateur étendus sont écrits, pas encore attestés sur ces SHA. Le workflow précédent vert ne vaut pas recette de la nouvelle parité native.
