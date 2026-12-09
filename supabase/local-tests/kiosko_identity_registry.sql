@@ -3,14 +3,21 @@ begin;
 -- Local synthetic fixture: never run against a live Auth database.
 update auth.users set raw_app_meta_data='{"naxa_platform_admin":true}' where id='91000000-0000-0000-0000-000000000001';
 insert into auth.users(id,email,raw_app_meta_data) values
-('91000000-0000-0000-0000-000000000091','synthetic1@invalid.example','{"kiosko_internal":true,"must_change_password":true,"control_client_request":"99000000-0000-0000-0000-000000000091"}'),
-('91000000-0000-0000-0000-000000000092','synthetic2@invalid.example','{"kiosko_internal":true,"must_change_password":true,"control_client_request":"99000000-0000-0000-0000-000000000092"}');
-insert into kiosko_private.identity_activation(request_id,user_id,org_id,stem) values
-('99000000-0000-0000-0000-000000000091','91000000-0000-0000-0000-000000000091','92000000-0000-0000-0000-000000000001','DEMO'),
-('99000000-0000-0000-0000-000000000092','91000000-0000-0000-0000-000000000092','92000000-0000-0000-0000-000000000001','DEMO');
+('91000000-0000-0000-0000-000000000091','kiosko-99000000000000000000000000000091@accounts.kiosko.invalid','{"kiosko_internal":true,"must_change_password":true,"control_client_request":"99000000-0000-0000-0000-000000000091"}'),
+('91000000-0000-0000-0000-000000000092','kiosko-99000000000000000000000000000092@accounts.kiosko.invalid','{"kiosko_internal":true,"must_change_password":true,"control_client_request":"99000000-0000-0000-0000-000000000092"}');
+update auth.users set raw_app_meta_data=raw_app_meta_data||jsonb_build_object('active_app_id',(select id::text from famille_core.applications where code='kiosko')) where id in ('91000000-0000-0000-0000-000000000091','91000000-0000-0000-0000-000000000092');
+insert into famille_core.identities(user_id) values('91000000-0000-0000-0000-000000000091'),('91000000-0000-0000-0000-000000000092');
+insert into famille_core.client_app_access(user_id,app_id,status) select u,id,'granted' from famille_core.applications cross join (values('91000000-0000-0000-0000-000000000091'::uuid),('91000000-0000-0000-0000-000000000092'::uuid)) x(u) where code='kiosko';
+insert into famille_core.memberships(user_id,organization_id,app_id,status) select u,'92000000-0000-0000-0000-000000000001',id,'active' from famille_core.applications cross join (values('91000000-0000-0000-0000-000000000091'::uuid),('91000000-0000-0000-0000-000000000092'::uuid)) x(u) where code='kiosko';
 do $test$
 declare a uuid:='91000000-0000-0000-0000-000000000001';s uuid:='97000000-0000-0000-0000-000000000001';o uuid:='92000000-0000-0000-0000-000000000001';u uuid:='91000000-0000-0000-0000-000000000091';v uuid:='91000000-0000-0000-0000-000000000092';p uuid:='99000000-0000-0000-0000-000000000091';q uuid:='99000000-0000-0000-0000-000000000092';r jsonb;op uuid;
 begin
+ if kiosko_private.identity_register(a,gen_random_uuid(),p,u,o,'DEMO') or kiosko_private.identity_register(a,s,p,v,o,'DEMO') then raise exception 'invalid central registration';end if;
+ if not kiosko_private.identity_register(a,s,p,u,o,'DEMO') or not kiosko_private.identity_register(a,s,q,v,o,'DEMO') then raise exception 'central handoff failed';end if;
+ if not kiosko_private.identity_register(a,s,p,u,o,'DEMO') then raise exception 'registration replay';end if;
+ if kiosko_private.identity_login_context('KS-DEMO') is not null then raise exception 'pending login allowed';end if;
+ for i in 1..20 loop if not kiosko_private.identity_take_source(repeat('a',64)) then raise exception 'source limit too early';end if;end loop;
+ if kiosko_private.identity_take_source(repeat('a',64)) then raise exception 'source limit exceeded';end if;
  if kiosko_private.identity_prepare(a,gen_random_uuid(),p,'DEMO') is not null then raise exception 'foreign session';end if;
  r:=kiosko_private.identity_prepare(a,s,p,'DEMO');if r->>'identifier'<>'KS-DEMO' then raise exception 'alias allocation';end if;
  r:=kiosko_private.identity_prepare(a,s,q,'DEMO');if r->>'identifier'<>'KS-DEMO2' then raise exception 'alias collision';end if;
@@ -24,10 +31,12 @@ begin
  r:=kiosko_private.identity_reserve(repeat('f',64),'KS-DEMO2');if r->>'error'<>'IDENTIFIER_UNAVAILABLE' then raise exception 'collision not denied';end if;
  r:=kiosko_private.identity_reserve(repeat('f',64),'KS-NEW');op:=(r->>'operation')::uuid;
  if r->>'userId'<>u::text or op is null or kiosko_private.identity_reserve(repeat('f',64),'KS-OTHER') is not null then raise exception 'ticket replay';end if;
+ if kiosko_private.identity_rotation_context(op,u,o)->>'identifier' is distinct from 'KS-NEW' or kiosko_private.identity_rotation_context(op,v,o) is not null then raise exception 'rotation context';end if;
  if kiosko_private.identity_finish(op) then raise exception 'unproved rotation accepted';end if;
  perform kiosko_private.identity_review(op);
  update auth.users set raw_app_meta_data=raw_app_meta_data||jsonb_build_object('must_change_password',false,'kiosko_first_use_attempt',op::text,'kiosko_identifier','KS-NEW') where id=u;
  if not kiosko_private.identity_finish(op) then raise exception 'verified completion failed';end if;
+ if kiosko_private.identity_login_context('KS-NEW')->>'userId' is distinct from u::text or kiosko_private.identity_login_context('KS-DEMO') is not null then raise exception 'login alias';end if;
  if not exists(select 1 from kiosko_private.identity_aliases where identifier='KS-DEMO' and retired) then raise exception 'old alias not retired';end if;
 end;
 $test$;
