@@ -202,3 +202,7 @@ Décision porteur : conserver portail client facultatif, accélérer constructio
 
 ### 09/12/2026 — extension de recette verticale CRM
 Ajout d'un scénario HTTP signé + PostgreSQL pour catalogue indépendant, classement, tâche persistante, idempotence, transfert de portefeuille et refus d'accès/rejeu de l'ancien propriétaire, clôture par nouveau propriétaire. Candidat B3.7/B7.3 reste jaune jusqu'à résultat exact. Contrôle du workflow : déclencheur push main uniquement et workflow_dispatch ; aucune campagne push/pull_request retrouvée pour 7a9ebbb548ee5072c072f013fb91ccb3e8a28ae7. Pas de fusion anticipée, aucune recette nouvelle déclarée réussie. Aucun changement d'autre produit.
+
+
+### 09/12/2026 — qualification de branche dédiée
+Commits 7a9ebbb548ee5072c072f013fb91ccb3e8a28ae7 (CRM segmentation/tâches), d51f3a2ca8b44ea991f90e9a76a257e5fa83b599 (recette verticale signée), 2bfb63ed26ed5c47ce893bb43ee58aee773db714 (déclencheur CI NAXA 360 limité à main et à cette branche) enregistrés. Contrôle push du dernier SHA : aucune campagne retournée au premier relevé ; déclenchement effectif non confirmé, aucun résultat nouveau. PR #8 non fusionnée au contrôle précédent ; maintenir B3/B7/B9 partiels. Aucun autre workflow ni application modifiés. Pas de production.
