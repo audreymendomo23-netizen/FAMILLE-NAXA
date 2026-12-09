@@ -12,7 +12,8 @@ shutil.copy2(root/'docs/apps/zipple/manual-alpha/ZippleManualFixture.kt',src/'Zi
 # Separate installation / storage; no Internet permission, no external sign-in.
 module=p/'apps/android/zipple/build.gradle.kts'
 edit(module,'applicationId="cm.naxa.zipple"','applicationId="cm.naxa.zipple.manualalpha"')
-edit(module,'versionName="0.1.0"','versionName="0.1.0-manual-alpha"')
+edit(module,'versionName="0.1.0"','versionName="0.2.0-manual-alpha"')
+edit(module,'versionCode=1','versionCode=2')
 manifest=p/'apps/android/zipple/src/main/AndroidManifest.xml'
 # Remove INTERNET even if a transitive library declares it via manifest merge.
 edit(manifest,'xmlns:android="http://schemas.android.com/apk/res/android"','xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools"')

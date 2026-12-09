@@ -37,7 +37,7 @@ private data class DemoGuestLine(val qty:Int=0,val choice:String="")
  var guest by remember(space){mutableStateOf("A")}
  var screen by remember(space){mutableStateOf("menu")}
  var menu by remember(space){mutableStateOf(ZippleManualFixture.guestMenu(space))}
- var state by remember(space){mutableStateOf(ZippleManualFixture.guestState(space,"A"))}
+ var state by remember(space,guest){mutableStateOf(ZippleManualFixture.guestState(space,guest))}
  var cart by remember(space,guest){mutableStateOf<Map<String,DemoGuestLine>>(emptyMap())}
  var key by remember(space,guest){mutableStateOf(UUID.randomUUID().toString())}
  var search by remember(space){mutableStateOf("")}

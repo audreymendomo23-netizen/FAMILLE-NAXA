@@ -32,8 +32,15 @@ class ZippleDemoGuestInstrumentedTest {
     val a=ZippleManualFixture.guestOrder(space,"A",key,lines(space))
     assertEquals(a.getString("id"),ZippleManualFixture.guestOrder(space,"A",key,lines(space)).getString("id"))
     assertEquals(before-1,ZippleManualFixture.guestMenu(space).getJSONObject(0).getInt("available_qty"))
+    val changed=lines(space);changed.getJSONObject(0).put("qty",2)
+    assertTrue(runCatching{ZippleManualFixture.guestOrder(space,"A",key,changed)}.isFailure)
     val b=if(mode=="M3"){assertFalse(ZippleManualFixture.guestState(space,"B").getBoolean("can_order"));assertTrue(runCatching{ZippleManualFixture.guestOrder(space,"B",UUID.randomUUID().toString(),lines(space))}.isFailure);null}else ZippleManualFixture.guestOrder(space,"B",UUID.randomUUID().toString(),lines(space))
     val all=listOfNotNull(a,b)
+    if(mode=="M1"){
+     assertEquals(1,ZippleManualFixture.guestState(space,"A").getJSONArray("orders").length())
+     assertEquals(1,ZippleManualFixture.guestState(space,"B").getJSONArray("orders").length())
+     assertEquals(all.sumOf{it.getLong("total_xaf")},ZippleManualFixture.guestState(space,"A").getLong("total_xaf"))
+    }
     assertTrue((call(server,"snapshot") as JSONObject).getJSONArray("orders").length()>=all.size)
     all.forEach{o->advance(station,o,"preparing");advance(station,o,"ready");advance(server,o,"served")}
     val total=all.sumOf{it.getLong("total_xaf")}

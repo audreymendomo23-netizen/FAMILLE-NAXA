@@ -42,9 +42,9 @@ internal object ZippleManualFixture {
  private val sessions=mutableMapOf<String,Account>()
  private val itemsBySite=mutableMapOf<String,JSONArray>()
  private val ordersBySite=mutableMapOf<String,JSONArray>()
- private val requests=mutableMapOf<String,JSONObject>()
+ private val requests=mutableMapOf<String,Pair<String,JSONObject>>()
  private val cashBySite=mutableMapOf<String,JSONObject>()
- private val cashReceipts=mutableMapOf<String,JSONObject>()
+ private val cashReceipts=mutableMapOf<String,Pair<String,JSONObject>>()
  private data class GuestTable(val id:String,val mode:String,val organizer:String)
  private val guestTables=mutableMapOf<String,GuestTable>()
  private fun table(space:String)=guestTables[space]
@@ -70,8 +70,10 @@ internal object ZippleManualFixture {
   validSpace(space);validGuest(guest)
   val t=table(space)?:return obj("mode" to JSONObject.NULL,"can_order" to false,"orders" to JSONArray(),"total_xaf" to 0,"paid_xaf" to 0,"group_visible" to false)
   val all=groupOrders(space,t.id)
-  val visible=when(t.mode){"M1"->all;"M2"->all.filter{it.optString("demo_guest")==guest};else->if(t.organizer==guest)all else emptyList()}
-  return obj("mode" to t.mode,"organizer" to (guest==t.organizer),"can_order" to (t.mode!="M3"||guest==t.organizer),"group_visible" to (t.mode!="M3"||guest==t.organizer),"orders" to JSONArray(visible.map{clone(it).removePrivateGuestFields()}),"total_xaf" to visible.sumOf{it.optLong("total_xaf")},"paid_xaf" to visible.filter{it.optBoolean("settled")}.sumOf{it.optLong("total_xaf")})
+  val own=all.filter{it.optString("demo_guest")==guest}
+  val visible=if(t.mode=="M3"&&t.organizer!=guest)emptyList() else own
+  val bill=when(t.mode){"M1"->all;"M2"->own;else->if(t.organizer==guest)all else emptyList()}
+  return obj("mode" to t.mode,"organizer" to (guest==t.organizer),"can_order" to (t.mode!="M3"||guest==t.organizer),"group_visible" to (t.mode!="M3"||guest==t.organizer),"orders" to JSONArray(visible.map{clone(it).removePrivateGuestFields()}),"total_xaf" to bill.sumOf{it.optLong("total_xaf")},"paid_xaf" to bill.filter{it.optBoolean("settled")}.sumOf{it.optLong("total_xaf")})
  }
  private fun JSONObject.removePrivateGuestFields():JSONObject{remove("demo_guest");remove("demo_group");return this}
  @Synchronized fun guestOrder(space:String,guest:String,key:String,lines:JSONArray):JSONObject{
@@ -120,7 +122,7 @@ internal object ZippleManualFixture {
  private fun manage(p:Profile)=p.role!="staff"
  private fun createOrder(space:String,actor:String,body:JSONObject,group:String?=null,mode:String?=null,guest:String?=null):JSONObject{
   val key=body.optString("request_id");if(key.isBlank())deny()
-  val scopedKey="$actor:${site(space)}:$key";requests[scopedKey]?.let{return clone(it)}
+  val scopedKey="$actor:${site(space)}:$key";val fingerprint=body.toString();requests[scopedKey]?.let{if(it.first!=fingerprint)deny();return clone(it.second)}
   val channel=body.optString("channel");if(channel !in listOf("counter","takeaway","table"))deny()
   if(channel=="table"&&body.optString("table_session_id")!="${site(space)}-session-1")deny()
   val selected=rows(body.optJSONArray("lines")?:deny());if(selected.isEmpty()||selected.map{it.optString("item_id")}.distinct().size!=selected.size)deny()
@@ -135,7 +137,7 @@ internal object ZippleManualFixture {
   }
   updates.forEach{(row,qty)->row.put("available_qty",row.optInt("available_qty")-qty)}
   val o=obj("id" to UUID.randomUUID().toString(),"number" to (orders(space).length()+1),"status" to "received","channel" to channel,"table_session_id" to body.opt("table_session_id"),"total_xaf" to total,"lines" to lines,"settled" to false,"demo_group" to group,"demo_mode" to mode,"demo_guest" to guest)
-  orders(space).put(o);requests[scopedKey]=clone(o);return clone(o)
+  orders(space).put(o);requests[scopedKey]=fingerprint to clone(o);return clone(o)
  }
  private fun deny():Nothing=throw ZippleHttpException(403)
  @Synchronized fun request(endpoint:String,action:String,body:JSONObject,bearer:String?):JSONObject{
@@ -179,14 +181,14 @@ internal object ZippleManualFixture {
     if(!manage(p)&&"cashier" !in p.ops)deny()
     val cash=cashBySite[requested]?:deny();if(cash.optString("id")!=body.optString("cash_id"))deny()
     val key=body.optString("request_id");if(key.isBlank())deny()
-    val scoped="$requested:$key";cashReceipts[scoped]?.let{return obj("data" to clone(it))}
+    val scoped="${p.id}:$requested:$key";val fingerprint=body.toString();cashReceipts[scoped]?.let{if(it.first!=fingerprint)deny();return obj("data" to clone(it.second))}
     val o=rows(orders(space)).firstOrNull{it.optString("id")==body.optString("order_id")}?:deny()
     if(o.optString("status")!="served"||o.optBoolean("settled")||o.optString("demo_mode") in setOf("M1","M3"))deny()
     val method=body.optString("method");val amount=body.optLong("amount_xaf",-1)
     if(amount!=o.optLong("total_xaf")||method !in setOf("cash","orange_money","mtn_momo","bank","card")||(method!="cash"&&body.optString("reference").length<4))deny()
     val receipt="DEMO-"+UUID.randomUUID().toString();o.put("settled",true).put("demo_receipt",receipt).put("demo_payment_method",method)
     if(method=="cash")cash.put("collected_xaf",cash.optLong("collected_xaf")+amount)
-    obj("receipt" to receipt,"amount_xaf" to amount).also{cashReceipts[scoped]=clone(it)}
+    obj("receipt" to receipt,"amount_xaf" to amount).also{cashReceipts[scoped]=fingerprint to clone(it)}
    }
    "cash_close"->{
     if(!manage(p)&&"cashier" !in p.ops)deny()
