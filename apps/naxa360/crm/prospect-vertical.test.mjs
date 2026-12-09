@@ -51,10 +51,16 @@ await check('native opportunity read retains source and live actor grant',async(
  assert.equal((await read({...ctx,actorId:'bob'},q)).status,'FORBIDDEN');
  assert.equal((await read(ctx,{...q,prospectId:'wrong'})).status,'FORBIDDEN');
 });
+await check('native opportunity snapshot covers authorized actor product in one transaction',async()=>{
+ const read=createBusinessOpportunityPort({roleFor:async()=> 'n360_collect_vertical'}),ctx={tenantId:'A',actorId:'alice',now:'2026-12-06T00:00:00.000Z'},req={productId:'P',asOf:ctx.now};
+ const r=await read.snapshot(ctx,req);assert.equal(r.status,'OK');assert.equal(r.consistency,'REPEATABLE_READ_SINGLE_TRANSACTION');assert.equal(r.rows.length,2);assert.ok(r.rows.some(x=>x.opportunityId===opportunityId&&x.revision===2));
+ assert.equal((await read.snapshot({...ctx,actorId:'bob'},req)).status,'FORBIDDEN');
+});
 await check('product permission revoked prevents creation',async()=>{sql("delete from naxa360_ref.collect_grant where db_login='n360_collect_vertical'");assert.equal((await create('op-create-3')).code,403)});
 await check('business prospect adapter denies revoked product grant',async()=>{const read=createBusinessProspectPort({roleFor:async()=> 'n360_collect_vertical'});assert.equal((await read({tenantId:'A',actorId:'alice'},{prospectId})).status,'FORBIDDEN')});
 await check('collect evidence denies revoked grant',async()=>{const read=createBusinessCollectEvidencePort({roleFor:async()=> 'n360_collect_vertical'});assert.equal((await read({tenantId:'A',actorId:'alice',now:'2027-01-01T00:00:00.000Z'},{productId:'P',formId:'report',formVersion:1,periodStart:'2026-12-05T00:00:00.000Z',periodEnd:'2026-12-06T00:00:00.000Z'})).status,'FORBIDDEN')});
 await check('native opportunity read denies withdrawn product grant',async()=>{const read=createBusinessOpportunityPort({roleFor:async()=> 'n360_collect_vertical'});assert.equal((await read({tenantId:'A',actorId:'alice'},{prospectId,opportunityId})).status,'FORBIDDEN')});
+await check('native snapshot denies revoked product access',async()=>{const read=createBusinessOpportunityPort({roleFor:async()=> 'n360_collect_vertical'}),ctx={tenantId:'A',actorId:'alice',now:'2026-12-06T00:00:00.000Z'};assert.equal((await read.snapshot(ctx,{productId:'P',asOf:ctx.now})).status,'FORBIDDEN')});
 await check('no confirmed sale in activity or transition',()=>{assert.equal(sql("select count(*) from naxa360_ref.collect_submission where event_type<>'activity.declared'"),'0');assert.equal(sql("select count(*) from naxa360_ref.crm_transition_log where event->>'eventType'<>'opportunity.stage_changed'"),'0')});
 await check('revoked session stops reads',async()=>{sql("update naxa360_ref.identity_session set active=false where session_id='s-a'");assert.equal((await req(prospects,'A/crm/prospects/'+prospectId,null)).code,401)});
 console.log('NAXA360_PROSPECT_VERTICAL_PASS '+n);

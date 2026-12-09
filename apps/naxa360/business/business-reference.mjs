@@ -30,7 +30,7 @@ export function createBusinessCollectEvidencePort({roleFor}){
 }
 export function createBusinessOpportunityPort({roleFor}){
  if(typeof roleFor!=='function')throw Error('INVALID_REPOSITORY');
- return async(ctx,q)=>{
+ const read=async(ctx,q)=>{
   if(![ctx.tenantId,ctx.actorId,q.prospectId,q.opportunityId].every(id))return {status:'FORBIDDEN'};
   const role=await roleFor(ctx,q);if(typeof role!=='string'||!/^n360_collect_[a-z0-9_]+$/.test(role))return {status:'FORBIDDEN'};
   const db=connect(role);try{await db.query("set statement_timeout='10s'");
@@ -38,6 +38,18 @@ export function createBusinessOpportunityPort({roleFor}){
    return row?{status:'OK',...row}:{status:'FORBIDDEN'};
   }finally{db.close()}
  };
+ read.snapshot=async(ctx,q)=>{
+  if(![ctx.tenantId,ctx.actorId,q.productId].every(id)||q.asOf!==ctx.now)return {status:'FORBIDDEN'};
+  const role=await roleFor(ctx,q);if(typeof role!=='string'||!/^n360_collect_[a-z0-9_]+$/.test(role))return {status:'FORBIDDEN'};
+  const db=connect(role);try{await db.query("set statement_timeout='10s'");await db.query('begin isolation level repeatable read read only');
+   const grant=await db.json("select to_jsonb(exists(select 1 from naxa360_ref.collect_grant g where g.tenant_id="+lit(ctx.tenantId)+" and g.actor_id="+lit(ctx.actorId)+" and g.product_id="+lit(q.productId)+" and g.db_login=current_user))");
+   if(grant!==true){await db.query('commit');return {status:'FORBIDDEN'}}
+   const rows=await db.json("select coalesce(jsonb_agg(r order by r->>'opportunityId'),'[]'::jsonb) from (select jsonb_build_object('status','OK','tenantId',p.tenant_id,'actorId',p.owner_id,'prospectId',p.prospect_id,'sourceEventId',p.event_id,'productId',p.product_id,'opportunityId',o.opportunity_id,'stageId',o.stage_id,'revision',o.revision) r from naxa360_ref.crm_prospect p join naxa360_ref.crm_opportunity o on o.tenant_id=p.tenant_id and o.prospect_ref=p.prospect_id and o.product_id=p.product_id where p.tenant_id="+lit(ctx.tenantId)+" and p.owner_id="+lit(ctx.actorId)+" and p.product_id="+lit(q.productId)+" and exists(select 1 from naxa360_ref.crm_opportunity_grant g where g.tenant_id=o.tenant_id and g.opportunity_id=o.opportunity_id and g.actor_id=p.owner_id and g.can_transition) order by o.opportunity_id limit 201) t");
+   await db.query('commit');if(!Array.isArray(rows)||rows.length>200)return {status:'DATA_UNAVAILABLE'};
+   return {status:'OK',tenantId:ctx.tenantId,actorId:ctx.actorId,productId:q.productId,asOf:q.asOf,consistency:'REPEATABLE_READ_SINGLE_TRANSACTION',rows};
+  }finally{db.close()}
+ };
+ return read;
 }
 export function createBusinessProspectPort({roleFor}){
  if(typeof roleFor!=='function')throw Error('INVALID_REPOSITORY');

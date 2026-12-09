@@ -10,7 +10,7 @@ const exact=(x,k)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).len
 const need=(x,e='INVALID_INPUT')=>{if(!x)throw Error(e)};
 export const pipelineKinds=['opportunity-enrichment'];
 export function validatePipelineEnrichment(kind,v){
- need(kind==='opportunity-enrichment'&&exact(v,['productId','currency','stageProbabilities','lossReasons','maxHorizonDays'])&&id(v.productId)&&/^[A-Z]{3}$/.test(v.currency)&&Array.isArray(v.stageProbabilities)&&v.stageProbabilities.length>=1&&v.stageProbabilities.length<=32&&Array.isArray(v.lossReasons)&&v.lossReasons.length<=32&&uint(v.maxHorizonDays)&&v.maxHorizonDays>=1&&v.maxHorizonDays<=3660);
+ need(kind==='opportunity-enrichment'&&exact(v,['productId','currency','stageProbabilities','lossReasons','maxHorizonDays',...(Object.hasOwn(v,'coverageMode')?['coverageMode']:[])])&&(!Object.hasOwn(v,'coverageMode')||['enriched-reference','native-atomic-required'].includes(v.coverageMode))&&id(v.productId)&&/^[A-Z]{3}$/.test(v.currency)&&Array.isArray(v.stageProbabilities)&&v.stageProbabilities.length>=1&&v.stageProbabilities.length<=32&&Array.isArray(v.lossReasons)&&v.lossReasons.length<=32&&uint(v.maxHorizonDays)&&v.maxHorizonDays>=1&&v.maxHorizonDays<=3660);
  const seen=new Set();for(const x of v.stageProbabilities){need(exact(x,['stageId','probabilityBps','terminal'])&&id(x.stageId)&&!seen.has(x.stageId)&&uint(x.probabilityBps)&&x.probabilityBps<=10000&&typeof x.terminal==='boolean');seen.add(x.stageId)}
  need(v.lossReasons.every(id)&&new Set(v.lossReasons).size===v.lossReasons.length);
 }
@@ -45,12 +45,30 @@ export async function pipelineForecast(s,ctx,d,p,read){
  need(exact(d,['policyId','version','throughExclusive'])&&iso(d.throughExclusive)&&d.throughExclusive>ctx.now&&Date.parse(d.throughExclusive)-Date.parse(ctx.now)<=p.value.maxHorizonDays*86400000,'INVALID_INPUT');
  need(ctx.accessMode==='scoped'&&ctx.capabilities.includes('crm'),'FORBIDDEN');
  if(typeof read!=='function')return {status:'DATA_UNAVAILABLE'};
+ const strict=p.value.coverageMode==='native-atomic-required';
+ let native=null,nativeTerminal=0;
+ if(strict){
+  if(typeof read.snapshot!=='function')return {status:'DATA_UNAVAILABLE',reason:'ATOMIC_NATIVE_SOURCE_REQUIRED'};
+  const q=await read.snapshot(ctx,{productId:p.value.productId,asOf:ctx.now});
+  if(q?.status!=='OK'||q.tenantId!==ctx.tenantId||q.actorId!==ctx.actorId||q.productId!==p.value.productId||q.asOf!==ctx.now||q.consistency!=='REPEATABLE_READ_SINGLE_TRANSACTION'||!Array.isArray(q.rows)||q.rows.length>200)return {status:'DATA_UNAVAILABLE',reason:'NATIVE_COVERAGE_UNAVAILABLE'};
+  native=new Map();
+  for(const o of q.rows){
+   if(o?.status!=='OK'||o.tenantId!==ctx.tenantId||o.actorId!==ctx.actorId||o.productId!==p.value.productId||![o.prospectId,o.sourceEventId,o.opportunityId,o.stageId].every(id)||!uint(o.revision)||o.revision<1||native.has(o.opportunityId))return {status:'DATA_UNAVAILABLE',reason:'NATIVE_COVERAGE_UNAVAILABLE'};
+   native.set(o.opportunityId,o);
+   const stage=p.value.stageProbabilities.find(x=>x.stageId===o.stageId);
+   if(!stage)return {status:'DATA_UNAVAILABLE',reason:'REFRESH_REQUIRED'};
+   if(stage.terminal){nativeTerminal++;continue}
+   const r=(s.opportunityDetails??[]).find(x=>x.opportunityId===o.opportunityId);
+   const l=(s.nativeProspectLinks??[]).find(x=>x.partyId===r?.partyId&&x.prospectId===o.prospectId&&x.sourceEventId===o.sourceEventId&&x.productId===o.productId);
+   if(!r||!l||!partyAccess(s,ctx,r.partyId,'crm')||(s.partyLinks??[]).some(x=>x.sourceId===r.partyId&&x.status==='active')||r.policyId!==p.id||r.version!==p.version||r.nativeRevision!==o.revision||r.stageId!==o.stageId||r.currency!==p.value.currency)return {status:'DATA_UNAVAILABLE',reason:'NATIVE_ENRICHMENT_INCOMPLETE'};
+  }
+ }
  const candidates=(s.opportunityDetails??[]).filter(r=>r.policyId===p.id&&r.expectedCloseAt<d.throughExclusive&&partyAccess(s,ctx,r.partyId,'crm')&&!(s.partyLinks??[]).some(l=>l.sourceId===r.partyId&&l.status==='active'));
  if(candidates.length===0)return {status:'DATA_UNAVAILABLE',reason:'NO_VISIBLE_ENRICHED_OPPORTUNITIES'};
- if(candidates.length>50)return {status:'DATA_UNAVAILABLE',reason:'SCOPE_EXCEEDS_REFERENCE_LIMIT'};
+ if(candidates.length>(strict?200:50))return {status:'DATA_UNAVAILABLE',reason:'SCOPE_EXCEEDS_REFERENCE_LIMIT'};
  let gross=0n,weighted=0n,overdue=0,terminal=0;const stages=new Map();
  for(const r of candidates){
-  let o;try{o=await readLinkedOpportunity(s,ctx,{partyId:r.partyId,opportunityId:r.opportunityId},read)}catch(e){if(['FORBIDDEN','CONFIGURATION_REQUIRED','DATA_UNAVAILABLE'].includes(e.message))return {status:'DATA_UNAVAILABLE',reason:'SOURCE_NOT_AVAILABLE_FOR_ALL_CANDIDATES'};throw e}
+  let o;try{o=strict?await readLinkedOpportunity(s,ctx,{partyId:r.partyId,opportunityId:r.opportunityId},async()=>native.get(r.opportunityId)):await readLinkedOpportunity(s,ctx,{partyId:r.partyId,opportunityId:r.opportunityId},read)}catch(e){if(['FORBIDDEN','CONFIGURATION_REQUIRED','DATA_UNAVAILABLE'].includes(e.message))return {status:'DATA_UNAVAILABLE',reason:'SOURCE_NOT_AVAILABLE_FOR_ALL_CANDIDATES'};throw e}
   const stage=p.value.stageProbabilities.find(x=>x.stageId===o.stageId);
   if(!stage||o.productId!==p.value.productId||r.currency!==p.value.currency||r.version!==p.version||r.nativeRevision!==o.revision||r.stageId!==o.stageId)return {status:'DATA_UNAVAILABLE',reason:'REFRESH_REQUIRED'};
   if(stage.terminal){terminal++;continue}
@@ -59,5 +77,5 @@ export async function pipelineForecast(s,ctx,d,p,read){
   const g=stages.get(o.stageId)??{stageId:o.stageId,count:0,gross:0n,weighted:0n};g.count++;g.gross+=value;g.weighted+=score;stages.set(o.stageId,g);gross+=value;weighted+=score;
  }
  if(!stages.size)return {status:'DATA_UNAVAILABLE',reason:'NO_CURRENT_OPEN_OPPORTUNITIES'};
- return {status:'OK',classification:'AUTHORIZED_ENRICHED_PIPELINE_ESTIMATE_NOT_REVENUE',consistency:'INDEPENDENT_SOURCE_READS',coverage:'VISIBLE_ENRICHED_RECORDS_ONLY',asOf:ctx.now,throughExclusive:d.throughExclusive,currency:p.value.currency,policyId:p.id,version:p.version,openCount:candidates.length-overdue-terminal,overdueCount:overdue,terminalCount:terminal,grossMinor:gross.toString(),weightedMinor:weighted.toString(),stages:[...stages.values()].sort((a,b)=>a.stageId.localeCompare(b.stageId)).map(x=>({stageId:x.stageId,count:x.count,grossMinor:x.gross.toString(),weightedMinor:x.weighted.toString()}))};
+ return {status:'OK',classification:'AUTHORIZED_ENRICHED_PIPELINE_ESTIMATE_NOT_REVENUE',consistency:strict?'REPEATABLE_READ_SINGLE_TRANSACTION':'INDEPENDENT_SOURCE_READS',coverage:strict?'AUTHORIZED_NATIVE_ACTOR_PRODUCT_SCOPE':'VISIBLE_ENRICHED_RECORDS_ONLY',asOf:ctx.now,throughExclusive:d.throughExclusive,currency:p.value.currency,policyId:p.id,version:p.version,openCount:candidates.length-overdue-terminal,overdueCount:overdue,terminalCount:strict?nativeTerminal:terminal,grossMinor:gross.toString(),weightedMinor:weighted.toString(),stages:[...stages.values()].sort((a,b)=>a.stageId.localeCompare(b.stageId)).map(x=>({stageId:x.stageId,count:x.count,grossMinor:x.gross.toString(),weightedMinor:x.weighted.toString()}))};
 }

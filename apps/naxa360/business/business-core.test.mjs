@@ -512,6 +512,22 @@ await check('pipeline forecast sums only enriched authorized current open opport
  assert.equal((await run('pipeline-forecast',d,{...c,actorId:'b',objectGrants:[]},ports)).status,'DATA_UNAVAILABLE');
  await assert.rejects(()=>run('pipeline-forecast',d,ctx,ports),/FORBIDDEN/);
 });
+await check('native-atomic forecast refuses missing coverage and enrichment, never falls back',async()=>{
+ const old=s.policies.find(x=>x.id==='opp-details'&&x.version===1);
+ await publish('opp-atomic','opportunity-enrichment',{...old.value,coverageMode:'native-atomic-required'});
+ const c={...ctx,accessMode:'scoped',capabilities:['crm'],objectGrants:[{partyId:'native-party',capability:'crm'}]};
+ const source={status:'OK',tenantId:'A',actorId:'a',prospectId:'native-1',sourceEventId:'event-1',productId:'P',opportunityId:'native-opp',stageId:'qualified',revision:2};
+ const d={policyId:'opp-atomic',version:1,throughExclusive:'2027-01-01T00:00:00.000Z'};
+ let calls=0;const read=async()=>{calls++;return source};
+ assert.equal((await run('pipeline-forecast',d,c,{opportunity:read})).reason,'ATOMIC_NATIVE_SOURCE_REQUIRED');
+ read.snapshot=async()=>({status:'OK',tenantId:'A',actorId:'a',productId:'P',asOf:now,consistency:'REPEATABLE_READ_SINGLE_TRANSACTION',rows:[source]});
+ assert.equal((await run('pipeline-forecast',d,c,{opportunity:read})).reason,'NATIVE_ENRICHMENT_INCOMPLETE');
+ const row=s.opportunityDetails.find(x=>x.opportunityId==='native-opp');
+ await run('opportunity-detail-save',{partyId:'native-party',opportunityId:'native-opp',policyId:'opp-atomic',version:1,expectedRevision:row.revision,expectedNativeRevision:2,amountMinor:'1001',expectedCloseAt:row.expectedCloseAt,nextStep:'Review',lossReason:null},c,{opportunity:read});
+ calls=0;const result=await run('pipeline-forecast',d,c,{opportunity:read});assert.equal(result.status,'OK');assert.equal(result.weightedMinor,'501');assert.equal(result.coverage,'AUTHORIZED_NATIVE_ACTOR_PRODUCT_SCOPE');assert.equal(calls,0);
+ read.snapshot=async()=>({status:'OK',tenantId:'A',actorId:'a',productId:'P',asOf:now,consistency:'REPEATABLE_READ_SINGLE_TRANSACTION',rows:[source,{...source,opportunityId:'missing-native'}]});
+ assert.equal((await run('pipeline-forecast',d,c,{opportunity:read})).reason,'NATIVE_ENRICHMENT_INCOMPLETE');
+});
 await check('bounded formula studio validates units and simulates exact integer values without mutation',async()=>{
  const input=id=>({op:'input',id}),constant=value=>({op:'constant',value});
  const value={inputs:[{id:'amount',unit:'XAF'},{id:'rate',unit:'scalar'}],outputUnit:'XAF',rounding:'half_up',expression:{op:'div',left:{op:'mul',left:input('amount'),right:input('rate')},right:constant('10000')}};
