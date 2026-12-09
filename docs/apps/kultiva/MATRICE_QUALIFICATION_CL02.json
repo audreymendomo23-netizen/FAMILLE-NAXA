@@ -4565,7 +4565,7 @@
   ],
   "lastClosureReview": {
     "date": "2026-12-09",
-    "baseSha": "fcf28830b5a90d29c3d942f90ff17ee82e162725",
+    "baseSha": "667a53373dec8017d94c10f657b24e6627aebe09",
     "verdict": "OPEN",
     "inventory": 76,
     "candidateEvidenceRequirements": 76,
@@ -4578,7 +4578,7 @@
     "priorAndroidFailure": "Maven HTTP 429 dependency resolution",
     "priorInstrumentedRun": 48342979415,
     "priorInstrumentedStatus": "in_progress",
-    "latestRun": 48401181755,
+    "latestRun": 48403073679,
     "latestStatus": "in_progress",
     "qualificationRule": "Candidate association is not coverage of every subcriterion; verify exact revision, role, UI, replay and scope before green.",
     "correctedWebRun": 48352823334,
@@ -4590,9 +4590,9 @@
     "latestWebTotal": 183,
     "latestWebFailure": "cl02_exchange.test.mjs:9 reads optional orders before first market command; use marketState projection; keep no-mutation and atomicity assertions",
     "latestAndroidStatus": "success",
-    "latestAndroidJob": 148651015783,
+    "latestAndroidJob": 148657800191,
     "latestInstrumentedStatus": "in_progress",
-    "latestInstrumentedJob": 148653284231,
+    "latestInstrumentedJob": 148660078799,
     "latestQualifiedAppSha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
     "latestWebBrowserScripts": 13,
     "bothPlatformTestCandidates": 76,
@@ -4600,7 +4600,7 @@
     "reviewedContractRequirements": 76,
     "priorQualifiedRun": 48396207326,
     "gatePolicy": "No promotion from collective success or document review; require exact SHA and all applicable individual gates.",
-    "latestWebJob": 148651015642,
+    "latestWebJob": 148657799275,
     "priorParityRun": 48398393442,
     "priorParityGeneralJobs": "5/5 success",
     "priorParityAndroidJob": 148641041406,
@@ -4608,8 +4608,15 @@
     "priorCancelledRun": 48399252982,
     "priorCancelledAndroidStatus": "cancelled",
     "crossCuttingQualification": {
-      "G2": "100 synthetic Web operations and backup/recovery passed. Android 100 persistent commands test compiled into instrumentation APK; runtime result pending. Actual 72h not proved.",
-      "G3": "Web 200% root text scaling proxy passed at 360/768/1200 and all 4 tabs; Android build passed, new accessibility-tree navigation test at system font scale 2.0 added, not executed. TalkBack, full business translation, actual device and full forms remain open."
+      "G2": "100 synthetic Web operations and backup/recovery passed on exact SHA 667a533; Android Room 100 persisted command recipe compiled, instrumentation pending; actual 72h not proved.",
+      "G3": "Web 200% root text scaling proxy passed on exact SHA 667a533; Android APK/test build passed; native 200% accessibility-tree execution pending; TalkBack, full business translation and physical target remain open."
+    },
+    "latestInstrumentedLogStatus": "404 BlobNotFound during active job; no runtime conclusion",
+    "namedRecipeGate": {
+      "sha": "c8a419703c67c66a18e65551f804b6762bede6c6",
+      "run": 48404126963,
+      "status": "in_progress",
+      "policy": "Require all four named successes in addition to count and existing failure checks; no qualification inferred."
     }
   }
 }
