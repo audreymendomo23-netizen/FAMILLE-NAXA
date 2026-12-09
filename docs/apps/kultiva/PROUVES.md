@@ -102,3 +102,5 @@ Aucun test instrumenté appareil ni effet externe; le test paramétré couvre le
 | 48295679178 | CI af8256be | en attente |
 | présent commit | test/deep_e2e.py | écrit, à qualifier |
 Les tests V8 relisent les modules depuis GitHub et exécutent les assertions synchrones avec harnais direct, distinct du runner Node officiel. Aucune validation scientifique, exécution sur appareil ou preuve de transport distant.
+
+Follow-up : 48295187514 Android SUCCESS / Web FAILURE, job 148272801262, Browser offline qualification : strict mode violation titre livraison ambigu après ajout du partiel. Correction sélecteur exact dans commerce_e2e.py, sans affaiblissement. CI suivante non prouvée à ce checkpoint.

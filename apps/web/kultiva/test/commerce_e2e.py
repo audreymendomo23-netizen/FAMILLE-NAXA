@@ -12,7 +12,7 @@ exec(compile(Path(__file__).with_name("browser_e2e.py").read_text().replace("   
     reserve.get_by_label("Quantité (g)").fill("10000")
     reserve.get_by_role("button",name="Enregistrer").click()
     expect(page.get_by_text("reserved · 10000 g · 5000 FCFA")).to_be_visible()
-    delivery=page.locator("form").filter(has=page.get_by_role("heading",name="Déclarer une livraison"))
+    delivery=page.locator("form").filter(has=page.get_by_role("heading",name="Déclarer une livraison",exact=True))
     delivery.get_by_label("Référence fictive de livraison").fill("E2E-LIV-1")
     delivery.get_by_role("button",name="Enregistrer").click()
     expect(page.get_by_text("delivered · 10000 g · 5000 FCFA")).to_be_visible()
