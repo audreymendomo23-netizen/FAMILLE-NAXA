@@ -1,0 +1,54 @@
+package cm.naxa.kiosko
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
+import java.util.UUID
+
+// Host must supply scope from verified workspace context. No automatic demo fallback.
+@Composable fun ConnectedTreasuryScreen(scope:TreasuryScope,gateway:NativeTreasuryGateway,canWrite:Boolean){
+ key(scope){ TreasuryContent(scope,gateway,canWrite) }
+}
+@Composable private fun TreasuryContent(scope:TreasuryScope,gateway:NativeTreasuryGateway,canWrite:Boolean){
+ var snapshot by remember{mutableStateOf<NativeTreasurySnapshot?>(null)}
+ var pending by remember{mutableStateOf<TreasuryCommand?>(null)}
+ var network by remember{mutableStateOf("OM")}
+ var amount by remember{mutableStateOf("")}
+ var busy by remember{mutableStateOf(false)}
+ var status by remember{mutableStateOf("")}
+ val coroutine=rememberCoroutineScope()
+ suspend fun load(){snapshot=gateway.read(scope)}
+ LaunchedEffect(Unit){busy=true;try{load()}catch(e:Exception){status="Accès indisponible"}finally{busy=false}}
+ fun submit(kind:String?){
+  if(busy||!canWrite)return
+  val s=snapshot?:return
+  val c=pending?:run{
+   val k=kind?:return;val n=if(k=="open")0L else amount.toLongOrNull()?:return
+   TreasuryCommand(UUID.randomUUID().toString(),k,if(k=="open"||k=="close")null else network,n,s.version).also{if(!TreasuryContract.valid(scope,it))return}
+  }
+  pending=c;busy=true
+  coroutine.launch{
+   try{val r=gateway.post(scope,c);snapshot=NativeTreasurySnapshot(r.cash,r.om,r.mtn,r.resultVersion,r.open);pending=null;amount="";status="Opération déclarative enregistrée"}
+   catch(e:Exception){status="Réponse non confirmée : reprendre la même demande"}
+   finally{busy=false}
+  }
+ }
+ Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
+  Text("KIOSKO — Trésorerie",style=MaterialTheme.typography.headlineSmall)
+  snapshot?.let{s->Text("Espèces : ${s.cash} FCFA");Text("Orange Money : ${s.om} FCFA");Text("MTN MoMo : ${s.mtn} FCFA");Text(if(s.open)"Caisse ouverte" else "Caisse fermée")}
+  Button(enabled=!busy&&pending==null,onClick={busy=true;coroutine.launch{try{load();status=""}catch(e:Exception){snapshot=null;status="Accès indisponible"}finally{busy=false}}}){Text("Actualiser")}
+  if(canWrite&&snapshot!=null){
+   Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){listOf("OM","MTN").forEach{n->FilterChip(selected=network==n,enabled=!busy&&pending==null,onClick={network=n},label={Text(n)})}}
+   OutlinedTextField(value=amount,onValueChange={amount=it},enabled=!busy&&pending==null,label={Text("Montant FCFA")},modifier=Modifier.fillMaxWidth())
+   val ops=if(snapshot?.open==true)listOf("deposit" to "Dépôt","withdrawal" to "Retrait","supply" to "Approvisionnement","close" to "Clôturer (montant compté)")else listOf("open" to "Ouvrir")
+   ops.forEach{(k,l)->Button(enabled=!busy&&pending==null,onClick={submit(k)},modifier=Modifier.fillMaxWidth()){Text(l)}}
+   if(pending!=null)Button(enabled=!busy,onClick={submit(null)}){Text("Reprendre la même demande")}
+  }
+  Text(status);Text("Aucun paiement opérateur confirmé.")
+ }
+}

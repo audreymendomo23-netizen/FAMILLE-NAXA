@@ -1,0 +1,57 @@
+package cm.naxa.kiosko
+
+import java.net.URL
+import javax.net.ssl.HttpsURLConnection
+import org.json.JSONObject
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
+// Trusted central session provider must be supplied by the host; no token is persisted.
+class NativeTreasuryGateway(origin:String,private val publishableKey:String,private val token:suspend ()->String){
+ private val endpoint:URL
+ init{
+  val u=URL(origin)
+  require(u.protocol=="https"&&u.userInfo==null&&u.host.isNotBlank()&&u.query==null&&u.ref==null&&(u.path==""||u.path=="/"))
+  require(Regex("^sb_publishable_[A-Za-z0-9_-]+$").matches(publishableKey))
+  endpoint=URL(u,"/rest/v1/rpc/kiosko_gateway")
+ }
+ private suspend fun call(op:String,args:JSONObject,actor:String?):JSONObject{
+  require(op in setOf("workspace_context","read_treasury","post_manual"))
+  val access=token();require(access.length>=20&&access.none{it.isWhitespace()})
+  val body=JSONObject().put("p_operation",op).put("p_args",args).put("p_actor",actor?:JSONObject.NULL).toString().toByteArray(Charsets.UTF_8)
+  return withContext(Dispatchers.IO){
+   val c=endpoint.openConnection() as HttpsURLConnection
+   try{
+    c.requestMethod="POST";c.instanceFollowRedirects=false;c.useCaches=false;c.connectTimeout=15000;c.readTimeout=15000;c.doOutput=true
+    c.setRequestProperty("apikey",publishableKey);c.setRequestProperty("Authorization","Bearer "+access);c.setRequestProperty("Content-Type","application/json")
+    c.outputStream.use{it.write(body)}
+    check(c.responseCode in 200..299){"GATEWAY_DENIED"}
+    val raw=c.inputStream.bufferedReader().use{it.readText()};check(raw.length<=1000000){"INVALID_RECEIPT"};JSONObject(raw)
+   }finally{c.disconnect()}
+  }
+ }
+ suspend fun context():JSONObject=call("workspace_context",JSONObject(),null).also{check(it.getString("app_code")=="kiosko")}
+ private fun args(s:TreasuryScope)=JSONObject().put("p_org",s.orgId).put("p_app",s.appId).put("p_site",s.siteId)
+ private fun exact(j:JSONObject,k:String):Long{
+  val n=j.get(k);check(n is Int||n is Long){"INVALID_NUMBER"};return (n as Number).toLong().also{check(it in 0L..9007199254740991L)}
+ }
+ private fun nullableExact(j:JSONObject,k:String):Long?{
+  check(j.has(k));if(j.isNull(k))return null
+  val n=j.get(k);check(n is Int||n is Long);return (n as Number).toLong().also{check(it in -9007199254740991L..9007199254740991L)}
+ }
+ suspend fun read(s:TreasuryScope):NativeTreasurySnapshot{
+  check(TreasuryContract.valid(s,TreasuryCommand(s.userId,"open",null,0,0)))
+  val j=call("read_treasury",args(s),s.userId)
+  check(j.getString("org_id")==s.orgId&&j.getString("app_id")==s.appId&&j.getString("site_id")==s.siteId)
+  check(j.get("shift_open") is Boolean)
+  return NativeTreasurySnapshot(exact(j,"cash"),exact(j,"om"),exact(j,"mtn"),exact(j,"version"),j.getBoolean("shift_open"))
+ }
+ suspend fun post(s:TreasuryScope,c:TreasuryCommand):TreasuryReceipt{
+  check(TreasuryContract.valid(s,c))
+  val j=call("post_manual",args(s).put("p_event",c.eventId).put("p_kind",c.kind).put("p_network",c.network?:JSONObject.NULL).put("p_amount",c.amount).put("p_version",c.version),s.userId)
+  check(j.has("network")&&j.get("shift_open") is Boolean)
+  val r=TreasuryReceipt(j.getString("org_id"),j.getString("app_id"),j.getString("site_id"),j.getString("actor"),j.getString("event_id"),j.getString("kind"),if(j.isNull("network"))null else j.getString("network"),exact(j,"amount"),exact(j,"expected_version"),exact(j,"result_version"),j.getString("status"),exact(j,"cash_after"),exact(j,"om_after"),exact(j,"mtn_after"),j.getBoolean("shift_open"),nullableExact(j,"counted"),nullableExact(j,"variance"))
+  check(TreasuryContract.accepts(s,c,r)){"RECEIPT_MISMATCH"};return r
+ }
+}
+data class NativeTreasurySnapshot(val cash:Long,val om:Long,val mtn:Long,val version:Long,val open:Boolean)
