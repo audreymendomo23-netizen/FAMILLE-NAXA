@@ -128,3 +128,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #ff9d96;outline-offset:3p
 .main-area img,.module-main-card img,.module-main-card video,.module-main-card canvas{max-width:100%;height:auto}.module-main-card table{display:block;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}.module-main-card input,.module-main-card textarea,.module-main-card select{max-width:100%;min-width:0}
 @media(max-width:780px){.top-actions .icon-button,.mobile-menu-trigger,.mobile-theme-toggle{min-width:44px;min-height:44px}.hero-card,.module-card-head,.section-title{flex-wrap:wrap}.hero-card>*{min-width:0;max-width:100%}.overview-side{grid-template-columns:minmax(0,1fr)}.alert-card{grid-column:auto}.modal{max-height:calc(100dvh - 24px);overflow-y:auto}.record-row>*{max-width:100%;min-width:0}.btn{min-height:44px;white-space:normal;overflow-wrap:anywhere}}
 @media(max-height:500px) and (max-width:1000px){.topbar{position:relative}.auth-panel{padding-block:16px 44px}.modal-backdrop{align-items:start}.sidebar.mobile-open{overflow-y:auto}}
+
+/* Keep navigation and actions in separate layout tracks on compact phones.
+   Never clip the touch target in a zero-width flex crumb. */
+@media(max-width:780px){.topbar .mobile-menu-trigger{flex:0 0 44px;width:44px;height:44px}.topbar .crumb{min-width:44px}.topbar .top-actions{max-width:100%}}
+@media(max-width:480px){.topbar{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:8px}.topbar .crumb{width:100%;min-width:0;overflow:visible;white-space:normal;overflow-wrap:anywhere}.topbar .top-actions{width:100%;min-width:0;justify-content:flex-start;flex-wrap:wrap}.topbar .language-picker select{min-height:44px}}
