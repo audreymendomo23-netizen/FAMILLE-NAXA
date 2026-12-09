@@ -333,3 +333,10 @@ Registre strict conservé : S=8, P=37, L=15, N=3, 55 actifs, 40 ouverts. Sept lo
 - Web 48331878399 / job 148402300227 : SUCCESS, 80 tests réussis, 0 échec. Les journaux attestent spécifiquement le nouveau test C (réautorisation échouée, horloge invalide) et G (empreintes des cinq blobs).
 - SQL 48331692289 / job 148401635285 : FAILURE lors de l'installation 0021 (ancres regex et guillemets perdus à la substitution). Correctif b529bb3f appliqué sans relâcher la validation ; nouvelle campagne SQL 48332239497 déclenchée, en file au dernier contrôle. La précédente 48331932378 peut encore échouer sur l'ancienne version.
 - A/B/D/E/F restent en requalification serveur ; aucune promotion du registre strict. Les résultats Web ne prouvent ni parité native ni production.
+
+### CHECK de fin des campagnes A–G (09/12/2026)
+- Web 48331878399 SUCCESS (80/80), B01–B08 48331878302 SUCCESS (8/8, dont Android natif), Chromium 48331878337 SUCCESS.
+- 18 modules 48331878295 : 18/18 jobs M01–M18 SUCCESS ; seul Functional closure register (job 148402299349) FAILURE volontaire, 40 critères actifs ouverts (37 P, 3 N), 15 L, 8 SMS S. Pas de clôture.
+- PostgreSQL 48332239497 / job 148403587061 FAILURE : les migrations et tests SQL préalables passent, puis le fichier kiosko_gateway_e2e.mjs ligne 172 ne peut pas être chargé (SyntaxError: Identifier 'revoked' has already been declared). La correction regex b529bb3f a franchi l'installation ; nouveau blocage du harnais JS avant exécution HTTP/PG des lots A/B/D/E/F. Renommer la variable locale du reçu de révocation support sans modifier les assertions, vérifier la syntaxe et relancer. Aucun résultat E2E de ces nouveaux incréments attesté.
+- Famille NAXA 48332239367 FAILURE : job build Android/Web 148403666731, erreurs TypeScript CAMPUS237 / packages/core-web (JSX et typage) visibles dans les logs ; 3 autres jobs SUCCESS. Hors périmètre exclusif KIOSKO, non modifié.
+- C et G : nouveaux tests Web positifs (pas fermeture des lots). A/B/D/E/F : attente qualification serveur. Aucun changement fonctionnel durant ce CHECK, ni migration hébergée ou publication.
