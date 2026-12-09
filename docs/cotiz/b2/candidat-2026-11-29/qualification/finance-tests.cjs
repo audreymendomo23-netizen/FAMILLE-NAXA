@@ -781,6 +781,9 @@
  assert.notEqual((await gateway('b2_receipt_register',day,v.access_token)).status,200);
  assert.notEqual((await gateway('b2_receipt_register',{...g,from_date:'2027-01-02',through_date:'2027-01-01'},b2member)).status,200);
  assert.notEqual((await gateway('b2_receipt_register',{...g,from_date:'2024-01-01',through_date:'2027-01-01'},b2member)).status,200);
+ assert.notEqual((await gateway('b2_receipt_register',{...g,from_date:'2027-02-30',through_date:'2027-03-01'},b2member)).status,200);
+ const boundary=await ok('b2_receipt_register',{...g,from_date:'2000-01-01',through_date:'2001-01-01'},b2member);assert.equal(boundary.rows.length,0);
+ assert.notEqual((await gateway('b2_receipt_register',{...g,from_date:'2000-01-01',through_date:'2001-01-02'},b2member)).status,200);
  const empty=await ok('b2_receipt_register',{...g,from_date:'2000-01-01',through_date:'2000-01-01'},b2member);assert.equal(empty.rows.length,0);
  const receipt=await ok('b2_receipt',{...g,id:d.id},b2member);assert.equal(receipt.purpose,'tontine_contribution');assert.equal(receipt.custody,false);assert.equal(receipt.payment_timing,'anticipated');
  });
