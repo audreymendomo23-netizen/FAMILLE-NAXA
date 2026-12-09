@@ -1,0 +1,1257 @@
+{
+  "date": "2026-12-09",
+  "sourceSha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+  "runId": 48396207326,
+  "runUrl": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48396207326",
+  "jobs": [
+    {
+      "id": 148633174203,
+      "name": "expert-rls-candidate",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 148633174779,
+      "name": "research-corpus",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 148633174873,
+      "name": "web",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 148633174945,
+      "name": "research-vision-smoke",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 148633175170,
+      "name": "android",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 148636504259,
+      "name": "android-instrumented / room-offline",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "webUnit": {
+    "passed": 180,
+    "total": 180
+  },
+  "browserScripts": 13,
+  "counts": {
+    "requirements": 76,
+    "webTestCandidates": 60,
+    "androidTestCandidates": 70,
+    "bothPlatforms": 55,
+    "missingAtLeastOne": 21,
+    "fullyQualified": 0
+  },
+  "policy": "Existence and suite success at source SHA establish collective test evidence only. Candidate association does not establish complete individual G1–G6 coverage, assertion scope, real-device access or external service readiness. No green individual status inferred.",
+  "requirements": [
+    {
+      "id": "FARM-01",
+      "web": [
+        "apps/web/kultiva/test/cl02_production.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/production.mjs",
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProduction.kt",
+        "apps/web/kultiva/test/cl02_production.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "FARM-02",
+      "web": [
+        "apps/web/kultiva/test/cl02_production.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/production.mjs",
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProduction.kt",
+        "apps/web/kultiva/test/cl02_production.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "FARM-03",
+      "web": [
+        "apps/web/kultiva/test/cl02_production.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/production.mjs",
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProduction.kt",
+        "apps/web/kultiva/test/cl02_production.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "FARM-04",
+      "web": [
+        "apps/web/kultiva/test/farm.test.mjs",
+        "apps/web/kultiva/test/advanced.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/AgricultureTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/test/farm.test.mjs",
+        "apps/web/kultiva/test/advanced.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/AgricultureTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "FARM-05",
+      "web": [
+        "apps/web/kultiva/test/cl02_lots.test.mjs",
+        "apps/web/kultiva/test/cl02_partial_procurement.test.mjs",
+        "apps/web/kultiva/test/cl02_tracked_procurement.test.mjs",
+        "apps/web/kultiva/test/cl02_stock_value.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeResidualsTest.kt",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativePartialProcurementTest.kt",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeTrackedProcurementTest.kt",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeStockValueTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/operations.mjs",
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProcurement.kt",
+        "apps/web/kultiva/input-lots.mjs",
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeInputLots.kt",
+        "apps/web/kultiva/test/cl02_lots.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeResidualsTest.kt",
+        "apps/web/kultiva/test/cl02_partial_procurement.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativePartialProcurementTest.kt",
+        "apps/web/kultiva/test/cl02_tracked_procurement.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeTrackedProcurementTest.kt",
+        "apps/web/kultiva/stock-value.mjs",
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeStockValue.kt",
+        "apps/web/kultiva/test/cl02_stock_value.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeStockValueTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "FARM-06",
+      "web": [
+        "apps/web/kultiva/test/market.test.mjs",
+        "apps/web/kultiva/test/launch.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/CommerceTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/test/market.test.mjs",
+        "apps/web/kultiva/test/launch.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/CommerceTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "FARM-07",
+      "web": [
+        "apps/web/kultiva/test/launch.test.mjs",
+        "apps/web/kultiva/test/advanced.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeIrrigationTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/test/launch.test.mjs",
+        "apps/web/kultiva/test/advanced.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeIrrigationTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "FARM-08",
+      "web": [
+        "apps/web/kultiva/test/cl02_production.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/production.mjs",
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProduction.kt",
+        "apps/web/kultiva/test/cl02_production.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "FARM-09",
+      "web": [
+        "apps/web/kultiva/test/supply.test.mjs",
+        "apps/web/kultiva/test/launch.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeOrganizationTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/test/supply.test.mjs",
+        "apps/web/kultiva/test/launch.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeOrganizationTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "FARM-10",
+      "web": [
+        "apps/web/kultiva/test/cl02_cycle_costs.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeCycleCostsTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/cycle-costs.mjs",
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeCycleCosts.kt",
+        "apps/web/kultiva/test/cl02_cycle_costs.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeCycleCostsTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "BIO-03",
+      "web": [
+        "apps/web/kultiva/test/launch.test.mjs",
+        "apps/web/kultiva/test/studio.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeDoctorContextTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/test/launch.test.mjs",
+        "apps/web/kultiva/test/studio.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeDoctorContextTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "BIO-08",
+      "web": [],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeWorkforceCareTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeCareFlow.kt",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeWorkforceCareTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "BIO-09",
+      "web": [
+        "apps/web/kultiva/test/launch.test.mjs",
+        "apps/web/kultiva/test/studio.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeCareTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/test/launch.test.mjs",
+        "apps/web/kultiva/test/studio.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeCareTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "BIO-11",
+      "web": [
+        "apps/web/kultiva/test/studio.test.mjs",
+        "apps/web/kultiva/test/advanced.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeCareTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/test/studio.test.mjs",
+        "apps/web/kultiva/test/advanced.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeCareTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "BIO-14",
+      "web": [],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeWorkforceCareTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeCareFlow.kt",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeWorkforceCareTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "BIO-15",
+      "web": [],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeWorkforceCareTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeCareFlow.kt",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeWorkforceCareTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "ANI-01",
+      "web": [],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeFieldTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeField.kt",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeFieldTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "ANI-02",
+      "web": [],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeFieldTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/herd-safety.mjs",
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeHerdSafety.kt",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeFieldTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "ANI-03",
+      "web": [
+        "apps/web/kultiva/test/sectors.test.mjs",
+        "apps/web/kultiva/test/cl02_health.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeHerdCoopTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/test/sectors.test.mjs",
+        "apps/web/kultiva/test/cl02_health.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeHerdCoopTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "ANI-04",
+      "web": [
+        "apps/web/kultiva/test/cl02_health.test.mjs",
+        "apps/web/kultiva/test/launch.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeHerdCoopTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/test/cl02_health.test.mjs",
+        "apps/web/kultiva/test/launch.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeHerdCoopTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "AQUA-01",
+      "web": [],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeFieldTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeField.kt",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeFieldTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "AQUA-02",
+      "web": [
+        "apps/web/kultiva/test/cl02_production.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/production.mjs",
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProduction.kt",
+        "apps/web/kultiva/test/cl02_production.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "MKT-01",
+      "web": [
+        "apps/web/kultiva/test/market.test.mjs",
+        "apps/web/kultiva/test/deep.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/CommerceTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/test/market.test.mjs",
+        "apps/web/kultiva/test/deep.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/CommerceTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "MKT-02",
+      "web": [
+        "apps/web/kultiva/test/launch.test.mjs",
+        "apps/web/kultiva/test/deep.test.mjs"
+      ],
+      "android": [],
+      "candidateFiles": [
+        "apps/web/kultiva/test/launch.test.mjs",
+        "apps/web/kultiva/test/deep.test.mjs"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "MKT-03",
+      "web": [
+        "apps/web/kultiva/test/cl02_exchange.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeExchangeTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/exchange.mjs",
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeExchange.kt",
+        "apps/web/kultiva/test/cl02_exchange.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeExchangeTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "MKT-04",
+      "web": [
+        "apps/web/kultiva/test/cl02_exchange.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeExchangeTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/exchange.mjs",
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeExchange.kt",
+        "apps/web/kultiva/test/cl02_exchange.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeExchangeTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "MKT-05",
+      "web": [
+        "apps/web/kultiva/test/deep.test.mjs",
+        "apps/web/kultiva/test/pass10-market.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/CommercePartialTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/test/deep.test.mjs",
+        "apps/web/kultiva/test/pass10-market.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/CommercePartialTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "MKT-06",
+      "web": [
+        "apps/web/kultiva/test/cl02_last_residuals.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLastResidualsTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/test/cl02_last_residuals.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLastResidualsTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "MKT-07",
+      "web": [
+        "apps/web/kultiva/test/cl02_exchange.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeExchangeTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/exchange.mjs",
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeExchange.kt",
+        "apps/web/kultiva/test/cl02_exchange.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeExchangeTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "MKT-08",
+      "web": [
+        "apps/web/kultiva/test/deep.test.mjs",
+        "apps/web/kultiva/test/cl02_partial_procurement.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativePartialProcurementTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/test/deep.test.mjs",
+        "apps/web/kultiva/test/cl02_partial_procurement.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativePartialProcurementTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "LOG-01",
+      "web": [
+        "apps/web/kultiva/test/market.test.mjs",
+        "apps/web/kultiva/test/deep.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLogisticsTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/test/market.test.mjs",
+        "apps/web/kultiva/test/deep.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLogisticsTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "LOG-02",
+      "web": [
+        "apps/web/kultiva/test/pass9-logistics.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLogisticsTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/test/pass9-logistics.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLogisticsTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "LOG-03",
+      "web": [
+        "apps/web/kultiva/test/cl02_production.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/production.mjs",
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProduction.kt",
+        "apps/web/kultiva/test/cl02_production.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "FACT-01",
+      "web": [
+        "apps/web/kultiva/test/supply.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeFactoryTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/test/supply.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeFactoryTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "FACT-02",
+      "web": [
+        "apps/web/kultiva/test/supply.test.mjs",
+        "apps/web/kultiva/test/pass9-logistics.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeFactoryTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/test/supply.test.mjs",
+        "apps/web/kultiva/test/pass9-logistics.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeFactoryTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "TRACE-01",
+      "web": [
+        "apps/web/kultiva/test/cl02_exchange.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeExchangeTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/exchange.mjs",
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeExchange.kt",
+        "apps/web/kultiva/test/cl02_exchange.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeExchangeTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "TRACE-03",
+      "web": [],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeDeliveryRecallTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeRecall.kt",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeDeliveryRecallTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "ENV-01",
+      "web": [
+        "apps/web/kultiva/test/cl02_production.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/production.mjs",
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProduction.kt",
+        "apps/web/kultiva/test/cl02_production.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "FIN-01",
+      "web": [
+        "apps/web/kultiva/test/cl02_distribution_value.test.mjs",
+        "apps/web/kultiva/test/cl02_partial_procurement.test.mjs",
+        "apps/web/kultiva/test/cl02_tracked_procurement.test.mjs",
+        "apps/web/kultiva/test/cl02_stock_value.test.mjs",
+        "apps/web/kultiva/test/cl02_cycle_costs.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeDistributionValueTest.kt",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativePartialProcurementTest.kt",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeTrackedProcurementTest.kt",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeStockValueTest.kt",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeCycleCostsTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/ledger.mjs",
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeLedger.kt",
+        "apps/web/kultiva/test/cl02_distribution_value.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeDistributionValueTest.kt",
+        "apps/web/kultiva/test/cl02_partial_procurement.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativePartialProcurementTest.kt",
+        "apps/web/kultiva/test/cl02_tracked_procurement.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeTrackedProcurementTest.kt",
+        "apps/web/kultiva/stock-value.mjs",
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeStockValue.kt",
+        "apps/web/kultiva/test/cl02_stock_value.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeStockValueTest.kt",
+        "apps/web/kultiva/cycle-costs.mjs",
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeCycleCosts.kt",
+        "apps/web/kultiva/test/cl02_cycle_costs.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeCycleCostsTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "FIN-02",
+      "web": [
+        "apps/web/kultiva/test/cl02_distribution_value.test.mjs",
+        "apps/web/kultiva/test/cl02_partial_procurement.test.mjs",
+        "apps/web/kultiva/test/cl02_tracked_procurement.test.mjs",
+        "apps/web/kultiva/test/cl02_stock_value.test.mjs",
+        "apps/web/kultiva/test/cl02_cycle_costs.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeDistributionValueTest.kt",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativePartialProcurementTest.kt",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeTrackedProcurementTest.kt",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeStockValueTest.kt",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeCycleCostsTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/ledger.mjs",
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeLedger.kt",
+        "apps/web/kultiva/test/cl02_distribution_value.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeDistributionValueTest.kt",
+        "apps/web/kultiva/test/cl02_partial_procurement.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativePartialProcurementTest.kt",
+        "apps/web/kultiva/test/cl02_tracked_procurement.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeTrackedProcurementTest.kt",
+        "apps/web/kultiva/stock-value.mjs",
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeStockValue.kt",
+        "apps/web/kultiva/test/cl02_stock_value.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeStockValueTest.kt",
+        "apps/web/kultiva/cycle-costs.mjs",
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeCycleCosts.kt",
+        "apps/web/kultiva/test/cl02_cycle_costs.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeCycleCostsTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "FIN-05",
+      "web": [],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeHerdCoopTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeCoopVote.kt",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeHerdCoopTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "FIN-06",
+      "web": [
+        "apps/web/kultiva/test/sectors.test.mjs",
+        "apps/web/kultiva/test/deep.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeOrganizationTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/test/sectors.test.mjs",
+        "apps/web/kultiva/test/deep.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeOrganizationTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "FIN-07",
+      "web": [
+        "apps/web/kultiva/test/cl02_procurement.test.mjs",
+        "apps/web/kultiva/test/cl02_allocation.test.mjs",
+        "apps/web/kultiva/test/cl02_distribution_value.test.mjs",
+        "apps/web/kultiva/test/cl02_partial_procurement.test.mjs",
+        "apps/web/kultiva/test/cl02_tracked_procurement.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeDistributionValueTest.kt",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativePartialProcurementTest.kt",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeTrackedProcurementTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/procurement.mjs",
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProcurement.kt",
+        "apps/web/kultiva/test/cl02_procurement.test.mjs",
+        "apps/web/kultiva/test/cl02_allocation.test.mjs",
+        "apps/web/kultiva/test/cl02_distribution_value.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeDistributionValueTest.kt",
+        "apps/web/kultiva/test/cl02_partial_procurement.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativePartialProcurementTest.kt",
+        "apps/web/kultiva/test/cl02_tracked_procurement.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeTrackedProcurementTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "FIN-09",
+      "web": [
+        "apps/web/kultiva/test/cl02_cycle_costs.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeCycleCostsTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/cycle-costs.mjs",
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeCycleCosts.kt",
+        "apps/web/kultiva/test/cl02_cycle_costs.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeCycleCostsTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "JOB-02",
+      "web": [
+        "apps/web/kultiva/test/cl02_workforce.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeWorkforceCareTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/workforce.mjs",
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeWorkforce.kt",
+        "apps/web/kultiva/test/cl02_workforce.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeWorkforceCareTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "JOB-03",
+      "web": [],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeResidualsTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeEmployment.kt",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeResidualsTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "ACA-02",
+      "web": [
+        "apps/web/kultiva/test/cl02_learning_flow.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLearningAssessmentTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeLearningFlow.kt",
+        "apps/web/kultiva/learning-flow.mjs",
+        "apps/web/kultiva/test/cl02_learning_flow.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLearningAssessmentTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "ACA-03",
+      "web": [
+        "apps/web/kultiva/test/pass5.test.mjs",
+        "apps/web/kultiva/test/cl02_learning_flow.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLearningAssessmentTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/test/pass5.test.mjs",
+        "apps/web/kultiva/test/cl02_learning_flow.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLearningAssessmentTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "ACA-04",
+      "web": [
+        "apps/web/kultiva/test/studio.test.mjs",
+        "apps/web/kultiva/test/field.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeKnowledgeTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/test/studio.test.mjs",
+        "apps/web/kultiva/test/field.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeKnowledgeTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "ACA-05",
+      "web": [
+        "apps/web/kultiva/test/advanced.test.mjs",
+        "apps/web/kultiva/test/pass5.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeAgriculturalSearchTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/test/advanced.test.mjs",
+        "apps/web/kultiva/test/pass5.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeAgriculturalSearchTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "ACA-06",
+      "web": [
+        "apps/web/kultiva/test/cl02_learning_flow.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLearningAssessmentTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeLearningFlow.kt",
+        "apps/web/kultiva/learning-flow.mjs",
+        "apps/web/kultiva/test/cl02_learning_flow.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLearningAssessmentTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "ACA-11",
+      "web": [
+        "apps/web/kultiva/test/pass4-completion.test.mjs",
+        "apps/web/kultiva/test/field.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeKnowledgeTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/test/pass4-completion.test.mjs",
+        "apps/web/kultiva/test/field.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeKnowledgeTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "ACA-12",
+      "web": [
+        "apps/web/kultiva/test/cl02_learning_flow.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLearningAssessmentTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/learning-flow.mjs",
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeLearningFlow.kt",
+        "apps/web/kultiva/test/cl02_learning_flow.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLearningAssessmentTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "EQP-01",
+      "web": [
+        "apps/web/kultiva/test/supply.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeOrganizationTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/test/supply.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeOrganizationTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "EQP-02",
+      "web": [
+        "apps/web/kultiva/test/cl02_exchange.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeExchangeTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/exchange.mjs",
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeExchange.kt",
+        "apps/web/kultiva/test/cl02_exchange.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeExchangeTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "COM-01",
+      "web": [
+        "apps/web/kultiva/test/cl02_exchange.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeExchangeTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/exchange.mjs",
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeExchange.kt",
+        "apps/web/kultiva/test/cl02_exchange.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeExchangeTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "AI-04",
+      "web": [],
+      "android": [],
+      "candidateFiles": [
+        "apps/web/kultiva/overview-ui.mjs",
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/MarketScreen.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "COACH-01",
+      "web": [
+        "apps/web/kultiva/test/studio.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeStudioTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/test/studio.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeStudioTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "COACH-02",
+      "web": [
+        "apps/web/kultiva/test/studio.test.mjs",
+        "apps/web/kultiva/test/deep.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeStudioTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/test/studio.test.mjs",
+        "apps/web/kultiva/test/deep.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeStudioTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "COACH-03",
+      "web": [
+        "apps/web/kultiva/test/cl02_production.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/production.mjs",
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProduction.kt",
+        "apps/web/kultiva/test/cl02_production.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "COACH-04",
+      "web": [
+        "apps/web/kultiva/test/cl02_production.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/production.mjs",
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProduction.kt",
+        "apps/web/kultiva/test/cl02_production.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "COACH-05",
+      "web": [
+        "apps/web/kultiva/test/studio.test.mjs",
+        "apps/web/kultiva/test/field.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeStudioTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/test/studio.test.mjs",
+        "apps/web/kultiva/test/field.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeStudioTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "COACH-06",
+      "web": [
+        "apps/web/kultiva/test/studio.test.mjs",
+        "apps/web/kultiva/test/field.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeStudioTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/test/studio.test.mjs",
+        "apps/web/kultiva/test/field.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeStudioTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "COACH-07",
+      "web": [
+        "apps/web/kultiva/test/studio.test.mjs",
+        "apps/web/kultiva/test/cl02_cycle_costs.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeCycleCostsTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/test/studio.test.mjs",
+        "apps/web/kultiva/test/cl02_cycle_costs.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeCycleCostsTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "COACH-08",
+      "web": [
+        "apps/web/kultiva/test/studio.test.mjs",
+        "apps/web/kultiva/test/cl02_cycle_costs.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeStudioTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/test/studio.test.mjs",
+        "apps/web/kultiva/test/cl02_cycle_costs.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeStudioTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "COACH-09",
+      "web": [
+        "apps/web/kultiva/test/cl02_cycle_costs.test.mjs"
+      ],
+      "android": [],
+      "candidateFiles": [
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeLearningFlow.kt",
+        "apps/web/kultiva/learning-flow.mjs",
+        "apps/web/kultiva/learning-flow-ui.mjs",
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeLearningFlowPanel.kt",
+        "apps/web/kultiva/test/cl02_cycle_costs.test.mjs"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "COACH-10",
+      "web": [
+        "apps/web/kultiva/test/cl02_cycle_costs.test.mjs"
+      ],
+      "android": [],
+      "candidateFiles": [
+        "apps/web/kultiva/learning-flow.mjs",
+        "apps/web/kultiva/learning-flow-ui.mjs",
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeLearningFlowPanel.kt",
+        "apps/web/kultiva/test/cl02_cycle_costs.test.mjs"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "COACH-11",
+      "web": [
+        "apps/web/kultiva/test/cl02_cycle_costs.test.mjs"
+      ],
+      "android": [],
+      "candidateFiles": [
+        "apps/web/kultiva/learning-flow.mjs",
+        "apps/web/kultiva/learning-flow-ui.mjs",
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeLearningFlowPanel.kt",
+        "apps/web/kultiva/test/cl02_cycle_costs.test.mjs"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "COACH-12",
+      "web": [
+        "apps/web/kultiva/test/cl02_cycle_costs.test.mjs"
+      ],
+      "android": [],
+      "candidateFiles": [
+        "apps/web/kultiva/learning-flow.mjs",
+        "apps/web/kultiva/learning-flow-ui.mjs",
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeLearningFlowPanel.kt",
+        "apps/web/kultiva/test/cl02_cycle_costs.test.mjs"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "LAB-01",
+      "web": [],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLabProtocolTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeLabProtocol.kt",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLabProtocolTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "LAB-02",
+      "web": [],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLabProtocolTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeLabProtocol.kt",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLabProtocolTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "LAB-03",
+      "web": [],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLabProtocolTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeLabProtocol.kt",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLabProtocolTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "LAB-04",
+      "web": [],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLabProtocolTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeLabProtocol.kt",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLabProtocolTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "LAB-07",
+      "web": [],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLabProtocolTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeLabProtocol.kt",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLabProtocolTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "LAB-08",
+      "web": [
+        "apps/web/kultiva/test/cl02_last_residuals.test.mjs"
+      ],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLastResidualsTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/web/kultiva/test/cl02_last_residuals.test.mjs",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLastResidualsTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    },
+    {
+      "id": "LAB-09",
+      "web": [],
+      "android": [
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLabProtocolTest.kt"
+      ],
+      "candidateFiles": [
+        "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeLabProtocol.kt",
+        "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLabProtocolTest.kt"
+      ],
+      "individualVerdict": "OPEN"
+    }
+  ]
+}
