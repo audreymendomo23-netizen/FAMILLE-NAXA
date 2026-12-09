@@ -163,3 +163,6 @@ Verdict : incréments enregistrés, B24/B25/M18 restent PARTIELS jusqu'aux preuv
 
 ### B34 : six écritures Android raccordées
 Création article/fournisseur/client/personnel, déclaration charge et commission ; champs fermés, scope et acteur serveur, reçu exact, même requête en mémoire, navigation bloquée pendant incertitude. Les autres écritures et persistance de ces nouvelles commandes natives après arrêt du processus restent ouvertes (ne pas utiliser pour production). B35 correction du nombre de types (18). Tests JVM ajoutés, nouvelle qualification non attestée.
+
+### B36/B38/B40 : centre opérationnel serveur
+0014 ajoute seuils versionnés, alertes caisse/float calculées sur données serveur (pas de push), ticket consenti et reçu idempotent dans famille_core.support_tickets, suivi de ses propres tickets, catalogue de formules actives et nombre de paiements centraux réellement rapprochés. Aucune soumission de paiement, accès caméra ou reward. Fonctions privées scope/session, grants limités, passerelle invoker étendue. Tests traversants à ajouter ; aucune migration ou SMS.
