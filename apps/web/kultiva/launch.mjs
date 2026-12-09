@@ -1917,7 +1917,7 @@ export function applyLaunch(s,c){
   if(d.key==='quote'){const demand=candidates(s,c.farmId,'demand').find(x=>x.id===v.f0);if(v.f1>demand.fields.f1||BigInt(v.f1)*BigInt(v.f2)%1000n!==0n||BigInt(v.f1)*BigInt(v.f2)/1000n>BigInt(Number.MAX_SAFE_INTEGER))return reject('INVALID_QUOTE')}
   if(d.key==='payment'||d.key==='transport'){const order=candidates(s,c.farmId,'order').find(x=>x.id===v.f0);if(order.state==='cancelled'||d.key==='payment'&&v.f1!==order.totalXaf||d.key==='transport'&&v.f3<order.quantityG)return reject('ORDER_MISMATCH')}
   if(d.key==='warehouse'){const lot=candidates(s,c.farmId,'harvest').find(x=>x.id===v.f0);if(v.f3>lot.quantity)return reject('QUANTITY_EXCEEDS_LOT')}
-  if(d.key==='journal'||d.key==='payment'){const ref=(d.key==='journal'?v.f3:v.f2).trim().toLowerCase();if(rows.some(x=>x.farmId===c.farmId&&x.domain===d.key&&x.fields[d.key==='journal'?'f3':'f2'].trim().toLowerCase()&&x.status!=='cancelled'))return reject('DUPLICATE_REFERENCE')}
+  if(d.key==='journal'||d.key==='payment'){const ref=(d.key==='journal'?v.f3:v.f2).trim().toLowerCase();if(rows.some(x=>x.farmId===c.farmId&&x.domain===d.key&&x.fields[d.key==='journal'?'f3':'f2'].trim().toLowerCase()===ref&&x.status!=='cancelled'))return reject('DUPLICATE_REFERENCE')}
   if(d.key==='harvestGrade'){const lot=candidates(s,c.farmId,'harvest').find(x=>x.id===v.f0);if(v.f2>lot.quantity||v.f3>v.f2)return reject('INVALID_GRADE')}
   if(d.key==='animalCare'&&v.f4<v.f3||d.key==='pondWater'&&v.f2>1400||d.key==='assessment'&&v.f1>100)return reject('INVALID_RANGE');
   if(d.key==='partialDelivery'){const order=candidates(s,c.farmId,'order').find(x=>x.id===v.f0);if(order.state==='cancelled'||v.f1>order.quantityG)return reject('ORDER_MISMATCH')}
