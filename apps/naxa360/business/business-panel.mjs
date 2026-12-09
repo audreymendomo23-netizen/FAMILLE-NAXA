@@ -77,6 +77,8 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
   for(const p of state.availablePolicies.filter(x=>x.kind==='opportunity-enrichment'))form('Consulter une opportunité — '+p.id,[['partyId','Fiche','select',opt(activeParties())],['opportunityId','Identifiant opportunité native']],'opportunity-detail-read',v=>({...v,policyId:p.id,version:p.version}));
   if(state.accessMode==='scoped')for(const p of state.availablePolicies.filter(x=>x.kind==='opportunity-enrichment'))form('Prévisions du portefeuille — '+p.id,[['throughExclusive','Horizon UTC (exclu)','datetime-local']],'pipeline-forecast',v=>({policyId:p.id,version:p.version,throughExclusive:at(v.throughExclusive)}));
   for(const p of state.availablePolicies.filter(x=>x.kind==='my-naxa-observation'&&x.catalogue.source==='portfolio'))form('Consulter le portefeuille My NAXA — '+p.id,[['partyId','Client','select',opt(activeParties())]],'my-naxa-portfolio-read',v=>({...v,policyId:p.id,version:p.version}));
+  for(const p of state.availablePolicies.filter(x=>x.kind==='duplicate-detection'))form('Rechercher les doublons — '+p.id,[['partyId','Client','select',opt(activeParties())]],'duplicate-candidates',v=>({...v,policyId:p.id,version:p.version,afterId:null}));
+  for(const x of (state.territoryRouting??[]).filter(x=>x.responseDueAt&&!x.response&&state.portfolio.some(p=>p.partyId===x.partyId&&p.revision===x.revision)))form('Enregistrer la réponse prospect — '+x.partyId,[['evidenceRef','Référence de la réponse']],'territory-response',v=>({partyId:x.partyId,expectedRevision:x.revision,...v}));
   form('Vérifier la source prospect',[['partyId','Client','select',opt(activeParties())]],'integration-prospect-check',v=>v);
   form('Aide à la décision — règles internes',[['partyId','Client','select',opt(activeParties())],['assistant','Assistant','select',['Customer Intelligence','Retention Agent']]],'decision-brief',v=>v);
   form('Importer un prospect Smart Collect',[['prospectId','Identifiant prospect source']],'prospect-import',v=>({id:newId(),prospectId:v.prospectId}));
@@ -226,6 +228,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
    form('Catalogue de sites et relations',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'relationship-catalogue',version:numeric(v.version),value:JSON.parse(v.configuration)}));
    for(const [kind,label] of [['field-source-report','Rapport Smart Collect'],['score-source-preview','Score de performance source']])form(label,[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind,version:numeric(v.version),value:JSON.parse(v.configuration)}));
    form('Liaison preuve et évaluation',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'staff-evidence-binding',version:numeric(v.version),value:JSON.parse(v.configuration)}));
+   form('Détection de doublons',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'duplicate-detection',version:numeric(v.version),value:JSON.parse(v.configuration)}));
    form('Observation My NAXA',[...base,['source','Source','select',['portfolio','kyc']],['productId','Produit'],['maxAgeMinutes','Ancienneté maximale (minutes)','number']],'policy-save',v=>({id:v.id,kind:'my-naxa-observation',version:numeric(v.version),value:{source:v.source,productId:v.productId,maxAgeMinutes:numeric(v.maxAgeMinutes)}}));
    form('Formule de calcul déclarative',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'formula-studio',version:numeric(v.version),value:JSON.parse(v.configuration)}));
    form('Enrichissement des opportunités',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'opportunity-enrichment',version:numeric(v.version),value:JSON.parse(v.configuration)}));
@@ -383,6 +386,12 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
   for(const n of r.nodes??[])body.append(el('p',n.label+' · '+(n.parentId??'Racine')));
   for(const d of r.delegations??[])body.append(el('p',d.fromActor+' → '+d.toActor+' · '+d.unitId));
   status.textContent='Plan uniquement.';return;
+ }
+ if(command.action==='duplicate-candidates'){
+  body.append(el('h3','Doublons potentiels — examen manuel'));
+  for(const x of r.items??[])body.append(el('p',x.name+' · '+x.scoreBps+' / 10000 · '+x.reasons.join(', ')));
+  if(r.nextAfterId)form('Page suivante',[],'duplicate-candidates',()=>({...command.data,afterId:r.nextAfterId}));
+  status.textContent='Recherche terminée.';return;
  }
  if(command.action==='my-naxa-portfolio-read'||command.action==='my-naxa-kyc-read'){
   body.append(el('h3','Observation My NAXA'));

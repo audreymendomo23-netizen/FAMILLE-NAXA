@@ -16,7 +16,7 @@ export function validateQualification(v){
  let last=-1;const seen=new Set();for(const b of v.bands){need(exact(b,['minBps','segmentId'])&&uint(b.minBps)&&b.minBps<=10000&&b.minBps>last&&id(b.segmentId)&&!seen.has(b.segmentId));last=b.minBps;seen.add(b.segmentId)}need(v.bands[0].minBps===0);
 }
 export function validateTerritories(v){
- need(exact(v,['territories'])&&Array.isArray(v.territories)&&v.territories.length>0&&v.territories.length<=100);
+ need((exact(v,['territories'])||exact(v,['territories','strategy','responseMinutes','maxPortfolio']))&&(!Object.hasOwn(v,'strategy')||['least-load','round-robin'].includes(v.strategy)&&uint(v.responseMinutes)&&v.responseMinutes>0&&v.responseMinutes<=525600&&uint(v.maxPortfolio)&&v.maxPortfolio>0&&v.maxPortfolio<=100000)&&Array.isArray(v.territories)&&v.territories.length>0&&v.territories.length<=100);
  const seen=new Set();for(const t of v.territories){need(exact(t,['id','label','owners'])&&id(t.id)&&!seen.has(t.id)&&txt(t.label,120)&&Array.isArray(t.owners)&&t.owners.length>0&&t.owners.length<=100&&t.owners.every(id)&&new Set(t.owners).size===t.owners.length);seen.add(t.id)}
 }
 export function qualifyParty(s,ctx,d,p){
@@ -39,10 +39,29 @@ export function routeTerritory(s,ctx,d,p){
  const counts=new Map(candidates.map(x=>[x,0]));
  for(const row of s.portfolio??[]){if(row.partyId!==d.partyId&&counts.has(row.ownerId)&&!(s.partyLinks??[]).some(l=>l.sourceId===row.partyId&&l.status==='active'))counts.set(row.ownerId,counts.get(row.ownerId)+1)}
  candidates.sort((x,y)=>counts.get(x)-counts.get(y)||(x<y?-1:x>y?1:0));
- const ownerId=candidates[0];need(ownerId!==current?.ownerId,'INVALID_TRANSITION');
+ let ownerId;
+ if(p.value.strategy){
+  const eligible=candidates.filter(x=>x!==current?.ownerId&&counts.get(x)<p.value.maxPortfolio);need(eligible.length>0,'CONFIGURATION_REQUIRED');
+  if(p.value.strategy==='round-robin'){
+   const ordered=t.owners.filter(x=>candidates.includes(x)),last=(s.territoryRouting??[]).filter(x=>x.policyId===p.id&&x.territoryId===t.id).at(-1);
+   const offset=last?ordered.indexOf(last.ownerId):-1;
+   ownerId=Array.from({length:ordered.length},(_,i)=>ordered[(offset+1+i)%ordered.length]).find(x=>eligible.includes(x));
+  }else ownerId=eligible[0];
+ }else ownerId=candidates[0];
+ need(ownerId!==current?.ownerId,'INVALID_TRANSITION');
  const result=changePortfolio(s,ctx,{partyId:d.partyId,expectedRevision:d.expectedRevision,actorId:ownerId,reason:d.reason},'portfolio-transfer');
- (s.territoryRouting??=[]).push({partyId:d.partyId,territoryId:t.id,policyId:p.id,version:p.version,ownerId,revision:result.revision,actorId:ctx.actorId,at:ctx.now});
+ (s.territoryRouting??=[]).push({partyId:d.partyId,territoryId:t.id,policyId:p.id,version:p.version,ownerId,revision:result.revision,actorId:ctx.actorId,at:ctx.now,...(p.value.strategy?{strategy:p.value.strategy,responseDueAt:new Date(Date.parse(ctx.now)+p.value.responseMinutes*60000).toISOString(),response:null}: {})});
  return {...result,territoryId:t.id,ownerId};
+}
+export function recordTerritoryResponse(s,ctx,d){
+ need(ctx.accessMode==='scoped'&&ctx.capabilities.includes('crm'),'FORBIDDEN');
+ need(exact(d,['partyId','expectedRevision','evidenceRef'])&&id(d.partyId)&&uint(d.expectedRevision)&&id(d.evidenceRef));
+ activeParty(s,d.partyId);const portfolio=(s.portfolio??[]).find(x=>x.partyId===d.partyId);
+ need(portfolio?.ownerId===ctx.actorId,'FORBIDDEN');need(portfolio.revision===d.expectedRevision,'STALE_REVISION');
+ const row=(s.territoryRouting??[]).find(x=>x.partyId===d.partyId&&x.revision===d.expectedRevision);
+ need(row&&row.ownerId===ctx.actorId&&row.responseDueAt,'CONFIGURATION_REQUIRED');need(!row.response,'ALREADY_EXISTS');
+ row.response={at:ctx.now,actorId:ctx.actorId,evidenceRef:d.evidenceRef,classification:'DECLARED_RESPONSE',sla:ctx.now<=row.responseDueAt?'ON_TIME':'LATE'};
+ return {status:'RECORDED',id:d.partyId,revision:d.expectedRevision,sla:row.response.sla};
 }
 export function crmDecisionView(s,allowed){
  const active=x=>!(s.partyLinks??[]).some(l=>l.sourceId===x.partyId&&l.status==='active');

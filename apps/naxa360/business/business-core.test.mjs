@@ -82,6 +82,30 @@ await check('territory routing uses only eligible actors and existing versioned 
  assert.equal(businessView(s,{...admin,actorId:'b',capabilities:['crm']}).territoryRouting.length,1);
 });
 
+await check('round robin capacity and declared prospect response SLA use current owner and revision',async()=>{
+ const admin={...ctx,accessMode:'scoped',capabilities:[...ctx.capabilities,'portfolio-admin'],eligibleOwners:['a','b','c']};
+ await publish('round-robin','territory-routing',{territories:[{id:'north',label:'North',owners:['b','c','a']}],strategy:'round-robin',responseMinutes:60,maxPortfolio:10000});
+ for(const x of ['rr-1','rr-2'])await run('party-create',{id:x,kind:'person',name:x,sourceRef:null},admin);
+ const route=partyId=>run('territory-route',{partyId,policyId:'round-robin',version:1,territoryId:'north',expectedRevision:1,reason:'Qualified prospect'},admin);
+ assert.equal((await route('rr-1')).ownerId,'b');assert.equal((await route('rr-2')).ownerId,'c');
+ const response={partyId:'rr-1',expectedRevision:2,evidenceRef:'call-declared'};
+ await assert.rejects(()=>run('territory-response',response,admin),/FORBIDDEN/);
+ const owner={...admin,actorId:'b',capabilities:['crm'],now:'2026-12-06T02:00:00.000Z'};
+ assert.equal((await run('territory-response',response,owner)).sla,'LATE');
+ await assert.rejects(()=>run('territory-response',response,owner),/ALREADY_EXISTS/);
+});
+await check('duplicate detection uses published weights and current object grants without merging or contact leakage',async()=>{
+ await publish('duplicate-policy','duplicate-detection',{nameWeight:4000,emailWeight:4000,phoneWeight:2000,threshold:4000,limit:1});
+ const admin={...ctx,accessMode:'scoped',capabilities:[...ctx.capabilities,'portfolio-admin'],eligibleOwners:['a','b']};
+ for(const [id,name] of [['dup-1','Café Example'],['dup-2','Cafe Example'],['dup-3','Cafe Example']])await run('party-create',{id,kind:'organization',name,sourceRef:null},admin);
+ const q={partyId:'dup-1',policyId:'duplicate-policy',version:1,afterId:null};
+ const first=await run('duplicate-candidates',q,admin);assert.equal(first.items[0].partyId,'dup-2');assert.equal(first.nextAfterId,'dup-2');
+ assert.equal((await run('duplicate-candidates',{...q,afterId:first.nextAfterId},admin)).items[0].partyId,'dup-3');
+ await run('portfolio-transfer',{partyId:'dup-2',expectedRevision:1,actorId:'b',reason:'Transfer'},admin);
+ const limited={...admin,capabilities:['crm']};assert.equal((await run('duplicate-candidates',q,limited)).items[0].partyId,'dup-3');
+ assert.equal(s.parties.filter(x=>x.id.startsWith('dup-')).length,3);assert.ok(!JSON.stringify(first).includes('@'));
+});
+
 const satisfaction={productId:'P',scaleMax:10,satisfiedAt:8,riskAtOrBelow:4,maxAgeDays:5,followUp:{catalogueId:'crm-cat',catalogueVersion:1,kindId:'visit',priorityId:'normal',delayDays:2}};
 const feedback={id:'feedback-one',partyId:'org',policyId:'sat',version:1,score:3,evidenceRef:'response-1',respondedAt:now};
 const consentData={partyId:'org',productId:'P',granted:true,expectedRevision:0,evidenceRef:'consent-1'};
