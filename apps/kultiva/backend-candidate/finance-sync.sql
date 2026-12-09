@@ -95,4 +95,10 @@ begin
 end $f$;
 revoke all on function agricolte_candidate.assign_site_role(uuid,uuid,text,boolean,integer),agricolte_candidate.apply_finance_event(uuid,uuid,uuid,integer,jsonb) from public,anon,authenticated;
 grant execute on function agricolte_candidate.assign_site_role(uuid,uuid,text,boolean,integer),agricolte_candidate.apply_finance_event(uuid,uuid,uuid,integer,jsonb) to authenticated;
+create function agricolte_candidate.finance_site_scope(p_site uuid,p_org uuid)
+returns boolean language sql stable security definer set search_path=pg_catalog as $f$
+ select exists(select 1 from agricolte_candidate.sites s where s.id=p_site and s.organization_id=p_org) and agricolte_candidate.has_site_role(p_site,array['administrator','finance'])
+$f$;
+revoke all on function agricolte_candidate.finance_site_scope(uuid,uuid) from public,anon,authenticated;
+grant execute on function agricolte_candidate.finance_site_scope(uuid,uuid) to authenticated;
 commit;
