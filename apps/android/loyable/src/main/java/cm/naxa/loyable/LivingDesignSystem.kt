@@ -70,6 +70,9 @@ internal object LivingSpace {
 // Values are supplied as already localized domain output. No invented currency, KPI or status.
 internal data class LivingMetric(val label:String,val value:String?,val detail:String?=null,val progress:Float?=null)
 
+// Keep controls and wordmark on separate rows when space or enlarged text requires it.
+internal fun livingHeaderSingleRow(widthDp:Float,fontScale:Float):Boolean=widthDp>=480f&&fontScale<=1.25f
+
 internal fun livingMetricColumns(widthDp:Float,fontScale:Float):Int=when{
  fontScale>1.25f->1
  widthDp>=640f->3
