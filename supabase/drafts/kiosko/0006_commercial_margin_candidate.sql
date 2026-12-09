@@ -28,7 +28,7 @@ begin
  select count(*) as lines,coalesce(sum(total),0) as revenue,coalesce(sum(cost),0) as cost,
  count(*) filter(where covered<>quantity or unknown_qty>0) as unknown_lines from allocations
  )
- select jsonb_build_object('period_from',p_from,'period_to',p_to,'basis','fifo_declared_unverified','sales_lines',lines,
+ select jsonb_build_object('org_id',p_org,'app_id',p_app,'site_id',p_site,'period_from',p_from,'period_to',p_to,'basis','fifo_declared_unverified','sales_lines',lines,
  'declared_sales_xaf',revenue::text,'unknown_cost_lines',unknown_lines,
  'declared_cogs_xaf',case when unknown_lines=0 then cost::text else null end,
  'declared_gross_margin_xaf',case when unknown_lines=0 then (revenue-cost)::text else null end,

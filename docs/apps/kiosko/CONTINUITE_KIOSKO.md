@@ -166,3 +166,6 @@ Création article/fournisseur/client/personnel, déclaration charge et commissio
 
 ### B36/B38/B40 : centre opérationnel serveur
 0014 ajoute seuils versionnés, alertes caisse/float calculées sur données serveur (pas de push), ticket consenti et reçu idempotent dans famille_core.support_tickets, suivi de ses propres tickets, catalogue de formules actives et nombre de paiements centraux réellement rapprochés. Aucune soumission de paiement, accès caméra ou reward. Fonctions privées scope/session, grants limités, passerelle invoker étendue. Tests traversants à ajouter ; aucune migration ou SMS.
+
+### Interfaces et recettes B36/B38/B39/B40
+Panneau de pilotage : seuils/alertes, tickets personnels, synthèse financière et marge FIFO déclarative, catalogue central My NAXA ; écritures seuils/ticket/budget via le même journal métier, reçu scoped. E2E ajouté. Aucun push, attribution fidélité, règlement ni paiement opérateur ; pas de connecteur SECURITY réellement activé. Aucun SMS ou production.

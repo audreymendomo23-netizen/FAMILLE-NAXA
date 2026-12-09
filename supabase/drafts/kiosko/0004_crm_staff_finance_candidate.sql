@@ -122,7 +122,7 @@ create function kiosko_private.management_summary(p_org uuid,p_app uuid,p_site u
 language plpgsql stable security definer set search_path=pg_catalog as $body$
 begin
  if not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
- return jsonb_build_object('commerce',kiosko_private.commercial_summary(p_org,p_app,p_site),
+ return jsonb_build_object('org_id',p_org,'app_id',p_app,'site_id',p_site,'commerce',kiosko_private.commercial_summary(p_org,p_app,p_site),
  'declared_commissions_xaf',(select coalesce(sum(amount),0)::text from kiosko_private.commissions where org_id=p_org and app_id=p_app and site_id=p_site),
  'declared_expenses_xaf',(select coalesce(sum(amount),0)::text from kiosko_private.expenses where org_id=p_org and app_id=p_app and site_id=p_site),
  'outstanding_credit_xaf',(select coalesce(sum(outstanding),0)::text from kiosko_private.customers where org_id=p_org and app_id=p_app and site_id=p_site),
