@@ -10,24 +10,28 @@ import kotlinx.coroutines.launch
 import org.json.JSONObject
 import java.util.UUID
 
-@Composable fun CompanyFeed(english:Boolean,gateway:AuthGateway,session:Session,initialKind:String="news"){
+@Composable fun CompanyFeed(english:Boolean,gateway:AuthGateway,session:Session,initialKind:String="news",transport:(suspend(String,JSONObject)->JSONObject)?=null){
  fun tr(fr:String,en:String)=if(english)en else fr
  var kind by remember{mutableStateOf(if(initialKind=="announcement")"announcement" else "news")};var body by remember{mutableStateOf("")};var data by remember{mutableStateOf<JSONObject?>(null)}
  var busy by remember{mutableStateOf(false)};var error by remember{mutableStateOf(false)};var pending by remember{mutableStateOf<JSONObject?>(null)};var remove by remember{mutableStateOf<String?>(null)}
  var mediaOpen by remember{mutableStateOf<String?>(null)};var team by remember{mutableStateOf("")};var teamMenu by remember{mutableStateOf(false)};var person by remember{mutableStateOf<JSONObject?>(null)}
  var pollEnabled by remember{mutableStateOf(false)};var options by remember{mutableStateOf(listOf("",""))};var voteConfirm by remember{mutableStateOf<Pair<String,Int>?>(null)};var closeConfirm by remember{mutableStateOf<String?>(null)}
+ var discardRetry by remember{mutableStateOf(false)}
  var favorites by remember{mutableStateOf(false)};var opened by remember{mutableStateOf<String?>(null)};var comments by remember{mutableStateOf<org.json.JSONArray?>(null)};var commentBody by remember{mutableStateOf("")};var commentPending by remember{mutableStateOf<JSONObject?>(null)}
  val scope=rememberCoroutineScope()
- suspend fun req(action:String,p:JSONObject)=gateway.identity(session,"center-company-"+action,p)
+ suspend fun req(action:String,p:JSONObject)=transport?.invoke(action,p)?:gateway.identity(session,"center-company-"+action,p)
  suspend fun load(){person=null;data=req("list",JSONObject().put("kind",kind).put("favorites",kind=="news"&&favorites))}
  suspend fun loadComments(id:String){comments=req("comments",JSONObject().put("id",id)).getJSONArray("items");opened=id}
- fun work(block:suspend ()->Unit){if(busy)return;busy=true;error=false;scope.launch{try{block()}catch(e:CancellationException){throw e}catch(e:Exception){data=null;opened=null;comments=null;person=null;mediaOpen=null;commentPending=null;error=true}finally{busy=false}}}
+ suspend fun sendComment(id:String){val payload=commentPending?:JSONObject().put("id",id).put("comment_id",UUID.randomUUID().toString()).put("body",commentBody.trim()).also{commentPending=it};req("comment",payload);commentPending=null;commentBody="";loadComments(payload.getString("id"));load()}
+ fun work(block:suspend ()->Unit){if(busy)return;busy=true;error=false;scope.launch{try{block()}catch(e:CancellationException){throw e}catch(e:Exception){data=null;opened=null;comments=null;person=null;mediaOpen=null;error=true}finally{busy=false}}}
  LaunchedEffect(kind,favorites){data=null;opened=null;comments=null;commentBody="";person=null;mediaOpen=null;work{load()}}
  Text(tr("Actualités","News"),style=MaterialTheme.typography.headlineMedium)
  Row(horizontalArrangement=Arrangement.spacedBy(12.dp)){if(kind=="news"){TextButton(enabled=!busy&&pending==null&&commentPending==null,onClick={body="";team="";pollEnabled=false;options=listOf("","");kind="announcement"}){Text(tr("Annonces","Announcements"))}}else{TextButton(enabled=!busy&&pending==null&&commentPending==null,onClick={body="";team="";pollEnabled=false;options=listOf("","");kind="news"}){Text(tr("Retour au fil","Back to feed"))};Text(tr("Annonces","Announcements"),style=MaterialTheme.typography.titleMedium)}}
  HorizontalDivider()
  if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
  if(error)Text(tr("Action non confirmée. Réessayez.","Action not confirmed. Try again."),color=MaterialTheme.colorScheme.error)
+ commentPending?.let{p->if(opened!=p.optString("id")){Text(tr("Envoi du commentaire non confirmé. Réessayer le même envoi évite un doublon.","Comment delivery unconfirmed. Retrying the same request avoids a duplicate."));TextButton(enabled=!busy,onClick={work{sendComment(p.getString("id"))}}){Text(tr("Réessayer le commentaire","Retry comment"))};TextButton(enabled=!busy,onClick={discardRetry=true}){Text(tr("Abandonner la reprise","Discard retry"))}}}
+ if(discardRetry)AlertDialog(onDismissRequest={discardRetry=false},title={Text(tr("Abandonner la reprise ?","Discard the retry?"))},text={Text(tr("Le commentaire peut déjà avoir été enregistré.","The comment may already have been saved."))},confirmButton={TextButton(onClick={discardRetry=false;commentPending=null;commentBody="";work{load()}}){Text(tr("Confirmer","Confirm"))}},dismissButton={TextButton(onClick={discardRetry=false}){Text(tr("Annuler","Cancel"))}})
  TextButton(enabled=!busy,onClick={work{load();opened?.let{loadComments(it)}}}){Text(tr("Actualiser","Refresh"))}
  if(kind=="news")TextButton(enabled=!busy&&pending==null&&commentPending==null,onClick={favorites=!favorites}){Text(if(favorites)tr("Tous les articles","All posts")else tr("Mes favoris","My favorites"))}
  if(data?.optBoolean("can_publish")==true||pending!=null){
@@ -52,7 +56,7 @@ import java.util.UUID
     TextButton(enabled=!busy&&commentPending==null,onClick={if(opened==id){opened=null;comments=null;commentBody=""}else{commentBody="";work{loadComments(id)}}}){Text(tr("Commentaires","Comments")+" ("+p.optInt("comment_count")+")")}
     if(opened==id){comments?.let{cs->for(j in 0 until cs.length()){val c=cs.getJSONObject(j);TextButton(enabled=!busy,onClick={work{person=req("profile",JSONObject().put("id",id).put("member_id",c.getString("author_id")))}}){Text(c.getString("display_name")+" · "+(if(c.isNull("job_title"))tr("Poste non renseigné","Position not specified")else c.getString("job_title")),style=MaterialTheme.typography.labelLarge)};Text(c.getString("body"));if(c.optBoolean("can_remove"))TextButton(enabled=!busy&&commentPending==null,onClick={work{req("comment-remove",JSONObject().put("id",id).put("comment_id",c.getString("id")));loadComments(id);load()}}){Text(tr("Retirer le commentaire","Remove comment"))}}}
      OutlinedTextField(commentBody,{commentBody=it.take(1000)},enabled=!busy&&commentPending==null,label={Text(tr("Votre commentaire","Your comment"))},modifier=Modifier.fillMaxWidth())
-     Button(enabled=!busy&&(commentBody.isNotBlank()||commentPending!=null),onClick={work{val payload=commentPending?:JSONObject().put("id",id).put("comment_id",UUID.randomUUID().toString()).put("body",commentBody.trim()).also{commentPending=it};req("comment",payload);commentPending=null;commentBody="";loadComments(id);load()}}){Text(if(commentPending!=null)tr("Réessayer le commentaire","Retry comment")else tr("Commenter","Comment"))}
+     Button(enabled=!busy&&(commentBody.isNotBlank()||commentPending!=null),onClick={work{sendComment(id)}}){Text(if(commentPending!=null)tr("Réessayer le commentaire","Retry comment")else tr("Commenter","Comment"))}
     }
    }
    if(p.optBoolean("can_confirm")){if(p.optBoolean("confirmed"))Text(tr("Lecture confirmée","Reading confirmed"))else TextButton(enabled=!busy,onClick={work{req("confirm",JSONObject().put("id",id));load()}}){Text(tr("Confirmer la lecture","Confirm reading"))}}
