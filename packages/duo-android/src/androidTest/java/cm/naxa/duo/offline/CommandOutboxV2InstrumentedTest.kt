@@ -15,15 +15,15 @@ class CommandOutboxV2InstrumentedTest {
  @Test fun reopenAndScopedRows()=runBlocking {
   val name="duo-v2-instrumented.db";context.deleteDatabase(name)
   try{
-   Room.databaseBuilder(context,CommandOutboxV2Db::class.java,name).build().use { db -> CommandOutboxV2(db.commands(),scope){true}.enqueue(command) }
-   Room.databaseBuilder(context,CommandOutboxV2Db::class.java,name).build().use { db ->
+   Room.databaseBuilder(context,CommandOutboxV2Db::class.java,name).build().withRoom { db -> CommandOutboxV2(db.commands(),scope){true}.enqueue(command) }
+   Room.databaseBuilder(context,CommandOutboxV2Db::class.java,name).build().withRoom { db ->
     assertEquals("pending",CommandOutboxV2(db.commands(),scope){true}.list().single().state)
     assertTrue(CommandOutboxV2(db.commands(),scope.copy(deviceId=id(9))){true}.list().isEmpty())
    }
   }finally{context.deleteDatabase(name)}
  }
  @Test fun boundReceiptAndRevision()=runBlocking {
-  Room.inMemoryDatabaseBuilder(context,CommandOutboxV2Db::class.java).build().use { db ->
+  Room.inMemoryDatabaseBuilder(context,CommandOutboxV2Db::class.java).build().withRoom { db ->
    val q=CommandOutboxV2(db.commands(),scope){true};q.enqueue(command)
    assertTrue(q.applyReceipt(command,CommandV2Receipt(command.copy(scope=scope.copy(deviceId=id(9))),"committed",2),0))
    assertEquals("retry",q.list().single().state)
@@ -34,7 +34,7 @@ class CommandOutboxV2InstrumentedTest {
   }
  }
  @Test fun revokedPermissionPreservesQueue()=runBlocking {
-  Room.inMemoryDatabaseBuilder(context,CommandOutboxV2Db::class.java).build().use { db ->
+  Room.inMemoryDatabaseBuilder(context,CommandOutboxV2Db::class.java).build().withRoom { db ->
    var active=true;val q=CommandOutboxV2(db.commands(),scope){active};q.enqueue(command);active=false
    assertTrue(q.list().isEmpty());assertFalse(q.applyReceipt(command,CommandV2Receipt(command,"committed",2),0))
    active=true;assertEquals("pending",q.list().single().state)

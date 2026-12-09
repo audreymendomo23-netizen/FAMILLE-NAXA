@@ -20,8 +20,8 @@ class ScopedOutboxInstrumentedTest {
         val name="duo-instrumented-persistence.db"
         context.deleteDatabase(name)
         try {
-            open(name).use { db -> ScopedOutbox(db.outbox(),scope).enqueue(intent) }
-            open(name).use { db ->
+            open(name).withRoom { db -> ScopedOutbox(db.outbox(),scope).enqueue(intent) }
+            open(name).withRoom { db ->
                 val rows=ScopedOutbox(db.outbox(),scope).list()
                 assertEquals(1,rows.size)
                 assertEquals(intent.eventId,rows.single().eventId)
@@ -30,7 +30,7 @@ class ScopedOutboxInstrumentedTest {
         } finally { context.deleteDatabase(name) }
     }
     @Test fun scopeAndActionAndAggregateCannotCross()=runBlocking {
-        Room.inMemoryDatabaseBuilder(context,ScopedOutboxDb::class.java).build().use { db ->
+        Room.inMemoryDatabaseBuilder(context,ScopedOutboxDb::class.java).build().withRoom { db ->
             val dao=db.outbox()
             val queue=ScopedOutbox(dao,scope)
             queue.enqueue(intent)
@@ -44,7 +44,7 @@ class ScopedOutboxInstrumentedTest {
         }
     }
     @Test fun duplicateRejectedAndTransitionExactlyOnce()=runBlocking {
-        Room.inMemoryDatabaseBuilder(context,ScopedOutboxDb::class.java).build().use { db ->
+        Room.inMemoryDatabaseBuilder(context,ScopedOutboxDb::class.java).build().withRoom { db ->
             val dao=db.outbox()
             val queue=ScopedOutbox(dao,scope)
             queue.enqueue(intent)
