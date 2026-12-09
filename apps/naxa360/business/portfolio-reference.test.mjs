@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {emptyBusinessState,applyBusinessCommand,businessView} from './business-core.mjs';
+const base={tenantId:'A',workspaceId:'W',now:'2026-12-09T09:00:00.000Z',accessMode:'scoped',objectGrants:[],eligibleOwners:['a','b']};
+const a={...base,actorId:'a',capabilities:['crm','support','documents']},b={...base,actorId:'b',capabilities:['crm']},admin={...base,actorId:'boss',capabilities:['crm','portfolio-admin']};
+let s=emptyBusinessState(),i=0,n=0;
+const run=async(action,data,ctx=a,requestId='r'+(++i))=>{const r=await applyBusinessCommand(s,ctx,{action,data,requestId});s=r.state;return r.result};
+async function check(name,f){await f();n++;console.log('PASS',name)}
+const p={id:'p',kind:'person',name:'Synthetic',sourceRef:null};
+await check('create assigns CRM ownership but does not grant support',async()=>{await run('party-create',p,a,'create');assert.equal(businessView(s,a).portfolio[0].ownerId,'a');assert.equal(businessView(s,b).parties.length,0);await assert.rejects(()=>run('ticket-create',{partyId:'p'},a),/FORBIDDEN/)});
+await check('direct hidden customer mutation denied',()=>assert.rejects(()=>run('party-note',{partyId:'p',note:'x'},b),/FORBIDDEN/));
+await check('manager-only transfer and stale revision refused',async()=>{await assert.rejects(()=>run('portfolio-transfer',{partyId:'p',expectedRevision:1,actorId:'b',reason:'change'},a),/FORBIDDEN/);await assert.rejects(()=>run('portfolio-transfer',{partyId:'p',expectedRevision:0,actorId:'b',reason:'change'},admin),/STALE_REVISION/)});
+await check('share grants CRM access only',async()=>{await run('portfolio-share',{partyId:'p',expectedRevision:1,actorId:'b',reason:'cover'},admin);assert.equal(businessView(s,b).parties.length,1);await run('party-note',{partyId:'p',note:'Shared note'},b,'note')});
+await check('revoke blocks replay before returning data',async()=>{await run('portfolio-revoke',{partyId:'p',expectedRevision:2,actorId:'b',reason:'end'},admin);await assert.rejects(()=>run('party-note',{partyId:'p',note:'Shared note'},b,'note'),/FORBIDDEN/)});
+await check('transfer clears shares and preserves audit',async()=>{await run('portfolio-share',{partyId:'p',expectedRevision:3,actorId:'b',reason:'cover'},admin);await run('portfolio-transfer',{partyId:'p',expectedRevision:4,actorId:'b',reason:'move'},admin);assert.equal(businessView(s,a).parties.length,0);assert.equal(businessView(s,b).portfolio[0].ownerId,'b');assert.equal(s.portfolio[0].sharedWith.length,0);assert.equal(s.portfolio[0].history.length,5);await assert.rejects(()=>run('party-create',p,a,'create'),/FORBIDDEN/)});
+await check('explicit support grant does not expose CRM notes',()=>{const v=businessView(s,{...a,capabilities:['support'],objectGrants:[{partyId:'p',capability:'support'}]});assert.deepEqual(v.parties,[{id:'p',kind:'person',name:'Synthetic'}]);assert.equal(v.contacts.length,0)});
+await check('timeline does not expose unrelated merged alias',async()=>{await run('party-create',{id:'alias',kind:'person',name:'Alias',sourceRef:null},a);await run('party-note',{partyId:'alias',note:'Private'},a);await run('party-merge',{id:'merge',sourceId:'alias',targetId:'p',reason:'same person'},admin);const v=await run('party-timeline',{partyId:'p'},b);assert.equal(v.aliases.length,0);assert.equal(v.notes.some(x=>x.note==='Private'),false);await assert.rejects(()=>run('portfolio-transfer',{partyId:'p',expectedRevision:5,actorId:'a',reason:'move'},admin),/PORTFOLIO_GROUP_LOCKED/)});
+console.log('NAXA360_PORTFOLIO_PASS '+n);

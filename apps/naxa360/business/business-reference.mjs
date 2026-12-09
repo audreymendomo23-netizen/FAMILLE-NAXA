@@ -51,7 +51,9 @@ export function createBusinessRepository({role,projectionRoleFor,customerContext
    let capabilities=await caps();if(!capabilities.length){await db.query('rollback');return forbidden()}
    const row=await db.json("select coalesce((select to_jsonb(w) from naxa360_ref.business_workspace w where "+where+" for update),'null'::jsonb)");
    capabilities=await caps();if(!row||!capabilities.length){await db.query('rollback');return forbidden()}
-   const ctx={tenantId,workspaceId,actorId,now,capabilities};
+   const objectGrants=row.access_mode==='scoped'?await db.json("select coalesce(jsonb_agg(jsonb_build_object('partyId',party_id,'capability',capability)),'[]'::jsonb) from naxa360_ref.business_object_grant where "+where+" and actor_id="+lit(actorId)):[];
+   const eligibleOwners=row.access_mode==='scoped'&&capabilities.includes('portfolio-admin')?await db.json("select coalesce(jsonb_agg(actor_id order by actor_id),'[]'::jsonb) from naxa360_ref.business_access where "+where+" and capability='crm'"):[];
+   const ctx={tenantId,workspaceId,actorId,now,capabilities,accessMode:row.access_mode,objectGrants,eligibleOwners};
    const project=async (context,q)=>{
     // Scope-specific grant must be resolved by trusted server; no default broad projection role.
     const portRole=await projectionRoleFor(context,q);if(typeof portRole!=='string'||!/^n360_project_[a-z0-9_]+$/.test(portRole))throw Error('FORBIDDEN');
@@ -92,7 +94,7 @@ export function createBusinessHandler({authenticate,repository,clock=()=>new Dat
   return json(r.status==='FORBIDDEN'?403:200,r);
  }catch(e){
   const status=e.message;
-  const code=['FORBIDDEN','SELF_APPROVAL'].includes(status)?403:['NOT_FOUND'].includes(status)?404:['STALE_REVISION','ALREADY_EXISTS','ALREADY_PUBLISHED','ALREADY_ISSUED','IDEMPOTENCY_CONFLICT','DUPLICATE_SOURCE','PERIOD_ALREADY_ESTIMATED','TICKET_CLOSED','INVALID_TRANSITION','PUBLICATION_CONFLICT','PARTY_MERGED','MERGE_CHAIN','MERGE_KIND_MISMATCH','ALREADY_ASSIGNED','ALREADY_ESCALATED','SLA_NOT_BREACHED','WORKFLOW_BINDING_CONFLICT'].includes(status)?409:['CONFIGURATION_REQUIRED','DATA_UNAVAILABLE','INVALID_INPUT','INVALID_CONFIGURATION','INVALID_COMMISSION_CONFIGURATION','INVALID_COMMISSION_BANDS','INVALID_CALENDAR','CALENDAR_COVERAGE_REQUIRED'].includes(status)?422:503;
+  const code=['FORBIDDEN','SELF_APPROVAL'].includes(status)?403:['NOT_FOUND'].includes(status)?404:['STALE_REVISION','ALREADY_EXISTS','ALREADY_PUBLISHED','ALREADY_ISSUED','IDEMPOTENCY_CONFLICT','DUPLICATE_SOURCE','PERIOD_ALREADY_ESTIMATED','TICKET_CLOSED','INVALID_TRANSITION','PUBLICATION_CONFLICT','PARTY_MERGED','MERGE_CHAIN','MERGE_KIND_MISMATCH','ALREADY_ASSIGNED','ALREADY_ESCALATED','SLA_NOT_BREACHED','WORKFLOW_BINDING_CONFLICT','PORTFOLIO_GROUP_LOCKED'].includes(status)?409:['CONFIGURATION_REQUIRED','DATA_UNAVAILABLE','INVALID_INPUT','INVALID_CONFIGURATION','INVALID_COMMISSION_CONFIGURATION','INVALID_COMMISSION_BANDS','INVALID_CALENDAR','CALENDAR_COVERAGE_REQUIRED'].includes(status)?422:503;
   return json(code,{status:code===503?'SERVICE_UNAVAILABLE':status});
  }};
 }

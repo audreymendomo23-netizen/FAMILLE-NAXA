@@ -1,0 +1,46 @@
+// CRM-01/ORG-06 reference scoped workspace. The server supplies mode, grants and eligible actors.
+// Workspace mode retains the old explicitly broad authorization contract; scoped mode fails closed.
+const id=v=>typeof v==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(v);
+const exact=(v,k)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===k.length&&k.every(x=>Object.hasOwn(v,x));
+const need=(x,e='FORBIDDEN')=>{if(!x)throw Error(e)};
+export const partyAccess=(s,ctx,partyId,cap)=>{
+ if(!s.parties.some(p=>p.id===partyId))return false;
+ if(ctx.accessMode==='workspace'||ctx.accessMode===undefined)return true;
+ if(ctx.accessMode!=='scoped')return false;
+ if(cap==='crm'&&ctx.capabilities.includes('portfolio-admin'))return true;
+ const p=(s.portfolio??[]).find(x=>x.partyId===partyId);
+ if(cap==='crm'&&(p?.ownerId===ctx.actorId||p?.sharedWith.includes(ctx.actorId)))return true;
+ return Array.isArray(ctx.objectGrants)&&ctx.objectGrants.some(x=>x.partyId===partyId&&x.capability===cap);
+};
+export function assertPartyAccess(s,ctx,partyId,cap){
+ need(id(partyId)&&partyAccess(s,ctx,partyId,cap));
+}
+export function changePortfolio(s,ctx,d,action){
+ need(ctx.accessMode==='scoped'&&ctx.capabilities.includes('portfolio-admin'));
+ need(exact(d,['partyId','expectedRevision','actorId','reason'])&&id(d.partyId)&&id(d.actorId)&&Number.isSafeInteger(d.expectedRevision)&&d.expectedRevision>=0&&typeof d.reason==='string'&&d.reason.trim()&&d.reason.length<=500,'INVALID_INPUT');
+ need(s.parties.some(p=>p.id===d.partyId),'NOT_FOUND');
+ need(!(s.partyLinks??[]).some(x=>x.status==='active'&&(x.sourceId===d.partyId||x.targetId===d.partyId)),'PORTFOLIO_GROUP_LOCKED');
+ const rows=s.portfolio??=[];let p=rows.find(x=>x.partyId===d.partyId);
+ need((p?.revision??0)===d.expectedRevision,'STALE_REVISION');
+ if(!p){need(action==='portfolio-transfer','CONFIGURATION_REQUIRED');p={partyId:d.partyId,ownerId:null,sharedWith:[],revision:0,history:[]};rows.push(p)}
+ const before={ownerId:p.ownerId,sharedWith:[...p.sharedWith]};
+ if(action==='portfolio-transfer'||action==='portfolio-share'){
+  need(Array.isArray(ctx.eligibleOwners)&&ctx.eligibleOwners.includes(d.actorId),'FORBIDDEN');
+ }
+ if(action==='portfolio-transfer'){need(p.ownerId!==d.actorId,'INVALID_TRANSITION');p.ownerId=d.actorId;p.sharedWith=[];}
+ else if(action==='portfolio-share'){need(p.ownerId!==null&&p.ownerId!==d.actorId&&!p.sharedWith.includes(d.actorId),'INVALID_TRANSITION');p.sharedWith.push(d.actorId);p.sharedWith.sort();}
+ else if(action==='portfolio-revoke'){need(p.sharedWith.includes(d.actorId),'INVALID_TRANSITION');p.sharedWith=p.sharedWith.filter(x=>x!==d.actorId);}
+ else throw Error('INVALID_INPUT');
+ p.revision++;p.history.push({action,by:ctx.actorId,at:ctx.now,reason:d.reason,before,after:{ownerId:p.ownerId,sharedWith:[...p.sharedWith]},revision:p.revision});
+ return {status:'UPDATED',id:d.partyId,revision:p.revision};
+}
+export function checkObjectCommand(s,ctx,a,d,cap){
+ if(ctx.accessMode!=='scoped')return;
+ const verify=(id,capability=cap)=>assertPartyAccess(s,ctx,id,capability);
+ if(a==='party-create'){if(s.parties.some(x=>x.id===d.id))verify(d.id,'crm');return;}
+ if(a.startsWith('portfolio-')){need(ctx.capabilities.includes('portfolio-admin'));return;}
+ if(a==='party-merge'||a==='party-restore'){need(ctx.capabilities.includes('portfolio-admin'));if(a==='party-merge'){verify(d.sourceId,'crm');verify(d.targetId,'crm');}return;}
+ if(a==='party-timeline'||a==='contact-create'||a==='party-note'||a==='ticket-create'||a==='document-draft'||a==='workflow-simulate'||a==='workflow-activate'){verify(d.partyId);return;}
+ if(a.startsWith('ticket-')){verify(s.tickets.find(x=>x.id===d.id)?.partyId);return;}
+ if(a==='document-issue'||a==='document-decision'){verify(s.documents.find(x=>x.id===d.id&&x.version===d.version)?.partyId);return;}
+}

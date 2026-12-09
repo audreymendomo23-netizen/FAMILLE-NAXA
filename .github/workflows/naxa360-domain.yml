@@ -27,6 +27,7 @@ jobs:
       - run: node apps/naxa360/domain/tiered-commission.test.mjs
       - run: node apps/naxa360/business/business-core.test.mjs
       - run: node apps/naxa360/business/business-extension.test.mjs
+      - run: node apps/naxa360/business/portfolio-reference.test.mjs
   postgres-reference:
     runs-on: ubuntu-latest
     services:
