@@ -175,6 +175,18 @@ try{
  const wmVisibleContact=await wmOnline(hs.access_token,g.id,true);
  assert.equal(wmVisibleContact.online,true);assert.equal("presence_at" in wmVisibleContact,false);assert.equal("presence_visible" in wmVisibleContact,false);
  assert.equal(await wmOnline(os.access_token,g.id,true),undefined);
+ // Only disposable service-role fixtures can age timestamps; avoid waiting 90 seconds or altering a production database.
+ const wmPresenceSecond=await login(g);
+ assert.equal((await centerOk(wmPresenceSecond.access_token,"presence-beat",{})).visible,true);
+ const wmAgePresence=async id=>success(base+"/rest/v1/wm_device_sessions?id=eq."+id,{presence_at:new Date(Date.now()-120000).toISOString()},service,service,"PATCH");
+ await wmAgePresence(gs.device_id);assert.equal((await wmOnline(hs.access_token,g.id)).online,true);
+ await wmAgePresence(wmPresenceSecond.device_id);assert.equal((await wmOnline(hs.access_token,g.id)).online,false);
+ assert.equal((await centerOk(wmPresenceSecond.access_token,"presence-beat",{})).visible,true);
+ assert.equal((await wmOnline(hs.access_token,g.id)).online,true);
+ assert.equal((await request(auth+"/logout",{},wmPresenceSecond.access_token)).status,200);
+ assert.equal((await wmOnline(hs.access_token,g.id)).online,false);
+ assert.equal((await centerOk(gs.access_token,"presence-beat",{})).visible,true);
+ assert.equal((await wmOnline(hs.access_token,g.id)).online,true);
  assert.equal((await centerOk(gs.access_token,"presence-save",{visible:false})).visible,false);
  assert.equal((await centerOk(gs.access_token,"presence-beat",{})).visible,false);
  assert.equal((await wmOnline(hs.access_token,g.id)).online,false);
@@ -1203,6 +1215,15 @@ try{
  pass("real browser workspace chat, concurrent rooms, polls, visible statistics and reports routes backed by GoTrue and Edge");
  await hp.getByRole("navigation").getByRole("button",{name:"Chat",exact:true}).click();
  await hp.getByRole("button",{name:"Messages privés",exact:true}).click();
+ const wmVisibilityControl=hp.getByLabel("Afficher mon statut En ligne",{exact:true});
+ await wmVisibilityControl.waitFor();assert.equal(await wmVisibilityControl.isChecked(),false);
+ await wmVisibilityControl.check();await hp.waitForFunction(()=>[...document.querySelectorAll("label")].some(l=>l.textContent.includes("Afficher mon statut En ligne")&&l.querySelector("input")?.checked&&!l.querySelector("input")?.disabled));
+ await wmVisibilityControl.uncheck();await hp.waitForFunction(()=>[...document.querySelectorAll("label")].some(l=>l.textContent.includes("Afficher mon statut En ligne")&&!l.querySelector("input")?.checked&&!l.querySelector("input")?.disabled));
+ const wmOnly=hp.getByLabel("En ligne uniquement",{exact:true});await wmOnly.check();
+ await hp.waitForFunction(()=>[...document.querySelectorAll("label")].some(l=>l.textContent.includes("En ligne uniquement")&&l.querySelector("input")?.checked&&!l.querySelector("input")?.disabled));
+ assert.equal(await hp.locator(`button[data-member-id="${g.id}"]`).count(),0);
+ await wmOnly.uncheck();
+ pass("PASS V2 Chromium presence privacy and online contact filter");
  await hp.getByLabel("Rechercher un contact",{exact:true}).fill("staff");await hp.getByRole("button",{name:"Rechercher",exact:true}).click();const staffContact=hp.locator(`button[data-member-id="${g.id}"]`);await staffContact.waitFor();assert.match(await staffContact.innerText(),/^Replay staff(?: · \d+ non lus)?$/);await staffContact.click();
  await hp.getByRole("heading",{name:"Replay staff",exact:true}).getByRole("button").click();
  const professionalDialog=hp.getByRole("dialog",{name:"Fiche professionnelle",exact:true});
