@@ -16,6 +16,7 @@ export function openPartnerLab({path,loadContext,loadActiveKey,lockVerifiedConte
     const tx={
      loadContext,
      find:async e=>db.prepare('SELECT digest,reference FROM partner_inbox WHERE source=? AND target=? AND org=? AND site=? AND event=?').get(...scope(e)),
+     findReference:async(e,r)=>db.prepare('SELECT 1 FROM partner_inbox WHERE source=? AND target=? AND org=? AND site=? AND kind=? AND reference=?').get(...scope(e).slice(0,4),r.kind,r.reference),
      append:async(e,digest,result)=>{db.prepare('INSERT INTO partner_inbox VALUES(?,?,?,?,?,?,?,?,?)').run(...scope(e),digest,result.reference,result.kind,JSON.stringify(result.candidate));return {reference:result.reference}},
      loadActiveKey,
      lockVerifiedContext:async(e,k)=>{const ctx=await lockVerifiedContext(e,k);if(!ctx)return null;const prior=db.prepare('SELECT event FROM security_review WHERE target=? AND org=? AND site=? AND event=?').get(...sscope(e));return {...ctx,priorRefs:[...(ctx.priorRefs??[]),...(prior?[prior.event]:[])]}},

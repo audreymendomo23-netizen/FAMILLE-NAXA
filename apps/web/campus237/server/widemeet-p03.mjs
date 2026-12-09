@@ -20,7 +20,7 @@ export function createWideMeetStatus({endpoint,resolveCredential,fetchImpl=fetch
    const room=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Buffer.concat(parts)));
    // No media grant, room token, recording, agenda, participant list or personal data is returned.
    const fresh=clock();
-   if(fresh>=Math.min(cred.expiresAt,gate.expiresAt)||room?.id!==gate.providerRoomRef||room.cancelled===true||room.response!=='accepted'||room.lobbyRequired!==true||room.recording!=='off'||room.status==='ended')return denied('ROOM_POLICY');
+   if(fresh>=Math.min(cred.expiresAt,gate.expiresAt)||room?.id!==gate.providerRoomRef||room.cancelled===true||room.response!=='accepted'||room.lobbyRequired!==true||room.recording!=='off'||!['scheduled','open'].includes(room.status)||room.recordingStatus&&room.recordingStatus.phase!=='off')return denied('ROOM_POLICY');
    return {status:'provider_room_verified',meetingId:gate.meetingId,roomRef:gate.providerRoomRef,hostAdmissionRequired:true,tokenIssued:false,recordingAllowed:false};
   }catch{return denied('PROVIDER_UNAVAILABLE')}
  };

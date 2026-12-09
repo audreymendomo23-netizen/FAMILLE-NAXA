@@ -18,7 +18,7 @@ export function decideHotelPartner(event,context,now){
   if(!exact(p,['requestRef','providerId','offerId','type','expectedVersion','evidenceRef'])||context.handoff?.organizationId!==event.organizationId||context.handoff?.siteId!==event.siteId)return deny('HANDOFF_SCOPE');
   const candidate=servicePartnerUpdate({handoff:context.handoff,event:{...p,id:event.id,sourceApp:event.sourceApp,organizationId:event.organizationId,siteId:event.siteId,occurredAt:event.occurredAt},grant:{...context.grant,transportVerified:true},now});
   if(candidate.status!=='ready_for_atomic_partner_update')return candidate;
-  return {status:'ready_for_integration_record',reference:candidate.eventId,kind:'service_proposal',candidate};
+  return {status:'ready_for_integration_record',reference:candidate.handoffId+':'+candidate.expectedVersion,kind:'service_proposal',candidate};
  }
  return deny('SOURCE');
 }

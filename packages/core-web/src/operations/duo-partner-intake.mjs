@@ -7,7 +7,7 @@ const deny=reason=>({status:'rejected',reason});
 export async function receivePartner({raw,signature,keyId,repository,resolveKey,decide,now=Date.now()}={}){
  if(!Buffer.isBuffer(raw)||!raw.length||raw.length>4096||!/^v1=[a-f0-9]{64}$/.test(signature??'')||!id(keyId)||!Number.isSafeInteger(now)||now<0||typeof resolveKey!=='function'||typeof decide!=='function'||typeof repository?.transaction!=='function')return deny('TRANSPORT');
  const key=await resolveKey(keyId);
- if(!key||key.status!=='active'||!Buffer.isBuffer(key.secret)||key.secret.length<32||!Number.isSafeInteger(key.expiresAt)||now>=key.expiresAt)return deny('KEY');
+ if(!key||key.status!=='active'||!id(key.grantId)||!Buffer.isBuffer(key.secret)||key.secret.length<32||!Number.isSafeInteger(key.expiresAt)||now>=key.expiresAt)return deny('KEY');
  const mac=createHmac('sha256',key.secret).update(raw).digest();
  if(!timingSafeEqual(mac,Buffer.from(signature.slice(3),'hex')))return deny('SIGNATURE');
  let event;try{event=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(raw))}catch{return deny('JSON')}
@@ -21,6 +21,8 @@ export async function receivePartner({raw,signature,keyId,repository,resolveKey,
   if(prior)return prior.digest===digest?{status:'recorded',reference:prior.reference,replayed:true}:deny('REFERENCE_COLLISION');
   const result=await decide(event,context,now);
   if(result?.status!=='ready_for_integration_record')return result??deny('DECISION');
+  if(typeof tx.findReference!=='function')throw Error('REFERENCE_CHECK_REQUIRED');
+  if(await tx.findReference(event,result))return deny('BUSINESS_REFERENCE_COLLISION');
   const saved=await tx.append(event,digest,result);
   if(!saved||saved.reference!==result.reference)throw Error('COMMIT_ACK_REQUIRED');
   return {status:'recorded',reference:saved.reference,replayed:false};
