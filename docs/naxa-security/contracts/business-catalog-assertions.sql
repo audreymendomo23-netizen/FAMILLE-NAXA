@@ -39,4 +39,17 @@ do $q$begin
  if exists(select 1 from public.sec_business_catalog) then raise exception 'operator catalog leak';end if;
  begin perform public.sec_catalog_action('10000000-0000-0000-0000-000000000281','20000000-0000-0000-0000-000000000281',gen_random_uuid(),'create',null,'{"kind":"customer","label":"Denied","reference":"X"}');raise exception 'operator write';exception when insufficient_privilege then null;end;
 end $q$;
+select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000281',true);
+do $q$declare o uuid:='10000000-0000-0000-0000-000000000281';s uuid:='20000000-0000-0000-0000-000000000281';t uuid;co uuid;cu uuid;e uuid:=gen_random_uuid();d jsonb;v jsonb;begin
+ select id into t from public.sec_business_catalog where reference='T1';select id into cu from public.sec_business_catalog where reference='C1';co:=gen_random_uuid();
+ perform public.sec_catalog_action(o,s,co,'create',null,jsonb_build_object('kind','contract','label','Current contract','reference','CO2','parent_id',cu,'valid_from',current_date-1,'valid_until',current_date+10,'amount_fcfa',50000));
+ d:=jsonb_build_object('contract_id',co,'reason','QA assignment');v:=public.sec_catalog_action(o,s,e,'contract_assign',t,d);
+ if v->>'assignment_id'<>e::text or v->>'assignment_state'<>'assigned' or v<>public.sec_catalog_action(o,s,e,'contract_assign',t,d) then raise exception 'assignment receipt';end if;
+ begin perform public.sec_catalog_action(o,s,gen_random_uuid(),'contract_assign',t,d);raise exception 'duplicate assignment';exception when invalid_parameter_value then null;end;
+ begin perform public.sec_catalog_action(o,s,gen_random_uuid(),'archive',co,'{}');raise exception 'active assignment archive';exception when invalid_parameter_value then null;end;
+ v:=public.sec_contract_assignments(o,s,t);if v->'rows'->0->>'assignment_state'<>'assigned' then raise exception 'assignment list';end if;
+ v:=public.sec_catalog_action(o,s,gen_random_uuid(),'contract_release',t,jsonb_build_object('contract_id',co,'reason','QA release'));
+ if v->>'assignment_id'<>e::text or public.sec_contract_assignments(o,s,t)->'rows'->0->>'assignment_state'<>'released' then raise exception 'release history';end if;
+ perform public.sec_catalog_action(o,s,gen_random_uuid(),'archive',co,'{}');
+end $q$;
 reset role;rollback;

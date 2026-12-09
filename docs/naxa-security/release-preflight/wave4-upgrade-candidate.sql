@@ -5,6 +5,7 @@ SET LOCAL statement_timeout='120s';
 SELECT pg_advisory_xact_lock(hashtext('naxa-security-wave4-upgrade'));
 DO $guard$
 BEGIN
+ IF to_regprocedure('public.sec_contract_assignments(uuid,uuid,uuid)') IS NOT NULL OR to_regprocedure('public.sec_attendance_pointer(uuid,uuid)') IS NOT NULL THEN RAISE EXCEPTION 'SECURITY upgrade baseline mismatch: assignment or pointer already exists'; END IF;
  IF to_regprocedure('public.sec_presence_overtime(uuid,uuid,text,uuid,uuid,jsonb)') IS NOT NULL OR to_regprocedure('sec_private.presence_overtime(uuid,uuid,text,uuid,uuid,jsonb)') IS NOT NULL THEN RAISE EXCEPTION 'SECURITY upgrade baseline mismatch: overtime already exists'; END IF;
  IF to_regprocedure('public.sec_presence_period(uuid,uuid,timestamptz,timestamptz)') IS NOT NULL THEN RAISE EXCEPTION 'SECURITY upgrade baseline mismatch: presence period already exists'; END IF;
  IF NOT EXISTS (SELECT 1 FROM pg_proc p JOIN pg_language l ON l.oid=p.prolang WHERE p.oid=to_regprocedure('sec_private.erp_action(uuid,uuid,uuid,text,uuid,jsonb)') AND l.lanname='plpgsql' AND p.prosecdef=true AND p.proconfig=ARRAY['search_path=pg_catalog'] AND p.prosrc=$old_sec_private_erp_action$
@@ -502,7 +503,7 @@ begin
  insert into public.sec_erp_events(id,organization_id,site_id,actor_id,operation,target_id,detail_hash,receipt) values(p_event,p_org,p_site,auth.uid(),p_op,p_target,h,out);return out;
 end $f$;
 create or replace function sec_private.catalog_action(p_org uuid,p_site uuid,p_event uuid,p_op text,p_target uuid,p_detail jsonb) returns jsonb language plpgsql security definer set search_path=pg_catalog as $f$
-declare k text;row public.sec_business_catalog%rowtype;old public.sec_business_catalog_events%rowtype;h text;v jsonb;delta bigint;parent uuid;member uuid;device uuid;d1 date;d2 date;money bigint;minimum_value bigint;before_revision jsonb;after_revision jsonb;new_label text;new_until date;revision_reason text;
+declare k text;row public.sec_business_catalog%rowtype;old public.sec_business_catalog_events%rowtype;h text;v jsonb;delta bigint;parent uuid;member uuid;device uuid;d1 date;d2 date;money bigint;minimum_value bigint;before_revision jsonb;after_revision jsonb;new_label text;new_until date;revision_reason text;link_id uuid;link_row public.sec_business_catalog%rowtype;active_link uuid;link_reason text;
 begin
  if coalesce(sec_private.field_role(p_org,p_site),'') not in ('owner','manager') then raise exception 'manager required' using errcode='42501';end if;
  if p_event is null or p_op is null or jsonb_typeof(p_detail) is distinct from 'object' or octet_length(p_detail::text)>4096 then raise exception 'invalid request' using errcode='22023';end if;
@@ -524,12 +525,23 @@ begin
   if k='partner' and (d1 is null or d2 is null) then raise exception 'partner authorization dates required' using errcode='22023';end if;
   insert into public.sec_business_catalog(id,organization_id,site_id,kind,label,reference,parent_id,member_id,device_id,valid_from,valid_until,amount_fcfa,minimum,created_by)
   values(p_event,p_org,p_site,k,trim(p_detail->>'label'),p_detail->>'reference',parent,member,device,d1,d2,money,minimum_value,auth.uid()) returning * into row;
- elsif p_op in ('archive','stock_move','revise') then
+ elsif p_op in ('archive','stock_move','revise','contract_assign','contract_release') then
   select * into row from public.sec_business_catalog where id=p_target and organization_id=p_org and site_id=p_site for update;
   if not found then raise exception 'target denied' using errcode='42501';end if;
   if row.state<>'active' then raise exception 'inactive target' using errcode='22023';end if;
-  if p_op='archive' then
-   if p_detail<>'{}'::jsonb or (row.kind='part' and row.quantity<>0) or exists(select 1 from public.sec_business_catalog where parent_id=row.id and state='active') then raise exception 'active dependencies or stock' using errcode='22023';end if;
+  if p_op in ('contract_assign','contract_release') then
+   if row.kind<>'team' or p_detail-'contract_id'-'reason'<>'{}'::jsonb or jsonb_typeof(p_detail->'contract_id') is distinct from 'string' or jsonb_typeof(p_detail->'reason') is distinct from 'string' then raise exception 'invalid assignment' using errcode='22023';end if;
+   link_id:=(p_detail->>'contract_id')::uuid;link_reason:=trim(p_detail->>'reason');
+   if length(link_reason) not between 1 and 200 or link_reason ~ '[[:cntrl:]]' then raise exception 'invalid assignment reason' using errcode='22023';end if;
+   select * into link_row from public.sec_business_catalog where id=link_id and organization_id=p_org and site_id=p_site and kind='contract' for update;
+   if not found then raise exception 'contract denied' using errcode='42501';end if;
+   select (e.receipt->>'contract_id')::uuid into active_link from public.sec_business_catalog_events e where e.organization_id=p_org and e.site_id=p_site and e.target_id=row.id and e.operation='contract_assign' and not exists(select 1 from public.sec_business_catalog_events z where z.organization_id=p_org and z.site_id=p_site and z.target_id=row.id and z.operation='contract_release' and z.receipt->>'assignment_id'=e.id::text);
+   if p_op='contract_assign' then
+    if active_link is not null or link_row.state<>'active' or (now() at time zone 'Africa/Douala')::date not between link_row.valid_from and link_row.valid_until then raise exception 'contract unavailable or team already assigned' using errcode='22023';end if;
+    if not exists(select 1 from public.sec_site_memberships sm join public.sec_memberships m using(organization_id,user_id) where sm.organization_id=p_org and sm.site_id=p_site and sm.user_id=row.member_id and sm.active and m.active and m.role in ('owner','manager','operator')) then raise exception 'member denied' using errcode='42501';end if;
+   elsif active_link is distinct from link_id then raise exception 'no matching active assignment' using errcode='22023';end if;
+  elsif p_op='archive' then
+   if p_detail<>'{}'::jsonb or (row.kind='part' and row.quantity<>0) or exists(select 1 from public.sec_business_catalog where parent_id=row.id and state='active') or exists(select 1 from public.sec_business_catalog_events e where e.organization_id=p_org and e.site_id=p_site and e.operation='contract_assign' and (e.target_id=row.id or e.receipt->>'contract_id'=row.id::text) and not exists(select 1 from public.sec_business_catalog_events z where z.organization_id=p_org and z.site_id=p_site and z.target_id=e.target_id and z.operation='contract_release' and z.receipt->>'assignment_id'=e.id::text)) then raise exception 'active dependencies or stock' using errcode='22023';end if;
    update public.sec_business_catalog set state='archived' where id=row.id returning * into row;
   elsif p_op='revise' then
    if p_detail-'label'-'reason'-'expected'-'minimum'-'valid_until'<>'{}'::jsonb or jsonb_typeof(p_detail->'label') is distinct from 'string' or jsonb_typeof(p_detail->'reason') is distinct from 'string' then raise exception 'invalid revision' using errcode='22023';end if;
@@ -556,6 +568,7 @@ begin
   end if;
  else raise exception 'unknown operation' using errcode='22023';end if;
  v:=jsonb_build_object('event_id',p_event,'organization_id',p_org,'site_id',p_site,'actor_id',auth.uid(),'operation',p_op,'target_id',row.id,'kind',row.kind,'state',row.state,'quantity',row.quantity,'below_minimum',row.kind='part' and row.quantity<=row.minimum,'physical_access',false);
+ if p_op in ('contract_assign','contract_release') then v:=v||jsonb_build_object('contract_id',link_id,'member_id',row.member_id,'assignment_state',case when p_op='contract_assign' then 'assigned' else 'released' end,'assignment_id',case when p_op='contract_assign' then p_event else (select e.id from public.sec_business_catalog_events e where e.organization_id=p_org and e.site_id=p_site and e.target_id=row.id and e.operation='contract_assign' and not exists(select 1 from public.sec_business_catalog_events z where z.organization_id=p_org and z.site_id=p_site and z.target_id=row.id and z.operation='contract_release' and z.receipt->>'assignment_id'=e.id::text)) end,'reason',link_reason);end if;
  if p_op='revise' then v:=v||jsonb_build_object('before',before_revision,'revision',after_revision,'reason',revision_reason);end if;
  insert into public.sec_business_catalog_events(id,organization_id,site_id,actor_id,operation,target_id,delta,detail_hash,receipt) values(p_event,p_org,p_site,auth.uid(),p_op,row.id,delta,h,v);return v;
 end $f$;
@@ -969,4 +982,34 @@ grant execute on function sec_private.presence_overtime(uuid,uuid,text,uuid,uuid
 create function public.sec_presence_overtime(p_org uuid,p_site uuid,p_op text,p_event uuid,p_shift uuid,p_detail jsonb default '{}'::jsonb) returns jsonb language sql security invoker set search_path=pg_catalog as $ot_rpc$select sec_private.presence_overtime(p_org,p_site,p_op,p_event,p_shift,p_detail)$ot_rpc$;
 revoke all on function public.sec_presence_overtime(uuid,uuid,text,uuid,uuid,jsonb) from public,anon,authenticated;
 grant execute on function public.sec_presence_overtime(uuid,uuid,text,uuid,uuid,jsonb) to authenticated;
+create function public.sec_contract_assignments(p_org uuid,p_site uuid,p_team uuid) returns jsonb language plpgsql stable security invoker set search_path=pg_catalog as $ca$
+declare v jsonb;begin
+ if coalesce(sec_private.field_role(p_org,p_site),'') not in ('owner','manager') or not exists(select 1 from public.sec_business_catalog where id=p_team and organization_id=p_org and site_id=p_site and kind='team') then raise exception 'assignment denied' using errcode='42501';end if;
+ select coalesce(jsonb_agg(e.receipt||jsonb_build_object('assignment_state',case when z.id is null then 'assigned' else 'released' end,'release_reason',z.receipt->>'reason') order by e.created_at desc,e.id),'[]'::jsonb) into v from (select * from public.sec_business_catalog_events where organization_id=p_org and site_id=p_site and target_id=p_team and operation='contract_assign' order by created_at desc,id limit 100)e left join public.sec_business_catalog_events z on z.organization_id=p_org and z.site_id=p_site and z.target_id=p_team and z.operation='contract_release' and z.receipt->>'assignment_id'=e.id::text;
+ return jsonb_build_object('organization_id',p_org,'site_id',p_site,'actor_id',auth.uid(),'team_id',p_team,'rows',v,'physical_access',false);
+end $ca$;
+revoke all on function public.sec_contract_assignments(uuid,uuid,uuid) from public,anon,authenticated;
+grant execute on function public.sec_contract_assignments(uuid,uuid,uuid) to authenticated;
+create function public.sec_attendance_pointer(p_org uuid,p_site uuid) returns jsonb language plpgsql stable security invoker set search_path=pg_catalog as $ptr$
+declare r text;sh public.sec_shifts%rowtype;x record;phase text:='off_duty';next_actions jsonb:='[]';recent jsonb;team jsonb:='[]';n bigint;last_at timestamptz;pending integer:=0;anomaly boolean:=false;
+begin
+ r:=sec_private.field_role(p_org,p_site);
+ if coalesce(r,'') not in ('owner','manager','operator') then raise exception 'pointer denied' using errcode='42501';end if;
+ select count(*) into n from public.sec_shifts where organization_id=p_org and site_id=p_site and agent_id=auth.uid() and state='accepted' and starts_at<=now() and ends_at>=now();
+ if n=1 then
+  select * into sh from public.sec_shifts where organization_id=p_org and site_id=p_site and agent_id=auth.uid() and state='accepted' and starts_at<=now() and ends_at>=now();
+  for x in select * from (select id,action,observed_at,state from public.sec_attendance_drafts where organization_id=p_org and site_id=p_site and reporter_id=auth.uid() and observed_at between sh.starts_at and sh.ends_at and state<>'rejected' union all select id,kind,observed_at,case when state='approved' then 'reviewed' else 'pending_review' end from public.sec_presence_exceptions where organization_id=p_org and site_id=p_site and shift_id=sh.id and worker_id=auth.uid() and kind<>'absence' and state<>'rejected') q order by observed_at,id loop
+   if x.state='pending_review' then pending:=pending+1;end if;
+   if last_at is not null and x.observed_at<=last_at then anomaly:=true;exit;end if;
+   if phase='off_duty' and x.action='arrival' then phase:='on_duty';elsif phase='on_duty' and x.action='pause_start' then phase:='on_break';elsif phase='on_break' and x.action='pause_end' then phase:='on_duty';elsif phase='on_duty' and x.action='departure' then phase:='finished';else anomaly:=true;exit;end if;
+   last_at:=x.observed_at;
+  end loop;
+  if anomaly then phase:='review_required';else next_actions:=case phase when 'off_duty' then '["arrival"]'::jsonb when 'on_duty' then '["pause_start","departure"]'::jsonb when 'on_break' then '["pause_end"]'::jsonb else '[]'::jsonb end;end if;
+ elsif n>1 then phase:='review_required';end if;
+ select coalesce(jsonb_agg(to_jsonb(d) order by d.observed_at desc,d.id),'[]'::jsonb) into recent from (select id,action,state,observed_at,accuracy_m from public.sec_attendance_drafts where organization_id=p_org and site_id=p_site and reporter_id=auth.uid() order by observed_at desc,id limit 20)d;
+ if r in ('owner','manager') then select coalesce(jsonb_agg(to_jsonb(d) order by d.observed_at desc,d.id),'[]'::jsonb) into team from (select id,reporter_id,action,state,observed_at,accuracy_m from public.sec_attendance_drafts where organization_id=p_org and site_id=p_site order by observed_at desc,id limit 50)d;end if;
+ return jsonb_build_object('organization_id',p_org,'site_id',p_site,'actor_id',auth.uid(),'shift_id',sh.id,'phase',phase,'pending',pending,'allowed_actions',next_actions,'mine',recent,'team',team,'can_manage',r in ('owner','manager'),'physical_presence_certified',false);
+end $ptr$;
+revoke all on function public.sec_attendance_pointer(uuid,uuid) from public,anon,authenticated;
+grant execute on function public.sec_attendance_pointer(uuid,uuid) to authenticated;
 COMMIT;

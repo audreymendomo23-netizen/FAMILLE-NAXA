@@ -64,4 +64,26 @@ grant execute on function sec_private.presence_qr(uuid,uuid,uuid,text,uuid,jsonb
 create function public.sec_presence_qr(p_org uuid,p_site uuid,p_event uuid,p_op text,p_target uuid,p_detail jsonb) returns jsonb language sql security invoker set search_path=pg_catalog as $r$select sec_private.presence_qr(p_org,p_site,p_event,p_op,p_target,p_detail)$r$;
 revoke all on function public.sec_presence_qr(uuid,uuid,uuid,text,uuid,jsonb) from public,anon;
 grant execute on function public.sec_presence_qr(uuid,uuid,uuid,text,uuid,jsonb) to authenticated;
+create function public.sec_attendance_pointer(p_org uuid,p_site uuid) returns jsonb language plpgsql stable security invoker set search_path=pg_catalog as $ptr$
+declare r text;sh public.sec_shifts%rowtype;x record;phase text:='off_duty';next_actions jsonb:='[]';recent jsonb;team jsonb:='[]';n bigint;last_at timestamptz;pending integer:=0;anomaly boolean:=false;
+begin
+ r:=sec_private.field_role(p_org,p_site);
+ if coalesce(r,'') not in ('owner','manager','operator') then raise exception 'pointer denied' using errcode='42501';end if;
+ select count(*) into n from public.sec_shifts where organization_id=p_org and site_id=p_site and agent_id=auth.uid() and state='accepted' and starts_at<=now() and ends_at>=now();
+ if n=1 then
+  select * into sh from public.sec_shifts where organization_id=p_org and site_id=p_site and agent_id=auth.uid() and state='accepted' and starts_at<=now() and ends_at>=now();
+  for x in select * from (select id,action,observed_at,state from public.sec_attendance_drafts where organization_id=p_org and site_id=p_site and reporter_id=auth.uid() and observed_at between sh.starts_at and sh.ends_at and state<>'rejected' union all select id,kind,observed_at,case when state='approved' then 'reviewed' else 'pending_review' end from public.sec_presence_exceptions where organization_id=p_org and site_id=p_site and shift_id=sh.id and worker_id=auth.uid() and kind<>'absence' and state<>'rejected') q order by observed_at,id loop
+   if x.state='pending_review' then pending:=pending+1;end if;
+   if last_at is not null and x.observed_at<=last_at then anomaly:=true;exit;end if;
+   if phase='off_duty' and x.action='arrival' then phase:='on_duty';elsif phase='on_duty' and x.action='pause_start' then phase:='on_break';elsif phase='on_break' and x.action='pause_end' then phase:='on_duty';elsif phase='on_duty' and x.action='departure' then phase:='finished';else anomaly:=true;exit;end if;
+   last_at:=x.observed_at;
+  end loop;
+  if anomaly then phase:='review_required';else next_actions:=case phase when 'off_duty' then '["arrival"]'::jsonb when 'on_duty' then '["pause_start","departure"]'::jsonb when 'on_break' then '["pause_end"]'::jsonb else '[]'::jsonb end;end if;
+ elsif n>1 then phase:='review_required';end if;
+ select coalesce(jsonb_agg(to_jsonb(d) order by d.observed_at desc,d.id),'[]'::jsonb) into recent from (select id,action,state,observed_at,accuracy_m from public.sec_attendance_drafts where organization_id=p_org and site_id=p_site and reporter_id=auth.uid() order by observed_at desc,id limit 20)d;
+ if r in ('owner','manager') then select coalesce(jsonb_agg(to_jsonb(d) order by d.observed_at desc,d.id),'[]'::jsonb) into team from (select id,reporter_id,action,state,observed_at,accuracy_m from public.sec_attendance_drafts where organization_id=p_org and site_id=p_site order by observed_at desc,id limit 50)d;end if;
+ return jsonb_build_object('organization_id',p_org,'site_id',p_site,'actor_id',auth.uid(),'shift_id',sh.id,'phase',phase,'pending',pending,'allowed_actions',next_actions,'mine',recent,'team',team,'can_manage',r in ('owner','manager'),'physical_presence_certified',false);
+end $ptr$;
+revoke all on function public.sec_attendance_pointer(uuid,uuid) from public,anon,authenticated;
+grant execute on function public.sec_attendance_pointer(uuid,uuid) to authenticated;
 commit;

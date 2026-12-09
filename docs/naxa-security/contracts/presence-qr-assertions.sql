@@ -20,4 +20,9 @@ do $q$declare e uuid:=gen_random_uuid();v jsonb;d jsonb:=jsonb_build_object('tok
 end $q$;
 select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000411',true);
 select public.sec_field_action('10000000-0000-0000-0000-000000000411','20000000-0000-0000-0000-000000000411',gen_random_uuid(),'attendance',(select id from public.sec_attendance_drafts where qr_challenge_id='50000000-0000-0000-0000-000000000411'),'{"next":"reviewed","reason":"QA review"}');
+select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000412',true);
+do $q$declare v jsonb;begin
+ v:=public.sec_attendance_pointer('10000000-0000-0000-0000-000000000411','20000000-0000-0000-0000-000000000411');
+ if v->>'physical_presence_certified'<>'false' or v->>'can_manage'<>'false' or jsonb_array_length(v->'team')<>0 then raise exception 'pointer scope';end if;
+end $q$;
 reset role;rollback;
