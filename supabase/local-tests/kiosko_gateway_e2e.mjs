@@ -136,6 +136,18 @@ try{
  await assert.rejects(invoke('declare_operation',{...dec,p_id:uid(145),p_reference:'123456'}));
  assert.equal((await invoke('workspace_records',{...p,p_section:'declarations',p_limit:100})).rows.length,4);
  console.log('PASS declarative intake: reference uniqueness, no cash before review, balance mismatch, historical review, dual recording and replay');
+ const cfg={...p,p_id:uid(150),p_mode:'team',p_above:500,p_om_bps:100,p_mtn_bps:0};
+ assert.deepEqual(await invoke('configure_declarations',cfg),await invoke('configure_declarations',cfg));
+ await assert.rejects(invoke('configure_declarations',{...cfg,p_id:uid(151),p_mode:'solo'}));
+ const b0=await bridge.treasury(),baseDec={...p,p_network:'OM',p_kind:'deposit',p_amount:200,p_observed:b0.om-200,p_occurred:new Date().toISOString()};
+ const draft=await invoke('declare_operation',{...baseDec,p_id:uid(152),p_reference:''});assert.equal(draft.reason,'missing_reference');assert.equal(draft.reference,null);assert.deepEqual(await bridge.treasury(),b0);
+ const direct=await invoke('declare_operation',{...baseDec,p_id:uid(153),p_reference:'SYNTH-DIRECT-153'});assert.equal(direct.status,'recorded_internal');assert.equal(direct.commission_estimate,2);assert.equal(direct.operator_verified,false);assert.deepEqual(await invoke('declare_operation',{...baseDec,p_id:uid(153),p_reference:'SYNTH-DIRECT-153'}),direct);
+ const b1=await bridge.treasury();assert.equal(b1.version,b0.version+1);assert.equal(b1.om,b0.om-200);
+ await assert.rejects(bridge.post({eventId:uid(154),kind:'deposit',network:'OM',amount:1,version:b1.version}));assert.deepEqual(await bridge.treasury(),b1);
+ const high=await invoke('declare_operation',{...baseDec,p_id:uid(155),p_reference:'SYNTH-HIGH-155',p_amount:600,p_observed:b1.om-600,p_occurred:new Date().toISOString()});assert.equal(high.reason,'threshold_or_role_review');assert.equal(high.status,'ready_for_review');assert.deepEqual(await bridge.treasury(),b1);
+ await assert.rejects(invoke('review_declaration',{...p,p_id:uid(155),p_decision:'record'}));
+ await review('review_declaration',{...p,p_id:uid(155),p_decision:'record'});
+ console.log('PASS approved declarative team threshold, missing reference draft, estimated commission, legacy bypass denied');
  assert.equal(context.billing_orgs[0].org_id,org);
  query("update famille_core.subscriptions set status='expired' where organization_id='"+org+"' and app_id='"+app+"'");
  const expired=await readWorkspaceContext(invoke);assert.equal(expired.sites.length,0);assert.equal(expired.billing_orgs[0].org_id,org);assert.equal((await bridge.subscription()).workspace_allowed,false);

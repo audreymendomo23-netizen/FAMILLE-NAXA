@@ -24,7 +24,7 @@ begin
   if r is null then raise exception 'event_conflict' using errcode='23505';end if;
  else
   if exists(select 1 from kiosko_private.journal where org_id=p_org and app_id=p_app and event_id=p_id) then raise exception 'event_conflict' using errcode='23505';end if;
-  r:=kiosko_private.post_manual(p_org,p_app,p_site,p_id,case when j.kind='deposit' then 'withdrawal' else 'deposit' end,j.network,j.amount,p_version);
+  r:=kiosko_private.post_manual_internal(p_org,p_app,p_site,p_id,case when j.kind='deposit' then 'withdrawal' else 'deposit' end,j.network,j.amount,p_version);
   insert into kiosko_private.compensations values(p_org,p_app,p_site,p_original,p_id,trim(p_reason),auth.uid());
  end if;
  return r||jsonb_build_object('original_id',p_original,'reason',trim(p_reason),'external_reversal',false);

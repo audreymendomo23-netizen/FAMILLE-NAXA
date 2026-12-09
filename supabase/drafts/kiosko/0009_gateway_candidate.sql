@@ -222,6 +222,10 @@ begin
   if (select count(*) from jsonb_object_keys(p_args))<>5 or not p_args ?& array['p_org','p_app','p_site','p_id','p_decision'] then raise exception 'invalid_args' using errcode='22023';end if;
   if jsonb_typeof(p_args->'p_org')<>'string' or jsonb_typeof(p_args->'p_app')<>'string' or jsonb_typeof(p_args->'p_site')<>'string' or jsonb_typeof(p_args->'p_id')<>'string' or jsonb_typeof(p_args->'p_decision')<>'string' then raise exception 'invalid_arg_type' using errcode='22023';end if;
   return kiosko_private.review_declaration((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_id')::uuid,(p_args->>'p_decision')::text);
+ when 'configure_declarations' then
+  if (select count(*) from jsonb_object_keys(p_args))<>8 or not p_args ?& array['p_org','p_app','p_site','p_id','p_mode','p_above','p_om_bps','p_mtn_bps'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if jsonb_typeof(p_args->'p_org')<>'string' or jsonb_typeof(p_args->'p_app')<>'string' or jsonb_typeof(p_args->'p_site')<>'string' or jsonb_typeof(p_args->'p_id')<>'string' or jsonb_typeof(p_args->'p_mode')<>'string' or jsonb_typeof(p_args->'p_above')<>'number' or jsonb_typeof(p_args->'p_om_bps')<>'number' or jsonb_typeof(p_args->'p_mtn_bps')<>'number' then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.configure_declarations((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_id')::uuid,(p_args->>'p_mode')::text,(p_args->>'p_above')::bigint,(p_args->>'p_om_bps')::integer,(p_args->>'p_mtn_bps')::integer);
  else raise exception 'unknown_operation' using errcode='22023';
  end case;
 end;

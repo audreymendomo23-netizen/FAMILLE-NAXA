@@ -47,7 +47,10 @@ begin
   if not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
   select coalesce(jsonb_agg(to_jsonb(q)),'[]'::jsonb) into rows from (select event_id,sale_id,customer_id,amount,reference,actor,reviewer,status from kiosko_private.sale_settlements where org_id=p_org and app_id=p_app and site_id=p_site order by event_id limit p_limit+1) q;
  when 'declarations' then
-  select coalesce(jsonb_agg(to_jsonb(q)),'[]'::jsonb) into rows from (select event_id,actor,network,kind,amount,reference,observed_after,expected_after,occurred_at,status,reason from kiosko_private.declarations where org_id=p_org and app_id=p_app and site_id=p_site order by created_at desc,event_id limit p_limit+1) q;
+  select coalesce(jsonb_agg(to_jsonb(q)),'[]'::jsonb) into rows from (select event_id,actor,network,kind,amount,reference,observed_after,expected_after,commission_estimate,review_mode,occurred_at,status,reason from kiosko_private.declarations where org_id=p_org and app_id=p_app and site_id=p_site order by created_at desc,event_id limit p_limit+1) q;
+ when 'declaration_policy' then
+  if not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
+  select coalesce(jsonb_agg(to_jsonb(q)),'[]'::jsonb) into rows from (select event_id,mode,review_above,om_bps,mtn_bps,created_at from kiosko_private.declaration_policies where org_id=p_org and app_id=p_app and site_id=p_site order by created_at desc,event_id desc limit 1)q;
  else raise exception 'unknown_section' using errcode='22023';
  end case;
  return jsonb_build_object('org_id',p_org,'app_id',p_app,'site_id',p_site,'section',p_section,'truncated',jsonb_array_length(rows)>p_limit,'rows',case when jsonb_array_length(rows)>p_limit then rows-p_limit else rows end);
