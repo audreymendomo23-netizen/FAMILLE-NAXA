@@ -4,6 +4,9 @@ import android.content.Context
 import android.content.ContextWrapper
 import android.graphics.Bitmap
 import android.graphics.Matrix
+import android.util.Size
+import androidx.camera.core.resolutionselector.ResolutionSelector
+import androidx.camera.core.resolutionselector.ResolutionStrategy
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageCapture
 import androidx.camera.core.ImageCaptureException
@@ -46,10 +49,11 @@ private fun profileCameraOwner(context:Context):LifecycleOwner? =
  val active=remember{AtomicBoolean(true)}
  val previewView=remember(context){PreviewView(context).apply{implementationMode=PreviewView.ImplementationMode.COMPATIBLE;scaleType=PreviewView.ScaleType.FILL_CENTER}}
  val preview=remember{Preview.Builder().build()}
- val capture=remember{ImageCapture.Builder().setCaptureMode(ImageCapture.CAPTURE_MODE_MAXIMIZE_QUALITY).build()}
+ val capture=remember{ImageCapture.Builder().setCaptureMode(ImageCapture.CAPTURE_MODE_MAXIMIZE_QUALITY).setResolutionSelector(ResolutionSelector.Builder().setResolutionStrategy(ResolutionStrategy(Size(1600,1200),ResolutionStrategy.FALLBACK_RULE_CLOSEST_LOWER_THEN_HIGHER)).build()).build()}
  var ready by remember{mutableStateOf(false)}
  var busy by remember{mutableStateOf(false)}
  fun allowed()=active.get()&&owner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)&&authorized()
+ fun dismiss(){active.set(false);close()}
  DisposableEffect(owner,previewView){
   var provider:ProcessCameraProvider?=null
   val observer=LifecycleEventObserver{_,event->if(event==Lifecycle.Event.ON_STOP){active.set(false);provider?.unbind(preview,capture);close()}}
@@ -74,7 +78,7 @@ private fun profileCameraOwner(context:Context):LifecycleOwner? =
    worker.shutdown()
   }
  }
- Dialog(onDismissRequest={close()},properties=DialogProperties(securePolicy=SecureFlagPolicy.SecureOn)){
+ Dialog(onDismissRequest={dismiss()},properties=DialogProperties(securePolicy=SecureFlagPolicy.SecureOn)){
   Surface(shape=MaterialTheme.shapes.large){
    Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
     Text(labels[0],style=MaterialTheme.typography.titleLarge)
@@ -93,6 +97,7 @@ private fun profileCameraOwner(context:Context):LifecycleOwner? =
         var rotated:Bitmap?=null
         val value=try{
          if(!active.get())null else{
+          require(image.width>0&&image.height>0&&image.width.toLong()*image.height<=16_000_000L)
           val bitmap=image.toBitmap();raw=bitmap
           val matrix=Matrix().apply{postRotate(image.imageInfo.rotationDegrees.toFloat())}
           val upright=Bitmap.createBitmap(bitmap,0,0,bitmap.width,bitmap.height,matrix,true);rotated=upright
@@ -106,7 +111,7 @@ private fun profileCameraOwner(context:Context):LifecycleOwner? =
       })
      }catch(_:Exception){busy=false;if(allowed())failure()}
     },modifier=Modifier.fillMaxWidth().testTag("living-camera-capture")){Text(labels[3])}
-    TextButton(onClick={close()},modifier=Modifier.fillMaxWidth().testTag("living-camera-close")){Text(labels[4])}
+    TextButton(onClick={dismiss()},modifier=Modifier.fillMaxWidth().testTag("living-camera-close")){Text(labels[4])}
    }
   }
  }
