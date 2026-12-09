@@ -86,8 +86,8 @@ internal fun livingQualifiedProgress(value:String?,progress:Float?):Float?=
 
 @Composable internal fun LivingMetricProgress(progress:Float,modifier:Modifier=Modifier){
  require(progress.isFinite()&&progress in 0f..1f)
- val motionEnabled=android.animation.ValueAnimator.areAnimatorsEnabled()
- val visual by animateFloatAsState(progress,animationSpec=if(motionEnabled)tween(300) else snap(),label="living-metric-progress")
+ val motionEnabled=livingMotionEnabled()
+ val visual by animateFloatAsState(progress,animationSpec=livingMotionSpec(motionEnabled,300),label="living-metric-progress")
  // Expose the confirmed value to assistive technology, not the intermediate animation.
  Box(modifier.fillMaxWidth().semantics{progressBarRangeInfo=ProgressBarRangeInfo(progress,0f..1f)}){
   LinearProgressIndicator(progress={visual.coerceIn(0f,1f)},modifier=Modifier.fillMaxWidth().clearAndSetSemantics{})
@@ -124,7 +124,7 @@ internal enum class LivingPanelState { LOADING, EMPTY, ERROR, OFFLINE }
  val c=MaterialTheme.colorScheme
  Column(modifier.fillMaxWidth().padding(vertical=LivingSpace.lg),verticalArrangement=Arrangement.spacedBy(LivingSpace.sm)){
   if(state==LivingPanelState.LOADING){
-   if(android.animation.ValueAnimator.areAnimatorsEnabled())LinearProgressIndicator(Modifier.fillMaxWidth())
+   if(livingMotionEnabled())LinearProgressIndicator(Modifier.fillMaxWidth())
    else LivingSkeletonBlock(Modifier.fillMaxWidth().height(4.dp).clearAndSetSemantics{progressBarRangeInfo=ProgressBarRangeInfo.Indeterminate})
   }
   Text(title,style=MaterialTheme.typography.titleMedium,color=if(state==LivingPanelState.ERROR)c.error else c.onSurface)
