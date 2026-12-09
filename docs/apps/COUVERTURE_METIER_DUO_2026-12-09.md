@@ -6,8 +6,8 @@ Révision antérieure vérifiée f83d753752182eb4c4e5579daa0b86a43aef1d9c. CDC H
 | 1 Organisation | A identité, consolidation, licence | profil de droits configurable candidat construit; administration et autorisation serveur réelles |
 | 2 PMS | A réservation, tarification, chambre, clé; N réception | prolongation, changement, liste attente, no-show, registre légal |
 | 3 Commercial | A groupes, salles | devis événement complet, contrats, participants |
-| 4 Distribution | A calendrier normalisé, projection, suggestion tarifaire | codec iCal date-only construit; synchronisation réseau/horaires/récurrences, publication catalogue et validation réelle du tarif |
-| 5 CRM | A historique, points, avis/plaintes/préférences, parrainage conditionnel | roue, campagnes et activation des récompenses |
+| 4 Distribution | A calendrier normalisé, projection, suggestion tarifaire | codec iCal date-only construit; synchronisation réseau/horaires/récurrences, demande publique candidate; publication catalogue et validation réelle du tarif |
+| 5 CRM | A historique, points, avis/plaintes/préférences, parrainage conditionnel | échange de points et tirage promotionnel candidats; campagnes, arbitrages et activation réelle |
 | 6 Housekeeping | A linge, nettoyage, objets trouvés, affectation quotidienne | productivité et réalisation réelle |
 | 7 Restauration | A folio ZIPPLE; N room service | catalogue/menus, petit-déjeuner par chambre, API ZIPPLE |
 | 8 Prestations | A portail 4 entrées, demande partenaire | API NAXA SERVICES et confirmation réelle |
@@ -40,9 +40,9 @@ Révision antérieure vérifiée f83d753752182eb4c4e5579daa0b86a43aef1d9c. CDC H
 | 18 Opportunities | A publication/candidature, calcul affiliation conditionnel | arbitrage et activation affiliation, catalogue et paiement réel |
 | 19/40/41 Transferts, livret, Finder | A moteurs | signature, transfert réel, retour dossier, visites/replanification |
 | 20 Administration | A journal/RH/achats, mouvements grand livre, budget, règlements fournisseur | contrats, fiscalité, paie légale, approbations réelles |
-| 21–22 IA/BI | A radar et intelligence | IA assistée, contenus, scores agrégés conformes, exports |
+| 21–22 IA/BI | A radar et intelligence | agenda Premium avec conflits candidat; IA assistée, contenus, exports |
 | 23–24 Économie | A licence et Premium | moteur de partage net et frais datés construit; conventions 80/20, ventilation, taux réels et reversements à arbitrer |
-| 30 Connect | A projection 4 catégories | certification, API, mapping complet, retrait |
+| 30 Connect | A projection 4 catégories | cycle de certification candidat; API, mapping complet et retrait effectif |
 | 38–39 APE/convocation | A PV, convocation, contribution, cycle réunion et contrôle accès | visioconférence réelle, vote juridiquement validé, rappels |
 | 47 Addenda | A bulletin, radar, transport, prix | couverture exhaustive, actualisation, services Premium |
 
@@ -76,3 +76,7 @@ Hôtel §24 : photographie d'ouverture, chambres temporairement hors service inc
 
 ### Paramétrage métier — droits, frais, référentiels, quotas et recours (09/12/2026)
 Commun : contrôle candidat droits personnalisés par poste (plafond métier serveur, refus explicite, affectation, session/appareil, version), barèmes opérateurs datés et payeur configurable (aucun taux réel supposé), capacité contractuelle fondée sur preuve de coût (pas de quota fictif ni coupure d'accès essentiel automatique). Campus : référentiel pédagogique versionné et extension école distincte, recours disciplinaire et mesures positives avec validation humaine. 16/16 cas JS isolés, 16 tests Node écrits. Registre PARAMETRES_METIER_DUO_2026-12-09.md créé, couvre arbitrages §34 Campus et §22/24 Hôtel; distingue décisions validées, paramètres à approuver, dépendances externes. Cumul intervention 31/31 cas isolés (7 doubles tarifs), 33 tests Node ajoutés non exécutés. Acquis conservés, aucune activation réelle, aucun déploiement ni migration, aucune relance manuelle CI. Restent règles commerciales/légales à arbitrer, persistance, interfaces, intégrations et recettes.
+
+
+### BULK métier — fidélité, distribution, continuité pédagogique, Premium et Connect (09/12/2026)
+Hôtel : échange de points contre récompense avec stock/version; roue promotionnelle gratuite (aucune mise, politique et validation juridique requises, plafond, inventaire, anti-rejeu, randomInt serveur réel prévu, tirage à verrouiller et persister avant révélation); demande publique de réservation sans confirmation. Campus : récupération des cours manqués (partielle/totale/documentée), agenda Premium multi-écoles avec contrôle parent-access et conflits, certification Connect par preuves et suspension sans octroi automatique accès production. 19/19 cas JS isolés (4 tirage déterministe, 3 agenda avec double), 21 tests Node écrits dont intégrations non exécutées. Les politiques et tirages sont candidats non activés; aucune opération réelle, aucun déploiement/migration. Arbitrages restent à valider séparément. Acquis conservés.

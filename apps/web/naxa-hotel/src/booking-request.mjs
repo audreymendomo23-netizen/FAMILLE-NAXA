@@ -1,0 +1,7 @@
+// H11: public booking inquiry, never confirmed by public form.
+export function bookingRequest({hotel,offer,request,now,priorIds}={}){
+ const id=x=>typeof x==='string'&&x.trim()===x&&x.length>0,fail=reason=>({status:'rejected',reason});
+ const date=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x+'T00:00:00Z'))&&new Date(Date.parse(x+'T00:00:00Z')).toISOString().slice(0,10)===x;
+ if(!hotel||hotel.publicBookingEnabled!==true||!id(hotel.siteId)||!id(hotel.organizationId)||!offer||offer.siteId!==hotel.siteId||offer.organizationId!==hotel.organizationId||offer.status!=='published'||!id(offer.id)||!Number.isSafeInteger(offer.capacity)||offer.capacity<1||!Number.isSafeInteger(offer.validUntil)||!Number.isSafeInteger(now)||now<0||now>=offer.validUntil||!request||!id(request.id)||request.offerId!==offer.id||!date(request.arrival)||!date(request.departure)||request.arrival>=request.departure||!Number.isSafeInteger(request.guests)||request.guests<1||request.guests>offer.capacity||!id(request.contactRef)||request.contactConsent!==true||!Array.isArray(priorIds)||priorIds.includes(request.id))return fail('INVALID_REQUEST');
+ return {status:'ready_for_server_request',requestId:request.id,siteId:hotel.siteId,offerId:offer.id,arrival:request.arrival,departure:request.departure,guests:request.guests,contactRef:request.contactRef,reservationConfirmed:false,paymentRequired:false};
+}

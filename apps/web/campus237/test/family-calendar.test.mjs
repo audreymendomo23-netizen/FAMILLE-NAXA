@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {familyCalendarCore,familyCalendar} from '../src/family-calendar.mjs';
+const eq=assert.equal;const x={"context":{"level":2,"appId":"campus237","status":"active","expiresAt":200,"subscriptionActive":true,"grants":[{"childId":"a","schoolId":"s","active":true,"permissions":["consolidated_calendar"]},{"childId":"b","schoolId":"s2","active":true,"permissions":["consolidated_calendar"]}]},"children":[{"id":"a","schoolId":"s"},{"id":"b","schoolId":"s2"}],"events":[{"id":"e1","schoolId":"s","studentId":"a","start":150,"end":170,"kind":"meeting","status":"published","requiresParent":true},{"id":"e2","schoolId":"s2","studentId":"b","start":160,"end":180,"kind":"meeting","status":"published","requiresParent":true}],"now":100};
+const authorize=(ctx,resource,child,now)=>ctx.subscriptionActive===true&&ctx.expiresAt>now&&ctx.grants.some(g=>g.active&&g.childId===child.id&&g.schoolId===child.schoolId&&g.permissions.includes(resource));
+test("cross-school parent conflict",()=>(x=>eq(familyCalendarCore(x,authorize).conflicts.length,1))(x));
+test("unsubscribed premium denied",()=>(x=>eq(familyCalendarCore({...x,context:{...x.context,subscriptionActive:false}},authorize).status,'unavailable'))(x));
+test("foreign child event denied",()=>(x=>eq(familyCalendarCore({...x,events:[{...x.events[0],studentId:'other'}]},authorize).status,'unavailable'))(x));
+test('real parental permission gate',()=>assert.equal(familyCalendar(x).conflicts.length,1));

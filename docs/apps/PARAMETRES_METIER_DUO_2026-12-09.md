@@ -46,3 +46,7 @@
 - Paramètres versionnés avec dates et scope; approbation distincte proposée comme garde-fou, sans écrasement rétroactif.
 - Les valeurs des fixtures sont exclusivement synthétiques.
 - Reste à faire : validation de schémas par domaine, stockage, contrôle d'autorité réel, écrans, transactions, qualification.
+
+
+### BULK métier — fidélité, distribution, continuité pédagogique, Premium et Connect (09/12/2026)
+Hôtel : échange de points contre récompense avec stock/version; roue promotionnelle gratuite (aucune mise, politique et validation juridique requises, plafond, inventaire, anti-rejeu, randomInt serveur réel prévu, tirage à verrouiller et persister avant révélation); demande publique de réservation sans confirmation. Campus : récupération des cours manqués (partielle/totale/documentée), agenda Premium multi-écoles avec contrôle parent-access et conflits, certification Connect par preuves et suspension sans octroi automatique accès production. 19/19 cas JS isolés (4 tirage déterministe, 3 agenda avec double), 21 tests Node écrits dont intégrations non exécutées. Les politiques et tirages sont candidats non activés; aucune opération réelle, aucun déploiement/migration. Arbitrages restent à valider séparément. Acquis conservés.

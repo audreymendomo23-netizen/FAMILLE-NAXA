@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {loyaltyRedeem} from '../src/loyalty-redemption.mjs';
+const eq=assert.equal;const x={"account":{"organizationId":"o","siteId":"s","id":"a","customerId":"c","status":"active","points":100,"version":1},"reward":{"organizationId":"o","siteId":"s","id":"r","status":"active","pointsCost":50,"remaining":2,"version":1},"request":{"id":"q","accountId":"a","rewardId":"r","expectedVersion":1,"rewardVersion":1},"actor":{"organizationId":"o","siteId":"s","id":"u","customerId":"c","customerAuthorityVerified":true},"policy":{"organizationId":"o","siteId":"s","status":"approved","version":"v","from":0,"until":200,"maxPointsPerRedemption":100},"now":100,"priorIds":[]};
+test("redeem points and reserve stock",()=>(x=>{const r=loyaltyRedeem(x);eq(r.pointsAfter,50);eq(r.rewardRemaining,1)})(x));
+test("insufficient points",()=>(x=>eq(loyaltyRedeem({...x,account:{...x.account,points:10}}).reason,'INSUFFICIENT_POINTS'))(x));
+test("replay denied",()=>(x=>eq(loyaltyRedeem({...x,priorIds:['q']}).status,'review_required'))(x));
