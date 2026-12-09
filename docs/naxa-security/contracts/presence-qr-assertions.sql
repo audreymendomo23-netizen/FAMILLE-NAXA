@@ -31,4 +31,19 @@ do $q$declare o uuid:='10000000-0000-0000-0000-000000000411';s uuid:='20000000-0
  begin perform public.sec_attendance_record(o,s,sh,gen_random_uuid(),'arrival',d);raise exception 'duplicate arrival accepted';exception when invalid_parameter_value then null;end;
  begin perform public.sec_attendance_record(o,s,sh,gen_random_uuid(),'pause_end',d);raise exception 'out of sequence accepted';exception when invalid_parameter_value then null;end;
 end $q$;
-reset role;rollback;
+-- Advance the fixture's QR arrival timestamp so the following fresh event is strictly later, without changing authorization.
+reset role;
+update public.sec_attendance_drafts set observed_at=now()-interval '1 minute' where qr_challenge_id='50000000-0000-0000-0000-000000000411';
+set local role authenticated;
+select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000412',true);
+do $q$declare o uuid:='10000000-0000-0000-0000-000000000411';s uuid:='20000000-0000-0000-0000-000000000411';sh uuid:='40000000-0000-0000-0000-000000000411';e uuid:=gen_random_uuid();v jsonb;d jsonb:=jsonb_build_object('lat',4,'lon',9,'accuracy_m',10,'observed_at',now(),'source','browser','mock_reported',null);begin
+ v:=public.sec_attendance_record(o,s,sh,e,'pause_start',d);
+ if v->>'state'<>'pending_review' or v->>'physical_presence_certified'<>'false' or v<>public.sec_attendance_record(o,s,sh,e,'pause_start',d) then raise exception 'guided receipt';end if;
+ if public.sec_attendance_pointer(o,s)->>'phase'<>'on_break' then raise exception 'guided phase';end if;
+end $q$;
+reset role;
+do $q$begin
+ if (select count(*) from public.sec_access_audit where organization_id='10000000-0000-0000-0000-000000000411' and operation='attendance_pointer_record')<>1 then raise exception 'guided audit missing or duplicate';end if;
+ begin insert into public.sec_access_audit(organization_id,site_id,actor_id,operation,object_id) values('10000000-0000-0000-0000-000000000411','20000000-0000-0000-0000-000000000411','00000000-0000-0000-0000-000000000412','unapproved_operation',gen_random_uuid());raise exception 'audit allowlist bypass';exception when check_violation then null;end;
+end $q$;
+rollback;

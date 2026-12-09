@@ -5,6 +5,7 @@ SET LOCAL statement_timeout='120s';
 SELECT pg_advisory_xact_lock(hashtext('naxa-security-wave4-upgrade'));
 DO $guard$
 BEGIN
+ IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conrelid='public.sec_access_audit'::regclass AND conname='sec_access_audit_operation_check' AND contype='c' AND convalidated AND pg_get_constraintdef(oid) LIKE '%presence_qr_consume%' AND pg_get_constraintdef(oid) NOT LIKE '%attendance_pointer_record%') THEN RAISE EXCEPTION 'SECURITY upgrade baseline mismatch: access audit constraint'; END IF;
  IF to_regprocedure('public.sec_attendance_record(uuid,uuid,uuid,uuid,text,jsonb)') IS NOT NULL OR to_regprocedure('sec_private.attendance_record(uuid,uuid,uuid,uuid,text,jsonb)') IS NOT NULL THEN RAISE EXCEPTION 'SECURITY upgrade baseline mismatch: attendance record already exists'; END IF;
  IF to_regprocedure('public.sec_contract_assignments(uuid,uuid,uuid)') IS NOT NULL OR to_regprocedure('public.sec_attendance_pointer(uuid,uuid)') IS NOT NULL THEN RAISE EXCEPTION 'SECURITY upgrade baseline mismatch: assignment or pointer already exists'; END IF;
  IF to_regprocedure('public.sec_presence_overtime(uuid,uuid,text,uuid,uuid,jsonb)') IS NOT NULL OR to_regprocedure('sec_private.presence_overtime(uuid,uuid,text,uuid,uuid,jsonb)') IS NOT NULL THEN RAISE EXCEPTION 'SECURITY upgrade baseline mismatch: overtime already exists'; END IF;
@@ -1042,4 +1043,6 @@ grant execute on function sec_private.attendance_record(uuid,uuid,uuid,uuid,text
 create function public.sec_attendance_record(p_org uuid,p_site uuid,p_shift uuid,p_event uuid,p_action text,p_detail jsonb) returns jsonb language sql security invoker set search_path=pg_catalog as $ar_rpc$select sec_private.attendance_record(p_org,p_site,p_shift,p_event,p_action,p_detail)$ar_rpc$;
 revoke all on function public.sec_attendance_record(uuid,uuid,uuid,uuid,text,jsonb) from public,anon,authenticated;
 grant execute on function public.sec_attendance_record(uuid,uuid,uuid,uuid,text,jsonb) to authenticated;
+ALTER TABLE public.sec_access_audit DROP CONSTRAINT sec_access_audit_operation_check;
+ALTER TABLE public.sec_access_audit ADD CONSTRAINT sec_access_audit_operation_check CHECK (operation IN ('evidence_download','site_members_read','integration_list_read','audit_export','retention_policy_change','environment_threshold_set','environment_threshold_remove','media_grant_revoke','media_open_authorized','alarm_ack','alarm_escalate','alarm_review','evidence_share_create','evidence_share_revoke','evidence_share_download','tracker_config','device_register','device_bind','device_revoke','support_attachment_add','support_attachment_revoke','support_attachment_download','support_agent_enable','support_agent_disable','evidence_inventory_read','evidence_integrity_check','presence_qr_issue','presence_qr_consume','presence_exception_submit','presence_exception_review','evidence_policy_change','attendance_pointer_record'));
 COMMIT;

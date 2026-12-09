@@ -1,5 +1,11 @@
 -- Disposable CI restoration only: reconstruct historical function bodies.
 BEGIN;
+CREATE TEMP TABLE qa_pointer_audit AS SELECT * FROM public.sec_access_audit WHERE operation='attendance_pointer_record';
+DELETE FROM public.sec_access_audit WHERE operation='attendance_pointer_record';
+ALTER TABLE public.sec_access_audit DROP CONSTRAINT sec_access_audit_operation_check;
+ALTER TABLE public.sec_access_audit ADD CONSTRAINT sec_access_audit_operation_check CHECK (operation IN ('evidence_download','site_members_read','integration_list_read','audit_export','retention_policy_change','environment_threshold_set','environment_threshold_remove','media_grant_revoke','media_open_authorized','alarm_ack','alarm_escalate','alarm_review','evidence_share_create','evidence_share_revoke','evidence_share_download','tracker_config','device_register','device_bind','device_revoke','support_attachment_add','support_attachment_revoke','support_attachment_download','support_agent_enable','support_agent_disable','evidence_inventory_read','evidence_integrity_check','presence_qr_issue','presence_qr_consume','presence_exception_submit','presence_exception_review','evidence_policy_change'));
+CREATE TABLE public.qa_pointer_audit_restore AS SELECT * FROM qa_pointer_audit;
+DROP TABLE qa_pointer_audit;
 DROP FUNCTION public.sec_attendance_record(uuid,uuid,uuid,uuid,text,jsonb);
 DROP FUNCTION sec_private.attendance_record(uuid,uuid,uuid,uuid,text,jsonb);
 DROP FUNCTION public.sec_contract_assignments(uuid,uuid,uuid);
