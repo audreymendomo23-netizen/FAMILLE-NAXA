@@ -42,8 +42,14 @@ import kotlinx.coroutines.CancellationException
  val leaseHeld=depositRows.sumOf{it.getLong("amount")*(if(it.getString("kind")=="received")1 else -1)}
  val leaseBalanceLabel=when(locale){"en"->"Lease deposit balance";"ff-CM"->"Caution heddiiɗe konngol";else->"Solde de caution du bail"}
  val held=deposits.sumOf{it.getLong("amount")*(if(it.getString("kind")=="received")1 else -1)}
- LaunchedEffect(focusRequest){if(!busy&&focusRequest?.first=="expense"){tab=0;charge="expense";quote=""}}
- Text(t[0],modifier=Modifier.livingFocusTarget(setOf("expense"),focusRequest),style=MaterialTheme.typography.titleLarge);(0..2).forEach{i->OutlinedButton(enabled=!busy,onClick={tab=i;amount="";ref="";date="";quote=""}){Text(t[i+1])}}
+ var appliedExpenseRequest by remember{mutableStateOf<Int?>(null)}
+ LaunchedEffect(focusRequest,busy){
+  val request=focusRequest
+  if(!busy&&request?.first=="expense"&&appliedExpenseRequest!=request.second){
+   tab=0;charge="expense";quote="";appliedExpenseRequest=request.second
+  }
+ }
+ Text(t[0],modifier=Modifier.testTag("living-expense-target").livingFocusTarget(setOf("expense"),focusRequest?.takeIf{it.second==appliedExpenseRequest}),style=MaterialTheme.typography.titleLarge);(0..2).forEach{i->OutlinedButton(enabled=!busy,onClick={tab=i;amount="";ref="";date="";quote=""}){Text(t[i+1])}}
  when(tab){
  0->{choice(t[4],rows("units").map{it.getString("id") to it.getString("label")},unit,{unit=it;quote=""});choice(t[6],listOf("quote" to t[14],"expense" to t[15]),charge,{charge=it;quote=""});field(7,description){description=it};OutlinedTextField(category,{category=it.take(80)},label={Text(cat[0])},enabled=!busy);OutlinedTextField(provider,{provider=it.take(120)},label={Text(more[0])},enabled=!busy);field(8,date){date=it};field(9,amount){amount=it};field(10,ref){ref=it};if(charge=="expense")choice(t[11],listOf("" to "—")+charges.filter{it.getString("kind")=="quote"&&it.getString("unit_id")==unit}.map{it.getString("id") to it.getString("reference")},quote,{quote=it})
  Button(enabled=!busy&&valid&&unit.isNotEmpty()&&description.trim().length>=3,onClick={run("record_charge",JSONObject().put("unit_id",unit).put("kind",charge).put("description",description.trim()).put("category",category.trim()).put("provider_name",provider.trim()).put("occurred_on",date).put("amount",amount.toLong()).put("reference",ref.trim()).put("quote_id",if(quote.isBlank())JSONObject.NULL else quote))}){Text(t[13])}
