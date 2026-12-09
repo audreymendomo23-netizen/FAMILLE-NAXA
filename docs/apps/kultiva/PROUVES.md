@@ -114,3 +114,6 @@ Follow-up : 48295187514 Android SUCCESS / Web FAILURE, job 148272801262, Browser
 | 48296764842 | CI field initial | in_progress |
 | 48296923091, 48297118078 | CI intermédiaires | cancelled |
 JUnit irrigation écrit, non attesté exécuté sur nouveau SHA. Aucun flux externe interrogé dans l'app, aucune qualification biologique, modèle vision, LLM, droits serveur ou notification prouvés.
+
+### Dernier contrôle de la passe 2
+CI 48296764842 (c003b368) : Web et Android SUCCESS confirmés. CI 48297471851 (a7785c17) : les deux jobs en cours au dernier contrôle; la nouvelle recette terrain, le portage natif irrigation et le correctif API24 restent à qualifier sur ce SHA. Le succès intermédiaire ne vaut pas clôture de la passe.
