@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {disciplineFollowup} from '../src/discipline-followup.mjs';
+const eq=assert.equal;const x={"decision":{"schoolId":"s","id":"d","studentId":"st","state":"notified","version":1,"authorId":"director"},"request":{"id":"r","decisionId":"d","expectedVersion":1,"action":"appeal","reasonRef":"reason"},"actor":{"schoolId":"s","id":"p","role":"parent_delegate","guardianAuthorityVerified":true,"studentId":"st"},"policy":{"schoolId":"s","status":"approved","version":"v","positiveMeasures":["encouragement"]}};
+test("appeal preserves history",()=>(x=>eq(disciplineFollowup(x).to,'appeal_pending'))(x));
+test("other child denied",()=>(x=>eq(disciplineFollowup({...x,actor:{...x.actor,studentId:'other'}}).status,'review_required'))(x));
+test("no automatic positive publication",()=>(x=>eq(disciplineFollowup({...x,decision:{...x.decision,state:'draft'},request:{...x.request,action:'recognize',measure:'encouragement',humanApproved:true},actor:{...c,id:'d2',role:'director',delegationVerified:true}}).publicAutomatically,false))(x));

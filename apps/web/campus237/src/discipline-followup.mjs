@@ -1,0 +1,9 @@
+// §13.2–4: appeal and positive measures with human review.
+export function disciplineFollowup({decision,request,actor,policy}={}){
+ const id=x=>typeof x==='string'&&x.trim()===x&&x.length>0,fail=reason=>({status:'review_required',reason});
+ if(!decision||!['id','schoolId','studentId'].every(k=>id(decision[k]))||!Number.isSafeInteger(decision.version)||decision.version<0||!request||!id(request.id)||request.decisionId!==decision.id||request.expectedVersion!==decision.version||!actor||!id(actor.id)||actor.schoolId!==decision.schoolId||!policy||policy.schoolId!==decision.schoolId||policy.status!=='approved'||!id(policy.version))return fail('INVALID_CONTEXT');
+ if(request.action==='appeal'&&decision.state==='notified'&&actor.role==='parent_delegate'&&actor.guardianAuthorityVerified===true&&actor.studentId===decision.studentId&&id(request.reasonRef))return {status:'ready_for_server_transaction',decisionId:decision.id,requestId:request.id,to:'appeal_pending',expectedVersion:decision.version,originalPreserved:true};
+ if(request.action==='resolve_appeal'&&decision.state==='appeal_pending'&&actor.role==='director'&&actor.id!==decision.authorId&&actor.delegationVerified===true&&request.humanApproved===true&&['upheld','withdrawn','amended'].includes(request.outcome)&&id(request.reasonRef))return {status:'ready_for_server_transaction',decisionId:decision.id,requestId:request.id,to:request.outcome,expectedVersion:decision.version,originalPreserved:true};
+ if(request.action==='recognize'&&decision.state==='draft'&&actor.role==='director'&&actor.delegationVerified===true&&request.humanApproved===true&&Array.isArray(policy.positiveMeasures)&&policy.positiveMeasures.includes(request.measure)&&id(request.reasonRef))return {status:'ready_for_server_transaction',decisionId:decision.id,requestId:request.id,to:'positive_measure_approved',expectedVersion:decision.version,publicAutomatically:false};
+ return fail('AUTHORIZED_REVIEW_REQUIRED');
+}

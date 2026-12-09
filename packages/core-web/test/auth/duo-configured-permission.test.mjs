@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {configuredPermission} from '../../src/auth/duo-configured-permission.mjs';
+const eq=assert.equal;const x={"session":{"appId":"naxa-hotel","organizationId":"o","userId":"u","status":"active","deviceActive":true,"siteIds":["s"],"profileId":"p","profileVersion":2,"domainPermissionCeiling":["room.clean"],"assignedResourceIds":["r"],"expiresAt":200},"profile":{"appId":"naxa-hotel","organizationId":"o","siteId":"s","id":"p","status":"approved","version":2,"from":0,"until":200,"allowed":["room.clean","billing.admin"],"denied":[],"assignmentOnly":true},"permission":"room.clean","resource":{"appId":"naxa-hotel","organizationId":"o","siteId":"s","id":"r"},"now":100};
+test("assigned room eligible",()=>(x=>eq(configuredPermission(x).status,'eligible_for_server_check'))(x));
+test("profile cannot escalate ceiling",()=>(x=>eq(configuredPermission({...x,permission:'billing.admin'}).reason,'PERMISSION_DENIED'))(x));
+test("unassigned room denied",()=>(x=>eq(configuredPermission({...x,resource:{...x.resource,id:'other'}}).reason,'ASSIGNMENT_REQUIRED'))(x));
+test("revoked device denied",()=>(x=>eq(configuredPermission({...x,session:{...x.session,deviceActive:false}}).reason,'SESSION_SCOPE'))(x));

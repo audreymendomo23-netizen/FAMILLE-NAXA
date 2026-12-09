@@ -3,7 +3,7 @@ Révision antérieure vérifiée f83d753752182eb4c4e5579daa0b86a43aef1d9c. CDC H
 
 | Hôtel §17 domaine | Acquis / nouveau | Reste ouvert |
 |---|---|---|
-| 1 Organisation | A identité, consolidation, licence | Administration réelle, rôles configurables |
+| 1 Organisation | A identité, consolidation, licence | profil de droits configurable candidat construit; administration et autorisation serveur réelles |
 | 2 PMS | A réservation, tarification, chambre, clé; N réception | prolongation, changement, liste attente, no-show, registre légal |
 | 3 Commercial | A groupes, salles | devis événement complet, contrats, participants |
 | 4 Distribution | A calendrier normalisé, projection, suggestion tarifaire | codec iCal date-only construit; synchronisation réseau/horaires/récurrences, publication catalogue et validation réelle du tarif |
@@ -26,14 +26,14 @@ Révision antérieure vérifiée f83d753752182eb4c4e5579daa0b86a43aef1d9c. CDC H
 
 | Campus chapitre | Acquis / nouveau | Reste ouvert |
 |---|---|---|
-| 2–4 Organisation/pédagogie | A droits candidats et consolidation | référentiels, calendrier, affectations, rôles |
+| 2–4 Organisation/pédagogie | A droits candidats et consolidation | référentiels et profils de droits configurables candidats; calendriers, affectations et activation réelle |
 | 5–6 Enrol/identité | A parcours nominal, exceptions, réinscription, fratries | carte signée, parcours transfert final et transactions |
 | 7 Paiement | A allocation/reçu; N audit | intégrations opérateur, preuve OCR/SMS, corrections, reversement |
 | 8 Cours | A teacher session; N capsule | programme, devoirs, progression, capture vidéo, études supervisées |
 | 9 Grading | A publication/radar/bulletin, correction, revue scan normalisé, clôture candidate | OCR réel, publication officielle et recalcul temps réel |
 | 10–11 Family/Gate | A droits et scan | vrais liens familles, badge signé, révocation, notifications |
 | 12 Sécurité | N revue signal normalisé | connecteur caméra, zones, protocoles et alertes réelles |
-| 13 Vie scolaire | A présence, discipline, accès infirmerie par finalité et urgences | recours complet, mesures positives et publication réelle |
+| 13 Vie scolaire | A présence, discipline, accès infirmerie par finalité et urgences | recours et mesures positives candidats construits; publication réelle et recettes |
 | 14–15 Communication | A modération; N messagerie | messages réels, appels, pièces, signalement/recours |
 | 16 Services | A cantine, bibliothèque, transport, internat, patrimoine, vente/retour boutique, réservation bibliothèque | repas/stock, incidents et transactions réelles |
 | 17 Knowledge | A droits, catalogue filtré | acquisition/licences, indexation et téléchargement réel autorisé |
@@ -41,7 +41,7 @@ Révision antérieure vérifiée f83d753752182eb4c4e5579daa0b86a43aef1d9c. CDC H
 | 19/40/41 Transferts, livret, Finder | A moteurs | signature, transfert réel, retour dossier, visites/replanification |
 | 20 Administration | A journal/RH/achats, mouvements grand livre, budget, règlements fournisseur | contrats, fiscalité, paie légale, approbations réelles |
 | 21–22 IA/BI | A radar et intelligence | IA assistée, contenus, scores agrégés conformes, exports |
-| 23–24 Économie | A licence et Premium | conventions 80/20, partage multi-écoles, frais et reversements à arbitrer |
+| 23–24 Économie | A licence et Premium | moteur de partage net et frais datés construit; conventions 80/20, ventilation, taux réels et reversements à arbitrer |
 | 30 Connect | A projection 4 catégories | certification, API, mapping complet, retrait |
 | 38–39 APE/convocation | A PV, convocation, contribution, cycle réunion et contrôle accès | visioconférence réelle, vote juridiquement validé, rappels |
 | 47 Addenda | A bulletin, radar, transport, prix | couverture exhaustive, actualisation, services Premium |
@@ -72,3 +72,7 @@ Hôtel : calcul devis/proforma/facture avec codes fiscaux datés approuvés et a
 
 ### Paramétrage métier — cycle, effectifs, partage et gouvernance (09/12/2026)
 Hôtel §24 : photographie d'ouverture, chambres temporairement hors service incluses, archives exclues, restauration exclusivement point ZIPPLE actif menu/commandes/caisse, calcul via hotelLicence, devis mensuel accepté obligatoire pour groupe/50+, aucune rétroactivité. Campus A-002/A-037 : census et traitement retard/tiers exigent politique approuvée, calcul distinct via schoolLicence. A-005/006/015 : partage net de frais opérateur avec convention approuvée, ventilation par poids et plus forts restes (proposition technique configurable, non décision commerciale), 80/20 jamais activé par défaut, versement non effectué. Commun : publication de politique datée, scope, séparation auteur/approbateur, version et intervalles non superposés; validation de contenu et transaction à raccorder. 15/15 vérifications JS isolées dont 7 avec doubles tarifs; 17 tests Node écrits non exécutés ici. Aucune valeur commerciale non validée, migration ou déploiement. Acquis préservés.
+
+
+### Paramétrage métier — droits, frais, référentiels, quotas et recours (09/12/2026)
+Commun : contrôle candidat droits personnalisés par poste (plafond métier serveur, refus explicite, affectation, session/appareil, version), barèmes opérateurs datés et payeur configurable (aucun taux réel supposé), capacité contractuelle fondée sur preuve de coût (pas de quota fictif ni coupure d'accès essentiel automatique). Campus : référentiel pédagogique versionné et extension école distincte, recours disciplinaire et mesures positives avec validation humaine. 16/16 cas JS isolés, 16 tests Node écrits. Registre PARAMETRES_METIER_DUO_2026-12-09.md créé, couvre arbitrages §34 Campus et §22/24 Hôtel; distingue décisions validées, paramètres à approuver, dépendances externes. Cumul intervention 31/31 cas isolés (7 doubles tarifs), 33 tests Node ajoutés non exécutés. Acquis conservés, aucune activation réelle, aucun déploiement ni migration, aucune relance manuelle CI. Restent règles commerciales/légales à arbitrer, persistance, interfaces, intégrations et recettes.

@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {curriculumConfiguration} from '../src/curriculum-configuration.mjs';
+const eq=assert.equal;const x={"programme":{"schoolId":"s","id":"p","sectionId":"sec","cycleId":"cy","levelId":"l","subjectId":"m","referenceAuthority":"authority","sourceRef":"src","yearId":"y","version":1,"status":"draft","kind":"school_extension","baseProgrammeId":"base","baseVersion":1,"baseVerified":true,"objectives":[{"id":"o","chapterRef":"ch","competencyRef":"co","minutes":60}],"periods":[{"id":"p1","kind":"custom","start":100,"end":200}]},"actor":{"schoolId":"s","id":"u","role":"curriculum_admin"}};
+test("school extension preserves official base",()=>(x=>eq(curriculumConfiguration(x).preserveOfficialReference,true))(x));
+test("missing official base denied",()=>(x=>eq(curriculumConfiguration({...x,programme:{...x.programme,baseVerified:false}}).reason,'OFFICIAL_BASE_REQUIRED'))(x));
+test("duplicate objective denied",()=>(x=>eq(curriculumConfiguration({...x,programme:{...x.programme,objectives:[...x.programme.objectives,...x.programme.objectives]}}).reason,'INVALID_OBJECTIVE'))(x));

@@ -1,0 +1,48 @@
+# Registre des paramètres métier — NAXA HOTEL / CAMPUS237
+09/12/2026. Révision source 769a299e41d8c35b03d54f3a8da33cbc3ab22ae8. Les décisions validées ne sont pas remises en cause. Les candidats ne sont ni des valeurs actives ni des preuves de recette.
+
+## NAXA HOTEL
+| Sujet | Statut | Règle / dépendance |
+|---|---|---|
+| Licence §24.1–6 | VALIDÉ CDC, moteur candidat | Mensuelle unique, inventaire initial, hors service temporaire inclus, retrait permanent exclu, restauration ZIPPLE effective, devis accepté groupe/50+, modification au renouvellement |
+| Réservation, annulation, acompte, no-show | CONFIGURABLE | Politique par établissement datée, aucun débit automatique sans preuve |
+| Prix chambre, remises, saison | CONFIGURABLE | Règles tarifaires et suggestion dynamique, approbation manager, pas de prix automatique |
+| Fidélité/parrainage/roue | À ARBITRER | Points et parrainage conditionnels; lots, plafonds, éligibilité, fréquence, validation juridique et tirage réel restent ouverts |
+| Droits par poste | CONFIGURABLE | Profil approuvé, plafond d'autorisation métier, refus explicite, affectation, version |
+| Quotas §24.9 | À ARBITRER | Limites par contrat et coût documenté; aucun quota fictif |
+| Support §22 | À ARBITRER | SLA, horaires, délais, priorités; pas de promesse automatique |
+| Fiscalité/registre voyageurs | À VALIDER PAR EXPERT | Barèmes datés, règles légales, pièces et conservation |
+| Frais opérateurs | À VALIDER PAR SOURCE | Barèmes par canal/montant/date, payeur configuré |
+| Installation/formation/déplacement | À ARBITRER | Devis unique séparé, pas d'abonnement par module standard |
+| LOYABLE | VALIDÉ CDC / ouvert partiel | Publication client hôtel actif gratuite; référencement externe et SLA à arbitrer |
+| Remises exceptionnelles | VALIDÉ CDC / à raccorder | Autorisation administration, motif, date, journal; aucune rétroactivité |
+
+## CAMPUS237 — registre §34
+| Identifiant | Statut | Paramètre / preuve attendue |
+|---|---|---|
+| A-001, A-003, A-004 | VALIDÉS CDC | Licence marginale 30/20/10 minimum 15 000; ACCESS gratuit; Premium familial distinct, barème conservé |
+| A-002 | CONFIGURABLE À APPROUVER | Recensement, date, traitement tardif; moteur construit |
+| A-005, A-006 | À ARBITRER | Maintien/remplacement/désactivation 80/20; ventilation par poids proposée, arrondi plus forts restes; aucune convention activée |
+| A-007 | À ARBITRER | Essai de deux semaines non activé par défaut |
+| A-008, A-009 | À ARBITRER | Affiliation et prix annonces; moteurs conditionnels, valeurs à valider |
+| A-010, A-011 | À ARBITRER | Ordre de couverture et modèles officiels; structure et référentiel versionnés configurables |
+| A-012, A-013 | EXTERNE | CarteScolaire et preuve opérateurs; partenariats/autorisations |
+| A-014, A-016 | EXPERT / SOURCE | CNPS/paie, frais opérateurs datés; moteur frais construit, données réelles absentes |
+| A-015 | CONVENTION | APEE, bénéficiaire vérifié et fonds distinct |
+| A-017 | JURIDIQUE | Droits de garde et preuve de mandat |
+| A-018, A-019, A-020 | QUALIFICATION MATÉRIEL/CONFORMITÉ | QR/NFC/Bluetooth, zones vidéo, seuils, rétention, tests humains |
+| A-021 | EXTERNE | Prestataire appels et coûts |
+| A-022 | EXTERNE | Licences Knowledge, partenaires, volume et budget |
+| A-023 | À ARBITRER | Traductions et relecteurs natifs, calendrier |
+| A-024, A-025, A-026 | JURIDIQUE | Transfert, identifiant transversal, écoles publiques |
+| A-027, A-028 | EXTERNE / CONFORMITÉ | Hébergement et accès SMS autorisé |
+| A-029, A-030 | CONFIGURABLE À APPROUVER | Quotas, coûts, formats, durée/fréquence/conservation médias |
+| A-036 | EXTERNE / CONTRAT | Connect : formats, champs, certification, SLA, réversibilité |
+| A-037 | À ARBITRER | Financeur, volumes et tarifs tiers, inclusion école et Premium, commissions, anti-double facturation |
+
+## Règles de gouvernance
+- Aucune valeur non arbitrée activée; un moteur doit refuser une politique non approuvée.
+- Le registre couvre les arbitrages du tableau §34 et les règles hôtelier §22/24 encore applicables; pas une preuve que les paramètres sont persistés ou que tous les champs sont disponibles dans une interface.
+- Paramètres versionnés avec dates et scope; approbation distincte proposée comme garde-fou, sans écrasement rétroactif.
+- Les valeurs des fixtures sont exclusivement synthétiques.
+- Reste à faire : validation de schémas par domaine, stockage, contrôle d'autorité réel, écrans, transactions, qualification.
