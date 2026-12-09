@@ -178,3 +178,24 @@ test('release reconciliation: identity opt-in and Drive reject incomplete config
  const drive=await handle(req({action:'drive_begin',org:id,site:id,password:'fixture-long-password'}),{...env,extendedRoutes:['drive_begin']},noNetwork);
  assert.equal(drive.status,401);assert.equal(calls,0);
 });
+
+test('delegated account route is unavailable without a qualified central provider',async()=>{
+ const noNetwork=async()=>assert.fail('disabled delegation must not call any upstream');
+ const v=await handle(req({action:'employee_delegation_capability',org:id,site:id},'caller'),env,noNetwork);
+ assert.equal(v.status,200);assert.deepEqual((await v.json()).result,{enabled:false});
+ const r=await handle(req({action:'employee_delegation_create',org:id,site:id,employee:{}},'caller'),env,noNetwork);
+ assert.equal(r.status,503);
+});
+test('delegation obtains fresh owner authority using caller token, never trusts the body actor',async()=>{
+ const employee={event:id,name:'Test employee',phone:'+237600000000',role:'seller',sites:[id]},user='12345678-1234-1234-1234-123456789abd';
+ const authority={role:'owner',active:true,actor:id,org:id,plan:'grillad_access_month',sites:[id]};
+ let issued=0;
+ const provider={ready:async()=>true,issue:async(command,context)=>{issued++;assert.equal(command.actor,id);assert.equal(context.token,'caller');return {event:id,org:id,role:'seller',user,sites:[id],status:'activation_pending',delivery:{identifier:'GR-TEST',code:'001234'}}}};
+ const fetcher=async(u,i)=>{assert.match(u,/grillad_employee_delegation_authority$/);assert.equal(i.headers.Authorization,'Bearer caller');return json(authority)};
+ const r=await handle(req({action:'employee_delegation_create',org:id,site:id,employee},'caller'),{...env,employeeDelegationProvider:provider},fetcher);
+ assert.equal(r.status,200);assert.equal((await r.json()).result.delivery.code,'001234');assert.equal(issued,1);
+ const denied=await handle(req({action:'employee_delegation_create',org:id,site:id,employee:{...employee,role:'owner'}},'caller'),{...env,employeeDelegationProvider:provider},fetcher);
+ assert.equal(denied.status,400);assert.equal(issued,1);
+ const foreign=await handle(req({action:'employee_delegation_create',org:id,site:id,employee},'caller'),{...env,employeeDelegationProvider:provider},async()=>json({...authority,role:'seller'}));
+ assert.equal(foreign.status,403);assert.equal(issued,1);
+});
