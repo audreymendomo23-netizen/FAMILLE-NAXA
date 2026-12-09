@@ -14,7 +14,7 @@ export function treasuryCommand(scope,command){
 }
 export function validateTreasuryReceipt(scope,p,r){
  const withReason=Object.hasOwn(p,'p_reason'),kind=withReason?'close':p.p_kind,network=withReason?null:p.p_network;
- if(withReason?(r?.variance_reason!==p.p_reason||!Number.isSafeInteger(r.variance)||r.variance===0):r?.variance_reason!=null)throw Error('RECEIPT_MISMATCH');
+ if(withReason?(r?.variance_reason!==p.p_reason||!Number.isSafeInteger(r.variance)||r.variance===0):r?.variance_reason!=null||kind==='close'&&r?.variance!==0)throw Error('RECEIPT_MISMATCH');
  if(!r||r.org_id!==p.p_org||r.app_id!==p.p_app||r.site_id!==p.p_site||r.event_id!==p.p_event||r.actor!==scope.userId||r.kind!==kind||r.network!==network||r.amount!==p.p_amount||r.expected_version!==p.p_version||r.result_version!==p.p_version+1||r.status!=='recorded_unverified'||![r.cash_after,r.om_after,r.mtn_after].every(safe)||typeof r.shift_open!=='boolean')throw Error('RECEIPT_MISMATCH');
  if(kind==='close'?(r.shift_open||r.counted!==p.p_amount||r.variance!==p.p_amount-r.cash_after):(r.counted!==null||r.variance!==null||!r.shift_open))throw Error('RECEIPT_MISMATCH');
  return Object.freeze({...r});
