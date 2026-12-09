@@ -38,27 +38,21 @@ internal class PropertyAdvancedDraft(initialTab:Int){
  val proposedEnd=mutableStateOf("")
  val calNote=mutableStateOf("")
  val newEnd=mutableStateOf("")
- val closeConfirm=mutableStateOf(false)
- val renewConfirm=mutableStateOf(false)
  val refundAmount=mutableStateOf("")
  val refundRef=mutableStateOf("")
  val refundNote=mutableStateOf("")
- val refundConfirmed=mutableStateOf(false)
  val avLease=mutableStateOf("")
  val avAmount=mutableStateOf("")
  val avRef=mutableStateOf("")
- val avConfirmed=mutableStateOf(false)
  val avId=mutableStateOf("")
  val avDue=mutableStateOf("")
  val avAlloc=mutableStateOf("")
  val rebillId=mutableStateOf("")
  val settleAmount=mutableStateOf("")
  val settleRef=mutableStateOf("")
- val settleConfirmed=mutableStateOf(false)
  val attestId=mutableStateOf("")
  val attestRef=mutableStateOf("")
  val attestStatus=mutableStateOf("sent_reported")
- val attestConfirm=mutableStateOf(false)
  val tone=mutableStateOf("courteous")
  val renewReminder=mutableStateOf("")
  val lease=mutableStateOf("")
@@ -68,7 +62,6 @@ internal class PropertyAdvancedDraft(initialTab:Int){
  val reference=mutableStateOf("")
  val note=mutableStateOf("")
  val channel=mutableStateOf("cash")
- val confirmed=mutableStateOf(false)
  val month=mutableStateOf(java.time.YearMonth.now(java.time.ZoneId.of("Africa/Douala")).toString())
  val allocations=mutableStateOf(listOf("" to "","" to ""))
  val data=mutableStateOf<JSONObject?>(null)
@@ -90,26 +83,26 @@ internal class PropertyAdvancedDraft(initialTab:Int){
  val cal=when(locale){"en"->listOf("Lease calendar","Calendar date","Monthly view","Daily view","Selected lease","Notice date","Proposed end","Notice or closure reason","Record notice","Confirm actual expiry","Close lease","New end date","Confirm renewal at unchanged rent","Renew lease","Lease start","Lease end","Notice","Lease closed","Lease renewed","No events");"ff-CM"->listOf("Doggol konnguɗi","Ñalngu doggol","Jiytol lewru","Jiytol ñalngu","Konngol suɓaaɗo","Ñalngu tintinol","Timmugol miijaaɗo","Hujja tintinol walla timmugol","Danndu tintinol","Tabbitin timmugol","Udditu konngol","Ñalngu timmugol keso","Tabbitin hesɗitinde njoɓdi waylaaki","Hesɗitin konngol","Fuɗɗoode konngol","Timmugol konngol","Tintinol","Konngol udditaama","Konngol hesɗitinaama","Alaa kewle");else->listOf("Calendrier des baux","Date du calendrier","Vue mensuelle","Vue journalière","Bail concerné","Date du préavis","Fin proposée","Motif du préavis ou de clôture","Consigner le préavis","Confirmer la fin effective","Clôturer le bail","Nouvelle date de fin","Confirmer le renouvellement à loyer inchangé","Renouveler le bail","Début de bail","Fin de bail","Préavis","Bail clôturé","Bail renouvelé","Aucun événement")}
  val reqCopy=when(locale){"en"->listOf("Lease requests","Request type","Renewal","Notice","Termination","Proposed date","Request reason","Submit request","Owner response","Accept request","Reject request","Pending","Accepted","Rejected","The response does not change the lease.");"ff-CM"->listOf("Ɗaɓɓitanɗe konngol","Fannu ɗaɓɓitannde","Hesɗitinde","Tintinol","Udditugol","Ñalngu miijaaɗo","Hujja ɗaɓɓitannde","Neldu ɗaɓɓitannde","Jaabawol jeyɗo","Jaɓ ɗaɓɓitannde","Sala ɗaɓɓitannde","Faddu","Jaɓaama","Salaama","Jaabawol waylataa konngol.");else->listOf("Demandes de bail","Type de demande","Renouvellement","Préavis","Résiliation","Date proposée","Motif de la demande","Envoyer la demande","Réponse du bailleur","Accepter la demande","Refuser la demande","En attente","Acceptée","Refusée","La réponse ne modifie pas le contrat.")}
  var reqLease by draft.reqLease;var reqKind by draft.reqKind;var reqDate by draft.reqDate;var reqNote by draft.reqNote;var reqAnswer by draft.reqAnswer
- var calDate by draft.calDate;var calView by draft.calView;var calLease by draft.calLease;var noticeDate by draft.noticeDate;var proposedEnd by draft.proposedEnd;var calNote by draft.calNote;var newEnd by draft.newEnd;var closeConfirm by draft.closeConfirm;var renewConfirm by draft.renewConfirm
+ var calDate by draft.calDate;var calView by draft.calView;var calLease by draft.calLease;var noticeDate by draft.noticeDate;var proposedEnd by draft.proposedEnd;var calNote by draft.calNote;var newEnd by draft.newEnd;var closeConfirm by remember{mutableStateOf(false)};var renewConfirm by remember{mutableStateOf(false)}
  val avCopy=when(locale){"en"->listOf("Unallocated advances","Advance lease","Advance amount","Advance reference","Confirm actual advance receipt","Record advance","Advance to allocate","Due to settle using advance","Allocation amount","Allocate advance","Advance balance");"ff-CM"->listOf("Njoɓdi yeeso","Konngol njoɓdi yeeso","Ceede yeeso","Innol njoɓdi yeeso","Tabbitin keɓgol","Danndu njoɓdi yeeso","Suɓo njoɓdi","Ñalngu yoɓeteeɗo","Ceede seerndeteeɗe","Seerndu njoɓdi","Ko heddii e njoɓdi yeeso");else->listOf("Avances non affectées","Bail de l’avance","Montant de l’avance","Référence de l’avance","Confirmer la réception de l’avance","Enregistrer l’avance","Avance à affecter","Échéance à solder par avance","Montant de l’affectation","Affecter l’avance","Solde d’avance")}
  val refundCopy=when(locale){"en"->listOf("Refund amount","Refund reference","Refund reason","Confirm actual refund","Record refund","Refunded");"ff-CM"->listOf("Ceede ruttoɗe","Innol ruttagol","Hujja ruttagol","Tabbitin ruttagol","Danndu ruttagol","Ruttaama");else->listOf("Montant remboursé","Référence du remboursement","Motif du remboursement","Confirmer le remboursement effectué","Enregistrer le remboursement","Remboursé")}
- var refundAmount by draft.refundAmount;var refundRef by draft.refundRef;var refundNote by draft.refundNote;var refundConfirmed by draft.refundConfirmed
- var avLease by draft.avLease;var avAmount by draft.avAmount;var avRef by draft.avRef;var avConfirmed by draft.avConfirmed;var avId by draft.avId;var avDue by draft.avDue;var avAlloc by draft.avAlloc
+ var refundAmount by draft.refundAmount;var refundRef by draft.refundRef;var refundNote by draft.refundNote;var refundConfirmed by remember{mutableStateOf(false)}
+ var avLease by draft.avLease;var avAmount by draft.avAmount;var avRef by draft.avRef;var avConfirmed by remember{mutableStateOf(false)};var avId by draft.avId;var avDue by draft.avDue;var avAlloc by draft.avAlloc
  val extra=when(locale){"en"->listOf("Publish to tenant workspace","Mark reminder as read","Published","Read","Settle charge","Charge to settle","Charge balance","Confirm charge settlement");"ff-CM"->listOf("Bayyin e nokkuure hodɗo","Maanto tintinol janngaama","Bayyinaama","Janngaama","Yoɓu ceede","Ceede yoɓeteeɗe","Ko heddii","Tabbitin njoɓdi");else->listOf("Publier dans l’espace locataire","Marquer la relance comme lue","Publiée","Lue","Régler une charge","Charge à régler","Solde de charge","Confirmer le règlement de charge")}
- var rebillId by draft.rebillId;var settleAmount by draft.settleAmount;var settleRef by draft.settleRef;var settleConfirmed by draft.settleConfirmed
+ var rebillId by draft.rebillId;var settleAmount by draft.settleAmount;var settleRef by draft.settleRef;var settleConfirmed by remember{mutableStateOf(false)}
  val scope=rememberCoroutineScope();val ctx=LocalContext.current
  val availableTabs=livingAdvancedTabs(owner,tabIds)
  var data by draft.data;var journal by draft.journal;var tab by draft.tab;var busy by remember{mutableStateOf(false)};var msg by remember{mutableStateOf("")}
  val rm=when(locale){"en"->listOf("Reminder tone","Courteous","Neutral","Firm","Prepare external sharing","Copy approved message","Open WhatsApp","Verify recipient and send yourself. LOYABLE does not confirm delivery.","Draft formal notice for review before sending","Renewal reminder date","Save reminder","Renewal reminder","Renewal reminders to handle");"ff-CM"->listOf("Nol yumtugol","Moƴƴere","Hakkunde","Semmbe","Heblun lollingol yaasi","Nattin ɓatakuru jaɓaangu","Uddit WhatsApp","Ƴeewto jaɓoowo, neldu hoore maa. LOYABLE tabbitinaaki neldol.","Ɓatakuru tintinol ƴeewtotooɗu","Ñalngu tintinol hesɗitinde","Danndu tintinol","Tintinol hesɗitinde","Tintine hesɗitinde");else->listOf("Ton de la relance","Courtois","Neutre","Ferme","Préparer le partage externe","Copier le message validé","Ouvrir WhatsApp","Vérifier le destinataire et envoyer vous-même. Aucun envoi confirmé par LOYABLE.","Projet de mise en demeure à vérifier avant envoi","Date du rappel de renouvellement","Enregistrer le rappel","Rappel de renouvellement","Rappels de renouvellement à traiter")}
  val ext=when(locale){"en"->listOf("Create temporary accounting link","Hours","I confirm sharing this snapshot with my accountant","Copy private link","Revoke link","Revoked","Accounting links","Manually attest WhatsApp status","Sent reported","Received reported","Evidence reference or detail","I confirm this manual statement","Save attestation","Landlord statement — not verified by WhatsApp");"ff-CM"->listOf("Sos jokkol ceede sahaa","Waktuuji","Mi jaɓii lollingol jaŋtol ceede","Nattin jokkol cuuɗiiɗo","Momtu jokkol","Momtaama","Jokke ceede","Tabbitin neldol WhatsApp e juuɗe","Neldol innaangol","Keɓgol innaangol","Seedamfaagu","Mi tabbitinii seedamfaagu","Danndu seedamfaagu","Seedamfaagu jom suudu — WhatsApp ƴeewtaaki");else->listOf("Créer un lien comptable temporaire","Durée en heures","Je confirme le partage de cet instantané avec mon comptable","Copier le lien privé","Révoquer le lien","Révoqué","Liens comptables","Attester manuellement le statut WhatsApp","Envoi déclaré","Réception déclarée","Référence ou détail de la preuve","Je confirme cette déclaration manuelle","Enregistrer l’attestation","Déclaration du bailleur — non vérifiée par WhatsApp")}
  var shareHours by draft.shareHours;var shareConfirm by remember{mutableStateOf(false)};var shareLink by remember{mutableStateOf("")};var shareRetry by draft.shareRetry
- var attestId by draft.attestId;var attestRef by draft.attestRef;var attestStatus by draft.attestStatus;var attestConfirm by draft.attestConfirm
+ var attestId by draft.attestId;var attestRef by draft.attestRef;var attestStatus by draft.attestStatus;var attestConfirm by remember{mutableStateOf(false)}
  val mailCopy=when(locale){"en"->listOf("Due date and email notifications","Email accepted by sending service","Email pending connection or sending","Email address missing","Request manual email","Confirm email request?","Payment receipt","Rent due");"ff-CM"->listOf("Tintine njoɓdi e iimeel","Iimeel jaɓaama","Iimeel ina sabbii","Iimeel alaa","Heblun iimeel","Tabbitin ɗaɓɓitannde iimeel?","Ɗerewol joɓdi","Njoɓdi suudu");else->listOf("Notifications des échéances et emails","Email accepté par le service d’envoi","Email en attente de raccordement ou d’envoi","Adresse email manquante","Préparer un envoi email manuel","Confirmer la demande d’envoi email ?","Reçu de paiement","Échéance de loyer")}
  var mailConfirmId by remember{mutableStateOf("")}
  val waCopy=when(locale){"en"->listOf("Reminder recipient","Missing or unrecognized WhatsApp number. Enter the tenant’s phone in international format (+country code...) or Cameroonian local format.","Open WhatsApp conversation");"ff-CM"->listOf("Jaɓoowo tintinol","Tonngo WhatsApp alaa walla anndaaka. Winndu tonngo jooɗiiɗo e mbaydi leydi (+...) walla Kamerun.","Uddit haala WhatsApp");else->listOf("Destinataire de la relance","Numéro WhatsApp absent ou non reconnu. Renseignez le téléphone du locataire dans sa fiche, au format international (+indicatif...) ou au format local camerounais.","Ouvrir la conversation WhatsApp")}
  var tone by draft.tone;var renewReminder by draft.renewReminder;var preparedReminder by remember{mutableStateOf<JSONObject?>(null)}
 
- var lease by draft.lease;var due by draft.due;var expense by draft.expense;var amount by draft.amount;var reference by draft.reference;var note by draft.note;var channel by draft.channel;var confirmed by draft.confirmed;var level by draft.level;var month by draft.month
+ var lease by draft.lease;var due by draft.due;var expense by draft.expense;var amount by draft.amount;var reference by draft.reference;var note by draft.note;var channel by draft.channel;var confirmed by remember{mutableStateOf(false)};var level by draft.level;var month by draft.month
  var allocations by draft.allocations
  var retry by draft.retry
  var pendingDocument by remember{mutableStateOf<JSONObject?>(null)}
