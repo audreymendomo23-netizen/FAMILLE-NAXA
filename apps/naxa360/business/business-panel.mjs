@@ -14,7 +14,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
  let state=null,locked=false,busy=false,active=null,pending=null;const reportUrls=new Set();const clearReports=()=>{for(const u of reportUrls)URL.revokeObjectURL(u);reportUrls.clear()};
  const has=(...caps)=>caps.some(c=>state?.capabilities.includes(c));
  const modules=()=>[
- ['customer','Customer 360',has('crm')],['kyc','Conformité et KYC',state?.accessMode==='scoped'&&has('kyc-submit','kyc-review')],['support','Assistance et SLA',has('support')],['documents','Devis et contrats',has('documents')],
+ ['customer','Customer 360',has('crm')],['kyc','Conformité et KYC',state?.accessMode==='scoped'&&has('kyc-submit','kyc-review')],['support','Assistance et SLA',has('support')],['privacy','Demandes de données',state?.accessMode==='scoped'&&has('support','privacy-review')],['documents','Devis et contrats',has('documents')],
  ['config','Studios de configuration',has('config-author','config-approve')],['commission','Commissions',has('finance-estimate','finance-approve')],
  ['workflow','Relances et simulation',has('workflow')],['coaching','Formation et coaching',has('coaching-admin','commercial','supervisor','manager','director')],['cockpit','Cockpits commerciaux',has('commercial','supervisor','manager','director')]];
  function list(title,rows,format){body.append(el('h3',title));if(!rows.length)body.append(el('p','Aucun élément.'));for(const r of rows)body.append(el('p',format(r)))}
@@ -130,6 +130,13 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
    list('Références du dossier — '+x.id,x.evidence,e=>e.kindId+' · '+e.referenceId);
    form('Examiner — '+x.id,[['decision','Décision','select',[['approve','Approuver'],['reject','Rejeter'],['return','À compléter']]],['reason','Motif']],'kyc-review',v=>({id:x.id,partyId:x.partyId,policyId:x.policyId,version:x.version,expectedRevision:x.revision,...v}));
   }
+ }else if(active==='privacy'){
+  list('Demandes de données',state.privacyCases??[],x=>x.category+' · '+x.partyId+' · '+x.status+(x.proposal?' · '+x.proposal.status:''));
+  for(const x of (state.privacyCases??[]).filter(x=>x.status==='open')){
+   const base={partyId:x.partyId,id:x.id,expectedRevision:x.revision};
+   if(has('support')&&(!x.proposal||x.proposal.status==='returned'))form('Proposer le résultat — '+x.id,[['outcome','Résultat','select',[['fulfilled','Traitement déclaré effectué'],['refused','Refus motivé']]],['evidenceRef','Référence du traitement'],['customerMessage','Réponse client']],'privacy-propose',v=>({...base,...v}));
+   if(x.proposal?.status==='pending'&&has('privacy-review')){body.append(el('p',x.proposal.outcome+' · '+x.proposal.evidenceRef+' · '+x.proposal.customerMessage));form('Examiner le résultat — '+x.id,[['decision','Décision','select',[['accept','Valider'],['return','Retourner']]],['reason','Motif']],'privacy-decide',v=>({...base,...v}));}
+  }
  }else if(active==='support'){
   for(const p of state.availablePolicies.filter(x=>x.kind==='support-knowledge'))form('Rechercher dans la base — '+p.id,[['queryOptional','Recherche']],'knowledge-search',v=>({policyId:p.id,version:p.version,query:v.queryOptional,category:null}));
   for(const t of state.tickets.filter(x=>x.status==='closed'))form('Réouvrir — '+t.subject,[['policy','SLA publié','select',policies('sla')],['reason','Motif']],'ticket-reopen',v=>({id:t.id,...selectPolicy(v.policy),expectedCycle:t.cycle??1,reason:v.reason}));
@@ -139,10 +146,15 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
   form('Prendre en charge',[['id','Ticket','select',open]],'ticket-claim',v=>v);
   form('Escalader le SLA',[['id','Ticket','select',open],['reason','Motif']],'ticket-escalate',v=>v);
   list('Demandes du portail',state.portalRequests??[],r=>r.subject+' · '+r.body+' · '+r.status);
-  for(const [action,label] of [['portal-request-reply','Répondre au client'],['portal-request-close','Clôturer la demande client']])form(label,[['request','Demande','select',(state.portalRequests??[]).filter(r=>r.status==='open').map(r=>[r.partyId+'|'+r.id,r.subject])],['body','Réponse']],action,v=>{const [partyId,id]=v.request.split('|');return {partyId,id,body:v.body}});
+  for(const [action,label] of [['portal-request-reply','Répondre au client'],['portal-request-close','Clôturer la demande client']])form(label,[['request','Demande','select',(state.portalRequests??[]).filter(r=>r.status==='open'&&(action!=='portal-request-close'||r.kind!=='privacy')).map(r=>[r.partyId+'|'+r.id,r.subject])],['body','Réponse']],action,v=>{const [partyId,id]=v.request.split('|');return {partyId,id,body:v.body}});
   form('Répondre',[['id','Ticket','select',open],['body','Réponse']],'ticket-reply',v=>v);
   form('Clôturer',[['id','Ticket','select',open],['reason','Motif']],'ticket-close',v=>v);
  }else if(active==='documents'){
+  for(const p of state.availablePolicies.filter(x=>x.kind==='quote-tax')){
+   const c=state.availablePolicies.find(x=>x.kind==='product-catalogue'&&x.id===p.catalogue.catalogueId&&x.version===p.catalogue.catalogueVersion);if(!c)continue;
+   const fields=[['partyId','Client','select',opt(activeParties())],['itemId','Prestation','select',c.catalogue.items.filter(x=>x.active).map(x=>[x.id,x.label])],['quantity','Quantité','number']];
+   for(const [action,label] of [['tax-quote-preview','Simuler le devis fiscal'],['tax-quote-create','Créer le devis avec taxes']])form(label+' — '+p.id,[...fields,...(action==='tax-quote-create'?[['title','Titre']]:[])],action,v=>({partyId:v.partyId,policyId:p.id,version:p.version,items:[{itemId:v.itemId,quantity:numeric(v.quantity)}],...(action==='tax-quote-create'?{id:newId(),title:v.title}:{})}));
+  }
   list('Échéanciers contractuels prévisionnels',state.contractSchedules??[],x=>x.documentId+' · '+x.occurrences.length+' échéances · '+x.currency);
   for(const p of state.availablePolicies.filter(x=>x.kind==='contract-recurrence'))form('Planifier les échéances — '+p.id,[['doc','Contrat émis','select',state.documents.filter(x=>x.kind==='contract'&&x.status==='issued').map(x=>[x.id+'|'+x.version,x.title])],['anchor','Première échéance UTC','datetime-local'],['count','Nombre','number']],'contract-schedule-create',v=>{const [documentId,version]=v.doc.split('|');return {id:newId(),documentId,documentVersion:Number(version),policyId:p.id,version:p.version,anchor:at(v.anchor),count:numeric(v.count)}});
   list('Demandes de remise',state.discountRequests??[],x=>x.title+' · '+x.grossMinor+' → '+x.netMinor+' '+x.currency+' · '+x.status);
@@ -194,6 +206,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
    for(const [kind,label] of [['field-source-report','Rapport Smart Collect'],['score-source-preview','Score de performance source']])form(label,[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind,version:numeric(v.version),value:JSON.parse(v.configuration)}));
    form('Liaison preuve et évaluation',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'staff-evidence-binding',version:numeric(v.version),value:JSON.parse(v.configuration)}));
    form('Enrichissement des opportunités',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'opportunity-enrichment',version:numeric(v.version),value:JSON.parse(v.configuration)}));
+   form('Estimation fiscale des devis',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'quote-tax',version:numeric(v.version),value:JSON.parse(v.configuration)}));
    form('Restaurer une version en brouillon',[['id','Règle'],['sourceVersion','Version source','number'],['newVersion','Nouvelle version','number'],['reason','Motif']],'policy-restore-draft',v=>({id:v.id,sourceVersion:numeric(v.sourceVersion),newVersion:numeric(v.newVersion),reason:v.reason}));
    form('Règles de qualification',[...base,['weights','Pondérations JSON (10000 au total)'],['bands','Seuils JSON (minBps, segmentId)']],'policy-save',v=>({id:v.id,kind:'crm-qualification',version:numeric(v.version),value:{weights:JSON.parse(v.weights),bands:JSON.parse(v.bands)}}));
    form('Territory Studio',[...base,['territories','Territoires JSON (id, label, owners)']],'policy-save',v=>({id:v.id,kind:'territory-routing',version:numeric(v.version),value:{territories:JSON.parse(v.territories)}}));
@@ -276,6 +289,9 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
  async function submit(command){if(locked||busy)return;pending=command;busy=true;refresh.disabled=true;retry.hidden=true;try{const r=await request(command);if(locked)return;
  if(r.code>=500){status.textContent='Réponse non confirmée. Réessayez la même demande.';retry.hidden=false;return}
  pending=null;if(r.code!==200){if(r.code===401||r.code===403){clearReports();state=null;nav.replaceChildren();body.replaceChildren();}status.textContent=errors[r.status]??'Action refusée.';return}
+ if(command.action==='tax-quote-preview'){
+  body.append(el('h3','Simulation fiscale configurée'),el('p','Base '+r.netMinor+' · Taxes '+r.taxMinor+' · Total '+r.totalMinor+' '+r.currency),el('p','Estimation selon la règle configurée ; ne constitue pas une facture.'));status.textContent='Simulation terminée.';return;
+ }
  if(command.action==='opportunity-detail-read'){
   body.append(el('h3','Opportunité native — '+r.stageId),el('p','Révision '+r.nativeRevision+' · Prévision déclarée, non une vente'));
   if(r.details)body.append(el('p',r.details.amountMinor+' '+r.details.currency+' · '+r.details.expectedCloseAt+' · '+r.details.nextStep+(r.details.stale?' · À actualiser':'')),el('p','Pondéré : '+(r.weightedMinor??'Non disponible')));

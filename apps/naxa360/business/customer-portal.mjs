@@ -61,7 +61,7 @@ export function staffPortalCommand(s,ctx,a,d){
   row.history.push({active:row.active,actorId:ctx.actorId,at:ctx.now});return {status:row.active?'SHARED':'UNSHARED',id:d.id};
  }
  need(ctx.capabilities.includes('support'));need(exact(d,['partyId','id','body'])&&id(d.partyId)&&id(d.id)&&text(d.body,4000),'INVALID_INPUT');
- const r=(s.portalRequests??[]).find(x=>x.partyId===d.partyId&&x.id===d.id);need(r&&partyAccess(s,ctx,r.partyId,'support'));need(r.status==='open','INVALID_TRANSITION');
+ const r=(s.portalRequests??[]).find(x=>x.partyId===d.partyId&&x.id===d.id);need(r&&partyAccess(s,ctx,r.partyId,'support'));need(r.status==='open','INVALID_TRANSITION');if(a==='portal-request-close')need(r.kind!=='privacy','FORBIDDEN');
  r.replies.push({body:d.body,at:ctx.now,actorId:ctx.actorId});if(a==='portal-request-close')r.status='closed';
  return {status:r.status==='closed'?'CLOSED':'RECORDED',id:r.id};
 }

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {applyPortalCommand} from './customer-portal.mjs';
 import {emptyBusinessState,applyBusinessCommand,businessView} from './business-core.mjs';
 const now='2026-12-06T00:00:00.000Z',start='2026-11-01T00:00:00.000Z',end='2026-12-01T00:00:00.000Z',cut='2026-12-03T00:00:00.000Z',known='2026-12-05T00:00:00.000Z';
 const ctx={tenantId:'A',workspaceId:'W',actorId:'a',now,capabilities:['crm','support','documents','config-author','config-approve','finance-estimate','finance-approve','workflow','commercial','supervisor','manager','director']},other={...ctx,actorId:'b'};
@@ -446,5 +447,31 @@ await check('opportunity enrichment reuses native stage and refuses stale or rev
  const stale=await run('opportunity-detail-read',q,ctx,{opportunity:async()=>({...source,stageId:'lost',revision:3})});assert.equal(stale.details.stale,true);assert.equal(stale.weightedMinor,null);
  await assert.rejects(()=>run('opportunity-detail-save',d,ctx,{opportunity:async()=>({status:'FORBIDDEN'})},'opp-details-save'),/FORBIDDEN/);
  await assert.rejects(()=>run('opportunity-detail-read',q,{...ctx,accessMode:'scoped',objectGrants:[]},ports),/FORBIDDEN/);
+});
+
+await check('tax quote uses published catalogue rates and draft simulation cannot issue',async()=>{
+ const value={catalogueId:'products',catalogueVersion:1,rates:[{itemId:'service',rateBps:1250,label:'Synthetic tax'}]};
+ await run('policy-save',{id:'quote-tax-test',kind:'quote-tax',version:1,value});
+ const d={partyId:'org',policyId:'quote-tax-test',version:1,items:[{itemId:'service',quantity:2}]};
+ const estimate=await run('tax-quote-preview',d);assert.equal(estimate.netMinor,'2500');assert.equal(estimate.taxMinor,'313');assert.equal(estimate.totalMinor,'2813');assert.equal(estimate.configurationStatus,'draft');
+ await assert.rejects(()=>run('tax-quote-preview',d,{...ctx,capabilities:['documents']}),/FORBIDDEN/);
+ await assert.rejects(()=>run('tax-quote-create',{...d,id:'tax-draft',title:'Tax quote'}),/CONFIGURATION_REQUIRED/);
+ await run('policy-publish',{id:d.policyId,version:1},other);
+ const r=await run('tax-quote-create',{...d,id:'tax-draft',title:'Tax quote'});assert.equal(r.totalMinor,'2813');assert.equal(r.classification,'CONFIGURED_TAX_ESTIMATE_NOT_OFFICIAL_INVOICE');
+ assert.equal(s.documents.find(x=>x.id==='tax-draft').lines[1].unitMinor,'313');
+ await assert.rejects(()=>run('tax-quote-preview',{...d,items:[{itemId:'service',quantity:2,rateBps:0}]}),/INVALID_INPUT/);
+});
+await check('privacy request requires independent scoped review, no automatic data mutation',async()=>{
+ const out=applyPortalCommand(s,{partyId:'org',actorId:'client',now},{requestId:'privacy-domain',action:'portal-data-request',data:{category:'correction'}});s=out.state;
+ const support={...ctx,accessMode:'scoped',capabilities:['support','privacy-review'],objectGrants:[{partyId:'org',capability:'support'},{partyId:'org',capability:'privacy-review'}]},reviewer={...support,actorId:'b',capabilities:['privacy-review'],objectGrants:[{partyId:'org',capability:'privacy-review'}]};
+ await assert.rejects(()=>run('portal-request-close',{partyId:'org',id:'privacy-domain',body:'Closed'},support),/FORBIDDEN/);
+ const d={partyId:'org',id:'privacy-domain',expectedRevision:0,outcome:'fulfilled',evidenceRef:'declared-handling',customerMessage:'Request handled by authorized team'};
+ await run('privacy-propose',d,support);
+ const r={partyId:d.partyId,id:d.id,expectedRevision:1,decision:'accept',reason:'Reviewed'};
+ await assert.rejects(()=>run('privacy-decide',r,support),/SELF_APPROVAL/);await assert.rejects(()=>run('privacy-decide',r,{...reviewer,objectGrants:[]}),/FORBIDDEN/);
+ const before=JSON.stringify(s.parties);await run('privacy-decide',r,reviewer,{},'privacy-accepted');assert.equal(JSON.stringify(s.parties),before);
+ assert.equal(s.portalRequests.find(x=>x.id===d.id).status,'closed');assert.equal(businessView(s,reviewer).privacyCases.find(x=>x.id===d.id).proposal.status,'accepted');
+ await assert.rejects(()=>run('privacy-decide',r,{...reviewer,objectGrants:[]},{},'privacy-accepted'),/FORBIDDEN/);
+ const v=applyPortalCommand(s,{partyId:'org',actorId:'client',now},null).result;assert.equal(v.requests.find(x=>x.id===d.id).replies[0].body,d.customerMessage);assert.ok(!JSON.stringify(v).includes('declared-handling'));
 });
 console.log('NAXA360_BUSINESS_CORE_PASS '+n);
