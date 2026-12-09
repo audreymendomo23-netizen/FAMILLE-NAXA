@@ -163,6 +163,23 @@ try{
  assert.ok((await centerOk(hs.access_token,"contacts",{query:"staff"})).items.some(x=>x.member_id===g.id));
  assert.deepEqual((await centerOk(hs.access_token,"contacts",{query:"not present"})).items,[]);
  assert.equal((await centerReq(hs.access_token,"contacts",{query:"x".repeat(101)})).status,403);
+ // V2-02.4: presence is private by default, opt-in is tenant/member scoped and the server owns the TTL.
+ const wmOnline=async(token,id,onlineOnly=false)=>(await centerOk(token,"contacts",{online_only:onlineOnly})).items.find(x=>x.member_id===id);
+ assert.equal((await centerOk(gs.access_token,"presence",{})).visible,false);
+ assert.equal((await centerOk(gs.access_token,"presence-beat",{})).visible,false);
+ assert.equal((await wmOnline(hs.access_token,g.id)).online,false);
+ assert.equal(await wmOnline(hs.access_token,g.id,true),undefined);
+ assert.equal((await centerReq(gs.access_token,"presence-save",{visible:true,member_id:h.id})).status,403);
+ assert.equal((await centerReq(hs.access_token,"contacts",{online_only:"true"})).status,403);
+ assert.equal((await centerOk(gs.access_token,"presence-save",{visible:true})).visible,true);
+ const wmVisibleContact=await wmOnline(hs.access_token,g.id,true);
+ assert.equal(wmVisibleContact.online,true);assert.equal("presence_at" in wmVisibleContact,false);assert.equal("presence_visible" in wmVisibleContact,false);
+ assert.equal(await wmOnline(os.access_token,g.id,true),undefined);
+ assert.equal((await centerOk(gs.access_token,"presence-save",{visible:false})).visible,false);
+ assert.equal((await centerOk(gs.access_token,"presence-beat",{})).visible,false);
+ assert.equal((await wmOnline(hs.access_token,g.id)).online,false);
+ assert.equal(await wmOnline(hs.access_token,g.id,true),undefined);
+ pass("PASS V2 Edge presence opt-in, hidden heartbeat, server filter and tenant isolation");
  await centerOk(hs.access_token,"send",privateData);await centerOk(hs.access_token,"send",privateData);
  assert.equal((await centerReq(hs.access_token,"send",{...privateData,body:"changed"})).status,403);
  assert.equal((await centerReq(hs.access_token,"send",{...privateData,peer_id:o.id})).status,403);
