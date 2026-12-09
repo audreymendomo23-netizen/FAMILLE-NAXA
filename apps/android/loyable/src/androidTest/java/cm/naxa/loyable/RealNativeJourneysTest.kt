@@ -441,7 +441,15 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
    if(role=="tenant"&&destination==1)rule.onNodeWithText("Signalements et interventions").assertIsNotDisplayed()
   }
   rule.onNodeWithTag("living-hero-"+role).assertIsDisplayed()
-  rule.onNodeWithTag("living-quick-1").performScrollTo().assertIsDisplayed().assertIsEnabled().performClick()
+  val propertyShortcut=rule.onNodeWithTag("living-quick-1").performScrollTo().assertIsDisplayed().assertIsEnabled()
+  rule.waitForIdle()
+  val actionBounds=propertyShortcut.fetchSemanticsNode().boundsInRoot
+  val dockBounds=rule.onNodeWithTag("living-fixed-dock").fetchSemanticsNode().boundsInRoot
+  val viewportBounds=rule.onNodeWithTag("living-content-viewport").fetchSemanticsNode().boundsInRoot
+  assertTrue("Root content viewport must end before the fixed dock",viewportBounds.bottom<=dockBounds.top+1f)
+  assertTrue("Property shortcut must not be covered by navigation/assistance controls",actionBounds.bottom<=dockBounds.top+1f&&actionBounds.height>0f)
+  captureLivingPng("shortcut-"+role+".png")
+  propertyShortcut.performTouchInput{click()}
   rule.waitForIdle()
   // Fail at the actual routing boundary, before a hidden property form can satisfy readiness checks.
   rule.onNodeWithTag("living-nav-1").assertIsSelected().assertIsDisplayed()

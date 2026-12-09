@@ -285,14 +285,16 @@ class MainActivity:ComponentActivity(){
  }
 
  }
- Column(Modifier.widthIn(max=920.dp).fillMaxWidth().fillMaxHeight().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top+WindowInsetsSides.Horizontal)).then(if(roleNav)Modifier else Modifier.navigationBarsPadding()).imePadding().padding(start=16.dp,end=16.dp,top=if(s==null)4.dp else 20.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(if(s==null)4.dp else 12.dp)){
+ val assistantOwner=session?.takeIf{activeDirect==null&&it.role=="owner"&&!it.mustChange&&unlocked==localScope(it)&&it.expiresAt>System.currentTimeMillis()}
+ val assistantLabel=when(locale){"en"->"Open property assistant";"ar"->"افتح المساعد العقاري";"ff-CM"->"Uddit ballal cuudi";else->"Ouvrir l’assistant immobilier"}
+ Column(Modifier.widthIn(max=920.dp).fillMaxWidth().fillMaxHeight().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top+WindowInsetsSides.Horizontal)).navigationBarsPadding().imePadding().padding(start=16.dp,end=16.dp,top=if(s==null)4.dp else 20.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(if(s==null)4.dp else 12.dp)){
  if(roleNav)EntryHeader()
- BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()){
+ BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().testTag("living-content-viewport")){
  val compactLogin=s==null&&maxHeight<650.dp
  val shortLogin=s==null&&maxHeight<440.dp
  // Keep primary form composition but place only the current destination.
  Layout(content={
- Column(Modifier.fillMaxSize().then(if(activeDirect!=null&&roleNav)Modifier.clearAndSetSemantics{} else Modifier).testTag(if(roleNav)"living-authenticated-scroll" else if(s==null)"living-login-fixed" else "living-entry-scroll").then(if(s!=null)Modifier.verticalScroll(entryScroll) else Modifier).padding(bottom=if(roleNav)148.dp else if(s?.role=="owner")88.dp else if(s==null)0.dp else 20.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(if(s==null)4.dp else 12.dp)){
+ Column(Modifier.fillMaxSize().then(if(activeDirect!=null&&roleNav)Modifier.clearAndSetSemantics{} else Modifier).testTag(if(roleNav)"living-authenticated-scroll" else if(s==null)"living-login-fixed" else "living-entry-scroll").then(if(s!=null)Modifier.verticalScroll(entryScroll) else Modifier).padding(bottom=if(s==null)0.dp else 20.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(if(s==null)4.dp else 12.dp)){
  if(!roleNav&&!shortLogin)EntryHeader()
  if(s==null&&!shortLogin&&!recovery&&!restoreRetry)LoyableLoginHero(locale,compactLogin)
  if(!roleNav&&s!=null)Text(tr(if(s.mustChange)"change_password_title" else if(recovery)"recovery_title" else "login_title"),style=MaterialTheme.typography.headlineMedium)
@@ -463,14 +465,21 @@ class MainActivity:ComponentActivity(){
   layout(active.width,active.height){active.placeRelative(0,0)}
  }
  }
- }
- if(roleNav&&activeDirect==null){Surface(modifier=Modifier.align(Alignment.BottomCenter).widthIn(max=920.dp).fillMaxWidth().navigationBarsPadding(),tonalElevation=5.dp,shape=MaterialTheme.shapes.large){NavigationBar(modifier=Modifier.testTag("living-bottom-bar").livingTabSwipe(selectedNav,locale){navigateLiving(it)},containerColor=MaterialTheme.colorScheme.surface,windowInsets=WindowInsets(0,0,0,0)){val labels=loyableNavLabels(session!!.role,locale);labels.take(4).forEachIndexed{i,label->NavigationBarItem(modifier=Modifier.testTag("living-nav-"+i),selected=selectedNav==i,onClick={navigateLiving(i)},icon={LoyableNavIcon(i,selectedNav==i)},label={Text(label,style=MaterialTheme.typography.labelSmall,maxLines=2,textAlign=androidx.compose.ui.text.style.TextAlign.Center)},alwaysShowLabel=true)}}}}
+ if(roleNav&&activeDirect==null){
+  // Measured siblings: scroll viewport never extends beneath fixed navigation or assistance controls.
+  Column(Modifier.fillMaxWidth().testTag("living-fixed-dock"),verticalArrangement=Arrangement.spacedBy(4.dp)){
+   Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.End){
  if(roleNav&&activeDirect==null&&session?.role=="tenant"){
   val supportLabel=when(locale){"en"->"Support";"ar"->"الدعم";"ff-CM"->"Ballal";else->"Assistance"}
-  FilledTonalButton(onClick={openDirect(LivingDirectDestination.SUPPORT)},modifier=Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(end=16.dp,bottom=96.dp).testTag("living-tenant-support"),shape=MaterialTheme.shapes.large){Text(supportLabel)}
+  FilledTonalButton(onClick={openDirect(LivingDirectDestination.SUPPORT)},modifier=Modifier.testTag("living-tenant-support"),shape=MaterialTheme.shapes.large){Text(supportLabel)}
  }
- val assistantOwner=session?.takeIf{activeDirect==null&&it.role=="owner"&&!it.mustChange&&unlocked==localScope(it)&&it.expiresAt>System.currentTimeMillis()}
- if(assistantOwner!=null){val label=when(locale){"en"->"Open property assistant";"ar"->"افتح المساعد العقاري";"ff-CM"->"Uddit ballal cuudi";else->"Ouvrir l’assistant immobilier"};OutlinedButton(onClick={assistantOpen=true},modifier=Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(end=16.dp,bottom=if(roleNav)96.dp else 16.dp).semantics{contentDescription=label},shape=MaterialTheme.shapes.small,colors=ButtonDefaults.outlinedButtonColors(containerColor=colors.surface,contentColor=colors.primary)){Text(when(locale){"en"->"Property assistant";"ar"->"المساعد العقاري";"ff-CM"->"Ballal cuudi";else->"Assistant immobilier"})};if(assistantOpen)Dialog(onDismissRequest={assistantOpen=false},properties=DialogProperties(usePlatformDefaultWidth=false)){Surface(modifier=Modifier.fillMaxWidth(0.94f).fillMaxHeight(0.85f),shape=MaterialTheme.shapes.large){Column(Modifier.fillMaxSize().padding(16.dp)){Text(label,style=MaterialTheme.typography.titleLarge);TextButton(onClick={assistantOpen=false}){Text(when(locale){"en"->"Close";"ar"->"إغلاق";"ff-CM"->"Uddu";else->"Fermer"})};Column(Modifier.weight(1f).verticalScroll(rememberScrollState())){OwnerInsightPanel(api,assistantOwner,locale)}}}}}
+ if(assistantOwner!=null){val label=assistantLabel;OutlinedButton(onClick={assistantOpen=true},modifier=Modifier.semantics{contentDescription=label},shape=MaterialTheme.shapes.small,colors=ButtonDefaults.outlinedButtonColors(containerColor=colors.surface,contentColor=colors.primary)){Text(when(locale){"en"->"Property assistant";"ar"->"المساعد العقاري";"ff-CM"->"Ballal cuudi";else->"Assistant immobilier"})}}
+   }
+ Surface(modifier=Modifier.fillMaxWidth(),tonalElevation=5.dp,shape=MaterialTheme.shapes.large){NavigationBar(modifier=Modifier.testTag("living-bottom-bar").livingTabSwipe(selectedNav,locale){navigateLiving(it)},containerColor=MaterialTheme.colorScheme.surface,windowInsets=WindowInsets(0,0,0,0)){val labels=loyableNavLabels(session!!.role,locale);labels.take(4).forEachIndexed{i,label->NavigationBarItem(modifier=Modifier.testTag("living-nav-"+i),selected=selectedNav==i,onClick={navigateLiving(i)},icon={LoyableNavIcon(i,selectedNav==i)},label={Text(label,style=MaterialTheme.typography.labelSmall,maxLines=2,textAlign=androidx.compose.ui.text.style.TextAlign.Center)},alwaysShowLabel=true)}}}
+  }
+ }
+ }
+ if(assistantOwner!=null&&assistantOpen)Dialog(onDismissRequest={assistantOpen=false},properties=DialogProperties(usePlatformDefaultWidth=false)){Surface(modifier=Modifier.fillMaxWidth(0.94f).fillMaxHeight(0.85f),shape=MaterialTheme.shapes.large){Column(Modifier.fillMaxSize().padding(16.dp)){Text(assistantLabel,style=MaterialTheme.typography.titleLarge);TextButton(onClick={assistantOpen=false}){Text(when(locale){"en"->"Close";"ar"->"إغلاق";"ff-CM"->"Uddu";else->"Fermer"})};Column(Modifier.weight(1f).verticalScroll(rememberScrollState())){OwnerInsightPanel(api,assistantOwner,locale)}}}}
  }
  if(roleNav&&activeDirect==null&&selectedNav==0&&!drawerState.isOpen&&!assistantOpen)dashboardPhoto?.let{(bitmap,description)->
   LivingPhotoDetailWindow(bitmap,description,locale){dashboardPhoto=null}
