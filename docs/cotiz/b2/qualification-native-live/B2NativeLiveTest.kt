@@ -183,6 +183,15 @@ class B2NativeLiveTest {
    fun registerField(tag:String,value:String){waitTag(tag);compose.onNodeWithTag(tag).performScrollTo().performTextClearance();compose.onNodeWithTag(tag).performTextInput(value)}
    registerField("finance-register-from",tomorrow);registerField("finance-register-through",today);compose.onNodeWithTag("finance-register-download").assertIsNotEnabled()
    registerField("finance-register-from","2027-02-30");registerField("finance-register-through","2027-03-01");compose.onNodeWithTag("finance-register-download").assertIsNotEnabled()
+   // Leap-year boundary: the server and native UI must agree on 366 versus 367 days.
+   registerField("finance-register-from","2000-01-01");registerField("finance-register-through","2001-01-01");compose.onNodeWithTag("finance-register-download").assertIsEnabled()
+   registerField("finance-register-through","2001-01-02");compose.onNodeWithTag("finance-register-download").assertIsNotEnabled()
+   // A member must never see another member's declaration in the same group's PDF register.
+   val foreign=(api.call("b2_declare",args().put("obligation_id","90000000-0000-4000-8000-000000000007").put("amount_xaf",10).put("method","cash").put("reference","NATIVE-FIXTURE-REGISTER-OTHER"),controller) as JSONObject).getString("id")
+   fun registerIds(token:String):Set<String>{val rows=(api.call("b2_receipt_register",regArgs,token) as JSONObject).getJSONArray("rows");return (0 until rows.length()).map{rows.getJSONObject(it).getString("id")}.toSet()}
+   assertTrue(registerIds(manager).contains(foreign));assertTrue(registerIds(controller).contains(foreign));assertFalse(registerIds(member).contains(foreign))
+   assertTrue(runCatching{api.call("b2_receipt",JSONObject().put("group_id",group).put("id",foreign),member)}.isFailure)
+   println("COTIZ_B2_NATIVE_REGISTER_BOUNDARY_AND_MEMBER_ISOLATION_PASS")
    registerField("finance-register-from",today);registerField("finance-register-through",today);compose.onNodeWithTag("finance-register-download").assertIsEnabled()
 
 
