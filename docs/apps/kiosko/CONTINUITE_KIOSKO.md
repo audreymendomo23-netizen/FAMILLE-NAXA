@@ -185,3 +185,6 @@ Recette Chromium 48313229989 FAILURE, job 148335655383 : timeout texte fournisse
 
 ### B45/B47/B48 — fidélité interne, connecteurs et paiement central
 0017 : attribution interne non monétaire de points par réviseur habilité, consentement courant verrouillé avec écriture consentement, unicité vente, expiration et rejeu exact. Aucun échange/récompense LOYABLE ni crédit abonnement ; parrainage effectif restant. Registre de configuration connecteur central par site et date, défaut indisponible ; aucun transport matériel/API. Historique des intentions de paiement famille_core, preuve uniquement montant exact et rapprochement confirmé ; aucun déclenchement ni activation. E2E ajouté. Aucun SMS ni production.
+
+### Raccordements Web B44–B48
+Formulaires déclaration règlement/revue/attribution interne avec références issues des listes serveur et journal durable étendu à 23 types ; panneau notifications/préférences/lecture, journal principal, historique points et parrainage, statut connecteurs et historique intentions My NAXA. Contrats reçus et tests ajoutés. Pas de paiement, redemption, transport connecteur ou push effectif ; aucun SMS ni production.

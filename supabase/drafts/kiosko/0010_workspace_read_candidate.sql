@@ -40,6 +40,12 @@ begin
  when 'transfers' then
   if not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
   select coalesce(jsonb_agg(to_jsonb(q)),'[]'::jsonb) into rows from (select transfer_id,source_site,target_site,network,amount,status,requested_by,executed_by,requested_at,source_version,target_version from kiosko_private.float_transfers where org_id=p_org and app_id=p_app and (source_site=p_site or target_site=p_site) and kiosko_private.authorized(p_org,p_app,source_site,false) and kiosko_private.authorized(p_org,p_app,target_site,false) order by requested_at desc,transfer_id limit p_limit+1) q;
+ when 'sales' then
+  if not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
+  select coalesce(jsonb_agg(to_jsonb(q)),'[]'::jsonb) into rows from (select event_id,product_id,total,created_at from kiosko_private.stock_movements where org_id=p_org and app_id=p_app and site_id=p_site and kind='sale' order by created_at desc,event_id limit p_limit+1) q;
+ when 'settlements' then
+  if not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
+  select coalesce(jsonb_agg(to_jsonb(q)),'[]'::jsonb) into rows from (select event_id,sale_id,customer_id,amount,reference,actor,reviewer,status from kiosko_private.sale_settlements where org_id=p_org and app_id=p_app and site_id=p_site order by event_id limit p_limit+1) q;
  else raise exception 'unknown_section' using errcode='22023';
  end case;
  return jsonb_build_object('org_id',p_org,'app_id',p_app,'site_id',p_site,'section',p_section,'truncated',jsonb_array_length(rows)>p_limit,'rows',case when jsonb_array_length(rows)>p_limit then rows-p_limit else rows end);

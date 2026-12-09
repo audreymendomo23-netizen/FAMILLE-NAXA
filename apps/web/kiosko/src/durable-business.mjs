@@ -2,7 +2,7 @@
 import {recoveryScope,indexedRecoveryStore} from './durable-treasury.mjs';
 import {validateArgs} from './rpc-transport.mjs';
 const uuid=x=>typeof x==='string'&&/^[0-9a-f-]{36}$/i.test(x);
-export const operationSections=Object.freeze({create_product:'products',post_stock:'products',create_supplier:'suppliers',create_customer:'customers',post_credit:'customers',create_staff_profile:'staff',post_attendance:'staff',publish_shift:'planning',cancel_shift:'planning',prepare_pay:'pay',approve_pay:'pay',define_loyalty:'loyalty',record_loyalty_consent:'loyalty',declare_expense:'expenses',declare_commission:'commissions',request_float:'transfers',execute_float:'transfers',create_budget:'budget',configure_alerts:'operations',submit_support:'operations'});
+export const operationSections=Object.freeze({create_product:'products',post_stock:'products',create_supplier:'suppliers',create_customer:'customers',post_credit:'customers',create_staff_profile:'staff',post_attendance:'staff',publish_shift:'planning',cancel_shift:'planning',prepare_pay:'pay',approve_pay:'pay',define_loyalty:'loyalty',record_loyalty_consent:'loyalty',declare_expense:'expenses',declare_commission:'commissions',request_float:'transfers',execute_float:'transfers',create_budget:'budget',configure_alerts:'operations',submit_support:'operations',declare_sale_settlement:'settlements',review_sale_settlement:'settlements',award_loyalty:'settlements'});
 export async function createDurableBusiness(scope,invoke,submit,store=indexedRecoveryStore(),cryptoApi=globalThis.crypto){
  const s=await recoveryScope(scope,cryptoApi),id='business:'+ [s.orgId,s.appId,s.siteId,s.userId,s.scopeStamp].join(':');
  const enc=new TextEncoder(),dec=new TextDecoder(),aad=e=>enc.encode(id+':'+e);
