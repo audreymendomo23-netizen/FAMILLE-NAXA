@@ -44,6 +44,7 @@ do $q$declare o uuid:='10000000-0000-0000-0000-000000000421';s uuid:='20000000-0
  v:=public.sec_presence_overtime(o,s,'review',e,sh,d);
  if v->'result'->>'state'<>'approved' or v->>'payroll_instruction'<>'false' or v<>public.sec_presence_overtime(o,s,'review',e,sh,d) then raise exception 'overtime approval';end if;
  if public.sec_presence_report(o,s,sh)->>'worked_seconds'<>'18000' then raise exception 'ordinary attendance modified';end if;
+ v:=public.sec_presence_period(o,s,now()-interval '1 day',now());if v->>'approved_overtime_included'<>'true' or not exists(select 1 from jsonb_array_elements(v->'agents') a where a->>'agent_id'='00000000-0000-0000-0000-000000000422' and a->>'approved_overtime_claims'='1' and a->>'approved_overtime_seconds'='1800' and a->>'reviewed_worked_seconds'='18000' and a->>'pending_overtime_claims'='0') then raise exception 'approved overtime consolidation %',v;end if;
  begin perform public.sec_presence_overtime(o,s,'review',gen_random_uuid(),sh,d);raise exception 'second review';exception when unique_violation then null;end;
 end $q$;
 select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000422',true);

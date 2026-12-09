@@ -928,7 +928,7 @@ begin
  select count(*) into n from public.sec_shifts where organization_id=p_org and site_id=p_site and starts_at>=p_start and starts_at<p_end;
  if n>5000 then raise exception 'period too large; shorten the period' using errcode='54000';end if;
  with evaluated as materialized(
-  select s.agent_id,s.state,extract(epoch from s.ends_at-s.starts_at)::bigint as planned,public.sec_presence_report(p_org,p_site,s.id) as v
+  select s.id,s.agent_id,s.state,extract(epoch from s.ends_at-s.starts_at)::bigint as planned,public.sec_presence_report(p_org,p_site,s.id) as v
   from public.sec_shifts s where s.organization_id=p_org and s.site_id=p_site and s.starts_at>=p_start and s.starts_at<p_end
  ), grouped as(
   select agent_id,count(*) as shifts_total,count(*) filter(where state='cancelled') as cancelled,
@@ -942,8 +942,16 @@ begin
   sum((v->>'late_seconds')::bigint) filter(where v->>'attendance_status'='reviewed_complete') as reviewed_late_seconds,
   sum((v->>'early_departure_seconds')::bigint) filter(where v->>'attendance_status'='reviewed_complete') as reviewed_early_departure_seconds
   from evaluated group by agent_id
- ) select coalesce(jsonb_agg(to_jsonb(g) order by agent_id),'[]'::jsonb) into agents from grouped g;
- return jsonb_build_object('organization_id',p_org,'site_id',p_site,'actor_id',auth.uid(),'start',p_start,'end',p_end,'generated_at',now(),'shift_count',n,'agents',agents,'period_basis','shift_start','physical_presence_certified',false,'payroll_instruction',false,'overtime_calculated',false);
+ ), overtime as(
+ select e.agent_id,count(*) filter(where y.receipt->>'state'='approved') as approved_overtime_claims,
+ coalesce(sum((x.receipt->>'seconds')::bigint) filter(where y.receipt->>'state'='approved'),0) as approved_overtime_seconds,
+ count(*) filter(where y.id is null) as pending_overtime_claims,
+ count(*) filter(where y.receipt->>'state'='rejected') as rejected_overtime_claims
+ from evaluated e join public.sec_erp_events x on x.organization_id=p_org and x.site_id=p_site and x.operation='overtime_submit' and x.target_id=e.id and x.actor_id=e.agent_id
+ left join public.sec_erp_events y on y.organization_id=p_org and y.site_id=p_site and y.operation='overtime_review' and y.target_id=x.id
+ group by e.agent_id
+ ) select coalesce(jsonb_agg(to_jsonb(g)||jsonb_build_object('approved_overtime_claims',coalesce(o.approved_overtime_claims,0),'approved_overtime_seconds',coalesce(o.approved_overtime_seconds,0),'pending_overtime_claims',coalesce(o.pending_overtime_claims,0),'rejected_overtime_claims',coalesce(o.rejected_overtime_claims,0)) order by g.agent_id),'[]'::jsonb) into agents from grouped g left join overtime o using(agent_id);
+ return jsonb_build_object('organization_id',p_org,'site_id',p_site,'actor_id',auth.uid(),'start',p_start,'end',p_end,'generated_at',now(),'shift_count',n,'agents',agents,'period_basis','shift_start','physical_presence_certified',false,'payroll_instruction',false,'overtime_calculated',false,'approved_overtime_included',true);
 end $period$;
 revoke all on function public.sec_presence_period(uuid,uuid,timestamptz,timestamptz) from public,anon,authenticated;
 grant execute on function public.sec_presence_period(uuid,uuid,timestamptz,timestamptz) to authenticated;

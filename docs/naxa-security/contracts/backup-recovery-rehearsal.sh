@@ -21,7 +21,7 @@ from pg_tables where schemaname in ('public','sec_private','auth') order by sche
 select n.nspname||'.'||c.relname,c.relrowsecurity,c.relforcerowsecurity from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname in ('public','sec_private','auth') and c.relkind in ('r','p','v') order by 1;
 select n.nspname,c.relname,k.conname,k.convalidated,pg_get_constraintdef(k.oid) from pg_constraint k join pg_class c on c.oid=k.conrelid join pg_namespace n on n.oid=c.relnamespace where n.nspname in ('public','sec_private','auth') order by 1,2,3;
 select schemaname,tablename,policyname,permissive,roles,cmd,qual,with_check from pg_policies where schemaname in ('public','sec_private','auth') order by 1,2,3;
-select n.nspname,p.proname,pg_get_function_identity_arguments(p.oid),md5(pg_get_functiondef(p.oid)),p.proacl from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname in ('public','sec_private','auth') and p.prokind='f' order by 1,2,3;
+select n.nspname,p.proname,pg_get_function_identity_arguments(p.oid),md5(pg_get_functiondef(p.oid)),(select coalesce(jsonb_agg(to_jsonb(a) order by a.grantor,a.grantee,a.privilege_type,a.is_grantable),'[]'::jsonb) from aclexplode(coalesce(p.proacl,acldefault('f',p.proowner))) a) from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname in ('public','sec_private','auth') and p.prokind='f' order by 1,2,3;
 SQL
 }
 fingerprint security_test > "$tmp/source.txt"
@@ -47,5 +47,5 @@ dbexec psql -U postgres -d "$restore" -X -v ON_ERROR_STOP=1 < docs/naxa-security
 dbexec psql -U postgres -d "$restore" -X -v ON_ERROR_STOP=1 < docs/naxa-security/release-preflight/wave4-upgrade-candidate.sql
 dbexec psql -U postgres -d "$restore" -X -v ON_ERROR_STOP=1 -c "INSERT INTO public.sec_access_audit SELECT * FROM public.qa_pointer_audit_restore; DROP TABLE public.qa_pointer_audit_restore;"
 fingerprint "$restore" > "$tmp/upgraded.txt"
-cmp "$tmp/source.txt" "$tmp/upgraded.txt"
+if ! cmp "$tmp/source.txt" "$tmp/upgraded.txt"; then diff -u "$tmp/source.txt" "$tmp/upgraded.txt" | head -80 || true; exit 1; fi
 echo "PASS guarded cumulative wave4/BULK1 upgrade: eight historical function bodies and new scoped presence period, overtime, assignment, attendance pointer and guided record RPCs, atomic mismatch refusal and data/RLS/routine parity"
