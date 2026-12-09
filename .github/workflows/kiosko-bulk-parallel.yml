@@ -26,9 +26,9 @@ jobs:
           - bulk: B03 Commerce & inventory
             files: manual-domain.test.mjs recovered.test.mjs business-bridge.test.mjs
           - bulk: B04 CRM & HR
-            files: operations-bulk.test.mjs
+            files: operations-bulk.test.mjs business-extended.test.mjs
           - bulk: B05 Multisite & logistics
-            files: operations-bulk.test.mjs recovered-bulk.test.mjs
+            files: operations-bulk.test.mjs recovered-bulk.test.mjs transfer-bridge.test.mjs
           - bulk: B06 Support, AI & subscriptions
             files: recovered-bulk.test.mjs bulk-contracts.test.mjs central-contract.test.mjs workspace-bridge.test.mjs
           - bulk: B07 Reports & web build

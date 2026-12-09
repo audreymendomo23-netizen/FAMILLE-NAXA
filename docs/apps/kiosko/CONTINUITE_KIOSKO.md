@@ -127,3 +127,6 @@ Acquis 48302787460 8/8 SUCCESS ; 48302931777 SQL SUCCESS. Audit contradictoire :
 
 ## 09/12/2026 — Écritures métier complémentaires Web
 Reprise du checkpoint B23 local 48304522679 SUCCESS. Raccordement des six actions planning (publication/annulation), préparation/approbation rémunération, règle et consentement fidélité via passerelle existante ; reçus contrôlés par auteur ou réviseur, dates normalisées, consentement booléen. Tests ciblés ajoutés. Transferts, UI appareil et qualification hébergée non clôturés. Aucun versement/récompense ni SMS, aucune production.
+
+## 09/12/2026 — Complément transferts et recette traversante
+c37f33cf : Web 48308106680 SUCCESS, matrice 48308106658 SUCCESS ; famille 48308106588 FAILURE. Nouveau pont de transfert : choix de site autorisé, demande sans mouvement, approbation distincte, lecture versions des deux sites, reçu exact, rejeu stable et actualisation trésorerie. UI Web branchée ; liste expose auteurs pour contrôle et masquage auto-approbation. Recette HTTP/PG étendue à planning, paie préparée, fidélité consentie, transferts à deux acteurs et conservation des soldes. Nouvelle CI non attestée ; pas de paiement opérateur, versement paie, attribution points, navigateur réel, Android complet, production ou SMS.

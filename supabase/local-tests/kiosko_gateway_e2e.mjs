@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {createServer} from 'node:http';
 import {createRpcTransport,readWorkspaceContext} from '../../apps/web/kiosko/src/rpc-transport.mjs';
+import {createTransferBridge} from '../../apps/web/kiosko/src/transfer-bridge.mjs';
 import {createBusinessBridge} from '../../apps/web/kiosko/src/business-bridge.mjs';
 import {createWorkspaceBridge} from '../../apps/web/kiosko/src/workspace-bridge.mjs';
 if(process.env.PGHOST!=='127.0.0.1'||process.env.PGDATABASE!=='kiosko_ci')throw Error('LOCAL_ONLY');
@@ -12,12 +13,12 @@ const user='91000000-0000-0000-0000-000000000001',org='92000000-0000-0000-0000-0
 const uid=n=>'99000000-0000-0000-0000-'+String(n).padStart(12,'0');
 const lit=v=>"convert_from(decode('"+Buffer.from(v).toString('hex')+"','hex'),'UTF8')";
 function call(op,args,mode='owner',expected=op==='workspace_context'?null:user){
- const claims={session_id:mode==='revoked'?uid(999):session,app_metadata:{active_app_id:mode==='foreign'?foreign:app,...(mode==='setup'?{must_change_password:true}:{})}};
- return JSON.parse(query("set role "+(mode==='anon'?'anon':'authenticated')+";set request.jwt.claim.sub='"+user+"';set request.jwt.claims='"+JSON.stringify(claims)+"';select public.kiosko_gateway("+lit(op)+","+lit(JSON.stringify(args))+"::jsonb,"+(expected===null?"null":lit(expected)+"::uuid")+");"));
+ const actor=mode==='reviewer'?'91000000-0000-0000-0000-000000000002':user;const claims={session_id:mode==='reviewer'?'97000000-0000-0000-0000-000000000002':mode==='revoked'?uid(999):session,app_metadata:{active_app_id:mode==='foreign'?foreign:app,...(mode==='setup'?{must_change_password:true}:{})}};
+ return JSON.parse(query("set role "+(mode==='anon'?'anon':'authenticated')+";set request.jwt.claim.sub='"+actor+"';set request.jwt.claims='"+JSON.stringify(claims)+"';select public.kiosko_gateway("+lit(op)+","+lit(JSON.stringify(args))+"::jsonb,"+(expected===null?"null":lit(expected)+"::uuid")+");"));
 }
 const server=createServer(async(req,res)=>{
  try{if(req.method!=='POST'||req.url!=='/rest/v1/rpc/kiosko_gateway'||req.headers.apikey!=='sb_publishable_local_fixture')throw Error('INVALID_TEST_REQUEST');
- const mode={'Bearer synthetic-owner-session-token':'owner','Bearer synthetic-setup-session-token':'setup','Bearer synthetic-foreign-session-token':'foreign','Bearer synthetic-revoked-session-token':'revoked'}[req.headers.authorization];if(!mode)throw Error('scope_denied');
+ const mode={'Bearer synthetic-owner-session-token':'owner','Bearer synthetic-reviewer-session-token':'reviewer','Bearer synthetic-setup-session-token':'setup','Bearer synthetic-foreign-session-token':'foreign','Bearer synthetic-revoked-session-token':'revoked'}[req.headers.authorization];if(!mode)throw Error('scope_denied');
  let body='';for await(const chunk of req){body+=chunk;if(body.length>20000)throw Error('TOO_LARGE')};const x=JSON.parse(body);
  const r=call(x.p_operation,x.p_args,mode,x.p_actor);res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify(r))
  }catch(e){res.writeHead(403,{'Content-Type':'application/json'});res.end(JSON.stringify({code:/scope_denied|setup_required|permission denied/.test(e.message)?'42501':'22023'}))}
@@ -58,6 +59,19 @@ try{
  assert.throws(()=>call('workspace_records',{...p,p_site:uid(999),p_section:'products',p_limit:1}),/scope_denied/);
  assert.throws(()=>call('workspace_records',{...p,p_section:'auth.users',p_limit:1}),/unknown_section/);
  const declared=business.prepare('declare_expense',{p_amount:99,p_reference:'E2E-bridge',p_category:'other'},uid(111));assert.deepEqual(await business.submit(declared),await business.submit(declared));
+ const shift=business.prepare('publish_shift',{p_staff:staff,p_start:date+'T08:00:00+01:00',p_end:date+'T16:00:00+01:00',p_break:30},uid(112));assert.equal((await business.submit(shift)).status,'published');
+ assert.equal((await business.submit(business.prepare('cancel_shift',{p_reason:'Changement horaire'},uid(112)))).status,'cancelled');
+ const pay=business.prepare('prepare_pay',{p_staff:staff,p_kind:'bonus',p_amount:1000,p_ref:'E2E-pay'},uid(113));assert.equal((await business.submit(pay)).status,'prepared');await assert.rejects(business.submit(business.prepare('approve_pay',{},uid(113))));
+ assert.equal((await business.submit(business.prepare('define_loyalty',{p_threshold:1000,p_points:1,p_expiry:90,p_terms:'E2E-v1'},uid(114)))).status,'candidate_no_award');
+ for(const [i,consent] of [[115,true],[116,false]])assert.equal((await business.submit(business.prepare('record_loyalty_consent',{p_customer:customer,p_rule:uid(114),p_consent:consent},uid(i)))).consent,consent);
+ query("insert into famille_core.locations(id,organization_id,code,name) values('93000000-0000-0000-0000-000000000002','92000000-0000-0000-0000-000000000001','SECOND','Second test site');\ninsert into kiosko_private.treasury(org_id,app_id,site_id,cash,om,mtn,shift_open)\n select '92000000-0000-0000-0000-000000000001',id,'93000000-0000-0000-0000-000000000002',10000,10000,10000,true from famille_core.applications where code='kiosko';\ninsert into famille_core.client_app_access(user_id,app_id,status) select '91000000-0000-0000-0000-000000000002',id,'granted' from famille_core.applications where code='kiosko';\ninsert into famille_core.memberships(id,user_id,organization_id,app_id,status) select '94000000-0000-0000-0000-000000000003','91000000-0000-0000-0000-000000000002','92000000-0000-0000-0000-000000000001',id,'active' from famille_core.applications where code='kiosko';\ninsert into famille_core.role_assignments(membership_id,app_id,organization_id,role_code) select id,app_id,organization_id,'owner' from famille_core.memberships where id='94000000-0000-0000-0000-000000000003';\ninsert into auth.sessions(id,user_id) values('97000000-0000-0000-0000-000000000002','91000000-0000-0000-0000-000000000002');\n");
+ const second='91000000-0000-0000-0000-000000000002',target='93000000-0000-0000-0000-000000000002',review=invokeFor('reviewer'),ctx2=await readWorkspaceContext(review),ctx1=await readWorkspaceContext(invoke);
+ const t1=createTransferBridge(scope,ctx1.sites,invoke),s2={...scope,userId:second},t2=createTransferBridge(s2,ctx2.sites,review),b2=createBusinessBridge(s2,review);
+ assert.equal((await b2.submit(b2.prepare('approve_pay',{},uid(113)))).status,'approved');
+ const before=await bridge.treasury(),targetBefore=await createWorkspaceBridge({...scope,siteId:target},invoke).treasury(),req=t1.request(target,'OM',1000,uid(117));const requested=await t1.submit(req);assert.equal(requested.status,'requested');assert.deepEqual(await bridge.treasury(),before);
+ const records=await b2.records('transfers');const transfer=records.rows.find(x=>x.transfer_id===uid(117));await assert.rejects(t1.approval(transfer));const confirm=await t2.approval(transfer);const executed=await t2.submit(confirm);assert.deepEqual(await t2.submit(confirm),executed);
+ const after=await bridge.treasury(),targetAfter=await createWorkspaceBridge({...scope,siteId:target},invoke).treasury();assert.equal(after.om,before.om-1000);assert.equal(targetAfter.om,targetBefore.om+1000);assert.equal(after.cash,before.cash);assert.equal(targetAfter.cash,targetBefore.cash);
+ console.log('PASS extended business HTTP / PostgreSQL: planning, dual pay approval, loyalty consent, dual float transfer and replay');
  assert.equal(context.billing_orgs[0].org_id,org);
  query("update famille_core.subscriptions set status='expired' where organization_id='"+org+"' and app_id='"+app+"'");
  const expired=await readWorkspaceContext(invoke);assert.equal(expired.sites.length,0);assert.equal(expired.billing_orgs[0].org_id,org);assert.equal((await bridge.subscription()).workspace_allowed,false);
