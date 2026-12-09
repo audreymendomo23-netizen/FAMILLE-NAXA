@@ -12,7 +12,16 @@ import java.util.UUID
   Text("Academy et projet agricole",style=MaterialTheme.typography.titleLarge);Text("Plan de formation local, achèvement déclaré sans diplôme. Liaison du projet Coach au cycle après préparation.")
   OutlinedTextField(learner,{learner=it.take(120)},label={Text("Alias apprenant")});OutlinedTextField(date,{date=it.take(10)},label={Text("Date / échéance")});OutlinedTextField(ref,{ref=it.take(120)},label={Text("Référence")})
   NativeAcademy.questions.forEach{q->Button(enabled=enabled&&farmId.isNotEmpty(),onClick={submit(FarmCommand(id(),"learningflow.plan",farmId,id(),name=learner,type=q.topic,date=date,reference=ref))}){Text("Planifier : "+q.topic)}}
-  s.nativeStudyPlans.filter{it.farmId==farmId}.forEach{p->Text(p.topic+" · "+p.learner+" · "+(p.completedDate?:"Échéance "+p.due));if(p.completedDate==null)OutlinedButton(enabled=enabled,onClick={submit(FarmCommand(id(),"learningflow.complete",farmId,p.id,date=date,reference=ref,expectedVersion=p.version))}){Text("Déclarer la formation suivie")}}
+  s.nativeStudyPlans.filter{it.farmId==farmId}.forEach{p->
+   val attempts=s.nativePlanAttempts.filter{it.farmId==farmId&&it.planId==p.id};val last=attempts.lastOrNull()
+   Text(p.topic+" · "+p.learner+" · "+(p.completedDate?:"Échéance "+p.due))
+   Text("Tentatives : "+attempts.size+" · "+(if(last==null)"Non évalué" else if(last.correct)"Dernière réponse correcte" else "À revoir"))
+   if(p.completedDate==null){
+    val question=NativeAcademy.questions.find{it.topic==p.topic}
+    if(question!=null){Text(question.question);question.choices.forEachIndexed{i,choice->OutlinedButton(enabled=enabled,onClick={submit(FarmCommand(id(),"learningflow.assess",farmId,id(),plotId=p.id,date=date,reference=ref,studioValue=i.toLong(),expectedVersion=p.version))}){Text(choice)}}}
+    OutlinedButton(enabled=enabled&&last?.correct==true,onClick={submit(FarmCommand(id(),"learningflow.assessedComplete",farmId,p.id,date=date,reference=ref,expectedVersion=p.version))}){Text("Clôturer après évaluation")}
+   }else Text("Achèvement déclaré, sans diplôme.")
+  }
   s.nativeCoaches.filter{it.stage>=7&&s.nativeCoachLinks.none{l->l.coachId==it.id}}.forEach{coach->s.cycles.filter{it.farmId==farmId}.forEach{cy->OutlinedButton(enabled=enabled,onClick={submit(FarmCommand(id(),"learningflow.coachLink",farmId,id(),plotId=coach.id,cycleId=cy.id,date=date,reference=ref))}){Text("Relier "+coach.goal+" à "+cy.crop)}}}
   s.nativeCoachLinks.filter{it.farmId==farmId}.forEach{l->Text("Projet "+(s.nativeCoaches.find{it.id==l.coachId}?.goal?:"")+" · cycle "+(s.cycles.find{it.id==l.cycleId}?.crop?:"")+" · "+l.reference)}
  }

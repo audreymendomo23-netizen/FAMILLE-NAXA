@@ -29,6 +29,12 @@ import java.util.Locale
    Text("Distribution "+x.reference+" · coût déclaré "+x.amountXaf+" FCFA · "+(if(x.recognized)"déjà journalisé" else if(x.amountXaf==0L)"arrondi à zéro" else "à journaliser"))
    if(!x.recognized&&x.amountXaf>0)OutlinedButton(enabled=enabled,onClick={send("ledger.distribution",x.allocationId)}){Text("Journaliser le coût de distribution")}
   }
+  val value=NativeStockValue.calculate(s,farmId)
+  Text("Valeur directe résiduelle des lots d’achat : "+value.remainingXaf+" FCFA")
+  value.lots.forEach{Text(it.reference+" · "+it.remaining+" g · "+it.remainingXaf+" FCFA")}
+  if(value.unknownLots>0||value.untrackedItems>0)Text("Valeur inconnue : "+value.unknownLots+" lots sans coût et "+value.untrackedItems+" articles non entièrement tracés.")
+  if(value.invalidLots>0)Text("Lots à rapprocher, exclus : "+value.invalidLots)
+  Text("Coûts indirects exclus ; inventaire comptable complet non certifié.")
   NativeLedger.balances(s,farmId).forEach{(code,balance)->Text("$code : $balance FCFA (solde débiteur net)")}
   s.ledgerEntries.filter{it.farmId==farmId}.forEach{e->Text(e.date+" · "+e.reference+" · "+e.debit+" / "+e.credit+" · "+e.amountXaf+" FCFA");if(e.reversalOf==null&&s.ledgerEntries.none{it.farmId==farmId&&it.reversalOf==e.id})OutlinedButton(enabled=enabled,onClick={send("ledger.reverse",e.id)}){Text("Contrepasser "+e.reference)}}
   s.ledgerClosures.filter{it.farmId==farmId}.forEach{Text("Période clôturée au "+it.date+" · "+it.reference)}

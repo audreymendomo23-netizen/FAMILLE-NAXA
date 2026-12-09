@@ -2,6 +2,7 @@ package cm.naxa.kultiva
 import kotlinx.serialization.Serializable
 @Serializable data class NativeCoachLink(val id:String,val coachId:String,val farmId:String,val cycleId:String,val date:String,val reference:String)
 @Serializable data class NativeStudyPlan(val id:String,val farmId:String,val topic:String,val learner:String,val due:String,val reference:String,val completedDate:String?=null,val completionReference:String?=null,val version:Int=1)
+@Serializable data class NativePlanAttempt(val id:String,val farmId:String,val planId:String,val date:String,val answer:Int,val correct:Boolean,val reference:String)
 object NativeLearningFlow{
  private fun label(x:String)=x.trim().length in 1..120
  fun apply(s:FarmState,c:FarmCommand):FarmResult{
@@ -14,8 +15,18 @@ object NativeLearningFlow{
     s.copy(nativeCoachLinks=s.nativeCoachLinks+NativeCoachLink(c.entityId,coach.id,c.farmId,cycle.id,c.date,c.reference.trim()))}
    "learningflow.plan"->{if(c.expectedVersion!=0||!label(c.name)||NativeAcademy.questions.none{it.topic==c.type}||s.nativeStudyPlans.any{it.id==c.entityId})return no()
     s.copy(nativeStudyPlans=s.nativeStudyPlans+NativeStudyPlan(c.entityId,c.farmId,c.type,c.name.trim(),c.date,c.reference.trim()))}
+   "learningflow.assess"->{
+    val p=s.nativeStudyPlans.find{it.id==c.plotId&&it.farmId==c.farmId&&it.completedDate==null}?:return no()
+    val result=NativeAcademy.grade(p.topic,c.studioValue)?:return no()
+    if(c.expectedVersion!=p.version||p.version==Int.MAX_VALUE||s.nativePlanAttempts.any{it.id==c.entityId||it.farmId==c.farmId&&it.planId==p.id&&it.date>c.date})return no()
+    s.copy(nativePlanAttempts=s.nativePlanAttempts+NativePlanAttempt(c.entityId,c.farmId,p.id,c.date,c.studioValue.toInt(),result,c.reference.trim()),nativeStudyPlans=s.nativeStudyPlans.map{if(it.id==p.id)it.copy(version=p.version+1)else it})}
+   "learningflow.assessedComplete"->{
+    val p=s.nativeStudyPlans.find{it.id==c.entityId&&it.farmId==c.farmId&&it.completedDate==null}?:return no()
+    val last=s.nativePlanAttempts.lastOrNull{it.farmId==c.farmId&&it.planId==p.id}?:return no()
+    if(p.version!=c.expectedVersion||p.version==Int.MAX_VALUE||!last.correct||c.date<last.date)return no()
+    s.copy(nativeStudyPlans=s.nativeStudyPlans.map{if(it.id==p.id)it.copy(completedDate=c.date,completionReference=c.reference.trim(),version=p.version+1)else it})}
    "learningflow.complete"->{val p=s.nativeStudyPlans.find{it.id==c.entityId&&it.farmId==c.farmId&&it.completedDate==null}?:return no()
-    if(p.version!=c.expectedVersion||p.version==Int.MAX_VALUE)return no()
+    if(p.version!=c.expectedVersion||p.version==Int.MAX_VALUE||s.nativePlanAttempts.any{it.farmId==c.farmId&&it.planId==p.id})return no()
     s.copy(nativeStudyPlans=s.nativeStudyPlans.map{if(it.id==p.id)it.copy(completedDate=c.date,completionReference=c.reference.trim(),version=p.version+1)else it})}
    else->return no()
   }
