@@ -5,6 +5,7 @@ import java.math.BigInteger
 
 @Serializable data class NativeTrial(val id:String,val farmId:String,val title:String,val seeds:Long,val germinated:Long,val rateBp:Int)
 @Serializable data class NativeCoach(val id:String,val goal:String,val budgetXaf:Long,val stage:Int=0,val version:Int=1,val evidence:List<String> = emptyList())
+@Serializable data class NativeWater(val id:String,val farmId:String,val cycleId:String,val date:String,val ml:Long,val reference:String)
 object NativeStudio{
     val stages=listOf("Orientation","Marché","Terrain et vérifications","Sol et eau","Choix de filière","Budget","Préparation","Installation","Suivi","Récolte","Commercialisation","Bilan")
     fun rateBp(seeds:Long,germinated:Long):Int?{
@@ -20,6 +21,12 @@ object NativeStudio{
                 val rate=rateBp(c.studioValue,c.studioSecond)?:return reject()
                 if(c.expectedVersion!=0||!label(c.name)||s.farms.none{it.id==c.farmId}||s.nativeTrials.any{it.id==c.entityId})return reject()
                 s.copy(nativeTrials=s.nativeTrials+NativeTrial(c.entityId,c.farmId,c.name.trim(),c.studioValue,c.studioSecond,rate))
+            }
+            "native.irrigation"->{
+                val cycle=s.cycles.find{it.id==c.cycleId&&it.farmId==c.farmId&&it.end==null}?:return reject()
+                val date=runCatching{java.time.LocalDate.parse(c.date)}.getOrNull()?:return reject()
+                if(date.toString()!=c.date||c.date<cycle.start||c.expectedVersion!=0||c.studioValue !in 1..9007199254740991L||!label(c.reference)||s.nativeWater.any{it.id==c.entityId})return reject()
+                s.copy(nativeWater=s.nativeWater+NativeWater(c.entityId,c.farmId,cycle.id,c.date,c.studioValue,c.reference.trim()))
             }
             "native.coach.create"->{
                 if(c.farmId!="personal"||c.expectedVersion!=0||!label(c.name)||c.studioValue<0||s.nativeCoaches.any{it.id==c.entityId})return reject()

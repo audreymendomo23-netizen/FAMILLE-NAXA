@@ -21,6 +21,10 @@ private fun sid()=UUID.randomUUID().toString()
     var goal by rememberSaveable { mutableStateOf("") }
     var budget by rememberSaveable { mutableStateOf("") }
     var ref by rememberSaveable { mutableStateOf("") }
+    var waterCycle by rememberSaveable { mutableStateOf("") }
+    var waterMl by rememberSaveable { mutableStateOf("") }
+    var waterRef by rememberSaveable { mutableStateOf("") }
+    var waterDate by rememberSaveable { mutableStateOf(java.time.LocalDate.now().toString()) }
     var checked by rememberSaveable { mutableStateOf(false) }
     fun submit(c:FarmCommand){if(!enabled||busy)return;busy=true;scope.launch{try{error=commit(c)}finally{busy=false}}}
     LazyColumn(contentPadding=PaddingValues(16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
@@ -34,6 +38,10 @@ private fun sid()=UUID.randomUUID().toString()
             Button(enabled=enabled&&!busy&&s.farms.any{it.id==farmId},onClick={submit(FarmCommand(sid(),"native.germination",farmId,sid(),name=title,studioValue=seeds.toLongOrNull()?:-1,studioSecond=germinated.toLongOrNull()?:-1))}){Text("Enregistrer l'hypothèse")}
         }
         items(s.nativeTrials,key={"trial-"+it.id}){t->Card{Column(Modifier.padding(12.dp)){Text(t.title);Text("${t.rateBp/100.0} % hypothétiques, non prédictifs")}}}
+        item{Text("Irrigation déclarée",style=MaterialTheme.typography.titleLarge)}
+        items(s.cycles.filter{it.end==null},key={"water-cycle-"+it.id}){cy->OutlinedButton(onClick={waterCycle=cy.id}){Text((if(waterCycle==cy.id)"✓ " else "")+cy.crop+" · "+(s.farms.find{it.id==cy.farmId}?.name?:""))}}
+        item{OutlinedTextField(waterMl,{waterMl=it.take(16)},label={Text("Eau apportée (ml)")});OutlinedTextField(waterDate,{waterDate=it.take(10)},label={Text("Date AAAA-MM-JJ")});OutlinedTextField(waterRef,{waterRef=it.take(120)},label={Text("Référence de mesure")});Button(enabled=enabled&&!busy&&s.cycles.any{it.id==waterCycle&&it.end==null},onClick={val cy=s.cycles.firstOrNull{it.id==waterCycle&&it.end==null};if(cy!=null)submit(FarmCommand(sid(),"native.irrigation",cy.farmId,sid(),cycleId=cy.id,date=waterDate,reference=waterRef,studioValue=waterMl.toLongOrNull()?:-1))}){Text("Consigner l'irrigation")}}
+        items(s.nativeWater,key={"water-"+it.id}){x->Text("${x.ml} ml déclarés · ${x.date}")}
         item{Text("Startup Coach",style=MaterialTheme.typography.titleLarge);OutlinedTextField(goal,{goal=it.take(120)},label={Text("Objectif agricole")});OutlinedTextField(budget,{budget=it.take(16)},label={Text("Budget FCFA")});Button(enabled=enabled&&!busy,onClick={submit(FarmCommand(sid(),"native.coach.create","personal",sid(),name=goal,studioValue=budget.toLongOrNull()?:-1))}){Text("Créer mon projet")}}
         items(s.nativeCoaches,key={"coach-"+it.id}){x->Card{Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){Text(x.goal);Text("${x.stage}/12 étapes déclarées");Text(NativeStudio.stages.getOrNull(x.stage)?:"Terminé");if(x.stage<12){OutlinedTextField(ref,{ref=it.take(120)},label={Text("Justificatif déclaré")});if(x.stage==2){Row{Checkbox(checked,{checked=it});Text("Vérifications foncières effectuées")}};Button(enabled=enabled&&!busy&&ref.isNotBlank()&&(x.stage!=2||checked),onClick={submit(FarmCommand(sid(),"native.coach.advance","personal",x.id,expectedVersion=x.version,reference=ref,type=if(checked)"land_checked" else ""));checked=false;ref=""}){Text("Valider l'étape")}}}}}
     }

@@ -18,3 +18,12 @@ export function pendingForScope(entries,scope){
  const scoped=entries.filter(x=>same(x,scope)).sort((a,b)=>a.sequence-b.sequence);
  return scoped.some(x=>x.state==='conflict'||x.state==='rejected')?[]:scoped.filter(x=>x.state==='queued');
 }
+
+// Candidate preflight: preserve local journal order; refuse cross-scope and duplicate sequences.
+// No transport, no authentication, no acknowledgement or conversion of local_only state.
+export function validateQueue(entries,scope){
+ if(!valid(scope)||!Array.isArray(entries))return {ok:false,reason:'INVALID_SCOPE'};
+ const ids=new Set(),seqs=new Set();
+ for(const e of entries){if(!same(e,scope)||!uuid(e.eventId)||!Number.isSafeInteger(e.sequence)||e.sequence<1||ids.has(e.eventId)||seqs.has(e.sequence)||!['queued','acknowledged','conflict','rejected'].includes(e.state))return {ok:false,reason:'INVALID_QUEUE'};ids.add(e.eventId);seqs.add(e.sequence)}
+ return {ok:true,pending:pendingForScope(entries,scope).map(x=>x.eventId),transportConnected:false};
+}
