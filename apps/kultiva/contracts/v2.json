@@ -1,0 +1,83 @@
+{
+  "version": 2,
+  "mode": "local_candidate",
+  "baseVersion": 1,
+  "canonical": {
+    "farm": [
+      "id",
+      "name",
+      "structure"
+    ],
+    "plot": [
+      "id",
+      "farmId",
+      "areaM2"
+    ],
+    "cycle": [
+      "id",
+      "farmId",
+      "plotId",
+      "start",
+      "status",
+      "version"
+    ],
+    "harvestLot": [
+      "eventId",
+      "farmId",
+      "cycleId",
+      "quantityG"
+    ],
+    "offer": [
+      "id",
+      "farmId",
+      "lotId",
+      "quantityG",
+      "priceXafPerKg",
+      "version"
+    ],
+    "order": [
+      "id",
+      "farmId",
+      "offerId",
+      "lotId",
+      "quantityG",
+      "totalXaf",
+      "state",
+      "paymentState",
+      "version"
+    ]
+  },
+  "units": {
+    "weight": "integer g",
+    "area": "integer m2",
+    "money": "integer XAF",
+    "price": "XAF/kg; exact total or reject"
+  },
+  "commands": [
+    "farm.create",
+    "plot.create",
+    "cycle.create",
+    "cycle.close",
+    "event.record",
+    "offer.create",
+    "offer.cancel",
+    "order.reserve",
+    "order.cancel",
+    "order.deliver"
+  ],
+  "sync": {
+    "mode": "not_connected",
+    "scope": [
+      "appId",
+      "organizationId",
+      "memberId",
+      "siteId",
+      "deviceId"
+    ],
+    "eventId": "uuid",
+    "aggregateId": "uuid",
+    "expectedVersion": "integer",
+    "receipt": "authenticated transport only; exact scope, event and aggregate",
+    "conflicts": "manual review; never confirm payment locally"
+  }
+}

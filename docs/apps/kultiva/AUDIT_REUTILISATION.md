@@ -18,3 +18,11 @@ NAXA/JOBLY : audit documentaire antérieur, code source métier non encore inté
 - NAXA: supabase/migration_202_inventory_lock_stock_movements.sql (b586233b), tests/202_inventory_lock_stock_movements.sql (7eed3ae5). Adapter le verrou et les privilèges; modèle pharmacie non réutilisable directement. Le test est structurel, il ne démontre pas la concurrence réelle.
 - JOBLY: lib/careerOs.ts (19a8b47e), lib/careerBrain.ts (d8b117f1), app/api/career-os/route.ts (87ae3ff8). Adapter la projection sur une source canonique, modules indisponibles explicites et proposition sans action autonome. Ne pas importer les entitlements, schémas ou client admin. Farm Brain n'est pas implémenté dans cette passe.
 Le périmètre intégral de récupération B01 reste à inventorier module par module. Aucun donneur modifié.
+
+## Passe commerce et transport — base 3a0954b293b7d82843d185944229efd7ac426579
+- ZIPPLE apps/web/zipple/src/outbox.ts (994799a3) : reprise des principes file persistante, séquence, pause sur conflit, validation de reçu; renforcement du membre, device et agrégat. Adaptateur réseau non connecté.
+- DUO packages/duo-android/src/main/java/cm/naxa/duo/offline/ScopedOutboxDb.kt (4863bde4) : adaptation prévue Room; source consultée, pas de copie du schéma Campus/Hôtel.
+- packages/core-web/src/inventory/duo-purchase-order.mjs (7c5453ac) : adaptation directe de la logique de transition et BigInt XAF/quantité milli; pas de profil fournisseur scolaire/hôtel.
+- packages/core-web/src/billing/duo-journal.mjs (1f75dd90) : principes d'écriture exacte et source confirmée, pas de comptabilisation fictive.
+- packages/core-web/src/billing/duo-receipt.mjs (4b85cc60), duo-stock-import.mjs (534d397d) : revue provenance LOYABLE/ZIPPLE/BOOTIK; reçu vérifié et import CSV restent à adapter. 
+- JOBLY Career OS (19a8b47e) : adaptation effective projection Farm Twin sur journal canonique, aucune écriture en lecture ni action externe.
