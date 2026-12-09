@@ -214,6 +214,14 @@ begin
   if (select count(*) from jsonb_object_keys(p_args))<>7 or not p_args ?& array['p_org','p_app','p_site','p_id','p_line','p_qty','p_version'] then raise exception 'invalid_args' using errcode='22023';end if;
   if jsonb_typeof(p_args->'p_org')<>'string' or jsonb_typeof(p_args->'p_app')<>'string' or jsonb_typeof(p_args->'p_site')<>'string' or jsonb_typeof(p_args->'p_id')<>'string' or jsonb_typeof(p_args->'p_line')<>'string' or jsonb_typeof(p_args->'p_qty')<>'number' or jsonb_typeof(p_args->'p_version')<>'number' then raise exception 'invalid_arg_type' using errcode='22023';end if;
   return kiosko_private.receive_purchase_line((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_id')::uuid,(p_args->>'p_line')::uuid,(p_args->>'p_qty')::bigint,(p_args->>'p_version')::bigint);
+ when 'declare_operation' then
+  if (select count(*) from jsonb_object_keys(p_args))<>10 or not p_args ?& array['p_org','p_app','p_site','p_id','p_network','p_kind','p_amount','p_reference','p_observed','p_occurred'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if jsonb_typeof(p_args->'p_org')<>'string' or jsonb_typeof(p_args->'p_app')<>'string' or jsonb_typeof(p_args->'p_site')<>'string' or jsonb_typeof(p_args->'p_id')<>'string' or jsonb_typeof(p_args->'p_network')<>'string' or jsonb_typeof(p_args->'p_kind')<>'string' or jsonb_typeof(p_args->'p_amount')<>'number' or jsonb_typeof(p_args->'p_reference')<>'string' or jsonb_typeof(p_args->'p_observed')<>'number' or jsonb_typeof(p_args->'p_occurred')<>'string' then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.declare_operation((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_id')::uuid,(p_args->>'p_network')::text,(p_args->>'p_kind')::text,(p_args->>'p_amount')::bigint,(p_args->>'p_reference')::text,(p_args->>'p_observed')::bigint,(p_args->>'p_occurred')::timestamptz);
+ when 'review_declaration' then
+  if (select count(*) from jsonb_object_keys(p_args))<>5 or not p_args ?& array['p_org','p_app','p_site','p_id','p_decision'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if jsonb_typeof(p_args->'p_org')<>'string' or jsonb_typeof(p_args->'p_app')<>'string' or jsonb_typeof(p_args->'p_site')<>'string' or jsonb_typeof(p_args->'p_id')<>'string' or jsonb_typeof(p_args->'p_decision')<>'string' then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.review_declaration((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_id')::uuid,(p_args->>'p_decision')::text);
  else raise exception 'unknown_operation' using errcode='22023';
  end case;
 end;
