@@ -23,7 +23,7 @@ export function applySectors(s,c){
   add('herds',{name:p.name.trim(),species:p.species.trim(),count:p.count,start:p.date});break;
  case 'herd.event':{
   const h=get('herds');if(!match(h))return no('SCOPE_OR_VERSION');
-  if(!date(p.date)||p.date<h.start||!label(p.note)||!['birth','arrival','death','departure','feed','weight','vaccination','health_observation'].includes(p.type)||!pos(p.quantity))return no('INVALID_HERD_EVENT');
+  if(!date(p.date)||p.date<h.start||n.animalEvents.some(x=>x.farmId===c.farmId&&x.herdId===h.id&&x.date>p.date)||!label(p.note)||!['birth','arrival','death','departure','feed','weight','vaccination','health_observation'].includes(p.type)||!pos(p.quantity))return no('INVALID_HERD_EVENT');
   const unit=['birth','arrival','death','departure','vaccination'].includes(p.type)?'head':['feed','weight'].includes(p.type)?'g':'observation';
   if(p.type==='vaccination'&&p.quantity>h.count||p.type==='health_observation'&&p.quantity!==1||['feed','weight','health_observation'].includes(p.type)&&h.count===0)return no('INVALID_HERD_EVENT');
   const delta=['birth','arrival'].includes(p.type)?p.quantity:['death','departure'].includes(p.type)?-p.quantity:0;
@@ -40,7 +40,7 @@ export function applySectors(s,c){
   add('fishCycles',{pondId:pond.id,species:p.species.trim(),count:p.count,start:p.date,status:'active'});break;}
  case 'fish.event':{
   const f=get('fishCycles');if(!match(f))return no('SCOPE_OR_VERSION');
-  if(f.status!=='active'||!date(p.date)||p.date<f.start||!label(p.note)||!['mortality','harvest','feed','weight','water_observation'].includes(p.type)||!pos(p.quantity))return no('INVALID_FISH_EVENT');
+  if(f.status!=='active'||!date(p.date)||p.date<f.start||n.fishEvents.some(x=>x.farmId===c.farmId&&x.cycleId===f.id&&x.date>p.date)||!label(p.note)||!['mortality','harvest','feed','weight','water_observation'].includes(p.type)||!pos(p.quantity))return no('INVALID_FISH_EVENT');
   if(p.type==='water_observation'&&p.quantity!==1||['feed','weight','water_observation'].includes(p.type)&&f.count===0)return no('INVALID_FISH_EVENT');
   const delta=['mortality','harvest'].includes(p.type)?-p.quantity:0;
   const next=f.count+delta;if(!Number.isSafeInteger(next)||next<0)return no('INSUFFICIENT_FISH');
@@ -48,7 +48,7 @@ export function applySectors(s,c){
   n.fishEvents=[...n.fishEvents,{id:c.id,farmId:c.farmId,cycleId:f.id,type:p.type,date:p.date,note:p.note.trim(),quantity:p.quantity,unit:delta?'fish':p.type==='water_observation'?'observation':'g'}];break;}
  case 'fish.close':{
   const f=get('fishCycles');if(!match(f))return no('SCOPE_OR_VERSION');
-  if(f.status!=='active'||f.count!==0||!date(p.date)||p.date<f.start||n.fishEvents.some(x=>x.cycleId===f.id&&x.date>p.date))return no('FISH_CYCLE_NOT_READY');
+  if(f.status!=='active'||f.count!==0||!date(p.date)||p.date<f.start||n.fishEvents.some(x=>x.farmId===c.farmId&&x.cycleId===f.id&&x.date>p.date)||(s.waterChecks??[]).some(x=>x.farmId===c.farmId&&x.cycleId===f.id&&x.date>p.date))return no('FISH_CYCLE_NOT_READY');
   patch('fishCycles',f,{status:'closed',end:p.date});break;}
  case 'group.create':
   if(!fresh('groups')||!label(p.name)||!pos(p.capacity)||p.capacity>10000)return no('INVALID_GROUP');
@@ -57,6 +57,13 @@ export function applySectors(s,c){
   const g=get('groups',p.groupId);
   if(!fresh('members')||!g||!label(p.alias)||!label(p.reference)||n.members.some(x=>x.groupId===g.id&&x.alias.toLowerCase()===p.alias.trim().toLowerCase())||n.members.filter(x=>x.groupId===g.id&&x.status==='active').length>=g.capacity)return no('MEMBERSHIP_DENIED');
   add('members',{groupId:g.id,alias:p.alias.trim(),reference:p.reference.trim(),status:'active'});break;}
+ case 'member.suspend':case 'member.restore':{
+  const m=get('members');if(!match(m)||!label(p.reference)||!date(p.date)||m.status!==(c.kind==='member.suspend'?'active':'suspended')||m.statusDate&&p.date<m.statusDate)return no('INVALID_MEMBER_STATUS');
+  const g=get('groups',m.groupId);if(!g||c.kind==='member.restore'&&n.members.filter(x=>x.farmId===c.farmId&&x.groupId===g.id&&x.status==='active').length>=g.capacity)return no('MEMBERSHIP_DENIED');
+  patch('members',m,{status:c.kind==='member.suspend'?'suspended':'active',statusDate:p.date,statusReference:p.reference.trim()});break;}
+ case 'pledge.cancel':{
+  const x=get('pledges');if(!match(x)||x.status!=='pledged'||!date(p.date)||!label(p.reference))return no('INVALID_PLEDGE_CANCEL');
+  patch('pledges',x,{status:'cancelled',cancelDate:p.date,cancelReference:p.reference.trim()});break;}
  case 'pledge.create':{
   const m=get('members',p.memberId);
   if(!fresh('pledges')||!m||m.status!=='active'||!pos(p.amountXaf)||!label(p.purpose)||!date(p.due))return no('INVALID_PLEDGE');
