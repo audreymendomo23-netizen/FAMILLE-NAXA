@@ -37,11 +37,11 @@ function validateConfig(kind,v){
   need(exact(v,['category','priority','responseMinutes','resolutionMinutes'])&&id(v.category)&&id(v.priority)&&uint(v.responseMinutes)&&v.responseMinutes>0&&uint(v.resolutionMinutes)&&v.resolutionMinutes>=v.responseMinutes&&v.resolutionMinutes<=525600);
  }else throw Error('INVALID_CONFIGURATION');
 }
-function published(state,kind,policyId,version){const p=state.policies.find(x=>x.id===policyId&&x.version===version&&x.kind===kind&&x.status==='published');need(p,'CONFIGURATION_REQUIRED');return p}
+function published(state,kind,policyId,version){const p=state.policies.find(x=>x.id===policyId&&x.version===version&&x.kind===kind&&x.status==='published');need(p,'CONFIGURATION_REQUIRED');const newer=state.policies.some(x=>x.id===p.id&&x.kind===kind&&x.status==='published'&&x.version>p.version);if(kind==='sla'||kind==='kpi')need(!newer,'STALE_REVISION');return p}
 function quoteTotal(lines){need(Array.isArray(lines)&&lines.length>0&&lines.length<=100);return lines.reduce((sum,l)=>{need(exact(l,['label','quantity','unitMinor'])&&text(l.label)&&uint(l.quantity)&&l.quantity>0&&money(l.unitMinor));return sum+BigInt(l.quantity)*BigInt(l.unitMinor)},0n).toString()}
 function due(now,minutes){return new Date(Date.parse(now)+minutes*60000).toISOString()}
 export function businessView(state,ctx){validateContext(ctx);const caps=ctx.capabilities,has=(...x)=>x.some(c=>caps.includes(c));return {
- parties:has('crm','support','documents','workflow')?state.parties:[],contacts:has('crm')?state.contacts:[],
+ parties:has('crm')?state.parties:has('support','documents','workflow')?state.parties.map(({id,kind,name})=>({id,kind,name})):[],contacts:has('crm')?state.contacts:[],
  tickets:has('support')?state.tickets:[],documents:has('documents')?state.documents:[],
  policies:has('config-author','config-approve')?state.policies:[],
  commissions:has('finance-estimate','finance-approve')?state.commissions:[],
@@ -75,7 +75,11 @@ export async function applyBusinessCommand(state,ctx,command,ports={}){
   const related=s.policies.filter(p=>p.id===d.id);need(related.every(p=>p.kind===d.kind)&&d.version===1+Math.max(0,...related.map(p=>p.version)),'STALE_REVISION');
   s.policies.push({...d,status:'draft',author:ctx.actorId,createdAt:ctx.now});result={status:'DRAFT',id:d.id,version:d.version};break;}
  case 'policy-publish':{
-  need(exact(d,['id','version'])&&id(d.id)&&uint(d.version));const p=s.policies.find(x=>x.id===d.id&&x.version===d.version);need(p,'NOT_FOUND');need(p.status==='draft','ALREADY_PUBLISHED');need(p.author!==ctx.actorId,'SELF_APPROVAL');p.status='published';p.approvedBy=ctx.actorId;p.publishedAt=ctx.now;result={status:'PUBLISHED',id:d.id,version:d.version};break;}
+  need(exact(d,['id','version'])&&id(d.id)&&uint(d.version));const p=s.policies.find(x=>x.id===d.id&&x.version===d.version);need(p,'NOT_FOUND');need(p.status==='draft','ALREADY_PUBLISHED');need(p.author!==ctx.actorId,'SELF_APPROVAL');if(p.kind==='commission'||p.kind==='workflow'){
+   const scope=x=>p.kind==='commission'?x.value.commercialId===p.value.commercialId&&x.value.productId===p.value.productId&&x.value.currency===p.value.currency:x.value.productId===p.value.productId;
+   need(!s.policies.some(x=>x!==p&&x.kind===p.kind&&x.status==='published'&&scope(x)&&(x.value.validTo===null||p.value.validFrom<x.value.validTo)&&(p.value.validTo===null||x.value.validFrom<p.value.validTo)),'PUBLICATION_CONFLICT');
+  }
+  p.status='published';p.approvedBy=ctx.actorId;p.publishedAt=ctx.now;result={status:'PUBLISHED',id:d.id,version:d.version};break;}
  case 'ticket-create':{
   need(exact(d,['id','partyId','subject','category','priority','policyId','version'])&&id(d.id)&&id(d.partyId)&&text(d.subject)&&id(d.category)&&id(d.priority)&&id(d.policyId)&&uint(d.version));get(s.parties,d.partyId);unique(s.tickets,d.id);
   const p=published(s,'sla',d.policyId,d.version);need(p.value.category===d.category&&p.value.priority===d.priority,'CONFIGURATION_REQUIRED');
@@ -95,7 +99,7 @@ export async function applyBusinessCommand(state,ctx,command,ports={}){
   const p=published(s,'commission',d.policyId,d.version),v=p.value;need(typeof ports.project==='function','DATA_UNAVAILABLE');
   const q={tenantId:ctx.tenantId,commercialId:v.commercialId,productId:v.productId,periodStart:d.periodStart,periodEnd:d.periodEnd,asOf:d.asOf,knownAt:d.knownAt};
   const fact=await ports.project(ctx,{...q,currency:v.currency});const estimate=estimateTieredCommission({...q,configuration:{tenantId:ctx.tenantId,policyId:p.id,version:p.version,status:'published',...v},fact:fact?.status==='OK'?{...fact,periodStart:q.periodStart,periodEnd:q.periodEnd,asOf:q.asOf,knownAt:q.knownAt}:fact});
-  need(estimate.status==='OK',estimate.status);need(!s.commissions.some(x=>x.estimate.policyId===p.id&&x.estimate.periodStart===d.periodStart&&x.estimate.periodEnd===d.periodEnd&&x.estimate.currency===v.currency),'PERIOD_ALREADY_ESTIMATED');
+  need(estimate.status==='OK',estimate.status);need(!s.commissions.some(x=>x.commercialId===v.commercialId&&x.productId===v.productId&&x.estimate.periodStart<d.periodEnd&&d.periodStart<x.estimate.periodEnd&&x.estimate.currency===v.currency),'PERIOD_ALREADY_ESTIMATED');
   s.commissions.push({id:d.id,commercialId:v.commercialId,productId:v.productId,status:'estimated',estimate,estimatedBy:ctx.actorId,estimatedAt:ctx.now,history:[]});result={status:'ESTIMATED',id:d.id,estimate};break;}
  case 'commission-validate':case 'commission-contest':{
   need(exact(d,['id','reason'])&&id(d.id)&&text(d.reason));const c=get(s.commissions,d.id);need(c.estimatedBy!==ctx.actorId,'SELF_APPROVAL');

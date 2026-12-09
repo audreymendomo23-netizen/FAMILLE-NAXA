@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {emptyBusinessState} from './business-core.mjs';
+import {createBusinessRepository,createBusinessHandler} from './business-reference.mjs';
+import {signedFixture} from '../api/signed-session-fixture.mjs';
+const sql=q=>execFileSync('psql',['-X','-q','-A','-t','-v','ON_ERROR_STOP=1','-c',q],{encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
+const lit=x=>"'"+String(x).replaceAll("'","''")+"'";
+sql("create role n360_business_ci login password 'disposable-ci-only'; grant n360_business_service to n360_business_ci; insert into naxa360_ref.business_service_tenant values('A','n360_business_ci'); insert into naxa360_ref.business_workspace(tenant_id,workspace_id,state) values ('A','W',"+lit(JSON.stringify(emptyBusinessState()))+"::jsonb),('A','OTHER',"+lit(JSON.stringify(emptyBusinessState()))+"::jsonb),('B','W',"+lit(JSON.stringify(emptyBusinessState()))+"::jsonb)");
+sql("insert into naxa360_ref.business_access values ('A','W','alice','crm'),('A','W','alice','config-author'),('A','W','alice','finance-estimate'),('A','W','bob','config-approve'),('A','W','bob','finance-approve'); insert into naxa360_ref.identity_session values ('bob','s-business','A','phone',true,'2027-01-01'); update naxa360_ref.identity_session set active=true where subject_id='alice' and session_id='s-a'");
+const now=()=>new Date('2026-12-06T00:00:00.000Z'),a=signedFixture({subject:'alice',sessionId:'s-a',clock:now}),b=signedFixture({subject:'bob',sessionId:'s-business',clock:now});
+const repository=createBusinessRepository({role:'n360_business_ci',projectionRoleFor:async(ctx,q)=>ctx.actorId==='alice'&&q.commercialId==='alice'&&q.productId==='P'?'n360_project_a':null});
+const h=createBusinessHandler({authenticate:async jwt=>await a.authenticate(jwt)??await b.authenticate(jwt),repository,clock:now});
+const url='https://reference.test/v1/tenants/A/business/W';
+const call=async(command=null,jwt=a.token(),path=url)=>{const r=await h(new Request(path,{method:command?'POST':'GET',headers:{authorization:'Bearer '+jwt,'content-type':'application/json'},...(command?{body:JSON.stringify(command)}:{})}));return {code:r.status,...await r.json()}};
+const cmd=(requestId,action,data)=>({requestId,action,data});
+const party=cmd('party','party-create',{id:'org',kind:'organization',name:'Synthetic organisation',sourceRef:'source1'});
+let n=0;async function check(name,f){await f();n++;console.log('PASS',name)}
+await check('signed create persists',async()=>{assert.equal((await call(party)).status,'CREATED');assert.equal((await call()).parties.length,1)});
+await check('same request concurrently only one effect',async()=>{const c=cmd('contact','contact-create',{id:'person',partyId:'org',name:'Synthetic',email:null,phone:null});const r=await Promise.all([call(c),call(c)]);assert.equal(r.filter(x=>x.replayed===true).length,1);assert.equal((await call()).contacts.length,1)});
+await check('workspace and tenant isolation',async()=>{assert.equal((await call(null,a.token(),url.replace('/W','/OTHER'))).code,403);assert.equal((await call(null,a.token(),url.replace('/A/','/B/'))).code,403);assert.equal((await call(null,a.token({},true))).code,401)});
+await check('finance approver cannot see contacts',async()=>assert.equal((await call(null,b.token())).contacts.length,0));
+const config={commercialId:'alice',productId:'P',currency:'XAF',rounding:'half_up',bands:[{upToMinor:null,rateBps:1000}],minimumNetCount:'1',bonusMinor:'0',bonusNetCount:'1',capMinor:null,validFrom:'2026-11-01T00:00:00.000Z',validTo:null};
+await check('signed commission draft and independent publication',async()=>{assert.equal((await call(cmd('config','policy-save',{id:'commission',kind:'commission',version:1,value:config}))).status,'DRAFT');assert.equal((await call(cmd('pub','policy-publish',{id:'commission',version:1}),b.token())).status,'PUBLISHED')});
+await check('estimate on actual PostgreSQL canonical sales',async()=>{const r=await call(cmd('calc','commission-estimate',{id:'commission-1',policyId:'commission',version:1,periodStart:'2026-11-01T00:00:00.000Z',periodEnd:'2026-12-01T00:00:00.000Z',asOf:'2026-12-03T00:00:00.000Z',knownAt:'2026-12-05T00:00:00.000Z'}));assert.equal(r.status,'ESTIMATED');assert.equal(r.estimate.estimatedMinor,'200');assert.equal(r.estimate.coverageId,'after');assert.equal(r.estimate.eventRefs.length,3)});
+await check('finance decision recorded and no payment',async()=>{assert.equal((await call(cmd('validate','commission-validate',{id:'commission-1',reason:'Reviewed'}),b.token())).status,'VALIDATED');const state=await call(null,b.token());assert.equal(state.commissions[0].status,'validated');assert.equal(state.commissions[0].history.length,1)});
+await check('direct untrusted login no table access',()=>assert.throws(()=>execFileSync('psql',['-X','-q','-A','-t','-v','ON_ERROR_STOP=1','-c','select * from naxa360_ref.business_workspace'],{env:{...process.env,PGUSER:'n360_project_a'},stdio:['ignore','pipe','pipe']}),/permission denied/));
+await check('revoked workspace access blocks replay',async()=>{sql("delete from naxa360_ref.business_access where tenant_id='A' and actor_id='alice'");assert.equal((await call(party)).code,403)});
+console.log('NAXA360_BUSINESS_POSTGRES_PASS '+n);

@@ -1,0 +1,58 @@
+// Trusted signed API and disposable PostgreSQL adapter; no client-selected SQL login or facts.
+import {connect} from '../api/postgres-reference.mjs';
+import {applyBusinessCommand,businessView} from './business-core.mjs';
+const id=v=>typeof v==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(v);
+const lit=v=>"convert_from(decode('"+Buffer.from(String(v),'utf8').toString('hex')+"','hex'),'UTF8')";
+const ts=v=>lit(v)+'::timestamptz';
+const json=(code,body)=>new Response(JSON.stringify(body),{status:code,headers:{'content-type':'application/json','cache-control':'no-store'}});
+const forbidden=()=>({status:'FORBIDDEN'});
+export function createBusinessRepository({role,projectionRoleFor,customerContext,preview}){
+ if(!/^n360_business_[a-z0-9_]+$/.test(role)||typeof projectionRoleFor!=='function')throw Error('INVALID_REPOSITORY');
+ return {async execute({tenantId,workspaceId,actorId,now,command}){
+  const db=connect(role),where='tenant_id='+lit(tenantId)+' and workspace_id='+lit(workspaceId);
+  try{
+   await db.query("set statement_timeout='15s'");await db.query("set lock_timeout='10s'");await db.query('begin');
+   const caps=()=>db.json("select coalesce(jsonb_agg(capability order by capability),'[]'::jsonb) from naxa360_ref.business_access where "+where+" and actor_id="+lit(actorId));
+   let capabilities=await caps();if(!capabilities.length){await db.query('rollback');return forbidden()}
+   const row=await db.json("select coalesce((select to_jsonb(w) from naxa360_ref.business_workspace w where "+where+" for update),'null'::jsonb)");
+   capabilities=await caps();if(!row||!capabilities.length){await db.query('rollback');return forbidden()}
+   const ctx={tenantId,workspaceId,actorId,now,capabilities};
+   const project=async (context,q)=>{
+    // Scope-specific grant must be resolved by trusted server; no default broad projection role.
+    const portRole=await projectionRoleFor(context,q);if(typeof portRole!=='string'||!/^n360_project_[a-z0-9_]+$/.test(portRole))throw Error('FORBIDDEN');
+    const p=connect(portRole);try{await p.query("set statement_timeout='10s'");
+     return await p.json("select naxa360_ref.project_sales("+[q.tenantId,q.productId,q.commercialId,q.currency].map(lit).concat([q.periodStart,q.periodEnd,q.asOf,q.knownAt].map(ts)).join(',')+")");
+    }finally{p.close()}
+   };
+   const out=command?await applyBusinessCommand(row.state,ctx,command,{project,customerContext,preview}):{changed:false,result:{status:'OK',...businessView(row.state,ctx)}};
+   if(out.changed)await db.query('update naxa360_ref.business_workspace set state='+lit(JSON.stringify(out.state))+'::jsonb,revision=revision+1 where '+where);
+   await db.query('commit');return out.result;
+  }catch(e){try{await db.query('rollback')}catch{}throw e}finally{db.close()}
+ }};
+}
+export function createBusinessHandler({authenticate,repository,clock=()=>new Date()}){
+ if(typeof authenticate!=='function'||typeof repository?.execute!=='function'||typeof clock!=='function')throw Error('INVALID_SERVER_PORTS');
+ return async req=>{try{
+  const u=new URL(req.url),m=/^\/v1\/tenants\/([^/]+)\/business\/([^/]+)$/.exec(u.pathname);
+  if(!m||u.search||!m.slice(1).every(id))return json(404,{status:'NOT_FOUND'});
+  if(!['GET','POST'].includes(req.method))return json(405,{status:'METHOD_NOT_ALLOWED'});
+  const bearer=/^Bearer ([^\s,]+)$/.exec(req.headers.get('authorization')||'');
+  const p=bearer&&bearer[1].length<=8192?await authenticate(bearer[1]):null;
+  if(!p||!id(p.subject)||!id(p.tenantId))return json(401,{status:'UNAUTHENTICATED'});
+  const [,tenantId,workspaceId]=m;if(p.tenantId!==tenantId)return json(403,forbidden());
+  let command=null;
+  if(req.method==='POST'){
+   if((req.headers.get('content-type')||'').split(';')[0].trim().toLowerCase()!=='application/json')return json(415,{status:'UNSUPPORTED_MEDIA_TYPE'});
+   const reader=req.body?.getReader();if(!reader)return json(400,{status:'INVALID_INPUT'});
+   let size=0;const parts=[];while(true){const part=await reader.read();if(part.done)break;size+=part.value.byteLength;if(size>262144){await reader.cancel();return json(413,{status:'PAYLOAD_TOO_LARGE'})}parts.push(part.value)}
+   try{command=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Buffer.concat(parts)))}catch{return json(400,{status:'INVALID_INPUT'})}
+   if(!command||typeof command!=='object'||Array.isArray(command))return json(400,{status:'INVALID_INPUT'});
+  }
+  const r=await repository.execute({tenantId,workspaceId,actorId:p.subject,now:clock().toISOString(),command});
+  return json(r.status==='FORBIDDEN'?403:200,r);
+ }catch(e){
+  const status=e.message;
+  const code=['FORBIDDEN','SELF_APPROVAL'].includes(status)?403:['NOT_FOUND'].includes(status)?404:['STALE_REVISION','ALREADY_EXISTS','ALREADY_PUBLISHED','ALREADY_ISSUED','IDEMPOTENCY_CONFLICT','DUPLICATE_SOURCE','PERIOD_ALREADY_ESTIMATED','TICKET_CLOSED','INVALID_TRANSITION','PUBLICATION_CONFLICT'].includes(status)?409:['CONFIGURATION_REQUIRED','DATA_UNAVAILABLE','INVALID_INPUT','INVALID_CONFIGURATION','INVALID_COMMISSION_CONFIGURATION','INVALID_COMMISSION_BANDS'].includes(status)?422:503;
+  return json(code,{status:code===503?'SERVICE_UNAVAILABLE':status});
+ }};
+}

@@ -25,6 +25,7 @@ jobs:
       - run: node apps/naxa360/collect/collect-transport.test.mjs
       - run: node apps/naxa360/bi/working-pace.test.mjs
       - run: node apps/naxa360/domain/tiered-commission.test.mjs
+      - run: node apps/naxa360/business/business-core.test.mjs
   postgres-reference:
     runs-on: ubuntu-latest
     services:
@@ -127,6 +128,8 @@ jobs:
       - run: '"$RUNNER_TEMP/n360-browser/node_modules/.bin/playwright" install --with-deps chromium'
       - run: N360_BROWSER_MODULES="$RUNNER_TEMP/n360-browser" node apps/naxa360/bi/cascade-browser.test.mjs
       - run: node apps/naxa360/db/projection-api.test.mjs
+      - run: psql -v ON_ERROR_STOP=1 -f apps/naxa360/db/business-reference.sql
+      - run: node apps/naxa360/business/business-reference.test.mjs
   workflow-reference:
     runs-on: ubuntu-latest
     services:
