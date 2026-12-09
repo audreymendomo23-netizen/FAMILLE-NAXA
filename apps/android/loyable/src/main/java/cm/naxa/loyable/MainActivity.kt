@@ -701,7 +701,8 @@ private fun loyableNavLabels(role:String,locale:String):List<String> = when(loca
   labels.forEachIndexed{i,label->
    val interaction=remember{MutableInteractionSource()}
    val pressed by interaction.collectIsPressedAsState()
-   val scale by animateFloatAsState(if(pressed&&android.animation.ValueAnimator.areAnimatorsEnabled()).97f else 1f,spring(dampingRatio=Spring.DampingRatioMediumBouncy),label="quick-action")
+   val motion=livingMotionEnabled()
+   val scale by animateFloatAsState(if(pressed&&motion).97f else 1f,animationSpec=livingMotionSpec(motion,120),label="quick-action")
    FilledTonalButton(enabled=active,onClick={val targets=if(owner)listOf(2 to "receipt",1 to "unit",2 to "expense") else listOf(2 to "rent",1 to "home",3 to "maintenance");val target=targets[i];onNavigate(target.first,target.second)},interactionSource=interaction,modifier=Modifier.fillMaxWidth().testTag("living-quick-"+i).graphicsLayer{scaleX=scale;scaleY=scale}){Text(label)}
   }
  }
