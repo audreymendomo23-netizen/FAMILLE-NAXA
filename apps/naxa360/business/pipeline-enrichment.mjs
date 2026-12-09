@@ -1,4 +1,5 @@
 // Native pipeline enrichment; never modifies the native stage or records a confirmed sale.
+import {partyAccess} from './portfolio-reference.mjs';
 import {activeParty} from './business-extension.mjs';
 import {roundRatio} from '../domain/domain.mjs';
 const id=x=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(x);
@@ -36,4 +37,27 @@ export function opportunityView(s,ctx,d,p,o){
  const r=(s.opportunityDetails??[]).find(x=>x.opportunityId===o.opportunityId&&x.partyId===d.partyId);
  const stale=!!r&&(r.nativeRevision!==o.revision||r.policyId!==p.id||r.version!==p.version);
  return {status:'OK',classification:'DECLARED_PIPELINE_ESTIMATE_NOT_REVENUE',opportunityId:o.opportunityId,stageId:o.stageId,nativeRevision:o.revision,detailRevision:r?.revision??0,details:r?{amountMinor:r.amountMinor,currency:r.currency,expectedCloseAt:r.expectedCloseAt,nextStep:r.nextStep,lossReason:r.lossReason,updatedAt:r.updatedAt,stale}:null,weightedMinor:!r||stale||stage.terminal?null:roundRatio(BigInt(r.amountMinor)*BigInt(stage.probabilityBps),10000n,'half_up').toString(),probabilityBps:stage.probabilityBps};
+}
+
+// Aggregate only the authorized enriched portfolio, not all native opportunities.
+// Each live source read is independent; refuse a partial total when a visible candidate is stale.
+export async function pipelineForecast(s,ctx,d,p,read){
+ need(exact(d,['policyId','version','throughExclusive'])&&iso(d.throughExclusive)&&d.throughExclusive>ctx.now&&Date.parse(d.throughExclusive)-Date.parse(ctx.now)<=p.value.maxHorizonDays*86400000,'INVALID_INPUT');
+ need(ctx.accessMode==='scoped'&&ctx.capabilities.includes('crm'),'FORBIDDEN');
+ if(typeof read!=='function')return {status:'DATA_UNAVAILABLE'};
+ const candidates=(s.opportunityDetails??[]).filter(r=>r.policyId===p.id&&r.expectedCloseAt<d.throughExclusive&&partyAccess(s,ctx,r.partyId,'crm')&&!(s.partyLinks??[]).some(l=>l.sourceId===r.partyId&&l.status==='active'));
+ if(candidates.length===0)return {status:'DATA_UNAVAILABLE',reason:'NO_VISIBLE_ENRICHED_OPPORTUNITIES'};
+ if(candidates.length>50)return {status:'DATA_UNAVAILABLE',reason:'SCOPE_EXCEEDS_REFERENCE_LIMIT'};
+ let gross=0n,weighted=0n,overdue=0,terminal=0;const stages=new Map();
+ for(const r of candidates){
+  let o;try{o=await readLinkedOpportunity(s,ctx,{partyId:r.partyId,opportunityId:r.opportunityId},read)}catch(e){if(['FORBIDDEN','CONFIGURATION_REQUIRED','DATA_UNAVAILABLE'].includes(e.message))return {status:'DATA_UNAVAILABLE',reason:'SOURCE_NOT_AVAILABLE_FOR_ALL_CANDIDATES'};throw e}
+  const stage=p.value.stageProbabilities.find(x=>x.stageId===o.stageId);
+  if(!stage||o.productId!==p.value.productId||r.currency!==p.value.currency||r.version!==p.version||r.nativeRevision!==o.revision||r.stageId!==o.stageId)return {status:'DATA_UNAVAILABLE',reason:'REFRESH_REQUIRED'};
+  if(stage.terminal){terminal++;continue}
+  if(r.expectedCloseAt<ctx.now){overdue++;continue}
+  const value=BigInt(r.amountMinor),score=roundRatio(value*BigInt(stage.probabilityBps),10000n,'half_up');
+  const g=stages.get(o.stageId)??{stageId:o.stageId,count:0,gross:0n,weighted:0n};g.count++;g.gross+=value;g.weighted+=score;stages.set(o.stageId,g);gross+=value;weighted+=score;
+ }
+ if(!stages.size)return {status:'DATA_UNAVAILABLE',reason:'NO_CURRENT_OPEN_OPPORTUNITIES'};
+ return {status:'OK',classification:'AUTHORIZED_ENRICHED_PIPELINE_ESTIMATE_NOT_REVENUE',consistency:'INDEPENDENT_SOURCE_READS',coverage:'VISIBLE_ENRICHED_RECORDS_ONLY',asOf:ctx.now,throughExclusive:d.throughExclusive,currency:p.value.currency,policyId:p.id,version:p.version,openCount:candidates.length-overdue-terminal,overdueCount:overdue,terminalCount:terminal,grossMinor:gross.toString(),weightedMinor:weighted.toString(),stages:[...stages.values()].sort((a,b)=>a.stageId.localeCompare(b.stageId)).map(x=>({stageId:x.stageId,count:x.count,grossMinor:x.gross.toString(),weightedMinor:x.weighted.toString()}))};
 }

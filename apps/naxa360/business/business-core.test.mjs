@@ -501,4 +501,27 @@ await check('organization projection checks temporal assignments against authori
  assert.equal((await run('organization-projection-read',d,supervisor,{cascade:async()=>({status:'FORBIDDEN'})})).status,'FORBIDDEN');
  await assert.rejects(()=>run('organization-projection-read',d,{...supervisor,now:'2026-12-07T00:00:00.000Z'},ports),/FORBIDDEN/);
 });
+
+await check('pipeline forecast sums only enriched authorized current open opportunities',async()=>{
+ const c={...ctx,accessMode:'scoped',capabilities:['crm'],objectGrants:[{partyId:'native-party',capability:'crm'}]};
+ const source={status:'OK',tenantId:'A',actorId:'a',prospectId:'native-1',sourceEventId:'event-1',productId:'P',opportunityId:'native-opp',stageId:'qualified',revision:2};
+ const d={policyId:'opp-details',version:1,throughExclusive:'2027-01-01T00:00:00.000Z'},ports={opportunity:async()=>source};
+ const r=await run('pipeline-forecast',d,c,ports);assert.equal(r.grossMinor,'1001');assert.equal(r.weightedMinor,'501');assert.equal(r.openCount,1);assert.equal(r.consistency,'INDEPENDENT_SOURCE_READS');
+ assert.equal((await run('pipeline-forecast',d,c,{opportunity:async()=>({...source,revision:3})})).status,'DATA_UNAVAILABLE');
+ assert.equal((await run('pipeline-forecast',d,c,{opportunity:async()=>({status:'FORBIDDEN'})})).status,'DATA_UNAVAILABLE');
+ assert.equal((await run('pipeline-forecast',d,{...c,actorId:'b',objectGrants:[]},ports)).status,'DATA_UNAVAILABLE');
+ await assert.rejects(()=>run('pipeline-forecast',d,ctx,ports),/FORBIDDEN/);
+});
+await check('bounded formula studio validates units and simulates exact integer values without mutation',async()=>{
+ const input=id=>({op:'input',id}),constant=value=>({op:'constant',value});
+ const value={inputs:[{id:'amount',unit:'XAF'},{id:'rate',unit:'scalar'}],outputUnit:'XAF',rounding:'half_up',expression:{op:'div',left:{op:'mul',left:input('amount'),right:input('rate')},right:constant('10000')}};
+ await run('policy-save',{id:'formula',kind:'formula-studio',version:1,value});
+ const d={id:'formula',version:1,values:{amount:'1001',rate:'5000'}};
+ const r=await run('formula-simulate',d);assert.equal(r.value,'501');assert.equal(r.configurationStatus,'draft');assert.equal(s.policies.find(x=>x.id==='formula').status,'draft');
+ await assert.rejects(()=>run('formula-simulate',d,{...ctx,capabilities:['crm']}),/FORBIDDEN/);
+ await assert.rejects(()=>run('formula-simulate',{...d,values:{amount:'1001'}},ctx),/INVALID_INPUT/);
+ await assert.rejects(()=>run('policy-save',{id:'bad-formula',kind:'formula-studio',version:1,value:{...value,expression:{op:'add',left:input('amount'),right:input('rate')}}}),/INVALID_INPUT/);
+ await assert.rejects(()=>run('policy-save',{id:'bad-op',kind:'formula-studio',version:1,value:{...value,expression:{op:'eval',left:input('amount'),right:input('rate')}}}),/INVALID_INPUT/);
+ await run('policy-publish',{id:'formula',version:1},other);assert.equal((await run('formula-simulate',d)).configurationStatus,'published');
+});
 console.log('NAXA360_BUSINESS_CORE_PASS '+n);

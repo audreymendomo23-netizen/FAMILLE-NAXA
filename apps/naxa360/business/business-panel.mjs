@@ -70,6 +70,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
   }
   if(has('workflow'))for(const p of state.availablePolicies.filter(x=>x.kind==='health-enriched'))form('Santé enrichie — '+p.id,[['partyId','Client','select',opt(activeParties())]],'health-enriched-read',v=>({partyId:v.partyId,policyId:p.id,version:p.version}));
   for(const p of state.availablePolicies.filter(x=>x.kind==='opportunity-enrichment'))form('Consulter une opportunité — '+p.id,[['partyId','Fiche','select',opt(activeParties())],['opportunityId','Identifiant opportunité native']],'opportunity-detail-read',v=>({...v,policyId:p.id,version:p.version}));
+  if(state.accessMode==='scoped')for(const p of state.availablePolicies.filter(x=>x.kind==='opportunity-enrichment'))form('Prévisions du portefeuille — '+p.id,[['throughExclusive','Horizon UTC (exclu)','datetime-local']],'pipeline-forecast',v=>({policyId:p.id,version:p.version,throughExclusive:at(v.throughExclusive)}));
   form('Vérifier la source prospect',[['partyId','Client','select',opt(activeParties())]],'integration-prospect-check',v=>v);
   form('Aide à la décision — règles internes',[['partyId','Client','select',opt(activeParties())],['assistant','Assistant','select',['Customer Intelligence','Retention Agent']]],'decision-brief',v=>v);
   form('Importer un prospect Smart Collect',[['prospectId','Identifiant prospect source']],'prospect-import',v=>({id:newId(),prospectId:v.prospectId}));
@@ -184,6 +185,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
    form('Enregistrer une décision sur devis',[['doc','Devis émis','select',state.documents.filter(d=>d.kind==='quote'&&d.status==='issued'&&d.issuedDigest).map(d=>[d.id+'|'+d.version,d.title])],['decision','Décision','select',[['accepted','Accepté'],['declined','Refusé']]],['evidenceRef','Référence de la preuve']],'document-decision',v=>{const [id,version]=v.doc.split('|');return {id,version:Number(version),decision:v.decision,evidenceRef:v.evidenceRef}});
  }else if(active==='config'){
   list('Configurations',state.policies,p=>p.id+' · '+p.kind+' · v'+p.version+' · '+p.status);
+  for(const p of state.policies.filter(x=>x.kind==='formula-studio'))form('Simuler la formule — '+p.id+' v'+p.version,[['values','Valeurs JSON (entiers sous forme de chaînes)']],'formula-simulate',v=>({id:p.id,version:p.version,values:JSON.parse(v.values)}));
   for(const p of state.policies.filter(x=>x.status==='draft'))form('Prévisualiser les changements — '+p.id,[],'policy-preview',()=>({id:p.id,version:p.version}));
   for(const p of state.availablePolicies.filter(x=>x.kind==='organization-assignments'))form('Consulter les affectations — '+p.id,[['asOf','Date UTC','datetime-local']],'organization-active-read',v=>({policyId:p.id,version:p.version,asOf:at(v.asOf)}));
   if(has('config-author')){
@@ -206,6 +208,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
    form('Catalogue de sites et relations',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'relationship-catalogue',version:numeric(v.version),value:JSON.parse(v.configuration)}));
    for(const [kind,label] of [['field-source-report','Rapport Smart Collect'],['score-source-preview','Score de performance source']])form(label,[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind,version:numeric(v.version),value:JSON.parse(v.configuration)}));
    form('Liaison preuve et évaluation',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'staff-evidence-binding',version:numeric(v.version),value:JSON.parse(v.configuration)}));
+   form('Formule de calcul déclarative',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'formula-studio',version:numeric(v.version),value:JSON.parse(v.configuration)}));
    form('Enrichissement des opportunités',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'opportunity-enrichment',version:numeric(v.version),value:JSON.parse(v.configuration)}));
    form('Estimation fiscale des devis',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'quote-tax',version:numeric(v.version),value:JSON.parse(v.configuration)}));
    form('Restaurer une version en brouillon',[['id','Règle'],['sourceVersion','Version source','number'],['newVersion','Nouvelle version','number'],['reason','Motif']],'policy-restore-draft',v=>({id:v.id,sourceVersion:numeric(v.sourceVersion),newVersion:numeric(v.newVersion),reason:v.reason}));
@@ -293,6 +296,14 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
  pending=null;if(r.code!==200){if(r.code===401||r.code===403){clearReports();state=null;nav.replaceChildren();body.replaceChildren();}status.textContent=errors[r.status]??'Action refusée.';return}
  if(command.action==='tax-quote-preview'){
   body.append(el('h3','Simulation fiscale configurée'),el('p','Base '+r.netMinor+' · Taxes '+r.taxMinor+' · Total '+r.totalMinor+' '+r.currency),el('p','Estimation selon la règle configurée ; ne constitue pas une facture.'));status.textContent='Simulation terminée.';return;
+ }
+ if(command.action==='pipeline-forecast'){
+  body.append(el('h3','Prévision du portefeuille enrichi'));
+  if(r.status==='OK'){body.append(el('p','Brut '+r.grossMinor+' · Pondéré '+r.weightedMinor+' '+r.currency+' · '+r.openCount+' ouvertes'));for(const x of r.stages)body.append(el('p',x.stageId+' · '+x.count+' · '+x.weightedMinor));body.append(el('p','Lectures indépendantes ; prévision déclarée, non un revenu confirmé.'))}
+  else body.append(el('p','Prévision indisponible : '+(r.reason??r.status)));status.textContent='Lecture terminée.';return;
+ }
+ if(command.action==='formula-simulate'){
+  body.append(el('h3','Résultat de simulation'),el('p',r.value+' · '+r.unit),el('p','Entrées déclarées, aucun effet métier.'));status.textContent='Simulation terminée.';return;
  }
  if(command.action==='opportunity-detail-read'){
   body.append(el('h3','Opportunité native — '+r.stageId),el('p','Révision '+r.nativeRevision+' · Prévision déclarée, non une vente'));
