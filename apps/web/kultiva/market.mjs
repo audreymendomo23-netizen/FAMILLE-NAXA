@@ -11,7 +11,8 @@ export function lotAvailability(s,farmId,lotId){
  if(!harvest)return null;
  const {offers}=marketState(s);
  const allocated=offers.filter(x=>x.farmId===farmId&&x.lotId===lotId&&x.state==='open').reduce((n,x)=>n+BigInt(x.quantityG),0n);
- const free=BigInt(harvest.quantity)-allocated;
+ const transformed=(s.batches??[]).filter(x=>x.farmId===farmId&&x.lotId===lotId).reduce((n,x)=>n+BigInt(x.inputG),0n);
+ const free=BigInt(harvest.quantity)-allocated-transformed;
  if(free<0n)return null;
  return {lotId,farmId,harvestG:harvest.quantity,availableG:Number(free),cycleId:harvest.cycleId};
 }

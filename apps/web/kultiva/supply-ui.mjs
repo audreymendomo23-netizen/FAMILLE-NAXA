@@ -1,0 +1,33 @@
+import {supplyState,passport} from './supply.mjs';
+import {lotAvailability} from './market.mjs';
+const el=(tag,value)=>{const x=document.createElement(tag);if(value!==undefined)x.textContent=value;return x};
+const opened=new Set();
+export function mountSupply(host,s,commit,enabled){
+ if(!s.farms.length)return;
+ const n=supplyState(s),opts=(xs,f)=>xs.map(x=>[x.id,f(x)]),farms=opts(s.farms,x=>x.name);
+ const section=title=>{const d=el('details');d.className='panel';d.append(el('summary',title));d.open=opened.has(title);d.addEventListener('toggle',()=>{if(d.isConnected){if(d.open)opened.add(title);else opened.delete(title)}});host.append(d);return d};
+ const form=(host,title,fields,handler)=>{const f=el('form');f.className='panel';f.append(el('h2',title));const controls={};for(const [key,name,kind] of fields){const l=el('label',name),x=el(Array.isArray(kind)?'select':kind==='textarea'?'textarea':'input');x.setAttribute('aria-label',name);if(Array.isArray(kind)){for(const [v,n] of kind){const o=el('option',n);o.value=v;x.append(o)}}else if(kind!=='textarea'){x.type=kind??'text';if(kind==='number')x.step='1';if(kind==='date')x.value=new Date().toISOString().slice(0,10)}x.required=true;l.append(x);f.append(l);controls[key]=x}const b=el('button','Enregistrer');b.type='submit';b.disabled=!enabled;f.append(b);f.onsubmit=async e=>{e.preventDefault();b.disabled=true;try{await handler(Object.fromEntries(Object.entries(controls).map(([k,v])=>[k,v.value])))}catch{const msg=el('p','Saisie invalide.');msg.setAttribute('role','alert');f.append(msg)}finally{b.disabled=!enabled}};host.append(f)};
+ const send=(kind,farmId,entityId,payload,expectedVersion=0)=>commit({kind,id:crypto.randomUUID(),farmId,entityId,payload,expectedVersion});
+ const create=(kind,v)=>send(kind,v.farmId,crypto.randomUUID(),v);
+ const num=(k,t)=>[k,t,'number'],day=(k,t)=>[k,t,'date'];
+ const card=(d,t,b)=>{const x=el('section');x.className='panel';x.append(el('h2',t),el('p',b));d.append(x)};
+ let d=section('Cartographie des parcelles');
+ d.append(el('p','Coordonnées WGS84 manuelles, longitude puis latitude. Calcul estimatif hors ligne, sans carte de fond ni relevé cadastral.'));
+ if(s.plots.length)form(d,'Délimiter une parcelle',[['plotId','Parcelle',opts(s.plots,x=>x.name)],['points','Coordonnées JSON [[lon,lat],…]','textarea'],['consent','Consentement',[['yes','Oui'],['no','Non']]]],v=>{const p=s.plots.find(x=>x.id===v.plotId),b=n.boundaries.find(x=>x.id===p.id&&x.farmId===p.farmId);return send('boundary.set',p.farmId,p.id,{points:JSON.parse(v.points),source:'manual',consent:v.consent==='yes'},b?.version??0)});
+ for(const b of n.boundaries)card(d,s.plots.find(x=>x.id===b.id)?.name??'Parcelle',b.areaM2+' m² estimés · non cadastral');
+ d=section('Transformation, qualité et traçabilité');
+ const lots=s.events.filter(x=>x.type==='harvest').map(x=>lotAvailability(s,x.farmId,x.id)).filter(x=>x&&x.availableG>0);
+ if(lots.length)form(d,'Transformer une récolte',[['lotId','Lot',opts(lots.map(x=>({...x,id:x.lotId})),x=>x.availableG+' g disponibles')],['product','Produit'],num('inputG','Matière entrante (g)'),num('outputG','Produit sortant (g)'),day('date','Date'),['reference','Référence du lot']],v=>{const l=lots.find(x=>x.lotId===v.lotId);return create('batch.create',{...v,farmId:l.farmId,inputG:Number(v.inputG),outputG:Number(v.outputG)})});
+ for(const b of n.batches)card(d,b.product,b.outputG+' g · pertes '+b.lossG+' g · '+b.quality);
+ const held=n.batches.filter(x=>x.quality==='held');if(held.length)form(d,'Revue qualité déclarative',[['target','Lot transformé',opts(held,x=>x.product)],['decision','Décision',[['released_declared','Libération déclarée'],['rejected','Rejet']]],['reference','Référence de contrôle']],v=>{const b=held.find(x=>x.id===v.target);return send('batch.review',b.farmId,b.id,v,b.version)});
+ if(n.batches.length)form(d,'Relevé de température',[['batchId','Lot transformé',opts(n.batches,x=>x.product)],day('date','Date'),num('temperatureDeciC','Température en dixièmes de °C'),['reference','Référence de mesure']],v=>{const b=n.batches.find(x=>x.id===v.batchId);return create('cold.record',{...v,farmId:b.farmId,temperatureDeciC:Number(v.temperatureDeciC)})});
+ for(const x of n.coldEvents)card(d,'Relevé déclaré',(x.temperatureDeciC/10)+' °C · conformité non évaluée');
+ for(const h of s.events.filter(x=>x.type==='harvest')){const p=passport(s,h.farmId,h.id);if(!p)continue;const cardEl=el('section');cardEl.className='panel';cardEl.append(el('h2','Passeport local · '+(p.crop??'Récolte')),el('p','Non certifié · aucune identité ni position précise publiée'));const b=el('button','Exporter le passeport JSON');b.type='button';b.onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(p,null,2)],{type:'application/json'})),a=el('a');a.href=url;a.download='lot-'+p.lotId+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};cardEl.append(b);d.append(cardEl)}
+ d=section('Équipements et maintenance');
+ form(d,'Ajouter un équipement',[['farmId','Exploitation',farms],['name','Nom de l’équipement'],['reference','Référence']],v=>create('equipment.create',v));
+ for(const e of n.equipment)card(d,e.name,e.status);
+ const available=n.equipment.filter(x=>x.status==='available');if(available.length)form(d,'Réserver un équipement',[['equipmentId','Équipement',opts(available,x=>x.name)],day('start','Début'),day('end','Fin'),['alias','Alias demandeur']],v=>{const e=available.find(x=>x.id===v.equipmentId);return create('equipment.reserve',{...v,farmId:e.farmId})});
+ for(const b of n.bookings)card(d,'Réservation',b.start+' → '+b.end+' · '+b.status+' · paiement non vérifié');
+ const reserved=n.bookings.filter(x=>x.status==='reserved');for(const [kind,title] of [['equipment.cancel','Annuler la réservation'],['equipment.complete','Déclarer le retour']])if(reserved.length)form(d,title,[['target','Réservation',opts(reserved,x=>x.alias+' '+x.start)],['reference','Référence']],v=>{const x=reserved.find(x=>x.id===v.target);return send(kind,x.farmId,x.id,v,x.version)});
+ for(const [kind,title,list] of [['equipment.hold','Mettre en maintenance',available],['equipment.release','Déclarer la fin de maintenance',n.equipment.filter(x=>x.status==='maintenance')]])if(list.length)form(d,title,[['target','Équipement',opts(list,x=>x.name)],['reference','Référence de contrôle']],v=>{const x=list.find(x=>x.id===v.target);return send(kind,x.farmId,x.id,v,x.version)});
+}
