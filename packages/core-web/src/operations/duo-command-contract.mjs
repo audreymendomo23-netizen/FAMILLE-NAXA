@@ -1,6 +1,6 @@
 // Candidate command envelope: no client-supplied proof, no payload, no secrets.
 export function commandEnvelope({command,session,now}={}){
- const uuid=x=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(x);
+ const uuid=x=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(x);
  const fail=reason=>({status:'rejected',reason});
  // Client envelope has references only. Identity/role/proofs must never come from the payload.
  const keys=['action','aggregateId','appId','commandId','expectedVersion','organizationId','siteId'];

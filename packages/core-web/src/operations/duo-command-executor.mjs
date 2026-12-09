@@ -13,7 +13,7 @@ export async function executeCommandCore({command,session,now,repository,handler
   const scope={appId:command.appId,organizationId:command.organizationId,siteId:command.siteId,commandId:command.commandId};
   const previous=await tx.lockCommand(scope);
   if(previous){
-   if(previous.actorId!==gate.actor.userId||previous.action!==command.action||previous.aggregateId!==command.aggregateId||previous.expectedVersion!==command.expectedVersion)return rejected('COMMAND_ID_COLLISION');
+   if(previous.actorId!==gate.actor.userId||previous.deviceId!==gate.actor.deviceId||previous.action!==command.action||previous.aggregateId!==command.aggregateId||previous.expectedVersion!==command.expectedVersion)return rejected('COMMAND_ID_COLLISION');
    return {status:'committed',commandId:command.commandId,version:previous.version,replayed:true};
   }
   const current=await tx.lockAggregate(command);
