@@ -4,6 +4,14 @@ import org.junit.Test
 import org.junit.Assert.*
 
 class LivingDesignSystemTest {
+ @Test fun headerReservesBrandSpaceAtNarrowWidthsAndLargeFont(){
+  assertFalse(livingHeaderSingleRow(288f,1f))
+  assertFalse(livingHeaderSingleRow(359f,1f))
+  assertFalse(livingHeaderSingleRow(479f,1f))
+  assertTrue(livingHeaderSingleRow(480f,1f))
+  assertTrue(livingHeaderSingleRow(640f,1.25f))
+  assertFalse(livingHeaderSingleRow(840f,1.3f))
+ }
  @Test fun columnsFollowAvailableSpaceAndReadableFontScale(){
   assertEquals(1,livingMetricColumns(320f,1f))
   assertEquals(1,livingMetricColumns(359f,1f))
