@@ -21,6 +21,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
  function form(title,fields,action,build){const f=el('form');f.append(el('h3',title));const inputs={};
  for(const field of fields){const [key,label,type='text',options]=field;const wrap=el('label',label),n=el(type==='select'?'select':'input');if(type==='select'){for(const v of options){const opt=el('option',Array.isArray(v)?v[1]:v);opt.value=Array.isArray(v)?v[0]:v;n.append(opt)}}else n.type=type;n.required=!key.endsWith('Optional');wrap.append(n);f.append(wrap);inputs[key]=n}
  const b=el('button',title);b.type='submit';f.append(b);f.addEventListener('submit',e=>{e.preventDefault();if(busy||pending)return;try{const data=build(Object.fromEntries(Object.entries(inputs).map(([k,v])=>[k,v.value])));void submit({requestId:newId(),action,data})}catch{status.textContent='Vérifiez les champs.'}});body.append(f)}
+ const activeParties=()=>state.parties.filter(p=>!(state.partyLinks??[]).some(x=>x.sourceId===p.id&&x.status==='active'));
  const opt=(items,key='id',label='name')=>items.map(x=>[x[key],x[label]??x[key]]);
  const policies=kind=>state.availablePolicies.filter(x=>x.kind===kind).map(p=>[p.id+'|'+p.version,p.id+' v'+p.version]);
  const selectPolicy=s=>{const [policyId,version]=s.split('|');return {policyId,version:Number(version)}};
@@ -31,18 +32,24 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
  if(active==='customer'){
   list('Clients et organisations',state.parties,p=>p.name+' · '+p.kind);list('Contacts',state.contacts,p=>p.name+' · '+p.partyId);
   form('Ajouter un client',[['kind','Type','select',[['person','Personne'],['organization','Organisation']]],['name','Nom'],['sourceOptional','Référence source (facultatif)']],'party-create',v=>({id:newId(),kind:v.kind,name:v.name,sourceRef:v.sourceOptional||null}));
-  form('Ajouter un contact',[['partyId','Client','select',opt(state.parties)],['name','Nom'],['emailOptional','Email (facultatif)','email'],['phoneOptional','Téléphone international (facultatif)']],'contact-create',v=>({id:newId(),partyId:v.partyId,name:v.name,email:v.emailOptional||null,phone:v.phoneOptional||null}));
-  form('Ajouter une note',[['partyId','Client','select',opt(state.parties)],['note','Note']],'party-note',v=>v);
+  form('Ajouter un contact',[['partyId','Client','select',opt(activeParties())],['name','Nom'],['emailOptional','Email (facultatif)','email'],['phoneOptional','Téléphone international (facultatif)']],'contact-create',v=>({id:newId(),partyId:v.partyId,name:v.name,email:v.emailOptional||null,phone:v.phoneOptional||null}));
+  form('Ajouter une note',[['partyId','Client','select',opt(activeParties())],['note','Note']],'party-note',v=>v);
+   form('Regrouper deux fiches',[['sourceId','Fiche doublon','select',opt(activeParties())],['targetId','Fiche principale','select',opt(activeParties())],['reason','Motif']],'party-merge',v=>({id:newId(),...v}));
+  form('Rétablir une fiche',[['id','Regroupement','select',(state.partyLinks??[]).filter(x=>x.status==='active').map(x=>[x.id,x.sourceId+' → '+x.targetId])],['reason','Motif']],'party-restore',v=>v);
+  form('Consulter la fiche 360',[['partyId','Client','select',opt(activeParties())]],'party-timeline',v=>v);
  }else if(active==='support'){
-  list('Tickets',state.tickets,t=>t.subject+' · '+t.status+' · échéance '+t.resolutionDueAt);
-  form('Ouvrir un ticket',[['partyId','Client','select',opt(state.parties)],['subject','Objet'],['category','Catégorie'],['priority','Priorité'],['policy','SLA publié','select',policies('sla')]],'ticket-create',v=>({id:newId(),partyId:v.partyId,subject:v.subject,category:v.category,priority:v.priority,...selectPolicy(v.policy)}));
+  list('Tickets',state.tickets,t=>t.subject+' · '+t.status+' · échéance '+t.resolutionDueAt+' · SLA '+(t.sla?.resolution??'')+' · '+(t.assigneeId??'Non attribué'));
+  form('Ouvrir un ticket',[['partyId','Client','select',opt(activeParties())],['subject','Objet'],['category','Catégorie'],['priority','Priorité'],['policy','SLA publié','select',policies('sla')]],'ticket-create',v=>({id:newId(),partyId:v.partyId,subject:v.subject,category:v.category,priority:v.priority,...selectPolicy(v.policy)}));
   const open=opt(state.tickets.filter(t=>t.status==='open'),'id','subject');
+  form('Prendre en charge',[['id','Ticket','select',open]],'ticket-claim',v=>v);
+  form('Escalader le SLA',[['id','Ticket','select',open],['reason','Motif']],'ticket-escalate',v=>v);
   form('Répondre',[['id','Ticket','select',open],['body','Réponse']],'ticket-reply',v=>v);
   form('Clôturer',[['id','Ticket','select',open],['reason','Motif']],'ticket-close',v=>v);
  }else if(active==='documents'){
   list('Documents',state.documents,d=>d.title+' · v'+d.version+' · '+d.totalMinor+' '+d.currency+' · '+d.status);
-  form('Créer un devis ou contrat',[['partyId','Client','select',opt(state.parties)],['kind','Type','select',[['quote','Devis'],['contract','Contrat']]],['title','Titre'],['currency','Devise'],['label','Prestation'],['quantity','Quantité','number'],['unitMinor','Prix unitaire (unités mineures)']],'document-draft',v=>({id:newId(),partyId:v.partyId,kind:v.kind,version:1,title:v.title,currency:v.currency,lines:[{label:v.label,quantity:numeric(v.quantity),unitMinor:v.unitMinor}]}));
+  form('Créer un devis ou contrat',[['partyId','Client','select',opt(activeParties())],['kind','Type','select',[['quote','Devis'],['contract','Contrat']]],['title','Titre'],['currency','Devise'],['label','Prestation'],['quantity','Quantité','number'],['unitMinor','Prix unitaire (unités mineures)']],'document-draft',v=>({id:newId(),partyId:v.partyId,kind:v.kind,version:1,title:v.title,currency:v.currency,lines:[{label:v.label,quantity:numeric(v.quantity),unitMinor:v.unitMinor}]}));
   form('Émettre le document',[['doc','Brouillon','select',state.documents.filter(d=>d.status==='draft').map(d=>[d.id+'|'+d.version,d.title])]],'document-issue',v=>{const [id,version]=v.doc.split('|');return {id,version:Number(version)}});
+   form('Enregistrer une décision sur devis',[['doc','Devis émis','select',state.documents.filter(d=>d.kind==='quote'&&d.status==='issued'&&d.issuedDigest).map(d=>[d.id+'|'+d.version,d.title])],['decision','Décision','select',[['accepted','Accepté'],['declined','Refusé']]],['evidenceRef','Référence de la preuve']],'document-decision',v=>{const [id,version]=v.doc.split('|');return {id,version:Number(version),decision:v.decision,evidenceRef:v.evidenceRef}});
  }else if(active==='config'){
   list('Configurations',state.policies,p=>p.id+' · '+p.kind+' · v'+p.version+' · '+p.status);
   if(has('config-author')){
@@ -59,7 +66,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
   if(has('finance-approve'))for(const [action,label] of [['commission-validate','Valider une commission'],['commission-contest','Contester une commission']])form(label,[['id','Commission','select',opt(state.commissions.filter(x=>action==='commission-validate'?x.status==='estimated':['estimated','validated'].includes(x.status)),'id','commercialId')],['reason','Motif'] ],action,v=>v);
  }else if(active==='workflow'){
   list('Simulations',state.workflowRuns,x=>x.partyId+' · '+x.plan.status+' · '+x.plan.jobs.length+' relance(s) simulée(s)');
-  form('Simuler les relances',[['partyId','Client','select',opt(state.parties)],['policy','Règle publiée','select',policies('workflow')],['asOf','Date de référence UTC','datetime-local']],'workflow-simulate',v=>({id:newId(),partyId:v.partyId,...selectPolicy(v.policy),asOf:at(v.asOf)}));
+  form('Simuler les relances',[['partyId','Client','select',opt(activeParties())],['policy','Règle publiée','select',policies('workflow')],['asOf','Date de référence UTC','datetime-local']],'workflow-simulate',v=>({id:newId(),partyId:v.partyId,...selectPolicy(v.policy),asOf:at(v.asOf)}));
  }else if(active==='cockpit'){
   form('Charger le cockpit',[['policy','Catalogue publié','select',state.availablePolicies.filter(p=>p.kind==='kpi').map(p=>[p.id+'|'+p.version+'|'+p.profile,p.id+' · '+p.profile])],['asOf','Date de référence UTC','datetime-local']],'cockpit-read',v=>{const [policyId,version,profile]=v.policy.split('|');return {policyId,version:Number(version),profile,asOf:at(v.asOf)}});
  }
@@ -68,6 +75,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
  async function submit(command){if(locked||busy)return;pending=command;busy=true;refresh.disabled=true;retry.hidden=true;try{const r=await request(command);if(locked)return;
  if(r.code>=500){status.textContent='Réponse non confirmée. Réessayez la même demande.';retry.hidden=false;return}
  pending=null;if(r.code!==200){status.textContent=errors[r.status]??'Action refusée.';return}
+ if(command.action==='party-timeline'){const view=el('section');view.append(el('h3',r.party.name));for(const a of r.aliases)view.append(el('p','Fiche associée : '+a.name));for(const c of r.contacts)view.append(el('p',c.name));for(const n of r.notes)view.append(el('p',n.at+' · '+n.note));body.append(view);status.textContent='Fiche 360 disponible.';return}
  if(command.action==='cockpit-read'){const view=el('section');for(const row of r.rows??[])view.append(el('p',row.label+' : '+describeMetric(row)));body.append(view);status.textContent='Indicateurs disponibles selon les droits et les données.';return}
  busy=false;await reload();if(!locked&&state)status.textContent='Action enregistrée.';
  }catch{if(!locked){status.textContent='Réponse non confirmée. Réessayez la même demande.';retry.hidden=false}}finally{busy=false;if(!locked)refresh.disabled=!!pending}}

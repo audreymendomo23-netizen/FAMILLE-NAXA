@@ -26,6 +26,7 @@ jobs:
       - run: node apps/naxa360/bi/working-pace.test.mjs
       - run: node apps/naxa360/domain/tiered-commission.test.mjs
       - run: node apps/naxa360/business/business-core.test.mjs
+      - run: node apps/naxa360/business/business-extension.test.mjs
   postgres-reference:
     runs-on: ubuntu-latest
     services:
