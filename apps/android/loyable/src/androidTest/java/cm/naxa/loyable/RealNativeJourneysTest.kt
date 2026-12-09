@@ -399,6 +399,16 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.onNodeWithTag("living-nav-1").assertHasClickAction()
   rule.onNodeWithTag("living-nav-4").assertDoesNotExist()
   rule.onNodeWithTag("living-drawer-open").assertHasClickAction()
+  // Check the actual measured authenticated header, not merely the presence of the image.
+  val brand=rule.onNodeWithTag("living-header-wordmark").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+  val density=rule.activity.resources.displayMetrics.density
+  assertTrue("Header logo must retain at least 96dp of horizontal space",brand.width>=96*density)
+  assertTrue("Header logo must retain at least 36dp of vertical space",brand.height>=36*density)
+  listOf("living-drawer-open","living-language-menu","living-notifications","living-profile-avatar").forEach{tag->
+   val control=rule.onNodeWithTag(tag).assertIsDisplayed().assertHasClickAction().fetchSemanticsNode().boundsInRoot
+   val overlaps=brand.left<control.right&&brand.right>control.left&&brand.top<control.bottom&&brand.bottom>control.top
+   assertFalse("Header wordmark overlaps "+tag,overlaps)
+  }
   assertDirectDestinations(role)
   // Require the exact role-specific bundled bitmap to be decoded, not just the hero container.
   val photoAsset=if(role=="owner")"images/editorial/dec02/photo-14.jpg" else "images/editorial/cuisine-bleue.jpg"
