@@ -1,0 +1,8 @@
+// H9/Campus §20: employee time events, verified identity, not payroll.
+export function employeeAttendance({employee,shift,actor,event,history}={}){
+ const id=x=>typeof x==='string'&&x.trim()===x&&x.length>0,fail=reason=>({status:'rejected',reason});
+ if(!employee||!['id','appId','organizationId','siteId'].every(k=>id(employee[k]))||!['naxa-hotel','campus237'].includes(employee.appId)||employee.status!=='active'||!shift||!id(shift.id)||shift.employeeId!==employee.id||!['appId','organizationId','siteId'].every(k=>shift[k]===employee[k]&&actor?.[k]===employee[k])||!Number.isSafeInteger(shift.start)||!Number.isSafeInteger(shift.end)||shift.start>=shift.end||!actor||!id(actor.id)||!(actor.role==='employee'&&actor.employeeId===employee.id||actor.role==='attendance_manager'&&actor.delegationVerified===true)||!event||!id(event.id)||!['in','out'].includes(event.action)||!Number.isSafeInteger(event.at)||event.at<0||event.identityVerified!==true||!Array.isArray(history))return fail('INVALID_ATTENDANCE');
+ let last=null;const seen=new Set();for(const h of history){if(!h||!id(h.id)||h.id===event.id||seen.has(h.id)||h.shiftId!==shift.id||h.employeeId!==employee.id||!['appId','organizationId','siteId'].every(k=>h[k]===employee[k])||h.status!=='confirmed'||!['in','out'].includes(h.action)||!Number.isSafeInteger(h.at)||last&&h.at<=last.at||h.action===(last?.action??'out'))return fail('HISTORY_REVIEW');seen.add(h.id);last=h}
+ if(event.action===(last?.action??'out')||last&&event.at<=last.at)return fail('ORDER_REVIEW');
+ return {status:'ready_for_server_transaction',eventId:event.id,shiftId:shift.id,employeeId:employee.id,action:event.action,at:event.at,outsidePlannedShift:event.at<shift.start||event.at>shift.end,payrollConfirmed:false};
+}

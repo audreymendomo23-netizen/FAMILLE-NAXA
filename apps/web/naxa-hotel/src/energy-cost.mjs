@@ -1,0 +1,9 @@
+// §17.17: verified meter history and configured estimated cost.
+export function energyCost({meter,period,readings,tariff,actor}={}){
+ const id=x=>typeof x==='string'&&x.trim()===x&&x.length>0,fail=reason=>({status:'review_required',reason});
+ if(!meter||!['id','organizationId','siteId'].every(k=>id(meter[k]))||!['water_litre','electricity_wh'].includes(meter.unit)||!period||!id(period.id)||!Number.isSafeInteger(period.start)||!Number.isSafeInteger(period.end)||period.start>=period.end||!actor||actor.organizationId!==meter.organizationId||actor.siteId!==meter.siteId||!['manager','maintenance'].includes(actor.role)||!Array.isArray(readings)||readings.length<2||!tariff||tariff.status!=='approved'||tariff.meterId!==meter.id||tariff.organizationId!==meter.organizationId||tariff.siteId!==meter.siteId||tariff.unit!==meter.unit||!id(tariff.version)||!Number.isSafeInteger(tariff.from)||!Number.isSafeInteger(tariff.until)||tariff.from>period.start||tariff.until<period.end||!Number.isSafeInteger(tariff.priceXafPer1000)||tariff.priceXafPer1000<0)return fail('INVALID_CONTEXT');
+ let last=null;const seen=new Set();for(const r of readings){if(!r||!id(r.id)||seen.has(r.id)||r.meterId!==meter.id||r.status!=='verified'||!Number.isSafeInteger(r.at)||!Number.isSafeInteger(r.value)||r.value<0||last&&(r.at<=last.at||r.value<last.value))return fail('METER_RESET_OR_GAP');seen.add(r.id);last=r}
+ if(readings[0].at!==period.start||last.at!==period.end)return fail('INCOMPLETE_PERIOD');
+ const delta=last.value-readings[0].value,cost=(BigInt(delta)*BigInt(tariff.priceXafPer1000)+500n)/1000n;if(cost>BigInt(Number.MAX_SAFE_INTEGER))return fail('OVERFLOW');
+ return {status:'estimated_cost',periodId:period.id,meterId:meter.id,consumption:delta,unit:meter.unit,estimatedXaf:Number(cost),tariffVersion:tariff.version,invoiceConfirmed:false};
+}

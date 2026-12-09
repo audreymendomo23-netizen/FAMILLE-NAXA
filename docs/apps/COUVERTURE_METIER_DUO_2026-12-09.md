@@ -9,17 +9,17 @@ Révision antérieure vérifiée f83d753752182eb4c4e5579daa0b86a43aef1d9c. CDC H
 | 4 Distribution | A calendrier normalisé, projection, suggestion tarifaire | codec iCal date-only construit; synchronisation réseau/horaires/récurrences, demande publique candidate; publication catalogue et validation réelle du tarif |
 | 5 CRM | A historique, points, avis/plaintes/préférences, parrainage conditionnel | échange de points et tirage promotionnel candidats; campagnes, arbitrages et activation réelle |
 | 6 Housekeeping | A linge, nettoyage, objets trouvés, affectation quotidienne | productivité et réalisation réelle |
-| 7 Restauration | A folio ZIPPLE; N room service | catalogue/menus, petit-déjeuner par chambre, API ZIPPLE |
+| 7 Restauration | A folio ZIPPLE; N room service | registre petit-déjeuner par chambre construit; catalogue/menus et API ZIPPLE |
 | 8 Prestations | A portail 4 entrées, demande partenaire | API NAXA SERVICES et confirmation réelle |
-| 9 Économat | A stock/import/achats/transfert, lots/péremption, inventaire, réception partielle, règlement dette | factures fournisseur et écritures réelles |
+| 9 Économat | A stock/import/achats/transfert, lots/péremption, inventaire, réception partielle, règlement dette | rapprochement facture/commande/réception construit; écritures réelles |
 | 10 Maintenance | A intervention | calendrier préventif, coût consolidé |
-| 11 RH | A congé, planning, paie aperçu | dossiers, contrats, pointage, passation, calcul social validé |
+| 11 RH | A congé, planning, paie aperçu | pointage et passation candidats; dossiers, contrats, calcul social validé |
 | 12 Finance | A journal candidat, mouvements grand livre, résultat par département et contrôle budget | soldes d'ouverture, états officiels, fiscalité et clôtures |
 | 13 Caisse | A folio, reçu, nuit | calcul devis/proforma/facture, avoir et entreprise construits; paiements, numérotation et émission réelle |
 | 14 Audit | A versions/commandes | journal persistant, délégations et audit métier |
-| 15 Sécurité | A clés, incidents partiels | coffre, liaison NAXA SECURITY, révocation réelle |
+| 15 Sécurité | A clés, incidents partiels | coffre et cycle incident candidats; liaison NAXA SECURITY et révocation réelle |
 | 16 Portail | A projection quatre entrées | QR réel et catalogue public |
-| 17 Énergie | N lecture compteur | coûts, tableaux historiques, reset compteur |
+| 17 Énergie | N lecture compteur | coût estimé sur historique complet construit; reset et tableaux réels |
 | 18 BI/IA | A occupation/BI; N briefing | prévision demande, pricing, rapports soir/nuit |
 | 19 Livechat | N contrat support | échanges et pièces, présence, canal réel |
 | 20 Support | N reprise draft ZIPPLE | projection de statut central construite; service central réel, escalade et SLA |
@@ -40,7 +40,7 @@ Révision antérieure vérifiée f83d753752182eb4c4e5579daa0b86a43aef1d9c. CDC H
 | 18 Opportunities | A publication/candidature, calcul affiliation conditionnel | arbitrage et activation affiliation, catalogue et paiement réel |
 | 19/40/41 Transferts, livret, Finder | A moteurs | signature, transfert réel, retour dossier, visites/replanification |
 | 20 Administration | A journal/RH/achats, mouvements grand livre, budget, règlements fournisseur | contrats, fiscalité, paie légale, approbations réelles |
-| 21–22 IA/BI | A radar et intelligence | agenda Premium avec conflits candidat; IA assistée, contenus, exports |
+| 21–22 IA/BI | A radar et intelligence | agenda Premium et résumé factuel candidats; IA assistée, contenus, audio et exports |
 | 23–24 Économie | A licence et Premium | moteur de partage net et frais datés construit; conventions 80/20, ventilation, taux réels et reversements à arbitrer |
 | 30 Connect | A projection 4 catégories | cycle de certification candidat; API, mapping complet et retrait effectif |
 | 38–39 APE/convocation | A PV, convocation, contribution, cycle réunion et contrôle accès | visioconférence réelle, vote juridiquement validé, rappels |
@@ -84,3 +84,7 @@ Hôtel : échange de points contre récompense avec stock/version; roue promotio
 
 ### Questionnaire d'arbitrage métier — 09/12/2026
 Le questionnaire [QUESTIONNAIRE_ARBITRAGES_DUO_2026-12-09.md](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/main/docs/apps/QUESTIONNAIRE_ARBITRAGES_DUO_2026-12-09.md) contient 20 questions à choix (H01–H06, C01–C13, T01). Toutes sont EN ATTENTE DE RÉPONSES; recommandations non activées. Les choix déjà validés ne sont pas remis en cause. Aucune réponse présumée. Les arbitrages légaux, techniques et contractuels nécessitent leurs propres preuves. Le nouveau lot 6 moteurs/19 cas isolés/21 tests écrits est conservé; l'agenda et le tirage restent à qualifier avec leurs dépendances réelles. Aucun déploiement, migration ou activation commerciale.
+
+
+### BULK métier — restauration, RH, achats, énergie, incidents, Family Premium (09/12/2026)
+Hôtel : registre petit-déjeuner par chambre (hypothèse matin suivant nuit jusqu'au départ, à paramétrer), coûts énergie/eau par période complète et barème approuvé, aucun reset compteur silencieux. Commun : pointage salarié sur affectation et identité vérifiées, rapprochement facture fournisseur/commande/réceptions avec quantités déjà facturées et prix exacts, cycle incident humain. Campus : résumé hebdomadaire factuel Premium, réemploi parent-access par catégorie et par enfant, aucune donnée non autorisée ni décision IA; pas de LLM ni audio. 18/18 cas JS isolés, dont 3 résumé avec double; 19 tests Node écrits, non exécutés. Recherche de donneurs par mots-clés sans résultat exploitable; réemploi direct du contrôle parental, autres règles additives adaptées aux contrats existants. Pas de transaction réelle, endpoint ou émission fiscale; aucun arbitrage du questionnaire présumé. Aucun déploiement, migration ou relance manuelle CI. Acquis conservés.

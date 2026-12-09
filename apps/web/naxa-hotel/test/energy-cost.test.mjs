@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {energyCost} from '../src/energy-cost.mjs';
+const eq=assert.equal;const x={"meter":{"appId":"naxa-hotel","organizationId":"o","siteId":"s","id":"m","unit":"electricity_wh"},"period":{"id":"p","start":100,"end":200},"readings":[{"id":"a","meterId":"m","status":"verified","at":100,"value":1000},{"id":"b","meterId":"m","status":"verified","at":200,"value":3000}],"tariff":{"appId":"naxa-hotel","organizationId":"o","siteId":"s","meterId":"m","status":"approved","unit":"electricity_wh","version":"v","from":0,"until":300,"priceXafPer1000":100},"actor":{"appId":"naxa-hotel","organizationId":"o","siteId":"s","role":"manager"}};
+test("cost exact",()=>(x=>eq(energyCost(x).estimatedXaf,200))(x));
+test("reset requires review",()=>(x=>eq(energyCost({...x,readings:[x.readings[0],{...x.readings[1],value:500}]}).reason,'METER_RESET_OR_GAP'))(x));
+test("missing boundary",()=>(x=>eq(energyCost({...x,period:{...x.period,end:201}}).reason,'INCOMPLETE_PERIOD'))(x));
