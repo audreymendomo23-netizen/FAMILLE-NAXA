@@ -30,7 +30,7 @@ begin
   select coalesce(jsonb_agg(to_jsonb(q)),'[]'::jsonb) into rows from (select rule_id,threshold_xaf,points_per_threshold,expiry_days,terms_version from kiosko_private.loyalty_rules where org_id=p_org and app_id=p_app and site_id=p_site order by rule_id limit p_limit+1) q;
  when 'journal' then
   
-  select coalesce(jsonb_agg(to_jsonb(q)),'[]'::jsonb) into rows from (select event_id,kind,network,amount,result_version,cash_after,om_after,mtn_after,status,created_at from kiosko_private.journal where org_id=p_org and app_id=p_app and site_id=p_site order by result_version desc limit p_limit+1) q;
+  select coalesce(jsonb_agg(to_jsonb(q)),'[]'::jsonb) into rows from (select event_id,kind,network,amount,result_version,cash_after,om_after,mtn_after,counted,variance,variance_reason,status,created_at from kiosko_private.journal where org_id=p_org and app_id=p_app and site_id=p_site order by result_version desc limit p_limit+1) q;
  when 'expenses' then
   if not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
   select coalesce(jsonb_agg(to_jsonb(q)),'[]'::jsonb) into rows from (select event_id,amount,reference,category,status,created_at from kiosko_private.expenses where org_id=p_org and app_id=p_app and site_id=p_site order by created_at desc,event_id limit p_limit+1) q;
