@@ -4,12 +4,20 @@ const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
 try{
  const page=await browser.newPage({viewport:{width:360,height:800}}),errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error('BROWSER_PAGE_ERROR',e.message)});
  await page.goto('http://127.0.0.1:4173/test/browser-fixture.html');
- await page.getByRole('textbox',{name:'Montant FCFA',exact:true}).fill('500');await page.getByRole('button',{name:'Dépôt',exact:true}).click();
- const retry=()=>page.getByRole('button',{name:'Reprendre la même demande',exact:true});
- await retry().waitFor();await page.reload();await retry().click();await page.getByText('Opération déclarative enregistrée. Aucun paiement opérateur confirmé.',{exact:true}).waitFor();
+ const treasury=page.getByRole('region',{name:'Opérations de trésorerie',exact:true});
+ const business=page.locator('section.k-panel').filter({has:page.getByRole('heading',{name:'Gestion métier',exact:true})});
+ await page.waitForFunction(()=>document.querySelector('[aria-label="Opérations de trésorerie"]')?.getAttribute('aria-busy')==='false');
+ await business.getByText('Liste chargée.',{exact:true}).waitFor();
+ await treasury.getByRole('textbox',{name:'Montant FCFA',exact:true}).fill('500');
+ assert.equal(await treasury.getByRole('textbox',{name:'Montant FCFA',exact:true}).inputValue(),'500');
+ await treasury.getByRole('button',{name:'Dépôt',exact:true}).click();
+ const treasuryRetry=()=>treasury.getByRole('button',{name:'Reprendre la même demande',exact:true});
+ const businessRetry=()=>business.getByRole('button',{name:'Reprendre la même demande',exact:true});
+ try{await treasuryRetry().waitFor();assert.equal(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('kiosko-browser-synthetic')).version),1)}catch(e){console.error('TREASURY_RECOVERY_DIAGNOSTICS',await treasury.innerText(),await page.evaluate(()=>JSON.parse(sessionStorage.getItem('kiosko-browser-synthetic')||'null')));throw e}
+ await page.reload();await treasuryRetry().click();await page.getByText('Opération déclarative enregistrée. Aucun paiement opérateur confirmé.',{exact:true}).waitFor();
  assert.equal(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('kiosko-browser-synthetic')).version),1);
  await page.getByRole('button',{name:'Fournisseurs',exact:true}).click();await page.getByRole('textbox',{name:'Nom',exact:true}).fill('Synthetic Supplier');await page.getByRole('button',{name:'Créer un fournisseur',exact:true}).click();
- await retry().waitFor();await page.reload();await retry().click();await page.locator('.k-records article').filter({hasText:'Synthetic Supplier'}).waitFor();assert.equal(await page.locator('.k-records article').filter({hasText:'Synthetic Supplier'}).count(),1);await retry().waitFor({state:'hidden'});
+ await businessRetry().waitFor();await page.reload();await businessRetry().click();await page.locator('.k-records article').filter({hasText:'Synthetic Supplier'}).waitFor();assert.equal(await page.locator('.k-records article').filter({hasText:'Synthetic Supplier'}).count(),1);await businessRetry().waitFor({state:'hidden'});
  assert.equal(await page.evaluate(()=>Object.keys(JSON.parse(sessionStorage.getItem('kiosko-browser-synthetic')).suppliers).length),1);
  for(const width of [360,768,1280]){await page.setViewportSize({width,height:800});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow at '+width)}
  assert.deepEqual(errors,[]);console.log('PASS Chromium IndexedDB reload/replay cash and supplier, responsive 360/768/1280, synthetic server');
