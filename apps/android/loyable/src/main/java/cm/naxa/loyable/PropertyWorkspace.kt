@@ -27,6 +27,8 @@ internal class PropertyWorkspaceState {
 /** Mutable form state held by the authorized root session, not Android saved state. */
 internal class PropertyWorkspaceDraft(initialTab:Int){
  val tab=mutableIntStateOf(initialTab)
+ val retry=mutableStateOf<Pair<String,String>?>(null)
+ val photoRetry=mutableStateOf<Pair<String,String>?>(null)
  val site=mutableStateOf("")
  val label=mutableStateOf("")
  val unit=mutableStateOf("")
@@ -86,12 +88,12 @@ internal class PropertyWorkspaceDraft(initialTab:Int){
  var tenantEmail by draft.tenantEmail;var civilite by draft.civilite
  var tenantSearch by draft.tenantSearch;var tenantId by draft.tenantId;var phone by draft.phone;var contactName by draft.contactName;var contactPhone by draft.contactPhone
  fun validPhone(v:String)=v.isBlank()||v.matches(Regex("[+]?[0-9]{7,15}"))
- var through by draft.through;var day by draft.day;var retry by remember{mutableStateOf<Pair<String,String>?>(null)};var historicAmount by draft.historicAmount;var evidence by draft.evidence
+ var through by draft.through;var day by draft.day;var retry by draft.retry;var historicAmount by draft.historicAmount;var evidence by draft.evidence
  fun run(op:String,input:JSONObject=JSONObject()){
   if(busy)return;busy=true;message="";scope.launch{try{if(op!="list"){val k=op+input.toString();val id=retry?.takeIf{it.first==k}?.second?:UUID.randomUUID().toString();retry=k to id;val payload=JSONObject(input.toString()).put("event_id",id);withContext(Dispatchers.IO){api.property(s,op,payload)};retry=null};data=livingReadWithRetry{api.property(s,"list")};if(op!="list"){message=t[23];if(op=="create_unit")label="";if(op=="confirm_payment"){confirm=false;reference="";amount=""}}}catch(e:CancellationException){throw e}catch(_:Exception){message=t[24]}finally{busy=false}}
  }
  val mediaCopy=when(locale){"en"->listOf("Private unit photos","Add photo","Open photo","Profile history","Close photo");"ff-CM"->listOf("Nate suudu cuuɗiiɗe","Ɓeydu natal","Uddit natal","Aslol fiilde","Udditu natal");else->listOf("Photos privées du logement","Ajouter une photo","Ouvrir la photo","Historique des fiches","Fermer la photo")}
- val ctx=LocalContext.current;var photoTarget by draft.photoTarget;var photoRetry by remember{mutableStateOf<Pair<String,String>?>(null)};var photoViewId by remember{mutableStateOf("")};var photoBitmap by remember{mutableStateOf<android.graphics.Bitmap?>(null)}
+ val ctx=LocalContext.current;var photoTarget by draft.photoTarget;var photoRetry by draft.photoRetry;var photoViewId by remember{mutableStateOf("")};var photoBitmap by remember{mutableStateOf<android.graphics.Bitmap?>(null)}
  val pickPhoto=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()){uri->if(uri!=null&&!busy&&photoTarget.isNotBlank()){val target=photoTarget;busy=true;scope.launch{try{val pair=withContext(Dispatchers.IO){val mime=ctx.contentResolver.getType(uri)?:error("mime");require(mime in setOf("image/jpeg","image/png"));val bytes=requireNotNull(ctx.contentResolver.openInputStream(uri)).use{stream->val out=java.io.ByteArrayOutputStream();val buf=ByteArray(8192);while(true){val n=stream.read(buf);if(n<0)break;require(out.size()+n<=2097152);out.write(buf,0,n)};out.toByteArray()};require(bytes.isNotEmpty());mime to Base64.encodeToString(bytes,Base64.NO_WRAP)};val key=target+pair.second;val id=photoRetry?.takeIf{it.first==key}?.second?:UUID.randomUUID().toString();photoRetry=key to id;withContext(Dispatchers.IO){api.property(s,"unit_photo_put",JSONObject().put("unit_id",target).put("photo_id",id).put("mime",pair.first).put("content",pair.second))};photoRetry=null;data=livingReadWithRetry{api.property(s,"list")};message=t[23]}catch(e:CancellationException){throw e}catch(_:Exception){message=t[24]}finally{busy=false}}}}
  fun openPhoto(unitId:String,id:String){if(busy)return;busy=true;scope.launch{try{val bitmap=withContext(Dispatchers.IO){val r=api.property(s,"unit_photo_get",JSONObject().put("unit_id",unitId).put("photo_id",id));require(r.getString("mime") in setOf("image/jpeg","image/png"));val b=Base64.decode(r.getString("content"),Base64.DEFAULT);val bounds=BitmapFactory.Options().apply{inJustDecodeBounds=true};BitmapFactory.decodeByteArray(b,0,b.size,bounds);require(bounds.outWidth>0&&bounds.outHeight>0);var sample=1;while(bounds.outWidth/sample>2048||bounds.outHeight/sample>2048)sample*=2;requireNotNull(BitmapFactory.decodeByteArray(b,0,b.size,BitmapFactory.Options().apply{inSampleSize=sample}))};photoBitmap=bitmap;photoViewId=id}catch(e:CancellationException){throw e}catch(_:Exception){message=t[24]}finally{busy=false}}}
  fun rows(key:String):List<JSONObject>{val a=data?.optJSONArray(key)?:return emptyList();return (0 until a.length()).map{a.getJSONObject(it)}}
