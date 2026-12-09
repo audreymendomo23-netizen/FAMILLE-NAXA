@@ -6,6 +6,43 @@ on:
 permissions:
   contents: read
 jobs:
+  f01-fixed-rpc:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: test
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fixed RPC transport contract
+        run: node --test docs/bootik-n0/fixed-rpc-v7/fixed-rpc.test.mjs
+      - name: Isolated delta SQL and role ACL
+        env:
+          PGPASSWORD: test
+        run: |
+          set -euo pipefail
+          psql -h localhost -U postgres -v ON_ERROR_STOP=1 -c 'create role anon; create role authenticated; create role service_role nologin bypassrls; create schema auth; create table auth.users(id uuid primary key);'
+          node docs/bootik-n0/build-production-candidate.mjs > "$RUNNER_TEMP/bootik-f01.sql"
+          psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f "$RUNNER_TEMP/bootik-f01.sql"
+          psql -h localhost -U postgres -v ON_ERROR_STOP=1 -c 'create schema bootik_rpc_private; revoke all on schema bootik_rpc_private from public; grant usage on schema bootik_rpc_private to service_role, bootik_runtime, bootik_security_runtime;'
+          psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f docs/bootik-n0/fixed-rpc-v7/delta.sql -f docs/bootik-n0/fixed-rpc-v7/acl.test.sql
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.5.6
+      - name: Check assembled fixed RPC Edge candidate
+        run: |
+          set -euo pipefail
+          node docs/bootik-n0/fixed-rpc-v7/assemble.mjs "$RUNNER_TEMP/bootik-fixed-rpc"
+          cd "$RUNNER_TEMP/bootik-fixed-rpc"
+          deno check index.ts
   contracts:
     runs-on: ubuntu-24.04
     services:
