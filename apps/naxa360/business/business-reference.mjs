@@ -5,6 +5,7 @@ import {resolvePolicy} from '../domain/domain.mjs';
 import {readCascadeReference} from '../bi/cascade-postgres-reference.mjs';
 import {runWorkflowReference} from '../crm/workflow-worker-reference.mjs';
 import {attachmentActions,executeAttachment} from './document-attachment-reference.mjs';
+import {createMyNaxaObservationPort} from './my-naxa-observation.mjs';
 import {applyPortalCommand} from './customer-portal.mjs';
 import {applyBusinessCommand,businessView} from './business-core.mjs';
 const id=v=>typeof v==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(v);
@@ -144,9 +145,10 @@ export function createBusinessPacePort({roleFor}){
   }finally{db.close()}
  };
 }
-export function createBusinessRepository({role,projectionRoleFor,customerContext,preview,activateWorkflow,attachmentKey,attachmentTtlSeconds,cascade,portalBilling,pace,prospect,collectEvidence,opportunity,kycEvidence,atomicScore,myNaxaObservation}){
+export function createBusinessRepository({role,projectionRoleFor,customerContext,preview,activateWorkflow,attachmentKey,attachmentTtlSeconds,cascade,portalBilling,pace,prospect,collectEvidence,opportunity,kycEvidence,atomicScore,myNaxaObservation,myNaxaSessionFor}){
  if(!/^n360_business_[a-z0-9_]+$/.test(role)||typeof projectionRoleFor!=='function')throw Error('INVALID_REPOSITORY');
- return {async execute({tenantId,workspaceId,actorId,now,command,portal=false}){
+ if(myNaxaObservation&&myNaxaSessionFor)throw Error('INVALID_REPOSITORY');
+ return {async execute({tenantId,workspaceId,actorId,sessionId,now,command,portal=false}){
   const db=connect(role),where='tenant_id='+lit(tenantId)+' and workspace_id='+lit(workspaceId);
   try{
    await db.query("set statement_timeout='15s'");await db.query("set lock_timeout='10s'");await db.query('begin');
@@ -187,7 +189,20 @@ export function createBusinessRepository({role,projectionRoleFor,customerContext
     await db.query('insert into naxa360_ref.business_cohort_claim(tenant_id,workspace_id,proposal_id,root_id,product_id,as_of,approved_by,provisioned_at,policy_id,policy_version) values('+[tenantId,workspaceId,proposal.id,k.rootId,k.productId].map(lit).concat(ts(k.asOf),lit(actorId),ts(now),lit(proposal.policyId),proposal.version).join(',')+')');
     return {status:'PROVISIONED_REFERENCE'};
    };
-   const out=command?await applyBusinessCommand(row.state,ctx,command,{project,provisionCohort,customerContext,preview,activateWorkflow,cascade,pace,prospect,collectEvidence,opportunity,kycEvidence,atomicScore,myNaxaObservation,attachmentManifest:async(_ctx,doc)=>db.json("select coalesce(jsonb_agg(jsonb_build_object('attachmentId',attachment_id,'filename',filename,'digest',digest,'size',octet_length(content)) order by attachment_id),'[]'::jsonb) from naxa360_ref.business_attachment where "+where+" and document_id="+lit(doc.id)+" and document_version="+doc.version)}):{changed:false,result:{status:'OK',...businessView(row.state,ctx)}};
+   // Persistent mappings are administered independently; the runtime cannot write them.
+   // Upstream session resolver is bound to the authenticated NAXA 360 session, never a browser mapping.
+   const observationPort=typeof myNaxaSessionFor==='function'&&id(sessionId)?createMyNaxaObservationPort({
+    bindingFor:async(c,q)=>{
+     const found=await db.json("select coalesce((select jsonb_build_object('tenantId',tenant_id,'workspaceId',workspace_id,'actorId',actor_id,'partyId',party_id,'productId',product_id,'source',source,'appId',app_id::text,'nativeRecordId',native_record_id,'nativeActorId',native_actor_id::text) from naxa360_ref.business_my_naxa_binding where "+where+" and actor_id="+lit(actorId)+" and party_id="+lit(q.partyId)+" and product_id="+lit(q.productId)+" and source="+lit(q.source)+" and revoked_at is null and valid_from<="+ts(now)+" and valid_until>"+ts(now)+"),'null'::jsonb)");
+     return found;
+    },
+    sessionFor:async(c)=>{
+     const upstream=await myNaxaSessionFor({tenantId,workspaceId,actorId,sessionId,now});
+     if(!upstream||upstream.sessionId!==sessionId||upstream.workspaceId!==workspaceId)return null;
+     return upstream;
+    }
+   }):myNaxaObservation;
+   const out=command?await applyBusinessCommand(row.state,ctx,command,{project,provisionCohort,customerContext,preview,activateWorkflow,cascade,pace,prospect,collectEvidence,opportunity,kycEvidence,atomicScore,myNaxaObservation:observationPort,attachmentManifest:async(_ctx,doc)=>db.json("select coalesce(jsonb_agg(jsonb_build_object('attachmentId',attachment_id,'filename',filename,'digest',digest,'size',octet_length(content)) order by attachment_id),'[]'::jsonb) from naxa360_ref.business_attachment where "+where+" and document_id="+lit(doc.id)+" and document_version="+doc.version)}):{changed:false,result:{status:'OK',...businessView(row.state,ctx)}};
    if(out.changed&&command.action==='commission-estimate'){
     const item=out.state.commissions.find(x=>x.id===out.result.id),e=item.estimate;
     const inserted=await db.json("with claim as (insert into naxa360_ref.business_commission_claim(tenant_id,workspace_id,commission_id,commercial_id,product_id,currency,period) values("+[tenantId,workspaceId,item.id,item.commercialId,item.productId,e.currency].map(lit).concat("tstzrange("+ts(e.periodStart)+","+ts(e.periodEnd)+",'[)')").join(',')+") on conflict do nothing returning 1) select to_json(count(*)=1) from claim");
@@ -216,7 +231,7 @@ export function createBusinessHandler({authenticate,repository,clock=()=>new Dat
    try{command=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Buffer.concat(parts)))}catch{return json(400,{status:'INVALID_INPUT'})}
    if(!command||typeof command!=='object'||Array.isArray(command))return json(400,{status:'INVALID_INPUT'});
   }
-  const r=await repository.execute({tenantId,workspaceId,actorId:p.subject,now:clock().toISOString(),command,portal:route==='portal'});
+  const r=await repository.execute({tenantId,workspaceId,actorId:p.subject,sessionId:p.sessionId,now:clock().toISOString(),command,portal:route==='portal'});
   return json(r.status==='FORBIDDEN'?403:200,r);
  }catch(e){
   const status=e.message;

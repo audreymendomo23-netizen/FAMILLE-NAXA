@@ -315,5 +315,27 @@ await check('signed approved cohort provisions canonical reference exactly once,
  sql("delete from naxa360_ref.business_access where tenant_id='A' and workspace_id='"+workspace+"' and actor_id='bob' and capability='config-approve'");
  assert.equal((await cb(provision)).code,403);
 });
+await check('signed My NAXA observation resolves persistent binding and current session, denies revoked or cross-tenant mapping',async()=>{
+ const workspace='MY-NAXA-REF',path=url.replace('/W','/'+workspace),app='11111111-1111-4111-8111-111111111111',native='22222222-2222-4222-8222-222222222222';
+ sql("insert into naxa360_ref.business_workspace(tenant_id,workspace_id,access_mode,state) values('A','"+workspace+"','scoped',"+lit(JSON.stringify(emptyBusinessState()))+"::jsonb); insert into naxa360_ref.business_access values ('A','"+workspace+"','alice','crm'),('A','"+workspace+"','alice','config-author'),('A','"+workspace+"','bob','config-approve')");
+ let calls=0,wrong=false;
+ const repo=createBusinessRepository({role:'n360_business_ci',projectionRoleFor:async()=>null,myNaxaSessionFor:async c=>({actorId:c.actorId,tenantId:c.tenantId,workspaceId:c.workspaceId,sessionId:wrong?'wrong':c.sessionId,nativeActorId:native,invoke:async(name,args)=>{calls++;assert.equal(name,'naxa_control_crm_portfolio');assert.deepEqual(args,{});return {data:[{app_id:app,canonical_account_id:'acct',source_as_of:'2026-12-05T23:45:00Z',lifecycle:'active',trial_started_at:null,first_paid_activation_at:null,paid_until:'2026-12-31T00:00:00Z',phone:'must-not-leak'}],error:null}}})});
+ const handler=createBusinessHandler({authenticate:async jwt=>await a.authenticate(jwt)??await b.authenticate(jwt),repository:repo,clock:now});
+ const ca=async(command,jwt=a.token())=>{const r=await handler(new Request(path,{method:'POST',headers:{authorization:'Bearer '+jwt,'content-type':'application/json'},body:JSON.stringify(command)}));return {code:r.status,...await r.json()}};
+ assert.equal((await ca(cmd('party','party-create',{id:'client',kind:'person',name:'Synthetic',sourceRef:null}))).status,'CREATED');
+ sql("insert into naxa360_ref.business_object_grant values('A','"+workspace+"','alice','client','crm')");
+ assert.equal((await ca(cmd('draft','policy-save',{id:'obs',kind:'my-naxa-observation',version:1,value:{source:'portfolio',productId:'P',maxAgeMinutes:60}}))).status,'DRAFT');
+ assert.equal((await ca(cmd('publish','policy-publish',{id:'obs',version:1}),b.token())).status,'PUBLISHED');
+ const read=cmd('read','my-naxa-portfolio-read',{partyId:'client',policyId:'obs',version:1});
+ assert.equal((await ca(read)).status,'DATA_UNAVAILABLE');assert.equal(calls,0);
+ sql("insert into naxa360_ref.business_my_naxa_binding values('A','"+workspace+"','alice','client','P','portfolio','"+app+"','acct','"+native+"','2026-12-01','2027-01-01','admin-a','admin-b','fixture-evidence',null)");
+ let out=await ca(read);assert.equal(out.status,'OK');assert.equal(out.paidUntil,'2026-12-31T00:00:00.000Z');assert.ok(!JSON.stringify(out).includes('must-not-leak'));assert.equal(calls,1);
+ wrong=true;assert.equal((await ca(read)).code,403);wrong=false;assert.equal(calls,1);
+ assert.throws(()=>execFileSync('psql',['-X','-q','-A','-t','-v','ON_ERROR_STOP=1','-c',"update naxa360_ref.business_my_naxa_binding set revoked_at=now()"],{env:{...process.env,PGUSER:'n360_business_ci',PGPASSWORD:'disposable-ci-only'},stdio:['ignore','pipe','pipe']}));
+ sql("update naxa360_ref.business_my_naxa_binding set revoked_at='2026-12-06' where tenant_id='A' and workspace_id='"+workspace+"'");
+ assert.equal((await ca(read)).status,'DATA_UNAVAILABLE');assert.equal(calls,1);
+ sql("delete from naxa360_ref.business_object_grant where tenant_id='A' and workspace_id='"+workspace+"' and actor_id='alice'");
+ assert.equal((await ca(read)).code,403);assert.equal(calls,1);
+});
 await check('revoked workspace access blocks replay',async()=>{sql("delete from naxa360_ref.business_access where tenant_id='A' and actor_id='alice'");assert.equal((await call(party)).code,403)});
 console.log('NAXA360_BUSINESS_POSTGRES_PASS '+n);
