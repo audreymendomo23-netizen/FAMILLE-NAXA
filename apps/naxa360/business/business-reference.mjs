@@ -81,8 +81,10 @@ export function createBusinessRepository({role,projectionRoleFor,customerContext
     const grant=await db.json("select coalesce((select to_jsonb(g) from naxa360_ref.business_portal_access g where "+where+" and actor_id="+lit(actorId)+" and active),'null'::jsonb)");
     if(!row||!grant){await db.query('rollback');return forbidden()}
     if(command&&attachmentActions.has(command.action)){const result=await executeAttachment({db,state:row.state,ctx:{tenantId,workspaceId,actorId,now,portalPartyId:grant.party_id},command,key:attachmentKey,ttlSeconds:attachmentTtlSeconds});await db.query('commit');return result}
-    const out=applyPortalCommand(row.state,{partyId:grant.party_id,actorId,now},command);
-    if(!command){let billing={status:'DATA_UNAVAILABLE'};if(typeof portalBilling==='function'){try{billing=await portalBilling({tenantId,workspaceId,actorId,partyId:grant.party_id,now})}catch{}}out.result.billing=billing;}
+    let billing={status:'DATA_UNAVAILABLE'};
+    if(!command||command.action==='portal-renewal-request'){if(typeof portalBilling==='function'){try{billing=await portalBilling({tenantId,workspaceId,actorId,partyId:grant.party_id,now})}catch{}}}
+    const out=applyPortalCommand(row.state,{partyId:grant.party_id,actorId,now},command,billing);
+    if(!command)out.result.billing=billing;
     if(out.changed)await db.query('update naxa360_ref.business_workspace set state='+lit(JSON.stringify(out.state))+'::jsonb,revision=revision+1 where '+where);
     await db.query('commit');return out.result;
    }

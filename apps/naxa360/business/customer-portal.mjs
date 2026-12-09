@@ -8,15 +8,26 @@ export const visibleDoc=(s,p,d)=>d.partyId===p&&['issued','accepted','declined']
 export function portalView(s,partyId){
  const p=s.parties.find(x=>x.id===partyId);need(p);
  need(!(s.partyLinks??[]).some(x=>x.sourceId===partyId&&x.status==='active'));
- return {status:'OK',customer:{id:p.id,name:p.name},documents:s.documents.filter(d=>visibleDoc(s,partyId,d)).map(d=>({id:d.id,version:d.version,kind:d.kind,title:d.title,currency:d.currency,lines:d.lines,totalMinor:d.totalMinor,status:d.status,issuedAt:d.issuedAt,issuedDigest:d.issuedDigest,attachments:d.digestVersion===2?(d.attachmentManifest??[]):[]})),requests:(s.portalRequests??[]).filter(r=>r.partyId===partyId).map(r=>({id:r.id,subject:r.subject,body:r.body,createdAt:r.createdAt,status:r.status,replies:r.replies.map(({body,at})=>({body,at}))}))};
+ return {status:'OK',customer:{id:p.id,name:p.name},documents:s.documents.filter(d=>visibleDoc(s,partyId,d)).map(d=>({id:d.id,version:d.version,kind:d.kind,title:d.title,currency:d.currency,lines:d.lines,totalMinor:d.totalMinor,status:d.status,issuedAt:d.issuedAt,issuedDigest:d.issuedDigest,attachments:d.digestVersion===2?(d.attachmentManifest??[]):[]})),requests:(s.portalRequests??[]).filter(r=>r.partyId===partyId).map(r=>({id:r.id,subject:r.subject,body:r.body,createdAt:r.createdAt,status:r.status,...(r.kind==='renewal'?{kind:r.kind,productId:r.productId,expectedValidUntil:r.expectedValidUntil,classification:'REQUEST_ONLY'}:{}),replies:r.replies.map(({body,at})=>({body,at}))}))};
 }
-export function applyPortalCommand(s,ctx,command){
+export function applyPortalCommand(s,ctx,command,billing=null){
  const view=portalView(s,ctx.partyId);
  if(!command)return {state:s,changed:false,result:view};
- need(exact(command,['requestId','action','data'])&&id(command.requestId)&&command.action==='portal-request','INVALID_INPUT');
+ need(exact(command,['requestId','action','data'])&&id(command.requestId)&&['portal-request','portal-renewal-request'].includes(command.action),'INVALID_INPUT');
+ if(command.action==='portal-renewal-request'){
+  const d=command.data;need(exact(d,['productId','expectedValidUntil'])&&id(d.productId)&&typeof d.expectedValidUntil==='string'&&d.expectedValidUntil.length<=40&&Number.isFinite(Date.parse(d.expectedValidUntil)),'INVALID_INPUT');
+  // Recheck current grant, source product and observed expiry before accepting/replaying an intent.
+  need(billing?.status==='OK'&&billing.productId===d.productId&&billing.subscription,'DATA_UNAVAILABLE');
+  const old=(s.portalRequests??[]).find(x=>x.partyId===ctx.partyId&&x.id===command.requestId);
+  if(old){need(old.kind==='renewal'&&old.productId===d.productId&&old.expectedValidUntil===d.expectedValidUntil,'IDEMPOTENCY_CONFLICT');return {state:s,changed:false,result:{status:'REQUESTED',id:old.id,classification:'REQUEST_ONLY',replayed:true}}}
+  need(billing.subscription.validUntil===d.expectedValidUntil,'STALE_REVISION');
+  need(!(s.portalRequests??[]).some(x=>x.partyId===ctx.partyId&&x.kind==='renewal'&&x.productId===d.productId&&x.expectedValidUntil===d.expectedValidUntil&&x.status==='open'),'ALREADY_EXISTS');
+  const next=structuredClone(s);(next.portalRequests??=[]).push({id:command.requestId,partyId:ctx.partyId,kind:'renewal',productId:d.productId,expectedValidUntil:d.expectedValidUntil,subject:'Demande de renouvellement — '+d.productId,body:'Demande de prise en charge pour renouvellement. Aucun paiement ni prolongation confirmé.',createdAt:ctx.now,status:'open',replies:[]});
+  return {state:next,changed:true,result:{status:'REQUESTED',id:command.requestId,classification:'REQUEST_ONLY'}};
+ }
  const d=command.data;need(exact(d,['subject','body'])&&text(d.subject,200)&&text(d.body,4000),'INVALID_INPUT');
  const old=(s.portalRequests??[]).find(x=>x.partyId===ctx.partyId&&x.id===command.requestId);
- if(old){need(old.subject===d.subject&&old.body===d.body,'IDEMPOTENCY_CONFLICT');return {state:s,changed:false,result:{status:'CREATED',id:old.id,replayed:true}}}
+ if(old){need(old.kind!=='renewal'&&old.subject===d.subject&&old.body===d.body,'IDEMPOTENCY_CONFLICT');return {state:s,changed:false,result:{status:'CREATED',id:old.id,replayed:true}}}
  const next=structuredClone(s);(next.portalRequests??=[]).push({id:command.requestId,partyId:ctx.partyId,subject:d.subject,body:d.body,createdAt:ctx.now,status:'open',replies:[]});
  return {state:next,changed:true,result:{status:'CREATED',id:command.requestId}};
 }
