@@ -170,6 +170,22 @@ begin
   if (select count(*) from jsonb_object_keys(p_args))<>2 or not p_args ?& array['p_org','p_app'] then raise exception 'invalid_args' using errcode='22023';end if;
   if jsonb_typeof(p_args->'p_org')<>'string' or jsonb_typeof(p_args->'p_app')<>'string' then raise exception 'invalid_arg_type' using errcode='22023';end if;
   return kiosko_private.referral_snapshot((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid);
+ when 'notice_preference' then
+  if (select count(*) from jsonb_object_keys(p_args))<>4 or not p_args ?& array['p_org','p_app','p_site','p_enabled'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if jsonb_typeof(p_args->'p_org')<>'string' or jsonb_typeof(p_args->'p_app')<>'string' or jsonb_typeof(p_args->'p_site')<>'string' or jsonb_typeof(p_args->'p_enabled')<>'boolean' then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.notice_preference((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_enabled')::boolean);
+ when 'notice_center' then
+  if (select count(*) from jsonb_object_keys(p_args))<>3 or not p_args ?& array['p_org','p_app','p_site'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if jsonb_typeof(p_args->'p_org')<>'string' or jsonb_typeof(p_args->'p_app')<>'string' or jsonb_typeof(p_args->'p_site')<>'string' then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.notice_center((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid);
+ when 'notice_read' then
+  if (select count(*) from jsonb_object_keys(p_args))<>4 or not p_args ?& array['p_org','p_app','p_site','p_id'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if jsonb_typeof(p_args->'p_org')<>'string' or jsonb_typeof(p_args->'p_app')<>'string' or jsonb_typeof(p_args->'p_site')<>'string' or jsonb_typeof(p_args->'p_id')<>'string' then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.notice_read((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_id')::uuid);
+ when 'principal_ledger' then
+  if (select count(*) from jsonb_object_keys(p_args))<>5 or not p_args ?& array['p_org','p_app','p_site','p_from','p_to'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if jsonb_typeof(p_args->'p_org')<>'string' or jsonb_typeof(p_args->'p_app')<>'string' or jsonb_typeof(p_args->'p_site')<>'string' or jsonb_typeof(p_args->'p_from')<>'string' or jsonb_typeof(p_args->'p_to')<>'string' then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.principal_ledger((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_from')::date,(p_args->>'p_to')::date);
  else raise exception 'unknown_operation' using errcode='22023';
  end case;
 end;

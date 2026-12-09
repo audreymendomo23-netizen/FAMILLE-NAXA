@@ -179,3 +179,6 @@ Preuves : 48311038679 SUCCESS (8/8). Première recette B35 48311792339 et 483117
 
 ## 09/12/2026 — B42/B43/B49 : écritures natives étendues, récupération et recette navigateur
 Recette Chromium 48313229989 FAILURE, job 148335655383 : timeout texte fournisseur exact ; assertion ciblée sur fiche, unicité et disparition du retry. Android six contrats supplémentaires (crédit, présence, planning, préparation paie, règle fidélité, consentement), versions et reçus ; persistance de toutes ces écritures via Room/Keystore/AES-GCM namespace dédié. Les références sont saisies manuellement, ergonomie et autres actions natives (stock/transfert/approbations) restent ouvertes. Pas de preuve appareil, pas de lease offline. Tests ajoutés. Aucun SMS ni production.
+
+### B44/B46 — notifications persistantes et journal principal
+0016 : centre personnel par site, notifications de seuil dédupliquées par configuration/version, préférence in-app et lecture idempotente. Génération à consultation, pas de push ni scheduler. Journal principal source caisse, débit/crédit par opération, période Douala et total équilibré ; pas de reconnaissance de principal en revenu, pas de certification, pas de grand livre complet (transferts, charges, règlements non inclus). Recette HTTP/PG ajoutée. Aucun SMS ni production.

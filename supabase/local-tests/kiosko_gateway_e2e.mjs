@@ -98,6 +98,10 @@ try{
  const ticket=business.prepare('submit_support',{p_subject:'Synthetic ticket',p_description:'Synthetic support request',p_consent:true},uid(120));assert.deepEqual(await business.submit(ticket),await business.submit(ticket));assert.equal((await center.tickets()).length,1);await assert.rejects(business.submit(business.prepare('submit_support',{p_subject:'Denied ticket',p_description:'No consent',p_consent:false},uid(121))));
  assert.equal((await center.finance()).profit_xaf,null);assert.equal((await center.margin(date,date)).settlement_verified,false);assert.equal((await centralCatalog(scope,invoke)).payment_submission_available,false);
  console.log('PASS operations center HTTP / PostgreSQL: thresholds, consented central ticket, financial scope and canonical plan catalog');
+ const notices=await invoke('notice_center',p);assert.equal(notices.rows.length,1);assert.deepEqual((await invoke('notice_center',p)).rows,notices.rows);const noticeId=notices.rows[0].notice_id;const readNotice=await invoke('notice_read',{...p,p_id:noticeId});assert.ok(readNotice.read_at);assert.deepEqual(await invoke('notice_read',{...p,p_id:noticeId}),readNotice);await assert.rejects(review('notice_read',{...p,p_id:noticeId}));
+ assert.equal((await invoke('notice_preference',{...p,p_enabled:false})).enabled,false);assert.equal((await invoke('notice_center',p)).enabled,false);
+ const ledger=await invoke('principal_ledger',{...p,p_from:date,p_to:date});assert.equal(ledger.debits_xaf,ledger.credits_xaf);assert.equal(ledger.revenue_xaf,'0');assert.equal(ledger.certified,false);assert.ok(ledger.rows.some(x=>x.kind==='deposit'&&x.debit_account==='cash'&&x.credit_account==='om_float'));
+ console.log('PASS persistent scoped notices, read isolation, preferences and balanced principal ledger');
  assert.equal(context.billing_orgs[0].org_id,org);
  query("update famille_core.subscriptions set status='expired' where organization_id='"+org+"' and app_id='"+app+"'");
  const expired=await readWorkspaceContext(invoke);assert.equal(expired.sites.length,0);assert.equal(expired.billing_orgs[0].org_id,org);assert.equal((await bridge.subscription()).workspace_allowed,false);
