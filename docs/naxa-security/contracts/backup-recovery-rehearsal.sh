@@ -45,4 +45,4 @@ dbexec psql -U postgres -d "$restore" -X -v ON_ERROR_STOP=1 < docs/naxa-security
 dbexec psql -U postgres -d "$restore" -X -v ON_ERROR_STOP=1 < docs/naxa-security/release-preflight/wave4-upgrade-candidate.sql
 fingerprint "$restore" > "$tmp/upgraded.txt"
 cmp "$tmp/source.txt" "$tmp/upgraded.txt"
-echo "PASS guarded wave4 upgrade: historical function bodies, atomic mismatch refusal and data/RLS/routine parity"
+echo "PASS guarded cumulative wave4/BULK1 upgrade: eight historical function bodies, atomic mismatch refusal and data/RLS/routine parity"

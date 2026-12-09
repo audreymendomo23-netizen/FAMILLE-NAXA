@@ -1,4 +1,4 @@
--- Disposable CI database only: reconstruct the previous function bodies for upgrade rehearsal.
+-- Disposable CI restoration only: reconstruct historical function bodies.
 BEGIN;
 create or replace function sec_private.erp_action(p_org uuid,p_site uuid,p_event uuid,p_op text,p_target uuid,p_detail jsonb) returns jsonb language plpgsql security definer set search_path=pg_catalog as $f$
 declare r text;old public.sec_erp_events%rowtype;h text;out jsonb;sh public.sec_shifts%rowtype;w public.sec_work_orders%rowtype;m public.sec_maintenance_details%rowtype;agent uuid;dev uuid;st timestamptz;en timestamptz;label_value text;diag text;amount bigint;next_state text;
@@ -166,4 +166,252 @@ begin
  insert into public.sec_service_action_log(id,organization_id,site_id,actor_id,operation,target_id,detail_hash,receipt) values(p_event,p_org,p_site,auth.uid(),p_operation,p_target,h,out);
  return out;
 end $action$;
+create or replace function sec_private.visitor_lifecycle(p_org uuid,p_site uuid,p_op text,p_register uuid default null,p_event uuid default null,p_reason text default null,p_after uuid default null) returns jsonb language plpgsql security definer set search_path=pg_catalog as $f$
+declare r text;reg public.sec_service_register%rowtype;prior public.sec_service_action_log%rowtype;why text;h text;v jsonb;next_id uuid;n int;revoked int:=0;
+begin
+ r:=sec_private.field_role(p_org,p_site);
+ if coalesce(r,'') not in ('owner','manager','operator') then raise exception 'denied' using errcode='42501';end if;
+ if p_op='list' and p_register is null and p_event is null and p_reason is null then
+  with batch as(select s.id,s.reference,s.recorded_at,s.recorded_at+make_interval(mins=>(s.details->>'duration_minutes')::integer) as expires_at,s.cancelled_at,
+   (select l.direction from public.sec_passage_logs l where l.organization_id=p_org and l.site_id=p_site and l.register_id=s.id order by l.sequence desc limit 1) as last_direction
+   from public.sec_service_register s where s.organization_id=p_org and s.site_id=p_site and s.kind='visitor' and (r in ('owner','manager') or s.reporter_id=auth.uid()) and (p_after is null or s.id>p_after) order by s.id limit 101),
+  page as(select b.*,case when b.last_direction='entry' then 'inside' when b.cancelled_at is not null then 'cancelled' when b.last_direction='exit' then 'exited' when b.expires_at<=now() then 'expired' else 'expected' end as state from batch b order by b.id limit 100)
+  select coalesce((select jsonb_agg(to_jsonb(x) order by x.id) from page x),'[]'::jsonb),(select count(*) from batch),(select id from page order by id desc limit 1) into v,n,next_id;
+  return jsonb_build_object('organization_id',p_org,'site_id',p_site,'actor_id',auth.uid(),'operation',p_op,'rows',v,'next',case when n>100 then next_id end,'can_cancel',r in ('owner','manager'),'physical_access',false);
+ elsif p_op='history' and p_register is not null and p_event is null and p_reason is null and p_after is null then
+  if not exists(select 1 from public.sec_service_register where id=p_register and organization_id=p_org and site_id=p_site and kind='visitor' and (r in ('owner','manager') or reporter_id=auth.uid())) then raise exception 'register denied' using errcode='42501';end if;
+  select coalesce(jsonb_agg(to_jsonb(x) order by x.sequence desc),'[]'::jsonb) into v from (select id,actor_id,direction,sequence,created_at from public.sec_passage_logs where register_id=p_register and organization_id=p_org and site_id=p_site order by sequence desc limit 100)x;
+  return jsonb_build_object('organization_id',p_org,'site_id',p_site,'actor_id',auth.uid(),'operation',p_op,'register_id',p_register,'rows',v,'physical_access',false);
+ elsif p_op='cancel' and p_register is not null and p_event is not null and p_after is null then
+  if r not in ('owner','manager') then raise exception 'manager required' using errcode='42501';end if;
+  why:=trim(coalesce(p_reason,''));if length(why) not between 1 and 500 or why ~ '[[:cntrl:]]' then raise exception 'reason required' using errcode='22023';end if;
+  h:=encode(sha256(convert_to(why,'UTF8')),'hex');
+  perform pg_advisory_xact_lock(hashtextextended(p_event::text,11));
+  select * into prior from public.sec_service_action_log where id=p_event;
+  if found then
+   if prior.organization_id<>p_org or prior.site_id<>p_site or prior.actor_id<>auth.uid() or prior.operation<>'visitor_cancel' or prior.target_id<>p_register or prior.detail_hash<>h then raise exception 'event conflict' using errcode='23505';end if;
+   return prior.receipt;
+  end if;
+  select * into reg from public.sec_service_register where id=p_register and organization_id=p_org and site_id=p_site and kind='visitor' for update;
+  if not found then raise exception 'register denied' using errcode='42501';end if;
+  if reg.cancelled_at is not null then raise exception 'already cancelled' using errcode='23505';end if;
+  update public.sec_service_register set cancelled_at=clock_timestamp(),cancelled_by=auth.uid() where id=reg.id returning * into reg;
+  update public.sec_visit_passes set revoked_at=clock_timestamp() where organization_id=p_org and site_id=p_site and register_id=reg.id and used_at is null and revoked_at is null;
+  get diagnostics revoked=row_count;
+  v:=jsonb_build_object('organization_id',p_org,'site_id',p_site,'actor_id',auth.uid(),'operation',p_op,'event_id',p_event,'register_id',reg.id,'state','cancelled','revoked_passes',revoked,'cancelled_at',reg.cancelled_at,'physical_access',false);
+  insert into public.sec_service_action_log(id,organization_id,site_id,actor_id,operation,target_id,detail_hash,receipt) values(p_event,p_org,p_site,auth.uid(),'visitor_cancel',reg.id,h,v);
+  return v;
+ else raise exception 'invalid operation' using errcode='22023';end if;
+end $f$;
+create or replace function sec_private.field_action(p_org uuid,p_site uuid,p_event uuid,p_operation text,p_target uuid,p_detail jsonb) returns jsonb
+language plpgsql security definer set search_path=pg_catalog as $action$
+declare role_name text; prior public.sec_field_events%rowtype; receipt jsonb; current_state text; next_state text; reason text; target uuid; agent uuid; points text[]; idx integer; p public.sec_patrols%rowtype; reg public.sec_service_register%rowtype; last_direction text; who uuid; record_id uuid; st timestamptz; en timestamptz;
+begin
+ role_name:=sec_private.field_role(p_org,p_site);
+ if role_name is null or role_name not in ('owner','manager','operator') or auth.uid() is null or p_event is null or jsonb_typeof(p_detail) is distinct from 'object' or octet_length(p_detail::text)>4096 then raise exception 'field denied' using errcode='42501';end if;
+ -- Serialize same actor event ID even across concurrent requests.
+ perform pg_advisory_xact_lock(hashtextextended(p_event::text,0));
+ select * into prior from public.sec_field_events where id=p_event;
+ if found then
+  if prior.actor_id<>auth.uid() or prior.organization_id<>p_org or prior.site_id<>p_site or prior.operation<>p_operation or prior.target_id is distinct from p_target or prior.detail<>p_detail then raise exception 'event conflict' using errcode='23505';end if;
+  return prior.result;
+ end if;
+ reason:=trim(coalesce(p_detail->>'reason',''));
+ if p_operation not in ('patrol_create') and (length(reason) not between 1 and 500 or reason ~ '[[:cntrl:]]') then raise exception 'reason required' using errcode='22023';end if;
+ if p_operation in ('incident','work','attendance','patrol_create','patrol_review','patrol_cancel','patrol_replace','safety_ack','safety_close') and role_name not in ('owner','manager') then raise exception 'manager required' using errcode='42501';end if;
+ if p_operation in ('incident','work','attendance') then
+  if p_detail - 'reason' - 'next' <> '{}'::jsonb then raise exception 'unknown field' using errcode='22023';end if;
+  next_state:=p_detail->>'next';
+  if p_operation='incident' then
+   select state into current_state from public.sec_incidents where id=p_target and organization_id=p_org and site_id=p_site and priority<>'P1' for update;
+   if not found then raise exception 'incident unavailable' using errcode='42501';end if;
+   if not coalesce((current_state,next_state) in (('new','review'),('review','confirmed'),('confirmed','assigned'),('assigned','in_progress'),('in_progress','resolved'),('resolved','closed'),('closed','reopened'),('reopened','review')),false) then raise exception 'invalid transition' using errcode='22023';end if;
+   update public.sec_incidents set state=next_state where id=p_target;
+  elsif p_operation='work' then
+   select state into current_state from public.sec_work_orders where id=p_target and organization_id=p_org and site_id=p_site for update;
+   if not found then raise exception 'work unavailable' using errcode='42501';end if;
+   if not coalesce((current_state,next_state) in (('requested','assigned'),('requested','cancelled'),('assigned','in_progress'),('assigned','cancelled'),('in_progress','completed')),false) then raise exception 'invalid transition' using errcode='22023';end if;
+   update public.sec_work_orders set state=next_state where id=p_target;
+  else
+   select state,reporter_id into current_state,who from public.sec_attendance_drafts where id=p_target and organization_id=p_org and site_id=p_site for update;
+   if not found or who=auth.uid() then raise exception 'attendance review denied' using errcode='42501';end if;
+   if current_state<>'pending_review' or next_state is null or next_state not in ('reviewed','rejected') then raise exception 'invalid review' using errcode='22023';end if;
+   update public.sec_attendance_drafts set state=next_state where id=p_target;
+  end if;
+  receipt:=jsonb_build_object('target_id',p_target,'state',next_state);
+ elsif p_operation='patrol_create' then
+  if p_target is not null or p_detail-'label'-'agent_id'-'checkpoints'-'starts_at'-'ends_at'<>'{}'::jsonb or jsonb_typeof(p_detail->'checkpoints') is distinct from 'array' then raise exception 'invalid patrol' using errcode='22023';end if;
+  agent:=(p_detail->>'agent_id')::uuid;
+  if not exists(select 1 from public.sec_site_memberships sm join public.sec_memberships m using(organization_id,user_id) where sm.organization_id=p_org and sm.site_id=p_site and sm.user_id=agent and sm.active and m.active and m.role in ('owner','manager','operator')) then raise exception 'agent unavailable' using errcode='42501';end if;
+  select array_agg(trim(value)) into points from jsonb_array_elements_text(p_detail->'checkpoints');
+  if coalesce(cardinality(points),0) not between 1 and 30 or exists(select 1 from unnest(points) t(v) where length(v) not between 1 and 120 or v ~ '[[:cntrl:]]') or (select count(distinct v) from unnest(points) t(v))<>cardinality(points) then raise exception 'invalid checkpoints' using errcode='22023';end if;
+  st:=(p_detail->>'starts_at')::timestamptz;en:=(p_detail->>'ends_at')::timestamptz;
+  if (st is null)<>(en is null) or (st is not null and (st<now()-interval '1 minute' or en<=st or en-st>interval '24 hours')) then raise exception 'invalid patrol window' using errcode='22023';end if;
+  insert into public.sec_patrols(organization_id,site_id,agent_id,created_by,label,checkpoints,starts_at,ends_at) values(p_org,p_site,agent,auth.uid(),trim(p_detail->>'label'),points,st,en) returning id into target;
+  receipt:=jsonb_build_object('target_id',target,'state','planned');
+ elsif p_operation='patrol_replace' then
+  if p_detail-'reason'-'agent_id'<>'{}'::jsonb then raise exception 'invalid replacement' using errcode='22023';end if;
+  select * into p from public.sec_patrols where id=p_target and organization_id=p_org and site_id=p_site for update;
+  if not found then raise exception 'patrol denied' using errcode='42501';end if;
+  agent:=(p_detail->>'agent_id')::uuid;
+  if p.state<>'planned' or (p.ends_at is not null and p.ends_at<=now()) or agent=p.agent_id or not exists(select 1 from public.sec_site_memberships sm join public.sec_memberships m using(organization_id,user_id) where sm.organization_id=p_org and sm.site_id=p_site and sm.user_id=agent and sm.active and m.active and m.role in ('owner','manager','operator')) then raise exception 'invalid replacement' using errcode='22023';end if;
+  update public.sec_patrols set agent_id=agent where id=p.id;
+  receipt:=jsonb_build_object('target_id',p.id,'state','planned','previous_agent_id',p.agent_id,'agent_id',agent);
+ elsif p_operation='patrol_anomaly' then
+  if p_detail-'reason'<>'{}'::jsonb then raise exception 'invalid anomaly' using errcode='22023';end if;
+  select * into p from public.sec_patrols where id=p_target and organization_id=p_org and site_id=p_site for update;
+  if not found or (role_name='operator' and p.agent_id<>auth.uid()) then raise exception 'patrol denied' using errcode='42501';end if;
+  if p.state not in ('planned','running','submitted') then raise exception 'patrol closed' using errcode='22023';end if;
+  receipt:=jsonb_build_object('target_id',p.id,'state',p.state,'anomaly_recorded',true);
+ elsif p_operation in ('patrol_start','patrol_check','patrol_submit','patrol_review','patrol_cancel') then
+  if p_detail-'reason'-(case when p_operation='patrol_check' then 'index' else 'reason' end)<>'{}'::jsonb then raise exception 'unknown field' using errcode='22023';end if;
+  select * into p from public.sec_patrols where id=p_target and organization_id=p_org and site_id=p_site for update;
+  if not found then raise exception 'patrol denied' using errcode='42501';end if;
+  if p_operation in ('patrol_start','patrol_check','patrol_submit') and p.agent_id<>auth.uid() then raise exception 'agent required' using errcode='42501';end if;
+  if p_operation='patrol_start' and p.state='planned' and (p.starts_at is null or now()>=p.starts_at and now()<p.ends_at) then next_state:='running';
+  elsif p_operation='patrol_check' and p.state='running' then
+   idx:=(p_detail->>'index')::integer;
+   if idx is null or idx<1 or idx>cardinality(p.checkpoints) or idx<>(select count(*)+1 from public.sec_patrol_checks where patrol_id=p.id) then raise exception 'checkpoint order' using errcode='22023';end if;
+   insert into public.sec_patrol_checks(organization_id,site_id,patrol_id,checkpoint_index,agent_id,note) values(p_org,p_site,p.id,idx,auth.uid(),reason);
+   next_state:='running';
+  elsif p_operation='patrol_submit' and p.state='running' and (select count(*) from public.sec_patrol_checks where patrol_id=p.id)=cardinality(p.checkpoints) then next_state:='submitted';
+  elsif p_operation='patrol_review' and p.state='submitted' and p.agent_id<>auth.uid() then next_state:='reviewed';
+  elsif p_operation='patrol_cancel' and p.state in ('planned','running','submitted') then next_state:='cancelled';
+  else raise exception 'invalid patrol transition' using errcode='22023';end if;
+  update public.sec_patrols set state=next_state,started_at=case when p_operation='patrol_start' then now() else started_at end,submitted_at=case when p_operation='patrol_submit' then now() else submitted_at end,reviewed_at=case when p_operation='patrol_review' then now() else reviewed_at end,reviewed_by=case when p_operation='patrol_review' then auth.uid() else reviewed_by end where id=p.id;
+  receipt:=jsonb_build_object('target_id',p.id,'state',next_state,'manual_checkpoints_only',true,'late',p.ends_at is not null and now()>p.ends_at);
+ elsif p_operation='passage' then
+  if p_detail-'reason'-'direction'<>'{}'::jsonb then raise exception 'unknown field' using errcode='22023';end if;
+  select * into reg from public.sec_service_register where id=p_target and organization_id=p_org and site_id=p_site and kind in ('visitor','vehicle') for update;
+  if not found then raise exception 'register unavailable' using errcode='42501';end if;
+  next_state:=p_detail->>'direction';
+  select direction into last_direction from public.sec_passage_logs where register_id=reg.id order by sequence desc limit 1;
+  if next_state is null or next_state not in ('entry','exit') or (next_state='entry' and last_direction is not distinct from 'entry') or (next_state='exit' and last_direction is distinct from 'entry') then raise exception 'invalid passage sequence' using errcode='22023';end if;
+  if next_state='entry' and (reg.cancelled_at is not null or now()>reg.recorded_at+make_interval(mins=>(reg.details->>'duration_minutes')::integer)) then raise exception 'visit period expired' using errcode='22023';end if;
+  insert into public.sec_passage_logs(organization_id,site_id,register_id,actor_id,direction) values(p_org,p_site,reg.id,auth.uid(),next_state) returning id into record_id;
+  receipt:=jsonb_build_object('target_id',reg.id,'state',next_state,'record_id',record_id,'physical_access',false);
+ elsif p_operation='safety_report' then
+  if p_target is not null or p_detail-'reason'<>'{}'::jsonb then raise exception 'invalid safety report' using errcode='22023';end if;
+  insert into public.sec_internal_safety(organization_id,site_id,reporter_id,detail) values(p_org,p_site,auth.uid(),reason) returning id into target;
+  receipt:=jsonb_build_object('target_id',target,'state','reported','external_dispatch',false);
+ elsif p_operation in ('safety_ack','safety_close') then
+  if p_detail-'reason'<>'{}'::jsonb then raise exception 'unknown field' using errcode='22023';end if;
+  select state,reporter_id into current_state,who from public.sec_internal_safety where id=p_target and organization_id=p_org and site_id=p_site for update;
+  if not found or who=auth.uid() then raise exception 'review denied' using errcode='42501';end if;
+  if p_operation='safety_ack' and current_state='reported' then next_state:='acknowledged';
+  elsif p_operation='safety_close' and current_state='acknowledged' then next_state:='closed';
+  else raise exception 'invalid safety transition' using errcode='22023';end if;
+  update public.sec_internal_safety set state=next_state where id=p_target;
+  receipt:=jsonb_build_object('target_id',p_target,'state',next_state,'external_dispatch',false);
+ else raise exception 'unsupported operation' using errcode='22023';end if;
+ receipt:=receipt||jsonb_build_object('event_id',p_event,'organization_id',p_org,'site_id',p_site,'actor_id',auth.uid(),'operation',p_operation);
+ insert into public.sec_field_events(id,organization_id,site_id,actor_id,operation,target_id,detail,result) values(p_event,p_org,p_site,auth.uid(),p_operation,p_target,p_detail,receipt);
+ return receipt;
+end $action$;
+create or replace function sec_private.case_action(p_org uuid,p_site uuid,p_case uuid,p_event uuid,p_op text,p_detail jsonb) returns jsonb language plpgsql security definer set search_path=pg_catalog as $f$
+declare r text;i public.sec_incidents%rowtype;n public.sec_incident_notes%rowtype;msg text;dest text;target uuid;evidence uuid;prev public.sec_service_action_log%rowtype;h text;out jsonb;actor_allowed boolean;
+begin
+ r:=sec_private.field_role(p_org,p_site);
+ if coalesce(r,'') not in ('owner','manager','operator') or p_event is null or jsonb_typeof(p_detail) is distinct from 'object' or octet_length(p_detail::text)>2048 then raise exception 'denied' using errcode='42501';end if;
+ perform pg_advisory_xact_lock(hashtextextended(p_event::text,8));
+ select * into i from public.sec_incidents where id=p_case and organization_id=p_org and site_id=p_site for update;
+ if not found then raise exception 'case denied' using errcode='42501';end if;
+ actor_allowed:=r in ('owner','manager') or coalesce(i.reporter_id=auth.uid() or i.assignee_id=auth.uid(),false);
+ if not actor_allowed then raise exception 'case denied' using errcode='42501';end if;
+ h:=encode(sha256(convert_to(p_detail::text,'UTF8')),'hex');
+ select * into prev from public.sec_service_action_log where id=p_event;
+ if found then
+  if prev.organization_id<>p_org or prev.site_id<>p_site or prev.actor_id<>auth.uid() or prev.operation<>'case_'||p_op or prev.target_id<>p_case or prev.detail_hash<>h then raise exception 'event conflict' using errcode='23505';end if;return prev.receipt;
+ end if;
+ msg:=trim(coalesce(p_detail->>'note',''));if length(msg) not between 1 and 500 or msg ~ '[[:cntrl:]]' then raise exception 'note required' using errcode='22023';end if;
+ dest:=i.state;
+ if p_op='assignment' then
+  if r not in ('owner','manager') or i.state not in ('confirmed','assigned','in_progress','waiting_information','waiting_third_party') or p_detail-'note'-'assignee_id'<>'{}'::jsonb then raise exception 'assignment denied' using errcode='42501';end if;
+  target:=(p_detail->>'assignee_id')::uuid;
+  if not exists(select 1 from public.sec_site_memberships sm join public.sec_memberships m using(organization_id,user_id) where sm.organization_id=p_org and sm.site_id=p_site and sm.user_id=target and sm.active and m.active and m.role in ('owner','manager','operator')) then raise exception 'assignee denied' using errcode='42501';end if;
+  if i.state='confirmed' then dest:='assigned';end if;
+  update public.sec_incidents set assignee_id=target,state=dest where id=i.id;
+ elsif p_op='transition' then
+  if p_detail-'note'-'next'<>'{}'::jsonb then raise exception 'invalid fields' using errcode='22023';end if;
+  dest:=p_detail->>'next';
+  if not coalesce((i.state,dest) in (('new','review'),('review','confirmed'),('assigned','in_progress'),('in_progress','waiting_information'),('in_progress','waiting_third_party'),('waiting_information','in_progress'),('waiting_third_party','in_progress'),('in_progress','resolved'),('resolved','closed'),('closed','reopened'),('reopened','review')),false) then raise exception 'invalid transition' using errcode='22023';end if;
+  if r not in ('owner','manager') and (i.assignee_id is distinct from auth.uid() or dest not in ('in_progress','waiting_information','waiting_third_party','resolved')) then raise exception 'manager required' using errcode='42501';end if;
+  -- Critical source remains read-only in this candidate: no action may suppress the alarm.
+  if i.priority='P1' then raise exception 'critical case requires separate qualified procedure' using errcode='42501';end if;
+  update public.sec_incidents set state=dest,resolved_at=case when dest='resolved' then now() when dest='reopened' then null else resolved_at end,closure_reason=case when dest='closed' then msg when dest='reopened' then null else closure_reason end where id=i.id;
+ elsif p_op='evidence' then
+  if p_detail-'note'-'evidence_id'<>'{}'::jsonb then raise exception 'invalid fields' using errcode='22023';end if;
+  evidence:=(p_detail->>'evidence_id')::uuid;
+  if not exists(select 1 from public.sec_evidence_files f where f.id=evidence and f.organization_id=p_org and f.site_id=p_site and f.owner_id=auth.uid()) then raise exception 'evidence denied' using errcode='42501';end if;
+ elsif p_op='comment' then
+  if p_detail-'note'<>'{}'::jsonb then raise exception 'invalid fields' using errcode='22023';end if;
+ else raise exception 'unknown operation' using errcode='22023';end if;
+ insert into public.sec_incident_notes(id,organization_id,site_id,incident_id,actor_id,kind,note,evidence_id,old_state,new_state) values(p_event,p_org,p_site,p_case,auth.uid(),p_op,msg,evidence,i.state,dest);
+ out:=jsonb_build_object('event_id',p_event,'organization_id',p_org,'site_id',p_site,'actor_id',auth.uid(),'case_id',p_case,'operation',p_op,'state',dest);
+ insert into public.sec_service_action_log(id,organization_id,site_id,actor_id,operation,target_id,detail_hash,receipt) values(p_event,p_org,p_site,auth.uid(),'case_'||p_op,p_case,h,out);
+ return out;
+end $f$;
+create or replace function public.sec_site_report(p_org uuid,p_site uuid,p_start timestamptz,p_end timestamptz) returns jsonb language plpgsql security invoker set search_path=pg_catalog as $r$
+declare out jsonb;
+begin
+ if coalesce(sec_private.field_role(p_org,p_site),'') not in ('owner','manager') then raise exception 'report denied' using errcode='42501';end if;
+ if p_start is null or p_end is null or p_end<=p_start or p_end-p_start>interval '366 days' or p_end>now()+interval '1 minute' then raise exception 'invalid period' using errcode='22023';end if;
+ select jsonb_build_object('organization_id',p_org,'site_id',p_site,'start',p_start,'end',p_end,'generated_at',now(),
+ 'incidents',(select jsonb_build_object('total',count(*),'open',count(*) filter(where state<>'closed'),'critical',count(*) filter(where priority='P1'),'closed',count(*) filter(where state='closed')) from public.sec_incidents where organization_id=p_org and site_id=p_site and occurred_at>=p_start and occurred_at<p_end),
+ 'attendance',(select jsonb_build_object('total',count(*),'reviewed',count(*) filter(where state='reviewed'),'rejected',count(*) filter(where state='rejected'),'pending',count(*) filter(where state='pending_review')) from public.sec_attendance_drafts where organization_id=p_org and site_id=p_site and observed_at>=p_start and observed_at<p_end),
+ 'patrols',(select jsonb_build_object('total',count(*),'reviewed',count(*) filter(where state='reviewed'),'running',count(*) filter(where state='running'),'overdue',count(*) filter(where state in ('planned','running') and ends_at<now()),'anomalies',(select count(*) from public.sec_field_events e where e.organization_id=p_org and e.site_id=p_site and e.operation='patrol_anomaly' and e.created_at>=p_start and e.created_at<p_end)) from public.sec_patrols where organization_id=p_org and site_id=p_site and created_at>=p_start and created_at<p_end),
+ 'work',(select jsonb_build_object('total',count(*),'completed',count(*) filter(where state='completed'),'open',count(*) filter(where state not in ('completed','cancelled'))) from public.sec_work_orders where organization_id=p_org and site_id=p_site and created_at>=p_start and created_at<p_end),
+ 'passages',(select jsonb_build_object('entries',count(*) filter(where direction='entry'),'exits',count(*) filter(where direction='exit')) from public.sec_passage_logs where organization_id=p_org and site_id=p_site and created_at>=p_start and created_at<p_end),
+ 'warnings',(select count(*) from public.sec_observation_alerts where organization_id=p_org and site_id=p_site and observed_at>=p_start and observed_at<p_end),
+ 'fire_source_events',(select count(*) from public.sec_fire_events where organization_id=p_org and site_id=p_site and observed_at>=p_start and observed_at<p_end),
+ 'devices',(select jsonb_build_object('total',count(*),'recent_contact',count(*) filter(where observed_at between now()-interval '120 seconds' and now()),'unknown_contact',count(*) filter(where observed_at is null or observed_at<now()-interval '120 seconds' or observed_at>now())) from public.sec_devices where organization_id=p_org and site_id=p_site),
+ 'audit_events',(select count(*) from public.sec_audit_timeline where organization_id=p_org and site_id=p_site and created_at>=p_start and created_at<p_end),
+ 'shifts',(select jsonb_build_object('total',count(*),'accepted',count(*) filter(where state='accepted'),'completed',count(*) filter(where state='completed'),'cancelled',count(*) filter(where state='cancelled')) from public.sec_shifts where organization_id=p_org and site_id=p_site and starts_at>=p_start and starts_at<p_end),
+ 'maintenance',(select jsonb_build_object('reviewed',count(*),'reviewed_cost_fcfa',coalesce(sum(cost_fcfa),0)) from public.sec_maintenance_details where organization_id=p_org and site_id=p_site and reviewed_at>=p_start and reviewed_at<p_end),
+ 'safety',(select jsonb_build_object('total',count(*),'closed',count(*) filter(where state='closed')) from public.sec_internal_safety where organization_id=p_org and site_id=p_site and created_at>=p_start and created_at<p_end),
+ 'visitor_passes',(select jsonb_build_object('issued',count(*),'used',count(*) filter(where used_at is not null),'revoked',count(*) filter(where revoked_at is not null)) from public.sec_visit_passes where organization_id=p_org and site_id=p_site and issued_at>=p_start and issued_at<p_end),
+ 'confirmed_payments',(select jsonb_build_object('count',count(*),'amount_fcfa',coalesce(sum(amount_fcfa),0)) from public.sec_payment_receipts where organization_id=p_org and site_id=p_site and provider_confirmed_at>=p_start and provider_confirmed_at<p_end),
+ 'subscriptions',(select jsonb_build_object('active_at_end',count(*) filter(where starts_at<=p_end and ends_at>p_end),'started',count(*) filter(where starts_at>=p_start and starts_at<p_end)) from public.sec_subscriptions where organization_id=p_org and site_id=p_site),
+ 'register',(select jsonb_build_object('visitors',count(*) filter(where kind='visitor'),'vehicles',count(*) filter(where kind='vehicle'),'partners',count(*) filter(where kind='partner'),'compatibility',count(*) filter(where kind='compatibility')) from public.sec_service_register where organization_id=p_org and site_id=p_site and recorded_at>=p_start and recorded_at<p_end),
+ 'visible_support_cases',(select count(*) from public.sec_support_cases where organization_id=p_org and site_id=p_site and created_at>=p_start and created_at<p_end),
+ 'personal_notifications',(select count(*) from public.sec_activity_notifications where organization_id=p_org and site_id=p_site and created_at>=p_start and created_at<p_end),
+ 'diagnostics',(select jsonb_build_object('total',count(*),'completed',count(*) filter(where state='completed'),'expired_or_overdue',count(*) filter(where state='expired' or (state in ('requested','authorized') and expires_at<=now()))) from public.sec_diagnostic_requests where organization_id=p_org and site_id=p_site and created_at>=p_start and created_at<p_end),
+ 'fire_states',(select jsonb_build_object('alarm',count(*) filter(where source_state='alarm'),'prealarm',count(*) filter(where source_state='prealarm'),'evacuation',count(*) filter(where source_state='evacuation'),'fault',count(*) filter(where source_state='fault'),'restored',count(*) filter(where source_state='restored')) from public.sec_fire_events where organization_id=p_org and site_id=p_site and observed_at>=p_start and observed_at<p_end),
+ 'telemetry',(select jsonb_build_object('total',count(*),'online',count(*) filter(where status='online'),'offline',count(*) filter(where status='offline'),'fault',count(*) filter(where status='fault')) from public.sec_device_observations where organization_id=p_org and site_id=p_site and observed_at>=p_start and observed_at<p_end),
+ 'geofences_created',(select count(*) from public.sec_geofences where organization_id=p_org and site_id=p_site and created_at>=p_start and created_at<p_end),
+ 'personal_evidence',(select count(*) from public.sec_evidence_files where organization_id=p_org and site_id=p_site and created_at>=p_start and created_at<p_end),
+ 'personal_media_grants',(select count(*) from public.sec_media_grants where organization_id=p_org and site_id=p_site and created_at>=p_start and created_at<p_end)
+ ) into out;
+ return out;
+end $r$;
+create or replace function public.sec_org_report(p_org uuid,p_start timestamptz,p_end timestamptz) returns jsonb language plpgsql security invoker set search_path=pg_catalog as $r$
+declare reports jsonb; totals jsonb; sites_count integer;
+begin
+ if p_start is null or p_end is null or p_end<=p_start or p_end-p_start>interval '366 days' or p_end>now()+interval '1 minute' then raise exception 'invalid period' using errcode='22023';end if;
+ select coalesce(jsonb_agg(public.sec_site_report(p_org,s.id,p_start,p_end)||jsonb_build_object('site_name',s.name) order by s.id),'[]'::jsonb) into reports
+ from public.sec_sites s where s.organization_id=p_org and sec_private.field_role(p_org,s.id) in ('owner','manager');
+ sites_count:=jsonb_array_length(reports);
+ if sites_count=0 then raise exception 'report denied' using errcode='42501';end if;
+ select jsonb_build_object('incidents_total',sum((x->'incidents'->>'total')::bigint),'incidents_open',sum((x->'incidents'->>'open')::bigint),'incidents_closed',sum((x->'incidents'->>'closed')::bigint),'attendance_total',sum((x->'attendance'->>'total')::bigint),'patrols_total',sum((x->'patrols'->>'total')::bigint),'work_open',sum((x->'work'->>'open')::bigint),'devices_total',sum((x->'devices'->>'total')::bigint),'warnings',sum((x->>'warnings')::bigint),'fire_source_events',sum((x->>'fire_source_events')::bigint),
+ 'shifts_total',sum((x->'shifts'->>'total')::bigint),'maintenance_reviewed',sum((x->'maintenance'->>'reviewed')::bigint),'maintenance_cost_fcfa',sum((x->'maintenance'->>'reviewed_cost_fcfa')::bigint),
+ 'safety_total',sum((x->'safety'->>'total')::bigint),'visitor_passes_issued',sum((x->'visitor_passes'->>'issued')::bigint),
+ 'confirmed_payments_count',sum((x->'confirmed_payments'->>'count')::bigint),'confirmed_payments_fcfa',sum((x->'confirmed_payments'->>'amount_fcfa')::bigint),
+ 'active_subscriptions',sum((x->'subscriptions'->>'active_at_end')::bigint),'audit_events_visible',sum((x->>'audit_events')::bigint),
+ 'incidents_critical',sum((x->'incidents'->>'critical')::bigint),
+ 'attendance_reviewed',sum((x->'attendance'->>'reviewed')::bigint),'attendance_rejected',sum((x->'attendance'->>'rejected')::bigint),'attendance_pending',sum((x->'attendance'->>'pending')::bigint),
+ 'patrols_reviewed',sum((x->'patrols'->>'reviewed')::bigint),'patrols_running',sum((x->'patrols'->>'running')::bigint),'patrols_overdue',sum((x->'patrols'->>'overdue')::bigint),'patrol_anomalies',sum((x->'patrols'->>'anomalies')::bigint),
+ 'work_total',sum((x->'work'->>'total')::bigint),'work_completed',sum((x->'work'->>'completed')::bigint),
+ 'passages_entries',sum((x->'passages'->>'entries')::bigint),'passages_exits',sum((x->'passages'->>'exits')::bigint),
+ 'devices_recent_contact',sum((x->'devices'->>'recent_contact')::bigint),'devices_unknown_contact',sum((x->'devices'->>'unknown_contact')::bigint),
+ 'shifts_accepted',sum((x->'shifts'->>'accepted')::bigint),'shifts_completed',sum((x->'shifts'->>'completed')::bigint),'shifts_cancelled',sum((x->'shifts'->>'cancelled')::bigint),
+ 'safety_closed',sum((x->'safety'->>'closed')::bigint),'visitor_passes_used',sum((x->'visitor_passes'->>'used')::bigint),'visitor_passes_revoked',sum((x->'visitor_passes'->>'revoked')::bigint),
+ 'subscriptions_started',sum((x->'subscriptions'->>'started')::bigint),
+ 'register_visitors',sum((x->'register'->>'visitors')::bigint),'register_vehicles',sum((x->'register'->>'vehicles')::bigint),'register_partners',sum((x->'register'->>'partners')::bigint),'register_compatibility',sum((x->'register'->>'compatibility')::bigint),
+ 'visible_support_cases',sum((x->>'visible_support_cases')::bigint),'personal_notifications',sum((x->>'personal_notifications')::bigint)) || jsonb_build_object(
+ 'diagnostics_total',sum((x->'diagnostics'->>'total')::bigint),'diagnostics_completed',sum((x->'diagnostics'->>'completed')::bigint),'diagnostics_expired_or_overdue',sum((x->'diagnostics'->>'expired_or_overdue')::bigint),
+ 'fire_alarm',sum((x->'fire_states'->>'alarm')::bigint),'fire_prealarm',sum((x->'fire_states'->>'prealarm')::bigint),'fire_evacuation',sum((x->'fire_states'->>'evacuation')::bigint),'fire_fault',sum((x->'fire_states'->>'fault')::bigint),'fire_restored',sum((x->'fire_states'->>'restored')::bigint),
+ 'telemetry_total',sum((x->'telemetry'->>'total')::bigint),'telemetry_online',sum((x->'telemetry'->>'online')::bigint),'telemetry_offline',sum((x->'telemetry'->>'offline')::bigint),'telemetry_fault',sum((x->'telemetry'->>'fault')::bigint),
+ 'geofences_created',sum((x->>'geofences_created')::bigint),'personal_evidence',sum((x->>'personal_evidence')::bigint),'personal_media_grants',sum((x->>'personal_media_grants')::bigint)) into totals from jsonb_array_elements(reports) q(x);
+ return jsonb_build_object('organization_id',p_org,'start',p_start,'end',p_end,'generated_at',now(),'authorized_site_count',sites_count,'totals',totals,'sites',reports);
+end $r$;
 COMMIT;
