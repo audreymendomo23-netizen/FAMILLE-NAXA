@@ -190,7 +190,8 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
    for(const x of state.organizationCohortProposals??[]){
     body.append(el('h3','Cohorte '+x.candidate.rootId+' · '+x.status),el('p',x.candidate.assignments.length+' commerciaux · '+x.candidate.nodes.length+' unités · non provisionnée'));
     if(x.status==='pending'&&has('config-approve'))form('Examiner la cohorte — '+x.id,[['decision','Décision','select',[['approve','Approuver'],['reject','Rejeter']]],['reason','Motif']],'organization-cohort-decide',v=>({id:x.id,policyId:x.policyId,version:x.version,expectedRevision:x.revision,...v}));
-    if(x.status==='approved'){const field=el('textarea');field.readOnly=true;field.rows=5;field.value=JSON.stringify(x.candidate,null,2);body.append(field)}
+    if(x.status==='approved'&&!x.exportEligible)body.append(el('p','Approbation historique — cohorte obsolète, préparer une nouvelle proposition.'));
+    if(x.exportEligible===true){const field=el('textarea');field.readOnly=true;field.rows=5;field.value=JSON.stringify(x.candidate,null,2);body.append(field)}
    }
   }
   for(const p of state.policies.filter(x=>x.kind==='formula-studio'))form('Simuler la formule — '+p.id+' v'+p.version,[['values','Valeurs JSON (entiers sous forme de chaînes)']],'formula-simulate',v=>({id:p.id,version:p.version,values:JSON.parse(v.values)}));
