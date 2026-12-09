@@ -10,6 +10,7 @@ on:
       - 'apps/web/naxa-hotel/server/booking-p04-lab.mjs'
       - 'apps/web/campus237/src/bus-parent-tracking.mjs'
       - 'apps/web/campus237/server/pickup-code-p04-lab.mjs'
+      - 'apps/web/campus237/server/connect-p04-lab.mjs'
       - 'apps/web/naxa-hotel/src/event-quote.mjs'
       - 'apps/web/campus237/server/p04-school-lab.mjs'
       - 'apps/web/campus237/src/visit-reschedule.mjs'
