@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import {estimateTieredCommission} from './tiered-commission.mjs';
+const periodStart='2026-11-01T00:00:00.000Z',periodEnd='2026-12-01T00:00:00.000Z',asOf='2026-12-03T00:00:00.000Z',knownAt='2026-12-05T00:00:00.000Z';
+const configuration={tenantId:'A',commercialId:'alice',productId:'P',policyId:'tiered',version:1,status:'published',validFrom:periodStart,validTo:null,currency:'XAF',rounding:'half_up',bands:[{upToMinor:'10000',rateBps:1000},{upToMinor:null,rateBps:2000}],minimumNetCount:'1',bonusMinor:'500',bonusNetCount:'2',capMinor:null};
+const fact={status:'OK',tenantId:'A',commercialId:'alice',productId:'P',currency:'XAF',periodStart,periodEnd,asOf,knownAt,coverageId:'coverage',netMinor:'15000',netCount:'2',eventRefs:[['billing','1','sale.confirmed'],['billing','2','sale.confirmed']]};
+const run=(o={})=>estimateTieredCommission({tenantId:'A',commercialId:'alice',productId:'P',periodStart,periodEnd,asOf,knownAt,configuration,fact,...o});
+let n=0;function check(name,f){f();n++;console.log('PASS',name)}
+check('marginal tiers and conditional bonus',()=>{const r=run();assert.equal(r.variableMinor,'2000');assert.equal(r.bonusMinor,'500');assert.equal(r.estimatedMinor,'2500');assert.equal(r.classification,'ESTIMATED');assert.equal(r.requiresApproval,true)});
+check('cap applies to total',()=>assert.equal(run({configuration:{...configuration,capMinor:'2200'}}).estimatedMinor,'2200'));
+check('net count gate blocks bonus and variable',()=>assert.equal(run({configuration:{...configuration,minimumNetCount:'3'}}).estimatedMinor,'0'));
+check('exact boundary no second tier',()=>assert.equal(run({fact:{...fact,netMinor:'10000'}}).variableMinor,'1000'));
+check('refund net basis reduces estimated bonus',()=>{const r=run({fact:{...fact,netMinor:'5000',netCount:'1',eventRefs:[...fact.eventRefs,['billing','r1','sale.reversed']]}});assert.equal(r.estimatedMinor,'500');assert.equal(r.bonusMinor,'0')});
+check('half-up rounding reuses engine',()=>assert.equal(run({fact:{...fact,netMinor:'5'}}).variableMinor,'1'));
+check('round down configured',()=>assert.equal(run({configuration:{...configuration,rounding:'down'},fact:{...fact,netMinor:'5'}}).variableMinor,'0'));
+check('missing configuration explicit',()=>assert.equal(run({configuration:null}).status,'CONFIGURATION_REQUIRED'));
+check('missing coverage no fabricated zero',()=>assert.equal(run({fact:null}).status,'DATA_UNAVAILABLE'));
+check('unpublished policy refused',()=>assert.throws(()=>run({configuration:{...configuration,status:'draft'}}),/INVALID_COMMISSION_CONFIGURATION/));
+check('midperiod policy change not silently applied',()=>assert.equal(run({configuration:{...configuration,validFrom:'2026-11-15T00:00:00.000Z'}}).status,'CONFIGURATION_REQUIRED'));
+check('foreign tenant rejected',()=>assert.throws(()=>run({fact:{...fact,tenantId:'B'}}),/INVALID_COMMISSION_FACT/));
+check('currency mismatch rejected',()=>assert.throws(()=>run({fact:{...fact,currency:'EUR'}}),/INVALID_COMMISSION_FACT/));
+check('duplicate event denied',()=>assert.throws(()=>run({fact:{...fact,eventRefs:[fact.eventRefs[0],fact.eventRefs[0]]}}),/INVALID_COMMISSION_PROVENANCE/));
+check('missing event provenance denied',()=>assert.throws(()=>run({fact:{...fact,eventRefs:[]}}),/INVALID_COMMISSION_PROVENANCE/));
+check('no silent fallback for incomplete bands',()=>assert.throws(()=>run({configuration:{...configuration,bands:[configuration.bands[0]]}}),/INVALID_COMMISSION_BANDS/));
+check('big integer result remains exact',()=>assert.equal(run({configuration:{...configuration,bands:[{upToMinor:null,rateBps:10000}],bonusMinor:'0'},fact:{...fact,netMinor:'900719925474099300'}}).estimatedMinor,'900719925474099300'));
+console.log('NAXA360_TIERED_COMMISSION_PASS '+n);

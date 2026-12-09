@@ -24,6 +24,7 @@ jobs:
       - run: node apps/naxa360/qualification/release-gate.test.mjs
       - run: node apps/naxa360/collect/collect-transport.test.mjs
       - run: node apps/naxa360/bi/working-pace.test.mjs
+      - run: node apps/naxa360/domain/tiered-commission.test.mjs
   postgres-reference:
     runs-on: ubuntu-latest
     services:
