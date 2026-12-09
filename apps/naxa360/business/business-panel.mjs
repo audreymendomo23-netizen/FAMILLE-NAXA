@@ -130,6 +130,10 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
    form('Regrouper deux fiches',[['sourceId','Fiche doublon','select',opt(activeParties())],['targetId','Fiche principale','select',opt(activeParties())],['reason','Motif']],'party-merge',v=>({id:newId(),...v}));
   form('Rétablir une fiche',[['id','Regroupement','select',(state.partyLinks??[]).filter(x=>x.status==='active').map(x=>[x.id,x.sourceId+' → '+x.targetId])],['reason','Motif']],'party-restore',v=>v);
   if(state.accessMode==='scoped'&&has('portfolio-admin'))for(const [action,label] of [['portfolio-transfer','Transférer un portefeuille'],['portfolio-share','Partager une fiche'],['portfolio-revoke','Révoquer un partage']])form(label,[['partyId','Client','select',opt(activeParties())],['actorId','Commercial','select',state.eligibleOwners],['reason','Motif']],action,v=>({...v,expectedRevision:state.portfolio.find(p=>p.partyId===v.partyId)?.revision??0}));
+  if(state.accessMode==='scoped')for(const p of state.availablePolicies.filter(x=>x.kind==='interaction-catalogue')){
+   form('Enregistrer une interaction — '+p.id,[['partyId','Client','select',opt(activeParties())],['channelId','Canal','select',p.catalogue.channels.map(x=>[x.id,x.label])],['outcomeId','Résultat','select',p.catalogue.outcomes.map(x=>[x.id,x.label])],['direction','Sens','select',[['inbound','Entrant'],['outbound','Sortant']]],['occurredAt','Date UTC','datetime-local'],['evidenceRef','Référence déclarée'],['summary','Résumé']],'interaction-record',v=>({...v,id:newId(),policyId:p.id,version:p.version,occurredAt:at(v.occurredAt)}));
+  }
+  if(state.accessMode==='scoped')form('Historique des interactions',[['partyId','Client','select',opt(activeParties())],['from','Début UTC','datetime-local'],['until','Fin UTC exclue','datetime-local']],'interaction-timeline',v=>({partyId:v.partyId,channelId:null,from:at(v.from),until:at(v.until),afterId:null,limit:50}));
   form('Consulter la fiche 360',[['partyId','Client','select',opt(activeParties())]],'party-timeline',v=>v);
  }else if(active==='kyc'){
   list('Dossiers de conformité',state.kycCases??[],x=>x.partyId+' · '+x.productId+' · '+x.effectiveStatus+(x.verificationClassification==='TRUSTED_SOURCE_ATTESTATION_OBSERVED'?' · Attestation source':x.verificationClassification==='DECLARED_REVIEW_ONLY'?' · Examen déclaratif':''));
@@ -235,6 +239,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
    form('Catalogue de sites et relations',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'relationship-catalogue',version:numeric(v.version),value:JSON.parse(v.configuration)}));
    for(const [kind,label] of [['field-source-report','Rapport Smart Collect'],['score-source-preview','Score de performance source']])form(label,[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind,version:numeric(v.version),value:JSON.parse(v.configuration)}));
    form('Liaison preuve et évaluation',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'staff-evidence-binding',version:numeric(v.version),value:JSON.parse(v.configuration)}));
+   form('Canaux et résultats des interactions',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'interaction-catalogue',version:numeric(v.version),value:JSON.parse(v.configuration)}));
    form('Revenus récurrents — règle source',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'recurring-revenue',version:numeric(v.version),value:JSON.parse(v.configuration)}));
    form('Organisation matricielle',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'organization-matrix',version:numeric(v.version),value:JSON.parse(v.configuration)}));
    if(state.accessMode==='scoped')form('Importer un lot en brouillon',[['bundle','Lot JSON']],'configuration-bundle-import',v=>({bundle:JSON.parse(v.bundle)}));
@@ -263,6 +268,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
   if(has('finance-approve'))for(const x of (state.costDeclarations??[]).filter(x=>x.status==='pending'))form('Examiner les coûts — '+x.id,[['decision','Décision','select',[['approve','Approuver'],['reject','Refuser']]],['reason','Motif']],'cost-decide',v=>({...v,id:x.id,expectedRevision:x.revision}));
   if(has('finance-estimate'))for(const x of (state.costDeclarations??[]).filter(x=>x.status==='approved'))form('Consulter la marge de référence — '+x.id,[['asOf','Date de référence UTC','datetime-local'],['knownAt','Date de connaissance UTC','datetime-local']],'margin-read',v=>({id:x.id,asOf:at(v.asOf),knownAt:at(v.knownAt)}));
   for(const p of state.availablePolicies.filter(x=>x.kind==='recurring-revenue'))form('Consulter MRR / ARR — '+p.id,[['asOf','Date de référence UTC','datetime-local']],'recurring-revenue-read',v=>({policyId:p.id,version:p.version,asOf:at(v.asOf)}));
+  if(state.accessMode==='scoped'&&has('finance-estimate'))for(const x of state.commissions.filter(x=>x.status==='validated'&&!x.pendingAdjustment))form('Rapprocher les paiements — '+x.id,[['asOf','Date UTC','datetime-local'],['knownAt','Date de connaissance UTC','datetime-local']],'commission-reconcile-read',v=>({id:x.id,asOf:at(v.asOf),knownAt:at(v.knownAt)}));
   list('Journal des commissions',state.commissions,x=>x.commercialId+' · '+x.estimate.estimatedMinor+' '+x.estimate.currency+' · '+x.status+(x.pendingAdjustment?' · régularisation '+x.pendingAdjustment.deltaMinor:''));
   if(has('finance-estimate'))form('Estimer les commissions',[['policy','Barème publié','select',policies('commission')],['periodStart','Début UTC','datetime-local'],['periodEnd','Fin UTC','datetime-local'],['asOf','Date de référence UTC','datetime-local'],['knownAt','Date de connaissance UTC','datetime-local']],'commission-estimate',v=>({id:newId(),...selectPolicy(v.policy),periodStart:at(v.periodStart),periodEnd:at(v.periodEnd),asOf:at(v.asOf),knownAt:at(v.knownAt)}));
   if(has('finance-estimate')){
@@ -415,6 +421,13 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
   else if(command.action==='matrix-capacity-simulate'){for(const x of r.units)body.append(el('p',x.unitId+' · '+x.target));body.append(el('p','Total '+r.total+' — simulation, aucun objectif publié.'))}
   else body.append(el('p','ARR : '+r.arrMinor+' '+r.currency),el('p','MRR : '+r.mrrMinorFloor+' + '+r.mrrRemainderTwelfths+'/12 unité mineure'),el('p',r.subscriptionCount+' abonnements · source '+r.observedAt+' · hors facturation et encaissement.'));
   status.textContent='Lecture terminée.';return;
+ }
+ if(command.action==='interaction-timeline'){
+  body.append(el('h3','Interactions déclarées'));for(const x of r.items??[])body.append(el('p',x.occurredAt+' · '+x.channelId+' · '+x.outcomeId+' · '+x.summary));
+  if(r.nextAfterId)form('Page suivante',[],'interaction-timeline',()=>({...command.data,afterId:r.nextAfterId}));status.textContent='Lecture terminée.';return;
+ }
+ if(command.action==='commission-reconcile-read'){
+  body.append(el('h3','Rapprochement de commission'));if(r.status==='OK')body.append(el('p','Validé '+r.validatedMinor+' · payé '+r.paidMinor+' · écart '+r.differenceMinor+' '+r.currency));else body.append(el('p','Source de paiement indisponible ou non autorisée.'));status.textContent='Lecture terminée.';return;
  }
  if(command.action==='capacity-objective-draft'||command.action==='margin-read'){
   body.append(el('h3',command.action==='capacity-objective-draft'?'Plan candidat pour le Studio des objectifs':'Marge de référence'));

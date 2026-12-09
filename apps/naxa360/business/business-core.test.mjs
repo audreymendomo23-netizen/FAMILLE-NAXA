@@ -25,6 +25,14 @@ const input={id:'estimate',policyId:'commission',version:1,periodStart:start,per
 const project=async()=>({status:'OK',tenantId:'A',commercialId:'alice',productId:'P',currency:'XAF',coverageId:'coverage',netMinor:'2000',netCount:'1',eventRefs:[['billing','s2','sale.confirmed']]});
 await check('commission requires canonical port',()=>assert.rejects(()=>run('commission-estimate',input),/DATA_UNAVAILABLE/));
 await check('estimate and dual finance validation',async()=>{const r=await run('commission-estimate',input,ctx,{project});assert.equal(r.estimate.estimatedMinor,'200');await assert.rejects(()=>run('commission-validate',{id:'estimate',reason:'Reviewed'}),/SELF_APPROVAL/);await run('commission-validate',{id:'estimate',reason:'Reviewed'},other);assert.equal(s.commissions[0].status,'validated')});
+await check('commission payment reconciliation requires complete current scoped source',async()=>{
+ const f={...ctx,accessMode:'scoped',capabilities:['finance-estimate']},d={id:'estimate',asOf:now,knownAt:now};
+ const read=async(c,q)=>({status:'OK',tenantId:c.tenantId,workspaceId:c.workspaceId,actorId:c.actorId,...q,complete:true,sourceCoverageId:'payment-coverage',payments:[{referenceId:'pay1',amountMinor:'150',occurredAt:now,verifiedAt:now,status:'CONFIRMED_NET_PAYMENT'}]});
+ const r=await run('commission-reconcile-read',d,f,{commissionPayments:read});assert.equal(r.reconciliation,'UNDERPAID');assert.equal(r.differenceMinor,'50');assert.equal(s.commissions[0].status,'validated');
+ assert.equal((await run('commission-reconcile-read',d,f)).status,'DATA_UNAVAILABLE');
+ assert.equal((await run('commission-reconcile-read',d,f,{commissionPayments:async(c,q)=>({...await read(c,q),complete:false})})).status,'DATA_UNAVAILABLE');
+ assert.equal((await run('commission-reconcile-read',d,f,{commissionPayments:async(c,q)=>({...await read(c,q),tenantId:'B'})})).status,'DATA_UNAVAILABLE');
+});
 await check('duplicate commission period refused and contest logged',async()=>{await assert.rejects(()=>run('commission-estimate',{...input,id:'duplicate'},ctx,{project}),/PERIOD_ALREADY_ESTIMATED/);await run('commission-contest',{id:'estimate',reason:'Recheck'},other);assert.equal(s.commissions[0].history.length,2)});
 const workflow={productId:'P',validFrom:'2026-01-01T00:00:00.000Z',validTo:null,maxSourceAgeDays:1,rules:[{ruleId:'owner',state:'dormant',delayDays:0,channel:'internal',recipient:'owner'},{ruleId:'email',state:'dormant',delayDays:0,channel:'email',recipient:'customer'}]};
 const customerContext=async()=>({customer:{tenantId:'A',customerId:'org',productId:'P',ownerId:'a',supervisorId:null,sourceAsOf:now,relationship:{referenceId:'act',at:'2026-10-01T00:00:00.000Z'},billing:null,consent:{email:false},paused:false,closed:false},policies:[{tenantId:'A',policyId:'life',version:1,type:'lifecycle',scope:{productId:'P'},priority:0,validFrom:'2026-01-01T00:00:00.000Z',validTo:null,status:'published',payload:{dormantAfter:30,inactiveAfter:90,unit:'elapsed_days',reference:'last_significant_activity'}}],existing:[]});
@@ -33,6 +41,14 @@ for(const profile of ['commercial','supervisor','manager','director']){
  await check('KPI catalog and cockpit '+profile,async()=>{const catalog=[{id:'sales',label:'Sales',type:'target',subjectId:'alice',scope:{productId:'P'}}];await publish('kpi-'+profile,'kpi',{profile,catalog});const d={policyId:'kpi-'+profile,version:1,profile,asOf:cut};const r=await run('cockpit-read',d,ctx,{preview:async()=>({code:200,body:{status:'PREVIEW',policyId:'target',policyVersion:1,calculation:{status:'OK',achievementBps:'5000',met:false,remaining:5}}})});assert.equal(r.rows[0].value.achievementBps,'5000');await assert.rejects(()=>run('cockpit-read',d,{...ctx,capabilities:[]}),/FORBIDDEN/)});
 }
 
+await check('declared omnichannel history is configured, scoped, filtered and paginated',async()=>{
+ await publish('interaction-cat','interaction-catalogue',{channels:[{id:'phone',label:'Phone'},{id:'email',label:'Email'}],outcomes:[{id:'contacted',label:'Contacted'}]});
+ const crm={...ctx,accessMode:'scoped',objectGrants:[{partyId:'org',capability:'crm'}]},d={id:'interaction-one',partyId:'org',policyId:'interaction-cat',version:1,channelId:'phone',outcomeId:'contacted',direction:'outbound',occurredAt:start,evidenceRef:'call-1',summary:'Declared call'};
+ await run('interaction-record',d,crm);await run('interaction-record',{...d,id:'interaction-two',channelId:'email',evidenceRef:'email-1'},crm);
+ const q={partyId:'org',channelId:'phone',from:start,until:now,afterId:null,limit:1},r=await run('interaction-timeline',q,crm);assert.equal(r.items.length,1);assert.equal(r.items[0].channelId,'phone');assert.equal(r.items[0].classification,'DECLARED_INTERACTION_NOT_PROVIDER_DELIVERY');
+ await assert.rejects(()=>run('interaction-record',{...d,id:'interaction-duplicate'},crm),/ALREADY_EXISTS/);
+ await assert.rejects(()=>run('interaction-timeline',q,{...crm,objectGrants:[]}),/FORBIDDEN/);
+});
 const catalogue={segments:[{id:'s1',label:'Segment 1'}],taskKinds:[{id:'visit',label:'Visite'}],priorities:[{id:'normal',label:'Normale'}]};
 await check('CRM catalogue requires independent publication and unique options',async()=>{
  await assert.rejects(()=>run('policy-save',{id:'invalid-catalogue',kind:'crm-catalogue',version:1,value:{...catalogue,segments:[...catalogue.segments,...catalogue.segments]}}),/INVALID_INPUT/);
@@ -598,6 +614,8 @@ await check('local privacy copy is produced, reviewed, digest-bound and fails cl
  assert.ok(!Object.hasOwn(r.data,'notes'));assert.ok(!Object.hasOwn(r.data,'kycCases'));assert.ok(!Object.hasOwn(r.data,'contacts'));
  assert.throws(()=>applyPortalCommand(s,{...portal,partyId:'missing'},read),/FORBIDDEN/);
  const altered=structuredClone(s);altered.parties.find(x=>x.id==='org').name='Changed after approval';assert.throws(()=>applyPortalCommand(altered,portal,read),/STALE_REVISION/);
+ assert.equal(applyPortalCommand(altered,portal,null).result.requests.find(x=>x.id==='local-export').localExportAvailable,false);
+ assert.equal(applyPortalCommand(s,portal,null).result.requests.find(x=>x.id==='local-export').localExportAvailable,true);
 });
 
 await check('KYC source-required fails closed and bounds validity by trusted evidence',async()=>{

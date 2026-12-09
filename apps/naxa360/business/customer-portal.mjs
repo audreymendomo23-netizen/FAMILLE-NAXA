@@ -7,10 +7,14 @@ const exact=(v,k)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).len
 const text=(v,max)=>typeof v==='string'&&v.trim()&&v.length<=max;
 const need=(v,e='FORBIDDEN')=>{if(!v)throw Error(e)};
 export const visibleDoc=(s,p,d)=>d.partyId===p&&['issued','accepted','declined'].includes(d.status)&&d.issuedDigest&&(s.portalShares??[]).some(x=>x.id===d.id&&x.version===d.version&&x.digest===d.issuedDigest&&x.active);
+function currentLocalExport(s,partyId,r){
+ if(r.status!=='closed'||r.privacyProposal?.status!=='accepted'||r.privacyProposal?.classification!=='LOCAL_PORTAL_EXPORT_PREPARED')return false;
+ try{return localPortalCopy(s,partyId).digest===r.privacyProposal.exportDigest}catch{return false}
+}
 export function portalView(s,partyId){
  const p=s.parties.find(x=>x.id===partyId);need(p);
  need(!(s.partyLinks??[]).some(x=>x.sourceId===partyId&&x.status==='active'));
- return {status:'OK',customer:{id:p.id,name:p.name},marketingPreferences:(s.marketingConsents??[]).filter(x=>x.partyId===partyId).map(({productId,granted,revision})=>({productId,granted,revision})),documents:s.documents.filter(d=>visibleDoc(s,partyId,d)).map(d=>({id:d.id,version:d.version,kind:d.kind,title:d.title,currency:d.currency,lines:d.lines,totalMinor:d.totalMinor,status:d.status,issuedAt:d.issuedAt,issuedDigest:d.issuedDigest,attachments:d.digestVersion===2?(d.attachmentManifest??[]):[]})),requests:(s.portalRequests??[]).filter(r=>r.partyId===partyId).map(r=>({id:r.id,subject:r.subject,body:r.body,createdAt:r.createdAt,status:r.status,...(r.kind==='renewal'?{kind:r.kind,productId:r.productId,expectedValidUntil:r.expectedValidUntil,classification:'REQUEST_ONLY'}:r.kind==='privacy'?{kind:r.kind,category:r.category,classification:'REQUEST_ONLY',localExportAvailable:r.status==='closed'&&r.privacyProposal?.status==='accepted'&&r.privacyProposal?.classification==='LOCAL_PORTAL_EXPORT_PREPARED'}:{}),replies:r.replies.map(({body,at})=>({body,at}))}))};
+ return {status:'OK',customer:{id:p.id,name:p.name},marketingPreferences:(s.marketingConsents??[]).filter(x=>x.partyId===partyId).map(({productId,granted,revision})=>({productId,granted,revision})),documents:s.documents.filter(d=>visibleDoc(s,partyId,d)).map(d=>({id:d.id,version:d.version,kind:d.kind,title:d.title,currency:d.currency,lines:d.lines,totalMinor:d.totalMinor,status:d.status,issuedAt:d.issuedAt,issuedDigest:d.issuedDigest,attachments:d.digestVersion===2?(d.attachmentManifest??[]):[]})),requests:(s.portalRequests??[]).filter(r=>r.partyId===partyId).map(r=>({id:r.id,subject:r.subject,body:r.body,createdAt:r.createdAt,status:r.status,...(r.kind==='renewal'?{kind:r.kind,productId:r.productId,expectedValidUntil:r.expectedValidUntil,classification:'REQUEST_ONLY'}:r.kind==='privacy'?{kind:r.kind,category:r.category,classification:'REQUEST_ONLY',localExportAvailable:currentLocalExport(s,partyId,r)}:{}),replies:r.replies.map(({body,at})=>({body,at}))}))};
 }
 export function applyPortalCommand(s,ctx,command,billing=null){
  const view=portalView(s,ctx.partyId);
