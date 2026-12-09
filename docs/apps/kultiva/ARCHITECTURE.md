@@ -8,3 +8,6 @@ Android : mêmes transitions locales dans Agriculture/Commerce, mêmes unités e
 
 ## Extension opérationnelle locale
 Stocks intrants et plans intégrés par commandes à la même transaction IndexedDB que les autres événements. Consommation stock distincte des observations libres historiques : pas de valorisation ou de double écriture financière automatique. Économie par cycle à partir de faits déclarés, bénéfice vérifié indisponible. Simulations pures, NDVI numérique non diagnostique, admission source/fraîcheur/qualité, aucune ingestion réelle. Room candidate snapshot scope/révision, migration legacy à la première lecture uniquement, pas d'effacement destructif; UI encore sur SharedPreferences jusqu'à qualification. Contrat inter-clients à compléter; pas de sync réelle.
+
+## Diversification locale
+sectors.mjs complète le journal par herds/animalEvents, ponds/fishCycles/fishEvents, groups/members/pledges, jobs/applications/learning. Même transaction IndexedDB, validation d'identité logique exploitation, version optimiste et outbox local_only; aucun privilège serveur implicite. Les nombres d'animaux ne sont pas des masses vendables; les cotisations ne sont pas de l'argent reçu, les candidatures ne sont pas transmises. Extension additive des états Web, parité native et contrat canonique à compléter.

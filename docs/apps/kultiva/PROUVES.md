@@ -41,3 +41,11 @@ Les cas de marché prouvent règles locales d'allocation, réservation, annulati
 | f7f0f692 et e11ac172 | mêmes runs : Web navigateur | FAIL, état delivered absent après reload (job 148117722204) |
 | 7b5681d0 | attente état committed avant reload puis assertion maintenue, E2E stock et simulation | à qualifier; run(s) [{"id":48250528821,"status":"pending","conclusion":null}] |
 | 7b5681d0 | Room candidate import / isolation / CAS / restauration | test instrumenté écrit, non exécuté |
+
+## Diversification
+| SHA | Preuve | Résultat |
+|---|---|---|
+| 7b5681d0 | https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48250528821 | Web et Android SUCCESS; test APK instrumenté assemblé uniquement |
+| 593405b0 | 13 tests secteurs et 3 parsings V8 | 16/16 PASS |
+| 4989c72c | E2E secteurs offline et reload | écrit, non attesté au checkpoint |
+| nouveaux SHA | [{"sha":"593405b0e39475c7ff543c42183eb0d6a7deb2ec","runs":[{"id":48251328871,"status":"in_progress","conclusion":null}]},{"sha":"4989c72cce8015f34ec2bb14f145a5359643f2bf","runs":[{"id":48251445234,"status":"pending","conclusion":null}]}] | état observé, pas de vert anticipé |

@@ -31,3 +31,8 @@ Le périmètre intégral de récupération B01 reste à inventorier module par m
 - packages/core-web/src/inventory/duo-stock-movement.mjs (7704cc82) : garde version, quantité entière, référence, absence de stock négatif adaptée dans operations.mjs.
 - packages/core-web/src/operations/duo-maintenance.mjs (ec7fa2e0) : transitions et preuve/motif adaptés à la planification, sans réutiliser les rôles hôtel/campus.
 - apps/android/campus237/build.gradle.kts (db3f0380), apps/android/naxa-hotel/build.gradle.kts (06692b8e) : Room + kapt ; adaptation versions isolées de KULTIVA. DUO ScopedOutboxDb (4863bde4) : DAO scope et CAS adaptés au snapshot du carnet local, aucun reçu réseau. Room candidat non connecté à l'UI.
+
+## Diversification
+- COTIZ apps/android/cotiz/src/main/java/cm/naxa/cotiz/Finance.kt (bdc1ed3e) et docs/cotiz/b1/candidat-2026-11-29/docs/cotiz/b1/capacity-and-suspended-history.sql (4d8d0fc2): garde capacité et séparation des engagements/paiements; adaptation locale, pas de SQL déployé.
+- CAMPUS237 apps/web/campus237/src/enrolment-transition.mjs (85f827c9): transitions bornées, référence de preuve; adaptation à formation déclarative sans diplôme ni validation officielle.
+- JOBLY lib/applicationEngine.ts (94a107eb) et lib/careerJourney.ts (be6a4513): distinction canal externe vérifié/indisponible et décision humaine. Candidature KULTIVA brouillon seulement; aucun adaptateur JOBLY raccordé.
