@@ -37,6 +37,7 @@ jobs:
           python3 test/launch_e2e.py
           python3 test/deep_e2e.py
           python3 test/field_e2e.py
+          python3 test/pass3_e2e.py
   android:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -69,3 +70,25 @@ jobs:
           echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$sdk" >> "$GITHUB_ENV"
       - run: gradle --no-daemon -p apps/android/kultiva testDebugUnitTest assembleDebug assembleDebugAndroidTest
+
+  expert-rls-candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: local-fixture-only
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Disposable PostgreSQL authorization tests (mock auth.uid)
+        run: |
+          set -euo pipefail
+          cat apps/kultiva/backend-candidate/fixture-auth.sql apps/kultiva/backend-candidate/expert-read.sql apps/kultiva/backend-candidate/fixture-tests.sql | docker exec -i ${{ job.services.postgres.id }} psql -U postgres -d postgres -v ON_ERROR_STOP=1

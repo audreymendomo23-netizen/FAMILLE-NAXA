@@ -1,0 +1,46 @@
+\set ON_ERROR_STOP on
+-- UUID constants are synthetic test data.
+insert into agricolte_candidate.memberships values
+('10000000-0000-4000-8000-000000000001','20000000-0000-4000-8000-000000000001',true),
+('10000000-0000-4000-8000-000000000002','20000000-0000-4000-8000-000000000002',true),
+('10000000-0000-4000-8000-000000000003','20000000-0000-4000-8000-000000000003',false);
+insert into agricolte_candidate.experts values
+('30000000-0000-4000-8000-000000000001',true),
+('30000000-0000-4000-8000-000000000002',false),
+('30000000-0000-4000-8000-000000000003',true);
+insert into agricolte_candidate.cases values
+('40000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','20000000-0000-4000-8000-000000000001',true),
+('40000000-0000-4000-8000-000000000002','10000000-0000-4000-8000-000000000002','20000000-0000-4000-8000-000000000002',true),
+('40000000-0000-4000-8000-000000000003','10000000-0000-4000-8000-000000000003','20000000-0000-4000-8000-000000000003',true),
+('40000000-0000-4000-8000-000000000004','10000000-0000-4000-8000-000000000001','20000000-0000-4000-8000-000000000001',false);
+insert into agricolte_candidate.subjects select id,organization_id,'Fixture' from agricolte_candidate.cases;
+insert into agricolte_candidate.observations select id,id,organization_id,now(),'Fixture observation',3 from agricolte_candidate.cases;
+insert into agricolte_candidate.grants values
+('50000000-0000-4000-8000-000000000001','40000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000001',now()+interval '1 day',null,true,false),
+('50000000-0000-4000-8000-000000000002','40000000-0000-4000-8000-000000000002','10000000-0000-4000-8000-000000000002','30000000-0000-4000-8000-000000000001',now()-interval '1 day',null,true,true),
+('50000000-0000-4000-8000-000000000003','40000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000002',now()+interval '1 day',null,true,true),
+('50000000-0000-4000-8000-000000000004','40000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000003',now()+interval '1 day',null,false,true),
+('50000000-0000-4000-8000-000000000005','40000000-0000-4000-8000-000000000004','10000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000001',now()+interval '1 day',null,true,true);
+set role authenticated;
+select set_config('request.jwt.claim.sub','30000000-0000-4000-8000-000000000001',false);
+do $$ begin
+ if (select count(*) from agricolte_candidate.subjects)<>1 or (select count(*) from agricolte_candidate.observations)<>0 then raise exception 'subject-only, expired or closed leakage';end if;
+ if exists(select 1 from agricolte_candidate.subjects where case_id<>'40000000-0000-4000-8000-000000000001') then raise exception 'cross-org leakage';end if;
+ if has_table_privilege(current_user,'agricolte_candidate.grants','INSERT,UPDATE,DELETE') then raise exception 'client write privilege';end if;
+end $$;
+select set_config('request.jwt.claim.sub','30000000-0000-4000-8000-000000000002',false);
+do $$ begin if exists(select 1 from agricolte_candidate.subjects) or exists(select 1 from agricolte_candidate.observations) then raise exception 'unverified expert leakage';end if;end $$;
+select set_config('request.jwt.claim.sub','30000000-0000-4000-8000-000000000003',false);
+do $$ begin if (select count(*) from agricolte_candidate.observations)<>1 or exists(select 1 from agricolte_candidate.subjects) then raise exception 'observation-only leakage';end if;end $$;
+select set_config('request.jwt.claim.sub','20000000-0000-4000-8000-000000000001',false);
+do $$ begin if (select count(*) from agricolte_candidate.subjects)<>2 or (select count(*) from agricolte_candidate.observations)<>2 then raise exception 'owner scope';end if;end $$;
+select set_config('request.jwt.claim.sub','20000000-0000-4000-8000-000000000003',false);
+do $$ begin if exists(select 1 from agricolte_candidate.subjects) then raise exception 'inactive membership';end if;end $$;
+reset role;
+update agricolte_candidate.grants set revoked_at=now() where id='50000000-0000-4000-8000-000000000001';
+set role authenticated;
+select set_config('request.jwt.claim.sub','30000000-0000-4000-8000-000000000001',false);
+do $$ begin if exists(select 1 from agricolte_candidate.subjects) or exists(select 1 from agricolte_candidate.observations) then raise exception 'revocation leakage';end if;end $$;
+reset role;
+do $$ begin if has_schema_privilege('anon','agricolte_candidate','USAGE') then raise exception 'anonymous access';end if;end $$;
+select 'AGRICOLTE isolated expert RLS PASS' as result;
