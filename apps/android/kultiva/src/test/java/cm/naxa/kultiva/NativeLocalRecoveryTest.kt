@@ -17,5 +17,18 @@ class NativeLocalRecoveryTest{
   assertFalse(NativeLocalRecovery.verify(s.copy(plots=s.plots.map{it.copy(areaM2=999)})))
   assertFalse(NativeLocalRecovery.verify(s.copy(outbox=s.outbox+s.outbox.first())))
   assertFalse(NativeLocalRecovery.backup(s)!!.remoteConfirmed)
+  val bytes=checkNotNull(NativeLocalRecovery.encode(s))
+  assertEquals(s,NativeLocalRecovery.decode(bytes)?.agriculture)
+  assertNull(NativeLocalRecovery.decode(String(bytes,Charsets.UTF_8).replace("\"remoteConfirmed\":false","\"remoteConfirmed\":true").toByteArray()))
+  assertNull(NativeLocalRecovery.decode(String(bytes,Charsets.UTF_8).replace("\"name\":\"Ferme\"","\"name\":\"Changed\"").toByteArray()))
+  assertNull(NativeLocalRecovery.decode("{\"agriculture\":{}}".toByteArray()))
+  assertNull(NativeLocalRecovery.decode(byteArrayOf(0xC3.toByte(),0x28)))
+  assertNull(NativeLocalRecovery.decode(ByteArray(NativeLocalRecovery.MAX_BYTES+1)))
+ }
+ @Test fun boundedProviderRead(){
+  val limit=NativeLocalRecovery.MAX_BYTES
+  assertEquals(limit,NativeLocalRecovery.readBounded(ByteArray(limit).inputStream())?.size)
+  assertNull(NativeLocalRecovery.readBounded(ByteArray(limit+1).inputStream()))
+
  }
 }

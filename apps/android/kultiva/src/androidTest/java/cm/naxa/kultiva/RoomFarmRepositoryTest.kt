@@ -9,6 +9,26 @@ import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class RoomFarmRepositoryTest {
+ @Test fun restoreRefusesOverwriteAndPersistsAcrossReopen()=runBlocking {
+    val ctx=InstrumentationRegistry.getInstrumentation().targetContext
+    val name="agricolte-restore-"+java.util.UUID.randomUUID()
+    var db=androidx.room.Room.databaseBuilder(ctx,KultivaRoom::class.java,name).build()
+    try {
+      val state=Agriculture.apply(FarmState(),FarmCommand("e","farm.create","f","f",name="Ferme",structure="individual")).state!!
+      val backup=NativeLocalRecovery.backup(state)!!
+      val one=RoomFarmRepository(db,"one"); val two=RoomFarmRepository(db,"two")
+      one.loadOrImport{FarmState()}
+      assertFalse(one.restoreEmpty(backup.copy(remoteConfirmed=true)))
+      assertTrue(one.restoreEmpty(backup))
+      assertFalse(one.restoreEmpty(backup))
+      assertEquals(state,one.loadOrImport{error("unexpected import")}.state)
+      assertEquals(FarmState(),two.loadOrImport{FarmState()}.state)
+      db.close();db=androidx.room.Room.databaseBuilder(ctx,KultivaRoom::class.java,name).build()
+      assertEquals(state,RoomFarmRepository(db,"one").loadOrImport{error("unexpected import")}.state)
+      assertFalse(RoomFarmRepository(db,"one").restoreEmpty(backup))
+    }finally{db.close();ctx.deleteDatabase(name)}
+ }
+
  @Test fun migrationPersistenceScopeAndStaleWrite()=runBlocking {
     val ctx=InstrumentationRegistry.getInstrumentation().targetContext
     val name="kultiva-room-test-"+java.util.UUID.randomUUID()

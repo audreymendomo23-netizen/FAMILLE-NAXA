@@ -36,6 +36,7 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -103,6 +104,24 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+    // Reuse the same mutex as all farm writes. Never restore over an existing Room snapshot.
+    val exportNotebook: suspend () -> ByteArray? = {
+        lock.withLock {
+            if (snapshot == null) null else withContext(Dispatchers.IO) {
+                val latest = repository.loadOrImport { error("Snapshot lost") }
+                NativeLocalRecovery.encode(latest.state)
+            }
+        }
+    }
+    val restoreNotebook: suspend (NativeLocalBackup) -> Boolean = { backup ->
+        lock.withLock {
+            if (snapshot == null) false else withContext(NonCancellable) {
+                val restored = withContext(Dispatchers.IO) { repository.restoreEmpty(backup) }
+                snapshot = withContext(Dispatchers.IO) { repository.loadOrImport { error("Snapshot lost") } }
+                restored
+            }
+        }
+    }
     var selected by rememberSaveable { mutableIntStateOf(0) }
     val today = rememberNavBackStack(Today)
     val farm = rememberNavBackStack(Farm)
@@ -138,12 +157,14 @@ class MainActivity : ComponentActivity() {
                         NavDisplay(backStack = stack, onBack = { if (stack.size > 1) stack.removeAt(stack.lastIndex) },
                             entryDecorators = listOf(rememberSaveableStateHolderNavEntryDecorator()),
                             entryProvider = entryProvider {
-                                entry<Today> { Dashboard(tasks, { showTask = true }, { target -> when(target) { "Observer" -> selected=1; "Vendre" -> selected=2; else -> open(target) } }, { id -> tasks = tasks.map { if (it.id == id) it.copy(completed = !it.completed) else it }; store.save(tasks) }) }
+                                entry<Today> { Dashboard(tasks, shellEnglish, { showTask = true }, { target -> when(target) { "Observer" -> selected=1; "Vendre" -> selected=2; else -> open(target) } }, { id -> tasks = tasks.map { if (it.id == id) it.copy(completed = !it.completed) else it }; store.save(tasks) }) }
                                 entry<Farm> { FarmScreen(farmState, farmEnabled, applyFarm) }
                                 entry<Market> { MarketScreen(farmState, farmEnabled, applyFarm) }
-                                entry<Assistant> { NativeStudioScreen(farmState, farmEnabled, applyFarm) { open("Farm Twin") } }
+                                entry<Assistant> { NativeStudioScreen(farmState, farmEnabled, applyFarm, { open("Local backup") }) { open("Farm Twin") } }
                                 entry<Detail> { key ->
-                                    if (key.section == "Farm Twin") { FarmTwinScreen(farmState) } else if (key.section == "Profil") {
+                                    if (key.section == "Local backup") {
+                                        NativeBackupScreen(shellEnglish, farmEnabled, exportNotebook, restoreNotebook) { if (stack.size > 1) stack.removeAt(stack.lastIndex) }
+                                    } else if (key.section == "Farm Twin") { FarmTwinScreen(farmState) } else if (key.section == "Profil") {
                                         Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                                             Text("Profil", style = MaterialTheme.typography.headlineMedium)
                                             Text("Espace de démonstration — aucun compte connecté.")
@@ -151,7 +172,8 @@ class MainActivity : ComponentActivity() {
                                                 Text("English navigation / Navigation anglaise", Modifier.weight(1f))
                                                 Switch(checked = shellEnglish, onCheckedChange = { shellEnglish=it;context.getSharedPreferences("agricolte-ui",0).edit().putBoolean("shellEnglish",it).apply() })
                                             }
-                                            Text(if(shellEnglish) "Business screens remain in French." else "Les écrans métier restent en français.")
+                                            Text(if(shellEnglish) "Business screens remain partly in French." else "Les écrans métier restent partiellement en français.")
+                                            OutlinedButton(onClick = { open("Local backup") }) { Text(if(shellEnglish) "Local backup" else "Sauvegarde locale") }
                                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                                 Text("Couleurs du téléphone", Modifier.weight(1f))
                                                 Switch(checked = dynamic, onCheckedChange = setDynamic, enabled = android.os.Build.VERSION.SDK_INT >= 31)
@@ -172,32 +194,32 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
-@Composable private fun Dashboard(tasks: List<DemoTask>, add: () -> Unit, open: (String) -> Unit, toggle: (String) -> Unit) {
+@Composable private fun Dashboard(tasks: List<DemoTask>, english: Boolean, add: () -> Unit, open: (String) -> Unit, toggle: (String) -> Unit) {
     var reveal by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { delay(40); reveal = true }
     LazyColumn(state = rememberLazyListState(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        item { Text("Bonjour, cultivateur", style = MaterialTheme.typography.headlineMedium); Text("Votre journée, en un regard") }
+        item { Text(if(english) "Hello, grower" else "Bonjour, cultivateur", style = MaterialTheme.typography.headlineMedium); Text(if(english) "Your day at a glance" else "Votre journée, en un regard") }
         item {
             AnimatedVisibility(reveal, enter = fadeIn() + slideInVertically(animationSpec = spring()) { it / 4 }) {
                 Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary), shape = RoundedCornerShape(28.dp)) {
                     Column(Modifier.fillMaxWidth().padding(24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text("MON EXPLOITATION", color = MaterialTheme.colorScheme.onPrimary)
-                        Text("Préparer la prochaine action", color = MaterialTheme.colorScheme.onPrimary, style = MaterialTheme.typography.headlineSmall)
-                        Text("Données fictives • aucune mesure en direct", color = MaterialTheme.colorScheme.onPrimary)
+                        Text(if(english) "MY FARM" else "MON EXPLOITATION", color = MaterialTheme.colorScheme.onPrimary)
+                        Text(if(english) "Prepare the next action" else "Préparer la prochaine action", color = MaterialTheme.colorScheme.onPrimary, style = MaterialTheme.typography.headlineSmall)
+                        Text(if(english) "Demo data • no live measurements" else "Données fictives • aucune mesure en direct", color = MaterialTheme.colorScheme.onPrimary)
                     }
                 }
             }
         }
         item { Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            OutlinedButton(onClick = { open("Observer") }, modifier = Modifier.weight(1f)) { Text("Observer") }
-            OutlinedButton(onClick = add, modifier = Modifier.weight(1f)) { Text("Tâche") }
-            OutlinedButton(onClick = { open("Vendre") }, modifier = Modifier.weight(1f)) { Text("Vendre") }
+            OutlinedButton(onClick = { open("Observer") }, modifier = Modifier.weight(1f)) { Text(if(english) "Observe" else "Observer") }
+            OutlinedButton(onClick = add, modifier = Modifier.weight(1f)) { Text(if(english) "Task" else "Tâche") }
+            OutlinedButton(onClick = { open("Vendre") }, modifier = Modifier.weight(1f)) { Text(if(english) "Sell" else "Vendre") }
         } }
         item { Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Card(Modifier.weight(1f)) { Column(Modifier.padding(16.dp)) { Text("Tâches à faire"); Text(tasks.count { !it.completed }.toString(), style = MaterialTheme.typography.headlineMedium) } }
-            Card(Modifier.weight(1f)) { Column(Modifier.padding(16.dp)) { Text("Récolte"); Text("—", style = MaterialTheme.typography.headlineMedium) } }
+            Card(Modifier.weight(1f)) { Column(Modifier.padding(16.dp)) { Text(if(english) "Pending tasks" else "Tâches à faire"); Text(tasks.count { !it.completed }.toString(), style = MaterialTheme.typography.headlineMedium) } }
+            Card(Modifier.weight(1f)) { Column(Modifier.padding(16.dp)) { Text(if(english) "Harvest" else "Récolte"); Text("—", style = MaterialTheme.typography.headlineMedium) } }
         } }
-        item { Text("Mon journal local", style = MaterialTheme.typography.titleLarge); if (tasks.isEmpty()) Text("Aucune tâche enregistrée.") }
+        item { Text(if(english) "My local journal" else "Mon journal local", style = MaterialTheme.typography.titleLarge); if (tasks.isEmpty()) Text(if(english) "No tasks recorded." else "Aucune tâche enregistrée.") }
         items(tasks, key = { it.id }) { task -> Row { Checkbox(task.completed, { toggle(task.id) }); Text(task.title, Modifier.padding(top = 12.dp)) } }
     }
 }
