@@ -1,5 +1,5 @@
 import {parentAccess} from './parent-access.mjs';
-// No child coordinates. The trusted host resolves the trip, boarding and vehicle telemetry.
+// No child coordinates. The trusted host resolves the trip, latest committed scan (boarding), and vehicle telemetry. Never accept a stale boarding snapshot from the client.
 export function busParentTracking({context,child,trip,assignment,boarding,telemetry,policy,now}={}){
  const deny=reason=>({status:'unavailable',reason}),id=x=>typeof x==='string'&&x.trim()===x&&x.length>0;
  if(!Number.isSafeInteger(now)||now<0||!parentAccess(context,'bus',child,now)||!trip||!id(trip.id)||!id(trip.vehicleId)||trip.schoolId!==child.schoolId||trip.status!=='active'||!assignment||assignment.active!==true||assignment.tripId!==trip.id||assignment.schoolId!==child.schoolId||assignment.studentId!==child.id||!boarding||boarding.status!=='committed'||boarding.direction!=='board'||boarding.tripId!==trip.id||boarding.schoolId!==child.schoolId||boarding.studentId!==child.id||!Number.isSafeInteger(boarding.occurredAt)||boarding.occurredAt>now||!policy||policy.schoolId!==child.schoolId||policy.approved!==true||!Number.isSafeInteger(policy.freshnessMs)||policy.freshnessMs<1)return deny('TRACKING_SCOPE');

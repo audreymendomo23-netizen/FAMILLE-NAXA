@@ -2,7 +2,7 @@ import {DatabaseSync} from 'node:sqlite';
 import {createHash} from 'node:crypto';
 import {localBookingDecision} from '../src/booking-policy.mjs';
 import {quoteStay} from '../src/stay-pricing.mjs';
-const id=x=>typeof x==='string'&&/^[0-9a-f-]{36}$/.test(x);
+const id=x=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(x);
 const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const denied=reason=>({status:'rejected',reason});
 // Synthetic isolated lab only. The actor, room and rates must be resolved server-side.
