@@ -37,3 +37,12 @@ end $q$;
 rollback;
 SQL
 echo "PASS isolated PostgreSQL logical restore: row fingerprints, RLS, policies, routines and negative access; synthetic data only"
+if dbexec psql -U postgres -d "$restore" -X -v ON_ERROR_STOP=1 < docs/naxa-security/release-preflight/wave4-upgrade-candidate.sql > "$tmp/reject.log" 2>&1; then echo "unexpected baseline acceptance"; exit 1; fi
+grep -q "SECURITY upgrade baseline mismatch" "$tmp/reject.log"
+fingerprint "$restore" > "$tmp/rejected.txt"
+cmp "$tmp/source.txt" "$tmp/rejected.txt"
+dbexec psql -U postgres -d "$restore" -X -v ON_ERROR_STOP=1 < docs/naxa-security/release-preflight/wave4-baseline-fixture.sql
+dbexec psql -U postgres -d "$restore" -X -v ON_ERROR_STOP=1 < docs/naxa-security/release-preflight/wave4-upgrade-candidate.sql
+fingerprint "$restore" > "$tmp/upgraded.txt"
+cmp "$tmp/source.txt" "$tmp/upgraded.txt"
+echo "PASS guarded wave4 upgrade: historical function bodies, atomic mismatch refusal and data/RLS/routine parity"
