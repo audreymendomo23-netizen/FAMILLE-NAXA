@@ -80,3 +80,6 @@ Preuve 48250937206 / 148120869330 SUCCESS pour 0001–0003 : trésorerie, concur
 
 ## 09/12/2026 — Passe B15–B16
 Contrat natif TreasuryContract et test JVM (acteur, scope, réseau, état déclaratif exact) ; Web treasury-outbox : IndexedDB dédiée et AES-GCM 256 avec clé non exportable injectée, AAD scope+event, file non écrasante, replay par version, lease injectée, conservation si échec, suppression après reçu strict. Trois tests Node WebCrypto/magasin mémoire et un scénario JVM ajoutés. Pas de gateway réel, pas de clé persistante ni lease réellement émise ; IndexedDB navigateur et Room chiffré non qualifiés, UI non raccordée. Workflow B01 étendu ; registre portage actualisé. Aucun SMS, déploiement ni migration. CI nouvelle non attestée. Baseline 14bba8b10ecef80712e5ba79e9235a49900d980a.
+
+### Contre-audit B16 et état campagnes
+Minimisation explicite : seule la commande RPC canonique est chiffrée, tout champ étranger est exclu ; quatrième test WebCrypto ajouté. Campagne 48251656630 SQL en file au contrôle ; 48251828308 Web en cours ; 48251828229 matrice en file. Ces identifiants concernent les commits précédents ; nouvelle campagne déclenchée par cette correction. Aucune validation de persistance réelle, gateway, production ou SMS. Matrice REPRISE_HORS_SMS actualisée.

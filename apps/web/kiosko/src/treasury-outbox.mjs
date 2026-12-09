@@ -9,7 +9,7 @@ const aad=(key,id)=>enc.encode('KIOSKO:treasury:v1:'+key+':'+id);
 function validKey(k){if(k?.type!=='secret'||k.extractable!==false||k.algorithm?.name!=='AES-GCM'||k.algorithm.length!==256||!k.usages.includes('encrypt')||!k.usages.includes('decrypt'))throw Error('INVALID_LOCAL_KEY')}
 export async function sealDraft(scope,command,key,cryptoApi=globalThis.crypto){
  validKey(key);const sk=scopeKey(scope),p=treasuryCommand(scope,command),id=p.p_event,iv=cryptoApi.getRandomValues(new Uint8Array(12));
- const cipher=await cryptoApi.subtle.encrypt({name:'AES-GCM',iv,additionalData:aad(sk,id)},key,enc.encode(JSON.stringify(command)));
+ const cipher=await cryptoApi.subtle.encrypt({name:'AES-GCM',iv,additionalData:aad(sk,id)},key,enc.encode(JSON.stringify({eventId:p.p_event,kind:p.p_kind,network:p.p_network,amount:p.p_amount,version:p.p_version})));
  return {key:sk+':'+id,scopeKey:sk,eventId:id,iv,cipher,createdAt:Date.now()};
 }
 export async function openDraft(scope,row,key,cryptoApi=globalThis.crypto){
