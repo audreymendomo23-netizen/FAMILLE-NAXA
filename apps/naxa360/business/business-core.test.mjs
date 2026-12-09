@@ -302,4 +302,34 @@ await check('document retention hold and independent release preserve immutable 
  await run('document-disposition',{...u,expectedRevision:2,decision:'review'},{...ctx,now:'2026-12-07T00:00:00.000Z'});
  assert.equal(s.documents.find(x=>x.id===d.id).issuedDigest,digest);assert.equal(s.documents.find(x=>x.id===d.id).status,'issued');
 });
+
+await check('staff field review is scoped, independent and preserves corrections',async()=>{
+ const v={mode:'field',subjectId:'a',subjectProfile:'commercial',reviewerId:'b',reviewerProfile:'supervisor',weights:null,metrics:['visits','calls'],maxPeriodDays:7};await publish('field-review','staff-review',v);
+ const roster=[{actorId:'a',profile:'commercial'},{actorId:'b',profile:'supervisor'}],author={...ctx,accessMode:'scoped',eligibleLearners:roster,capabilities:['commercial']},reviewer={...author,actorId:'b',capabilities:['supervisor']};
+ const d={id:'field-report',policyId:'field-review',version:1,periodStart:'2026-12-05T00:00:00.000Z',periodEnd:now,values:{visits:2,calls:3},evidenceRef:'declared-report'};
+ await run('staff-review-submit',d,author);assert.equal(businessView(s,author).staffReviews.length,1);assert.equal(businessView(s,{...reviewer,eligibleLearners:[]}).staffReviews.length,0);
+ const u={id:d.id,policyId:d.policyId,version:1,expectedRevision:1,decision:'return',reason:'Clarify'};
+ await assert.rejects(()=>run('staff-review-decide',u,author),/FORBIDDEN/);await run('staff-review-decide',u,reviewer);
+ await run('staff-review-resubmit',{id:d.id,policyId:d.policyId,version:1,expectedRevision:2,values:{visits:1,calls:3},evidenceRef:'corrected-report'},author);
+ await run('staff-review-decide',{...u,expectedRevision:3,decision:'accept'},reviewer,{},'accepted-report');
+ await assert.rejects(()=>run('staff-review-decide',{...u,expectedRevision:3,decision:'accept'},{...reviewer,eligibleLearners:[]},{},'accepted-report'),/FORBIDDEN/);
+ assert.equal(s.staffReviews[0].history.find(x=>x.decision==='resubmit').previous.values.visits,2);
+});
+await check('declared commercial scorecard uses published weights and permits dispute',async()=>{
+ const v={mode:'score',subjectId:'a',subjectProfile:'commercial',reviewerId:'b',reviewerProfile:'supervisor',weights:{results:7000,reporting:3000},metrics:null,maxPeriodDays:31};await publish('score-review','staff-review',v);
+ const roster=[{actorId:'a',profile:'commercial'},{actorId:'b',profile:'supervisor'}],author={...ctx,accessMode:'scoped',eligibleLearners:roster,capabilities:['commercial']},reviewer={...author,actorId:'b',capabilities:['supervisor']};
+ const d={id:'staff-score',policyId:'score-review',version:1,periodStart:'2026-11-06T00:00:00.000Z',periodEnd:now,values:{results:8000,reporting:4000},evidenceRef:'declared-assessment'};
+ await assert.rejects(()=>run('staff-review-submit',{...d,values:{results:8000}},author),/INVALID_INPUT/);await run('staff-review-submit',d,author);
+ const u={id:d.id,policyId:d.policyId,version:1,expectedRevision:1,decision:'accept',reason:'Reviewed'};await run('staff-review-decide',u,reviewer);await run('staff-review-dispute',{...u,expectedRevision:2,decision:'dispute'},author);
+ const r=s.staffReviews.find(x=>x.id===d.id);assert.equal(r.scoreBps,'6800');assert.equal(r.status,'disputed');assert.equal(r.classification,'DECLARED_ASSESSMENT_NO_HR_DECISION');
+});
+await check('discount requires governed catalogue and independent finance approval',async()=>{
+ await publish('discount','discount-policy',{catalogueId:'products',catalogueVersion:1,maxBps:2000});
+ const d={id:'discount-quote',partyId:'org',policyId:'discount',version:1,title:'Proposal',items:[{itemId:'service',quantity:2}],discountBps:1000,reason:'Negotiation'};
+ await assert.rejects(()=>run('discount-request',{...d,discountBps:2001}),/INVALID_INPUT/);await run('discount-request',d);
+ const u={id:d.id,partyId:d.partyId,policyId:d.policyId,version:1,expectedRevision:1,decision:'approve',reason:'Authorized'};
+ await assert.rejects(()=>run('discount-decide',u,ctx),/SELF_APPROVAL/);await assert.rejects(()=>run('discount-decide',u,{...other,capabilities:['documents']}),/FORBIDDEN/);
+ assert.equal(s.documents.some(x=>x.id===d.id),false);await run('discount-decide',u,other);
+ const q=s.documents.find(x=>x.id===d.id);assert.equal(q.totalMinor,'2250');assert.equal(q.discountRef.grossMinor,'2500');assert.equal(q.discountRef.approvedBy,'b');
+});
 console.log('NAXA360_BUSINESS_CORE_PASS '+n);

@@ -128,6 +128,12 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
   form('Répondre',[['id','Ticket','select',open],['body','Réponse']],'ticket-reply',v=>v);
   form('Clôturer',[['id','Ticket','select',open],['reason','Motif']],'ticket-close',v=>v);
  }else if(active==='documents'){
+  list('Demandes de remise',state.discountRequests??[],x=>x.title+' · '+x.grossMinor+' → '+x.netMinor+' '+x.currency+' · '+x.status);
+  for(const p of state.availablePolicies.filter(x=>x.kind==='discount-policy')){
+   const c=state.availablePolicies.find(x=>x.kind==='product-catalogue'&&x.id===p.catalogue.catalogueId&&x.version===p.catalogue.catalogueVersion);if(!c)continue;
+   form('Demander une remise — '+p.id,[['partyId','Client','select',opt(activeParties())],['title','Titre'],['itemId','Prestation','select',c.catalogue.items.filter(x=>x.active).map(x=>[x.id,x.label])],['quantity','Quantité','number'],['discountBps','Remise (points de base)','number'],['reason','Motif']],'discount-request',v=>({id:newId(),partyId:v.partyId,policyId:p.id,version:p.version,title:v.title,items:[{itemId:v.itemId,quantity:numeric(v.quantity)}],discountBps:numeric(v.discountBps),reason:v.reason}));
+   if(has('finance-approve'))for(const x of (state.discountRequests??[]).filter(x=>x.status==='pending'&&x.policyId===p.id&&x.version===p.version))form('Examiner la remise — '+x.title,[['decision','Décision','select',[['approve','Approuver'],['reject','Rejeter']]],['reason','Motif']],'discount-decide',v=>({id:x.id,partyId:x.partyId,policyId:p.id,version:p.version,expectedRevision:x.revision,...v}));
+  }
   list('Gouvernance documentaire',state.documentDispositions??[],x=>x.documentId+' · v'+x.documentVersion+' · '+(x.held?'Conservation bloquée':'Revue possible'));
   for(const p of state.availablePolicies.filter(x=>x.kind==='document-retention'))for(const d of state.documents.filter(x=>x.kind===p.catalogue.kind&&x.issuedAt)){
    const r=(state.documentDispositions??[]).find(x=>x.documentId===d.id&&x.documentVersion===d.version);
@@ -163,6 +169,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
    form('Catalogue CRM',[...base,['segments','Segments JSON (id, label)'],['taskKinds','Types de tâches JSON (id, label)'],['priorities','Priorités JSON (id, label)']],'policy-save',v=>({id:v.id,kind:'crm-catalogue',version:numeric(v.version),value:{segments:JSON.parse(v.segments),taskKinds:JSON.parse(v.taskKinds),priorities:JSON.parse(v.priorities)}}));
    for(const [kind,label] of [['kyc-checklist','Configuration KYC'],['product-catalogue','Catalogue produits/services'],['support-knowledge','Base de connaissances support']])form(label,[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind,version:numeric(v.version),value:JSON.parse(v.configuration)}));
    for(const [kind,label] of [['portfolio-delegation','Délégation temporaire CRM'],['appointment-catalogue','Agenda terrain'],['document-retention','Gouvernance documentaire']])form(label,[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind,version:numeric(v.version),value:JSON.parse(v.configuration)}));
+   for(const [kind,label] of [['staff-review','Rapports et évaluations commerciales'],['discount-policy','Politique de remise']])form(label,[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind,version:numeric(v.version),value:JSON.parse(v.configuration)}));
    form('Règles de qualification',[...base,['weights','Pondérations JSON (10000 au total)'],['bands','Seuils JSON (minBps, segmentId)']],'policy-save',v=>({id:v.id,kind:'crm-qualification',version:numeric(v.version),value:{weights:JSON.parse(v.weights),bands:JSON.parse(v.bands)}}));
    form('Territory Studio',[...base,['territories','Territoires JSON (id, label, owners)']],'policy-save',v=>({id:v.id,kind:'territory-routing',version:numeric(v.version),value:{territories:JSON.parse(v.territories)}}));
    form('Configuration satisfaction et fidélisation',[...base,['productId','Produit'],['scaleMax','Note maximale','number'],['satisfiedAt','Seuil satisfait','number'],['riskAtOrBelow','Seuil de risque inclusif','number'],['maxAgeDays','Fraîcheur maximale (jours)','number'],['catalogueId','Catalogue CRM'],['catalogueVersion','Version catalogue','number'],['kindId','Type de tâche'],['priorityId','Priorité'],['delayDays','Délai du suivi (jours)','number']],'policy-save',v=>({id:v.id,kind:'satisfaction',version:numeric(v.version),value:{productId:v.productId,scaleMax:numeric(v.scaleMax),satisfiedAt:numeric(v.satisfiedAt),riskAtOrBelow:numeric(v.riskAtOrBelow),maxAgeDays:numeric(v.maxAgeDays),followUp:{catalogueId:v.catalogueId,catalogueVersion:numeric(v.catalogueVersion),kindId:v.kindId,priorityId:v.priorityId,delayDays:numeric(v.delayDays)}}}));
@@ -202,6 +209,18 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
    if(steps.length)form(label,[['step','Étape','select',steps],['evidence','Preuve ou commentaire']],action,v=>{const [id,stepId]=v.step.split('|');return {id,stepId,evidence:v.evidence}});
   }
  }else if(active==='cockpit'){
+  list('Rapports et évaluations',state.staffReviews??[],x=>x.mode+' · '+x.subjectId+' · '+x.periodStart+' · '+x.status+(x.scoreBps===null?'':' · '+x.scoreBps+' / 10000'));
+  for(const p of state.availablePolicies.filter(x=>x.kind==='staff-review')){
+   const fields=(p.catalogue.mode==='score'?Object.keys(p.catalogue.weights):p.catalogue.metrics).map(k=>['v:'+k,k,'number']);
+   const values=v=>Object.fromEntries(fields.map(([k])=>[k.slice(2),numeric(v[k])]));
+   form('Soumettre — '+p.id,[['periodStart','Début UTC','datetime-local'],['periodEnd','Fin UTC','datetime-local'],...fields,['evidenceRef','Référence déclarée']],'staff-review-submit',v=>({id:newId(),policyId:p.id,version:p.version,periodStart:at(v.periodStart),periodEnd:at(v.periodEnd),values:values(v),evidenceRef:v.evidenceRef}));
+   for(const x of (state.staffReviews??[]).filter(x=>x.policyId===p.id&&x.version===p.version)){
+    const b={id:x.id,policyId:p.id,version:p.version,expectedRevision:x.revision};
+    if(['submitted','disputed'].includes(x.status))form('Examiner — '+x.id,[['decision','Décision','select',[['accept','Accepter'],['return','Retourner']]],['reason','Motif']],'staff-review-decide',v=>({...b,...v}));
+    if(x.status==='accepted')form('Contester — '+x.id,[['reason','Motif']],'staff-review-dispute',v=>({...b,decision:'dispute',reason:v.reason}));
+    if(x.status==='returned')form('Corriger — '+x.id,[...fields,['evidenceRef','Référence déclarée']],'staff-review-resubmit',v=>({...b,values:values(v),evidenceRef:v.evidenceRef}));
+   }
+  }
   for(const p of state.availablePolicies.filter(x=>x.kind==='dashboard-layout'))form('Tableau configuré — '+p.id,[['asOf','Date UTC','datetime-local']],'dashboard-layout-read',v=>({policyId:p.id,version:p.version,asOf:at(v.asOf)}));
   for(const p of state.availablePolicies.filter(x=>x.kind==='performance-actions')){
    const base={policyId:p.id,version:p.version};

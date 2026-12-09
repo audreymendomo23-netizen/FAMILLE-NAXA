@@ -27,7 +27,7 @@ P = acquis partiels en référence, pas de conformité intégrale. O = lacune ma
 | PERF-02 | P | 1 | provenance-reference | Enveloppes, simulation, approbation et publication | Accusé réception, toutes périodes et dimensions, révision/clôture intégrales |
 | PERF-03 | P | 1 | provenance-reference | Cascade additive et allocation proportionnelle | Capacité, potentiel, absences et mutation à mi-période |
 | PERF-04 | P | 1,2 | domain,sales-vertical | Rythme, restant et ratios sur projection | Cohortes conversion, provenance native et confiance |
-| PERF-05 | P | 1 | domain | Calcul pondéré générique et coaching | Scorecard salarié versionnée, auto-évaluation, entretien et contestation |
+| PERF-05 | P | 1 | domain | Calcul pondéré, coaching ; candidat scorecard déclarée et contestation | Qualification du candidat, faits canoniques, entretiens et plans d'amélioration complets |
 | PERF-06 | P | 1,3 | provenance-reference | Cockpits et rapports | Douze vues, filtres sauvegardés, cartes et drill-down |
 | PERF-07 | P | 1,3 | domain | Scénarios linéaires et alertes acquittables | Pipeline pondéré, saisonnalité, backtests et incertitude |
 | PERF-08 | P | 1,2 | domain,sales-vertical | Politiques objectifs et commission sans barème universel | Réconciliation barème NAXA et faits natifs avant usage paie |
@@ -35,12 +35,12 @@ P = acquis partiels en référence, pas de conformité intégrale. O = lacune ma
 | CRM-02 | P | 1,2 | crm-reference,domain | Prospect natif, pipeline, scoring et territoire | Round-robin, SLA prospect, dates, probabilités et attributs opportunité |
 | CRM-03 | P | 1,2 | sales-vertical,domain | Chaîne de référence LOYABLE et onboarding | Cycle B2B crédit, autres modèles, activation et réactivation natives |
 | CRM-04 | P | 1,2 | domain,provenance-reference | Timeline contacts, notes, tâches et qualifications | Historique omnicanal, multi-sites/produits, facturation et filtres |
-| CRM-05 | P | 1,2 | domain,provenance-reference | Catalogue, devis versionné, documents et suggestions | Remises approuvées, récurrence, taxes, signature et éligibilité |
+| CRM-05 | P | 1,2 | domain,provenance-reference | Catalogue, devis versionné, documents et suggestions ; candidat remise avec approbation | Qualification candidat, remise universelle, récurrence, taxes, signature et éligibilité |
 | CRM-06 | P | 1,2 | domain,provenance-reference | Audience consentie et tâches marketing | Campagnes autonomes, leads web, funnel, ROI, import/export CSV |
 | FIELD-01 | P | 1,3 | collect-reference,collect-browser | Formulaires versionnés, règles et XLSX partiel | Répétitions, médias, signature, QR, calculs, XLSForm et Kobo |
 | FIELD-02 | P | 3,4 | collect-reference,collect-browser | File chiffrée Web et idempotence | Android natif, pièces reprises, conflits, pertes réseau réelles |
 | FIELD-03 | P | 1,3 | domain,collect-browser | Agenda et collecte GPS ponctuelle | Tournées, zones, preuves photo et rapport journalier |
-| FIELD-04 | P | 1,2 | crm-reference,collect-reference | Mapping collecte vers prospect/opportunité | Mapping ticket/activité, validation hiérarchique, correction, export |
+| FIELD-04 | P | 1,2 | crm-reference,collect-reference | Mapping collecte vers prospect/opportunité ; candidat rapport déclaré et examen | Qualification candidat, mapping ticket/activité, raccord Smart Collect au rapport, export |
 | AUTO-01 | P | 1,2 | workflow-reference | Outbox, planificateur et retry de référence | Événements génériques, branches, règles calendaires et worker exploité |
 | AUTO-02 | P | 1,2 | workflow-reference,domain | Relances cycle client et tâches | Déclencheurs de tous objets, séquences, fréquence et arrêt transversal |
 | AUTO-03 | P | 1,2 | domain,workflow-reference | États actif/dormant/inactif et santé | Réactivation confirmée, mois calendaires, autres états et faits réels |
