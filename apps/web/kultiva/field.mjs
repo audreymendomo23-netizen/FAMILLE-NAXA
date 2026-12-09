@@ -1,3 +1,4 @@
+import {herdBlocked} from './herd-safety.mjs';
 // Additive field workflows. Existing farm/cycle/herd/fish/experiment records remain canonical.
 const id=v=>typeof v==='string'&&/^[a-zA-Z0-9_-]{1,100}$/.test(v);
 const label=v=>typeof v==='string'&&v.trim().length>0&&v.trim().length<=500;
@@ -65,6 +66,7 @@ export function applyField(s,c){
  case 'field.animalExit':{
   const a=get('animals'),herd=a&&get('herds',a.herdId);
   if(!a||a.status!=='registered'||a.version!==c.expectedVersion||!herd||herd.version!==p.herdVersion||herd.count<1||!['death','departure'].includes(p.type)||!day(p.date)||p.date<a.date||!label(p.reference)||(s.animalEvents??[]).some(x=>x.farmId===c.farmId&&x.herdId===herd.id&&x.date>p.date)||n.animalChecks.some(x=>x.animalId===a.id&&x.farmId===c.farmId&&x.date>p.date))return no('INVALID_ANIMAL_EXIT');
+  if(p.type==='departure'&&herdBlocked(s,c.farmId,herd.id,p.date))return no('HERD_HEALTH_HOLD');
   patch('animals',a,{status:p.type,exitDate:p.date,exitReference:p.reference.trim()});
   const herds=s.herds.map(x=>x.id===herd.id&&x.farmId===c.farmId?{...x,count:x.count-1,version:x.version+1}:x);
   const animalEvents=[...(s.animalEvents??[]),{id:c.id,farmId:c.farmId,herdId:herd.id,animalId:a.id,type:p.type,date:p.date,note:p.reference.trim(),quantity:1,unit:'head',verification:'declared'}];
