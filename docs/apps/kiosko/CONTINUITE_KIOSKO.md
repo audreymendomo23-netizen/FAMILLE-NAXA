@@ -62,3 +62,6 @@ Preuves antérieures : 8/8 jobs 48247556455 SUCCESS, PostgreSQL 48248124947 SUCC
 
 ## 09/12/2026 — Correction raccordement transactionnel / reçus
 Contrat Web candidat treasury-contract : correspondance stricte des huit paramètres RPC, acteur, app, org, site, réseau, montant, version, état déclaratif et clôture ; injection transport sans URL ni clé, échec non transformé en confirmation. Correction offline receiptMatches : liaison réseau/article/référence/cible. Cinq nouveaux tests Node et contre-test wallet. Aucune activation du gateway, persistance offline ou production ; le contrat reste à raccorder à Auth et Android. CI nouvelle en attente. SMS inchangés. Baseline 068b245992fd58a433ef15f021bad5afb8e497c1.
+
+### Contre-recette SQL
+Campagne 48248695591 FAILURE, job 148113439617 : erreur syntaxique ligne 91, délimiteur PL/pgSQL réduit à un seul dollar par interpolation de remplacement JS. Correction des deux délimiteurs sans changement des assertions ni des autorisations. Relance par commit. Aucun verdict sur concurrence avant nouvelle preuve.
