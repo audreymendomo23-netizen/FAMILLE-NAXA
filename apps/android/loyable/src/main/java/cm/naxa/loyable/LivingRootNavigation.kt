@@ -16,6 +16,7 @@ internal enum class LivingShortcut(val id:String,val destination:LivingRootDesti
  MAINTENANCE("maintenance",LivingRootDestination.SERVICES,"tenant");
  companion object{
   fun fromId(id:String)=values().singleOrNull{it.id==id}
+  fun available(role:String)=values().filter{it.role==role}
   fun allowed(id:String,target:Int,role:String)=fromId(id)?.let{it.destination.index==target&&it.role==role}==true
  }
 }
