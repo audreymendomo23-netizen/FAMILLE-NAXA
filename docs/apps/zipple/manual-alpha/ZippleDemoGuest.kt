@@ -38,13 +38,18 @@ private data class DemoGuestLine(val qty:Int=0,val choice:String="")
  var screen by remember(space){mutableStateOf("menu")}
  var menu by remember(space){mutableStateOf(ZippleManualFixture.guestMenu(space))}
  var state by remember(space,guest){mutableStateOf(ZippleManualFixture.guestState(space,guest))}
- var cart by remember(space,guest){mutableStateOf<Map<String,DemoGuestLine>>(emptyMap())}
- var key by remember(space,guest){mutableStateOf(UUID.randomUUID().toString())}
+ var carts by remember(space){mutableStateOf<Map<String,Map<String,DemoGuestLine>>>(emptyMap())}
+ val cart=carts[guest].orEmpty()
+ fun updateCart(next:Map<String,DemoGuestLine>){carts=carts+(guest to next)}
+ var keys by remember(space){mutableStateOf<Map<String,String>>(emptyMap())}
+ fun requestKey():String=keys[guest]?:UUID.randomUUID().toString().also{keys=keys+(guest to it)}
  var search by remember(space){mutableStateOf("")}
  var category by remember(space){mutableStateOf("")}
  var visual by remember(space){mutableStateOf(true)}
  var error by remember(space){mutableStateOf("")}
- var approved by remember(space,guest){mutableStateOf(false)}
+ var admitted by remember(space){mutableStateOf<Set<String>>(emptySet())}
+ val approved=guest in admitted
+ val pageScroll=key(screen,guest){rememberScrollState()}
  fun refresh(){menu=ZippleManualFixture.guestMenu(space);state=ZippleManualFixture.guestState(space,guest)}
  fun act(block:()->Unit){try{block();error="";refresh()}catch(_:Exception){error=t("Action non confirmée. Vérifiez la table, les quantités ou l'addition.","Action not confirmed. Check table, quantities or bill.")}}
  LaunchedEffect(space,guest){refresh();while(true){delay(1500);refresh()}}
@@ -69,10 +74,10 @@ private data class DemoGuestLine(val qty:Int=0,val choice:String="")
    listOf("menu" to t("Carte","Menu"),"cart" to t("Panier","Basket"),"tracking" to t("Suivi","Tracking"),"bill" to t("Addition","Bill")).forEach{(id,label)->TextButton(onClick={screen=id}){Text(if(screen==id)"• $label" else label,style=MaterialTheme.typography.labelMedium)}}
   }
   HorizontalDivider()
-  Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(vertical=12.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){
+  Column(Modifier.weight(1f).verticalScroll(pageScroll).padding(vertical=12.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){
    if(!approved){
     Text(t("Admission à la table (simulation)","Table admission (simulation)"),style=MaterialTheme.typography.titleMedium)
-    Button(onClick={approved=true}){Text(t("Simuler la validation par le personnel","Simulate staff approval"))}
+    Button(onClick={admitted=admitted+guest}){Text(t("Simuler la validation par le personnel","Simulate staff approval"))}
    }
    if(approved&&mode==null){
     Text(t("Comment souhaitez-vous commander ?","How would you like to order?"),style=MaterialTheme.typography.titleMedium)
@@ -100,13 +105,13 @@ private data class DemoGuestLine(val qty:Int=0,val choice:String="")
         Text(if(available>0)t("Disponible","Available") else t("Épuisé","Sold out"),style=MaterialTheme.typography.bodySmall)
         if(l.qty>0){Text(t("Préférence pour ce plat","Dish preference"),style=MaterialTheme.typography.labelMedium)
          FlowRow(horizontalArrangement=Arrangement.spacedBy(4.dp)){
-          row.optJSONArray("options")?.strings().orEmpty().forEach{choice->FilterChip(selected=l.choice==choice,onClick={cart=cart+(id to l.copy(choice=if(l.choice==choice)"" else choice))},label={Text(choice)})}
+          row.optJSONArray("options")?.strings().orEmpty().forEach{choice->FilterChip(selected=l.choice==choice,onClick={updateCart(cart+(id to l.copy(choice=if(l.choice==choice)"" else choice)))},label={Text(choice)})}
          }
         }
         Row(verticalAlignment=Alignment.CenterVertically){
-         OutlinedButton(enabled=l.qty>0,onClick={cart=if(l.qty==1)cart-id else cart+(id to l.copy(qty=l.qty-1))}){Text("−")}
+         OutlinedButton(enabled=l.qty>0,onClick={updateCart(if(l.qty==1)cart-id else cart+(id to l.copy(qty=l.qty-1)))}){Text("−")}
          Text(l.qty.toString(),modifier=Modifier.padding(horizontal=14.dp))
-         Button(enabled=approved&&state.optBoolean("can_order")&&l.qty<available,onClick={cart=cart+(id to l.copy(qty=l.qty+1))}){Text("+")}
+         Button(enabled=approved&&state.optBoolean("can_order")&&l.qty<available,onClick={updateCart(cart+(id to l.copy(qty=l.qty+1)))}){Text("+")}
         }
        }
       }
@@ -119,8 +124,8 @@ private data class DemoGuestLine(val qty:Int=0,val choice:String="")
      Text(t("Total : ","Total: ")+money(total),style=MaterialTheme.typography.titleLarge)
      Button(enabled=approved&&state.optBoolean("can_order")&&selected.isNotEmpty()&&selected.size==cart.size,onClick={act{
       val lines=JSONArray(selected.map{r->val l=cart.getValue(r.optString("id"));JSONObject().put("item_id",r.optString("id")).put("qty",l.qty).put("choice",l.choice)})
-      ZippleManualFixture.guestOrder(space,guest,key,lines)
-      cart=emptyMap();key=UUID.randomUUID().toString();screen="tracking"
+      ZippleManualFixture.guestOrder(space,guest,requestKey(),lines)
+      updateCart(emptyMap());keys=keys-guest;screen="tracking"
      }},modifier=Modifier.fillMaxWidth()){Text(t("Envoyer la commande fictive","Send simulated order"))}
      OutlinedButton(onClick={screen="menu"}){Text(t("Revenir à la carte","Back to menu"))}
     }
@@ -142,7 +147,7 @@ private data class DemoGuestLine(val qty:Int=0,val choice:String="")
       Text(t("Total : ","Total: ")+money(amount));Text(t("Réglé : ","Paid: ")+money(paid));Text(t("Reste : ","Due: ")+money(amount-paid),style=MaterialTheme.typography.titleLarge)
       state.list("orders").forEach{o->if(o.optBoolean("settled"))Text("#"+o.optString("number")+" · "+o.optString("demo_receipt")+" (DEMO)")}
       Text(t("Le règlement fictif se fait depuis le profil Caisse après service. Revenez ici pour voir la confirmation.","Simulated payment is recorded from the Cashier profile after service. Return here for confirmation."))
-      if(amount>0&&amount==paid)OutlinedButton(onClick={act{ZippleManualFixture.guestReset(space);approved=false;cart=emptyMap();screen="menu"}}){Text(t("Nouvelle table de démonstration","New demo table"))}
+      if(amount>0&&amount==paid)OutlinedButton(onClick={act{ZippleManualFixture.guestReset(space);admitted=emptySet();carts=emptyMap();keys=emptyMap();screen="menu"}}){Text(t("Nouvelle table de démonstration","New demo table"))}
      }else Text(t("Addition non visible pour ce participant.","Bill not visible to this participant."))
     }
    }
