@@ -16,7 +16,7 @@ class NativeTreasuryGateway(origin:String,private val publishableKey:String,priv
   endpoint=URL(u,"/rest/v1/rpc/kiosko_gateway")
  }
  private suspend fun call(op:String,args:JSONObject,actor:String?):JSONObject{
-  require(op in setOf("workspace_context","read_treasury","post_manual","workspace_records","service_reminder_center","mark_service_contacted")||op in NativeBusinessWritePolicy.fields)
+  require(op in setOf("workspace_context","read_treasury","post_manual","workspace_records","service_reminder_center","mark_service_contacted","support_snapshot","service_financial_summary")||op in NativeBusinessWritePolicy.fields)
   val access=token();require(access.length>=20&&access.none{it.isWhitespace()})
   val body=JSONObject().put("p_operation",op).put("p_args",args).put("p_actor",actor?:JSONObject.NULL).toString().toByteArray(Charsets.UTF_8)
   return withContext(Dispatchers.IO){
@@ -47,13 +47,23 @@ class NativeTreasuryGateway(origin:String,private val publishableKey:String,priv
   return NativeTreasurySnapshot(exact(j,"cash"),exact(j,"om"),exact(j,"mtn"),exact(j,"version"),j.getBoolean("shift_open"),j.optBoolean("declarative_enabled",false))
  }
  suspend fun records(s:TreasuryScope,section:String,limit:Int=100):NativeBusinessRecords{
-  require(section in NativeBusinessPolicy.sections&&limit in 1..100&&TreasuryContract.valid(s,TreasuryCommand(s.userId,"open",null,0,0)))
+  require(section in NativeBusinessPolicy.fields&&limit in 1..100&&TreasuryContract.valid(s,TreasuryCommand(s.userId,"open",null,0,0)))
   val j=call("workspace_records",args(s).put("p_section",section).put("p_limit",limit),s.userId)
   val rows=j.getJSONArray("rows")
   check(NativeBusinessPolicy.accepts(s,j.getString("org_id"),j.getString("app_id"),j.getString("site_id"),section,j.getString("section"),limit,rows.length()))
   check(j.get("truncated") is Boolean)
   val fields=NativeBusinessPolicy.fields.getValue(section)
   return NativeBusinessRecords((0 until rows.length()).map{i->val row=rows.getJSONObject(i);fields.associateWith{k->val v=row.get(k);check(v==JSONObject.NULL||v is String||v is Int||v is Long||v is Boolean);if(v==JSONObject.NULL)"—" else if(v is Boolean)if(v)"Oui" else "Non" else v.toString()}},j.getBoolean("truncated"))
+ }
+ suspend fun supportTickets(s:TreasuryScope):List<Map<String,String>>{
+  val j=call("support_snapshot",args(s),s.userId);check(j.getString("org_id")==s.orgId&&j.getString("app_id")==s.appId&&j.getString("site_id")==s.siteId)
+  val rows=j.getJSONArray("rows");check(rows.length()<=100)
+  return (0 until rows.length()).map{i->val r=rows.getJSONObject(i);val id=r.getString("id");val subject=r.getString("subject");val status=r.getString("status");check(java.util.UUID.fromString(id).toString()==id.lowercase()&&status in listOf("open","in_progress","waiting_user","resolved","closed"));mapOf("event_id" to id,"name" to subject,"status" to status)}.filter{it["status"] in listOf("open","in_progress","waiting_user")}
+ }
+ suspend fun serviceFinancialSummary(s:TreasuryScope):NativeServiceFinancialSummary{
+  val j=call("service_financial_summary",args(s),s.userId);check(j.getString("org_id")==s.orgId&&j.getString("app_id")==s.appId&&j.getString("site_id")==s.siteId&&j.has("profit_xaf")&&j.isNull("profit_xaf")&&j.get("provider_settlement_verified")==false)
+  fun money(k:String):String{val v=j.get(k);check(v is String&&v.matches(Regex("^[0-9]+$")));return v}
+  return NativeServiceFinancialSummary(money("estimated_xaf"),money("declared_actual_xaf"),exact(j,"missing_actual_count"),exact(j,"pending_review_count"))
  }
  suspend fun reminders(s:TreasuryScope):List<NativeServiceReminder>{
   val j=call("service_reminder_center",args(s),s.userId);check(j.getString("org_id")==s.orgId&&j.getString("app_id")==s.appId&&j.getString("site_id")==s.siteId&&j.getString("actor")==s.userId&&j.getString("delivery")=="in_app_on_refresh");val rows=j.getJSONArray("rows");check(rows.length()<=100)
@@ -78,3 +88,5 @@ class NativeTreasuryGateway(origin:String,private val publishableKey:String,priv
 data class NativeTreasurySnapshot(val cash:Long,val om:Long,val mtn:Long,val version:Long,val open:Boolean,val declarativeEnabled:Boolean=false)
 
 data class NativeServiceReminder(val id:String,val customer:String,val service:String,val due:String,val days:Int,val contacted:Boolean)
+
+data class NativeServiceFinancialSummary(val estimated:String,val actual:String,val missing:Long,val pending:Long)
