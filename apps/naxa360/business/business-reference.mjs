@@ -144,7 +144,7 @@ export function createBusinessPacePort({roleFor}){
   }finally{db.close()}
  };
 }
-export function createBusinessRepository({role,projectionRoleFor,customerContext,preview,activateWorkflow,attachmentKey,attachmentTtlSeconds,cascade,portalBilling,pace,prospect,collectEvidence,opportunity,kycEvidence,atomicScore}){
+export function createBusinessRepository({role,projectionRoleFor,customerContext,preview,activateWorkflow,attachmentKey,attachmentTtlSeconds,cascade,portalBilling,pace,prospect,collectEvidence,opportunity,kycEvidence,atomicScore,myNaxaObservation}){
  if(!/^n360_business_[a-z0-9_]+$/.test(role)||typeof projectionRoleFor!=='function')throw Error('INVALID_REPOSITORY');
  return {async execute({tenantId,workspaceId,actorId,now,command,portal=false}){
   const db=connect(role),where='tenant_id='+lit(tenantId)+' and workspace_id='+lit(workspaceId);
@@ -187,7 +187,7 @@ export function createBusinessRepository({role,projectionRoleFor,customerContext
     await db.query('insert into naxa360_ref.business_cohort_claim(tenant_id,workspace_id,proposal_id,root_id,product_id,as_of,approved_by,provisioned_at,policy_id,policy_version) values('+[tenantId,workspaceId,proposal.id,k.rootId,k.productId].map(lit).concat(ts(k.asOf),lit(actorId),ts(now),lit(proposal.policyId),proposal.version).join(',')+')');
     return {status:'PROVISIONED_REFERENCE'};
    };
-   const out=command?await applyBusinessCommand(row.state,ctx,command,{project,provisionCohort,customerContext,preview,activateWorkflow,cascade,pace,prospect,collectEvidence,opportunity,kycEvidence,atomicScore,attachmentManifest:async(_ctx,doc)=>db.json("select coalesce(jsonb_agg(jsonb_build_object('attachmentId',attachment_id,'filename',filename,'digest',digest,'size',octet_length(content)) order by attachment_id),'[]'::jsonb) from naxa360_ref.business_attachment where "+where+" and document_id="+lit(doc.id)+" and document_version="+doc.version)}):{changed:false,result:{status:'OK',...businessView(row.state,ctx)}};
+   const out=command?await applyBusinessCommand(row.state,ctx,command,{project,provisionCohort,customerContext,preview,activateWorkflow,cascade,pace,prospect,collectEvidence,opportunity,kycEvidence,atomicScore,myNaxaObservation,attachmentManifest:async(_ctx,doc)=>db.json("select coalesce(jsonb_agg(jsonb_build_object('attachmentId',attachment_id,'filename',filename,'digest',digest,'size',octet_length(content)) order by attachment_id),'[]'::jsonb) from naxa360_ref.business_attachment where "+where+" and document_id="+lit(doc.id)+" and document_version="+doc.version)}):{changed:false,result:{status:'OK',...businessView(row.state,ctx)}};
    if(out.changed&&command.action==='commission-estimate'){
     const item=out.state.commissions.find(x=>x.id===out.result.id),e=item.estimate;
     const inserted=await db.json("with claim as (insert into naxa360_ref.business_commission_claim(tenant_id,workspace_id,commission_id,commercial_id,product_id,currency,period) values("+[tenantId,workspaceId,item.id,item.commercialId,item.productId,e.currency].map(lit).concat("tstzrange("+ts(e.periodStart)+","+ts(e.periodEnd)+",'[)')").join(',')+") on conflict do nothing returning 1) select to_json(count(*)=1) from claim");

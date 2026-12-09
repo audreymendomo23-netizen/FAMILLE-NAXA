@@ -76,6 +76,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
   if(has('workflow'))for(const p of state.availablePolicies.filter(x=>x.kind==='health-enriched'))form('Santé enrichie — '+p.id,[['partyId','Client','select',opt(activeParties())]],'health-enriched-read',v=>({partyId:v.partyId,policyId:p.id,version:p.version}));
   for(const p of state.availablePolicies.filter(x=>x.kind==='opportunity-enrichment'))form('Consulter une opportunité — '+p.id,[['partyId','Fiche','select',opt(activeParties())],['opportunityId','Identifiant opportunité native']],'opportunity-detail-read',v=>({...v,policyId:p.id,version:p.version}));
   if(state.accessMode==='scoped')for(const p of state.availablePolicies.filter(x=>x.kind==='opportunity-enrichment'))form('Prévisions du portefeuille — '+p.id,[['throughExclusive','Horizon UTC (exclu)','datetime-local']],'pipeline-forecast',v=>({policyId:p.id,version:p.version,throughExclusive:at(v.throughExclusive)}));
+  for(const p of state.availablePolicies.filter(x=>x.kind==='my-naxa-observation'&&x.catalogue.source==='portfolio'))form('Consulter le portefeuille My NAXA — '+p.id,[['partyId','Client','select',opt(activeParties())]],'my-naxa-portfolio-read',v=>({...v,policyId:p.id,version:p.version}));
   form('Vérifier la source prospect',[['partyId','Client','select',opt(activeParties())]],'integration-prospect-check',v=>v);
   form('Aide à la décision — règles internes',[['partyId','Client','select',opt(activeParties())],['assistant','Assistant','select',['Customer Intelligence','Retention Agent']]],'decision-brief',v=>v);
   form('Importer un prospect Smart Collect',[['prospectId','Identifiant prospect source']],'prospect-import',v=>({id:newId(),prospectId:v.prospectId}));
@@ -129,6 +130,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
   form('Consulter la fiche 360',[['partyId','Client','select',opt(activeParties())]],'party-timeline',v=>v);
  }else if(active==='kyc'){
   list('Dossiers de conformité',state.kycCases??[],x=>x.partyId+' · '+x.productId+' · '+x.effectiveStatus+(x.verificationClassification==='TRUSTED_SOURCE_ATTESTATION_OBSERVED'?' · Attestation source':x.verificationClassification==='DECLARED_REVIEW_ONLY'?' · Examen déclaratif':''));
+  if(has('kyc-review'))for(const p of state.availablePolicies.filter(x=>x.kind==='my-naxa-observation'&&x.catalogue.source==='kyc'))form('Consulter le dossier My NAXA — '+p.id,[['partyId','Client','select',opt(activeParties())]],'my-naxa-kyc-read',v=>({...v,policyId:p.id,version:p.version}));
   if(has('kyc-submit'))for(const p of state.availablePolicies.filter(x=>x.kind==='kyc-checklist')){
    form('Soumettre le dossier — '+p.id,[['partyId','Client','select',opt(activeParties())],...p.catalogue.requiredEvidence.map(x=>['e:'+x.id,x.label+' — référence'])],'kyc-submit',v=>({id:newId(),partyId:v.partyId,policyId:p.id,version:p.version,evidence:p.catalogue.requiredEvidence.map(x=>({kindId:x.id,referenceId:v['e:'+x.id]}))}));
   }
@@ -223,6 +225,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
    form('Catalogue de sites et relations',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'relationship-catalogue',version:numeric(v.version),value:JSON.parse(v.configuration)}));
    for(const [kind,label] of [['field-source-report','Rapport Smart Collect'],['score-source-preview','Score de performance source']])form(label,[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind,version:numeric(v.version),value:JSON.parse(v.configuration)}));
    form('Liaison preuve et évaluation',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'staff-evidence-binding',version:numeric(v.version),value:JSON.parse(v.configuration)}));
+   form('Observation My NAXA',[...base,['source','Source','select',['portfolio','kyc']],['productId','Produit'],['maxAgeMinutes','Ancienneté maximale (minutes)','number']],'policy-save',v=>({id:v.id,kind:'my-naxa-observation',version:numeric(v.version),value:{source:v.source,productId:v.productId,maxAgeMinutes:numeric(v.maxAgeMinutes)}}));
    form('Formule de calcul déclarative',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'formula-studio',version:numeric(v.version),value:JSON.parse(v.configuration)}));
    form('Enrichissement des opportunités',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'opportunity-enrichment',version:numeric(v.version),value:JSON.parse(v.configuration)}));
    form('Estimation fiscale des devis',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'quote-tax',version:numeric(v.version),value:JSON.parse(v.configuration)}));
@@ -379,6 +382,14 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
   for(const n of r.nodes??[])body.append(el('p',n.label+' · '+(n.parentId??'Racine')));
   for(const d of r.delegations??[])body.append(el('p',d.fromActor+' → '+d.toActor+' · '+d.unitId));
   status.textContent='Plan uniquement.';return;
+ }
+ if(command.action==='my-naxa-portfolio-read'||command.action==='my-naxa-kyc-read'){
+  body.append(el('h3','Observation My NAXA'));
+  if(r.status!=='OK')body.append(el('p','Données indisponibles ou accès non autorisé.'));
+  else if(r.source==='portfolio')body.append(el('p',r.lifecycle+' · échéance '+(r.paidUntil??'Non renseignée')),el('p','Observation du portefeuille, non une facture.'));
+  else body.append(el('p',r.statusCode+' · dossier v'+r.revision),el('p',r.missingCount+' manquants · '+r.uncheckedCount+' non contrôlés sur '+r.requiredCount),el('p','État du dossier, non une attestation.'));
+  if(r.status==='OK')body.append(el('p','Source au '+r.observedAt+' · règle '+r.policyId+' v'+r.version));
+  status.textContent='Lecture terminée.';return;
  }
  if(command.action==='health-enriched-read'||command.action==='integration-prospect-check'||command.action==='decision-brief'){
   body.append(el('h3',command.action==='health-enriched-read'?'Santé enrichie':command.action==='integration-prospect-check'?'Source prospect':'Aide à la décision (règles)'));
