@@ -1,7 +1,6 @@
 package cm.naxa.kultiva
 
 import android.os.Bundle
-import android.content.Context
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -31,56 +30,38 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
-import kotlinx.serialization.Serializable
 import kotlinx.coroutines.delay
 import java.util.UUID
-import org.json.JSONArray
-import org.json.JSONObject
-
-@Serializable data object Today : NavKey
-@Serializable data object Farm : NavKey
-@Serializable data object Market : NavKey
-@Serializable data object Assistant : NavKey
-@Serializable data class Detail(val section: String) : NavKey
-
-data class DemoTask(val id: String, val title: String, val completed: Boolean = false)
-class DemoTasks(context: Context) {
-    private val prefs = context.getSharedPreferences("kultiva_demo_tasks", Context.MODE_PRIVATE)
-    fun load(): List<DemoTask> = runCatching {
-        val a = JSONArray(prefs.getString("tasks", "[]") ?: "[]")
-        List(a.length()) { i -> a.getJSONObject(i).let { DemoTask(it.getString("id"), it.getString("title"), it.getBoolean("completed")) } }
-    }.getOrDefault(emptyList())
-    fun save(tasks: List<DemoTask>) {
-        val a = JSONArray()
-        tasks.forEach { a.put(JSONObject().put("id", it.id).put("title", it.title).put("completed", it.completed)) }
-        prefs.edit().putString("tasks", a.toString()).apply()
-    }
-}
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContent { KultivaTheme { KultivaApp() } }
+        setContent {
+            var dynamic by rememberSaveable { mutableStateOf(false) }
+            KultivaTheme(dynamic) { KultivaApp(dynamic, { dynamic = it }) }
+        }
     }
 }
-@Composable private fun KultivaTheme(content: @Composable () -> Unit) {
+@Composable private fun KultivaTheme(dynamic: Boolean, content: @Composable () -> Unit) {
     val context = LocalContext.current
     val dark = isSystemInDarkTheme()
-    val dynamic = false // explicit opt-in setting planned; brand first
     val scheme = if (dynamic && android.os.Build.VERSION.SDK_INT >= 31) {
         if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
     } else if (dark) darkColorScheme(primary = Color(0xFFA9D3AD), background = Color(0xFF101C17), surface = Color(0xFF182820))
     else lightColorScheme(primary = Color(0xFF386A4B), secondaryContainer = Color(0xFFDCEAD9), background = Color(0xFFF5F7F1), surface = Color.White)
     MaterialTheme(colorScheme = scheme, content = content)
 }
-@Composable private fun KultivaApp() {
+@Composable private fun KultivaApp(dynamic: Boolean, setDynamic: (Boolean) -> Unit) {
     val context = LocalContext.current
     val store = remember { DemoTasks(context) }
     var tasks by remember { mutableStateOf(store.load()) }
@@ -96,11 +77,11 @@ class MainActivity : ComponentActivity() {
     val icons = listOf(Icons.Default.Home, Icons.Default.List, Icons.Default.ShoppingCart, Icons.Default.Info)
     var input by rememberSaveable { mutableStateOf("") }
     var showTask by rememberSaveable { mutableStateOf(false) }
-    val open: (String) -> Unit = { stack.add(Detail(it)) }
+    val open: (String) -> Unit = { if (stack.lastOrNull() != Detail(it)) stack.add(Detail(it)) }
     if (showTask) AlertDialog(onDismissRequest = { showTask = false }, title = { Text("Nouvelle tâche de démonstration") },
         text = { OutlinedTextField(value = input, onValueChange = { input = it.take(120) }, label = { Text("Libellé fictif") }) },
         confirmButton = { TextButton(enabled = input.isNotBlank(), onClick = {
-            tasks = tasks + DemoTask(UUID.randomUUID().toString(), input.trim()); store.save(tasks); input = ""; showTask = false
+            tasks = tasks + DemoTask(UUID.randomUUID().toString(), input.trim(), createdAt = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US).apply { timeZone = TimeZone.getTimeZone("UTC") }.format(Date())); store.save(tasks); input = ""; showTask = false
         }) { Text("Enregistrer") } }, dismissButton = { TextButton(onClick = { showTask = false }) { Text("Annuler") } })
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val wide = maxWidth >= 840.dp
@@ -122,7 +103,19 @@ class MainActivity : ComponentActivity() {
                                 entry<Farm> { Module("Exploitation", "Parcelles, cycles et journal à construire.", { showTask = true }) }
                                 entry<Market> { Module("Marché", "Offres et commandes non connectées.", { open("Catalogue — à construire") }) }
                                 entry<Assistant> { Module("Assistant", "Aucun moteur IA actif. Conseils non disponibles.", { open("Aide") }) }
-                                entry<Detail> { key -> Module(key.section, "Fonction de démonstration ; intégration métier à construire.", { if (stack.size > 1) stack.removeAt(stack.lastIndex) }, "Retour") }
+                                entry<Detail> { key ->
+                                    if (key.section == "Profil") {
+                                        Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                                            Text("Profil", style = MaterialTheme.typography.headlineMedium)
+                                            Text("Espace de démonstration — aucun compte connecté.")
+                                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                                Text("Couleurs du téléphone", Modifier.weight(1f))
+                                                Switch(checked = dynamic, onCheckedChange = setDynamic, enabled = android.os.Build.VERSION.SDK_INT >= 31)
+                                            }
+                                            Button(onClick = { if (stack.size > 1) stack.removeAt(stack.lastIndex) }) { Text("Retour") }
+                                        }
+                                    } else Module(key.section, "Fonction de démonstration ; intégration métier à construire.", { if (stack.size > 1) stack.removeAt(stack.lastIndex) }, "Retour")
+                                }
                             })
                     }
                 }
