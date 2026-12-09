@@ -132,3 +132,8 @@ SQL PostgreSQL jetable avec auth.uid simulé : scénario écrit, non exécuté a
 
 ### Dernier contrôle passe 3
 CI 48299639431 (b88b2a15) : SUCCESS confirmé, Web et Android. CI 48299892626 (fcea7604) en cours et CI 48300199679 (3f774f55, durcissement RLS) en attente au dernier contrôle. Les nouvelles recettes PostgreSQL isolé et E2E import par lot ne sont pas encore attestées vertes. La réussite intermédiaire ne clôture pas la passe.
+
+
+## Passe 4 — premier incrément multisource
+- CI 48299892626 et 48300199679 : SUCCESS constatés ; PostgreSQL jetable et recette E2E sur SHA de passe 3, pas de serveur hébergé.
+- 5/5 assertions nouvelles testées directement dans V8 sur knowledge.mjs préparé ; fichier Node pass4.test.mjs inclus dans glob npm existant. Qualification CI du nouveau SHA non encore attestée. 32 liens dont 5 vidéos, pas d'inférence, pas de copie de contenu tiers ni de validation scientifique.

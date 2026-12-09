@@ -1,4 +1,4 @@
-import {references,coachReply} from './knowledge.mjs';
+import {references,coachReply,topicSources} from './knowledge.mjs';
 import {farmOverview} from './overview.mjs';
 // Deterministic, local recommendations with provenance; no inference model or diagnosis.
 export function farmBrain(s,farmId,asOf){
@@ -6,10 +6,10 @@ export function farmBrain(s,farmId,asOf){
  const actions=[];
  const add=(key,priority,count,message,sources=[])=>actions.push({key,priority,count,message,sources});
  if(x.commerce.heldLots)add('recall',0,x.commerce.heldLots,'Maintenir les lots rappelés bloqués et examiner les dossiers.');
- if(x.health.alerts)add('health',0,x.health.alerts,'Examiner les alertes sanitaires et demander un avis qualifié.',['fao-ipm','iita-cassava']);
+ if(x.health.alerts)add('health',0,x.health.alerts,'Examiner les alertes sanitaires et demander un avis qualifié.',topicSources('health'));
  if(x.health.due)add('care',1,x.health.due,'Réaliser les observations de suivi à échéance.');
  if(x.production.overdueTasks)add('plans',1,x.production.overdueTasks,'Examiner les tâches agricoles à échéance.');
- if(!x.geo.lastWeatherDate&&!x.geo.importedClimateDays)add('climate',2,0,'Obtenir des données météo datées avant une décision sensible.');
+ if(!x.geo.lastWeatherDate&&!x.geo.importedClimateDays)add('climate',2,0,'Obtenir des données météo datées avant une décision sensible.',topicSources('climate'));
  if(x.production.nurseryPlants!=='0')add('nursery',2,x.production.nurseryPlants,'Vérifier les transferts de plants et le calendrier du cycle.');
  return {farmId,asOf,actions:actions.sort((a,b)=>a.priority-b.priority),mode:'local_rules',requiresHumanDecision:true,diagnosis:null,verified:false};
 }
