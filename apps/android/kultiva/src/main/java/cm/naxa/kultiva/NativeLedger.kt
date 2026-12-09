@@ -2,10 +2,26 @@ package cm.naxa.kultiva
 import kotlinx.serialization.Serializable
 import java.math.BigInteger
 
-@Serializable data class LocalLedgerEntry(val id:String,val farmId:String,val date:String,val reference:String,val debit:String,val credit:String,val amountXaf:Long,val reversalOf:String?=null,val sourceOrderId:String?=null,val sourcePart:Int?=null)
+@Serializable data class LocalLedgerEntry(val id:String,val farmId:String,val date:String,val reference:String,val debit:String,val credit:String,val amountXaf:Long,val reversalOf:String?=null,val sourceOrderId:String?=null,val sourcePart:Int?=null,val sourceAllocationId:String?=null)
 @Serializable data class LocalLedgerClosure(val id:String,val farmId:String,val date:String,val reference:String)
 data class LocalDeliverySource(val orderId:String,val part:Int,val reference:String,val amountXaf:Long,val recognized:Boolean)
+data class LocalDistributionSource(val allocationId:String,val date:String,val reference:String,val amountXaf:Long,val recognized:Boolean)
 object NativeLedger {
+ fun distributionSources(s:FarmState,farmId:String):List<LocalDistributionSource>{
+  val result=mutableListOf<LocalDistributionSource>()
+  for(p in s.nativePurchases.filter{it.farmId==farmId&&it.received}){
+   val amount=p.amountXaf?:continue
+   if(amount<=0||p.quantityG<=0)continue
+   val total=BigInteger.valueOf(amount);val qty=BigInteger.valueOf(p.quantityG);var prior=BigInteger.ZERO
+   for(a in s.nativeAllocations.filter{it.farmId==farmId&&it.purchaseId==p.id}){
+    val next=prior+BigInteger.valueOf(a.quantityG)
+    if(a.quantityG<=0||next>qty)break
+    val cost=(next*total/qty-prior*total/qty).longValueExact();prior=next
+    result.add(LocalDistributionSource(a.id,a.date,a.reference,cost,s.ledgerEntries.any{it.farmId==farmId&&it.sourceAllocationId==a.id}))
+   }
+  }
+  return result
+ }
  fun deliverySources(s:FarmState,farmId:String):List<LocalDeliverySource> =
   s.orders.filter{it.farmId==farmId&&Commerce.deliveredXaf(it)>0}.flatMap{o->
    val parts=if(o.deliveryParts.isNotEmpty())o.deliveryParts else listOf(NativeDeliveryPart(Commerce.deliveredG(o),Commerce.deliveredXaf(o),o.deliveryReference?:""))
@@ -21,7 +37,7 @@ object NativeLedger {
   val next=when(c.kind){
    "ledger.close"->{if(s.ledgerClosures.any{it.id==c.entityId}||own.none{it.date<=c.date})return no()
     s.copy(ledgerClosures=s.ledgerClosures+LocalLedgerClosure(c.entityId,c.farmId,c.date,c.reference.trim()))}
-   "ledger.post","ledger.reverse","ledger.delivery"->{
+   "ledger.post","ledger.reverse","ledger.delivery","ledger.distribution"->{
     if(s.ledgerEntries.any{it.id==c.entityId})return no()
     val entry=if(c.kind=="ledger.post"){
      if(!account.matches(c.name)||!account.matches(c.type)||c.name==c.type||c.studioValue !in 1..9007199254740991L)return no()
@@ -30,6 +46,10 @@ object NativeLedger {
      val part=deliverySources(s,c.farmId).find{it.orderId==c.plotId&&it.part.toLong()==c.studioSecond}?:return no()
      if(part.recognized||!account.matches(c.name)||!account.matches(c.type)||c.name==c.type)return no()
      LocalLedgerEntry(c.entityId,c.farmId,c.date,c.reference.trim(),c.name,c.type,part.amountXaf,sourceOrderId=part.orderId,sourcePart=part.part)
+    }else if(c.kind=="ledger.distribution"){
+     val source=distributionSources(s,c.farmId).find{it.allocationId==c.plotId}?:return no()
+     if(source.recognized||source.amountXaf<=0||c.date<source.date||!account.matches(c.name)||!account.matches(c.type)||c.name==c.type)return no()
+     LocalLedgerEntry(c.entityId,c.farmId,c.date,c.reference.trim(),c.name,c.type,source.amountXaf,sourceAllocationId=source.allocationId)
     }else{
      val original=own.find{it.id==c.plotId}?:return no()
      if(original.reversalOf!=null||own.any{it.reversalOf==original.id}||c.date<original.date)return no()

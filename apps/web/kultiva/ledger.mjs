@@ -13,6 +13,20 @@ export function deliverySources(s,farmId){
   parts.forEach((p,i)=>{if(Number.isSafeInteger(p.amountXaf)&&p.amountXaf>0&&label(p.reference))out.push({orderId:o.id,part:i,reference:p.reference,amountXaf:p.amountXaf,recognized:(s.ledgerEntries??[]).some(e=>e.farmId===farmId&&e.sourceOrderId===o.id&&e.sourcePart===i)})});
  }return out;
 }
+// Costs are calculated in immutable journal order, not rounded independently.
+export function distributionSources(s,farmId){
+ const result=[];
+ for(const r of (s.procurementReceipts??[]).filter(x=>x.farmId===farmId)){
+  if(!Number.isSafeInteger(r.amountXaf)||r.amountXaf<=0||!Number.isSafeInteger(r.quantityG)||r.quantityG<=0)continue;
+  let prior=0n;const total=BigInt(r.amountXaf),qty=BigInt(r.quantityG);
+  for(const a of (s.procurementAllocations??[]).filter(x=>x.farmId===farmId&&x.receiptId===r.id)){
+   if(!Number.isSafeInteger(a.quantityG)||a.quantityG<=0||prior+BigInt(a.quantityG)>qty)break;
+   const next=prior+BigInt(a.quantityG),cost=next*total/qty-prior*total/qty;prior=next;
+   result.push({allocationId:a.id,date:a.date,reference:a.reference,amountXaf:Number(cost),recognized:(s.ledgerEntries??[]).some(x=>x.farmId===farmId&&x.sourceAllocationId===a.id)});
+  }
+ }
+ return result;
+}
 export function applyLedger(s,c){
  if(s?.schema!==1||!c||![c.id,c.farmId,c.entityId].every(id)||c.expectedVersion!==0)return no('INVALID_COMMAND');
  const prior=s.outbox.find(e=>e.id===c.id);if(prior)return JSON.stringify(prior.command)===JSON.stringify(c)?{ok:true,state:s,duplicate:true}:no('EVENT_ID_COLLISION');
@@ -33,6 +47,10 @@ export function applyLedger(s,c){
    const part=deliverySources(s,c.farmId).find(x=>x.orderId===p.orderId&&x.part===p.part);
    if(!part||part.recognized||!account(p.debit)||!account(p.credit)||p.debit===p.credit)return no('INVALID_DELIVERY_SOURCE');
    debit=p.debit;credit=p.credit;amountXaf=part.amountXaf;source={sourceOrderId:part.orderId,sourcePart:part.part};
+  }else if(c.kind==='ledger.distribution'){
+   const x=distributionSources(s,c.farmId).find(x=>x.allocationId===p.allocationId);
+   if(!x||x.recognized||x.amountXaf<=0||p.date<x.date||!account(p.debit)||!account(p.credit)||p.debit===p.credit)return no('INVALID_DISTRIBUTION_SOURCE');
+   debit=p.debit;credit=p.credit;amountXaf=x.amountXaf;source={sourceAllocationId:x.allocationId};
   }else if(c.kind==='ledger.reverse'){
    const original=own.find(e=>e.id===p.originalId);
    if(!original||original.reversalOf||own.some(e=>e.reversalOf===original.id)||p.date<original.date)return no('INVALID_REVERSAL');

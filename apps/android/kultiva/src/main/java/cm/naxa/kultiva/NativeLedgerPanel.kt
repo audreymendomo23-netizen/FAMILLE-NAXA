@@ -25,6 +25,10 @@ import java.util.Locale
    Text("Livraison "+x.reference+" · "+x.amountXaf+" FCFA · "+(if(x.recognized)"déjà journalisée (historique)" else "à rapprocher"))
    if(!x.recognized)OutlinedButton(enabled=enabled,onClick={submit(FarmCommand(UUID.randomUUID().toString(),"ledger.delivery",farmId,UUID.randomUUID().toString(),name=debit.trim().uppercase(Locale.ROOT),type=credit.trim().uppercase(Locale.ROOT),date=date,reference=ref,plotId=x.orderId,studioSecond=x.part.toLong()))}){Text("Journaliser cette livraison (créance déclarée)")}
   }
+  NativeLedger.distributionSources(s,farmId).forEach{x->
+   Text("Distribution "+x.reference+" · coût déclaré "+x.amountXaf+" FCFA · "+(if(x.recognized)"déjà journalisé" else if(x.amountXaf==0L)"arrondi à zéro" else "à journaliser"))
+   if(!x.recognized&&x.amountXaf>0)OutlinedButton(enabled=enabled,onClick={send("ledger.distribution",x.allocationId)}){Text("Journaliser le coût de distribution")}
+  }
   NativeLedger.balances(s,farmId).forEach{(code,balance)->Text("$code : $balance FCFA (solde débiteur net)")}
   s.ledgerEntries.filter{it.farmId==farmId}.forEach{e->Text(e.date+" · "+e.reference+" · "+e.debit+" / "+e.credit+" · "+e.amountXaf+" FCFA");if(e.reversalOf==null&&s.ledgerEntries.none{it.farmId==farmId&&it.reversalOf==e.id})OutlinedButton(enabled=enabled,onClick={send("ledger.reverse",e.id)}){Text("Contrepasser "+e.reference)}}
   s.ledgerClosures.filter{it.farmId==farmId}.forEach{Text("Période clôturée au "+it.date+" · "+it.reference)}

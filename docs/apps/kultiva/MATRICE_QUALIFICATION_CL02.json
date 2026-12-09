@@ -663,6 +663,16 @@
           "file": "NativeLedger.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
+        },
+        {
+          "file": "cl02_distribution_value.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeDistributionValueTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
         }
       ],
       "gates": {
@@ -686,6 +696,16 @@
         },
         {
           "file": "NativeLedger.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "cl02_distribution_value.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeDistributionValueTest.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
         }
@@ -760,6 +780,16 @@
         },
         {
           "file": "cl02_allocation.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "cl02_distribution_value.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeDistributionValueTest.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
         }
