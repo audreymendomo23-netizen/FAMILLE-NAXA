@@ -27,4 +27,11 @@ await check('comparative reporting omits forbidden at either date and exact delt
  const changed=await run('report-compare',q,learner,{preview:async(ctx,m)=>{const a=await previewCompare(ctx,m);if(a.body&&m.asOf===q.asOf)a.body.policyVersion=2;return a}});assert.equal(changed.rows[0].status,'NOT_COMPARABLE');assert.equal(changed.rows[0].delta,null);
  await assert.rejects(()=>run('report-compare',{...q,previousAsOf:q.asOf},learner,{preview:previewCompare}),/INVALID_INPUT/);
 });
+await check('PDF export has valid cross references, only authorized rows and literal escaped text',async()=>{
+ const r=await run('report-pdf',d,learner,{preview});assert.equal(r.status,'PARTIAL');assert.equal(r.rowCount,1);assert.equal(r.excludedCount,1);assert.equal(r.format,'application/pdf');
+ const pdf=Buffer.from(r.base64,'base64').toString('ascii');assert.match(pdf,/^%PDF-1\.4/);assert.equal(pdf.includes('Hidden indicator'),false);assert.ok(pdf.includes('=2+2'));assert.ok(pdf.includes('Lectures independantes'));assert.ok(pdf.includes('50,00 %'));
+ const start=Number(/startxref\n(\d+)\n%%EOF/.exec(pdf)[1]);assert.equal(pdf.slice(start,start+4),'xref');
+ const entries=pdf.slice(start).split('\n');const count=Number(entries[1].split(' ')[1]);for(let i=1;i<count;i++){const offset=Number(entries[i+2].slice(0,10));assert.ok(pdf.slice(offset).startsWith(i+' 0 obj\n'))}
+ await assert.rejects(()=>run('report-pdf',d,{...learner,capabilities:[]},{preview}),/FORBIDDEN/);
+});
 console.log('NAXA360_PILOTAGE_PASS '+n);
