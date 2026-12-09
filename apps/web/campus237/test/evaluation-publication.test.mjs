@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {prepareEvaluationPublication as prepare} from '../src/evaluation-publication.mjs';
+const scope={schoolId:'school',classId:'class',subjectId:'math',periodId:'period'};
+const evaluation={...scope,id:'exam',status:'review',maximum:20,version:1},assignment={...scope,active:true,teacherId:'teacher'};
+const result=(studentId,score)=>({studentId,score,evaluationId:'exam',status:'validated',validatedBy:'teacher',validationId:'v-'+studentId});
+const input={evaluation,assignment,actorId:'teacher',expectedStudents:['a','b'],results:[result('a',16),result('b',10)]};
+test('all expected reviewed results ready, never published locally',()=>assert.equal(prepare(input).status,'ready_for_server_publication'));
+test('incomplete, duplicate, foreign and invalid results rejected',()=>{for(const results of [[result('a',16)],[result('a',16),result('a',10)],[result('a',16),result('c',10)],[result('a',21),result('b',10)]])assert.equal(prepare({...input,results}).status,'not_ready')});
+test('scope and teacher assignment enforced',()=>{assert.equal(prepare({...input,assignment:{...assignment,schoolId:'other'}}).status,'not_ready');assert.equal(prepare({...input,actorId:'other'}).status,'not_ready')});
+test('qualified absence is not zero; unqualified absence rejected',()=>{const absent={...result('b',null),status:'absent',reason:'justified',exceptionRuleId:'rule'};const out=prepare({...input,results:[result('a',16),absent]});assert.equal(out.records[1].score,null);assert.equal(prepare({...input,results:[result('a',16),{...absent,exceptionRuleId:null}]}).status,'not_ready')});
+test('already published evaluation cannot be re-published by this gate',()=>assert.equal(prepare({...input,evaluation:{...evaluation,status:'published'}}).status,'not_ready'));

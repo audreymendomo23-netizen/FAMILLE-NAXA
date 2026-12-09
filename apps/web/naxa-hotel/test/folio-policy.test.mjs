@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {prepareFolioCharge as prepare} from '../src/folio-policy.mjs';
+const stay={id:'stay',organizationId:'org',siteId:'hotel',roomId:'room',status:'open'};
+const order={sourceApp:'zipple',status:'confirmed',paymentStatus:'unpaid',currency:'XAF',amount:2500,orderRef:'ticket',servicePointId:'bar',organizationId:'org',hotelSiteId:'hotel'};
+const authorization={allowed:true,authorizationId:'auth',staffId:'staff',stayId:'stay',roomId:'room',organizationId:'org',siteId:'hotel',orderRef:'ticket',servicePointId:'bar',amount:2500};
+const input={stay,order,authorization,existingOrderRefs:[]};
+test('authorized unpaid confirmed order ready for transaction only',()=>{const r=prepare(input);assert.equal(r.status,'ready_for_server_transaction');assert.equal(r.amount,2500)});
+test('closed stay, cancelled or paid order rejected',()=>{for(const change of [{stay:{...stay,status:'closed'}},{order:{...order,status:'cancelled'}},{order:{...order,paymentStatus:'paid'}}])assert.equal(prepare({...input,...change}).status,'rejected')});
+test('room, organization, point, amount and authorization mismatch rejected',()=>{for(const change of [{roomId:'other'},{organizationId:'other'},{servicePointId:'restaurant'},{amount:1},{allowed:false}])assert.equal(prepare({...input,authorization:{...authorization,...change}}).status,'rejected')});
+test('duplicate order rejected and QR alone cannot authorize',()=>{assert.equal(prepare({...input,existingOrderRefs:['ticket']}).reason,'DUPLICATE_ORDER');assert.equal(prepare({...input,authorization:null}).status,'rejected')});
