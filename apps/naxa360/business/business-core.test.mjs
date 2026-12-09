@@ -354,4 +354,34 @@ await check('restore policy is new draft and requires independent publication',a
  await run('policy-restore-draft',{id:'recurrence',sourceVersion:1,newVersion:3,reason:'Restore monthly'});const p=s.policies.find(x=>x.id==='recurrence'&&x.version===3);assert.equal(p.status,'draft');assert.equal(p.value.intervalMonths,1);assert.equal(p.restoredFrom,1);
  await assert.rejects(()=>run('policy-publish',{id:'recurrence',version:3}),/SELF_APPROVAL/);await run('policy-publish',{id:'recurrence',version:3},other);assert.equal(s.policies.find(x=>x.id==='recurrence'&&x.version===1).value.intervalMonths,1);
 });
+
+await check('CRM multisite and relations require access to both endpoints',async()=>{
+ await publish('relationships','relationship-catalogue',{siteKinds:[{id:'branch',label:'Branch'}],relationKinds:[{id:'partner',label:'Partner'}]});
+ const owner={...ctx,accessMode:'scoped',capabilities:['crm'],eligibleOwners:['a','b']},outsider={...owner,actorId:'b'};
+ await run('party-create',{id:'site-owner',kind:'organization',name:'Owner',sourceRef:null},owner);
+ await run('party-create',{id:'related-client',kind:'organization',name:'Related',sourceRef:null},outsider);
+ const d={id:'site-1',partyId:'site-owner',policyId:'relationships',version:1,kindId:'branch',label:'Branch',address:'Synthetic address',expectedRevision:0,active:true};
+ await run('site-save',d,owner);await assert.rejects(()=>run('site-save',{...d,expectedRevision:1},outsider),/FORBIDDEN/);
+ const l={id:'rel-1',partyId:d.partyId,relatedPartyId:'related-client',policyId:d.policyId,version:1,kindId:'partner',expectedRevision:0,active:true,reason:'Review'};
+ await assert.rejects(()=>run('relation-save',l,owner),/FORBIDDEN/);
+ const granted={...owner,objectGrants:[{partyId:l.relatedPartyId,capability:'crm'}]};await run('relation-save',l,granted,{},'rel-once');
+ assert.equal(businessView(s,owner).partyRelations.length,0);assert.equal(businessView(s,granted).partyRelations.length,1);
+ await assert.rejects(()=>run('relation-save',l,owner,{},'rel-once'),/FORBIDDEN/);
+ assert.equal((await run('party-timeline',{partyId:d.partyId},granted)).sites[0].id,d.id);
+});
+await check('scoped CSV import is atomic and export protects denied rows and formulas',async()=>{
+ const c={...ctx,accessMode:'scoped',capabilities:['crm'],eligibleOwners:['a','b']};
+ const csv='id,kind,name,sourceRef\r\nimport-a,organization,"A, Ltd",source-a\r\nimport-b,person,=FORMULA,\r\n';
+ const d={csv};assert.equal((await run('crm-import',d,c,{},'csv-import')).count,2);
+ assert.equal((await run('crm-import',d,c,{},'csv-import')).replayed,true);
+ await assert.rejects(()=>run('crm-import',{csv:'id,kind,name,sourceRef\nnew-c,person,New,\nimport-a,person,Duplicate,\n'},c),/ALREADY_EXISTS/);assert.equal(s.parties.some(x=>x.id==='new-c'),false);
+ const e=await run('crm-export',{afterId:null,limit:100},c);assert.ok(e.csv.includes("'=FORMULA"));assert.ok(e.csv.includes('"A, Ltd"'));assert.ok(!e.csv.includes('related-client'));
+ const admin={...c,capabilities:['crm','portfolio-admin']};await run('portfolio-transfer',{partyId:'import-a',expectedRevision:1,actorId:'b',reason:'Transfer'},admin);
+ await assert.rejects(()=>run('crm-import',d,c,{},'csv-import'),/FORBIDDEN/);
+});
+await check('configuration preview compares draft and published without mutation',async()=>{
+ await run('policy-save',{id:'relationships',kind:'relationship-catalogue',version:2,value:{siteKinds:[{id:'branch',label:'New label'}],relationKinds:[{id:'partner',label:'Partner'}]}});
+ const d={id:'relationships',version:2},r=await run('policy-preview',d);assert.equal(r.classification,'SCHEMA_DIFF_ONLY_NO_EFFECT_SIMULATION');assert.deepEqual(r.changes.map(x=>x.key),['siteKinds']);
+ assert.equal(s.policies.find(x=>x.id===d.id&&x.version===2).status,'draft');await assert.rejects(()=>run('policy-preview',d,{...ctx,capabilities:['crm']}),/FORBIDDEN/);
+});
 console.log('NAXA360_BUSINESS_CORE_PASS '+n);

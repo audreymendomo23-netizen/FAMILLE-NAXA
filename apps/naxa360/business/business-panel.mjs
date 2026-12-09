@@ -33,6 +33,20 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
   list('Clients et organisations',state.parties,p=>p.name+' · '+p.kind);
   if(state.accessMode==='scoped')list('Portefeuilles',state.portfolio,p=>p.partyId+' · '+(p.ownerId??'Sans propriétaire')+' · v'+p.revision);list('Contacts',state.contacts,p=>p.name+' · '+p.partyId);
   form('Ajouter un client',[['kind','Type','select',[['person','Personne'],['organization','Organisation']]],['name','Nom'],['sourceOptional','Référence source (facultatif)']],'party-create',v=>({id:newId(),kind:v.kind,name:v.name,sourceRef:v.sourceOptional||null}));
+  list('Sites clients',state.partySites??[],x=>x.partyId+' · '+x.label+' · '+x.address+(x.active?'':' · Inactif'));
+  list('Relations clients',state.partyRelations??[],x=>x.partyId+' → '+x.relatedPartyId+' · '+x.kindId+(x.active?'':' · Inactive'));
+  for(const p of state.availablePolicies.filter(x=>x.kind==='relationship-catalogue')){
+   form('Ajouter un site — '+p.id,[['partyId','Client','select',opt(activeParties())],['kindId','Type','select',p.catalogue.siteKinds.map(x=>[x.id,x.label])],['label','Nom'],['address','Adresse']],'site-save',v=>({id:newId(),...v,policyId:p.id,version:p.version,expectedRevision:0,active:true}));
+   form('Ajouter une relation — '+p.id,[['partyId','Client','select',opt(activeParties())],['relatedPartyId','Fiche liée','select',opt(activeParties())],['kindId','Type','select',p.catalogue.relationKinds.map(x=>[x.id,x.label])],['reason','Motif']],'relation-save',v=>({id:newId(),...v,policyId:p.id,version:p.version,expectedRevision:0,active:true}));
+   for(const x of (state.partySites??[]).filter(x=>x.policyId===p.id))form('Modifier site — '+x.label,[['kindId','Type','select',p.catalogue.siteKinds.map(t=>[t.id,t.label])],['label','Nom'],['address','Adresse'],['active','État','select',[['yes','Actif'],['no','Inactif']]]],'site-save',v=>({id:x.id,partyId:x.partyId,policyId:p.id,version:p.version,kindId:v.kindId,label:v.label,address:v.address,active:v.active==='yes',expectedRevision:x.revision}));
+   for(const x of (state.partyRelations??[]).filter(x=>x.policyId===p.id))form('Modifier relation — '+x.id,[['kindId','Type','select',p.catalogue.relationKinds.map(t=>[t.id,t.label])],['active','État','select',[['yes','Active'],['no','Inactive']]],['reason','Motif']],'relation-save',v=>({id:x.id,partyId:x.partyId,relatedPartyId:x.relatedPartyId,policyId:p.id,version:p.version,kindId:v.kindId,active:v.active==='yes',reason:v.reason,expectedRevision:x.revision}));
+  }
+  if(state.accessMode==='scoped'){
+   const importer=el('form');importer.append(el('h3','Importer un portefeuille CSV'),el('p','Colonnes : id,kind,name,sourceRef. Création uniquement, sans doublon.'));
+   const input=el('input');input.type='file';input.accept='.csv,text/csv';input.required=true;const send=el('button','Importer');send.type='submit';importer.append(input,send);body.append(importer);
+   importer.onsubmit=async e=>{e.preventDefault();if(busy||pending||locked)return;const file=input.files?.[0];if(!file||file.size>65536){status.textContent='Fichier CSV de 64 Kio maximum.';return}busy=true;send.disabled=true;try{const csv=await file.text();if(locked||active!=='customer')return;busy=false;await submit({requestId:newId(),action:'crm-import',data:{csv}})}catch{status.textContent='Lecture impossible.'}finally{busy=false;send.disabled=false}};
+  }
+  form('Exporter mon portefeuille',[],'crm-export',()=>({afterId:null,limit:100}));
   form('Ajouter un contact',[['partyId','Client','select',opt(activeParties())],['name','Nom'],['emailOptional','Email (facultatif)','email'],['phoneOptional','Téléphone international (facultatif)']],'contact-create',v=>({id:newId(),partyId:v.partyId,name:v.name,email:v.emailOptional||null,phone:v.phoneOptional||null}));
   form('Ajouter une note',[['partyId','Client','select',opt(activeParties())],['note','Note']],'party-note',v=>v);
   list('Segmentation du portefeuille',state.segments??[],x=>x.partyId+' · '+x.policyId+' · '+(x.segmentId??'Non classé')+' · v'+x.revision);
@@ -157,6 +171,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
    form('Enregistrer une décision sur devis',[['doc','Devis émis','select',state.documents.filter(d=>d.kind==='quote'&&d.status==='issued'&&d.issuedDigest).map(d=>[d.id+'|'+d.version,d.title])],['decision','Décision','select',[['accepted','Accepté'],['declined','Refusé']]],['evidenceRef','Référence de la preuve']],'document-decision',v=>{const [id,version]=v.doc.split('|');return {id,version:Number(version),decision:v.decision,evidenceRef:v.evidenceRef}});
  }else if(active==='config'){
   list('Configurations',state.policies,p=>p.id+' · '+p.kind+' · v'+p.version+' · '+p.status);
+  for(const p of state.policies.filter(x=>x.status==='draft'))form('Prévisualiser les changements — '+p.id,[],'policy-preview',()=>({id:p.id,version:p.version}));
   for(const p of state.availablePolicies.filter(x=>x.kind==='organization-assignments'))form('Consulter les affectations — '+p.id,[['asOf','Date UTC','datetime-local']],'organization-active-read',v=>({policyId:p.id,version:p.version,asOf:at(v.asOf)}));
   if(has('config-author')){
    const base=[['id','Identifiant de la règle'],['version','Version','number']];
@@ -174,6 +189,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
    for(const [kind,label] of [['portfolio-delegation','Délégation temporaire CRM'],['appointment-catalogue','Agenda terrain'],['document-retention','Gouvernance documentaire']])form(label,[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind,version:numeric(v.version),value:JSON.parse(v.configuration)}));
    for(const [kind,label] of [['staff-review','Rapports et évaluations commerciales'],['discount-policy','Politique de remise']])form(label,[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind,version:numeric(v.version),value:JSON.parse(v.configuration)}));
    for(const [kind,label] of [['organization-assignments','Affectations temporelles'],['contract-recurrence','Échéancier contractuel']])form(label,[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind,version:numeric(v.version),value:JSON.parse(v.configuration)}));
+   form('Catalogue de sites et relations',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'relationship-catalogue',version:numeric(v.version),value:JSON.parse(v.configuration)}));
    form('Restaurer une version en brouillon',[['id','Règle'],['sourceVersion','Version source','number'],['newVersion','Nouvelle version','number'],['reason','Motif']],'policy-restore-draft',v=>({id:v.id,sourceVersion:numeric(v.sourceVersion),newVersion:numeric(v.newVersion),reason:v.reason}));
    form('Règles de qualification',[...base,['weights','Pondérations JSON (10000 au total)'],['bands','Seuils JSON (minBps, segmentId)']],'policy-save',v=>({id:v.id,kind:'crm-qualification',version:numeric(v.version),value:{weights:JSON.parse(v.weights),bands:JSON.parse(v.bands)}}));
    form('Territory Studio',[...base,['territories','Territoires JSON (id, label, owners)']],'policy-save',v=>({id:v.id,kind:'territory-routing',version:numeric(v.version),value:{territories:JSON.parse(v.territories)}}));
@@ -252,6 +268,17 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
  async function submit(command){if(locked||busy)return;pending=command;busy=true;refresh.disabled=true;retry.hidden=true;try{const r=await request(command);if(locked)return;
  if(r.code>=500){status.textContent='Réponse non confirmée. Réessayez la même demande.';retry.hidden=false;return}
  pending=null;if(r.code!==200){if(r.code===401||r.code===403){clearReports();state=null;nav.replaceChildren();body.replaceChildren();}status.textContent=errors[r.status]??'Action refusée.';return}
+ if(command.action==='crm-export'){
+  const view=el('section');view.append(el('h3','Export portefeuille'),el('p',r.count+' fiches autorisées'));
+  const field=el('textarea');field.readOnly=true;field.value=r.csv;field.rows=6;view.append(field);body.append(view);
+  if(r.nextAfterId)form('Exporter la page suivante',[],'crm-export',()=>({afterId:r.nextAfterId,limit:100}));
+  status.textContent='Export prêt à copier.';return;
+ }
+ if(command.action==='policy-preview'){
+  body.append(el('h3','Aperçu des modifications — sans simulation des effets'));
+  for(const x of r.changes??[])body.append(el('p',x.key+' : '+JSON.stringify(x.before)+' → '+JSON.stringify(x.after)));
+  status.textContent='Aucune publication effectuée.';return;
+ }
  if(command.action==='knowledge-search'){
   body.append(el('h3','Base de connaissances'));
   for(const x of r.articles??[])body.append(el('h4',x.title),el('p',x.body));
@@ -344,7 +371,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
  if(command.action==='report-compare'){clearReports();const view=el('section');view.append(el('h3','Évolution des indicateurs'));for(const p of r.rows)view.append(el('p',p.label+' : '+p.previous+' → '+p.current+' · '+(p.delta?p.delta.value+' '+p.delta.unit:'Non comparable')));const url=URL.createObjectURL(new Blob([r.csv],{type:'text/csv;charset=utf-8'})),a=el('a','Télécharger la comparaison CSV');reportUrls.add(url);a.href=url;a.download='naxa360-comparaison.csv';view.append(a);body.append(view);status.textContent='Comparaison de lectures indépendantes.';return}
  if(command.action==='report-pdf'||(command.action==='report-scheduled'&&r.format==='application/pdf')){clearReports();const bytes=Uint8Array.from(atob(r.base64),x=>x.charCodeAt(0));if(r.format!=='application/pdf'||new TextDecoder().decode(bytes.subarray(0,8))!=='%PDF-1.4'){status.textContent='Rapport PDF invalide.';return}const url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'})),a=el('a','Télécharger le rapport PDF');reportUrls.add(url);a.href=url;a.download='naxa360-report.pdf';body.append(a);status.textContent='Rapport '+(r.status==='PARTIAL'?'partiel':'disponible')+' · '+r.rowCount+' indicateur(s).';return}
  if(command.action==='report-export'||(command.action==='report-scheduled'&&typeof r.csv==='string')){clearReports();const blob=new Blob([r.csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=el('a','Télécharger le rapport CSV');reportUrls.add(url);a.href=url;a.download='naxa360-report.csv';a.addEventListener('click',()=>setTimeout(()=>URL.revokeObjectURL(url),1000),{once:true});body.append(a);status.textContent='Rapport '+(r.status==='PARTIAL'?'partiel':'disponible')+' · '+r.rowCount+' indicateur(s).';return}
- if(command.action==='party-timeline'){const view=el('section');view.append(el('h3',r.party.name));for(const a of r.aliases)view.append(el('p','Fiche associée : '+a.name));for(const c of r.contacts)view.append(el('p',c.name));for(const n of r.notes)view.append(el('p',n.at+' · '+n.note));for(const e of r.crmEvents??[])view.append(el('p',e.at+' · '+e.type+' · '+e.id+(e.status?' · '+e.status:'')));body.append(view);status.textContent='Fiche 360 disponible.';return}
+ if(command.action==='party-timeline'){const view=el('section');view.append(el('h3',r.party.name));for(const a of r.aliases)view.append(el('p','Fiche associée : '+a.name));for(const c of r.contacts)view.append(el('p',c.name));for(const n of r.notes)view.append(el('p',n.at+' · '+n.note));for(const x of r.sites??[])view.append(el('p',x.label+' · '+x.address));for(const x of r.relations??[])view.append(el('p',x.kindId+' · '+x.partyId+' → '+x.relatedPartyId));for(const e of r.crmEvents??[])view.append(el('p',e.at+' · '+e.type+' · '+e.id+(e.status?' · '+e.status:'')));body.append(view);status.textContent='Fiche 360 disponible.';return}
  if(command.action==='cockpit-read'){const view=el('section');for(const row of r.rows??[])view.append(el('p',row.label+' : '+describeMetric(row)));body.append(view);status.textContent='Indicateurs disponibles selon les droits et les données.';return}
  busy=false;await reload();if(!locked&&state)status.textContent='Action enregistrée.';
  }catch{if(!locked){status.textContent='Réponse non confirmée. Réessayez la même demande.';retry.hidden=false}}finally{busy=false;if(!locked)refresh.disabled=!!pending}}
