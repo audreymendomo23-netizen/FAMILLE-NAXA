@@ -199,3 +199,13 @@ test('delegation obtains fresh owner authority using caller token, never trusts 
  const foreign=await handle(req({action:'employee_delegation_create',org:id,site:id,employee},'caller'),{...env,employeeDelegationProvider:provider},async()=>json({...authority,role:'seller'}));
  assert.equal(foreign.status,403);assert.equal(issued,1);
 });
+
+test('organization preferences use the caller scope and exact revision, not client-supplied identity',async()=>{
+ let count=0;
+ const fetcher=async(u,i)=>{count++;assert.match(u,/grillad_organization_preference$/);assert.equal(i.headers.Authorization,'Bearer caller');assert.deepEqual(JSON.parse(i.body),{p_org:id,p_site:id,p_mode:'team',p_revision:1});return json({mode:'team',revision:2})};
+ const body={action:'organization_preference_set',org:id,site:id,mode:'team',revision:1};
+ const r=await handle(req(body,'caller'),env,fetcher);
+ assert.equal(r.status,200);assert.deepEqual((await r.json()).result,{mode:'team',revision:2});assert.equal(count,1);
+ const bad=await handle(req({...body,user:id},'caller'),env,async()=>assert.fail('must reject untrusted actor'));
+ assert.ok(bad.status>=400);assert.equal(count,1);
+});
