@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {personnelFileAccess} from '../../src/operations/duo-personnel-file-access.mjs';
+const eq=assert.equal;const x={"employee":{"appId":"naxa-hotel","organizationId":"o","siteId":"s","id":"e"},"document":{"appId":"naxa-hotel","organizationId":"o","siteId":"s","id":"d","employeeId":"e","status":"active","category":"contract","encryptedStorageVerified":true,"privateRef":"private"},"actor":{"appId":"naxa-hotel","organizationId":"o","siteId":"s","id":"u","role":"hr_manager","status":"active"},"grant":{"appId":"naxa-hotel","organizationId":"o","siteId":"s","actorId":"u","employeeId":"e","documentId":"d","status":"active","categories":["contract"],"authorityVerified":true,"expiresAt":200},"now":100};
+test("authorized encrypted file reference",()=>(x=>eq(personnelFileAccess(x).status,'eligible_for_protected_server_access'))(x));
+test("expired grant denied",()=>(x=>eq(personnelFileAccess({...x,now:200}).status,'denied'))(x));
+test("finance cannot read contract",()=>(x=>eq(personnelFileAccess({...x,actor:{...x.actor,role:'finance_manager'}}).reason,'ROLE_DENIED'))(x));

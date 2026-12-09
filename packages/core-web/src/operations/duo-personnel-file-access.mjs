@@ -1,0 +1,8 @@
+// Restricted document access; actual encrypted storage and server authorization required.
+export function personnelFileAccess({employee,document,actor,grant,now}={}){
+ const id=x=>typeof x==='string'&&x.trim()===x&&x.length>0,deny=reason=>({status:'denied',reason});
+ if(!employee||!['naxa-hotel','campus237'].includes(employee.appId)||!['id','organizationId','siteId'].every(k=>id(employee[k]))||!document||!id(document.id)||document.employeeId!==employee.id||document.status!=='active'||!['identity','qualification','contract','attendance','training','evaluation','payroll'].includes(document.category)||document.encryptedStorageVerified!==true||!id(document.privateRef)||!actor||!id(actor.id)||actor.status!=='active'||!['appId','organizationId','siteId'].every(k=>actor[k]===employee[k]&&document[k]===employee[k]&&grant?.[k]===employee[k])||!grant||grant.actorId!==actor.id||grant.employeeId!==employee.id||grant.status!=='active'||grant.documentId!==document.id||!Array.isArray(grant.categories)||!grant.categories.includes(document.category)||!Number.isSafeInteger(now)||now<0||!Number.isSafeInteger(grant.expiresAt)||now>=grant.expiresAt)return deny('PROTECTED_SCOPE_REQUIRED');
+ const self=actor.role==='employee'&&actor.employeeId===employee.id,hr=actor.role==='hr_manager'&&grant.authorityVerified===true,finance=actor.role==='finance_manager'&&document.category==='payroll'&&grant.authorityVerified===true;
+ if(!self&&!hr&&!finance)return deny('ROLE_DENIED');
+ return {status:'eligible_for_protected_server_access',documentId:document.id,privateRef:document.privateRef,category:document.category,auditRequired:true,downloadTokenIssued:false};
+}
