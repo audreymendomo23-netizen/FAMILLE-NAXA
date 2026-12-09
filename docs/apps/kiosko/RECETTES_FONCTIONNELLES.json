@@ -334,7 +334,7 @@
       "criterion": "La marge d'une prestation et d'un produit est calculée à partir des coûts disponibles.",
       "status": "P",
       "module": "M09",
-      "evidence": "Marge FIFO produit, prestation restant"
+      "evidence": "FIFO produit attesté, commission estimée et réelle distinctes pour services 48327654740 ; coûts prestation, marge certifiée et rapprochement fonds restant"
     },
     {
       "id": "RF-18",
@@ -565,7 +565,7 @@
       "criterion": "Corpus agent OM/MoMo et réseaux compatibles : dépôt/retrait/approvisionnement/déstockage/C2C, ordre perturbé, doublon, faux SMS, contrôle du solde et file à classer",
       "status": "P",
       "module": "M03",
-      "evidence": "0019 politique validée, 9 natures déclarables, 3 mappées ; référence absente brouillon, seuil/estimation, SQL 48326713074 ; reste C2C/déstockage/telecom/factures"
+      "evidence": "0019 et 0021 : registre déclaratif principal et services configurables, références uniques dans chaque périmètre, SQL 48327654740 ; rapprochement entre registres, C2C et déstockage complets restant"
     },
     {
       "id": "REUSE-06",
@@ -586,14 +586,14 @@
       "criterion": "CRM, créances, crédit partiel et fidélité éligible ; dépôt/retrait brut ne crée aucun point",
       "status": "P",
       "module": "M07",
-      "evidence": "0020 consommation interne points, consentement et dépassement refusé, SQL 48325372329 ; pas d'avantage LOYABLE, UI et rappels restant"
+      "evidence": "48327654740 PASS CRM échéances CANAL+/ENEO, consentement retrait/rejeu, prépayé sans rappel récurrent ; relances in-app, fidélité interne, récupération brouillon et règlement fournisseur non livrés"
     },
     {
       "id": "REUSE-09",
       "criterion": "Shifts, rôle, pointage facultatif et délégation ; preuve GPS soumise à politique, aucune collecte permanente",
       "status": "P",
       "module": "M08",
-      "evidence": "0020 délégation manager par site et audit, expiration effective SQL 48326713074 ; rôles complets/pointage GPS optionnel restant"
+      "evidence": "48328384226 PASS self attendance linked account, own profile only, sequence, replay, role revocation ; planning et pointage administratif repris, GPS facultatif non intégré, réassociation RH et appareil restant"
     },
     {
       "id": "REUSE-10",
@@ -808,5 +808,45 @@
       "commissions": "mixed",
       "offline": "secure"
     }
+  },
+  "serviceExtension": {
+    "status": "PARTIAL",
+    "scope": "Catalogue extensible, CRM et pointage ; critères d'extension distincts du dénominateur RF/REUSE",
+    "evidence": {
+      "sql": 48328384226,
+      "previousSql": 48327654740,
+      "web": 48328384154,
+      "androidPrevious": 48327916470
+    },
+    "checks": [
+      {
+        "criterion": "Catalogue services paramétrable, service récurrent ou ponctuel",
+        "status": "L"
+      },
+      {
+        "criterion": "CANAL+ échéance client, rappel, renouvellement déclaré et dédoublonnage",
+        "status": "L"
+      },
+      {
+        "criterion": "ENEO facture, retrait et rétablissement des relances, recharge prépayée sans rappel",
+        "status": "L"
+      },
+      {
+        "criterion": "Pointage individuel et administratif, isolation et révocation",
+        "status": "L"
+      },
+      {
+        "criterion": "Commission estimée distincte de la commission réelle, référence facultative en brouillon",
+        "status": "L"
+      },
+      {
+        "criterion": "UI et parité complète Web/Android, push et test appareil",
+        "status": "P"
+      },
+      {
+        "criterion": "Règlement fournisseur, rapprochement financier global et résolution brouillons",
+        "status": "P"
+      }
+    ]
   }
 }
