@@ -399,6 +399,18 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.onNodeWithTag("living-nav-1").assertHasClickAction()
   rule.onNodeWithTag("living-nav-4").assertDoesNotExist()
   rule.onNodeWithTag("living-drawer-open").assertHasClickAction()
+  // Check the actual measured authenticated header, not merely the presence of the image.
+  val brand=rule.onNodeWithTag("living-header-wordmark").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+  val density=rule.activity.resources.displayMetrics.density
+  val avatar=rule.onNodeWithTag("living-profile-avatar").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+  assertTrue("Profile touch target must be at least 48dp",avatar.width>=48*density-1f&&avatar.height>=48*density-1f)
+  assertTrue("Header logo must retain at least 96dp of horizontal space",brand.width>=96*density)
+  assertTrue("Header logo must retain at least 36dp of vertical space",brand.height>=36*density)
+  listOf("living-drawer-open","living-language-menu","living-notifications","living-profile-avatar").forEach{tag->
+   val control=rule.onNodeWithTag(tag).assertIsDisplayed().assertHasClickAction().fetchSemanticsNode().boundsInRoot
+   val overlaps=brand.left<control.right&&brand.right>control.left&&brand.top<control.bottom&&brand.bottom>control.top
+   assertFalse("Header wordmark overlaps "+tag,overlaps)
+  }
   assertDirectDestinations(role)
   // Require the exact role-specific bundled bitmap to be decoded, not just the hero container.
   val photoAsset=if(role=="owner")"images/editorial/dec02/photo-14.jpg" else "images/editorial/cuisine-bleue.jpg"
@@ -606,6 +618,18 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   try{java.io.File(dir,name).outputStream().use{assertTrue(png.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it))}}finally{png.recycle()}
  }
  @Test fun photoDetailNativeWindow(){
+  // Synthetic frame, no personal photo or hardware permission required.
+  val raw=android.graphics.Bitmap.createBitmap(640,480,android.graphics.Bitmap.Config.ARGB_8888)
+  try{
+   raw.eraseColor(android.graphics.Color.BLUE)
+   val encoded=normalizeProfileBitmap(raw)
+   val bytes=android.util.Base64.decode(encoded,android.util.Base64.DEFAULT)
+   assertTrue(bytes.isNotEmpty()&&bytes.size<=262144)
+   val normalized=requireNotNull(android.graphics.BitmapFactory.decodeByteArray(bytes,0,bytes.size))
+   try{assertEquals(384,normalized.width);assertEquals(384,normalized.height)}finally{normalized.recycle()}
+   assertFalse(raw.isRecycled)
+  }finally{raw.recycle()}
+
   rule.setContent{MaterialTheme{Column(Modifier.verticalScroll(rememberScrollState())){LivingPhotoNavigator(androidx.compose.ui.graphics.ImageBitmap(64,64),"fixture","Photo de test","fr",true)}}}
   // Verify explicit memory owners cannot alias or seed a new authorization scope.
   rule.runOnIdle{
@@ -633,6 +657,19 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
    maintenance.pending.value="synthetic event"
    assertEquals("",TenantMaintenanceDraft().title.value)
    assertEquals("",TenantMaintenanceDraft().pending.value)
+   val b5Property=B5RootMemory()
+   val b5Services=B5RootMemory()
+   val listing=b5Property.page("listings")
+   listing.values.value=mapOf("title" to "synthetic draft")
+   listing.pendingId.value="synthetic event"
+   listing.actionOp.value="n5_listing_create"
+   b5Property.selected.value="listings"
+   assertSame(listing,b5Property.page("listings"))
+   assertTrue(b5Property.page("market").values.value.isEmpty())
+   assertTrue(b5Services.page("listings").values.value.isEmpty())
+   assertEquals("",b5Services.page("listings").pendingId.value)
+   assertNull(B5RootMemory().page("listings").actionOp.value)
+   assertEquals("",B5RootMemory().selected.value)
    assertEquals(listOf(0,7,8),livingAdvancedTabs(false,LivingSections.propertyAdvanced))
    assertEquals(listOf(1,3,4,6),livingAdvancedTabs(false,LivingSections.financeAdvanced))
   }
