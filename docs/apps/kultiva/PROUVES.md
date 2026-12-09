@@ -144,3 +144,5 @@ CI 48299639431 (b88b2a15) : SUCCESS confirmé, Web et Android. CI 48299892626 (f
 
 ## Passe 4 alimentation externe
 - 5/5 tests catalogue V8 passés (46 références, 19 vidéos, unicité et garde documentaire), syntaxe intelligence et field-ui passée. Tests NASA mock écrits non exécutés dans V8; CI à qualifier. Pas d'appel réel au service ou vidéo vérifiée en lecture.
+
+- 48303027497 : Web SUCCESS, SQL FAILURE syntaxe délimiteur job 148300068020 ; correction des 2 paires de délimiteurs, fixtures inchangées. Android en cours au contrôle. CI 48303310675 en attente. Nouveau SHA à qualifier.
