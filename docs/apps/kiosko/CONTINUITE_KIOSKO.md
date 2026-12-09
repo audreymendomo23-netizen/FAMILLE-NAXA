@@ -94,3 +94,6 @@ Draft 0006 : calcul FIFO analytique sur intervalles de quantités historiques pa
 Campagne 48292829481: 148264468392 completed success.
 Campagne 48293016116: 148265105302 in_progress sans conclusion.
 Web minimisation 48251925534 SUCCESS ; matrice 48251925358 SUCCESS. Campagne familiale 48251925470 FAILURE et 48292829493 CANCELLED ; pas de verdict familial. État métier toujours PARTIEL : aucun raccordement production, fidélité active/LOYABLE, paie, comptabilité complète et offline natif non attestés. SMS différés.
+
+## 09/12/2026 — B17 budgets et consolidation
+48293016116 / 148265105302 SUCCESS. Draft 0007 budget mensuel par catégorie/site, replay strict, écarts déclaratifs et agrégats multi-sites, refus des totaux si site actif non couvert, marge null si coût inconnu, transferts internes exclus et profit null. Budget initial immuable ; révisions/plan de comptes à construire. Référentiel locations partagé : couverture volontairement conservatrice. Recette locale ajoutée, non attestée. Aucun déploiement ou SMS.
