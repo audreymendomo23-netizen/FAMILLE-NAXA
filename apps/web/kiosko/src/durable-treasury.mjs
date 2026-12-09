@@ -1,6 +1,6 @@
 // Online write-ahead journal, not an offline authorization lease. Reuses authenticated treasury contract and AES-GCM.
 import {sealDraft,openDraft} from './treasury-outbox.mjs';
-import {treasuryCommand,validateTreasuryReceipt} from './treasury-contract.mjs';
+import {treasuryCommand,validateTreasuryReceipt,treasuryOperation} from './treasury-contract.mjs';
 const keyOf=s=>[s.orgId,s.appId,s.siteId,s.userId,s.scopeStamp].join(':');
 export function recoveryMessage(error){
  const code=error?.message;
@@ -31,6 +31,6 @@ export async function createDurableTreasury(scope,invoke,store=indexedRecoverySt
  return Object.freeze({
  async restore(){await authorized();return pending()},
  async stage(command){const current=await authorized();if(current.version!==command.version)throw Error('40001');const row=await sealDraft(s,command,await key(),cryptoApi);await store.add(row);return command},
- async send(expectedEvent){await authorized();const c=await pending();if(!c||c.eventId!==expectedEvent)throw Error('STORAGE_CONFLICT');const p=treasuryCommand(s,c),r=validateTreasuryReceipt(s,p,await invoke('post_manual',p));if(!await store.remove(id,c.eventId))throw Error('STORAGE_CONFLICT');return r}
+ async send(expectedEvent){await authorized();const c=await pending();if(!c||c.eventId!==expectedEvent)throw Error('STORAGE_CONFLICT');const p=treasuryCommand(s,c),r=validateTreasuryReceipt(s,p,await invoke(treasuryOperation(p),p));if(!await store.remove(id,c.eventId))throw Error('STORAGE_CONFLICT');return r}
  })
 }
