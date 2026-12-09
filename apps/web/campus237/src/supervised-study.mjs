@@ -1,0 +1,6 @@
+// §8.4: supervised replacement activity; not actual course confirmation.
+export function supervisedStudy({lesson,actor,event,supervisor}={}){
+ const id=x=>typeof x==='string'&&x.trim()===x&&x.length>0,fail=reason=>({status:'rejected',reason});
+ if(!lesson||!['id','schoolId','classId'].every(k=>id(lesson[k]))||lesson.state!=='absence_confirmed'||!Number.isSafeInteger(lesson.version)||lesson.version<0||!actor||!id(actor.id)||actor.schoolId!==lesson.schoolId||!['director','academic_supervisor'].includes(actor.role)||!event||!id(event.id)||event.expectedVersion!==lesson.version||!['supervised_study','guided_autonomous_work'].includes(event.activity)||!Number.isSafeInteger(event.start)||!Number.isSafeInteger(event.end)||event.start<0||event.end<=event.start||!supervisor||!id(supervisor.id)||supervisor.schoolId!==lesson.schoolId||supervisor.classId!==lesson.classId||supervisor.assignmentVerified!==true)return fail('INVALID_CONTINUITY');
+ return {status:'ready_for_server_transaction',lessonId:lesson.id,schoolId:lesson.schoolId,classId:lesson.classId,eventId:event.id,expectedVersion:lesson.version,activity:event.activity,supervisorId:supervisor.id,start:event.start,end:event.end,actualStartConfirmed:false,notifyAfterCommit:true};
+}

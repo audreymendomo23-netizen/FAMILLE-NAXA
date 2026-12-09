@@ -1,0 +1,6 @@
+// §5.5: existing child, new year, scoped updates, new fee statement.
+export function reenrolmentDraft({previous,student,actor,newYear,feeStatement,updates}={}){
+ const id=x=>typeof x==='string'&&x.trim()===x&&x.length>0,fail=reason=>({status:'rejected',reason});
+ if(!previous||!['id','schoolId','studentId','yearId'].every(k=>id(previous[k]))||!['ENR-10','ENR-11'].includes(previous.state)||!student||student.id!==previous.studentId||student.schoolId!==previous.schoolId||!actor||!id(actor.id)||actor.schoolId!==previous.schoolId||actor.role!=='admissions'||!newYear||!id(newYear.id)||newYear.id===previous.yearId||newYear.schoolId!==previous.schoolId||newYear.open!==true||!feeStatement||feeStatement.yearId!==newYear.id||feeStatement.schoolId!==previous.schoolId||feeStatement.status!=='approved'||!id(feeStatement.id)||!updates||typeof updates!=='object'||Object.keys(updates).some(k=>!['contactRef','addressRef','guardianReviewRef'].includes(k))||Object.values(updates).some(v=>!id(v)))return fail('INVALID_REENROLMENT');
+ return {status:'ready_for_new_draft',studentId:student.id,schoolId:student.schoolId,yearId:newYear.id,priorRecordId:previous.id,feeStatementId:feeStatement.id,updates:{...updates},state:'ENR-00',preservePriorRecord:true,officialMatriculeCreated:false};
+}

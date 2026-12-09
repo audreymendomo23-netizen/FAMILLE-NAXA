@@ -48,3 +48,7 @@ Révision antérieure vérifiée f83d753752182eb4c4e5579daa0b86a43aef1d9c. CDC H
 
 ## Portes communes
 Persistance, endpoints, Identity V2 serveur, RLS, offline, Android, UI, intégrations, tests Node/E2E restent indispensables. Les règles ouvertes ne sont pas inventées. Les candidats ne peuvent être qualifiés de fonctionnalité livrée de bout en bout. Cette matrice doit être décomposée en critères atomiques des chapitres de recette avant clôture.
+
+
+### BULK métier résiduel — séjours, poste, maintenance, réceptions, admissions et continuité pédagogique (09/12/2026)
+Hôtel : changement/prolongation segmentaire réutilisant disponibilité et tarification existantes (recalcul folio/transaction atomique requis), liste d'attente/offre, annulation/no-show sans débit automatique, passation caisse/clés avec double acquittement et validation écart. Commun : maintenance préventive sur plan approuvé, réception partielle achats par lot/péremption (quantités milli, dette séparée). Campus : exceptions ENR-02/12/13/14 et reprise contrôle doublon (transition candidate à qualifier), réinscription nouvelle année avec historique préservé, étude surveillée/travail autonome encadré sans démarrage fictif. 24/24 cas JS isolés, 3 cas séjour avec doubles, 25 tests Node ajoutés dont intégration réelle non exécutée. Acquis conservés. Restent notamment facturation entreprise/avoirs, inventaire, CRM avis, coffre, pédagogie, infirmerie, scan, boutique, réunions, intégrations et parcours complets. Pas de migration ni déploiement, pas de relance manuelle runners. Aucun statut global vert.

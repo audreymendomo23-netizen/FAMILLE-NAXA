@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {stayChangeCore,prepareStayChange} from '../src/stay-change.mjs';
+const eq=assert.equal;const x={"stay":{"organizationId":"o","siteId":"s","id":"st","roomId":"r","arrival":"2027-01-01","departure":"2027-01-03","status":"open","version":1},"target":{"organizationId":"o","siteId":"s","id":"r","roomType":"standard","status":"active"},"actor":{"organizationId":"o","siteId":"s","id":"a","role":"reception"},"event":{"id":"e","expectedVersion":1,"action":"extend","departure":"2027-01-04"},"reservations":[],"rates":[],"online":false};
+const deps={decision:(r,rs,on)=>rs.length?'conflict':on?'server_confirmation_required':'offline_pending',quote:()=>({status:'base_quote',baseTotal:10000})};
+test("extension remains provisional",()=>(x=>eq(stayChangeCore(x,deps).status,'offline_pending'))(x));
+test("conflict blocks",()=>(x=>eq(stayChangeCore({...x,reservations:[{organizationId:'o',siteId:'s',id:'other'}]},deps).reason,'AVAILABILITY_CONFLICT'))(x));
+test("cross site blocked",()=>(x=>eq(stayChangeCore({...x,target:{...x.target,siteId:'z'}},deps).status,'rejected'))(x));
+test('real availability and tariff for extension',()=>assert.equal(prepareStayChange({...x,rates:[{organizationId:'o',siteId:'s',id:'rate',roomType:'standard',from:'2027-01-01',until:'2027-02-01',priority:1,minNights:1,weekdays:[0,1,2,3,4,5,6],amount:10000}]}).baseQuoteXaf,10000));
