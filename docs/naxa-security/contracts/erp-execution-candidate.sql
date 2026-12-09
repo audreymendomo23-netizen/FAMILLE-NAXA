@@ -54,6 +54,7 @@ begin
   agent:=(p_detail->>'agent_id')::uuid;diag:=trim(p_detail->>'reason');
   select * into sh from public.sec_shifts where id=p_target and organization_id=p_org and site_id=p_site for update;
   if not found then raise exception 'shift denied' using errcode='42501';end if;
+  if exists(select 1 from public.sec_business_catalog_events where organization_id=p_org and site_id=p_site and operation='contract_shift_link' and receipt->>'shift_id'=sh.id::text) then raise exception 'linked shift: cancel and replan under replacement assignment' using errcode='22023';end if;
   if sh.state not in ('planned','accepted') or sh.starts_at<=clock_timestamp() or agent=sh.agent_id or length(diag) not between 1 and 200 then raise exception 'invalid replacement' using errcode='22023';end if;
   if not exists(select 1 from public.sec_site_memberships sm join public.sec_memberships x using(organization_id,user_id) where sm.organization_id=p_org and sm.site_id=p_site and sm.user_id=agent and sm.active and x.active and x.role in ('owner','manager','operator')) then raise exception 'agent denied' using errcode='42501';end if;
   perform pg_advisory_xact_lock(hashtextextended(p_org::text||agent::text,10));

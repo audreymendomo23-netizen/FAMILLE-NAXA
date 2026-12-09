@@ -14,6 +14,7 @@ dbexec createdb -U postgres "$restore"
 dbexec pg_restore -U postgres --exit-on-error -d "$restore" < "$tmp/security.dump"
 fingerprint(){
  dbexec psql -U postgres -d "$1" -X -qAt -v ON_ERROR_STOP=1 <<'SQL'
+set search_path=pg_catalog;
 select format('select %L, count(*), md5(coalesce(string_agg(to_jsonb(t)::text, chr(10) order by to_jsonb(t)::text), %L)) from %I.%I t;',schemaname||'.'||tablename,'',schemaname,tablename)
 from pg_tables where schemaname in ('public','sec_private','auth') order by schemaname,tablename
 \gexec
@@ -26,7 +27,7 @@ SQL
 fingerprint security_test > "$tmp/source.txt"
 fingerprint "$restore" > "$tmp/restore.txt"
 test -s "$tmp/source.txt"
-cmp "$tmp/source.txt" "$tmp/restore.txt"
+if ! cmp "$tmp/source.txt" "$tmp/restore.txt"; then diff -u "$tmp/source.txt" "$tmp/restore.txt" | head -80 || true; exit 1; fi
 dbexec psql -U postgres -d "$restore" -X -qAt -v ON_ERROR_STOP=1 <<'SQL'
 begin;
 set local role authenticated;
