@@ -1,0 +1,54 @@
+// CI-only HTTP -> real PostgreSQL. Claims are synthetic; this is not hosted Supabase Auth.
+import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+import {createServer} from 'node:http';
+import {createRpcTransport,readWorkspaceContext} from '../../apps/web/kiosko/src/rpc-transport.mjs';
+import {createWorkspaceBridge} from '../../apps/web/kiosko/src/workspace-bridge.mjs';
+if(process.env.PGHOST!=='127.0.0.1'||process.env.PGDATABASE!=='kiosko_ci')throw Error('LOCAL_ONLY');
+function query(sql){const r=spawnSync('psql',['-X','-qAt','-v','ON_ERROR_STOP=1','-c',sql],{encoding:'utf8'});if(r.status!==0)throw Error(r.stderr||'PSQL_FAILED');return r.stdout.trim()}
+const app=query("select id from famille_core.applications where code='kiosko'"),foreign=query("select id from famille_core.applications where code='campus237'");
+const user='91000000-0000-0000-0000-000000000001',org='92000000-0000-0000-0000-000000000001',site='93000000-0000-0000-0000-000000000001',session='97000000-0000-0000-0000-000000000001';
+const uid=n=>'99000000-0000-0000-0000-'+String(n).padStart(12,'0');
+const lit=v=>"convert_from(decode('"+Buffer.from(v).toString('hex')+"','hex'),'UTF8')";
+function call(op,args,mode='owner'){
+ const claims={session_id:mode==='revoked'?uid(999):session,app_metadata:{active_app_id:mode==='foreign'?foreign:app,...(mode==='setup'?{must_change_password:true}:{})}};
+ return JSON.parse(query("set role "+(mode==='anon'?'anon':'authenticated')+";set request.jwt.claim.sub='"+user+"';set request.jwt.claims='"+JSON.stringify(claims)+"';select public.kiosko_gateway("+lit(op)+","+lit(JSON.stringify(args))+"::jsonb);"));
+}
+const server=createServer(async(req,res)=>{
+ try{if(req.method!=='POST'||req.url!=='/rest/v1/rpc/kiosko_gateway'||req.headers.apikey!=='sb_publishable_local_fixture')throw Error('INVALID_TEST_REQUEST');
+ const mode={'Bearer synthetic-owner-session-token':'owner','Bearer synthetic-setup-session-token':'setup','Bearer synthetic-foreign-session-token':'foreign','Bearer synthetic-revoked-session-token':'revoked'}[req.headers.authorization];if(!mode)throw Error('scope_denied');
+ let body='';for await(const chunk of req){body+=chunk;if(body.length>20000)throw Error('TOO_LARGE')};const x=JSON.parse(body);
+ const r=call(x.p_operation,x.p_args,mode);res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify(r))
+ }catch(e){res.writeHead(403,{'Content-Type':'application/json'});res.end(JSON.stringify({code:/scope_denied|setup_required|permission denied/.test(e.message)?'42501':'22023'}))}
+});
+await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
+try{
+ const invokeFor=mode=>createRpcTransport({origin:'http://127.0.0.1:'+server.address().port,publishableKey:'sb_publishable_local_fixture',allowLoopback:true,getAccessToken:async()=> 'synthetic-'+mode+'-session-token'});
+ const invoke=invokeFor('owner'),context=await readWorkspaceContext(invoke);assert.equal(context.actor,user);assert.equal(context.sites[0].site_id,site);
+ const scope={appCode:'kiosko',orgId:org,appId:app,siteId:site,userId:user},bridge=createWorkspaceBridge(scope,invoke);
+ const start=await bridge.treasury();assert.equal(start.shift_open,true);
+ const cmd={eventId:uid(100),kind:'deposit',network:'OM',amount:100,version:start.version};
+ const posted=await bridge.post(cmd);assert.equal(posted.cash_after,start.cash+100);assert.equal(posted.om_after,start.om-100);assert.deepEqual(await bridge.post(cmd),posted);
+ assert.equal((await bridge.treasury()).version,start.version+1);assert.equal((await bridge.subscription()).workspace_allowed,true);
+ const date=query("select (now() at time zone 'Africa/Douala')::date");assert.equal((await bridge.budget(date.slice(0,7)+'-01')).site_id,site);
+ const p={p_org:org,p_app:app,p_site:site},product=uid(101),supplier=uid(102),customer=uid(103),staff=uid(104);
+ await invoke('create_product',{...p,p_id:product,p_sku:'E2E-SKU',p_name:'Synthetic item',p_price:2000});
+ await invoke('create_supplier',{...p,p_id:supplier,p_name:'Synthetic supplier'});
+ await invoke('post_stock',{...p,p_event:uid(105),p_product:product,p_kind:'receive',p_supplier:supplier,p_qty:10,p_unit:1200,p_version:0});
+ assert.equal((await invoke('post_stock',{...p,p_event:uid(106),p_product:product,p_kind:'sale',p_supplier:null,p_qty:3,p_unit:2000,p_version:1})).stock_after,7);
+ await invoke('create_customer',{...p,p_id:customer,p_name:'Synthetic customer',p_limit:5000});
+ assert.equal((await invoke('post_credit',{...p,p_id:uid(107),p_customer:customer,p_kind:'credit',p_amount:2000,p_reference:'E2E-credit',p_version:0})).balance_after,2000);
+ await invoke('create_staff_profile',{...p,p_id:staff,p_name:'Synthetic staff'});
+ await invoke('post_attendance',{...p,p_id:uid(108),p_staff:staff,p_kind:'in',p_version:0});
+ await invoke('declare_expense',{...p,p_id:uid(109),p_amount:300,p_reference:'E2E-expense',p_category:'transport'});
+ await invoke('declare_commission',{...p,p_id:uid(110),p_network:'OM',p_amount:250,p_reference:'E2E-fee'});
+ const summary=await invoke('management_summary',p);assert.equal(summary.outstanding_credit_xaf,'2000');assert.equal(summary.declared_commissions_xaf,'250');
+ assert.equal((await invoke('commercial_summary',p)).declared_sales_xaf,'6000');
+ assert.equal((await invoke('commercial_margin',{...p,p_from:date,p_to:date})).declared_gross_margin_xaf,'2400');
+ assert.equal((await invoke('group_summary',{p_org:org,p_app:app,p_from:date,p_to:date})).complete_scope,true);
+ for(const mode of ['setup','foreign','revoked'])await assert.rejects(readWorkspaceContext(invokeFor(mode)),/42501/);
+ assert.throws(()=>call('authorized',p),/unknown_operation/);assert.throws(()=>call('read_treasury',{...p,extra:true}),/invalid_args/);
+ assert.throws(()=>call('read_treasury',{...p,p_site:uid(999)}),/scope_denied/);assert.throws(()=>call('workspace_context',{},'anon'),/permission denied/);
+ assert.throws(()=>call('read_treasury',p,'setup'),/scope_denied/);
+ console.log('PASS HTTP / PostgreSQL: scope, treasury replay, billing, budget, commerce, credit, staff, finance and authorization negatives');
+}finally{await new Promise(ok=>server.close(ok))}
