@@ -23,6 +23,7 @@ object NativeSectors {
    "sector.herd.event"->{
     val h=s.nativeHerds.find{it.id==c.entityId&&it.farmId==c.farmId}?:return reject()
     if(h.version!=c.expectedVersion||h.version==Int.MAX_VALUE||!positive(c.studioValue)||!Agriculture.date(c.date)||c.date<h.start||later(s,c,"herd")||!label(c.reference)||c.type !in setOf("birth","arrival","death","departure","feed","weight","vaccination","health_observation"))return reject()
+    if(c.type=="departure"&&NativeHerdSafety.blocked(s,c.farmId,h.id,c.date))return reject()
     val q=c.studioValue
     if(c.type=="vaccination"&&q>h.count||c.type=="health_observation"&&q!=1L||c.type in setOf("feed","weight","health_observation")&&h.count==0L)return reject()
     val delta=when(c.type){"birth","arrival"->q;"death","departure"->-q;else->0L}

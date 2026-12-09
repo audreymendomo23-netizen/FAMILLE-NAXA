@@ -1,3 +1,4 @@
+import {herdBlocked} from './herd-safety.mjs';
 // Local agricultural diversification. No veterinary prescription, real funds or external recruitment.
 const id=x=>typeof x==='string'&&/^[a-zA-Z0-9_-]{1,100}$/.test(x);
 const label=x=>typeof x==='string'&&x.trim().length>0&&x.trim().length<=120;
@@ -26,6 +27,7 @@ export function applySectors(s,c){
   if(!date(p.date)||p.date<h.start||n.animalEvents.some(x=>x.farmId===c.farmId&&x.herdId===h.id&&x.date>p.date)||!label(p.note)||!['birth','arrival','death','departure','feed','weight','vaccination','health_observation'].includes(p.type)||!pos(p.quantity))return no('INVALID_HERD_EVENT');
   const unit=['birth','arrival','death','departure','vaccination'].includes(p.type)?'head':['feed','weight'].includes(p.type)?'g':'observation';
   if(p.type==='vaccination'&&p.quantity>h.count||p.type==='health_observation'&&p.quantity!==1||['feed','weight','health_observation'].includes(p.type)&&h.count===0)return no('INVALID_HERD_EVENT');
+  if(p.type==='departure'&&herdBlocked(s,c.farmId,h.id,p.date))return no('HERD_HEALTH_HOLD');
   const delta=['birth','arrival'].includes(p.type)?p.quantity:['death','departure'].includes(p.type)?-p.quantity:0;
   const next=h.count+delta;if(!Number.isSafeInteger(next)||next<0)return no('INSUFFICIENT_ANIMALS');
   if(delta<0&&next<(s.animals??[]).filter(a=>a.farmId===c.farmId&&a.herdId===h.id&&a.status==='registered').length)return no('IDENTIFIED_ANIMAL_EXIT_REQUIRED');

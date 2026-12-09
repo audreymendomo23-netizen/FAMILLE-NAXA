@@ -86,6 +86,27 @@ jobs:
           done
           exit 1
 
+      - name: Stage exact-SHA APKs for offline instrumentation
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/agricolte-apks
+          mapfile -t app < <(find apps/android/kultiva/build/outputs/apk/debug -maxdepth 1 -name '*.apk')
+          mapfile -t testapk < <(find apps/android/kultiva/build/outputs/apk/androidTest/debug -maxdepth 1 -name '*.apk')
+          test "${#app[@]}" = 1
+          test "${#testapk[@]}" = 1
+          cp "${app[0]}" /tmp/agricolte-apks/app.apk
+          cp "${testapk[0]}" /tmp/agricolte-apks/test.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agricolte-exact-sha-apks
+          path: /tmp/agricolte-apks
+          retention-days: 1
+          if-no-files-found: error
+  android-instrumented:
+    needs: android
+    uses: ./.github/workflows/agricolte-instrumented.yml
+
   expert-rls-candidate:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
