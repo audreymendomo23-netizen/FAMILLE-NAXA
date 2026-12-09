@@ -115,4 +115,43 @@ begin
 end $notes$;
 revoke all on function agricolte_candidate.submit_expert_note(uuid,uuid,text) from public,anon,authenticated;
 grant execute on function agricolte_candidate.submit_expert_note(uuid,uuid,text) to authenticated;
+
+-- Owner lifecycle RPCs. Membership is resolved from auth.uid; direct table writes remain forbidden.
+create function agricolte_candidate.open_case(p_case uuid,p_org uuid,p_subject text)
+returns uuid language plpgsql security definer set search_path=pg_catalog as $caseopen$
+declare actor uuid:=auth.uid(); prior agricolte_candidate.cases%rowtype;
+begin
+ if actor is null or not exists(select 1 from agricolte_candidate.memberships m where m.organization_id=p_org and m.user_id=actor and m.active) then raise exception 'case denied' using errcode='42501';end if;
+ if p_case is null or p_subject is null or length(btrim(p_subject)) not between 1 and 500 then raise exception 'case invalid' using errcode='22023';end if;
+ insert into agricolte_candidate.cases(id,organization_id,owner_id) values(p_case,p_org,actor) on conflict(id) do nothing;
+ select * into prior from agricolte_candidate.cases where id=p_case for update;
+ if prior.owner_id is distinct from actor or prior.organization_id is distinct from p_org then raise exception 'case denied' using errcode='42501';end if;
+ insert into agricolte_candidate.subjects(case_id,organization_id,subject) values(p_case,p_org,btrim(p_subject)) on conflict(case_id) do nothing;
+ if not exists(select 1 from agricolte_candidate.subjects z where z.case_id=p_case and z.organization_id=p_org and z.subject=btrim(p_subject)) then raise exception 'case collision' using errcode='22023';end if;
+ return p_case;
+end $caseopen$;
+create function agricolte_candidate.record_observation(p_id uuid,p_case uuid,p_at timestamptz,p_note text,p_severity smallint)
+returns uuid language plpgsql security definer set search_path=pg_catalog as $observation$
+declare c agricolte_candidate.cases%rowtype;
+begin
+ select * into c from agricolte_candidate.cases where id=p_case for update;
+ if not found or c.owner_id is distinct from auth.uid() or not exists(select 1 from agricolte_candidate.memberships m where m.organization_id=c.organization_id and m.user_id=c.owner_id and m.active) then raise exception 'observation denied' using errcode='42501';end if;
+ if p_id is null or p_at is null or p_at>now()+interval '5 minutes' or p_note is null or length(btrim(p_note)) not between 1 and 500 or p_severity is null or p_severity not between 0 and 5 then raise exception 'observation invalid' using errcode='22023';end if;
+ if exists(select 1 from agricolte_candidate.observations o where o.id=p_id and o.case_id=c.id and o.organization_id=c.organization_id and o.observed_at=p_at and o.note=btrim(p_note) and o.severity=p_severity) then return p_id;end if;
+ if not c.open then raise exception 'case closed' using errcode='42501';end if;
+ insert into agricolte_candidate.observations(id,case_id,organization_id,observed_at,note,severity) values(p_id,c.id,c.organization_id,p_at,btrim(p_note),p_severity);
+ return p_id;
+end $observation$;
+create function agricolte_candidate.close_case(p_case uuid)
+returns boolean language plpgsql security definer set search_path=pg_catalog as $caseclose$
+declare c agricolte_candidate.cases%rowtype;
+begin
+ select * into c from agricolte_candidate.cases where id=p_case for update;
+ if not found or c.owner_id is distinct from auth.uid() or not exists(select 1 from agricolte_candidate.memberships m where m.organization_id=c.organization_id and m.user_id=c.owner_id and m.active) then raise exception 'case denied' using errcode='42501';end if;
+ update agricolte_candidate.cases set open=false where id=c.id;
+ update agricolte_candidate.grants set revoked_at=now() where case_id=c.id and organization_id=c.organization_id and revoked_at is null;
+ return true;
+end $caseclose$;
+revoke all on function agricolte_candidate.open_case(uuid,uuid,text),agricolte_candidate.record_observation(uuid,uuid,timestamptz,text,smallint),agricolte_candidate.close_case(uuid) from public,anon,authenticated;
+grant execute on function agricolte_candidate.open_case(uuid,uuid,text),agricolte_candidate.record_observation(uuid,uuid,timestamptz,text,smallint),agricolte_candidate.close_case(uuid) to authenticated;
 commit;

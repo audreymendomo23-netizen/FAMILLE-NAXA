@@ -28,3 +28,23 @@ object NativeAcademy {
  )
  fun grade(topic:String,answer:Long):Boolean? {val q=questions.find{it.topic==topic}?:return null;return if(answer in 0L..(q.choices.size-1).toLong())q.answer.toLong()==answer else null}
 }
+
+// Same original cards and vocabulary as Web; offline search, no model diagnosis.
+object NativeAgriculturalSearch {
+ private val lexicon=mapOf(
+  "production" to listOf("culture","semis","plantation","recolte","manioc","mais","riz","parcelle","pepinieres","tomate","plantain"),
+  "animal" to listOf("elevage","volaille","poulet","cheptel","bovin","porc","chevre","veterinaire"),
+  "aquaculture" to listOf("poisson","pisciculture","aquaculture","bassin","alevin","oxygene"),
+  "health" to listOf("maladie","ravageur","symptome","tache","feuille","mosaique","cochenille","doctor","diagnostic"),
+  "learning" to listOf("formation","cours","video","tutoriel","apprendre","quiz"),
+  "climate" to listOf("pluie","meteo","climat","irrigation","sol","satellite","secheresse"),
+  "research" to listOf("essai","laboratoire","recherche","temoin","experience","mesure","simulation"),
+  "market" to listOf("marche","prix","vente","debouche","acheteur","livraison","cout")
+ )
+ fun search(question:String):List<NativeKnowledgeCard>{
+  if(question.isBlank()||question.length>500)return emptyList()
+  val normalized=java.text.Normalizer.normalize(question.lowercase(java.util.Locale.ROOT),java.text.Normalizer.Form.NFD).replace(Regex("[\\u0300-\\u036f]"),"")
+  val words=normalized.split(Regex("[^a-z0-9]+")).filter{it.length>=3}.toSet()
+  return NativeKnowledge.cards.map{c->c to lexicon[c.topic].orEmpty().count{term->words.any{it==term||it==term+"s"}}}.filter{it.second>0}.sortedWith(compareByDescending<Pair<NativeKnowledgeCard,Int>>{it.second}.thenBy{it.first.topic}).take(3).map{it.first}
+ }
+}

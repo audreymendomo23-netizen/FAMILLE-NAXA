@@ -83,3 +83,29 @@ do $test$ begin
  begin perform agricolte_candidate.submit_expert_note('60000000-0000-4000-8000-000000000002','50000000-0000-4000-8000-000000000010','Denied');raise exception 'revoked grant accepted';exception when insufficient_privilege then null;end;
 end $test$;
 reset role;
+
+set role authenticated;
+select set_config('request.jwt.claim.sub','20000000-0000-4000-8000-000000000002',false);
+do $p6$ begin
+ begin perform agricolte_candidate.open_case('40000000-0000-4000-8000-000000000011','10000000-0000-4000-8000-000000000001','Denied');raise exception 'cross-org creation';exception when insufficient_privilege then null;end;
+end $p6$;
+select set_config('request.jwt.claim.sub','20000000-0000-4000-8000-000000000001',false);
+select agricolte_candidate.open_case('40000000-0000-4000-8000-000000000011','10000000-0000-4000-8000-000000000001','Fixture new case');
+select agricolte_candidate.open_case('40000000-0000-4000-8000-000000000011','10000000-0000-4000-8000-000000000001','Fixture new case');
+select agricolte_candidate.record_observation('70000000-0000-4000-8000-000000000001','40000000-0000-4000-8000-000000000011','2020-01-01T00:00:00Z','Fixture observation',2::smallint);
+select agricolte_candidate.record_observation('70000000-0000-4000-8000-000000000001','40000000-0000-4000-8000-000000000011','2020-01-01T00:00:00Z','Fixture observation',2::smallint);
+select agricolte_candidate.issue_grant('50000000-0000-4000-8000-000000000011','40000000-0000-4000-8000-000000000011','30000000-0000-4000-8000-000000000001',now()+interval '1 day',true,true);
+select set_config('request.jwt.claim.sub','30000000-0000-4000-8000-000000000001',false);
+do $p6$ begin
+ if (select count(*) from agricolte_candidate.observations where case_id='40000000-0000-4000-8000-000000000011')<>1 then raise exception 'observation replay or visibility';end if;
+ begin perform agricolte_candidate.close_case('40000000-0000-4000-8000-000000000011');raise exception 'expert closed case';exception when insufficient_privilege then null;end;
+end $p6$;
+select set_config('request.jwt.claim.sub','20000000-0000-4000-8000-000000000001',false);
+select agricolte_candidate.close_case('40000000-0000-4000-8000-000000000011');
+select agricolte_candidate.close_case('40000000-0000-4000-8000-000000000011');
+do $p6$ begin
+ begin perform agricolte_candidate.record_observation('70000000-0000-4000-8000-000000000002','40000000-0000-4000-8000-000000000011','2020-01-01T00:00:00Z','Denied',2::smallint);raise exception 'closed case accepted';exception when insufficient_privilege then null;end;
+end $p6$;
+select set_config('request.jwt.claim.sub','30000000-0000-4000-8000-000000000001',false);
+do $p6$ begin if exists(select 1 from agricolte_candidate.observations where case_id='40000000-0000-4000-8000-000000000011') then raise exception 'closed case leakage';end if;end $p6$;
+reset role;

@@ -155,3 +155,6 @@ CI 48299639431 (b88b2a15) : SUCCESS confirmé, Web et Android. CI 48299892626 (f
 
 ### Contrôle de recette passe 5
 Recette E2E Academy : ciblage du parent direct du titre exact pour exclure les sections ancêtres et éviter un clic sur un autre quiz; assertions de résultat et persistance inchangées. CI 48308329751 au contrôle : [{"name":"web","status":"in_progress","conclusion":null,"id":148318507569},{"name":"expert-rls-candidate","status":"completed","conclusion":"success","id":148318508149},{"name":"android","status":"in_progress","conclusion":null,"id":148318508315}]. CI 48308532144 en attente au contrôle; nouvelle CI nécessaire. Aucun vert anticipé.
+
+## Passe 6
+- 48308628325 et 48308329751 SUCCESS confirmées. 3/3 nouveaux tests V8 sur recherche, triage et journal, syntaxe UI validée. JUnit et SQL fixtures écrits, CI nouveau SHA non attestée. Aucun test scientifique, appareil ni JWT réel.
