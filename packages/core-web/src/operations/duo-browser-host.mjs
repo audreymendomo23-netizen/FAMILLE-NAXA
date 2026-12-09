@@ -22,13 +22,13 @@ export async function openBrowserHost({appId,indexedDB,origin,fetchImpl=fetch,cl
   snapshot={session,commands:refs};return {session,offline:false};
  };
  const send=async c=>{
-  const before=await getSession();if(!before||commandEnvelope({command:c,session:before,now:clock()}).status!=='eligible_for_transaction')return null;
+  const requestRevision=revision;const before=await getSession();if(!before||commandEnvelope({command:c,session:before,now:clock()}).status!=='eligible_for_transaction')return null;
   try{
    const res=await fetchImpl(new URL('/api/duo/command',url),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(c),credentials:'same-origin',cache:'no-store',redirect:'error'});
-   if([401,403].includes(res.status)){snapshot=null;return null}
+   if([401,403].includes(res.status)){if(requestRevision===revision){revision++;snapshot=null}return null}
    if(![200,409,422].includes(res.status))return null;
    const ack=await boundedJson(res,4096),current=await getSession();
-   if(!equal(before,current)||commandEnvelope({command:c,session:current,now:clock()}).status!=='eligible_for_transaction'||ack.actorId!==before.userId||ack.deviceId!==before.deviceId||!keys.every(k=>ack.command?.[k]===c[k])||ack.status!==({200:'committed',409:'conflict',422:'rejected'})[res.status]||res.status===200&&ack.version!==c.expectedVersion+1)return null;
+   if(requestRevision!==revision||!equal(before,current)||commandEnvelope({command:c,session:current,now:clock()}).status!=='eligible_for_transaction'||ack.actorId!==before.userId||ack.deviceId!==before.deviceId||!keys.every(k=>ack.command?.[k]===c[k])||ack.status!==({200:'committed',409:'conflict',422:'rejected'})[res.status]||res.status===200&&ack.version!==c.expectedVersion+1)return null;
    return ack;
   }catch{return null}
  };

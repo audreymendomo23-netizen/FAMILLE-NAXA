@@ -17,13 +17,17 @@ export function createWorkspaceHttp({appId,origin,resolveBrowserSession,loadRefe
    const resolved=await resolveBrowserSession(req,appId);const s=resolved?.session;
    if(!valid(s)||typeof resolved.token!=='string'||!resolved.token||/\s/.test(resolved.token))return json({status:'session_required'},401);
    if(url.pathname.endsWith('/command')){
+    const reader=req.body?.getReader();if(!reader)return json({status:'invalid'},400);let size=0;const parts=[];for(;;){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>4096){await reader.cancel();return json({status:'invalid'},413)}parts.push(value)}
+    const bytes=new Uint8Array(size);let offset=0;for(const part of parts){bytes.set(part,offset);offset+=part.length}let command;try{command=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes))}catch{return json({status:'invalid'},400)}
+    // The selected site and permission at this gateway must also authorize the submitted reference.
+    if(commandEnvelope({command,session:s,now:clock()}).status!=='eligible_for_transaction')return json({status:'denied'},403);
     const headers=new Headers({'authorization':'Bearer '+resolved.token,'content-type':'application/json'});
-    const forwarded=new Request(req.url,{method:'POST',headers,body:req.body,duplex:'half'});
+    const forwarded=new Request(req.url,{method:'POST',headers,body:JSON.stringify(command)});
     return await commandHandler(forwarded);
    }
    const refs=await loadReferences({session:s,token:resolved.token});if(!Array.isArray(refs)||refs.length>200||!valid(s))return json({status:'unavailable'},503);
-   const seen=new Set(),commands=[];
-   for(const command of refs){if(commandEnvelope({command,session:s,now:clock()}).status!=='eligible_for_transaction'||seen.has(command.commandId))continue;seen.add(command.commandId);commands.push(command)}
+   const counts=new Map();for(const c of refs)counts.set(c?.commandId,(counts.get(c?.commandId)??0)+1);const commands=[];
+   for(const command of refs){if(commandEnvelope({command,session:s,now:clock()}).status!=='eligible_for_transaction'||counts.get(command.commandId)!==1)continue;commands.push(command)}
    const {appId:app,organizationId,userId,deviceId,status,deviceActive,siteIds,permissions,expiresAt}=s;
    return json({session:{appId:app,organizationId,userId,deviceId,status,deviceActive,siteIds,permissions,expiresAt},commands});
   }catch{return json({status:'unavailable'},503)}

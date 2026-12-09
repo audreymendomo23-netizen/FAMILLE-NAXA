@@ -1,4 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {createRequire} from 'node:module';
+import {createHotelProfessionalHttp} from '../../apps/web/naxa-hotel/server/professional-http.mjs';
+import {createCampusProfessionalHttp} from '../../apps/web/campus237/server/professional-http.mjs';
 import {executeReception} from '../../apps/web/naxa-hotel/server/reception-transaction.mjs';
 import {createReceptionPostgres} from '../../apps/web/naxa-hotel/server/reception-postgres-repository.mjs';
 import {reconcileSchoolPayment} from '../../apps/web/campus237/server/payment-transaction.mjs';
@@ -28,4 +30,34 @@ test('cash closure persists and replays',async()=>{const s=scope('naxa-hotel',16
 test('returned transfer repair persists and clears old consent',async()=>{const s=scope('campus237',180),c={id:id(182),schoolId:s.siteId,transferId:id(183),expectedVersion:5},t={id:c.transferId,studentId:id(184),originSchoolId:s.siteId,destinationSchoolId:id(185),state:'returned',manifestRef:'old',returnReasonRef:'reason',version:5,consentRef:'old-consent'};await seed(s,'transfer',t);await intent(s,c,'director',{at:100,proof:{transferId:t.id,studentId:t.studentId,previousManifestRef:'old',returnReasonRef:'reason',manifestRef:'new',documentsSealed:true,officialRequirementsVerified:true,reference:'proof'}});const options=opts(s,'director');assert.equal((await repairTransferPostgres({command:c,options})).status,'committed');const next=await read(s,'transfer',t.id);assert.equal(next.manifestRef,'new');assert.equal(next.consentRef,null);assert.equal(next.requiresFreshParentConsent,true)});
 test('runtime cannot mutate intents or commit history',async()=>{const a=await hotel(200),db=await pool.connect();try{await db.query('BEGIN');await db.query("SELECT set_config('duo.business.app',$1,true),set_config('duo.business.org',$2,true),set_config('duo.business.site',$3,true)",k(a.s));assert.equal((await db.query('SELECT * FROM '+table+'intents')).rowCount,1);await assert.rejects(db.query('UPDATE '+table+'intents SET body=body'),e=>e.code==='42501');await db.query('ROLLBACK');await db.query('BEGIN');await db.query("SELECT set_config('duo.business.app',$1,true),set_config('duo.business.org',$2,true),set_config('duo.business.site',$3,true)",k(a.s));await assert.rejects(db.query('UPDATE '+table+'commits SET body=body'),e=>e.code==='42501');await db.query('ROLLBACK')}finally{db.release()}});
 test('wrong device cannot use verified intent',async()=>{const a=await hotel(220),options=opts(a.s,'reception');options.authorize=async()=>({userId:actorId,deviceId:id(902),roles:['reception'],expiresAt:200});assert.equal((await executeReception({command:a.c,repository:createReceptionPostgres(options)})).reason,'SCOPE_REQUIRED');assert.equal((await read(a.s,'stay',a.c.stayId)).version,1)});
+// Actual app factory + actual PostgreSQL business runtime; identity rows and cookie store are synthetic.
+const origin='https://duo-lab.invalid',issuer=origin+'/auth/v1',sid=id(902);
+function gateway(s,role,{active=true,device=deviceId}={}){
+ const identityRow={user_id:actorId,session_id:sid,app_code:s.appId==='naxa-hotel'?'naxa_hotel':'campus237',app_status:'active',organization_id:s.organizationId,site_id:s.siteId,device_id:device,device_status:active?'active':'revoked',role_code:role,expires_ms:null};
+ const hybrid={async connect(){const db=await pool.connect();return {...db,query:(sql,...args)=>sql.startsWith('SELECT s.user_id::text')?Promise.resolve({rows:[identityRow]}):db.query(sql,...args)}}};
+ const factory=s.appId==='naxa-hotel'?createHotelProfessionalHttp:createCampusProfessionalHttp;
+ return factory({origin,issuer,clock,authClient:{auth:{getClaims:async()=>({data:{claims:{iss:issuer,aud:'authenticated',role:'authenticated',is_anonymous:false,sub:actorId,session_id:sid,exp:200}}})}},readCredential:async()=>({token:'lab-only',organizationId:s.organizationId,siteId:s.siteId}),pool:hybrid,businessPool:hybrid});
+}
+const gget=()=>new Request(origin+'/api/duo/business');
+const gpost=c=>new Request(origin+'/api/duo/business',{method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify({id:c.id})});
+test('P02 HOTEL actual HTTP factory to PostgreSQL checkin/checkout, replay and directory',async()=>{
+ const {s,c}=await hotel(240),g=gateway(s,'reception');
+ assert.deepEqual((await (await g(gget())).json()).references,[{id:c.id,siteId:s.siteId,action:'reception.checkin'}]);
+ assert.equal((await g(gpost(c))).status,200);assert.equal((await read(s,'stay',c.stayId)).status,'open');assert.deepEqual((await (await g(gget())).json()).references,[]);assert.equal((await g(gpost(c))).status,200);
+ const out={...c,id:id(249),action:'checkout',expectedVersion:2,roomVersion:3};await intent(s,out,'reception',{stayVersion:2,roomVersion:3,ledgerComplete:true,entries:[],key:{organizationId:s.organizationId,siteId:s.siteId,stayId:c.stayId,status:'returned'}});
+ assert.equal((await g(gpost(out))).status,200);assert.equal((await read(s,'room',c.roomId)).status,'vacant_dirty');
+});
+test('P02 CAMPUS actual HTTP factory to PostgreSQL payment, exact receipt and wrong device denial',async()=>{
+ const {s,c,feeId}=await school(260),g=gateway(s,'accountant');
+ assert.deepEqual((await (await g(gget())).json()).references,[{id:c.id,siteId:s.siteId,action:'school.payment'}]);
+ assert.equal((await gateway(s,'accountant',{device:id(999)})(gpost(c))).status,422);assert.equal((await read(s,'fee',feeId)).outstanding,1000);
+ assert.equal((await gateway(s,'accountant',{active:false})(gpost(c))).status,401);
+ assert.deepEqual(await (await g(gpost(c))).json(),{status:'committed',id:c.id,actorId,deviceId});assert.equal((await read(s,'fee',feeId)).outstanding,500);assert.equal((await g(gpost(c))).status,200);assert.equal((await effects(s,c)).length,3);
+});
+test('P02 HOTEL actual HTTP factory to PostgreSQL night close',async()=>{
+ const s=scope('naxa-hotel',280),c={id:id(282),organizationId:s.organizationId,siteId:s.siteId,sessionId:id(283),expectedVersion:1},session={id:c.sessionId,organizationId:s.organizationId,siteId:s.siteId,businessDate:'2026-12-09',state:'open',version:1,movementsComplete:true},f={organizationId:s.organizationId,siteId:s.siteId,sessionId:session.id,businessDate:session.businessDate};await seed(s,'night',session);await intent(s,c,'manager',{registerVersion:1,opening:{...f,status:'confirmed',amountXaf:500},movements:[],count:{...f,status:'verified',ref:'count',amountXaf:500},exceptions:[],at:100});const g=gateway(s,'manager');assert.equal((await g(gpost(c))).status,200);assert.equal((await read(s,'night',session.id)).state,'closed');
+});
+test('P02 CAMPUS actual HTTP factory to PostgreSQL transfer repair',async()=>{
+ const s=scope('campus237',300),c={id:id(302),schoolId:s.siteId,transferId:id(303),expectedVersion:5},t={id:c.transferId,studentId:id(304),originSchoolId:s.siteId,destinationSchoolId:id(305),state:'returned',manifestRef:'old',returnReasonRef:'reason',version:5,consentRef:'old-consent'};await seed(s,'transfer',t);await intent(s,c,'director',{at:100,proof:{transferId:t.id,studentId:t.studentId,previousManifestRef:'old',returnReasonRef:'reason',manifestRef:'new',documentsSealed:true,officialRequirementsVerified:true,reference:'proof'}});assert.equal((await gateway(s,'director')(gpost(c))).status,200);assert.equal((await read(s,'transfer',t.id)).consentRef,null);
+});
 test.after(async()=>admin.end());

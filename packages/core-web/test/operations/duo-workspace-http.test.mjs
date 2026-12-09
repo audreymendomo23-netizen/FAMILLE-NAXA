@@ -9,3 +9,7 @@ test('cross origin POST denied',async()=>assert.equal((await make()(post('https:
 test('same origin POST forwards server-only bearer',async()=>{const res=await make()(post());assert.deepEqual(await res.json(),{tokenVerified:true,command:c})});
 test('expired session denied',async()=>assert.equal((await make({clock:()=>200})(get())).status,401));
 test('wrong app denied',async()=>assert.equal((await make({resolveBrowserSession:async()=>({session:{...s,appId:'naxa-hotel'},token:'synthetic'})})(get())).status,401));
+
+test('command outside selected site never reaches upstream handler',async()=>{let called=false;const res=await make({commandHandler:async()=>{called=true;return new Response('{}')}})(new Request(origin+'/api/duo/command',{method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify({...c,siteId:c.aggregateId})}));assert.equal(res.status,403);assert.equal(called,false)});
+test('duplicate server reference is entirely hidden',async()=>{const res=await make({loadReferences:async()=>[c,{...c,expectedVersion:2}]})(get());assert.deepEqual((await res.json()).commands,[])});
+test('oversize command is rejected before upstream',async()=>{let called=false;const r=await make({commandHandler:async()=>{called=true;return new Response('{}')}})(new Request(origin+'/api/duo/command',{method:'POST',headers:{origin,'content-type':'application/json'},body:'x'.repeat(4097)}));assert.equal(r.status,413);assert.equal(called,false)});

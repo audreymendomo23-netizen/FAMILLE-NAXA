@@ -11,3 +11,5 @@ test("enqueue then sync",async()=>{const w=fixture();eq((await w.enqueue(c.comma
 test("expired identity refused",async()=>reject(()=>fixture({clock:()=>200}).list()));
 test("identity switch during load refused",async()=>{let a=s;const w=fixture({getSession:async()=>a,loadReferences:async()=>{a={...s,userId:id(9)};return[c]}});await reject(()=>w.list())});
 test("duplicate reference rejected",async()=>reject(()=>fixture({loadReferences:async()=>[c,c]}).enqueue(c.commandId)));
+
+test('duplicate reference hidden, even if one looks valid',async()=>eq((await fixture({loadReferences:async()=>[c,{...c,siteId:id(9)}]}).list()).available.length,0));
