@@ -1,5 +1,6 @@
 package cm.naxa.loyable
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -40,6 +41,9 @@ import androidx.navigation3.ui.NavDisplay
       }
      }
     })
+    // A one-entry NavDisplay cannot pop its root. The dialog owns system Back:
+    // register after NavDisplay so it closes the window, never the underlying dashboard.
+    BackHandler(onBack=onClose)
    }
   }
 }
