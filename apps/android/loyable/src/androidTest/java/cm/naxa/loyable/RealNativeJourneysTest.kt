@@ -402,6 +402,8 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   // Check the actual measured authenticated header, not merely the presence of the image.
   val brand=rule.onNodeWithTag("living-header-wordmark").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
   val density=rule.activity.resources.displayMetrics.density
+  val avatar=rule.onNodeWithTag("living-profile-avatar").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+  assertTrue("Profile touch target must be at least 48dp",avatar.width>=48*density-1f&&avatar.height>=48*density-1f)
   assertTrue("Header logo must retain at least 96dp of horizontal space",brand.width>=96*density)
   assertTrue("Header logo must retain at least 36dp of vertical space",brand.height>=36*density)
   listOf("living-drawer-open","living-language-menu","living-notifications","living-profile-avatar").forEach{tag->
