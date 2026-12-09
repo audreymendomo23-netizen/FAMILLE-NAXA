@@ -78,11 +78,14 @@ private fun nsCommissionCatalog(raw:String):NsCommissionCatalog{
  }.also{require(it.map{p->p.id}.distinct().size==it.size)}
  return NsCommissionCatalog(enabled,revision,choices("sites"),choices("members"),choices("services"),policies)
 }
+internal fun nsCommissionScopeLabel(value:String?,name:String?,all:String,unavailable:String):String =
+ if(value.isNullOrEmpty()) all else name?.takeIf{it.isNotBlank()} ?: unavailable
+
 @Composable
 private fun NsCommissionPicker(label:String,value:String,all:String,choices:List<NsCommissionChoice>,enabled:Boolean,tag:String,change:(String)->Unit){
  var expanded by remember{mutableStateOf(false)}
  Box{
-  OutlinedButton(onClick={expanded=true},enabled=enabled,modifier=Modifier.fillMaxWidth().testTag(tag)){Text(label+" : "+(choices.firstOrNull{it.id==value}?.name?:all))}
+  OutlinedButton(onClick={expanded=true},enabled=enabled,modifier=Modifier.fillMaxWidth().testTag(tag)){Text(label+" : "+nsCommissionScopeLabel(value,choices.firstOrNull{it.id==value}?.name,all,"—"))}
   DropdownMenu(expanded=expanded&&enabled,onDismissRequest={expanded=false}){
    DropdownMenuItem(text={Text(all)},onClick={change("");expanded=false})
    choices.forEach{c->DropdownMenuItem(text={Text(c.name)},onClick={change(c.id);expanded=false},modifier=Modifier.testTag(tag+"-"+c.id))}
@@ -166,7 +169,10 @@ internal fun CommissionSettingsCard(session:AuthSession, rpcTransport:suspend (A
      HorizontalDivider()
      Text(p.code+" · v"+p.version+" · "+p.value)
      Text(p.from+" — "+(p.until?:"…")+" · "+if(p.status=="approved")tr("Approuvée","Approved","Jaɓaama")else tr("Retirée","Retired","Ittaama"))
-     Text(listOfNotNull(c.sites.firstOrNull{it.id==p.site}?.name,c.members.firstOrNull{it.id==p.member}?.name,c.services.firstOrNull{it.id==p.service}?.name,p.activity).joinToString(" · ").ifEmpty{all})
+     Text(listOfNotNull(
+      p.site?.let{nsCommissionScopeLabel(it,c.sites.firstOrNull{choice->choice.id==it}?.name,all,tr("Établissement indisponible","Unavailable site","Nokku heɓotaako"))},
+      p.member?.let{nsCommissionScopeLabel(it,c.members.firstOrNull{choice->choice.id==it}?.name,all,tr("Collaborateur indisponible","Unavailable staff member","Gollotooɗo heɓotaako"))},
+      p.service?.let{nsCommissionScopeLabel(it,c.services.firstOrNull{choice->choice.id==it}?.name,all,tr("Prestation indisponible","Unavailable service","Gollal heɓotaako"))},p.activity).joinToString(" · ").ifEmpty{all})
      Text(p.reference)
      if(p.status=="approved")TextButton(onClick={confirmRetire=p.id},enabled=!busy,modifier=Modifier.testTag("commission-retire-"+p.id)){Text(tr("Retirer la règle","Retire rule","Ittu laawol"))}
     }
