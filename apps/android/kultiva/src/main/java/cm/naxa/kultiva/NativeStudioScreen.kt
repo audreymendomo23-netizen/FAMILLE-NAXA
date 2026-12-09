@@ -24,7 +24,7 @@ private fun sid()=UUID.randomUUID().toString()
     var waterCycle by rememberSaveable { mutableStateOf("") }
     var waterMl by rememberSaveable { mutableStateOf("") }
     var waterRef by rememberSaveable { mutableStateOf("") }
-    var waterDate by rememberSaveable { mutableStateOf(java.time.LocalDate.now().toString()) }
+    var waterDate by rememberSaveable { mutableStateOf(java.text.SimpleDateFormat("yyyy-MM-dd",java.util.Locale.US).format(java.util.Date())) }
     var checked by rememberSaveable { mutableStateOf(false) }
     fun submit(c:FarmCommand){if(!enabled||busy)return;busy=true;scope.launch{try{error=commit(c)}finally{busy=false}}}
     LazyColumn(contentPadding=PaddingValues(16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){

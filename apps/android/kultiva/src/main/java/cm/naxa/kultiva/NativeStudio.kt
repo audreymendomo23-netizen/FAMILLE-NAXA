@@ -24,8 +24,7 @@ object NativeStudio{
             }
             "native.irrigation"->{
                 val cycle=s.cycles.find{it.id==c.cycleId&&it.farmId==c.farmId&&it.end==null}?:return reject()
-                val date=runCatching{java.time.LocalDate.parse(c.date)}.getOrNull()?:return reject()
-                if(date.toString()!=c.date||c.date<cycle.start||c.expectedVersion!=0||c.studioValue !in 1..9007199254740991L||!label(c.reference)||s.nativeWater.any{it.id==c.entityId})return reject()
+                if(!Agriculture.date(c.date)||c.date<cycle.start||c.expectedVersion!=0||c.studioValue !in 1..9007199254740991L||!label(c.reference)||s.nativeWater.any{it.id==c.entityId})return reject()
                 s.copy(nativeWater=s.nativeWater+NativeWater(c.entityId,c.farmId,cycle.id,c.date,c.studioValue,c.reference.trim()))
             }
             "native.coach.create"->{

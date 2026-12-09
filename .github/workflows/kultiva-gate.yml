@@ -36,6 +36,7 @@ jobs:
           python3 test/studio_e2e.py
           python3 test/launch_e2e.py
           python3 test/deep_e2e.py
+          python3 test/field_e2e.py
   android:
     runs-on: ubuntu-24.04
     timeout-minutes: 25

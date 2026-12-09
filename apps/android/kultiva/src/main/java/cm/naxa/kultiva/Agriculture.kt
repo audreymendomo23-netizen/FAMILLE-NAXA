@@ -17,7 +17,7 @@ object Agriculture {
     private val datePattern=Regex("[0-9]{4}-[0-9]{2}-[0-9]{2}")
     private val structures=setOf("individual","family","employer","multisite","cooperative","industry","institution")
     private fun label(v:String)=v.trim().isNotEmpty()&&v.trim().length<=120
-    private fun date(v:String):Boolean {
+    internal fun date(v:String):Boolean {
         if(!datePattern.matches(v))return false
         return runCatching { val fmt=SimpleDateFormat("yyyy-MM-dd",Locale.US).apply{isLenient=false;timeZone=TimeZone.getTimeZone("UTC")};fmt.parse(v)?.let{fmt.format(it)==v}==true }.getOrDefault(false)
     }

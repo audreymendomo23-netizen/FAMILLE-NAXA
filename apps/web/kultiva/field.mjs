@@ -7,7 +7,7 @@ const canon=v=>Array.isArray(v)?v.map(canon):v&&typeof v==='object'?Object.fromE
 const no=reason=>({ok:false,reason});
 export const fieldState=s=>({nurseries:s.nurseries??[],irrigations:s.irrigations??[],animals:s.animals??[],animalChecks:s.animalChecks??[],waterChecks:s.waterChecks??[],fieldTrials:s.fieldTrials??[],climateDays:s.climateDays??[]});
 export function climateImport(data,asOf){
- if(!day(asOf)||!data||data.type!=='Feature'||data.geometry?.type!=='Point')return null;
+ if(!day(asOf)||!data||typeof data!=='object'||JSON.stringify(data).length>250000||data.type!=='Feature'||data.geometry?.type!=='Point')return null;
  const [lon,lat]=data.geometry.coordinates??[];
  if(!Number.isFinite(lon)||Math.abs(lon)>180||!Number.isFinite(lat)||Math.abs(lat)>90)return null;
  const t=data.properties?.parameter?.T2M,r=data.properties?.parameter?.PRECTOTCORR;
