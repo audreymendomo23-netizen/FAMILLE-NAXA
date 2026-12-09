@@ -49,7 +49,7 @@ export function createBusinessCascadePort({roleFor}){
  return async(ctx,q)=>{const role=await roleFor(ctx,q);if(typeof role!=='string'||!/^n360_team_[a-z0-9_]+$/.test(role))return {status:'FORBIDDEN'};
  return readCascadeReference({role,tenantId:ctx.tenantId,rootId:q.rootId,productId:q.productId,asOf:q.asOf,now:ctx.now});};
 }
-export function createBusinessRepository({role,projectionRoleFor,customerContext,preview,activateWorkflow,attachmentKey,attachmentTtlSeconds,cascade}){
+export function createBusinessRepository({role,projectionRoleFor,customerContext,preview,activateWorkflow,attachmentKey,attachmentTtlSeconds,cascade,portalBilling}){
  if(!/^n360_business_[a-z0-9_]+$/.test(role)||typeof projectionRoleFor!=='function')throw Error('INVALID_REPOSITORY');
  return {async execute({tenantId,workspaceId,actorId,now,command,portal=false}){
   const db=connect(role),where='tenant_id='+lit(tenantId)+' and workspace_id='+lit(workspaceId);
@@ -62,6 +62,7 @@ export function createBusinessRepository({role,projectionRoleFor,customerContext
     if(!row||!grant){await db.query('rollback');return forbidden()}
     if(command&&attachmentActions.has(command.action)){const result=await executeAttachment({db,state:row.state,ctx:{tenantId,workspaceId,actorId,now,portalPartyId:grant.party_id},command,key:attachmentKey,ttlSeconds:attachmentTtlSeconds});await db.query('commit');return result}
     const out=applyPortalCommand(row.state,{partyId:grant.party_id,actorId,now},command);
+    if(!command){let billing={status:'DATA_UNAVAILABLE'};if(typeof portalBilling==='function'){try{billing=await portalBilling({tenantId,workspaceId,actorId,partyId:grant.party_id,now})}catch{}}out.result.billing=billing;}
     if(out.changed)await db.query('update naxa360_ref.business_workspace set state='+lit(JSON.stringify(out.state))+'::jsonb,revision=revision+1 where '+where);
     await db.query('commit');return out.result;
    }

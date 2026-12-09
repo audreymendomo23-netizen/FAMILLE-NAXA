@@ -32,4 +32,39 @@ begin
 end $$;
 create trigger native_binding_check before insert or update on naxa360_ref.native_sale_binding for each row execute function naxa360_ref.validate_native_binding();
 revoke execute on function naxa360_ref.validate_native_binding() from public;
+-- Separate narrow, read-only client billing authority. No native payment or producer grant.
+create role n360_native_billing_reader nologin;
+grant usage on schema naxa360_ref to n360_native_billing_reader;
+create table naxa360_ref.native_billing_read_grant(
+ tenant_id text not null,customer_id text not null,product_id text not null,db_login name not null,
+ primary key(tenant_id,customer_id,product_id,db_login)
+);
+revoke all on naxa360_ref.native_billing_read_grant from public;
+create function naxa360_ref.read_loyable_billing(t text,c text,p text,observed_at timestamptz) returns jsonb
+language plpgsql stable security definer set search_path=pg_catalog as $billing$
+declare binding naxa360_ref.native_sale_binding%rowtype; subscription n360_ly_sandbox.ly_bill_subscription%rowtype; items jsonb;
+begin
+ if not isfinite(observed_at) or not exists(select 1 from naxa360_ref.native_billing_read_grant g where g.tenant_id=t and g.customer_id=c and g.product_id=p and g.db_login=session_user) then return jsonb_build_object('status','FORBIDDEN_OR_UNCONFIGURED');end if;
+ select * into binding from naxa360_ref.native_sale_binding b where b.tenant_id=t and b.customer_id=c and b.product_id=p and b.source_system='loyable-n2';
+ if not found then return jsonb_build_object('status','FORBIDDEN_OR_UNCONFIGURED');end if;
+ if binding.history_complete_through<observed_at then return jsonb_build_object('status','DATA_UNAVAILABLE');end if;
+ select * into subscription from n360_ly_sandbox.ly_bill_subscription s where s.org_id=binding.native_org_id;
+ if not found then return jsonb_build_object('status','DATA_UNAVAILABLE');end if;
+ -- Fail closed on contradictions rather than interpreting an intent as a paid receipt.
+ if exists(select 1 from n360_ly_sandbox.ly_bill_intent i
+ left join n360_ly_sandbox.ly_bill_payment a on a.intent_id=i.id
+ left join n360_ly_sandbox.ly_bill_period d on d.intent_id=i.id
+ left join n360_ly_sandbox.ly_bill_refund_event r on r.intent_id=i.id
+ where i.org_id=binding.native_org_id and i.created_at<=observed_at and (
+ (i.status in ('pending','cancelled') and (a.event_id is not null or d.intent_id is not null or r.event_id is not null)) or
+ (i.status in ('confirmed','refunded') and (a.event_id is null or d.intent_id is null or d.org_id<>i.org_id or i.amount<>a.amount or i.amount<>d.amount or i.channel<>a.channel or a.confirmed_at<i.created_at or d.starts_at<a.confirmed_at or (i.status='refunded' and (r.event_id is null or r.recorded_at<a.confirmed_at)) or (i.status='confirmed' and r.event_id is not null)))))
+ then return jsonb_build_object('status','SOURCE_CONFLICT');end if;
+ select coalesce(jsonb_agg(jsonb_build_object('paymentId',a.event_id,'amountMinor',a.amount::text,'currency',binding.currency,'confirmedAt',a.confirmed_at,'periodStart',d.starts_at,'periodEnd',d.ends_at,'status',case when r.recorded_at<=observed_at then 'REFUNDED' else 'CONFIRMED' end) order by a.confirmed_at,a.event_id),'[]'::jsonb) into items
+ from n360_ly_sandbox.ly_bill_intent i join n360_ly_sandbox.ly_bill_payment a on a.intent_id=i.id join n360_ly_sandbox.ly_bill_period d on d.intent_id=i.id left join n360_ly_sandbox.ly_bill_refund_event r on r.intent_id=i.id
+ where i.org_id=binding.native_org_id and i.created_at<=observed_at and a.confirmed_at<=observed_at;
+ -- Current native subscription row is an observation, not a reproducible historical snapshot.
+ return jsonb_build_object('status','OK','productId',p,'observedAt',observed_at,'classification','REFERENCE_NATIVE_OBSERVATION','subscription',jsonb_build_object('validUntil',subscription.valid_until,'suspended',subscription.administratively_suspended,'cadence',subscription.cadence),'payments',items);
+end $billing$;
+revoke all on function naxa360_ref.read_loyable_billing(text,text,text,timestamptz) from public;
+grant execute on function naxa360_ref.read_loyable_billing(text,text,text,timestamptz) to n360_native_billing_reader;
 commit;

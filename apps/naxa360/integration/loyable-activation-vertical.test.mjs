@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
+import {readLoyableBillingReference} from './loyable-billing-reference.mjs';
 import {importLoyableActivationReference} from './loyable-activation-reference.mjs';
 import {createCalculationHandler} from '../api/service.mjs';
 import {createReferenceRepository} from '../api/postgres-reference.mjs';
@@ -61,4 +62,8 @@ intent(i3,org,'confirmed','2026-12-04T01:00:00Z',1000);payment(i3,org,'native-ol
 await check('late older payment causes explicit conflict, no double activation',async()=>{assert.equal((await run({asOf:cut2})).status,'SOURCE_CONFLICT');assert.equal(sql("select count(*) from naxa360_ref.source_event where event_type='sale.confirmed'"),'1')});
 await check('native sale does not mutate opportunity stage',()=>assert.equal(sql("select stage_id from naxa360_ref.crm_opportunity where opportunity_id='"+opportunityId+"'"),'qualified'));
 await check('no payroll or financial snapshot created by preview',()=>assert.equal(sql('select count(*) from naxa360_ref.calculation_snapshot'),'0'));
+sql("create role n360_bill_read_ci login password 'disposable-ci-only'; grant n360_native_billing_reader to n360_bill_read_ci; insert into naxa360_ref.native_billing_read_grant values('A','customer1','P','n360_bill_read_ci')");
+const billing=(over={})=>readLoyableBillingReference({role:'n360_bill_read_ci',tenantId:'A',customerId:'customer1',productId:'P',observedAt:cut2,...over});
+await check('native billing reader shows matched payments including renewal and refund without provider secrets',async()=>{const r=await billing();assert.equal(r.status,'OK');assert.equal(r.classification,'REFERENCE_NATIVE_OBSERVATION');assert.equal(r.payments.length,3);assert.equal(r.payments.find(x=>x.paymentId==='native-first').status,'REFUNDED');assert.equal(r.payments.find(x=>x.paymentId==='native-renewal').amountMinor,'2000');assert.equal(JSON.stringify(r).includes('provider_ref'),false);assert.equal(JSON.stringify(r).includes('synthetic-native'),false)});
+await check('billing scope and completeness are independently enforced',async()=>{assert.equal((await billing({customerId:'customer2'})).status,'FORBIDDEN_OR_UNCONFIGURED');assert.equal((await billing({tenantId:'B'})).status,'FORBIDDEN_OR_UNCONFIGURED');assert.equal((await billing({observedAt:'2026-12-07T00:00:00.000Z'})).status,'DATA_UNAVAILABLE');assert.throws(()=>sql("select * from n360_ly_sandbox.ly_bill_payment",'n360_bill_read_ci'),/permission denied/);sql("delete from naxa360_ref.native_billing_read_grant where db_login='n360_bill_read_ci'");assert.equal((await billing()).status,'FORBIDDEN_OR_UNCONFIGURED')});
 console.log('NAXA360_NATIVE_ACTIVATION_VERTICAL_PASS '+n);
