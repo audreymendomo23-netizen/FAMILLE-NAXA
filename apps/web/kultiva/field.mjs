@@ -1,3 +1,4 @@
+import {untrackedQuantity} from './input-lots.mjs';
 import {herdBlocked} from './herd-safety.mjs';
 // Additive field workflows. Existing farm/cycle/herd/fish/experiment records remain canonical.
 const id=v=>typeof v==='string'&&/^[a-zA-Z0-9_-]{1,100}$/.test(v);
@@ -50,7 +51,7 @@ export function applyField(s,c){
   add('irrigations',{cycleId:cy.id,date:p.date,ml:p.ml,reference:p.reference.trim(),measurement:'declared'});break;}
  case 'field.fertilize':{
   const cy=get('cycles',p.cycleId),item=(s.inputs??[]).find(x=>x.id===p.inputId&&x.farmId===c.farmId);
-  if(!fresh('fertilizations')||!cy||cy.status!=='active'||!item||item.category!=='fertilizer'||item.version!==p.inputVersion||!['g','ml'].includes(item.unit)||!int(p.quantity)||!p.quantity||p.quantity>item.quantity||!day(p.date)||p.date<cy.start||!label(p.reference))return no('INVALID_FERTILIZATION');
+  if(!fresh('fertilizations')||!cy||cy.status!=='active'||!item||item.category!=='fertilizer'||item.version!==p.inputVersion||!['g','ml'].includes(item.unit)||!int(p.quantity)||!p.quantity||p.quantity>untrackedQuantity(s,item)||!day(p.date)||p.date<cy.start||!label(p.reference))return no('INVALID_FERTILIZATION');
   add('fertilizations',{cycleId:cy.id,inputId:item.id,date:p.date,quantity:p.quantity,unit:item.unit,reference:p.reference.trim(),prescription:false});
   const inputs=s.inputs.map(x=>x.id===item.id&&x.farmId===c.farmId?{...x,quantity:x.quantity-p.quantity,version:x.version+1}:x);
   const movements=[...(s.movements??[]),{id:c.id,farmId:c.farmId,inputId:item.id,type:'issue',quantity:p.quantity,unit:item.unit,date:p.date,reference:p.reference.trim(),cycleId:cy.id,supplier:null,purpose:'fertilization'}];

@@ -22,6 +22,7 @@ object NativeProcurement {
     val x=s.nativeInputs.find{it.id==c.entityId&&it.farmId==c.farmId}?:return no()
     if(x.version!=c.expectedVersion||x.version==Int.MAX_VALUE||c.studioValue !in 1..MAX||c.type !in setOf("receipt","issue","loss")||c.type=="receipt"&&!label(c.name))return no()
     val cycle=if(c.type=="issue")s.cycles.find{it.id==c.cycleId&&it.farmId==c.farmId&&it.end==null&&c.date>=it.start}?:return no() else null
+    if(c.type!="receipt"&&c.studioValue>NativeInputLots.untracked(s,x))return no()
     val q=x.quantity+(if(c.type=="receipt")c.studioValue else -c.studioValue)
     if(q !in 0..MAX)return no()
     s.copy(nativeInputs=s.nativeInputs.map{if(it.id==x.id)it.copy(quantity=q,version=x.version+1)else it},nativeInputMoves=s.nativeInputMoves+NativeInputMove(c.id,c.farmId,x.id,c.type,c.studioValue,c.date,c.reference.trim(),if(c.type=="receipt")c.name.trim()else null,cycle?.id))}
@@ -41,7 +42,7 @@ object NativeProcurement {
     val m=s.nativeMembers.find{it.id==c.buyerAlias&&it.farmId==c.farmId&&it.groupId==p.groupId&&it.active}?:return no()
     val x=receivedInput(s,p)?:return no()
     val allocated=s.nativeAllocations.filter{it.farmId==c.farmId&&it.purchaseId==p.id}.sumOf{it.quantityG}
-    if(p.receiptDate==null||c.date<p.receiptDate||m.statusDate?.let{c.date<it}==true||c.expectedVersion!=x.version||x.version==Int.MAX_VALUE||c.studioValue !in 1..x.quantity||c.studioValue>p.quantityG-allocated||s.nativeAllocations.any{it.id==c.entityId||it.farmId==c.farmId&&it.reference.equals(c.reference.trim(),ignoreCase=true)})return no()
+    if(p.receiptDate==null||c.date<p.receiptDate||m.statusDate?.let{c.date<it}==true||c.expectedVersion!=x.version||x.version==Int.MAX_VALUE||c.studioValue !in 1..NativeInputLots.untracked(s,x)||c.studioValue>p.quantityG-allocated||s.nativeAllocations.any{it.id==c.entityId||it.farmId==c.farmId&&it.reference.equals(c.reference.trim(),ignoreCase=true)})return no()
     s.copy(nativeInputs=s.nativeInputs.map{if(it.id==x.id&&it.farmId==c.farmId)it.copy(quantity=x.quantity-c.studioValue,version=x.version+1)else it},nativeInputMoves=s.nativeInputMoves+NativeInputMove(c.id,c.farmId,x.id,"distribution",c.studioValue,c.date,c.reference.trim()),nativeAllocations=s.nativeAllocations+NativePurchaseAllocation(c.entityId,c.farmId,p.id,m.id,x.id,c.studioValue,c.date,c.reference.trim()))}
    else->return no()
   }

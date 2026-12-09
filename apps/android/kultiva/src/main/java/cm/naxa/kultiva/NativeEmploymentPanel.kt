@@ -1,0 +1,24 @@
+package cm.naxa.kultiva
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.unit.dp
+import java.util.UUID
+@Composable fun NativeEmploymentPanel(s:FarmState,farmId:String,enabled:Boolean,submit:(FarmCommand)->Unit){
+ var title by rememberSaveable{mutableStateOf("")};var place by rememberSaveable{mutableStateOf("")};var slots by rememberSaveable{mutableStateOf("")};var date by rememberSaveable{mutableStateOf("")};var end by rememberSaveable{mutableStateOf("")};var alias by rememberSaveable{mutableStateOf("")};var ref by rememberSaveable{mutableStateOf("")};var consent by rememberSaveable{mutableStateOf(false)}
+ fun id()=UUID.randomUUID().toString()
+ Column(verticalArrangement=Arrangement.spacedBy(6.dp)){
+  Text("Emploi agricole",style=MaterialTheme.typography.titleLarge);Text("Brouillons locaux et présélections déclarées. Aucun envoi JOBLY ni contrat de travail.")
+  OutlinedTextField(title,{title=it.take(120)},label={Text("Intitulé")});OutlinedTextField(place,{place=it.take(120)},label={Text("Lieu")});OutlinedTextField(slots,{slots=it.take(5)},label={Text("Places")});OutlinedTextField(date,{date=it.take(10)},label={Text("Date / début")});OutlinedTextField(end,{end=it.take(10)},label={Text("Fin")});OutlinedTextField(ref,{ref=it.take(120)},label={Text("Référence")})
+  Button(enabled=enabled,onClick={submit(FarmCommand(id(),"employment.job",farmId,id(),name=title,buyerAlias=place,date=date,crop=end,reference=ref,studioValue=slots.toLongOrNull()?:0))}){Text("Préparer une offre")}
+  OutlinedTextField(alias,{alias=it.take(120)},label={Text("Alias candidat")});Row{Checkbox(consent,{consent=it});Text("Consentement déclaré")}
+  s.nativeJobs.filter{it.farmId==farmId}.forEach{j->
+   Text(j.title+" · "+j.slots+" places · "+(if(j.closed)"Clôturée" else "Brouillon local"))
+   if(!j.closed){Button(enabled=enabled&&consent,onClick={submit(FarmCommand(id(),"employment.apply",farmId,id(),plotId=j.id,name=alias,date=date,reference=ref,structure="consented"));consent=false}){Text("Consigner une candidature")}
+    s.nativeApplications.filter{it.farmId==farmId&&it.jobId==j.id}.forEach{x->Text(x.alias+" · "+x.status);if(x.status=="draft_local")listOf("shortlisted" to "Présélectionner","declined" to "Refuser").forEach{(v,l)->OutlinedButton(enabled=enabled,onClick={submit(FarmCommand(id(),"employment.review",farmId,x.id,type=v,date=date,reference=ref,expectedVersion=x.version))}){Text(l)}}}
+    OutlinedButton(enabled=enabled,onClick={submit(FarmCommand(id(),"employment.close",farmId,j.id,date=date,reference=ref,expectedVersion=j.version))}){Text("Clôturer l'offre locale")}
+   }
+  }
+ }
+}

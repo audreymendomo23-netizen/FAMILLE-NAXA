@@ -54,6 +54,7 @@ private fun uid()=UUID.randomUUID().toString()
         items(state.farms,key={it.id}){f->OutlinedButton(onClick={farmId=f.id;plotId="";cycleId=""},modifier=Modifier.fillMaxWidth()){Text((if(farmId==f.id)"✓ " else "")+f.name)}}
         if(farm!=null){
             item{NativeLedgerPanel(state,farm.id,enabled&&!saving,::submit)}
+            item{NativeInputLotsPanel(state,farm.id,enabled&&!saving,::submit)}
             item{NativeProcurementPanel(state,farm.id,enabled&&!saving,::submit);if(form.isEmpty())error?.let{Text(it,color=MaterialTheme.colorScheme.error)}}
             item{Text("Parcelles",style=MaterialTheme.typography.titleLarge);Button(enabled=enabled,onClick={start("plot")}){Text("Nouvelle parcelle")}}
             items(state.plots.filter{it.farmId==farm.id},key={it.id}){p->OutlinedButton(onClick={plotId=p.id;cycleId=""},modifier=Modifier.fillMaxWidth()){Text((if(plotId==p.id)"✓ " else "")+p.name+" · "+p.areaM2+" m²")}}

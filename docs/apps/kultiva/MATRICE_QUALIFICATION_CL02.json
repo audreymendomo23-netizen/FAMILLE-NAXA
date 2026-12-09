@@ -74,6 +74,26 @@
           "file": "NativeProcurement.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
+        },
+        {
+          "file": "input-lots.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeInputLots.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "cl02_lots.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeResidualsTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
         }
       ],
       "gates": {
@@ -806,7 +826,18 @@
       "id": "JOB-03",
       "baseline": "launch matching + local shortlist",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "NativeEmployment.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeResidualsTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -820,7 +851,13 @@
       "id": "ACA-02",
       "baseline": "sectors learning + launch assessment",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "NativeLearningFlow.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -876,7 +913,13 @@
       "id": "ACA-06",
       "baseline": "studio study.complete",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "NativeLearningFlow.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -1097,7 +1140,13 @@
       "id": "COACH-09",
       "baseline": "coachNext installation + farm",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "NativeLearningFlow.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
