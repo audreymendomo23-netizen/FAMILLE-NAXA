@@ -50,11 +50,11 @@ create policy case_access on agricolte_candidate.cases for select to authenticat
 );
 create policy subject_access on agricolte_candidate.subjects for select to authenticated using(
  exists(select 1 from agricolte_candidate.cases c where c.id=case_id and c.organization_id=subjects.organization_id and
- (c.owner_id=(select auth.uid()) or (c.open and exists(select 1 from agricolte_candidate.grants g where g.case_id=c.id and g.organization_id=c.organization_id and g.subject_allowed))))
+ ((c.owner_id=(select auth.uid()) and exists(select 1 from agricolte_candidate.memberships m where m.organization_id=c.organization_id and m.user_id=c.owner_id and m.active)) or (c.open and exists(select 1 from agricolte_candidate.grants g where g.case_id=c.id and g.organization_id=c.organization_id and g.subject_allowed))))
 );
 create policy observation_access on agricolte_candidate.observations for select to authenticated using(
  exists(select 1 from agricolte_candidate.cases c where c.id=case_id and c.organization_id=observations.organization_id and
- (c.owner_id=(select auth.uid()) or (c.open and exists(select 1 from agricolte_candidate.grants g where g.case_id=c.id and g.organization_id=c.organization_id and g.observations_allowed))))
+ ((c.owner_id=(select auth.uid()) and exists(select 1 from agricolte_candidate.memberships m where m.organization_id=c.organization_id and m.user_id=c.owner_id and m.active)) or (c.open and exists(select 1 from agricolte_candidate.grants g where g.case_id=c.id and g.organization_id=c.organization_id and g.observations_allowed))))
 );
 -- Deliberately read-only. Trusted grant provisioning/revocation and delivery not yet implemented.
 commit;

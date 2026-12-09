@@ -242,3 +242,17 @@ Autres lignes de la matrice inchangées. Aucun ID intégralement qualifié. 71 t
 | UX-06, SEC-04 | irrigation native Room, préflight file sync | aucune synchronisation ni parité complète |
 | AI-04 | projection nouveaux indicateurs terrain | déclaratif local |
 Aucun ID déclaré intégralement qualifié. Les autres lignes restent inchangées.
+
+## Passe 3 — fcea7604 + durcissement RLS candidat
+| Exigences | Incrément | Limite |
+|---|---|---|
+| FARM-03/05/07 | fertilisation liée au stock canonique et au cycle, sortie versionnée | pas recommandation de dose ni validation agronomique |
+| ANI-01/02 | sortie individuelle et effectif réconcilié | pas cycle reproductif complet |
+| BIO-01/06/07, AI-02 | état vision fail-closed, source Nuru et observation native | aucun artefact ni modèle actif |
+| AI-01/04/06, COACH-01/03 | Farm Brain priorités locales et sources, contexte projet | pas LLM/RAG, pas action automatique |
+| ACA-04/05/08/09 | batch 200, anti-doublon, 5 vidéos directes et 13 références | pas 1500, pas import externe autonome |
+| GEO-04/06 | lien NASA historique consenti, coordonnées arrondies | pas flux live ni satellite/sol |
+| LAB-06/07/12 | clôture mesures déclarées avec deux répétitions/bras | non validé scientifiquement |
+| EXP-06/07/09, SEC-01/02 | projection locale des champs, RLS read-only candidat séparé | vrai Auth et backend non déployés |
+| UX-06, SEC-04 | observation native Room, audit journal local | pas transport ni parité |
+Aucun ID intégralement qualifié. Les autres exigences restent suivies selon la matrice antérieure.

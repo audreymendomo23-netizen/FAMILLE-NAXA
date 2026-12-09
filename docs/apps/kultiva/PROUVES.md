@@ -117,3 +117,15 @@ JUnit irrigation écrit, non attesté exécuté sur nouveau SHA. Aucun flux exte
 
 ### Dernier contrôle de la passe 2
 CI 48296764842 (c003b368) : Web et Android SUCCESS confirmés. CI 48297471851 (a7785c17) : les deux jobs en cours au dernier contrôle; la nouvelle recette terrain, le portage natif irrigation et le correctif API24 restent à qualifier sur ce SHA. Le succès intermédiaire ne vaut pas clôture de la passe.
+
+## Passe 3
+| SHA / campagne | Preuve | Résultat |
+|---|---|---|
+| 48297471851 | passe 2 Web et Android | SUCCESS confirmé |
+| 48299127981 | acafce2b Web et Android | SUCCESS |
+| b88b2a15 | 9 nouveaux + 26 régressions directes, 4 suites | 35/35 PASS |
+| 48299409893 | CI intermédiaire | cancelled |
+| 48299639431 | CI b88b2a15 | in_progress |
+| 48299892626 | CI fcea7604 avec SQL et E2E | pending |
+| présent commit | prédicat appartenance active supplémentaire | CI requise |
+SQL PostgreSQL jetable avec auth.uid simulé : scénario écrit, non exécuté au checkpoint. Aucune preuve de Supabase hébergé, vrai JWT, notifications, vision, LLM, terrain, instrumenté Android ou parité complète. Catalogue 13 liens dont 5 vidéos, pas de copie ni validation éditoriale/scientifique des sources externes attestée.
