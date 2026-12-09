@@ -6,6 +6,7 @@ on:
     paths:
       - 'apps/web/kiosko/**'
       - 'apps/android/kiosko/**'
+      - 'supabase/functions/kiosko-identity-v2/**'
       - '.github/workflows/kiosko-bulk-parallel.yml'
 permissions:
   contents: read
@@ -19,7 +20,7 @@ jobs:
       matrix:
         include:
           - bulk: B01 Identity & scope
-            files: bulk-contracts.test.mjs treasury-contract.test.mjs treasury-outbox.test.mjs
+            files: bulk-contracts.test.mjs treasury-contract.test.mjs treasury-outbox.test.mjs identity-central.test.mjs
           - bulk: B02 Finance & treasury
             files: manual-domain.test.mjs cash-float-preview.test.mjs
           - bulk: B03 Commerce & inventory
