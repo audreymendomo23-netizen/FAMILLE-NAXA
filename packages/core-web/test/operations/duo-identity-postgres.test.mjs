@@ -8,3 +8,7 @@ test("cross site denied",()=>assert.ok((x=>identitySession({...x,rows:[{...x.row
 test("ambiguous device denied",()=>assert.ok((x=>identitySession({...x,rows:[...x.rows,{...x.rows[0],device_id:x.command.commandId}]})===null)(x)));
 test("expired JWT denied",()=>assert.ok((x=>identitySession({...x,now:200000})===null)(x)));
 test("cross app action denied",()=>assert.ok((x=>identitySession({...x,command:{...x.command,action:'teacher.transition'}})===null)(x)));
+
+test('expired role denied',()=>assert.equal(identitySession({...x,rows:[{...x.rows[0],expires_ms:String(x.now-1)}]}),null));
+test('malformed role expiry denied',()=>assert.equal(identitySession({...x,rows:[{...x.rows[0],expires_ms:'not-a-date'}]}),null));
+test('valid role expiry retained',()=>assert.equal(identitySession({...x,rows:[{...x.rows[0],expires_ms:String(x.now+5000)}]}).expiresAt,x.now+5000));

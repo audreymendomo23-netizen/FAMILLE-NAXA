@@ -1,0 +1,1 @@
+export function hotelDailyMetrics(input?:{siteId:string;organizationId:string;date:string;rooms:unknown[];roomRevenueEntries:unknown[];asOf:number}):{status:'calculated';occupancyPercent:number|null;adr:number|null;revpar:number|null;dirtyRooms:number}|{status:'review_required';reason:string};

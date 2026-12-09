@@ -1,0 +1,1 @@
+export function academicRadar(input?: {cohort:unknown;studentId:string;expectedEvaluationIds:string[];rows:unknown[];computedAt:number}): {status:'provisional';rank:number;comparableCount:number;coveragePercent:number;partial:boolean}|{status:'unavailable';reason:string};

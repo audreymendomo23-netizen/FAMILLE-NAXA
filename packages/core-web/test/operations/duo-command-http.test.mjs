@@ -10,3 +10,5 @@ test('server error retry',async()=>assert.equal((await create(async()=>{throw Er
 test('method denied',async()=>assert.equal((await create()(req(command,'synthetic','GET'))).status,405));
 test('conflict remains conflict',async()=>assert.equal((await create(async()=>({status:'conflict'}))(req())).status,409));
 test('untrusted extra payload denied',async()=>assert.equal((await create()(req({...command,payload:{role:'manager'}}))).status,400));
+
+test('wrong committed version is not acknowledged',async()=>assert.equal((await create(async()=>({status:'committed',version:3}))(req())).status,503));

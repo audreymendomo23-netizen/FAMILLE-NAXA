@@ -1,0 +1,1 @@
+export function nightAudit(input?:{session:unknown;actor:unknown;expectedCash:number;countedCash:number;openExceptions:string[];expectedVersion:number;at:number}):{status:'ready_for_server_transaction'|'review_required';difference?:number;reason?:string};
