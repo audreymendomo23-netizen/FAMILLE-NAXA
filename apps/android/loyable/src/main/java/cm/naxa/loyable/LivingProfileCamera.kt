@@ -58,7 +58,7 @@ private fun profileCameraOwner(context:Context):LifecycleOwner? =
   previewView.previewStreamState.observe(owner,streamObserver)
   val future=ProcessCameraProvider.getInstance(context)
   future.addListener({
-   if(!allowed())return@addListener
+   if(!active.get()||!owner.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)||!authorized())return@addListener
    try{
     val p=future.get();provider=p
     val selector=if(p.hasCamera(CameraSelector.DEFAULT_FRONT_CAMERA))CameraSelector.DEFAULT_FRONT_CAMERA else CameraSelector.DEFAULT_BACK_CAMERA
@@ -85,8 +85,10 @@ private fun profileCameraOwner(context:Context):LifecycleOwner? =
      busy=true
      previewView.display?.let{capture.targetRotation=it.rotation}
      try{
-      capture.takePicture(worker,object:ImageCapture.OnImageCapturedCallback(){
+      capture.takePicture(main,object:ImageCapture.OnImageCapturedCallback(){
        override fun onCaptureSuccess(image:ImageProxy){
+        if(!allowed()){image.close();return}
+        worker.execute{
         var raw:Bitmap?=null
         var rotated:Bitmap?=null
         val value=try{
@@ -98,6 +100,7 @@ private fun profileCameraOwner(context:Context):LifecycleOwner? =
          }
         }catch(_:Exception){null}finally{if(rotated!==raw)rotated?.recycle();raw?.recycle();image.close()}
         main.execute{if(allowed()){busy=false;if(value!=null)captured(value)else failure()}}
+        }
        }
        override fun onError(exception:ImageCaptureException){main.execute{if(allowed()){busy=false;failure()}}}
       })
