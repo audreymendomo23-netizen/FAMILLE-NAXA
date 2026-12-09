@@ -59,3 +59,13 @@ Les cas de marché prouvent règles locales d'allocation, réservation, annulati
 | 502ada1a | CI [{"id":48254485277,"status":"in_progress","conclusion":null}] | état observé |
 | commit suivant | E2E géométrie, transformation, température, équipement et persistance | écrit, non exécuté au checkpoint |
 Contrôle de masse entre marché et transformation, consentement et géométrie simple, scope/version/rejeu, passeport sans coordonnées ni identité, chevauchement réservation et maintenance. Aucune qualification scientifique/cadastrale, sanitaire ou QR. Le nouveau test E2E est distinct des tests V8.
+
+## Studio / Doctor / Experts / Coach / Library
+| SHA / campagne | Preuve | Résultat |
+|---|---|---|
+| 502ada1a / ea7e37d5 | CI 48254485277, 48254656412 | Web + Android SUCCESS |
+| 10d79a6f | CI 48288179045 | SUCCESS, recettes antérieures + tests Studio, pas E2E Studio dédié |
+| fa24030d | 12 tests directs V8 + 3 parsings | 15/15 PASS |
+| fa24030d | CI 48288708115 | en cours au checkpoint |
+| commit présent | test/studio_e2e.py | écrit, à qualifier |
+Aucune preuve de vision IA, guérison, télémétrie scientifique, accès expert réel, notification, catalogue massif, ou parité Android nouvelle. Tests logiciels distincts de validation scientifique.
