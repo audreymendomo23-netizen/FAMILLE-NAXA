@@ -30,6 +30,7 @@ internal data class LivingRootNavigation(
  val pending:LivingShortcut?=null,
  val serial:Int=0,
  val revision:Long=0,
+ val scrollResetSerial:Long=0,
  val directStack:List<LivingDirectDestination> = emptyList()
 ){
  val selected:Int get()=root.index
@@ -44,7 +45,7 @@ internal data class LivingRootNavigation(
    next==root->origin
    next==LivingRootDestination.ACCOUNT&&root!=LivingRootDestination.ACCOUNT->root
    else->LivingRootDestination.HOME
-  },pending=focus,serial=if(focus==null)serial else serial+1,revision=revision+1,directStack=emptyList())
+  },pending=focus,serial=if(focus==null)serial else serial+1,revision=revision+1,scrollResetSerial=scrollResetSerial+1,directStack=emptyList())
  }
  fun clearRequest()=copy(pending=null,revision=revision+1)
  fun openDirect(destination:LivingDirectDestination,role:String):LivingRootNavigation{
