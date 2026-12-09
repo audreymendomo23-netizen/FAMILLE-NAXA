@@ -470,7 +470,7 @@ class MainActivity:ComponentActivity(){
      LoyableModule{PropertyDraftPanel(api,s,locale)}
      LoyableModule{B5Pages(api,s,locale,LivingSections.propertyPages,memory=propertyB5Memory)}
     }else{
-     LoyableModule{TenantDossiers(api,s,locale,tenantState,showMaintenance=false)}
+     LoyableModule{TenantDossiers(api,s,locale,tenantState,showMaintenance=false,focusRequest=secondaryRequest.takeIf{selectedNav==1})}
      key(landlordFocus){LoyableModule{TenantMemberships(api,s,legacyLocale,landlordFocus){landlordFocus=null}}}
      LoyableModule{PrivateDraftPanel(s,legacyLocale)}
     }
@@ -493,7 +493,7 @@ class MainActivity:ComponentActivity(){
    Column(Modifier.fillMaxWidth().livingRouteSemantics(3,selectedNav),verticalArrangement=Arrangement.spacedBy(12.dp)){
     LivingSectionTitle(labels[3],modifier=Modifier.testTag("living-route-heading-3"))
     if(!owner)LivingOfferCard(labels[3],when(locale){"en"->"Report a problem and follow its progress.";"ar"->"أبلغ عن مشكلة وتابع تقدمها.";"ff-CM"->"Hollu caɗeele tee rewindo majje.";else->"Signalez un problème et suivez vos interventions."},Modifier.fillMaxWidth().testTag("tenant-services-card"),emphasized=true)
-    if(!owner)LivingFocusedModule("maintenance",secondaryRequest.takeIf{selectedNav==3}){TenantDossiers(api,s,locale,tenantState,showSummary=false,autoLoad=false,draft=tenantMaintenanceDraft)}
+    if(!owner)LivingFocusedModule("maintenance",null){TenantDossiers(api,s,locale,tenantState,showSummary=false,autoLoad=false,draft=tenantMaintenanceDraft,focusRequest=secondaryRequest.takeIf{selectedNav==3})}
     LoyableModule{B5Pages(api,s,locale,LivingSections.servicePages,memory=serviceB5Memory)}
     
    }
