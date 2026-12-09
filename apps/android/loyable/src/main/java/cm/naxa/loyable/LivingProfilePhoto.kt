@@ -59,6 +59,8 @@ private fun profileImage(value:String?):Bitmap?{
 }
 internal class LivingProfileState {
  var photo by mutableStateOf<String?>(null)
+ // Pending photo stays only in the authorized in-memory profile scope, never saved state.
+ var draft by mutableStateOf<String?>(null)
  var busy by mutableStateOf(false)
  var failed by mutableStateOf(false)
 }
@@ -85,24 +87,23 @@ internal suspend fun readOwnProfile(api:LoyableAuth,s:NativeSession):String?=wit
   "ff-CM"->listOf("Natal heftinirde","Suɓo natal","Momtu natal","Teeŋtin natal","Haaytu","Natal heɓotaako. Fuɗɗito.","Danndii","Hesɗitin")
   else->listOf("Photo de profil","Choisir une photo","Supprimer la photo","Confirmer la photo","Annuler","Photo indisponible. Réessayez.","Photo enregistrée","Actualiser")
  }
- var draft by remember{mutableStateOf<String?>(null)}
  var message by remember{mutableStateOf("")}
  val photo=state.photo
  val busy=state.busy
  fun submit(action:String,value:String?=null){if(state.busy)return;state.busy=true;state.failed=false;message="";scope.launch{
   try{val next=withContext(Dispatchers.IO){val result=api.ownProfile(s,action,value);require(result.has("photo"));val candidate=if(result.isNull("photo"))null else result.getString("photo");profileImage(candidate)?.recycle();candidate}
-   state.photo=next;if(action!="get"){draft=null;message=w[6]}
+   state.photo=next;if(action!="get"){state.draft=null;message=w[6]}
   }catch(e:CancellationException){throw e}catch(_:Exception){state.failed=true;message=w[5]}finally{state.busy=false}
  }}
  val picker=rememberLauncherForActivityResult(ActivityResultContracts.GetContent()){uri->
-  if(uri!=null&&!state.busy){state.busy=true;message="";scope.launch{try{draft=withContext(Dispatchers.IO){normalizeProfile(context,uri)}}catch(e:CancellationException){throw e}catch(_:Exception){message=w[5]}finally{state.busy=false}}}
+  if(uri!=null&&!state.busy){state.busy=true;message="";scope.launch{try{state.draft=withContext(Dispatchers.IO){normalizeProfile(context,uri)}}catch(e:CancellationException){throw e}catch(_:Exception){message=w[5]}finally{state.busy=false}}}
  }
  LivingSectionTitle(w[0],compact=true)
- val image=remember(draft,photo){runCatching{profileImage(draft?:photo)}.getOrNull()}
+ val image=remember(state.draft,photo){runCatching{profileImage(state.draft?:photo)}.getOrNull()}
   if(image!=null)Image(image.asImageBitmap(),w[0],Modifier.size(112.dp).clip(CircleShape).testTag("living-profile-photo"),contentScale=ContentScale.Crop)
  else Surface(Modifier.size(112.dp),shape=CircleShape,color=MaterialTheme.colorScheme.secondaryContainer){Box(contentAlignment=androidx.compose.ui.Alignment.Center){Text(w[0],modifier=Modifier.padding(10.dp),style=MaterialTheme.typography.labelSmall)}}
  if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
- if(draft!=null){Button(enabled=!busy,onClick={submit("put",draft)},modifier=Modifier.fillMaxWidth()){Text(w[3])};TextButton(enabled=!busy,onClick={draft=null}){Text(w[4])}}
+ if(state.draft!=null){Button(enabled=!busy,onClick={submit("put",state.draft)},modifier=Modifier.fillMaxWidth()){Text(w[3])};TextButton(enabled=!busy,onClick={state.draft=null}){Text(w[4])}}
  else{Button(enabled=!busy,onClick={picker.launch("image/*")},modifier=Modifier.fillMaxWidth().testTag("living-profile-choose")){Text(w[1])};if(photo!=null)OutlinedButton(enabled=!busy,onClick={submit("delete")},modifier=Modifier.fillMaxWidth()){Text(w[2])}}
  TextButton(enabled=!busy,onClick={submit("get")}){Text(w[7])}
  if(message.isNotBlank()||state.failed)Text(if(message.isNotBlank())message else w[5],color=if(state.failed||message==w[5])MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface)
