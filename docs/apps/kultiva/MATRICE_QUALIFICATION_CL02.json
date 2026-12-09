@@ -2794,6 +2794,26 @@
           "file": "launch.test.mjs",
           "kind": "related_test_candidate_partial_scope",
           "verified": false
+        },
+        {
+          "file": "job-matching.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeJobMatching.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "cl02_job_matching.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeJobMatchingTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
         }
       ],
       "gates": {
@@ -2824,7 +2844,7 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Recherche locale volontaire explicable construite sur les deux plateformes; recette nouvelle non exécutée; recours humain (révision critères), absence classement/candidature automatique; G2/G3 et autres portes à prouver."
       }
     },
     {
@@ -4545,7 +4565,7 @@
   ],
   "lastClosureReview": {
     "date": "2026-12-09",
-    "baseSha": "f7a147ccbd802c126c3c66d178ee71b2f16165fe",
+    "baseSha": "99cb10f8b2f992d51cab2379346a4f5488f00114",
     "verdict": "OPEN",
     "inventory": 76,
     "candidateEvidenceRequirements": 76,
@@ -4558,8 +4578,8 @@
     "priorAndroidFailure": "Maven HTTP 429 dependency resolution",
     "priorInstrumentedRun": 48342979415,
     "priorInstrumentedStatus": "in_progress",
-    "latestRun": 48398393442,
-    "latestStatus": "queued",
+    "latestRun": 48399252982,
+    "latestStatus": "pending",
     "qualificationRule": "Candidate association is not coverage of every subcriterion; verify exact revision, role, UI, replay and scope before green.",
     "correctedWebRun": 48352823334,
     "correctedWebTestsPassed": 177,

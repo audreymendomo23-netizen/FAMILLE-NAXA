@@ -1,0 +1,13 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {initial} from '../farm.mjs';import {reduceLocal,verifyLocalSnapshot} from '../local-recovery.mjs';import {localJobMatches} from '../job-matching.mjs';
+test('JOB-03 voluntary local matching explains criteria and never mutates or submits',()=>{
+ let s=initial();const add=(kind,id,payload,expectedVersion=0,farmId='f',entityId=id)=>{const r=reduceLocal(s,{kind,id,entityId,farmId,expectedVersion,payload});assert.equal(r.ok,true,r.reason);s=r.state};
+ add('farm.create','f',{name:'F',structure:'individual'});add('farm.create','g',{name:'G',structure:'individual'},0,'g');
+ const job={title:'Récolte maïs',location:'Centre',slots:1,start:'2026-12-10',end:'2026-12-11'};
+ add('job.create','j',job);add('job.create','other',job,0,'g');add('job.create','different',{...job,location:'Littoral'});
+ const p={skill:'récolte',location:'centre',available:'2026-12-09',consent:true};
+ const before=JSON.stringify(s);assert.equal(localJobMatches(s,'f',{...p,consent:false}).status,'consent_required');
+ const r=localJobMatches(s,'f',p);assert.deepEqual(r.rows.map(x=>x.id),['j']);assert.equal(r.rows[0].reasons.length,4);assert.equal(r.externalAction,false);
+ assert.equal(localJobMatches(s,'f',{...p,available:'2026-12-11'}).rows.length,0);assert.equal(localJobMatches(s,'f',{...p,skill:''}).status,'invalid');assert.equal(JSON.stringify(s),before);
+ add('application.create','a',{jobId:'j',alias:'A',consent:true});add('application.review','review',{decision:'shortlisted',reference:'R'},1,'f','a');
+ assert.equal(localJobMatches(s,'f',p).rows.length,0);assert.equal(s.applications[0].externalSubmission,false);assert.equal(verifyLocalSnapshot(s),true);
+});

@@ -1,4 +1,5 @@
 import {sectors} from './sectors.mjs';
+import {localJobMatches} from './job-matching.mjs';
 const el=(tag,value)=>{const x=document.createElement(tag);if(value!==undefined)x.textContent=value;return x};
 const opened=new Set();
 export function mountSectors(host,s,commit,enabled){
@@ -40,6 +41,15 @@ export function mountSectors(host,s,commit,enabled){
  d.append(el('p','Brouillons locaux, aucune publication JOBLY, aucune certification.'));
  form(d,'Préparer une offre d’emploi',[f,['title','Intitulé'],['location','Lieu'],num('slots','Nombre de places'),day('start','Début'),day('end','Fin')],v=>create('job.create',{...v,slots:Number(v.slots)}));
  for(const j of n.jobs)card(d,j.title,j.slots+' places · brouillon local');
+ const matches=el('section');matches.className='panel';matches.setAttribute('aria-live','polite');
+ form(d,'Rechercher volontairement des offres locales',[f,['skill','Compétence recherchée'],['location','Localité souhaitée'],day('available','Disponible à partir du'),['consent','Consentement à la recherche',[['no','Non'],['yes','Oui']]]],v=>{
+  matches.replaceChildren();
+  const r=localJobMatches(s,v.farmId,{skill:v.skill,location:v.location,available:v.available,consent:v.consent==='yes'});
+  matches.append(el('p',r.status==='consent_required'?'Consentement nécessaire.':r.status==='invalid'?'Critères incomplets.':r.rows.length?'Correspondances locales, décision humaine.':'Aucune correspondance. Modifiez vos critères ou renoncez.'));
+  for(const x of r.rows)matches.append(el('p',x.title+' · '+x.location+' · '+x.remaining+' place(s) · '+x.reasons.join(' ; ')));
+  matches.append(el('p','Aucun classement de personnes, aucune candidature ni transmission automatique.'));
+ });
+ d.append(matches);
  if(n.jobs.length)form(d,'Préparer une candidature fictive',[['jobId','Offre',opts(n.jobs,x=>x.title)],['alias','Alias du candidat'],['consent','Consentement déclaré',[['yes','Oui'],['no','Non']]]],v=>{const x=n.jobs.find(x=>x.id===v.jobId);return create('application.create',{...v,farmId:x.farmId,consent:v.consent==='yes'})});
  const drafts=n.applications.filter(x=>x.status==='draft_local');
  if(drafts.length)form(d,'Examiner une candidature',[['target','Candidature',opts(drafts,x=>x.alias)],['decision','Décision',[['shortlisted','Présélectionner'],['declined','Refuser']]],['reference','Motif ou référence']],v=>{const x=drafts.find(x=>x.id===v.target);return send('application.review',x.farmId,x.id,v,x.version)});
