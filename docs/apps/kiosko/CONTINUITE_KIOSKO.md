@@ -293,3 +293,24 @@ Commits 0b722ad3, 4f2b346c, 5075c2db, b3e939f1, 0b891832, c058be42, 2881e755. Ca
 - 48327916470 : 8/8 SUCCESS
 - 48327654740 : 1/1 SUCCESS
 Registre historique {"S":8,"P":37,"L":15,"N":3} ; 40 actifs ouverts. Extension suivie séparément, pas de changement de dénominateur. Aucune clôture globale, aucun SMS, migration hébergée, APK publié ou paiement réel.
+
+## 09/12/2026 — Passe spécialisée de fermeture intégrale (reprise contradictoire)
+Pilotage : Principal Fintech Closure & Release Architect. Périmètre exclusif KIOSKO, reprise de l'existant et arbitrages inchangés : indépendant direct, référence absente brouillon, validation exceptions, commissions mixtes, offline sécurisé. Pas de SMS réintroduit.
+### Preuves revérifiées directement dans Actions
+- 48328581475 B01–B08 : SUCCESS (8/8), au SHA 2881e7557c4e9995f9d9046d1d49f98f3dc6fd67.
+- 48328581149 Room/Keystore instrumenté : SUCCESS, même SHA ; ne prouve pas à lui seul le démarrage et la capture métier hors ligne.
+- 48328384226 SQL, 48328384154 Web, 48328384181 Chromium : SUCCESS ; 48328384329 modules : FAILURE (18 jobs réussis, registre fonctionnel rouge). Ne pas neutraliser cette porte.
+### Correctif exécuté
+- 8fd684b2 : mark_service_contacted verrouille le compte CRM avant mutation, contrôle de nouveau owner_scope et refuse une relance devenue inactive (consentement retiré, échéance remplacée), sans supprimer l'historique. Le renouvellement et le changement de consentement verrouillent ce même compte. Le rejeu exact reste idempotent tant que la relance est active.
+- b20941c3 : trois assertions HTTP/PostgreSQL ajoutées : rejeu du contact actif identique, refus du contact périmé après renouvellement, refus après retrait de consentement. Campagne SQL 48330183739 déclenchée, verdict non encore attesté à l'instant du relevé. Campagne du correctif seul 48330149473 également déclenchée.
+### Matrice exhaustive de fermeture (40 critères actifs encore ouverts)
+| Chantier | Responsable technique | Critères | Condition de sortie |
+|---|---|---|---|
+| Transactions et caisse | Principal PostgreSQL/Ledger Engineer | RF-07/08/09/10/12/27, REUSE-05/06 (8) | Référence ajoutée au brouillon avec historique immuable, rapprochement inter-registres, C2C/déstockage, motif d'écart, compensations et conflits résolus; aucune mutation non justifiée |
+| Commerce, finance et multisite | Principal ERP/Accounting Architect | RF-17/18, REUSE-07/10/17 (5) | Marge prestation, achats multi-lignes, transit expéditeur/destinataire, quotas, rapprochement et exports droits fins |
+| Identité, Android et offline | Principal Mobile Security & Offline Architect | RF-22/25/28/29/43/44, REUSE-11/18 (8) | Révocation appareil, compteur/sync, démarrage hors réseau, restauration, mise à jour minimale et signature vérifiée serveur, parité et appareil réel |
+| CRM et RH | Principal CRM/Workforce Architect | RF-45, REUSE-08/09 (3) | Consentements et contrats, relances sûres, réassociation RH auditée, fidélité et parcours complets; extension push/appareil distincte |
+| Support, sécurité et IA | Principal Security/AI Integration Architect | RF-30/31/32/33/34/35/36, REUSE-12/13/15 (10) | Support réel révocable et journalisé, équipements compatibles, audio off, isolation finance, IA sans mutation et motifs vérifiables |
+| Abonnement et parrainage | Principal Payments/Reconciliation Architect | RF-38/39/40, REUSE-14/16 (5) | Rapprochement My NAXA canonique, consommation unique atomique, revue ambiguë, activation et récompenses réelles prouvées |
+| Reprise des donneurs | Principal Software Supply Chain Architect | REUSE-01 (1) | Provenance, SHA, licence et dépendances vérifiées sur tous les portages |
+Les chantiers peuvent être développés en parallèle sur périmètres disjoints; les changements de passerelle et de migrations communes exigent intégration contrôlée. Matrice de travail, pas une déclaration d'exécution de tous les lots. Registre inchangé S=8, P=37, L=15, N=3 (55 actifs dont 40 ouverts). Extension services distincte. Aucune migration hébergée, aucun paiement réel, aucun APK publié. Fermeture globale NON ATTEINTE.
