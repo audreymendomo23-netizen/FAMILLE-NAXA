@@ -270,3 +270,7 @@ Contrôle direct campagne 48322021339 (SHA 5160a3d25e7dfc13c338f76a004e7190d7041
 
 ### 09/12/2026 — BULK 1 contrôle exhaustif des identifiants et preuve A+B
 Contrôle direct 48322582228 : 10/10 success, domain 148368855993, NAXA360_BUSINESS_CORE_PASS 43 ; sept scénarios A/B métier explicitement PASS. Création [MATRICE_CLOTURE_BULK1.md](MATRICE_CLOTURE_BULK1.md) : 60/60 identifiants CDC et CONFIG, 58 partiels, 2 ouverts majeurs, 0 intégralement vérifié ; 46 concernent BULK 1, 24 modules, 10 studios, 8 assistants inventoriés. Obligations non numérotées et dépendances maintenues. Contrôle automatique de structure dans la CI (pas certification du produit). Limite : inventaire au niveau des identifiants composites, décomposition et recette atomique encore requises ; aucune déclaration de clôture. Priorité suivante : rapports terrain/validation, scorecards/contestation, organisation et catalogue avancé, puis paramètres et recette atomique. Branche PR #8 conservée ; aucun autre produit, aucun déploiement.
+
+
+### 09/12/2026 — preuve de livraison matrice BULK 1
+Candidat b2185bc04502f8aceeb3ec346660a49fdd804cc8 ; campagne [48324211102](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48324211102), état au relevé : 3/10 jobs success ; job domain completed/success. Matrice et test structurel relus. Contrôle programmatique avant commit : ensemble des 60 identifiants égal à la baseline CDC + B0.2, sans doublon. Ne pas assimiler au test CI complet ni à une recette atomique des exigences. BULK 1 reste NON CLÔTURÉ. Aucun déploiement.
