@@ -12,6 +12,9 @@ internal data class NativeSession(val member:String,val org:String,val role:Stri
 internal object NativeScope {
  fun valid(app:String,member:String,org:String,role:String,expiry:Long,now:Long)=app=="LOYABLE"&&member.isNotBlank()&&org.isNotBlank()&&role in setOf("owner","manager","concierge","associate","tenant","publisher","support")&&expiry>now
 }
+/** Local fail-closed preflight; server authorization remains authoritative. */
+internal fun nativeBusinessSessionValid(s:NativeSession,now:Long=System.currentTimeMillis()):Boolean =
+ !s.mustChange&&s.expiresAt>now&&(s.role=="owner"||s.discoveryCompleted&&s.tourCompleted)
 internal fun validRefresh(token:String)=token.isNotEmpty()&&token.length<=3000&&!token.any{it.isWhitespace()}
 internal class AuthFailure(val status:Int):IllegalStateException("request_failed")
 // NAXA AuthRepository restore principle: transient failures do not erase encrypted credentials.
@@ -45,19 +48,19 @@ internal class LoyableAuth(private val context:Context,private val endpoint:Stri
  fun onboard(token:String,step:String){val r=request("complete_onboarding_step",JSONObject().put("step",step),token);check(r.optBoolean("completed")&&r.optString("step")==step)}
  fun verifyPinReset(token:String,password:String){require(password.isNotBlank()&&password.length<=256);check(request("verify_pin_reset",JSONObject().put("current_password",password),token).optBoolean("verified"))}
  fun provisionMember(s:NativeSession,name:String,role:String,sites:List<String>):NativeCredential{
-  require(s.role=="owner"&&(s.role=="owner"||s.discoveryCompleted&&s.tourCompleted)&&name.isNotBlank()&&name.length<=120&&role in setOf("manager","concierge","associate")&&sites.isNotEmpty()&&sites.distinct().size==sites.size&&sites.all{site->runCatching{UUID.fromString(site)}.isSuccess})
+  require(s.role=="owner"&&nativeBusinessSessionValid(s)&&name.isNotBlank()&&name.length<=120&&role in setOf("manager","concierge","associate")&&sites.isNotEmpty()&&sites.distinct().size==sites.size&&sites.all{site->runCatching{UUID.fromString(site)}.isSuccess})
   val r=request("provision_member",JSONObject().put("organization_id",s.org).put("display_name",name).put("role_code",role).put("site_ids",org.json.JSONArray(sites)),s.access)
   val login=r.getString("login_id");val password=r.getString("temporary_password")
   require(login.matches(Regex("LY-[A-Z0-9]{4,12}"))&&password.length in 10..256&&r.optBoolean("require_password_change"))
   return NativeCredential(login,password)
  }
  fun recoveryRequests(s:NativeSession):List<NativeRecovery>{
-  require(s.role in setOf("owner","support")&&(s.role=="owner"||s.discoveryCompleted&&s.tourCompleted))
+  require(s.role in setOf("owner","support")&&nativeBusinessSessionValid(s))
   val rows=request("list_recovery_requests",JSONObject(),s.access).getJSONArray("requests")
   return (0 until rows.length()).map{val r=rows.getJSONObject(it);val login=r.getString("login_id");require(login.matches(Regex("LY-[A-Z0-9]{4,12}")));NativeRecovery(r.getString("id"),login,r.getString("display_name"))}
  }
  fun completeRecovery(s:NativeSession,target:NativeRecovery,note:String):NativeCredential{
-  require(s.role in setOf("owner","support")&&(s.role=="owner"||s.discoveryCompleted&&s.tourCompleted)&&note.length in 10..500)
+  require(s.role in setOf("owner","support")&&nativeBusinessSessionValid(s)&&note.length in 10..500)
   val r=request("complete_recovery",JSONObject().put("request_id",target.id).put("identity_check_note",note),s.access)
   val password=r.getString("temporary_password");require(password.length in 10..256&&r.optBoolean("require_password_change"))
   return NativeCredential(target.login,password)
@@ -69,7 +72,7 @@ internal class LoyableAuth(private val context:Context,private val endpoint:Stri
   return monthly*(if(cadence=="annual")10L else 1L)
  }
  fun billing(s:NativeSession,action:String,body:JSONObject=JSONObject()):JSONObject{
-  require(s.role=="owner"&&(s.role=="owner"||s.discoveryCompleted&&s.tourCompleted)&&action in setOf("billing_status","billing_enable_free","billing_create_intent","billing_referral_code","billing_attach_referral","billing_declare_credit","billing_reminder_read"))
+  require(s.role=="owner"&&nativeBusinessSessionValid(s)&&action in setOf("billing_status","billing_enable_free","billing_create_intent","billing_referral_code","billing_attach_referral","billing_declare_credit","billing_reminder_read"))
   val r=request(action,body,s.access)
   if(action=="billing_enable_free")require(r.optBoolean("activated"))
   if(action=="billing_status"&&r.optBoolean("configured")){
@@ -163,7 +166,7 @@ internal class LoyableAuth(private val context:Context,private val endpoint:Stri
  private fun requireOperator(s:NativeSession){require(s.role=="support"&&!s.mustChange&&(s.role=="owner"||s.discoveryCompleted&&s.tourCompleted)&&s.expiresAt>System.currentTimeMillis())}
  fun tenantAction(s:NativeSession,action:String,body:JSONObject=JSONObject()):JSONObject{
   val allowed=if(s.role=="owner")setOf("tenant_create","tenant_invite","tenant_list","tenant_membership_end","landlord_qr_status","landlord_qr_generate","landlord_qr_rotate","landlord_qr_revoke")else if(s.role=="tenant")setOf("tenant_memberships","tenant_membership_accept","tenant_membership_decline","tenant_membership_end")else emptySet()
-  require(!s.mustChange&&(s.role=="owner"||s.discoveryCompleted&&s.tourCompleted)&&action in allowed)
+  require(nativeBusinessSessionValid(s)&&action in allowed)
   val r=request(action,body,s.access)
   if(action=="tenant_create")require(r.getString("login_id").matches(Regex("LY-[A-Z0-9]{4,12}"))&&r.getString("temporary_password").length in 10..256&&r.getBoolean("require_password_change"))
   if(action=="tenant_invite")check(r.getBoolean("invited"))
