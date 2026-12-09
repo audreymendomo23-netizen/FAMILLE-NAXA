@@ -226,3 +226,19 @@ Date : 09/12/2026. Référence code cbf7c0e8. Démarrage = premier comportement 
 | COM-01, SRV-01, EXP-05, EXP-07 | décisions masquage et clôture conditionnées à preuve locale revue | aucun canal public ou expert distant |
 | AI-04, UX-03, UX-08 | Pilotage 360, 17 rubriques projetées depuis état canonique | aucune preuve d'approfondissement individuel de toutes les 150 exigences |
 Autres lignes de la matrice inchangées. Aucun ID intégralement qualifié. 71 tests directs V8 réussis sur 7 suites sélectionnées ; nouvelle recette navigateur écrite, pas encore exécutée au checkpoint.
+
+## Passe 2 — a7785c17
+| Exigences | Incrément | Limite |
+|---|---|---|
+| FARM-02/03/04/07 | pépinière et transfert de plants, irrigation rattachée au cycle | fertilisation avancée et rapprochement des intrants ouverts |
+| ANI-01/02 | identité du sujet, observations et reproduction/quarantaine déclarées | sortie/mortalité individuelle et traitement vétérinaire non reliés |
+| AQUA-01 | mesures bassin pH/température/oxygène | aucun seuil biologique validé |
+| BIO-01/05/06/07/11 | triage documenté avec abstention et références | aucun diagnostic, modèle photo ni prescription |
+| ACA-04/05/06/07/08/09 | 2 liens vidéo supplémentaires et revue locale | 3 vidéos directes sur objectif 1500; droits non certifiés |
+| COACH-01/03/07/10, AI-01/06 | dialogue guidé et historique, orientation budget/terrain/santé/formation | sans LLM ni action externe |
+| GEO-04/06 | import historique format NASA POWER, provenance déclarée | pas flux live, satellite ni sol |
+| LAB-06/07/09 | mesures terrain par bras, échantillon et surface; synthèse | pas validation scientifique ni clôture mesurée dédiée |
+| EXP-06/07/09 | avis expert fictif limité au partage local | pas RLS, identité réelle ni notification |
+| UX-06, SEC-04 | irrigation native Room, préflight file sync | aucune synchronisation ni parité complète |
+| AI-04 | projection nouveaux indicateurs terrain | déclaratif local |
+Aucun ID déclaré intégralement qualifié. Les autres lignes restent inchangées.
