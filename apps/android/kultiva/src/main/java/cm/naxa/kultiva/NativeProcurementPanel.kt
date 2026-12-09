@@ -1,0 +1,30 @@
+package cm.naxa.kultiva
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.unit.dp
+import java.util.UUID
+import java.util.Locale
+@Composable fun NativeProcurementPanel(s:FarmState,farmId:String,enabled:Boolean,submit:(FarmCommand)->Unit){
+ var name by rememberSaveable{mutableStateOf("")};var ref by rememberSaveable{mutableStateOf("")};var date by rememberSaveable{mutableStateOf("")};var qty by rememberSaveable{mutableStateOf("")};var amount by rememberSaveable{mutableStateOf("")};var supplier by rememberSaveable{mutableStateOf("")};var debit by rememberSaveable{mutableStateOf("")};var credit by rememberSaveable{mutableStateOf("")};var unit by rememberSaveable{mutableStateOf("g")};var cycle by rememberSaveable{mutableStateOf("")}
+ fun id()=UUID.randomUUID().toString()
+ Column(verticalArrangement=Arrangement.spacedBy(6.dp)){
+  Text("Stocks et achats coopératifs",style=MaterialTheme.typography.titleLarge)
+  Text("Stock local, réception complète et dette déclarée. Aucun paiement vérifié. Pour un achat, utiliser un scrutin clôturé favorable intitulé « Achat : produit ».")
+  OutlinedTextField(name,{name=it.take(120)},label={Text("Produit")});OutlinedTextField(ref,{ref=it.take(120)},label={Text("SKU ou référence")});OutlinedTextField(date,{date=it.take(10)},label={Text("Date AAAA-MM-JJ")});OutlinedTextField(qty,{qty=it.take(16)},label={Text("Quantité")});OutlinedTextField(amount,{amount=it.take(16)},label={Text("Budget ou montant réel FCFA")});OutlinedTextField(supplier,{supplier=it.take(120)},label={Text("Fournisseur")});OutlinedTextField(debit,{debit=it.take(20)},label={Text("Compte stock")});OutlinedTextField(credit,{credit=it.take(20)},label={Text("Compte fournisseur")})
+  listOf("g","ml","piece").forEach{u->OutlinedButton(onClick={unit=u}){Text((if(unit==u)"✓ " else "")+u)}}
+  Button(enabled=enabled,onClick={submit(FarmCommand(id(),"stock.create",farmId,id(),name=name,unit=unit,date=date,reference=ref))}){Text("Créer un intrant")}
+  s.cycles.filter{it.farmId==farmId&&it.end==null}.forEach{x->OutlinedButton(onClick={cycle=x.id}){Text((if(cycle==x.id)"✓ " else "")+x.crop)}}
+  s.nativeInputs.filter{it.farmId==farmId}.forEach{x->
+   Text(x.name+" · "+x.quantity+" "+x.unit+" · "+x.sku)
+   listOf("receipt" to "Entrée de stock","issue" to "Sortie vers le cycle sélectionné","loss" to "Déclarer une perte").forEach{(v,l)->OutlinedButton(enabled=enabled,onClick={submit(FarmCommand(id(),"stock.move",farmId,x.id,type=v,name=supplier,date=date,reference=ref,cycleId=cycle,studioValue=qty.toLongOrNull()?:0,expectedVersion=x.version))}){Text(l)}}
+  }
+  s.coopVotes.filter{it.farmId==farmId&&it.closeDate!=null&&it.title.startsWith("Achat : ",ignoreCase=true)&&s.nativePurchases.none{p->p.farmId==farmId&&p.voteId==it.id}}.forEach{v->Text(v.title);Button(enabled=enabled,onClick={submit(FarmCommand(id(),"procurement.create",farmId,id(),plotId=v.id,name=name,date=date,reference=ref,studioValue=qty.toLongOrNull()?:0,studioSecond=amount.toLongOrNull()?:0))}){Text("Préparer l'achat approuvé")}}
+  s.nativePurchases.filter{it.farmId==farmId}.forEach{p->
+   Text(p.product+" · "+p.quantityG+" g · plafond "+p.budgetXaf+" FCFA · "+(if(p.received)"Reçu, paiement non vérifié" else "À recevoir"))
+   if(!p.received)s.nativeInputs.filter{it.farmId==farmId&&it.unit=="g"&&it.name.equals(p.product,ignoreCase=true)}.forEach{x->Button(enabled=enabled,onClick={submit(FarmCommand(id(),"procurement.receive",farmId,id(),plotId=p.id,lotId=x.id,date=date,reference=ref,buyerAlias=supplier,name=debit.trim().uppercase(Locale.ROOT),type=credit.trim().uppercase(Locale.ROOT),studioValue=amount.toLongOrNull()?:0,expectedVersion=x.version))}){Text("Réceptionner et journaliser "+x.sku)}}
+  }
+  s.nativeInputMoves.filter{it.farmId==farmId}.takeLast(20).forEach{m->Text(m.date+" · "+m.type+" · "+m.quantity+" · "+m.reference)}
+ }
+}

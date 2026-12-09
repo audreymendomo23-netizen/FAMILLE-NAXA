@@ -1,3 +1,4 @@
+import {applyProcurement} from './procurement.mjs';
 import {applyHerdSafety} from './herd-safety.mjs';
 import {applyLedger} from './ledger.mjs';
 import {initial,applyFarm} from './farm.mjs';
@@ -12,7 +13,7 @@ import {localJournalAudit} from './sync.mjs';
 const ordered=v=>Array.isArray(v)?v.map(ordered):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,ordered(v[k])])):v;
 const equal=(a,b)=>JSON.stringify(ordered(a))===JSON.stringify(ordered(b));
 export function reduceLocal(state,command){
- const reducer=/^health\./.test(command.kind)?applyHerdSafety:/^ledger\./.test(command.kind)?applyLedger:/^field\./.test(command.kind)?applyField:/^launch\./.test(command.kind)?applyLaunch:/^(experiment|case|care|expert|grant|consult|coach|resource|study)\./.test(command.kind)?applyStudio:/^(boundary|batch|cold|equipment)\./.test(command.kind)?applySupply:/^(herd|pond|fish|group|member|pledge|job|application|learning)\./.test(command.kind)?applySectors:/^(input|plan)\./.test(command.kind)?applyOperations:/^(offer|order)\./.test(command.kind)?applyMarket:applyFarm;
+ const reducer=/^procurement\./.test(command.kind)?applyProcurement:/^health\./.test(command.kind)?applyHerdSafety:/^ledger\./.test(command.kind)?applyLedger:/^field\./.test(command.kind)?applyField:/^launch\./.test(command.kind)?applyLaunch:/^(experiment|case|care|expert|grant|consult|coach|resource|study)\./.test(command.kind)?applyStudio:/^(boundary|batch|cold|equipment)\./.test(command.kind)?applySupply:/^(herd|pond|fish|group|member|pledge|job|application|learning)\./.test(command.kind)?applySectors:/^(input|plan)\./.test(command.kind)?applyOperations:/^(offer|order)\./.test(command.kind)?applyMarket:applyFarm;
  return reducer(state,command);
 }
 // Local recovery verification, not proof of authorship or remote acknowledgement.

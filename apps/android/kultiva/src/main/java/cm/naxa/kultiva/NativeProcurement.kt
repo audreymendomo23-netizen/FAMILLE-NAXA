@@ -1,0 +1,38 @@
+package cm.naxa.kultiva
+import kotlinx.serialization.Serializable
+@Serializable data class NativeInputItem(val id:String,val farmId:String,val name:String,val sku:String,val unit:String,val quantity:Long=0,val version:Int=1)
+@Serializable data class NativeInputMove(val id:String,val farmId:String,val inputId:String,val type:String,val quantity:Long,val date:String,val reference:String,val supplier:String?=null,val cycleId:String?=null)
+@Serializable data class NativePurchase(val id:String,val farmId:String,val groupId:String,val voteId:String,val product:String,val quantityG:Long,val budgetXaf:Long,val date:String,val reference:String,val received:Boolean=false,val receiptId:String?=null,val amountXaf:Long?=null,val receiptDate:String?=null)
+object NativeProcurement {
+ private const val MAX=9007199254740991L
+ private fun label(x:String)=x.trim().length in 1..120
+ fun apply(s:FarmState,c:FarmCommand):FarmResult{
+  fun no()=FarmResult(null,"INVALID_STOCK_OR_PURCHASE")
+  if(s.farms.none{it.id==c.farmId}||!Agriculture.date(c.date)||!label(c.reference))return no()
+  val next=when(c.kind){
+   "stock.create"->{
+    if(c.expectedVersion!=0||!label(c.name)||c.unit !in setOf("g","ml","piece")||s.nativeInputs.any{it.id==c.entityId||it.farmId==c.farmId&&it.sku.equals(c.reference.trim(),ignoreCase=true)})return no()
+    s.copy(nativeInputs=s.nativeInputs+NativeInputItem(c.entityId,c.farmId,c.name.trim(),c.reference.trim().uppercase(java.util.Locale.ROOT),c.unit!!))}
+   "stock.move"->{
+    val x=s.nativeInputs.find{it.id==c.entityId&&it.farmId==c.farmId}?:return no()
+    if(x.version!=c.expectedVersion||x.version==Int.MAX_VALUE||c.studioValue !in 1..MAX||c.type !in setOf("receipt","issue","loss")||c.type=="receipt"&&!label(c.name))return no()
+    val cycle=if(c.type=="issue")s.cycles.find{it.id==c.cycleId&&it.farmId==c.farmId&&it.end==null&&c.date>=it.start}?:return no() else null
+    val q=x.quantity+(if(c.type=="receipt")c.studioValue else -c.studioValue)
+    if(q !in 0..MAX)return no()
+    s.copy(nativeInputs=s.nativeInputs.map{if(it.id==x.id)it.copy(quantity=q,version=x.version+1)else it},nativeInputMoves=s.nativeInputMoves+NativeInputMove(c.id,c.farmId,x.id,c.type,c.studioValue,c.date,c.reference.trim(),if(c.type=="receipt")c.name.trim()else null,cycle?.id))}
+   "procurement.create"->{
+    val v=s.coopVotes.find{it.id==c.plotId&&it.farmId==c.farmId&&it.closeDate!=null}?:return no()
+    if(c.expectedVersion!=0||c.date<v.closeDate!!||!label(c.name)||v.title.trim().equals("Achat : "+c.name.trim(),ignoreCase=true).not()||v.ballots.count{it.choice=="yes"}<=v.ballots.count{it.choice=="no"}||v.ballots.size.toLong()<v.quorum||c.studioValue !in 1..MAX||c.studioSecond !in 1..MAX||s.nativePurchases.any{it.id==c.entityId||it.farmId==c.farmId&&it.voteId==v.id})return no()
+    s.copy(nativePurchases=s.nativePurchases+NativePurchase(c.entityId,c.farmId,v.groupId,v.id,c.name.trim(),c.studioValue,c.studioSecond,c.date,c.reference.trim()))}
+   "procurement.receive"->{
+    val p=s.nativePurchases.find{it.id==c.plotId&&it.farmId==c.farmId&&!it.received}?:return no()
+    val x=s.nativeInputs.find{it.id==c.lotId&&it.farmId==c.farmId&&it.unit=="g"}?:return no()
+    if(c.expectedVersion!=x.version||x.version==Int.MAX_VALUE||!x.name.equals(p.product,ignoreCase=true)||c.date<p.date||c.studioValue !in 1..p.budgetXaf||!label(c.buyerAlias)||x.quantity>MAX-p.quantityG)return no()
+    val posted=NativeLedger.apply(s,c.copy(kind="ledger.post",expectedVersion=0))
+    val booked=posted.state?:return no()
+    booked.copy(nativeInputs=s.nativeInputs.map{if(it.id==x.id)it.copy(quantity=x.quantity+p.quantityG,version=x.version+1)else it},nativeInputMoves=s.nativeInputMoves+NativeInputMove(c.id,c.farmId,x.id,"receipt",p.quantityG,c.date,c.reference.trim(),c.buyerAlias.trim()),nativePurchases=s.nativePurchases.map{if(it.id==p.id)it.copy(received=true,receiptId=c.entityId,amountXaf=c.studioValue,receiptDate=c.date)else it},outbox=s.outbox)}
+   else->return no()
+  }
+  return FarmResult(next.copy(outbox=s.outbox+c))
+ }
+}
