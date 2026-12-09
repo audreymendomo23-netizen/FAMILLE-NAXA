@@ -21,6 +21,10 @@ import java.util.Locale
   Button(enabled=enabled,onClick={send("ledger.post")}){Text("Enregistrer une écriture équilibrée")}
   OutlinedButton(enabled=enabled,onClick={confirm=true}){Text("Clôturer jusqu’à cette date")}
   if(confirm)AlertDialog(onDismissRequest={confirm=false},title={Text("Clôture définitive")},text={Text("Les nouvelles écritures jusqu’à cette date seront refusées.")},confirmButton={TextButton(enabled=enabled,onClick={confirm=false;send("ledger.close")}){Text("Confirmer")}},dismissButton={TextButton(onClick={confirm=false}){Text("Annuler")}})
+  NativeLedger.deliverySources(s,farmId).forEach{x->
+   Text("Livraison "+x.reference+" · "+x.amountXaf+" FCFA · "+(if(x.recognized)"déjà journalisée (historique)" else "à rapprocher"))
+   if(!x.recognized)OutlinedButton(enabled=enabled,onClick={submit(FarmCommand(UUID.randomUUID().toString(),"ledger.delivery",farmId,UUID.randomUUID().toString(),name=debit.trim().uppercase(Locale.ROOT),type=credit.trim().uppercase(Locale.ROOT),date=date,reference=ref,plotId=x.orderId,studioSecond=x.part.toLong()))}){Text("Journaliser cette livraison (créance déclarée)")}
+  }
   NativeLedger.balances(s,farmId).forEach{(code,balance)->Text("$code : $balance FCFA (solde débiteur net)")}
   s.ledgerEntries.filter{it.farmId==farmId}.forEach{e->Text(e.date+" · "+e.reference+" · "+e.debit+" / "+e.credit+" · "+e.amountXaf+" FCFA");if(e.reversalOf==null&&s.ledgerEntries.none{it.farmId==farmId&&it.reversalOf==e.id})OutlinedButton(enabled=enabled,onClick={send("ledger.reverse",e.id)}){Text("Contrepasser "+e.reference)}}
   s.ledgerClosures.filter{it.farmId==farmId}.forEach{Text("Période clôturée au "+it.date+" · "+it.reference)}

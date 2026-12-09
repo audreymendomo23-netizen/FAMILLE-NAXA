@@ -18,6 +18,7 @@ object NativeFactory{
     val x=s.nativeBatches.find{it.id==c.entityId&&it.farmId==c.farmId}?:return no()
     val quality=if(c.kind=="factory.batch.hold")"held" else c.type
     if(x.version!=c.expectedVersion||x.version==Int.MAX_VALUE||!label(c.reference)||!Agriculture.date(c.date)||c.date<x.date||x.reviewDate?.let{c.date<it}==true)return no()
+    if(c.kind=="factory.batch.review"&&quality=="released_declared"&&NativeRecall.held(s,c.farmId,x.lotId))return no()
     if(c.kind=="factory.batch.hold"&&x.quality!="released_declared"||c.kind=="factory.batch.review"&&(x.quality!="held"||quality !in setOf("released_declared","rejected")))return no()
     s.copy(nativeBatches=s.nativeBatches.map{if(it.id==x.id)it.copy(quality=quality,version=x.version+1,reviewReference=c.reference.trim(),reviewDate=c.date)else it})
    }

@@ -41,6 +41,7 @@ private fun commerceId()=UUID.randomUUID().toString()
     }){Text("Enregistrer")}},dismissButton={TextButton(onClick={action=""}){Text("Retour")}})
     LazyColumn(state=rememberLazyListState(),contentPadding=PaddingValues(16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
         item{Text("Marché agricole",style=MaterialTheme.typography.headlineMedium);Text("Carnet local fictif. Aucun paiement confirmé ni publication externe.")}
+        item{NativeRecallPanel(s,enabled&&!saving,commit)}
         item{Text("Lots disponibles",style=MaterialTheme.typography.titleLarge)}
         items(s.events.filter{it.type=="harvest"&&(Commerce.availableLot(s,it.farmId,it.id)?:0)>0},key={"lot-"+it.id}){h->
             Card{Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
@@ -60,9 +61,11 @@ private fun commerceId()=UUID.randomUUID().toString()
         items(s.orders,key={"order-"+it.id}){o->Card{Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
             Text(o.state+" · "+o.quantityG+" g · "+o.totalXaf+" FCFA");Text("Paiement non vérifié");o.deliveryReference?.let{Text("Référence déclarée : "+it)}
             if(Commerce.deliveredG(o)>0)Text("Livré : "+Commerce.deliveredG(o)+" g · "+Commerce.deliveredXaf(o)+" FCFA non encaissés vérifiés")
-            if(o.state in setOf("reserved","partial"))OutlinedButton(enabled=enabled,onClick={start("order.partial",o.id)}){Text("Livraison partielle")}
+            val held=NativeRecall.held(s,o.farmId,o.lotId)
+            if(held)Text("Lot rappelé : livraison bloquée",color=MaterialTheme.colorScheme.error)
+            if(!held&&o.state in setOf("reserved","partial"))OutlinedButton(enabled=enabled,onClick={start("order.partial",o.id)}){Text("Livraison partielle")}
             if(o.state=="partial")OutlinedButton(enabled=enabled,onClick={start("order.cancelRemainder",o.id)}){Text("Annuler le reliquat")}
-            if(o.state=="reserved"){Button(enabled=enabled,onClick={start("order.deliver",o.id)}){Text("Déclarer une livraison")};OutlinedButton(enabled=enabled,onClick={start("order.cancel",o.id)}){Text("Annuler la réservation")}}
+            if(o.state=="reserved"){Button(enabled=enabled&&!held,onClick={start("order.deliver",o.id)}){Text("Déclarer une livraison")};OutlinedButton(enabled=enabled,onClick={start("order.cancel",o.id)}){Text("Annuler la réservation")}}
         }}}
     }
 }

@@ -27,10 +27,10 @@ object Commerce {
         val h=s.events.find{it.id==lotId&&it.farmId==farmId&&it.type=="harvest"&&it.unit=="g"}?:return null
         val quantity=h.quantity?:return null
         val free=BigInteger.valueOf(quantity)-sum(s.offers.filter{it.farmId==farmId&&it.lotId==lotId&&it.state=="open"}.map{it.quantityG})-sum(s.orders.filter{it.farmId==farmId&&it.lotId==lotId&&s.offers.any{o->o.id==it.offerId&&o.farmId==farmId&&o.state=="closed"}}.map{deliveredG(it)})-sum(s.nativeBatches.filter{it.farmId==farmId&&it.lotId==lotId}.map{it.inputG})
-        return if(free.signum()>=0)free.toLong() else null
+        return if(free.signum()<0)null else if(NativeRecall.held(s,farmId,lotId))0L else free.toLong()
     }
     fun availableOffer(s:FarmState,o:OfferRecord):Long? {
-        if(o.state!="open")return 0L
+        if(o.state!="open"||NativeRecall.held(s,o.farmId,o.lotId))return 0L
         val free=BigInteger.valueOf(o.quantityG)-sum(s.orders.filter{it.farmId==o.farmId&&it.offerId==o.id&&it.state!="cancelled"}.map{allocated(it)})
         return if(free.signum()>=0)free.toLong() else null
     }
@@ -68,7 +68,7 @@ object Commerce {
                 offers=offers.map{if(it.id==offer.id)it.copy(version=it.version+1)else it}
             }
             "order.partial"->{
-                if(order==null||order.state !in setOf("reserved","partial")||order.version!=c.expectedVersion||!label(c.reference)||order.deliveryParts.any{it.reference==c.reference.trim()}||!valid(quantity)||quantity>order.quantityG-deliveredG(order))return no("INVALID_PARTIAL_DELIVERY")
+                if(order==null||order.state !in setOf("reserved","partial")||NativeRecall.held(s,c.farmId,order.lotId)||order.version!=c.expectedVersion||!label(c.reference)||order.deliveryParts.any{it.reference==c.reference.trim()}||!valid(quantity)||quantity>order.quantityG-deliveredG(order))return no("INVALID_PARTIAL_DELIVERY")
                 val parent=offers.find{it.id==order.offerId&&it.farmId==c.farmId&&it.state=="open"}?:return no("INVALID_OFFER")
                 val amount=total(quantity,parent.priceXafPerKg)?:return no("INVALID_PARTIAL_QUANTITY")
                 val g=deliveredG(order)+quantity;val x=deliveredXaf(order)+amount
@@ -83,7 +83,7 @@ object Commerce {
             "order.cancel","order.deliver"->{
                 if(order==null||order.state!="reserved")return no("INVALID_ORDER")
                 if(order.version!=c.expectedVersion)return no("VERSION_CONFLICT")
-                if(c.kind=="order.deliver"&&!label(c.reference))return no("DELIVERY_REFERENCE_REQUIRED")
+                if(c.kind=="order.deliver"&&(NativeRecall.held(s,c.farmId,order.lotId)||!label(c.reference)))return no("DELIVERY_REFERENCE_REQUIRED")
                 val next=if(c.kind=="order.cancel")"cancelled" else "delivered"
                 orders=orders.map{if(it.id==order.id)it.copy(state=next,version=it.version+1,deliveryReference=if(next=="delivered")c.reference.trim()else null)else it}
                 if(next=="cancelled")offers=offers.map{if(it.id==order.offerId)it.copy(version=it.version+1)else it}
