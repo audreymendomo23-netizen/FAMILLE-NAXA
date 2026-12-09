@@ -1,0 +1,15 @@
+# Audit de récupération — preuve source
+Source FAMILLE-NAXA : c850d202bbf1d963a2c247adcb8a1302ecb26e71. Pas de copie de secrets, pas de changement de packages communs.
+| Donneur vérifié | Décision |
+|---|---|
+| packages/contracts/src/index.ts (ebc8ab06) | Adapter: AppId fermé sans Kultiva; enveloppe, version et conflit explicite repris conceptuellement |
+| packages/offline-web/src/index.ts (69aa55c2) | Écarter en l'état: base commune et clé eventId non cloisonnée; stockage local dédié, outbox local_only |
+| packages/duo-android/src/main/java/cm/naxa/duo/offline/ScopedOutboxPolicy.kt (2111c782) | Adapter ultérieurement: whitelist campus/hotel et transport authentifié requis |
+| packages/core-web/src/inventory/duo-stock-movement.mjs (7704cc82) | Adapter les unités entières, contrôles de scope et idempotence; profils agricoles absents |
+| packages/core-web/src/auth/duo-identity-v2.mjs (4932d228) | Adapter après audit backend; whitelist fermée; pas de faux compte |
+| packages/assistant/src/index.ts (0f25d722) | Adapter: signaux explicables, décision humaine; pas un LLM |
+| packages/billing-core/src/index.js (da850b2a) | Ne pas reprendre tarifs trimestriels ni accès 24h sans décision; montants XAF entiers réutilisables |
+| packages/design-system/src/naxa-startup.ts (3919e0b4) | Adapter: annulation/reduced motion, animation fade différente de la demande |
+| packages/design-system/src/contrast.js (b63af4c1) | Reprendre fonction de contraste isolée pour qualification |
+| packages/core-android/build.gradle.kts (766ad50b) | Adapter après compatibilité AGP/Kotlin et minSdk; ne pas relever les autres apps |
+NAXA/JOBLY : audit documentaire antérieur, code source métier non encore intégralement audité. B01 jaune.

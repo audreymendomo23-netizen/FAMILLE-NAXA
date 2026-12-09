@@ -1,0 +1,43 @@
+name: KULTIVA — qualification initiale
+on:
+  push:
+    branches: ['work/kultiva']
+    paths: ['apps/web/kultiva/**','apps/android/kultiva/**','apps/kultiva/**','.github/workflows/kultiva-gate.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: kultiva-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: apps/web/kultiva
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - run: node --check app.mjs && node --check domain.mjs && node --check farm.mjs && node --check farm-ui.mjs && node --check sw.js
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+      - run: sdkmanager "platforms;android-36" "build-tools;35.0.0"
+      - run: gradle --no-daemon -p apps/android/kultiva testDebugUnitTest assembleDebug

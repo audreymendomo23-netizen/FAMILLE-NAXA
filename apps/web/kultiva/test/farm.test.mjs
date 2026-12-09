@@ -1,0 +1,17 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {initial,applyFarm,farmSummary} from '../farm.mjs';
+const cmd=(kind,id,farmId,entityId,payload,expectedVersion=0)=>({kind,id,farmId,entityId,payload,expectedVersion});
+const F=cmd('farm.create','e1','f1','f1',{name:'Ferme test',structure:'individual'});
+const P=cmd('plot.create','e2','f1','p1',{name:'Parcelle A',areaM2:1000});
+const C=cmd('cycle.create','e3','f1','c1',{plotId:'p1',crop:'Maïs',start:'2026-12-01'});
+const H=cmd('event.record','e4','f1','h1',{cycleId:'c1',type:'harvest',date:'2026-12-09',note:'Récolte partielle',quantity:25000,unit:'g'});
+const X=cmd('event.record','e5','f1','x1',{cycleId:'c1',type:'expense',date:'2026-12-09',note:'Intrants',quantity:1500,unit:'XAF'});
+const seed=()=>[F,P,C,H,X].reduce((s,c)=>{const r=applyFarm(s,c);assert.equal(r.ok,true);return r.state},initial());
+test('farm to harvest and expense',()=>assert.deepEqual(farmSummary(seed(),'f1'),{plots:1,activeCycles:1,harvestG:25000,expensesXaf:1500}));
+test('idempotence and collision',()=>{const s=seed();assert.equal(applyFarm(s,H).state,s);assert.equal(applyFarm(s,{...H,payload:{...H.payload,quantity:1}}).reason,'EVENT_ID_COLLISION')});
+test('farm scope isolation',()=>{const s=seed();assert.equal(applyFarm(s,{...C,id:'other',entityId:'c2',farmId:'f2'}).ok,false);assert.equal(farmSummary(s,'f2').harvestG,0)});
+test('invalid area and quantity',()=>{const s=seed();assert.equal(applyFarm(s,{...P,id:'new',entityId:'p2',payload:{...P.payload,areaM2:-1}}).ok,false);assert.equal(applyFarm(s,{...H,id:'new',entityId:'h2',payload:{...H.payload,quantity:0}}).ok,false)});
+test('wrong units and impossible dates',()=>{const s=seed();assert.equal(applyFarm(s,{...H,id:'new',entityId:'h2',payload:{...H.payload,unit:'kg'}}).ok,false);assert.equal(applyFarm(s,{...H,id:'new',entityId:'h2',payload:{...H.payload,date:'2026-02-30'}}).ok,false)});
+test('overlapping cycles rejected',()=>assert.equal(applyFarm(seed(),{...C,id:'new',entityId:'c2'}).reason,'ACTIVE_CYCLE_EXISTS'));
+test('optimistic version and closure',()=>{const s=seed();const close=cmd('cycle.close','e6','f1','c1',{end:'2026-12-09'},1);assert.equal(applyFarm(s,{...close,expectedVersion:0}).reason,'VERSION_CONFLICT');const next=applyFarm(s,close).state;assert.equal(next.cycles[0].status,'closed');assert.equal(applyFarm(next,{...H,id:'new',entityId:'h2'}).ok,false)});
+test('100 operations and serialized replay',()=>{let s=seed();for(let i=0;i<100;i++){const r=applyFarm(s,{...H,id:'op'+i,entityId:'harvest'+i});assert.equal(r.ok,true);s=r.state}const restored=JSON.parse(JSON.stringify(s));assert.equal(restored.outbox.length,105);assert.equal(farmSummary(restored,'f1').harvestG,2525000);assert.equal(applyFarm(restored,H).duplicate,true);assert.ok(restored.outbox.every(e=>e.state==='local_only'))});
+test('no mutation on failure',()=>{const s=seed(),snapshot=JSON.stringify(s);applyFarm(s,{...H,id:'bad',entityId:'h2',payload:{...H.payload,quantity:-1}});assert.equal(JSON.stringify(s),snapshot)});

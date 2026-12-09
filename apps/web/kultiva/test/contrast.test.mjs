@@ -1,0 +1,1 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {contrastRatio} from '../contrast.mjs';test('Terra Sage normal text AA pairs',()=>{for(const [a,b] of [['#192b25','#f5f7f1'],['#475c64','#f5f7f1'],['#ffffff','#386a4b'],['#e7f0e7','#101c17'],['#173825','#a9d3ad']])assert.ok(contrastRatio(a,b)>=4.5,a+' '+b)});
