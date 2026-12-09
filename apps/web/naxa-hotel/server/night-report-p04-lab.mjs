@@ -1,5 +1,6 @@
 import {DatabaseSync} from 'node:sqlite';
 import {prepareNightClosure} from '../src/night-closure.mjs';
+import {hotelReportBytes} from './report-p04-formats.mjs';
 import {hotelBriefing} from '../src/hotel-briefing.mjs';
 export function openNightReportP04Lab({filename,resolveContext}={}){
  if(typeof resolveContext!=='function')throw Error('RESOLVER_REQUIRED');
@@ -13,10 +14,11 @@ export function openNightReportP04Lab({filename,resolveContext}={}){
    const x=resolveContext({organizationId,siteId,businessDate});if(!x||x.session?.organizationId!==organizationId||x.session.siteId!==siteId||x.session.businessDate!==businessDate){db.exec('ROLLBACK');return deny('CONTEXT')}
    const r=prepareNightClosure({...x,actor,expectedVersion});if(r.status!=='ready_for_atomic_daily_closure'){db.exec('ROLLBACK');return r}
    const report=hotelBriefing({snapshot:x.snapshot,actor:{...actor,siteIds:[siteId]},now:x.at,maxAgeMs:x.maxAgeMs});if(report.status!=='prepared'||report.siteId!==siteId||report.date!==businessDate){db.exec('ROLLBACK');return deny('REPORT_REVIEW')}
-   db.prepare('INSERT INTO closures VALUES(?,?,?,?)').run(...k,JSON.stringify(r));db.prepare('INSERT INTO reports VALUES(?,?,?,?)').run(...k,JSON.stringify(report));db.exec('COMMIT');return {status:'committed',reportPrepared:true,deliveryConfirmed:false};
+   db.prepare('INSERT INTO closures VALUES(?,?,?,?)').run(...k,JSON.stringify(r));db.prepare('INSERT INTO reports VALUES(?,?,?,?)').run(...k,JSON.stringify({...report,siteName:x.snapshot.siteName??null}));db.exec('COMMIT');return {status:'committed',reportPrepared:true,deliveryConfirmed:false};
   }catch(e){db.exec('ROLLBACK');throw e}
  },
  report:readReport,
+ exportReport(input,format){const r=readReport(input);return r.status==='available'?hotelReportBytes(r.report,format):r},
  exportCsv(input){
   const r=readReport(input);if(r.status!=='available')return r;
   const x=r.report,keys=['arrivals','departures','sellableRooms','occupiedRooms','priorityCleaning','openFaults','unpaidXaf'];
