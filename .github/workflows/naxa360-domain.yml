@@ -133,7 +133,7 @@ jobs:
       - run: npm install --prefix "$RUNNER_TEMP/n360-browser" --no-save --ignore-scripts playwright@1.51.1
       - run: '"$RUNNER_TEMP/n360-browser/node_modules/.bin/playwright" install --with-deps chromium'
       - run: N360_BROWSER_MODULES="$RUNNER_TEMP/n360-browser" node apps/naxa360/bi/cascade-browser.test.mjs
-      - run: psql -v ON_ERROR_STOP=1 -f apps/naxa360/db/business-reference.sql -f apps/naxa360/db/workflow-reference.sql
+      - run: psql -v ON_ERROR_STOP=1 -f apps/naxa360/db/business-reference.sql -f apps/naxa360/db/business-cohort-provision-reference.sql -f apps/naxa360/db/workflow-reference.sql
       - run: node apps/naxa360/business/business-reference.test.mjs
       - run: N360_BROWSER_MODULES="$RUNNER_TEMP/n360-browser" node apps/naxa360/business/business-browser.test.mjs
       - run: node apps/naxa360/db/projection-api.test.mjs

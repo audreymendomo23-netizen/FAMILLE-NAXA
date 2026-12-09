@@ -193,9 +193,10 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
   if(state.accessMode==='scoped'){
    for(const p of state.policies.filter(x=>x.kind==='organization-projection'&&x.status==='published'&&!state.policies.some(y=>y.id===x.id&&y.kind===x.kind&&y.status==='published'&&y.version>x.version)))if(has('config-author'))form('Préparer la cohorte — '+p.id,[['periodStart','Début UTC','datetime-local'],['periodEnd','Fin UTC','datetime-local'],['asOf','Date de projection UTC','datetime-local'],['knownAt','Date de connaissance UTC','datetime-local'],['currency','Devise'],['metric','Indicateur','select',[['net_count','Ventes nettes'],['net_minor','Montant net']]]],'organization-cohort-propose',v=>({id:newId(),policyId:p.id,version:p.version,periodStart:at(v.periodStart),periodEnd:at(v.periodEnd),asOf:at(v.asOf),knownAt:at(v.knownAt),currency:v.currency,metric:v.metric}));
    for(const x of state.organizationCohortProposals??[]){
-    body.append(el('h3','Cohorte '+x.candidate.rootId+' · '+x.status),el('p',x.candidate.assignments.length+' commerciaux · '+x.candidate.nodes.length+' unités · non provisionnée'));
+    body.append(el('h3','Cohorte '+x.candidate.rootId+' · '+x.status),el('p',x.candidate.assignments.length+' commerciaux · '+x.candidate.nodes.length+' unités · '+(x.status==='provisioned'?'cohorte de référence provisionnée (sans octroi IAM)':'non provisionnée')));
     if(x.status==='pending'&&has('config-approve'))form('Examiner la cohorte — '+x.id,[['decision','Décision','select',[['approve','Approuver'],['reject','Rejeter']]],['reason','Motif']],'organization-cohort-decide',v=>({id:x.id,policyId:x.policyId,version:x.version,expectedRevision:x.revision,...v}));
     if(x.status==='approved'&&!x.exportEligible)body.append(el('p','Approbation historique — cohorte obsolète, préparer une nouvelle proposition.'));
+    if(x.exportEligible===true&&has('config-approve'))form('Provisionner la cohorte de référence — '+x.id,[],'organization-cohort-provision',()=>({id:x.id,policyId:x.policyId,version:x.version,expectedRevision:x.revision}));
     if(x.exportEligible===true){const field=el('textarea');field.readOnly=true;field.rows=5;field.value=JSON.stringify(x.candidate,null,2);body.append(field)}
    }
   }

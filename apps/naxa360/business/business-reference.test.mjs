@@ -291,5 +291,29 @@ await check('signed privacy disposition requires scoped independent reviewer and
  sql("delete from naxa360_ref.business_object_grant where tenant_id='A' and workspace_id='"+workspace+"' and actor_id='bob' and capability='privacy-review'");
  assert.equal((await cb(null)).privacyCases.length,0);assert.equal((await cb(d)).code,403);
 });
+await check('signed approved cohort provisions canonical reference exactly once, no IAM grant',async()=>{
+ const workspace='COHORT-PROVISION-REF',path=url.replace('/W','/'+workspace);
+ sql("insert into naxa360_ref.business_workspace(tenant_id,workspace_id,access_mode,state) values('A','"+workspace+"','scoped',"+lit(JSON.stringify(emptyBusinessState()))+"::jsonb); insert into naxa360_ref.business_access values ('A','"+workspace+"','alice','config-author'),('A','"+workspace+"','alice','commercial'),('A','"+workspace+"','bob','config-approve'),('A','"+workspace+"','bob','supervisor')");
+ const ca=c=>call(c,a.token(),path),cb=c=>call(c,b.token(),path);
+ async function publish(id,kind,value){assert.equal((await ca(cmd(id+'-draft','policy-save',{id,kind,version:1,value}))).status,'DRAFT');assert.equal((await cb(cmd(id+'-pub','policy-publish',{id,version:1}))).status,'PUBLISHED')}
+ await publish('plan','organization-plan',{nodes:[{id:'cohort-root-ref',parentId:null,label:'Root'},{id:'cohort-unit-ref',parentId:'cohort-root-ref',label:'Unit'}],delegations:[]});
+ await publish('assign','organization-assignments',{planId:'plan',planVersion:1,assignments:[{id:'a1',actorId:'alice',profile:'commercial',unitId:'cohort-unit-ref',start:'2026-01-01T00:00:00.000Z',end:null},{id:'b1',actorId:'bob',profile:'supervisor',unitId:'cohort-root-ref',start:'2026-01-01T00:00:00.000Z',end:null}]});
+ await publish('projection','organization-projection',{assignmentsId:'assign',assignmentsVersion:1,rootId:'cohort-root-ref',productId:'P',profile:'supervisor'});
+ const d={id:'cohort',policyId:'projection',version:1,periodStart:'2026-12-01T00:00:00.000Z',periodEnd:now().toISOString(),asOf:now().toISOString(),knownAt:now().toISOString(),currency:'XAF',metric:'net_count'};
+ assert.equal((await ca(cmd('propose','organization-cohort-propose',d))).status,'CREATED');
+ const provision=cmd('provision','organization-cohort-provision',{id:d.id,policyId:d.policyId,version:1,expectedRevision:2});
+ assert.equal((await cb(provision)).code,403);
+ assert.equal((await cb(cmd('decide','organization-cohort-decide',{id:d.id,policyId:d.policyId,version:1,expectedRevision:1,decision:'approve',reason:'Reviewed'}))).status,'UPDATED');
+ assert.equal((await ca(provision)).code,403);
+ const grants=sql("select count(*) from naxa360_ref.subject_grant");
+ assert.equal((await cb(provision)).status,'PROVISIONED_REFERENCE');
+ assert.equal((await cb(provision)).replayed,true);
+ assert.equal((await cb(null)).organizationCohortProposals[0].status,'provisioned');
+ assert.equal(sql("select count(*) from naxa360_ref.team_cohort where tenant_id='A' and root_id='cohort-root-ref'"),'1');
+ assert.equal(sql("select count(*) from naxa360_ref.business_cohort_claim where tenant_id='A' and workspace_id='"+workspace+"'"),'1');
+ assert.equal(sql("select count(*) from naxa360_ref.subject_grant"),grants);
+ sql("delete from naxa360_ref.business_access where tenant_id='A' and workspace_id='"+workspace+"' and actor_id='bob' and capability='config-approve'");
+ assert.equal((await cb(provision)).code,403);
+});
 await check('revoked workspace access blocks replay',async()=>{sql("delete from naxa360_ref.business_access where tenant_id='A' and actor_id='alice'");assert.equal((await call(party)).code,403)});
 console.log('NAXA360_BUSINESS_POSTGRES_PASS '+n);

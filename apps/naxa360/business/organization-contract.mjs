@@ -121,3 +121,21 @@ export function cohortProposalCommand(s,ctx,a,d,p){
  if(d.decision==='approve')need(JSON.stringify(cohortCandidate(s,ctx,row.input,p))===JSON.stringify(row.candidate),'STALE_REVISION');
  row.status=d.decision==='approve'?'approved':'rejected';row.revision++;row.reviewedBy=ctx.actorId;row.reviewedAt=ctx.now;row.reason=d.reason;return {status:'UPDATED',id:row.id,revision:row.revision,classification:row.classification};
 }
+
+export function checkCohortProvision(s,ctx,d,p){
+ need(ctx.accessMode==='scoped'&&ctx.capabilities.includes('config-approve'),'FORBIDDEN');
+ need(exact(d,['id','policyId','version','expectedRevision'])&&id(d.id)&&ver(d.expectedRevision));
+ const row=(s.organizationCohortProposals??[]).find(x=>x.id===d.id&&x.policyId===p.id&&x.version===p.version);
+ need(row&&row.reviewedBy===ctx.actorId&&row.author!==ctx.actorId,'FORBIDDEN');
+ need(['approved','provisioned'].includes(row.status)&&cohortStillCurrent(s,ctx,row),'STALE_REVISION');
+ return row;
+}
+export async function provisionCohort(s,ctx,d,p,write){
+ const row=checkCohortProvision(s,ctx,d,p);
+ need(row.status==='approved'&&row.revision===d.expectedRevision,'STALE_REVISION');
+ need(typeof write==='function','DATA_UNAVAILABLE');
+ const result=await write(ctx,structuredClone(row));
+ need(result?.status==='PROVISIONED_REFERENCE','DATA_UNAVAILABLE');
+ row.status='provisioned';row.revision++;row.provisionedAt=ctx.now;row.provisionedBy=ctx.actorId;row.classification='COHORT_PROVISIONED_REFERENCE_NO_IAM_GRANT';
+ return {status:'PROVISIONED_REFERENCE',id:row.id,revision:row.revision,classification:row.classification};
+}
