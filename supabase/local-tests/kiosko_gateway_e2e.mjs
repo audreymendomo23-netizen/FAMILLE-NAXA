@@ -174,6 +174,20 @@ try{
  const sub=query("select id from famille_core.subscriptions where organization_id='"+org+"' and app_id='"+app+"' limit 1");query("insert into famille_core.payment_intents(id,subscription_id,expected_amount_fcfa,channel) values('"+uid(166)+"','"+sub+"',2000,'OM')");
  const claim={p_org:org,p_app:app,p_id:uid(167),p_intent:uid(166),p_provider:'OM',p_reference:'SYNTH-CLAIM-167',p_amount:1000};const pendingClaim=await invoke('declare_billing_claim',claim);assert.equal(pendingClaim.status,'pending_manual_review');assert.equal(pendingClaim.amount_matches,false);assert.equal(pendingClaim.subscription_activated,false);assert.deepEqual(await invoke('declare_billing_claim',claim),pendingClaim);await assert.rejects(invoke('declare_billing_claim',{...claim,p_id:uid(168)}));
  assert.equal((await invoke('billing_claim_snapshot',{p_org:org,p_app:app})).rows[0].status,'pending_manual_review');await assert.rejects(invoke('acknowledge_billing_match',{p_org:org,p_app:app,p_id:uid(225),p_claim:uid(167)}));
+ 
+ const canonicalIntent=uid(232),canonicalClaim=uid(233),canonicalAck={p_org:org,p_app:app,p_id:uid(234),p_claim:canonicalClaim};
+ query("insert into famille_core.payment_intents(id,subscription_id,expected_amount_fcfa,channel) values('"+canonicalIntent+"','"+sub+"',2000,'OM')");
+ await invoke('declare_billing_claim',{...claim,p_id:canonicalClaim,p_intent:canonicalIntent,p_reference:'SYNTH-CANONICAL-233',p_amount:2000});
+ query("update famille_core.payment_intents set status='matched' where id='"+canonicalIntent+"';insert into famille_core.payment_matches(payment_intent_id,provider,transaction_reference,amount_fcfa,verified_by,verified_at,status) values('"+canonicalIntent+"','OM','SYNTH-CANONICAL-233',2000,'"+user+"',now(),'confirmed')");
+ const subscriptionBeforeAck=query("select row_to_json(s)::text from famille_core.subscriptions s where id='"+sub+"'");
+ assert.equal((await invoke('billing_claim_snapshot',{p_org:org,p_app:app})).rows.find(x=>x.event_id===canonicalClaim).status,'canonical_match');
+ query("insert into famille_core.payment_matches(payment_intent_id,provider,transaction_reference,amount_fcfa,verified_by,verified_at,status) values('"+canonicalIntent+"','OM','SYNTH-AMBIGUOUS-233',2000,'"+user+"',now(),'confirmed')");
+ assert.equal((await invoke('billing_claim_snapshot',{p_org:org,p_app:app})).rows.find(x=>x.event_id===canonicalClaim).status,'pending_manual_review');
+ await assert.rejects(invoke('acknowledge_billing_match',canonicalAck));
+ query("update famille_core.payment_matches set status='rejected' where transaction_reference='SYNTH-AMBIGUOUS-233'");
+ const ack=await invoke('acknowledge_billing_match',canonicalAck);assert.equal(ack.subscription_activated,false);assert.equal(ack.central_payment_mutated,false);assert.deepEqual(await invoke('acknowledge_billing_match',canonicalAck),ack);assert.ok((await invoke('billing_claim_snapshot',{p_org:org,p_app:app})).rows.find(x=>x.event_id===canonicalClaim).acknowledged_at);
+ await assert.rejects(invoke('acknowledge_billing_match',{...canonicalAck,p_id:uid(235)}));assert.equal(query("select row_to_json(s)::text from famille_core.subscriptions s where id='"+sub+"'"),subscriptionBeforeAck);
+ console.log('PASS synthetic canonical billing match: ambiguity refusal, exactly-once acknowledgement and no subscription mutation');
  console.log('PASS residual B C D E F: audited delegation, scoped capture lease, point use, support consent and closure, ambiguous claim with no activation');
  // Independent synthetic business: one active member, one site, real role and subscription.
  const soloOrg=uid(190),soloSite=uid(191),soloMember=uid(192),soloRole=uid(193),soloSub=uid(194),plan=query("select plan_id from famille_core.subscriptions where id='"+sub+"'");
