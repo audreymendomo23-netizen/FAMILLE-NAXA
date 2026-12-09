@@ -55,6 +55,7 @@ private fun uid()=UUID.randomUUID().toString()
         if(farm!=null){
             item{NativeLedgerPanel(state,farm.id,enabled&&!saving,::submit)}
             item{NativeCycleCostsPanel(state,farm.id,enabled&&!saving,::submit)}
+            item{NativeProductionPanel(state,farm.id,enabled&&!saving,::submit)}
             item{NativeInputLotsPanel(state,farm.id,enabled&&!saving,::submit)}
             item{NativeProcurementPanel(state,farm.id,enabled&&!saving,::submit);if(form.isEmpty())error?.let{Text(it,color=MaterialTheme.colorScheme.error)}}
             item{Text("Parcelles",style=MaterialTheme.typography.titleLarge);Button(enabled=enabled,onClick={start("plot")}){Text("Nouvelle parcelle")}}

@@ -8,7 +8,28 @@
       "id": "FARM-01",
       "baseline": "farm/geo/launch land+landSearch",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "production.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeProduction.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "cl02_production.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeProductionTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -22,7 +43,28 @@
       "id": "FARM-02",
       "baseline": "launch variety",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "production.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeProduction.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "cl02_production.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeProductionTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -36,7 +78,28 @@
       "id": "FARM-03",
       "baseline": "farm/operations plans; variété",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "production.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeProduction.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "cl02_production.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeProductionTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -177,7 +240,28 @@
       "id": "FARM-08",
       "baseline": "launch rotation",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "production.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeProduction.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "cl02_production.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeProductionTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -465,7 +549,28 @@
       "id": "AQUA-02",
       "baseline": "launch fishing",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "production.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeProduction.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "cl02_production.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeProductionTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -619,7 +724,28 @@
       "id": "LOG-03",
       "baseline": "supply cold + launch warehouse",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "production.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeProduction.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "cl02_production.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeProductionTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -700,7 +826,28 @@
       "id": "ENV-01",
       "baseline": "launch environment/rotation; pas certification",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "production.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeProduction.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "cl02_production.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeProductionTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -1359,7 +1506,28 @@
       "id": "COACH-03",
       "baseline": "launch landSearch",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "production.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeProduction.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "cl02_production.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeProductionTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
@@ -1373,7 +1541,28 @@
       "id": "COACH-04",
       "baseline": "garde foncière déclarée + launch land",
       "status": "partial_or_unverified",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "production.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeProduction.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "cl02_production.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeProductionTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        }
+      ],
       "gates": {
         "G1": "open",
         "G2": "open",
