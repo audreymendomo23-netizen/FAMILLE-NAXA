@@ -108,4 +108,47 @@ await check('retention task uses published CRM catalogue and deduplicates eviden
  await run('satisfaction-consent',{...consentData,expectedRevision:2,evidenceRef:'consent-2'});
  assert.equal(businessView(s,ctx).satisfactionSummaries[0].status,'DATA_UNAVAILABLE');
 });
+
+const alertStart='2026-12-01',alertEnd='2026-12-11',alertAsOf='2026-12-06T00:00:00.000Z';
+const alertCalendar={productId:'P',currency:'XAF',metric:'net_count',start:alertStart,end:alertEnd,days:Array.from({length:10},(_,i)=>({date:new Date(Date.parse(alertStart)+i*86400000).toISOString().slice(0,10),working:true})),alertBelowBps:10000};
+const targetFor=(scope)=>({tenantId:'A',policyId:'target-alert',version:1,type:'target',scope:{...scope,productId:'P'},priority:0,validFrom:'2026-12-01T00:00:00.000Z',validTo:null,status:'published',payload:{target:10,direction:'higher'}});
+const pacePort={pace:async(c)=>({status:'OK',policy:targetFor({assignmentId:c.actorId}),fact:{status:'OK',tenantId:'A',commercialId:c.actorId,productId:'P',currency:'XAF',coverageId:'alert-cover',netCount:'2'}})};
+const scenarioBps={low:5000,central:10000,high:15000};
+await check('personal alerts and scenarios use verified pace, never client actuals',async()=>{
+ await publish('alert-cal','personal-pace',alertCalendar);
+ const v={paceKind:'personal-pace',pacePolicyId:'alert-cal',paceVersion:1,steps:[{actorId:'a',profile:'commercial',delayHours:2}],scenarioBps};
+ await assert.rejects(()=>run('policy-save',{id:'invalid-alert',kind:'performance-actions',version:1,value:{...v,scenarioBps:{low:20000,central:10000,high:15000}}}),/INVALID_INPUT/);
+ await publish('alert-person','performance-actions',v);
+ const d={id:'personal-alert',policyId:'alert-person',version:1,asOf:alertAsOf,knownAt:alertAsOf};
+ await assert.rejects(()=>run('performance-alert-register',{...d,actual:999},ctx,pacePort),/INVALID_INPUT/);
+ const r=await run('performance-alert-register',d,ctx,pacePort,'alert-once');assert.equal(r.status,'CREATED');
+ await assert.rejects(()=>run('performance-alert-register',{...d,id:'duplicate-alert'},ctx,pacePort),/ALREADY_EXISTS/);
+ await assert.rejects(()=>run('performance-alert-register',d,{...ctx,capabilities:[]},pacePort,'alert-once'),/FORBIDDEN/);
+ const {id,...query}=d;const scenarios=await run('performance-scenarios',query,ctx,pacePort);
+ assert.equal(scenarios.scenarios.central.numerator,'200000');assert.equal(scenarios.scenarios.central.denominator,'50000');
+ assert.equal(scenarios.confidence,'NOT_ESTIMATED');
+ const listing={policyId:d.policyId,version:1,afterId:null};assert.equal((await run('performance-alert-list',listing,ctx,pacePort)).alerts.length,1);
+ assert.equal((await run('performance-alert-list',listing,ctx,{pace:async()=>({status:'FORBIDDEN'})})).alerts.length,0);
+ const update={id:d.id,policyId:d.policyId,version:1,expectedRevision:1,decision:'acknowledge',reason:'Review',plan:null};
+ await run('performance-alert-update',update,ctx,pacePort);await run('performance-alert-update',{...update,expectedRevision:2,decision:'plan',plan:{description:'Visit',dueAt:'2026-12-07T00:00:00.000Z'}},ctx,pacePort);
+ await run('performance-alert-update',{...update,expectedRevision:3,decision:'complete'},ctx,pacePort);
+ assert.equal((await run('performance-alert-list',listing,ctx,pacePort)).alerts[0].status,'completed');
+});
+await check('collective escalation requires elapsed delay and independent destination grant',async()=>{
+ await publish('alert-team-cal','collective-pace',{...alertCalendar,profile:'supervisor',rootId:'unit'});
+ await publish('alert-team','performance-actions',{paceKind:'collective-pace',pacePolicyId:'alert-team-cal',paceVersion:1,steps:[{actorId:'a',profile:'supervisor',delayHours:1},{actorId:'b',profile:'manager',delayHours:2},{actorId:'director',profile:'director',delayHours:3}],scenarioBps});
+ const teamPort={cascade:async(c,q)=>({status:'OK',rootId:'unit',consistency:'REPEATABLE_READ',asOf:q.asOf,knownAt:alertAsOf,periodStart:'2026-12-01T00:00:00.000Z',periodEnd:q.asOf,metric:'net_count',currency:'XAF',rows:[{kind:'unit',id:'unit',target:'10',actual:'2',coverageId:'team-cover',calculation:{policy:targetFor({unitId:'unit'})}}]})};
+ const d={id:'team-alert',policyId:'alert-team',version:1,asOf:alertAsOf,knownAt:alertAsOf};
+ await run('performance-alert-register',d,ctx,teamPort);
+ const u={id:d.id,policyId:d.policyId,version:1,expectedRevision:1,decision:'escalate',reason:'Deadline',plan:null};
+ await assert.rejects(()=>run('performance-alert-update',u,ctx,teamPort),/INVALID_TRANSITION/);
+ const later={...ctx,now:'2026-12-06T02:00:00.000Z'};
+ await run('performance-alert-update',u,later,teamPort);
+ const list={policyId:d.policyId,version:1,afterId:null},manager={...later,actorId:'b',capabilities:['manager']};
+ assert.equal((await run('performance-alert-list',list,later,teamPort)).alerts.length,0);
+ assert.equal((await run('performance-alert-list',list,manager,{cascade:async()=>({status:'FORBIDDEN'})})).alerts.length,0);
+ assert.equal((await run('performance-alert-list',list,manager,teamPort)).alerts[0].stage,1);
+ await assert.rejects(()=>run('performance-alert-update',{...u,expectedRevision:2,decision:'acknowledge'},later,teamPort),/FORBIDDEN/);
+ await run('performance-alert-update',{...u,expectedRevision:2,decision:'acknowledge'},manager,teamPort);
+});
 console.log('NAXA360_BUSINESS_CORE_PASS '+n);

@@ -69,6 +69,16 @@ await check('personal pace uses canonical target and attested partial projection
  assert.equal((await call(cmd('pace-missing','personal-pace-read',{...d,knownAt:'2026-12-02T00:00:00.000Z'}))).status,'DATA_UNAVAILABLE');
  assert.equal((await call(cmd('pace-other','personal-pace-read',d),b.token())).code,403);assert.equal((await call(cmd('pace-forge','personal-pace-read',{...d,actual:100}))).code,422);
 });
+await check('signed performance scenario reuses canonical personal pace and rejects forgery',async()=>{
+ const v={paceKind:'personal-pace',pacePolicyId:'pace',paceVersion:1,steps:[{actorId:'alice',profile:'commercial',delayHours:24}],scenarioBps:{low:5000,central:10000,high:15000}};
+ assert.equal((await call(cmd('perf-actions','policy-save',{id:'perf-actions',kind:'performance-actions',version:1,value:v}))).status,'DRAFT');
+ assert.equal((await call(cmd('perf-actions-pub','policy-publish',{id:'perf-actions',version:1}),b.token())).status,'PUBLISHED');
+ const d={policyId:'perf-actions',version:1,asOf:'2026-12-01T00:00:00.000Z',knownAt:'2026-12-01T00:00:00.000Z'};
+ const r=await call(cmd('perf-scenario','performance-scenarios',d));assert.equal(r.status,'OK');assert.equal(r.coverageId,'before');assert.equal(r.confidence,'NOT_ESTIMATED');
+ assert.equal((await call(cmd('perf-forge','performance-scenarios',{...d,actual:999}))).code,422);
+ assert.equal((await call(cmd('perf-denied','performance-scenarios',d),b.token())).code,403);
+ assert.equal((await call(cmd('perf-list','performance-alert-list',{policyId:d.policyId,version:1,afterId:null}))).alerts.length,0);
+});
 await check('canonical financial adjustment preserves original claim and exact history',async()=>{
  sql("insert into naxa360_ref.source_event(tenant_id,source_system,source_event_id,product_id,event_type,schema_version,subject_id,occurred_at,received_at,evidence_ref,amount_minor,currency,original_event_id) values('A','billing','business-r2','P','sale.reversed',1,'customer2','2026-12-04','2026-12-05','synthetic-refund',2000,'XAF','s2'); insert into naxa360_ref.projection_coverage values('A','P','XAF','2026-11-01','2026-12-01','2026-12-05','2026-12-06','business-adjusted')");
  const value={commercialId:'alice',productId:'P',currency:'XAF',periodStart:'2026-11-01',periodEnd:'2026-12-01',fixedMinor:'10000',eligibleIntervals:[{start:'2026-11-16',end:'2026-12-01'}],rounding:'half_up',shares:[{beneficiaryId:'alice',weightBps:5000},{beneficiaryId:'bob',weightBps:5000}]};

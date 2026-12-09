@@ -109,6 +109,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
    form('Règles de qualification',[...base,['weights','Pondérations JSON (10000 au total)'],['bands','Seuils JSON (minBps, segmentId)']],'policy-save',v=>({id:v.id,kind:'crm-qualification',version:numeric(v.version),value:{weights:JSON.parse(v.weights),bands:JSON.parse(v.bands)}}));
    form('Territory Studio',[...base,['territories','Territoires JSON (id, label, owners)']],'policy-save',v=>({id:v.id,kind:'territory-routing',version:numeric(v.version),value:{territories:JSON.parse(v.territories)}}));
    form('Configuration satisfaction et fidélisation',[...base,['productId','Produit'],['scaleMax','Note maximale','number'],['satisfiedAt','Seuil satisfait','number'],['riskAtOrBelow','Seuil de risque inclusif','number'],['maxAgeDays','Fraîcheur maximale (jours)','number'],['catalogueId','Catalogue CRM'],['catalogueVersion','Version catalogue','number'],['kindId','Type de tâche'],['priorityId','Priorité'],['delayDays','Délai du suivi (jours)','number']],'policy-save',v=>({id:v.id,kind:'satisfaction',version:numeric(v.version),value:{productId:v.productId,scaleMax:numeric(v.scaleMax),satisfiedAt:numeric(v.satisfiedAt),riskAtOrBelow:numeric(v.riskAtOrBelow),maxAgeDays:numeric(v.maxAgeDays),followUp:{catalogueId:v.catalogueId,catalogueVersion:numeric(v.catalogueVersion),kindId:v.kindId,priorityId:v.priorityId,delayDays:numeric(v.delayDays)}}}));
+   form('Alertes et scénarios de performance',[...base,['paceKind','Source','select',['personal-pace','collective-pace']],['pacePolicyId','Calendrier publié'],['paceVersion','Version calendrier','number'],['steps','Chaîne JSON (actorId, profile, delayHours)'],['low','Hypothèse basse (bps)','number'],['central','Hypothèse centrale (bps)','number'],['high','Hypothèse haute (bps)','number']],'policy-save',v=>({id:v.id,kind:'performance-actions',version:numeric(v.version),value:{paceKind:v.paceKind,pacePolicyId:v.pacePolicyId,paceVersion:numeric(v.paceVersion),steps:JSON.parse(v.steps),scenarioBps:{low:numeric(v.low),central:numeric(v.central),high:numeric(v.high)}}}));
    form('Catalogue KPI planifié',[...base,['profile','Profil','select',['commercial','supervisor','manager','director']],['label','Indicateur'],['type','Mesure','select',['target','commission','score','lifecycle']],['subjectId','Périmètre'],['productId','Produit'],['anchor','Première échéance UTC','datetime-local'],['intervalDays','Intervalle (jours)','number'],['format','Format','select',['pdf','csv']]],'policy-save',v=>({id:v.id,kind:'kpi',version:numeric(v.version),value:{profile:v.profile,catalog:[{id:newId(),label:v.label,type:v.type,subjectId:v.subjectId,scope:{productId:v.productId}}],schedule:{anchor:at(v.anchor),intervalDays:numeric(v.intervalDays),format:v.format}}}));
   }
   if(has('config-approve'))form('Publier une configuration',[['policy','Brouillon','select',state.policies.filter(p=>p.status==='draft').map(p=>[p.id+'|'+p.version,p.id+' v'+p.version])]],'policy-publish',v=>{const [id,version]=v.policy.split('|');return {id,version:Number(version)}});
@@ -141,6 +142,15 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
    if(steps.length)form(label,[['step','Étape','select',steps],['evidence','Preuve ou commentaire']],action,v=>{const [id,stepId]=v.step.split('|');return {id,stepId,evidence:v.evidence}});
   }
  }else if(active==='cockpit'){
+  for(const p of state.availablePolicies.filter(x=>x.kind==='performance-actions')){
+   const base={policyId:p.id,version:p.version};
+   form('Mes alertes — '+p.id+' v'+p.version,[],'performance-alert-list',()=>({...base,afterId:null}));
+   if(p.assignedSteps.includes(0)){
+    const fields=[['asOf','Jour de référence UTC','date'],['knownAt','Connaissance UTC','datetime-local']];
+    form('Évaluer et enregistrer une alerte — '+p.id,fields,'performance-alert-register',v=>({...base,id:newId(),asOf:v.asOf+'T00:00:00.000Z',knownAt:at(v.knownAt)}));
+    form('Scénarios de prévision — '+p.id,fields,'performance-scenarios',v=>({...base,asOf:v.asOf+'T00:00:00.000Z',knownAt:at(v.knownAt)}));
+   }
+  }
   const profiles={commercial:'Mon cockpit commercial',supervisor:'Cockpit superviseur',manager:'Cockpit responsable commercial',director:'Cockpit directeur commercial'};
   for(const [profile,label] of Object.entries(profiles))if(has(profile)){const options=state.availablePolicies.filter(p=>p.kind==='product-review'&&p.profile===profile).map(p=>[p.id+'|'+p.version,p.id+' · v'+p.version]);if(options.length)form(label,[['policy','Périmètre publié','select',options],['asOf','Date de référence UTC','datetime-local']],'profile-cockpit',v=>({...selectPolicy(v.policy),profile,asOf:at(v.asOf)}))}
   for(const profile of ['supervisor','manager','director'])if(has(profile)){const choices=state.availablePolicies.filter(p=>p.kind==='collective-pace'&&p.profile===profile).map(p=>[p.id+'|'+p.version,p.id+' · v'+p.version]);if(choices.length)form('Rythme et prévision collective — '+profile,[['policy','Calendrier publié','select',choices],['asOf','Jour de référence UTC','date'],['knownAt','Connaissance UTC','datetime-local']],'collective-pace-read',v=>({...selectPolicy(v.policy),profile,asOf:v.asOf+'T00:00:00.000Z',knownAt:at(v.knownAt)}))}
@@ -157,6 +167,27 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
  async function submit(command){if(locked||busy)return;pending=command;busy=true;refresh.disabled=true;retry.hidden=true;try{const r=await request(command);if(locked)return;
  if(r.code>=500){status.textContent='Réponse non confirmée. Réessayez la même demande.';retry.hidden=false;return}
  pending=null;if(r.code!==200){if(r.code===401||r.code===403){clearReports();state=null;nav.replaceChildren();body.replaceChildren();}status.textContent=errors[r.status]??'Action refusée.';return}
+ if(command.action==='performance-alert-list'){
+  body.append(el('h3','Alertes autorisées'));
+  for(const x of r.alerts??[]){
+   body.append(el('p',x.id+' · '+x.status+' · '+x.observation.alert+' · '+x.dueAt));
+   if(x.status==='completed')continue;
+   const base={id:x.id,policyId:x.policyId,version:x.version,expectedRevision:x.revision};
+   if(x.status==='open')form('Acquitter — '+x.id,[['reason','Motif']],'performance-alert-update',v=>({...base,decision:'acknowledge',reason:v.reason,plan:null}));
+   if(['acknowledged','planned'].includes(x.status))form('Plan correctif — '+x.id,[['description','Action'],['dueAt','Échéance UTC','datetime-local'],['reason','Motif']],'performance-alert-update',v=>({...base,decision:'plan',reason:v.reason,plan:{description:v.description,dueAt:at(v.dueAt)}}));
+   if(x.status==='planned')form('Clôturer — '+x.id,[['reason','Bilan']],'performance-alert-update',v=>({...base,decision:'complete',reason:v.reason,plan:null}));
+   if(x.canEscalate)form('Escalader — '+x.id,[['reason','Motif']],'performance-alert-update',v=>({...base,decision:'escalate',reason:v.reason,plan:null}));
+  }
+  if(r.nextAfterId)form('Alertes suivantes',[],'performance-alert-list',()=>({...command.data,afterId:r.nextAfterId}));
+  status.textContent='Alertes selon vos droits.';return;
+ }
+ if(command.action==='performance-scenarios'){
+  body.append(el('h3','Scénarios de performance'));
+  if(r.status==='OK')for(const [k,x] of Object.entries(r.scenarios))body.append(el('p',({low:'Bas',central:'Central',high:'Haut'})[k]+' : '+x.numerator+' / '+x.denominator));
+  else body.append(el('p','Données indisponibles.'));
+  body.append(el('p','Hypothèses configurées, sans confiance statistique estimée.'));status.textContent='Scénarios disponibles.';return;
+ }
+ if(command.action==='performance-alert-register'&&r.status==='NO_ALERT'){status.textContent='Aucune alerte selon le seuil publié.';return;}
  if(command.action==='attachment-list'){
   clearReports();const view=el('section');view.append(el('h3','Pièces jointes'));
   for(const item of r.attachments??[]){const line=el('div');line.append(el('p',item.filename+' · '+item.size+' octets'));const b=el('button','Télécharger '+item.filename);b.type='button';b.onclick=()=>void submit({requestId:newId(),action:'attachment-ticket',data:{attachmentId:item.attachment_id}});line.append(b);view.append(line)}
