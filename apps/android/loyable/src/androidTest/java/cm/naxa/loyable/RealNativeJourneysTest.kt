@@ -398,6 +398,7 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.onNodeWithTag("living-nav-1").assertHasClickAction()
   rule.onNodeWithTag("living-nav-4").assertDoesNotExist()
   rule.onNodeWithTag("living-drawer-open").assertHasClickAction()
+  assertDirectDestinations(role)
   // Require the exact role-specific bundled bitmap to be decoded, not just the hero container.
   val photoAsset=if(role=="owner")"images/editorial/dec02/photo-14.jpg" else "images/editorial/cuisine-bleue.jpg"
   rule.waitUntil(30000){rule.onAllNodesWithTag("living-photo-"+photoAsset, useUnmergedTree=true).fetchSemanticsNodes().size==1}
@@ -481,9 +482,9 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   if(role=="tenant"){
    rule.onNodeWithTag("living-tenant-support").assertHasClickAction().performClick()
    rule.waitForIdle()
-   rule.onNodeWithTag("living-route-heading-3").assertExists()
-   rule.onNodeWithTag("living-focus-support").assertExists()
-   rule.onNodeWithTag("living-nav-0").performClick()
+   rule.onNodeWithTag("living-direct-title-support").assertIsDisplayed()
+   rule.onNodeWithTag("living-direct-support").assertIsDisplayed()
+   rule.onNodeWithTag("living-direct-back").performClick()
   }
   rule.onNodeWithTag("living-nav-2").performClick()
   rule.onNodeWithTag("living-drawer-open").performClick()
@@ -494,6 +495,42 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.runOnIdle{rule.activity.onBackPressedDispatcher.onBackPressed()}
   rule.waitForIdle()
   rule.onNodeWithTag("living-route-heading-2").assertIsDisplayed()
+  rule.runOnIdle{rule.activity.onBackPressedDispatcher.onBackPressed()}
+  rule.waitForIdle()
+  rule.onNodeWithTag("living-hero-"+role).assertIsDisplayed()
+ }
+ private fun assertDirectDestinations(role:String){
+  val common=listOf("faq" to "FAQ","notifications" to "Notifications","archive" to "Archives documentaires","support" to "Assistance")
+  val restricted=listOf("backup" to "Sauvegarde","security" to "Vidéosurveillance","subscription" to "Mon abonnement","collaborators" to "Collaborateurs")
+  for((id,title) in common+(if(role=="owner")restricted else emptyList())){
+   rule.onNodeWithTag("living-drawer-open").performClick()
+   rule.waitForIdle()
+   rule.onNodeWithTag("living-drawer-secondary-"+id).performScrollTo().assertIsDisplayed().performClick()
+   rule.waitForIdle()
+   rule.onNodeWithTag("living-direct-title-"+id).assertIsDisplayed().assertTextEquals(title)
+   rule.onNodeWithTag("living-direct-"+id).assertIsDisplayed()
+   rule.onNodeWithTag("living-route-heading-4").assertIsNotDisplayed()
+   rule.onNodeWithTag("living-hero-"+role).assertIsNotDisplayed()
+   if(id=="faq"){
+    rule.onNodeWithTag("living-faq-search").assertIsDisplayed()
+    rule.onNodeWithText("Comment accéder à mon compte ?").assertIsDisplayed().performClick()
+    rule.onNodeWithText("Utilisez votre identifiant LOYABLE. En cas de perte d'accès, demandez une récupération.").assertIsDisplayed()
+   }
+   rule.onNodeWithTag("living-direct-back").assertIsDisplayed().performClick()
+   rule.waitForIdle()
+   rule.onNodeWithTag("living-direct-"+id).assertDoesNotExist()
+   rule.onNodeWithTag("living-hero-"+role).assertIsDisplayed()
+  }
+  if(role=="tenant"){
+   rule.onNodeWithTag("living-drawer-open").performClick()
+   rule.waitForIdle()
+   restricted.forEach{(id,_)->rule.onNodeWithTag("living-drawer-secondary-"+id).assertDoesNotExist()}
+   rule.runOnIdle{rule.activity.onBackPressedDispatcher.onBackPressed()}
+   rule.waitForIdle()
+  }
+  rule.onNodeWithTag("living-notifications").performClick()
+  rule.waitForIdle()
+  rule.onNodeWithTag("living-direct-title-notifications").assertIsDisplayed()
   rule.runOnIdle{rule.activity.onBackPressedDispatcher.onBackPressed()}
   rule.waitForIdle()
   rule.onNodeWithTag("living-hero-"+role).assertIsDisplayed()

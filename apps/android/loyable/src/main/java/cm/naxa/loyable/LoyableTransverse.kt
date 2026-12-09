@@ -3,6 +3,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.CancellationException
@@ -24,26 +25,27 @@ private val locales=listOf("fr","en","ff-CM","ar")
 private fun data(vararg p:Pair<String,Any?>)=JSONObject().apply{p.forEach{put(it.first,it.second?:JSONObject.NULL)}}
 private fun JSONObject.rows():List<JSONObject>{val a=getJSONArray("rows");return (0 until a.length()).map{a.getJSONObject(it)}}
 private fun eventId()=UUID.randomUUID().toString()
-@Composable internal fun LoyableFaq(locale:String){
+@Composable internal fun LoyableFaq(locale:String,standalone:Boolean=false){
  val t=words.getValue(locale);val idx=locales.indexOf(locale);var open by remember{mutableStateOf(false)};var q by remember{mutableStateOf("")}
- TextButton(onClick={open=!open}){Text(t[2])};if(open){OutlinedTextField(q,{q=it},label={Text(t[16])},modifier=Modifier.fillMaxWidth())
+ if(!standalone)TextButton(onClick={open=!open}){Text(t[2])};if(standalone||open){OutlinedTextField(q,{q=it},label={Text(t[16])},modifier=Modifier.fillMaxWidth().testTag("living-faq-search"))
  faqRows.filter{q.isBlank()||(it[1+idx*2]+" "+it[2+idx*2]).contains(q,true)}.forEach{r->var show by remember(r[0]){mutableStateOf(false)};TextButton(onClick={show=!show}){Text(r[1+idx*2])};if(show)Text(r[2+idx*2])}}
 }
-@Composable internal fun LoyableTransverse(api:LoyableAuth,s:NativeSession,locale:String,tabIds:Set<String>?=null,showLocaleSetting:Boolean=true,notificationEpoch:Int=0,secondaryRequest:Pair<String,Int>?=null){
- val t=words.getValue(locale);val scope=rememberCoroutineScope();var busy by remember{mutableStateOf(false)};var error by remember{mutableStateOf("")};var tab by remember{mutableStateOf("")}
- LaunchedEffect(notificationEpoch){if(notificationEpoch>0&&(tabIds==null||"notifications" in tabIds))tab="notifications"}
+@Composable internal fun LoyableTransverse(api:LoyableAuth,s:NativeSession,locale:String,tabIds:Set<String>?=null,showLocaleSetting:Boolean=true,notificationEpoch:Int=0,secondaryRequest:Pair<String,Int>?=null,directTab:String?=null){
+ val t=words.getValue(locale);val scope=rememberCoroutineScope();var busy by remember{mutableStateOf(false)};var error by remember{mutableStateOf("")};var selectedTab by remember{mutableStateOf("")};val tab=directTab?:selectedTab
+ LaunchedEffect(notificationEpoch){if(notificationEpoch>0&&(tabIds==null||"notifications" in tabIds))selectedTab="notifications"}
  suspend fun call(op:String,input:JSONObject=JSONObject())=withContext(Dispatchers.IO){if(op.startsWith("n5_"))api.b5Page(s,op,input)else api.transverse(s,op,input)}
  fun run(block:suspend ()->Unit){if(busy)return;busy=true;error="";scope.launch{try{block()}catch(e:CancellationException){throw e}catch(e:Exception){error=t[7]}finally{busy=false}}}
  val tabs=mutableListOf("notifications" to t[0],"support" to t[1],"faq" to t[2]);if(s.role in setOf("owner","manager","concierge"))tabs.add("security" to t[3]);if(s.role in setOf("tenant","owner","manager","concierge","publisher","support"))tabs.add("archive" to t[21])
  if(s.role=="owner")tabs.add("backup" to (if(locale=="ar")"النسخ الاحتياطي" else if(locale=="en")"Profile — Backup" else if(locale=="ff-CM")"Heftinirde — Danndugol" else "Profil — Sauvegarde"))
  if(s.role=="owner")tabs.add("assistant" to (if(locale=="ar")"المساعد العقاري" else if(locale=="en")"Property assistant" else if(locale=="ff-CM")"Ballal cuudi" else "Assistant immobilier"))
- LaunchedEffect(secondaryRequest){val id=secondaryRequest?.first;if(id!=null&&tabs.any{it.first==id}&&(tabIds==null||id in tabIds))tab=id}
- tabs.filter{(id,_)->tabIds==null||id in tabIds}.forEach{(id,label)->LivingChoice(label,tab==id,!busy,{tab=if(tab==id)"" else id},Modifier.fillMaxWidth())}
+ LaunchedEffect(secondaryRequest){val id=secondaryRequest?.first;if(id!=null&&tabs.any{it.first==id}&&(tabIds==null||id in tabIds))selectedTab=id}
+ if(directTab!=null)require(tabs.any{it.first==directTab}&&(tabIds==null||directTab in tabIds))
+ if(directTab==null)tabs.filter{(id,_)->tabIds==null||id in tabIds}.forEach{(id,label)->LivingChoice(label,tab==id,!busy,{selectedTab=if(tab==id)"" else id},Modifier.fillMaxWidth())}
  if(showLocaleSetting)TextButton(enabled=!busy,onClick={run{call("n6_locale_set",data("locale" to locale))}}){Text(t[5]+" · "+t[25])}
  when(tab){
  "backup"->key(s){OwnerBackupPanel(api,s,locale)}
  "assistant"->OwnerInsightPanel(api,s,locale)
- "faq"->LoyableFaq(locale)
+ "faq"->LoyableFaq(locale,standalone=directTab=="faq")
  "notifications"->key(tab){
  var rows by remember{mutableStateOf(emptyList<JSONObject>())};var count by remember{mutableIntStateOf(0)};var offset by remember{mutableIntStateOf(0)};var archived by remember{mutableStateOf(false)};var push by remember{mutableStateOf(true)};var start by remember{mutableStateOf("")};var end by remember{mutableStateOf("")}
  suspend fun load(){val d=call("n6_notification_list",data("offset" to offset,"archived" to archived));rows=d.rows();count=d.getInt("unread")}

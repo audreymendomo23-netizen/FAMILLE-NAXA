@@ -195,5 +195,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: loyable-nav3-isolated-debug-apk
+          retention-days: 3
           path: apps/android/loyable/build/outputs/apk/debug/loyable-debug.apk
           if-no-files-found: error
