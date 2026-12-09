@@ -77,6 +77,28 @@ jobs:
           psql -h localhost -U postgres -d bootik_network_rehearsal -v ON_ERROR_STOP=1 -f docs/bootik-n0/isolation.sql -f docs/bootik-n0/operations.sql
           dropdb -h localhost -U postgres bootik_network_rehearsal
           psql -h localhost -U postgres -v ON_ERROR_STOP=1 -c 'drop role bootik_runtime, bootik_security_runtime, bootik_provision_runtime, bootik_payment_runtime, bootik_refund_runtime;'
+      - name: Rehearse guarded Identity V2 incremental migration on exact legacy functions
+        env:
+          PGPASSWORD: test
+        run: |
+          set -euo pipefail
+          createdb -h localhost -U postgres bootik_identity_rehearsal
+          psql -h localhost -U postgres -d bootik_identity_rehearsal -v ON_ERROR_STOP=1 -c 'create schema auth; create table auth.users(id uuid primary key);'
+          node docs/bootik-n0/build-production-candidate.mjs --rehearse-pre-identity > "$RUNNER_TEMP/bootik-pre-identity.sql"
+          node docs/bootik-n0/identity-incremental.mjs > "$RUNNER_TEMP/bootik-identity-incremental.sql"
+          psql -h localhost -U postgres -d bootik_identity_rehearsal -v ON_ERROR_STOP=1 -f "$RUNNER_TEMP/bootik-pre-identity.sql"
+          psql -h localhost -U postgres -d bootik_identity_rehearsal -v ON_ERROR_STOP=1 -Atq -F '|' -f docs/bootik-n0/hosted-preflight.sql > "$RUNNER_TEMP/bootik-identity-before.txt"
+          grep -Fxq 'identity_v2_activation|f' "$RUNNER_TEMP/bootik-identity-before.txt"
+          grep -Fxq 'identity_v2_retired_identifiers|f' "$RUNNER_TEMP/bootik-identity-before.txt"
+          psql -h localhost -U postgres -d bootik_identity_rehearsal -v ON_ERROR_STOP=1 -f "$RUNNER_TEMP/bootik-identity-incremental.sql"
+          psql -h localhost -U postgres -d bootik_identity_rehearsal -v ON_ERROR_STOP=1 -Atq -F '|' -f docs/bootik-n0/hosted-preflight.sql > "$RUNNER_TEMP/bootik-identity-after.txt"
+          awk -F '|' 'NF != 2 || $2 != "t" || seen[$1]++ {bad=1} END {exit (bad || NR != 13)}' "$RUNNER_TEMP/bootik-identity-after.txt"
+          if psql -h localhost -U postgres -d bootik_identity_rehearsal -v ON_ERROR_STOP=1 -f "$RUNNER_TEMP/bootik-identity-incremental.sql" > "$RUNNER_TEMP/bootik-identity-repeat.txt" 2>&1; then echo 'Unexpected replay'; exit 1; fi
+          grep -Fq 'BOOTIK_IDENTITY_ALREADY_OR_PARTIALLY_INSTALLED' "$RUNNER_TEMP/bootik-identity-repeat.txt"
+          psql -h localhost -U postgres -d bootik_identity_rehearsal -v ON_ERROR_STOP=1 -f docs/bootik-n0/isolation.sql -f docs/bootik-n0/operations.sql
+          echo BOOTIK_IDENTITY_INCREMENTAL_REHEARSAL_PASS
+          dropdb -h localhost -U postgres bootik_identity_rehearsal
+          psql -h localhost -U postgres -v ON_ERROR_STOP=1 -c 'drop role bootik_runtime, bootik_security_runtime, bootik_provision_runtime, bootik_payment_runtime, bootik_refund_runtime;'
       - name: Isolated PostgreSQL draft qualification
         env:
           PGPASSWORD: test

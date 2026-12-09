@@ -1,9 +1,11 @@
 // Deterministic release candidate assembled from the existing qualified SQL order.
 import {readFileSync} from 'node:fs';
 import {splitNetworkSource} from './network-incremental.mjs';
+import {splitIdentitySource} from './identity-incremental.mjs';
 const mode=process.argv.slice(2);
-if(mode.length&&!(mode.length===1&&mode[0]==='--rehearse-pre-network'))throw Error('INVALID_BUILD_MODE');
-const preNetwork=mode.length?splitNetworkSource(readFileSync(new URL('../../supabase/drafts/bootik_stock_events.sql',import.meta.url),'utf8'),readFileSync(new URL('./stock-event-grants.sql',import.meta.url),'utf8')):null;
+if(mode.length&&!(mode.length===1&&['--rehearse-pre-network','--rehearse-pre-identity'].includes(mode[0])))throw Error('INVALID_BUILD_MODE');
+const preNetwork=mode[0]==='--rehearse-pre-network'?splitNetworkSource(readFileSync(new URL('../../supabase/drafts/bootik_stock_events.sql',import.meta.url),'utf8'),readFileSync(new URL('./stock-event-grants.sql',import.meta.url),'utf8')):null;
+const preIdentity=mode[0]==='--rehearse-pre-identity'?splitIdentitySource(readFileSync(new URL('../../supabase/drafts/bootik_auth.sql',import.meta.url),'utf8'),readFileSync(new URL('./runtime-grants.sql',import.meta.url),'utf8')):null;
 const files=[
   "supabase/drafts/bootik_v1.sql",
   "supabase/drafts/bootik_operations.sql",
@@ -25,7 +27,7 @@ const files=[
 const roles=new Set(["bootik_runtime","bootik_security_runtime","bootik_provision_runtime","bootik_payment_runtime","bootik_refund_runtime"]);
 const seen=new Set();
 const parts=files.map(path=>{
- let sql=preNetwork&&path==='supabase/drafts/bootik_stock_events.sql'?preNetwork.baseSql:preNetwork&&path==='docs/bootik-n0/stock-event-grants.sql'?preNetwork.baseGrants:readFileSync(new URL('../../'+path,import.meta.url),'utf8');
+ let sql=preIdentity&&path==='supabase/drafts/bootik_auth.sql'?preIdentity.baseSql:preIdentity&&path==='docs/bootik-n0/runtime-grants.sql'?preIdentity.baseGrants:preNetwork&&path==='supabase/drafts/bootik_stock_events.sql'?preNetwork.baseSql:preNetwork&&path==='docs/bootik-n0/stock-event-grants.sql'?preNetwork.baseGrants:readFileSync(new URL('../../'+path,import.meta.url),'utf8');
  if(path.startsWith('supabase/drafts/')){
   if((sql.match(/^begin;\s*$/gmi)||[]).length!==1||(sql.match(/^commit;\s*$/gmi)||[]).length!==1)throw Error('Unexpected transaction: '+path);
   sql=sql.replace(/^begin;\s*$/mi,'').replace(/^commit;\s*$/mi,'');
