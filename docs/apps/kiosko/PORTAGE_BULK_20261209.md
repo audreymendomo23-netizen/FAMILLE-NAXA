@@ -10,3 +10,14 @@ Baseline f085a9610a4d4a7e4de93afdba0996231bed1a10. SMS exclus. Passe 1 : sept co
 | central-support-request.mjs | apps/web/zipple/src/business/central-support-request.mjs | work/zipple-refonte-experiences-metier-20261208 | cae6f0c78fcefb007f2558e8c0c92b1c1b9e69cc |
 | planning.ts | apps/web/naxa-services/src/erp/b4-planning.ts | work/naxa-services-completion-20261120 | b0079fb380b43bf73db21ff7390f2f00b965326e |
 | billing-core.mjs | packages/billing-core/src/index.js | main | da850b2a141f8d78eeb3a09a92c3681e2da3382f |
+
+## Passe simultanée 2/3
+- B01 : session/lease et Identity V2 candidats (KI préfixe laboratoire), validation setup, pas d'activation.
+- B02 : calculs de caisse ZIPPLE récupérés, écart raccordé ; moteur natif de trésorerie en mémoire.
+- B03 : prévisualisation CSV existante et scénarios commerce ; pas de mutation serveur.
+- B04 : période de planning NAXA SERVICES raccordée, test de séparation agent/créances.
+- B05 : consolidation BOOTIK récupérée, tests de données manquantes et demandes float sans mutation.
+- B06 : brouillon ZIPPLE, code parrainage GRILLAD et facturation partagée raccordés ; service externe non activé.
+- B07 : exports existants, build Web dans matrice.
+- B08 : Compose natif (18 entrées de navigation, caisse/transactions exécutables en mémoire), deux tests JVM et garde scope offline Web candidate. Les autres écrans natifs ne sont pas raccordés. Pas de persistance hors ligne ni de migration Room.
+Campagne dédiée 8 jobs indépendants, fail-fast false. Tests candidats, pas de verdict sur nouveau SHA. Aucun SMS nouveau, aucune publication APK, aucun déploiement.

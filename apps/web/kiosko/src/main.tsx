@@ -7,6 +7,10 @@ import {exportDemo} from "./report-export.mjs";
 import {previewKioskoStock} from "./recovered/stock-import.mjs";
 import {organizationModes,authorizedSiteSelection} from "./recovered/organization-mode.mjs";
 import {businessAdvice} from "./recovered/business-advisor.mjs";
+import {objectivePeriod} from "./recovered/planning";
+import {calculerEcartCaisse} from "./recovered/cash-calculations";
+import {supportDraft} from "./recovered/central-support-request.mjs";
+import {referralCodeFromHash} from "./recovered/referral-link.mjs";
 import "./kiosko.css";
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
 document.documentElement.dataset.app="kiosko";
@@ -29,18 +33,18 @@ function App(){
  {tab===0&&<><p>Organisation fictive avec deux sites. Comptes réels et droits à connecter.</p><label>Mode d'exploitation (préférence de démonstration)<select value={mode} onChange={e=>setMode(e.target.value)}>{organizationModes("owner").map(m=><option key={m.id} value={m.id}>{m.title}</option>)}</select></label></>}
  {tab===1&&<>{wallet}<p>Comptes opérateurs fictifs, aucune connexion externe.</p></>}
  {tab===2&&<>{wallet}{money}{buttons([["Dépôt",()=>act("deposit")],["Retrait",()=>act("withdrawal")],["Approvisionnement",()=>act("supply")]])}<p>Saisie déclarative, shift ouvert requis.</p>{rows(r.journal)}</>}
- {tab===3&&<>{money}{label}<p>Shift : {s.open?"ouvert":"fermé"}</p>{buttons([["Ouvrir",()=>act("open")],["Clôturer (montant compté)",()=>act("close")],["Dépense",()=>act("expense")],["Commission",()=>act("commission")]])}</>}
+ {tab===3&&<>{money}{label}<p>Shift : {s.open?"ouvert":"fermé"}</p>{Number.isSafeInteger(n)&&n>=0&&<p>Écart indicatif : {fcfa(calculerEcartCaisse(n,s.cash))}</p>}{buttons([["Ouvrir",()=>act("open")],["Clôturer (montant compté)",()=>act("close")],["Dépense",()=>act("expense")],["Commission",()=>act("commission")]])}</>}
  {tab===4&&<>{product}{money}{label}<label>Coût unitaire<input value={cost} onChange={e=>setCost(e.target.value)}/></label>{buttons([["Vendre (quantité)",()=>act("sale")],["Créer article (prix)",()=>act("item",{item:crypto.randomUUID(),cost:/^\d+$/.test(cost)?Number(cost):NaN})]])}</>}
  {tab===5&&<>{label}{money}{product}{pick(scoped(state.suppliers))}{buttons([["Ajouter fournisseur",()=>act("supplier")],["Réception stock",()=>act("receive")]])}{rows(scoped(state.suppliers))}<h3>Prévisualiser un import CSV</h3><label>Données fictives<textarea rows={5} value={csv} onChange={e=>setCsv(e.target.value)}/></label><button onClick={()=>{try{setImportResult(JSON.stringify(previewKioskoStock("kiosko","accessories",csv),null,2))}catch{setImportResult("Import refusé")}}}>Prévisualiser sans modifier le stock</button><pre style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{importResult}</pre></>}
  {tab===6&&<>{label}{money}{pick(scoped(state.credits))}{buttons([["Créance",()=>act("credit")],["Remboursement déclaré",()=>act("repay")]])}{rows(scoped(state.credits))}<p>Registre déclaratif indépendant, sans mouvement de caisse.</p></>}
- {tab===7&&<>{label}{pick(scoped(state.staff))}{buttons([["Ajouter agent",()=>act("staff")],["Arrivée",()=>act("in")],["Départ",()=>act("out")]])}{rows(scoped(state.staff))}</>}
+ {tab===7&&<><p>Période de planning : {objectivePeriod("monthly").period_start} – {objectivePeriod("monthly").period_end}</p>{label}{pick(scoped(state.staff))}{buttons([["Ajouter agent",()=>act("staff")],["Arrivée",()=>act("in")],["Départ",()=>act("out")]])}{rows(scoped(state.staff))}</>}
  {(tab===8||tab===17)&&<><p>CA : {fcfa(r.revenue)} • Commissions : {fcfa(r.commission)} • Charges : {fcfa(r.expense)} • Marge indicative : {fcfa(r.margin)}</p><p>Principal Mobile Money exclu du CA.</p>{rows(r.journal)}{tab===17&&buttons([["Exporter PDF fictif",()=>exportDemo(state,site,"pdf")],["Exporter Excel fictif",()=>exportDemo(state,site,"xlsx")]])}</>}
  {tab===9&&<>{wallet}{money}{buttons([["Demander du float",()=>act("request",{target:site==="A"?"B":"A"})]])}{rows(scoped(state.requests))}<p>Aucun transfert exécuté.</p></>}
  {tab===10&&<>{state.sites.map(x=><p key={x.id}>Point {x.id} : {fcfa(x.cash)}</p>)}<p>Espèces consolidées : {fcfa(state.sites.reduce((a,x)=>a+x.cash,0))}</p></>}
  {(tab===11||tab===15)&&<>{r.alerts.length?r.alerts.map(x=><p key={x}>Float bas : {x} — contrôle humain.</p>):<p>Aucune alerte au seuil fictif de 10 000 FCFA.</p>}{tab===15&&<ul>{businessAdvice({gross_margin_fcfa:r.margin,supplier_payable_fcfa:"0",low_stock_count:state.items.filter(p=>(p.stock[site]??0)<3).length,open_purchase_orders:0,sales_lines:r.journal.filter(x=>x.kind==="sale").length}).map((x,i)=><li key={i}>{x}</li>)}</ul>}</>}
- {tab===12&&<><p>FAQ : ouvrir le shift, saisir une opération, compter et clôturer.</p>{label}{buttons([["Brouillon ticket",()=>act("ticket")]])}{rows(scoped(state.tickets))}</>}
+ {tab===12&&<><p>FAQ : ouvrir le shift, saisir une opération, compter et clôturer.</p>{label}{buttons([["Brouillon ticket",()=>{try{const draft=supportDraft({subject:note,description:"Demande fictive",category:"other",consent:true});act("ticket",{note:draft.title})}catch{setMsg("Brouillon invalide")}}]])}{rows(scoped(state.tickets))}</>}
  {tab===13&&<p>Connecteur NAXA SECURITY non raccordé.</p>}
- {tab===14&&<>{label}{buttons([["Référence parrainage",()=>act("referral")]])}{rows(scoped(state.referrals))}<p>Aucune récompense déclenchée.</p></>}
+ {tab===14&&<>{label}{buttons([["Référence parrainage",()=>{const code=referralCodeFromHash("#referral="+note);if(code)act("referral",{note:code});else setMsg("Code fictif invalide : 32 caractères hexadécimaux") }]])}{rows(scoped(state.referrals))}<p>Aucune récompense déclenchée.</p></>}
  {tab===16&&<><label>Formule<select value={plan} onChange={e=>setPlan(e.target.value)}>{["ESSENTIEL","PLUS","RESEAU","ENTREPRISE"].map(p=><option key={p}>{p}</option>)}</select></label><label>Durée<select value={months} onChange={e=>setMonths(Number(e.target.value))}><option value={1}>Mensuelle</option><option value={12}>Annuelle</option></select></label><p>Devis : {fcfa(quote(plan,months))}. Aucun paiement ni activation.</p></>}
  <p role="status">{msg}</p></section><p>Données fictives en mémoire, perdues au rechargement. Ne pas saisir de données réelles.</p></main>
 }
