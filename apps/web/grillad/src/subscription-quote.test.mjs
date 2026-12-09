@@ -2,3 +2,5 @@ import test from 'node:test';import assert from 'node:assert/strict';import {quo
 const now=Date.parse('2026-12-09T00:00:00Z'),pending={amount:2000},q={status:'pending',expires_at:'2026-12-10T00:00:00Z',channel:'mtn_momo',intent:'00000000-0000-4000-8000-000000000001',amount:2000,destination:{beneficiary:'Test',reference:'fixture'}};
 test('exact quote never implies payment confirmation',()=>{assert.equal(quoteState(q,pending,'mtn_momo',now),'ready')});
 test('channel, amount, expiry and destination failures prevent instruction',()=>{assert.equal(quoteState(q,pending,'orange_money',now),'channel_mismatch');assert.equal(quoteState({...q,amount:6000},pending,'mtn_momo',now),'amount_mismatch');assert.equal(quoteState({...q,expires_at:'invalid'},pending,'mtn_momo',now),'non_payable');assert.equal(quoteState({...q,status:'confirmed'},pending,'mtn_momo',now),'non_payable');assert.equal(quoteState({...q,destination:null},pending,'mtn_momo',now),'destination_missing')});
+
+test('malformed expected amount cannot be coerced into a payable quote',()=>{for(const amount of ['2000',[2000],true,2000.9,null])assert.equal(quoteState(q,{amount},'mtn_momo',now),'amount_mismatch')});

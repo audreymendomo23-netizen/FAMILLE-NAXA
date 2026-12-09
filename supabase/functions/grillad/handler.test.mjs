@@ -209,3 +209,9 @@ test('organization preferences use the caller scope and exact revision, not clie
  const bad=await handle(req({...body,user:id},'caller'),env,async()=>assert.fail('must reject untrusted actor'));
  assert.ok(bad.status>=400);assert.equal(count,1);
 });
+
+test('delegation readiness exception fails closed without network or issuer calls',async()=>{
+ const provider={ready:async()=>{throw Error('private readiness fixture')},issue:async()=>assert.fail('issuer must not be called')};
+ const noNetwork=async()=>assert.fail('unready provider must not call upstream');
+ for(const action of ['employee_delegation_capability','employee_delegation_create']){const r=await handle(req({action,org:id,site:id},'caller'),{...env,employeeDelegationProvider:provider},noNetwork);assert.equal(r.status,action.endsWith('capability')?200:503);assert.deepEqual(await r.json(),action.endsWith('capability')?{result:{enabled:false}}:{error:'DELEGATION_NOT_CONFIGURED'});}
+});

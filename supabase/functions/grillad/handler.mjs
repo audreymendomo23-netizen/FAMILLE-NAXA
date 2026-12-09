@@ -231,7 +231,9 @@ const c=ctx.result;const parsed=parsePromoteurPaymentSms(body.sms,c.channel,leve
   if(['offline_batch','offline_cancel'].includes(body.action)&&uuid.test(body.event)&&date.test(body.day)&&(body.cash==null||uuid.test(body.cash))&&Array.isArray(body.lines)&&body.lines.length>=1&&body.lines.length<=30)return upstream(await post(body.action==='offline_cancel'?'/rest/v1/rpc/grillad_offline_cancel':'/rest/v1/rpc/grillad_offline_batch',{...scope,p_event:body.event,p_day:body.day,p_cash:body.cash??null,p_lines:body.lines},token));
   if(body.action==='employee_delegation_capability'||body.action==='employee_delegation_create'){
    const provider=env.employeeDelegationProvider;
-   if(!provider||typeof provider.ready!=='function'||typeof provider.issue!=='function'||await provider.ready()!==true)return body.action==='employee_delegation_capability'?reply(200,{result:{enabled:false}}):reply(503,{error:'DELEGATION_NOT_CONFIGURED'});
+   let providerReady=false;
+   try{providerReady=!!provider&&typeof provider.ready==='function'&&typeof provider.issue==='function'&&await provider.ready()===true}catch{/* provider outage: fail closed without leaking details */}
+   if(!providerReady)return body.action==='employee_delegation_capability'?reply(200,{result:{enabled:false}}):reply(503,{error:'DELEGATION_NOT_CONFIGURED'});
    const x=await post('/rest/v1/rpc/grillad_employee_delegation_authority',scope,token);
    if(!x.ok)return upstream(x);
    const authority=x.result;
