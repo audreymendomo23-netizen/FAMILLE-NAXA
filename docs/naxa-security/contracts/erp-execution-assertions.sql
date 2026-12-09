@@ -32,6 +32,19 @@ do $q$begin
  if (select state from public.sec_work_orders where id='40000000-0000-0000-0000-000000000162')<>'completed' or (select cost_fcfa from public.sec_maintenance_details where order_id='40000000-0000-0000-0000-000000000162')<>2500 then raise exception 'completion incorrect';end if;
  perform public.sec_erp_action('10000000-0000-0000-0000-000000000161','20000000-0000-0000-0000-000000000161','50000000-0000-0000-0000-000000000171','shift_cancel','50000000-0000-0000-0000-000000000161','{}');
 end $q$;
+do $q$declare o uuid:='10000000-0000-0000-0000-000000000161';s uuid:='20000000-0000-0000-0000-000000000161';a uuid:='00000000-0000-0000-0000-000000000162';b uuid:='00000000-0000-0000-0000-000000000161';orig uuid:=gen_random_uuid();replacement uuid:=gen_random_uuid();blocker uuid:=gen_random_uuid();v jsonb;d jsonb;begin
+ perform public.sec_erp_action(o,s,orig,'shift_create',null,jsonb_build_object('agent_id',a,'label','Replacement QA','starts_at',now()+interval '4 hours','ends_at',now()+interval '5 hours'));
+ d:=jsonb_build_object('agent_id',b,'reason','QA replacement');
+ perform public.sec_erp_action(o,s,blocker,'shift_create',null,jsonb_build_object('agent_id',b,'label','Conflict QA','starts_at',now()+interval '4 hours','ends_at',now()+interval '5 hours'));
+ begin perform public.sec_erp_action(o,s,replacement,'shift_replace',orig,d);raise exception 'overlap allowed';exception when unique_violation then null;end;
+ if (select state from public.sec_shifts where id=orig)<>'planned' then raise exception 'replacement not atomic';end if;
+ perform public.sec_erp_action(o,s,gen_random_uuid(),'shift_cancel',blocker,'{}');
+ begin perform public.sec_erp_action(o,s,gen_random_uuid(),'shift_replace',orig,jsonb_build_object('agent_id','00000000-0000-0000-0000-000000000163','reason','foreign site'));raise exception 'foreign agent';exception when insufficient_privilege then null;end;
+ v:=public.sec_erp_action(o,s,replacement,'shift_replace',orig,d);
+ if v->>'replacement_id'<>replacement::text or v->>'previous_state'<>'cancelled' or v->>'attendance_certified'<>'false' or v<>public.sec_erp_action(o,s,replacement,'shift_replace',orig,d) then raise exception 'replacement receipt';end if;
+ if not exists(select 1 from public.sec_shifts where id=orig and agent_id=a and state='cancelled') or not exists(select 1 from public.sec_shifts where id=replacement and agent_id=b and state='planned') then raise exception 'replacement rows';end if;
+ begin perform public.sec_erp_action(o,s,gen_random_uuid(),'shift_replace',orig,d);raise exception 'cancelled replacement';exception when invalid_parameter_value then null;end;
+end $q$;
 select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000163',true);
 do $q$begin if (select count(*) from public.sec_shifts)<>0 or (select count(*) from public.sec_maintenance_details)<>0 or (select count(*) from public.sec_erp_events)<>0 then raise exception 'cross site leak';end if;end $q$;
 reset role;rollback;

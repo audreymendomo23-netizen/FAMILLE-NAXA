@@ -55,3 +55,8 @@ jobs:
           node docs/naxa-security/contracts/browser-db-livecare.mjs
         env:
           SECURITY_DB_E2E: '1'
+
+      - name: Rehearse full logical backup and restoration on disposable databases
+        env:
+          SECURITY_PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: bash docs/naxa-security/contracts/backup-recovery-rehearsal.sh

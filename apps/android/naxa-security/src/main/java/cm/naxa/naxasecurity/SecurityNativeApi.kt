@@ -79,7 +79,7 @@ internal object SecurityNativeApi {
   else if(rpc=="sec_set_activity_channel"){check(v.optString("user_id")==s.user&&v.optString("channel")==p.optString("p_channel")&&v.has("enabled")&&!v.isNull("enabled")&&v.getBoolean("enabled")==p.getBoolean("p_enabled"))}
   else {check(v.optString("event_id")==p.optString("p_event")&&v.optString("actor_id")==s.user)
    if(rpc=="sec_field_action"){check(v.optString("operation")==p.optString("p_operation")&&(p.isNull("p_target")||v.optString("target_id")==p.optString("p_target")))}
-   else if(rpc=="sec_erp_action"){check(v.optString("operation")==p.optString("p_op")&&(p.isNull("p_target")||v.optString("target_id")==p.optString("p_target")))}
+   else if(rpc=="sec_erp_action"){check(v.optString("operation")==p.optString("p_op")&&v.optString("target_id")== (if(p.isNull("p_target"))p.optString("p_event") else p.optString("p_target")));if(p.optString("p_op")=="shift_replace"){val d=p.getJSONObject("p_detail");check(v.optString("replacement_id")==p.optString("p_event")&&v.optString("state")=="planned"&&v.optString("previous_state")=="cancelled"&&v.optString("agent_id")==d.getString("agent_id")&&v.optString("reason")==d.getString("reason")&&v.opt("attendance_certified")==false)}}
    else check(v.optString("operation")==p.optString("p_op")&&v.optString("case_id")==p.optString("p_case"))}
   v
  }

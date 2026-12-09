@@ -34,7 +34,7 @@ declare r text;old public.sec_erp_events%rowtype;h text;out jsonb;sh public.sec_
 begin
  r:=sec_private.field_role(p_org,p_site);
  if coalesce(r,'') not in ('owner','manager','operator') or p_event is null or p_op is null or jsonb_typeof(p_detail) is distinct from 'object' or octet_length(p_detail::text)>4096 then raise exception 'denied' using errcode='42501';end if;
- if p_op in ('shift_create','shift_cancel','maintenance_assign','maintenance_review') and r not in ('owner','manager') then raise exception 'manager required' using errcode='42501';end if;
+ if p_op in ('shift_create','shift_cancel','shift_replace','maintenance_assign','maintenance_review') and r not in ('owner','manager') then raise exception 'manager required' using errcode='42501';end if;
  h:=encode(sha256(convert_to(p_detail::text,'UTF8')),'hex');perform pg_advisory_xact_lock(hashtextextended(p_event::text,9));
  select * into old from public.sec_erp_events where id=p_event;
  if found then
@@ -49,6 +49,18 @@ begin
   if exists(select 1 from public.sec_shifts where organization_id=p_org and agent_id=agent and state<>'cancelled' and starts_at<en and ends_at>st) then raise exception 'shift overlap' using errcode='23505';end if;
   insert into public.sec_shifts(id,organization_id,site_id,agent_id,created_by,label,starts_at,ends_at) values(p_event,p_org,p_site,agent,auth.uid(),label_value,st,en);
   out:=jsonb_build_object('target_id',p_event,'state','planned');
+ elsif p_op='shift_replace' then
+  if p_detail-'agent_id'-'reason'<>'{}'::jsonb or jsonb_typeof(p_detail->'agent_id') is distinct from 'string' or jsonb_typeof(p_detail->'reason') is distinct from 'string' then raise exception 'invalid replacement' using errcode='22023';end if;
+  agent:=(p_detail->>'agent_id')::uuid;diag:=trim(p_detail->>'reason');
+  select * into sh from public.sec_shifts where id=p_target and organization_id=p_org and site_id=p_site for update;
+  if not found then raise exception 'shift denied' using errcode='42501';end if;
+  if sh.state not in ('planned','accepted') or sh.starts_at<=clock_timestamp() or agent=sh.agent_id or length(diag) not between 1 and 200 then raise exception 'invalid replacement' using errcode='22023';end if;
+  if not exists(select 1 from public.sec_site_memberships sm join public.sec_memberships x using(organization_id,user_id) where sm.organization_id=p_org and sm.site_id=p_site and sm.user_id=agent and sm.active and x.active and x.role in ('owner','manager','operator')) then raise exception 'agent denied' using errcode='42501';end if;
+  perform pg_advisory_xact_lock(hashtextextended(p_org::text||agent::text,10));
+  if exists(select 1 from public.sec_shifts where organization_id=p_org and agent_id=agent and state<>'cancelled' and starts_at<sh.ends_at and ends_at>sh.starts_at) then raise exception 'shift overlap' using errcode='23505';end if;
+  update public.sec_shifts set state='cancelled' where id=sh.id;
+  insert into public.sec_shifts(id,organization_id,site_id,agent_id,created_by,label,starts_at,ends_at) values(p_event,p_org,p_site,agent,auth.uid(),sh.label,sh.starts_at,sh.ends_at);
+  out:=jsonb_build_object('target_id',sh.id,'replacement_id',p_event,'state','planned','previous_state','cancelled','previous_agent_id',sh.agent_id,'agent_id',agent,'reason',diag,'attendance_certified',false);
  elsif p_op in ('shift_accept','shift_complete','shift_cancel') then
   if p_detail<>'{}'::jsonb then raise exception 'invalid fields' using errcode='22023';end if;
   select * into sh from public.sec_shifts where id=p_target and organization_id=p_org and site_id=p_site for update;
