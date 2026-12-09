@@ -45,11 +45,14 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
   const open=opt(state.tickets.filter(t=>t.status==='open'),'id','subject');
   form('Prendre en charge',[['id','Ticket','select',open]],'ticket-claim',v=>v);
   form('Escalader le SLA',[['id','Ticket','select',open],['reason','Motif']],'ticket-escalate',v=>v);
+  list('Demandes du portail',state.portalRequests??[],r=>r.subject+' · '+r.body+' · '+r.status);
+  for(const [action,label] of [['portal-request-reply','Répondre au client'],['portal-request-close','Clôturer la demande client']])form(label,[['request','Demande','select',(state.portalRequests??[]).filter(r=>r.status==='open').map(r=>[r.partyId+'|'+r.id,r.subject])],['body','Réponse']],action,v=>{const [partyId,id]=v.request.split('|');return {partyId,id,body:v.body}});
   form('Répondre',[['id','Ticket','select',open],['body','Réponse']],'ticket-reply',v=>v);
   form('Clôturer',[['id','Ticket','select',open],['reason','Motif']],'ticket-close',v=>v);
  }else if(active==='documents'){
   list('Documents',state.documents,d=>d.title+' · v'+d.version+' · '+d.totalMinor+' '+d.currency+' · '+d.status);
   form('Créer un devis ou contrat',[['partyId','Client','select',opt(activeParties())],['kind','Type','select',[['quote','Devis'],['contract','Contrat']]],['title','Titre'],['currency','Devise'],['label','Prestation'],['quantity','Quantité','number'],['unitMinor','Prix unitaire (unités mineures)']],'document-draft',v=>({id:newId(),partyId:v.partyId,kind:v.kind,version:1,title:v.title,currency:v.currency,lines:[{label:v.label,quantity:numeric(v.quantity),unitMinor:v.unitMinor}]}));
+  for(const [action,label] of [['portal-share','Partager avec le client'],['portal-unshare','Retirer du portail']])form(label,[['doc','Document émis','select',state.documents.filter(d=>['issued','accepted','declined'].includes(d.status)).map(d=>[d.id+'|'+d.version,d.title])]],action,v=>{const [id,version]=v.doc.split('|');return {id,version:Number(version)}});
   form('Émettre le document',[['doc','Brouillon','select',state.documents.filter(d=>d.status==='draft').map(d=>[d.id+'|'+d.version,d.title])]],'document-issue',v=>{const [id,version]=v.doc.split('|');return {id,version:Number(version)}});
    form('Enregistrer une décision sur devis',[['doc','Devis émis','select',state.documents.filter(d=>d.kind==='quote'&&d.status==='issued'&&d.issuedDigest).map(d=>[d.id+'|'+d.version,d.title])],['decision','Décision','select',[['accepted','Accepté'],['declined','Refusé']]],['evidenceRef','Référence de la preuve']],'document-decision',v=>{const [id,version]=v.doc.split('|');return {id,version:Number(version),decision:v.decision,evidenceRef:v.evidenceRef}});
  }else if(active==='config'){
