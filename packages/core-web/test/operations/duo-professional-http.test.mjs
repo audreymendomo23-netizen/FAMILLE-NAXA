@@ -15,3 +15,5 @@ test('client supplied amount rejected',async()=>assert.equal((await make()(post(
 test('foreign origin denied',async()=>assert.equal((await make()(post({id:command.id},'https://foreign.invalid'))).status,403));
 test('server review is not a success',async()=>assert.equal((await make({executeBusiness:async()=>({status:'review_required'})})(post())).status,422));
 test('no authorized session no directory',async()=>assert.equal((await make({readCredential:async()=>null})(get())).status,401));
+
+test('different command reference denied even if directory adapter returns a mismatched row',async()=>assert.equal((await make()(post({id:id(999)}))).status,422));
