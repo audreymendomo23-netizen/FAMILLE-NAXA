@@ -48,18 +48,19 @@ internal fun allocatedOwnerRent(payments:List<JSONObject>,dueIds:Set<String>,mon
  val scope=when(locale){"en"->"All sites";"ar"->"جميع المواقع";"ff-CM"->"Nokkuuji fuu";else->"Tous les sites"}
  val status=when(locale){"en"->if(busy)"Loading…" else "Information unavailable";"ar"->if(busy)"جار التحميل…" else "المعلومات غير متاحة";"ff-CM"->if(busy)"Nana loowa…" else "Heɓotaako";else->if(busy)"Chargement…" else "Informations indisponibles"}
  if(busy&&data==null){LivingDashboardSkeleton();return}
- Column(Modifier.fillMaxWidth().animateContentSize(),verticalArrangement=Arrangement.spacedBy(10.dp)){
- Box(Modifier.fillMaxWidth().heightIn(min=190.dp).clip(RoundedCornerShape(24.dp)).background(heroColor)){
+ val motion=livingMotionEnabled()
+ Column(Modifier.fillMaxWidth().then(if(motion)Modifier.animateContentSize(animationSpec=livingMotionSpec(true,240)) else Modifier),verticalArrangement=Arrangement.spacedBy(10.dp)){
+ Box(Modifier.fillMaxWidth().heightIn(min=136.dp).clip(RoundedCornerShape(24.dp)).background(heroColor)){
   Image(painterResource(R.drawable.loyable_owner_facade),contentDescription=null,modifier=Modifier.matchParentSize(),contentScale=ContentScale.Crop)
   Box(Modifier.matchParentSize().background(heroColor.copy(alpha=.94f)))
-  Column(Modifier.fillMaxWidth().align(Alignment.BottomStart).padding(22.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
+  Column(Modifier.fillMaxWidth().align(Alignment.BottomStart).padding(14.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
    Text("$month · $scope",color=heroText,style=MaterialTheme.typography.labelMedium)
    Text(label,color=heroText,style=MaterialTheme.typography.titleMedium)
    val text=amount?.let{java.text.NumberFormat.getIntegerInstance(java.util.Locale.forLanguageTag(if(locale=="ff-CM")"fr-CM" else locale)).format(it)+" FCFA"}?:"—"
-   Text(text,color=heroText,style=MaterialTheme.typography.headlineLarge)
+   Text(text,color=heroText,style=MaterialTheme.typography.headlineSmall)
    if(amount==null)Text(status,color=heroText,style=MaterialTheme.typography.bodySmall)
    if(progress!=null){
-    LinearProgressIndicator(progress={progress},modifier=Modifier.fillMaxWidth(),color=palette.primary,trackColor=heroText.copy(alpha=.20f))
+    LivingMetricProgress(progress)
     Text(when(locale){"en"->"Monthly rent settled: ";"ar"->"الإيجار الشهري المسدد: ";"ff-CM"->"Njoɓdi lewru: ";else->"Échéances du mois soldées : "}+kotlin.math.round(progress*100).toInt()+" %",color=heroText,style=MaterialTheme.typography.labelMedium)
    }
   }
@@ -70,16 +71,7 @@ internal fun allocatedOwnerRent(payments:List<JSONObject>,dueIds:Set<String>,mon
  "ff-CM"->listOf("Cuudi","Konnguɗi")
  else->listOf("Logements","Baux enregistrés")
  }
- val values=listOf("units","leases").map{k->data?.optJSONArray(k)?.length()?.toString()?:"—"}
- Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(10.dp)){
-  values.forEachIndexed{i,v->
-   Surface(Modifier.weight(1f),shape=MaterialTheme.shapes.medium,color=MaterialTheme.colorScheme.secondaryContainer){
-    Column(Modifier.padding(14.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
-     Text(labels[i],style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onSecondaryContainer)
-     Text(v,style=MaterialTheme.typography.headlineMedium,color=MaterialTheme.colorScheme.onSecondaryContainer)
-    }
-   }
-  }
- }
+ val values=listOf("units","leases").map{k->data?.optJSONArray(k)?.length()?.toString()}
+ LivingMetricGroup(labels.mapIndexed{i,label->LivingMetric(label,values[i])},"—")
  }
 }
