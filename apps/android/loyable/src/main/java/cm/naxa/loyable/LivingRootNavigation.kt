@@ -14,9 +14,21 @@ internal enum class LivingShortcut(val id:String,val destination:LivingRootDesti
  RENT("rent",LivingRootDestination.FINANCE,"tenant"),
  HOME("home",LivingRootDestination.PROPERTY,"tenant"),
  MAINTENANCE("maintenance",LivingRootDestination.SERVICES,"tenant");
+ fun title(locale:String):String {
+  val labels=when(this){
+   RECEIPT->listOf("Quittances","Rent receipts","Seedeeji","إيصالات الإيجار")
+   UNIT->listOf("Ajouter un bien","Add a property","Ɓeydu suudu","إضافة عقار")
+   EXPENSE->listOf("Enregistrer une dépense","Record an expense","Winndu ceede jaltuɗe","تسجيل مصروف")
+   RENT->listOf("Mes loyers","Rent","Njoɓdi","الإيجار")
+   HOME->listOf("Mon logement","My home","Suudu am","مسكني")
+   MAINTENANCE->listOf("Signalement","Report a problem","Ɗaɓɓitanɗe","الإبلاغ عن مشكلة")
+  }
+  return labels[when(locale){"en"->1;"ff-CM"->2;"ar"->3;else->0}]
+ }
  companion object{
   fun fromId(id:String)=values().singleOrNull{it.id==id}
   fun available(role:String)=values().filter{it.role==role}
+  fun contextual(role:String,root:LivingRootDestination)=available(role).filter{root==LivingRootDestination.HOME||it.destination==root}
   fun allowed(id:String,target:Int,role:String)=fromId(id)?.let{it.destination.index==target&&it.role==role}==true
  }
 }
