@@ -38,6 +38,7 @@ private fun sectorId()=UUID.randomUUID().toString()
  NativeFactoryPanel(s,farmId,enabled,submit)
  NativeLogisticsPanel(s,farmId,enabled,submit)
  Text("Finance déclarative",style=MaterialTheme.typography.titleMedium)
+ Text("Journal local : "+s.outbox.count{it.farmId==farmId&&it.kind.startsWith("sector.finance.")}+" événements financiers · aucun raccordement distant authentifié.")
  listOf("expense" to "Dépense","income" to "Recette","budget" to "Budget","receivable" to "Créance","payable" to "Dette").forEach{(v,l)->OutlinedButton(onClick={financeType=v}){Text((if(financeType==v)"✓ " else "")+l)}}
  Button(enabled=enabled,onClick={submit(FarmCommand(sectorId(),"sector.finance.record",farmId,sectorId(),date=date,type=financeType,reference=reference,studioValue=q))}){Text("Enregistrer déclaration financière")}
  NativeSectors.financeTotals(s,farmId).forEach{(k,v)->Text(k+" : "+v+" FCFA")}

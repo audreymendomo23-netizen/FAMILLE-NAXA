@@ -1,5 +1,10 @@
 // Editorial references only. No API aggregation, copying or licence assertion.
 export const references=Object.freeze([
+ {id:'fao-fish-monitor',title:'Surveillance des petits élevages piscicoles',topic:'aquaculture',type:'guide',publisher:'FAO',url:'https://www.fao.org/fishery/docs/CDrom/FAO_Training/FAO_Training/General/x6709e/x6709e16.htm'},
+ {id:'fao-fish-small',title:'Petite pisciculture d’eau douce',topic:'aquaculture',type:'guide',publisher:'FAO TECA',url:'https://www.fao.org/family-farming/detail/en/c/1619552/'},
+ {id:'fao-fish-africa',title:'Vulgarisation piscicole en Afrique subsaharienne',topic:'aquaculture',type:'guide',publisher:'FAO',url:'https://www.fao.org/4/y5641e/y5641e05.htm'},
+ {id:'review-postharvest-2025',title:'Revue scientifique des interventions post-récolte en Afrique subsaharienne et Asie du Sud',topic:'marché et stockage',type:'article',publisher:'Journal of Stored Products Research',url:'https://doi.org/10.1016/j.jspr.2025.102727'},
+ {id:'review-postharvest-economics',title:'Économie des pertes post-récolte et technologies de prévention',topic:'marché et stockage',type:'article',publisher:'Annual Review of Resource Economics',url:'https://doi.org/10.1146/annurev-resource-111820-020601'},
  {id:'fao-cassava',title:'Manioc : écoles pratiques d’agriculture',topic:'manioc',type:'guide',publisher:'FAO',url:'https://www.fao.org/agriculture/crops/publications/detail/en/item/276045/icode/3/?no_cache=1'},
  {id:'fao-ffs',title:'Méthodologie des écoles pratiques',topic:'formation',type:'guide',publisher:'FAO',url:'https://www.fao.org/sustainable-food-value-chains/training-and-learning-center/details-materials/fr/c/276309/'},
  {id:'fao-ipm',title:'Écoles pratiques et lutte intégrée',topic:'santé végétale',type:'portal',publisher:'FAO',url:'https://www.fao.org/pest-and-pesticide-management/pesticide-risk-reduction/ffs/en/'},
