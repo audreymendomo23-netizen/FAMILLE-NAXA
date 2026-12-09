@@ -78,6 +78,11 @@ private fun nsCommissionCatalog(raw:String):NsCommissionCatalog{
  }.also{require(it.map{p->p.id}.distinct().size==it.size)}
  return NsCommissionCatalog(enabled,revision,choices("sites"),choices("members"),choices("services"),policies)
 }
+internal fun nsCommissionDraftScopesAvailable(d:NsCommissionDraft,sites:Set<String>,members:Set<String>,services:Set<String>):Boolean =
+ (d.site.isEmpty()||d.site in sites)&&(d.member.isEmpty()||d.member in members)&&(d.service.isEmpty()||d.service in services)
+private fun nsCommissionDraftScopesAvailable(d:NsCommissionDraft,c:NsCommissionCatalog):Boolean =
+ nsCommissionDraftScopesAvailable(d,c.sites.map{it.id}.toSet(),c.members.map{it.id}.toSet(),c.services.filter{it.site==null||it.site==d.site}.map{it.id}.toSet())
+
 internal fun nsCommissionScopeLabel(value:String?,name:String?,all:String,unavailable:String):String =
  if(value.isNullOrEmpty()) all else name?.takeIf{it.isNotBlank()} ?: unavailable
 
@@ -126,6 +131,7 @@ internal fun CommissionSettingsCard(session:AuthSession, rpcTransport:suspend (A
      when(action){
       "toggle"->{val c=requireNotNull(snapshot);val expected=!c.enabled;val v=JSONObject(rpc("ns_set_automatic_commission_settings",JSONObject().put("p_org",org).put("p_enabled",expected).put("p_expected_revision",c.revision)));require(v.get("enabled")==expected&&v.getLong("revision")>c.revision)}
       "publish"->{
+       require(snapshot!=null&&nsCommissionDraftScopesAvailable(submitted,snapshot))
        val fingerprint=submitted.toString()
        if(pending?.first!=fingerprint)pending=fingerprint to UUID.randomUUID().toString()
        val id=pending!!.second
@@ -164,7 +170,7 @@ internal fun CommissionSettingsCard(session:AuthSession, rpcTransport:suspend (A
     OutlinedTextField(draft.until,{draft=draft.copy(until=it,approved=false)},Modifier.fillMaxWidth().testTag("commission-until"),enabled=!busy,label={Text(tr("Fin facultative AAAA-MM-JJ","Optional end YYYY-MM-DD","Timmorde YYYY-MM-DD"))})
     OutlinedTextField(draft.reference,{draft=draft.copy(reference=it.take(500),approved=false)},Modifier.fillMaxWidth().testTag("commission-reference"),enabled=!busy,label={Text(tr("Référence de décision","Decision reference","Winndannde kuugal"))})
     Row{Checkbox(draft.approved,{draft=draft.copy(approved=it)},enabled=!busy,modifier=Modifier.testTag("commission-approve"));Text(tr("J’approuve cette règle","I approve this rule","Mi jaɓii laawol ngol"))}
-    Button(onClick={execute("publish")},enabled=!busy&&draft.approved,modifier=Modifier.testTag("commission-publish")){Text(tr("Publier la règle","Publish rule","Winndin laawol"))}
+    Button(onClick={execute("publish")},enabled=!busy&&draft.approved&&nsCommissionDraftScopesAvailable(draft,c),modifier=Modifier.testTag("commission-publish")){Text(tr("Publier la règle","Publish rule","Winndin laawol"))}
     c.policies.forEach{p->
      HorizontalDivider()
      Text(p.code+" · v"+p.version+" · "+p.value)
