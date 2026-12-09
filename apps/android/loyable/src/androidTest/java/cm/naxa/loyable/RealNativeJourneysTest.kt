@@ -602,6 +602,18 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   try{java.io.File(dir,name).outputStream().use{assertTrue(png.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it))}}finally{png.recycle()}
  }
  @Test fun photoDetailNativeWindow(){
+  // Synthetic frame, no personal photo or hardware permission required.
+  val raw=android.graphics.Bitmap.createBitmap(640,480,android.graphics.Bitmap.Config.ARGB_8888)
+  try{
+   raw.eraseColor(android.graphics.Color.BLUE)
+   val encoded=normalizeProfileBitmap(raw)
+   val bytes=android.util.Base64.decode(encoded,android.util.Base64.DEFAULT)
+   assertTrue(bytes.isNotEmpty()&&bytes.size<=262144)
+   val normalized=requireNotNull(android.graphics.BitmapFactory.decodeByteArray(bytes,0,bytes.size))
+   try{assertEquals(384,normalized.width);assertEquals(384,normalized.height)}finally{normalized.recycle()}
+   assertFalse(raw.isRecycled)
+  }finally{raw.recycle()}
+
   rule.setContent{MaterialTheme{Column(Modifier.verticalScroll(rememberScrollState())){LivingPhotoNavigator(androidx.compose.ui.graphics.ImageBitmap(64,64),"fixture","Photo de test","fr",true)}}}
   val preview=rule.onNodeWithTag("living-photo-fixture")
   preview.assertIsDisplayed().performTouchInput{click()}
