@@ -1,5 +1,6 @@
 -- Disposable CI restoration only: reconstruct historical function bodies.
 BEGIN;
+DROP FUNCTION public.sec_contract_budget(uuid,uuid,uuid);
 CREATE TEMP TABLE qa_pointer_audit AS SELECT * FROM public.sec_access_audit WHERE operation='attendance_pointer_record';
 DELETE FROM public.sec_access_audit WHERE operation='attendance_pointer_record';
 ALTER TABLE public.sec_access_audit DROP CONSTRAINT sec_access_audit_operation_check;

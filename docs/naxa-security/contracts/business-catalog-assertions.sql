@@ -60,6 +60,16 @@ do $q$declare o uuid:='10000000-0000-0000-0000-000000000281';s uuid:='20000000-0
  if public.sec_contract_assignments(o,s,t)->'rows'->0->>'cancelled_shifts'<>'1' or public.sec_contract_assignments(o,s,t)->'rows'->0->>'scheduled_seconds'<>'0' then raise exception 'cancelled shift totals';end if;
  v:=public.sec_catalog_action(o,s,gen_random_uuid(),'contract_release',t,jsonb_build_object('contract_id',co,'reason','QA release'));
  if v->>'assignment_id'<>e::text or public.sec_contract_assignments(o,s,t)->'rows'->0->>'assignment_state'<>'released' then raise exception 'release history';end if;
+ v:=public.sec_catalog_action(o,s,gen_random_uuid(),'contract_budget_set',co,'{"amount_fcfa":10000,"reason":"QA budget"}');
+ if v->>'budget_fcfa'<>'10000' or v->>'payment_instruction'<>'false' then raise exception 'budget receipt';end if;
+ le:=gen_random_uuid();v:=public.sec_catalog_action(o,s,le,'contract_cost_commit',co,'{"amount_fcfa":6000,"reason":"QA cost"}');
+ if v->>'remaining_fcfa'<>'4000' or v<>public.sec_catalog_action(o,s,le,'contract_cost_commit',co,'{"amount_fcfa":6000,"reason":"QA cost"}') then raise exception 'cost receipt';end if;
+ begin perform public.sec_catalog_action(o,s,gen_random_uuid(),'contract_cost_commit',co,'{"amount_fcfa":4001,"reason":"QA excess"}');raise exception 'budget exceeded';exception when invalid_parameter_value then null;end;
+ begin perform public.sec_catalog_action(o,s,gen_random_uuid(),'contract_budget_set',co,'{"amount_fcfa":5000,"reason":"QA decrease"}');raise exception 'budget decreased below costs';exception when invalid_parameter_value then null;end;
+ begin perform public.sec_catalog_action(o,s,gen_random_uuid(),'archive',co,'{}');raise exception 'archived with commitment';exception when invalid_parameter_value then null;end;
+ if public.sec_contract_budget(o,s,co)->>'committed_fcfa'<>'6000' then raise exception 'budget summary';end if;
+ v:=public.sec_catalog_action(o,s,gen_random_uuid(),'contract_cost_release',co,jsonb_build_object('cost_id',le,'reason','QA released'));
+ if v->>'committed_fcfa'<>'0' or public.sec_contract_budget(o,s,co)->>'active_count'<>'0' then raise exception 'release total';end if;
  perform public.sec_catalog_action(o,s,gen_random_uuid(),'archive',co,'{}');
 end $q$;
 reset role;rollback;
