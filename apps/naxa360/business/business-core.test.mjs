@@ -541,6 +541,28 @@ await check('bounded formula studio validates units and simulates exact integer 
  await run('policy-publish',{id:'formula',version:1},other);assert.equal((await run('formula-simulate',d)).configurationStatus,'published');
 });
 
+await check('published formula drives individual and aggregated forecast with exact provenance and no fallback',async()=>{
+ const original=s.policies.find(x=>x.id==='opp-details'&&x.version===1);
+ const policy={...original.value,forecastFormula:{id:'formula',version:1}};
+ await publish('formula-pipeline','opportunity-enrichment',policy);
+ const c={...ctx,accessMode:'scoped',capabilities:['crm'],objectGrants:[{partyId:'native-party',capability:'crm'}]};
+ const source={status:'OK',tenantId:'A',actorId:'a',prospectId:'native-1',sourceEventId:'event-1',productId:'P',opportunityId:'native-opp',stageId:'qualified',revision:2},ports={opportunity:async()=>source};
+ const row=s.opportunityDetails.find(x=>x.opportunityId==='native-opp');
+ await run('opportunity-detail-save',{partyId:'native-party',opportunityId:'native-opp',policyId:'formula-pipeline',version:1,expectedRevision:row.revision,expectedNativeRevision:2,amountMinor:'1001',expectedCloseAt:row.expectedCloseAt,nextStep:'Review',lossReason:null},c,ports);
+ const view={partyId:'native-party',opportunityId:'native-opp',policyId:'formula-pipeline',version:1},q={policyId:'formula-pipeline',version:1,throughExclusive:'2027-01-01T00:00:00.000Z'};
+ const a=await run('opportunity-detail-read',view,c,ports),b=await run('pipeline-forecast',q,c,ports);
+ assert.equal(a.weightedMinor,'501');assert.equal(b.weightedMinor,'501');assert.deepEqual(a.forecastFormula,{id:'formula',version:1});assert.deepEqual(b.forecastFormula,a.forecastFormula);
+ const value=s.policies.find(x=>x.id==='formula'&&x.version===1).value;
+ await run('policy-save',{id:'formula',kind:'formula-studio',version:2,value:{...value,rounding:'toward_zero'}});
+ await run('policy-publish',{id:'formula',version:2},other);
+ assert.equal((await run('opportunity-detail-read',view,c,ports)).reason,'FORECAST_FORMULA_UNAVAILABLE');
+ assert.equal((await run('pipeline-forecast',q,c,ports)).reason,'FORECAST_FORMULA_UNAVAILABLE');
+ await run('policy-save',{id:'formula-pipeline',kind:'opportunity-enrichment',version:2,value:{...policy,forecastFormula:{id:'formula',version:2}}});
+ await run('policy-publish',{id:'formula-pipeline',version:2},other);
+ const current=s.opportunityDetails.find(x=>x.opportunityId==='native-opp');
+ await run('opportunity-detail-save',{partyId:'native-party',opportunityId:'native-opp',policyId:'formula-pipeline',version:2,expectedRevision:current.revision,expectedNativeRevision:2,amountMinor:'1001',expectedCloseAt:current.expectedCloseAt,nextStep:'Review',lossReason:null},c,ports);
+ assert.equal((await run('pipeline-forecast',{...q,version:2},c,ports)).weightedMinor,'500');
+});
 await check('atomic score policy refuses independent fallback and retains canonical fact IDs',async()=>{
  await publish('atomic-score','score-source-preview',{kpiId:'layout-kpi',kpiVersion:1,criteria:[{metricId:'a',weightBps:10000,fullScoreAtBps:8000}],consistency:'atomic-required'});
  const d={policyId:'atomic-score',version:1,asOf:now},preview=async()=>({code:200,body:{status:'PREVIEW',policyId:'target',policyVersion:1,calculation:{status:'OK',achievementBps:'6000',met:false,remaining:4}}});

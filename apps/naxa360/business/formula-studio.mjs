@@ -34,3 +34,15 @@ export function simulateFormula(s,ctx,d){
  need(exact(d.values,p.value.inputs.map(x=>x.id))&&Object.values(d.values).every(num));
  return {status:'OK',classification:'DECLARED_INPUT_SIMULATION_NO_EFFECT',policyId:p.id,version:p.version,configurationStatus:p.status,...evaluate(p.value,d.values)};
 }
+
+// Server-side consumer: only an explicitly referenced current published version may run.
+// Caller owns authorization and the semantic bounds of its business output.
+export function evaluatePublishedFormula(s,ref,inputs,outputUnit){
+ need(exact(ref,['id','version'])&&id(ref.id)&&Number.isSafeInteger(ref.version)&&ref.version>=1,'CONFIGURATION_REQUIRED');
+ const p=s.policies.find(x=>x.kind==='formula-studio'&&x.id===ref.id&&x.version===ref.version&&x.status==='published');
+ need(p&&!s.policies.some(x=>x.kind===p.kind&&x.id===p.id&&x.status==='published'&&x.version>p.version),'CONFIGURATION_REQUIRED');
+ validateFormula(p.kind,p.value);
+ need(p.value.outputUnit===outputUnit&&Array.isArray(inputs)&&inputs.length===p.value.inputs.length&&p.value.inputs.every(x=>inputs.some(y=>y.id===x.id&&y.unit===x.unit&&num(y.value))),'CONFIGURATION_REQUIRED');
+ const result=evaluate(p.value,Object.fromEntries(inputs.map(x=>[x.id,x.value])));
+ return {...result,formulaId:p.id,formulaVersion:p.version};
+}

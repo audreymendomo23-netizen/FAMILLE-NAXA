@@ -2,6 +2,7 @@
 import {partyAccess} from './portfolio-reference.mjs';
 import {activeParty} from './business-extension.mjs';
 import {roundRatio} from '../domain/domain.mjs';
+import {evaluatePublishedFormula} from './formula-studio.mjs';
 const id=x=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(x);
 const uint=x=>Number.isSafeInteger(x)&&x>=0;
 const iso=x=>typeof x==='string'&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString()===x;
@@ -10,7 +11,8 @@ const exact=(x,k)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).len
 const need=(x,e='INVALID_INPUT')=>{if(!x)throw Error(e)};
 export const pipelineKinds=['opportunity-enrichment'];
 export function validatePipelineEnrichment(kind,v){
- need(kind==='opportunity-enrichment'&&exact(v,['productId','currency','stageProbabilities','lossReasons','maxHorizonDays',...(Object.hasOwn(v,'coverageMode')?['coverageMode']:[])])&&(!Object.hasOwn(v,'coverageMode')||['enriched-reference','native-atomic-required'].includes(v.coverageMode))&&id(v.productId)&&/^[A-Z]{3}$/.test(v.currency)&&Array.isArray(v.stageProbabilities)&&v.stageProbabilities.length>=1&&v.stageProbabilities.length<=32&&Array.isArray(v.lossReasons)&&v.lossReasons.length<=32&&uint(v.maxHorizonDays)&&v.maxHorizonDays>=1&&v.maxHorizonDays<=3660);
+ need(kind==='opportunity-enrichment'&&exact(v,['productId','currency','stageProbabilities','lossReasons','maxHorizonDays',...(Object.hasOwn(v,'coverageMode')?['coverageMode']:[]),...(Object.hasOwn(v,'forecastFormula')?['forecastFormula']:[])])&&(!Object.hasOwn(v,'coverageMode')||['enriched-reference','native-atomic-required'].includes(v.coverageMode))&&id(v.productId)&&/^[A-Z]{3}$/.test(v.currency)&&Array.isArray(v.stageProbabilities)&&v.stageProbabilities.length>=1&&v.stageProbabilities.length<=32&&Array.isArray(v.lossReasons)&&v.lossReasons.length<=32&&uint(v.maxHorizonDays)&&v.maxHorizonDays>=1&&v.maxHorizonDays<=3660);
+ if(Object.hasOwn(v,'forecastFormula'))need(exact(v.forecastFormula,['id','version'])&&id(v.forecastFormula.id)&&uint(v.forecastFormula.version)&&v.forecastFormula.version>0);
  const seen=new Set();for(const x of v.stageProbabilities){need(exact(x,['stageId','probabilityBps','terminal'])&&id(x.stageId)&&!seen.has(x.stageId)&&uint(x.probabilityBps)&&x.probabilityBps<=10000&&typeof x.terminal==='boolean');seen.add(x.stageId)}
  need(v.lossReasons.every(id)&&new Set(v.lossReasons).size===v.lossReasons.length);
 }
@@ -31,12 +33,20 @@ export function saveOpportunity(s,ctx,d,p,o){
  Object.assign(r,{policyId:p.id,version:p.version,nativeRevision:o.revision,stageId:o.stageId,amountMinor:d.amountMinor,currency:p.value.currency,expectedCloseAt:d.expectedCloseAt,nextStep:d.nextStep,lossReason:d.lossReason,revision:r.revision+1,updatedBy:ctx.actorId,updatedAt:ctx.now});
  return {status:'UPDATED',id:r.opportunityId,revision:r.revision};
 }
+function weightedForecast(s,p,amount,stage){
+ const ref=p.value.forecastFormula;
+ if(!ref)return {value:roundRatio(BigInt(amount)*BigInt(stage.probabilityBps),10000n,'half_up').toString(),formula:null};
+ const result=evaluatePublishedFormula(s,ref,[{id:'amount',unit:p.value.currency,value:amount},{id:'rate',unit:'scalar',value:String(stage.probabilityBps)}],p.value.currency);
+ need(BigInt(result.value)>=0n&&BigInt(result.value)<=BigInt(amount)&&(stage.probabilityBps!==0||result.value==='0'),'CONFIGURATION_REQUIRED');
+ return {value:result.value,formula:{id:result.formulaId,version:result.formulaVersion}};
+}
 export function opportunityView(s,ctx,d,p,o){
  need(exact(d,['partyId','opportunityId','policyId','version']));
  need(o.productId===p.value.productId,'CONFIGURATION_REQUIRED');const stage=p.value.stageProbabilities.find(x=>x.stageId===o.stageId);need(stage,'CONFIGURATION_REQUIRED');
  const r=(s.opportunityDetails??[]).find(x=>x.opportunityId===o.opportunityId&&x.partyId===d.partyId);
  const stale=!!r&&(r.nativeRevision!==o.revision||r.policyId!==p.id||r.version!==p.version);
- return {status:'OK',classification:'DECLARED_PIPELINE_ESTIMATE_NOT_REVENUE',opportunityId:o.opportunityId,stageId:o.stageId,nativeRevision:o.revision,detailRevision:r?.revision??0,details:r?{amountMinor:r.amountMinor,currency:r.currency,expectedCloseAt:r.expectedCloseAt,nextStep:r.nextStep,lossReason:r.lossReason,updatedAt:r.updatedAt,stale}:null,weightedMinor:!r||stale||stage.terminal?null:roundRatio(BigInt(r.amountMinor)*BigInt(stage.probabilityBps),10000n,'half_up').toString(),probabilityBps:stage.probabilityBps};
+ let weighted=null;try{if(r&&!stale&&!stage.terminal)weighted=weightedForecast(s,p,r.amountMinor,stage)}catch(e){if(['CONFIGURATION_REQUIRED','INVALID_INPUT'].includes(e.message))return {status:'DATA_UNAVAILABLE',reason:'FORECAST_FORMULA_UNAVAILABLE'};throw e}
+ return {status:'OK',classification:'DECLARED_PIPELINE_ESTIMATE_NOT_REVENUE',opportunityId:o.opportunityId,stageId:o.stageId,nativeRevision:o.revision,detailRevision:r?.revision??0,details:r?{amountMinor:r.amountMinor,currency:r.currency,expectedCloseAt:r.expectedCloseAt,nextStep:r.nextStep,lossReason:r.lossReason,updatedAt:r.updatedAt,stale}:null,weightedMinor:weighted?.value??null,forecastFormula:weighted?.formula??null,probabilityBps:stage.probabilityBps};
 }
 
 // Aggregate only the authorized enriched portfolio, not all native opportunities.
@@ -73,9 +83,9 @@ export async function pipelineForecast(s,ctx,d,p,read){
   if(!stage||o.productId!==p.value.productId||r.currency!==p.value.currency||r.version!==p.version||r.nativeRevision!==o.revision||r.stageId!==o.stageId)return {status:'DATA_UNAVAILABLE',reason:'REFRESH_REQUIRED'};
   if(stage.terminal){terminal++;continue}
   if(r.expectedCloseAt<ctx.now){overdue++;continue}
-  const value=BigInt(r.amountMinor),score=roundRatio(value*BigInt(stage.probabilityBps),10000n,'half_up');
+  const value=BigInt(r.amountMinor);let score;try{score=BigInt(weightedForecast(s,p,r.amountMinor,stage).value)}catch(e){if(['CONFIGURATION_REQUIRED','INVALID_INPUT'].includes(e.message))return {status:'DATA_UNAVAILABLE',reason:'FORECAST_FORMULA_UNAVAILABLE'};throw e}
   const g=stages.get(o.stageId)??{stageId:o.stageId,count:0,gross:0n,weighted:0n};g.count++;g.gross+=value;g.weighted+=score;stages.set(o.stageId,g);gross+=value;weighted+=score;
  }
  if(!stages.size)return {status:'DATA_UNAVAILABLE',reason:'NO_CURRENT_OPEN_OPPORTUNITIES'};
- return {status:'OK',classification:'AUTHORIZED_ENRICHED_PIPELINE_ESTIMATE_NOT_REVENUE',consistency:strict?'REPEATABLE_READ_SINGLE_TRANSACTION':'INDEPENDENT_SOURCE_READS',coverage:strict?'AUTHORIZED_NATIVE_ACTOR_PRODUCT_SCOPE':'VISIBLE_ENRICHED_RECORDS_ONLY',asOf:ctx.now,throughExclusive:d.throughExclusive,currency:p.value.currency,policyId:p.id,version:p.version,openCount:candidates.length-overdue-terminal,overdueCount:overdue,terminalCount:strict?nativeTerminal:terminal,grossMinor:gross.toString(),weightedMinor:weighted.toString(),stages:[...stages.values()].sort((a,b)=>a.stageId.localeCompare(b.stageId)).map(x=>({stageId:x.stageId,count:x.count,grossMinor:x.gross.toString(),weightedMinor:x.weighted.toString()}))};
+ return {status:'OK',classification:'AUTHORIZED_ENRICHED_PIPELINE_ESTIMATE_NOT_REVENUE',consistency:strict?'REPEATABLE_READ_SINGLE_TRANSACTION':'INDEPENDENT_SOURCE_READS',coverage:strict?'AUTHORIZED_NATIVE_ACTOR_PRODUCT_SCOPE':'VISIBLE_ENRICHED_RECORDS_ONLY',asOf:ctx.now,throughExclusive:d.throughExclusive,currency:p.value.currency,policyId:p.id,version:p.version,forecastFormula:p.value.forecastFormula??null,openCount:candidates.length-overdue-terminal,overdueCount:overdue,terminalCount:strict?nativeTerminal:terminal,grossMinor:gross.toString(),weightedMinor:weighted.toString(),stages:[...stages.values()].sort((a,b)=>a.stageId.localeCompare(b.stageId)).map(x=>({stageId:x.stageId,count:x.count,grossMinor:x.gross.toString(),weightedMinor:x.weighted.toString()}))};
 }
