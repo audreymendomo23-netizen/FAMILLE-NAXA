@@ -28,4 +28,22 @@ begin
 end;
 $test$;
 reset role;
+insert into famille_core.client_app_access(user_id,app_id,status) select '91000000-0000-0000-0000-000000000002',id,'granted' from famille_core.applications where code='kiosko';
+insert into famille_core.memberships(id,user_id,organization_id,app_id,status) select '94000000-0000-0000-0000-000000000005','91000000-0000-0000-0000-000000000002','92000000-0000-0000-0000-000000000001',id,'active' from famille_core.applications where code='kiosko';
+insert into famille_core.role_assignments(membership_id,app_id,organization_id,role_code) select id,app_id,organization_id,'owner' from famille_core.memberships where id='94000000-0000-0000-0000-000000000005';
+insert into auth.sessions(id,user_id) values('97000000-0000-0000-0000-000000000005','91000000-0000-0000-0000-000000000002');
+set role authenticated;
+select set_config('request.jwt.claim.sub','91000000-0000-0000-0000-000000000002',true);
+select set_config('request.jwt.claims',jsonb_build_object('session_id','97000000-0000-0000-0000-000000000005','app_metadata',jsonb_build_object('active_app_id',(select id::text from famille_core.applications where code='kiosko')))::text,true);
+do $approval$
+declare o uuid:='92000000-0000-0000-0000-000000000001';a uuid:=(select id from famille_core.applications where code='kiosko');s uuid:='93000000-0000-0000-0000-000000000001';e uuid:='99000000-0000-0000-0000-000000000055';r jsonb;t jsonb;
+begin
+ t:=kiosko_private.read_treasury(o,a,s);
+ r:=kiosko_private.approve_pay(o,a,s,e);
+ if r->>'status'<>'approved' or r->>'reviewer'<>'91000000-0000-0000-0000-000000000002' then raise exception 'approval invariant';end if;
+ if r is distinct from kiosko_private.approve_pay(o,a,s,e) then raise exception 'approval replay';end if;
+ if t is distinct from kiosko_private.read_treasury(o,a,s) then raise exception 'approval paid money';end if;
+end;
+$approval$;
+reset role;
 rollback;

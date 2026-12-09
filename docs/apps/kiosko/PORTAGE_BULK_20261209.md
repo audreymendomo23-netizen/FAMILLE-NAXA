@@ -24,3 +24,6 @@ Campagne dédiée 8 jobs indépendants, fail-fast false. Tests candidats, pas de
 
 ## BULK 12–16 — 09/12/2026
 B12–14 : draft 0004 CRM, présence, dépenses et synthèse partielle ; preuves précédentes 0001–0003 48250937206 SUCCESS. B15 : contrat natif TreasuryContract aligné Web, pas de gateway réel. B16 : file IndexedDB KIOSKO dédiée, chiffrement AES-GCM 256 et AAD portée/event, insertion non écrasante, relecture ordonnée, suppression après reçu exact, lease injectée ; tests avec WebCrypto et magasin mémoire, pas de recette navigateur IndexedDB ni gestion réelle des clés/lease. Aucun SMS. Restent fidélité, planning, paie, coût/règlement et comptabilité complète, intégration UI/gateway, Room chiffré et qualification hébergée. PARTIEL.
+
+## Extension M07–M09 / 09-12-2026
+0005 : planning/annulation, préparations rémunération à double contrôle, règles fidélité et consentements sans attribution ; 0006 : FIFO déclaratif par période, refus de marge si coût inconnu, pas de bénéfice confirmé. Sources BOOTIK LoyaltyPanel, NAXA SERVICES StaffRoster, ZIPPLE FinancialStatements ; logique KIOSKO adaptée sans API donneuse. Nouvelles recettes SQL déclenchées, non attestées. Raccordement, fidélité active, échéancier, paie et comptabilité complète restent ouverts.

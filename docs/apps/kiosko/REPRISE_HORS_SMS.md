@@ -26,3 +26,6 @@ Tous partiels ou à construire. Prototype Web en mémoire, sans authentification
 
 ## Checkpoint 09/12/2026 — BULK 09–16
 Preuve locale 48250937206 SUCCESS : trésorerie, révocation/concurrence, transferts, commissions et commerce (0001–0003). B12 M07 : clients/plafonds/créances/remboursements déclaratifs 0004, fidélité active restante. B13 M08 : profils et présence 0004, planning et rémunération restants. B14 M09/M18 : charges et synthèse partielle 0004, COGS/règlements/états et consolidation complets restants ; profit non calculé. B15 : contrat Web et Android, gateway/UI/auth réelle restants. B16 : file Web chiffrée et scopée, tests mémoire WebCrypto, persistance navigateur/gestion clés et Room sécurisé restants. CI nouvelle non attestée ; aucun SMS ni production. Aucun statut métier vert sur seule base de tests locaux.
+
+## 09/12/2026 — Extension métier M07–M09
+B12–16 : campagnes 48251656630, 48251828308, 48251828229 SUCCESS sur les versions testées. M07 règles fidélité et consentement 0005 ; attribution/expiration/LOYABLE à intégrer. M08 planning et rémunération préparée 0005 ; absences, feuille de temps, paie et permissions déléguées à compléter. M09 FIFO déclaratif 0006 ; règlement, plan de comptes, résultat net et consolidation restent non qualifiés. Aucun statut métier intégral vert ni traitement SMS.
