@@ -69,6 +69,16 @@ object NativeCanonical {
   val r=Json.decodeFromString<CanonicalNativeReceipt>(request(base,token,"/v1/canonical/receipt",p))
   require(r.siteId==s.siteId&&r.organizationId==s.organizationId&&r.eventId==eventId&&r.revision in 1..1000&&r.state=="acknowledged"&&!r.paymentVerified&&!r.externalDeliveryVerified);return r
  }
+ fun session(base:String,token:String,s:FinanceScope):NativeSiteSession{
+  require(valid(s));val r=Json.decodeFromString<NativeSiteSession>(request(base,token,"/v1/session",buildJsonObject{put("siteId",s.siteId)}))
+  require(r.siteId==s.siteId&&r.organizationId==s.organizationId&&uuid.matches(r.actorId)&&r.role in setOf("administrator","field","finance","logistics","viewer")&&r.roleVersion>0&&r.active);return r
+ }
+ fun fieldView(base:String,token:String,s:FinanceScope):NativeFieldView{
+  require(valid(s));val r=Json.decodeFromString<NativeFieldView>(request(base,token,"/v1/canonical/field",buildJsonObject{put("siteId",s.siteId)}))
+  require(r.siteId==s.siteId&&r.organizationId==s.organizationId&&r.revision in 0..1000)
+  require(listOf(r.herds,r.animalEvents,r.ponds,r.fishCycles,r.fishEvents).all{rows->rows.all{(it as? JsonObject)?.get("farmId")?.jsonPrimitive?.content==s.siteId}})
+  return r
+ }
  // Read-only candidate snapshot, never merge into Room. Native full replay parity is not established.
  fun read(base:String,token:String,s:FinanceScope):CanonicalNativeRead{
   require(valid(s));val r=Json.decodeFromString<CanonicalNativeRead>(request(base,token,"/v1/canonical/read",buildJsonObject{put("siteId",s.siteId)}))

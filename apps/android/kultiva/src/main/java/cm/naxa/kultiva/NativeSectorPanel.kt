@@ -39,6 +39,7 @@ private fun sectorId()=UUID.randomUUID().toString()
  NativeLogisticsPanel(s,farmId,enabled,submit)
  val canonical=NativeCanonical.preflight(s,farmId)
  Text(if(canonical==null)"Journal métier non compatible" else canonical.commands.size.toString()+" opérations préparables · "+canonical.unsupported.size+" non prises en charge · "+(if(canonical.ready)"site distant à raccorder" else "transmission partielle interdite"))
+ Text("Session collaborative : fournisseur d’identité non raccordé sur cet appareil. Aucun transfert automatique.")
  Text("Finance déclarative",style=MaterialTheme.typography.titleMedium)
  Text("Journal local : "+s.outbox.count{it.farmId==farmId&&it.kind.startsWith("sector.finance.")}+" événements financiers · aucun raccordement distant authentifié.")
  listOf("expense" to "Dépense","income" to "Recette","budget" to "Budget","receivable" to "Créance","payable" to "Dette").forEach{(v,l)->OutlinedButton(onClick={financeType=v}){Text((if(financeType==v)"✓ " else "")+l)}}
