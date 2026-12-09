@@ -1132,3 +1132,91 @@ Matrice B2 actualisée au commit 197a3d814417a3fbea762d71cb41237fcff9d4ce.
 
 ## 9 décembre 2026, 07h06 Douala — contrôle terminal de la war room B2
 Sur 3a89a9f1973a5edb95ed5c22725fc6a983f3d805, les quatre campagnes sont terminales SUCCESS : [B1 48235734150](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48235734150) 8/8, [B2 global 48235734044](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48235734044) 3/3, [DRAW 48235734207](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48235734207) 3/3, [B2 Android 48235734068](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48235734068) 1/1. Total 15/15 jobs, aucun échec ni job actif. Journal B2 Web 148078646232 : 77/77 (20 B1 et 57 B2), 24/24 critères mappés PASS avec rapport durci, marqueurs XLSX, comité/recours, restitution, offline, scanner/ACL, calendrier. Android build 148078646162 : BUILD SUCCESSFUL ; Auth natif B1 148070235841 : COTIZ_AUTH_ONLY_NATIVE_PASS. DRAW Web 25/25, SQL restauration et Android trois acteurs déjà constatés au contrôle précédent. Collision des fixtures corrigée et non reproduite ; ancien HTTP429 Maven supersédé par build vert, sans changement de dépendance. Les preuves sont isolées et synthétiques, non équivalentes à l'exploitation cible. 37/61 V historiques et 24 J stricts, 0/12 lots complets restent au registre en l'absence d'une clôture exhaustive P1–P6 ; aucun reclassement automatique du global 0 V/42 J/6 R. Restent parité/variantes exhaustives, qualification cible et séparation B6 intégrée selon matrice. Aucun nouveau code métier, déploiement, migration ou activation durant ce contrôle. Ne pas relancer les campagnes déjà vertes sans changement pertinent.
+
+
+## 9 décembre 2026 — Inventaire de référence des 61 critères B2 et lecture de la fermeture
+À la demande du fondateur, extraction exacte des 61 identifiants et états de la [matrice B2](b2/B2_MATRICE_FERMETURE_2026-11-29.md), blob 4019ac9ce06103099bbd84056e055a7b9264d774. Dénominateur : 53 critères métier répartis dans les 12 lots 10–16 et 20–24, plus 8 critères transversaux X (pas un treizième lot métier). Les critères regroupent plusieurs exigences, variantes, acteurs et preuves ; ils ne sont ni 61 modules ni 61 scénarios. Bilan terminal précédent : 15/15 jobs SUCCESS, 77/77 Web (57 B2), 24/24 critères jaunes mappés PASS sur 3a89a9f1. Le rapport de preuve strictClosure NOT_ATTESTED ne clôt pas P1–P6. Registre historique 37 V/24 J/0 R, 0/12 lots clos ; pas de promotion automatique. La revue individuelle doit exploiter les preuves acquises et isoler précisément les réserves encore non démontrées.
+
+| Lot/axe | Périmètre | Total | V historiques | J | R |
+|---|---|---:|---:|---:|---:|
+| 10 | Obligations et cotisations | 8 | 6 | 2 | 0 |
+| 11 | Déclarations et justificatifs | 5 | 3 | 2 | 0 |
+| 12 | Rapprochement | 5 | 3 | 2 | 0 |
+| 13 | Reçus et exports | 3 | 2 | 1 | 0 |
+| 14 | Cycles et calendriers | 3 | 2 | 1 | 0 |
+| 15 | Tours et bénéficiaires | 5 | 3 | 2 | 0 |
+| 16 | DRAW | 3 | 1 | 2 | 0 |
+| 20 | Ledger | 4 | 3 | 1 | 0 |
+| 21 | Trésorerie et clôtures | 6 | 3 | 3 | 0 |
+| 22 | Objectifs d'épargne | 3 | 2 | 1 | 0 |
+| 23 | Prêts documentaires | 4 | 3 | 1 | 0 |
+| 24 | Solidarité | 4 | 1 | 3 | 0 |
+| X | Contrôles transversaux | 8 | 5 | 3 | 0 |
+| Total | B2 | 61 | 37 | 24 | 0 |
+
+### Inventaire exact (état de référence, pas nouveau verdict)
+| Critère | Exigence | État |
+|---|---|---|
+| B2-10.01 | Obligation indépendante de déclaration, FIN-01 | VERT |
+| B2-10.02 | Montants partiels, reste | VERT |
+| B2-10.03 | Montant/échéance variable par part gelée | VERT |
+| B2-10.04 | Arriérés et affichage retard | VERT |
+| B2-10.05 | Cotisations anticipées, spéciales, exceptionnelles, solidarité, régularisation/restitution | JAUNE |
+| B2-10.06 | Relances échéances internes (sans Firebase) | VERT |
+| B2-10.07 | Paiement groupé : total/allocation atomique, reste et rejeu | VERT |
+| B2-10.08 | Saisie groupée ergonomique Web/Android et offline FIN-05 | JAUNE |
+| B2-11.01 | Déclaration cash/MM/banque sans transfert | VERT |
+| B2-11.02 | Note de preuve distincte, confirmation humaine et refus auto-confirmation | VERT |
+| B2-11.03 | Contestation/rejet, expiration et résolution complète | JAUNE |
+| B2-11.04 | ACL bucket privé et verrou scanner | VERT |
+| B2-11.05 | Dépôt/lecture de pièces, analyse privée, intégrité, nettoyage et UI native | JAUNE |
+| B2-12.01 | Référence unique, masquage et idempotence | VERT |
+| B2-12.02 | Rapprochement indépendant et écart conservé | VERT |
+| B2-12.03 | Plan de correction et résolution concordante | VERT |
+| B2-12.04 | Relevés, gravité, affectation, preuve de résolution, rapprochement global du lot | JAUNE |
+| B2-12.05 | Rapprochement SMS NAXA sans API et règlements/remboursements documentaires | JAUNE |
+| B2-13.01 | Reçu privé et états réels, corrections | VERT |
+| B2-13.02 | Génération PDF native locale | VERT |
+| B2-13.03 | Export depuis UI Web/Android et toutes dates/permissions | JAUNE |
+| B2-14.01 | Création, parts multiples, gel et approbation indépendante | VERT |
+| B2-14.02 | Version de règlement, contrôle de l'approbateur | VERT |
+| B2-14.03 | Calendrier récurrent et variantes de cycles | JAUNE |
+| B2-15.01 | Ordre fixe intégral avant ouverture | VERT |
+| B2-15.02 | Ordre négocié, permutation bilatérale et contrôle distinct | VERT |
+| B2-15.03 | Remise distincte de désignation | VERT |
+| B2-15.04 | Preuve privée, accusé du bénéficiaire, report/remplacement/indisponibilité | JAUNE |
+| B2-15.05 | Vote collectif et conditionnel, critères publiés, quorum | JAUNE |
+| B2-16.01 | Liste/parts éligibles, règle et gel interne de la réunion | JAUNE |
+| B2-16.02 | Tirage physique ou assisté interne, validation, publication tours, PV, recours, annulation, rectification et anti-relance | JAUNE |
+| B2-16.03 | Refus d'ouverture mode non autorisé | VERT |
+| B2-20.01 | Ledger source unique et écritures confirmation/contrepassation | VERT |
+| B2-20.02 | ACL append-only et restauration | VERT |
+| B2-20.03 | Plan de comptes, écritures dépenses/pénalités/avances/restitutions | JAUNE |
+| B2-20.04 | États déclaré/confirmé distincts, pas custody | VERT |
+| B2-21.01 | Clôture cycle complète positive, gel et double validation | VERT |
+| B2-21.02 | Rapport immuable, archive et accès restreint | VERT |
+| B2-21.03 | Agrégats attendu/déclaré/confirmé/rapproché | VERT |
+| B2-21.04 | Caisse, responsable, inventaires, soldes par caisse, journal de périodes | JAUNE |
+| B2-21.05 | Clôtures jour/semaine/mois et clôture conditionnelle | JAUNE |
+| B2-21.06 | PDF clôture UI, rapports Android et litiges/votes/solidarité exhaustifs | JAUNE |
+| B2-22.01 | Dossier objectif, échéancier, règlement vérifié | VERT |
+| B2-22.02 | Catégorie, progression calculée | VERT |
+| B2-22.03 | Contributeurs/bénéficiaires, accès/retrait documentaire, bilan et pièces | JAUNE |
+| B2-23.01 | Dossier, échéancier, paiements partiels | VERT |
+| B2-23.02 | Consentement/refus garant et garde de décision | VERT |
+| B2-23.03 | Durée/version contrat, libération garantie | VERT |
+| B2-23.04 | Conditions/coûts/commission, contrat complet, comité/vote, recouvrement | JAUNE |
+| B2-24.01 | Confidentialité du dossier et choix d'examinateurs | JAUNE |
+| B2-24.02 | Double décision concordante, montant, remise et accusé | VERT |
+| B2-24.03 | Désaccord et demande de recours | JAUNE |
+| B2-24.04 | Catégories minimisées, quorum et décision collective du règlement, pièces | JAUNE |
+| B2-X.01 | Isolation groupe / RLS et ACL tables B2 | VERT |
+| B2-X.02 | Restauration SQL 21+16 tables | VERT |
+| B2-X.03 | Restauration Auth et objets Storage | VERT |
+| B2-X.04 | Qualification Android finance native réelle | VERT |
+| B2-X.05 | Parité Web/Android, navigation exhaustive, accessibilité FR/EN, offline | JAUNE |
+| B2-X.06 | Absence de transfert/custody/activation crédit | VERT |
+| B2-X.07 | Intégration aux chemins actifs et environnement cible | JAUNE |
+| B2-X.08 | Séparation abonnement/cotisations FIN-10 | JAUNE |
+
+Aucune modification de code ni migration/déploiement dans cette mise à jour documentaire. Prochaine étape : établir par critère les preuves P1–P6, distinguer ce qui est déjà satisfait en laboratoire, les variantes réellement restantes et les prérequis cible/B6 ; ne pas rejouer sans raison les campagnes vertes.
