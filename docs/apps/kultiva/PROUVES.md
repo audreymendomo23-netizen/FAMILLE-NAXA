@@ -240,3 +240,6 @@ Base 60b99cc3b9a34d11ae87f2669fd15c6d2907ba6e. Android : conversion des événem
 
 ### Passe 12 — contrat d'abonnement My NAXA et régression catalogue
 Base 1df185b128c7ec95d7261eb761aa413d372cf3b8. Reprise exacte de subscription-reconciliation.mjs et ba-pricing.mjs du SHA donneur 7329f6b693d58d2ca499cca27909a534ee6821ab, isolées en candidat serveur; préparation via catalogue/destination/account de confiance, pas de tarif AGRICOLTE approuvé ni inscription centrale; refus sans enregistrement, validation rapprochement/expiration selon donneur, aucune commission/droit/USSD/transaction effective. 2/2 tests V8 réussis (tarifs fixtures uniquement). Correction préflight Web sans association fictive org/site, fixture catalogue 51 liens/19 vidéos, cache v39. Pas de modification My NAXA ou Supabase partagé. CI à qualifier.
+
+### Passe 12 — extension des habilitations opérationnelles
+Base 53e8a5f399e3b76770aad7844d9d0a49799587b9. SQL site : journal d'observations terrain/logistique (record/review), RLS domaine, lecteur non financier, revue admin, contrôle scope/version/référence/rejeu, révocation. Tests SQL négatifs et positifs branchés CI PG isolé. Ne modifie ni stocks ni livraisons réelles; pas de client HTTP opérationnel ni raccordement aux interfaces pour ce journal. Aucune création d'identité réelle. CI à qualifier.
