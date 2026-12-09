@@ -245,5 +245,22 @@ await check('signed scoped KYC requires independent review and current object gr
  sql("delete from naxa360_ref.business_object_grant where tenant_id='A' and workspace_id='"+workspace+"' and actor_id='bob' and capability='kyc-review'");
  assert.equal((await cb(null)).kycCases.length,0);assert.equal((await cb(review)).code,403);
 });
+await check('portal privacy requests and direct withdrawal are scoped and block staff regrant',async()=>{
+ const path=url.replace('/business/','/portal/');
+ sql("update naxa360_ref.business_portal_access set active=true where tenant_id='A' and workspace_id='W' and actor_id='alice'");
+ const consent=cmd('portal-test-grant','marketing-consent',{partyId:'org',productId:'PRIVACY-TEST',granted:true,expectedRevision:0,evidenceRef:'declared-test'});
+ assert.equal((await call(consent)).status,'UPDATED');
+ const view=await call(null,a.token(),path);assert.equal(view.marketingPreferences.find(x=>x.productId==='PRIVACY-TEST').granted,true);
+ const withdraw=cmd('direct-withdraw','portal-marketing-withdraw',{productId:'PRIVACY-TEST',expectedRevision:1});
+ assert.equal((await call(withdraw,a.token(),path)).status,'UPDATED');
+ assert.equal((await call(withdraw,a.token(),path)).replayed,true);
+ assert.equal((await call(cmd('regrant-after-withdraw','marketing-consent',{partyId:'org',productId:'PRIVACY-TEST',granted:true,expectedRevision:2,evidenceRef:'declared-test'}))).code,403);
+ assert.equal((await call(cmd('privacy-forged','portal-data-request',{category:'access',partyId:'other'}),a.token(),path)).code,422);
+ const request=cmd('privacy-access','portal-data-request',{category:'access'});
+ assert.equal((await call(request,a.token(),path)).status,'REQUESTED');assert.equal((await call(request,a.token(),path)).replayed,true);
+ assert.equal((await call(cmd('privacy-access-duplicate','portal-data-request',{category:'access'}),a.token(),path)).code,409);
+ const req=(await call(null,a.token(),path)).requests.find(x=>x.id==='privacy-access');assert.equal(req.classification,'REQUEST_ONLY');assert.equal(req.category,'access');
+ sql("update naxa360_ref.business_portal_access set active=false where tenant_id='A' and workspace_id='W' and actor_id='alice'");assert.equal((await call(withdraw,a.token(),path)).code,403);
+});
 await check('revoked workspace access blocks replay',async()=>{sql("delete from naxa360_ref.business_access where tenant_id='A' and actor_id='alice'");assert.equal((await call(party)).code,403)});
 console.log('NAXA360_BUSINESS_POSTGRES_PASS '+n);

@@ -36,6 +36,7 @@ export function marketingConsent(s,ctx,d){
  need(exact(d,['partyId','productId','granted','expectedRevision','evidenceRef'])&&[d.partyId,d.productId,d.evidenceRef].every(id)&&typeof d.granted==='boolean'&&uint(d.expectedRevision)&&d.expectedRevision<Number.MAX_SAFE_INTEGER);
  activeParty(s,d.partyId);const rows=s.marketingConsents??=[];let row=rows.find(x=>x.partyId===d.partyId&&x.productId===d.productId);
  need((row?.revision??0)===d.expectedRevision,'STALE_REVISION');
+ if(d.granted)need(!(s.portalConsentActions??[]).some(x=>x.partyId===d.partyId&&x.productId===d.productId),'FORBIDDEN');
  if(!row){row={partyId:d.partyId,productId:d.productId,revision:0,history:[]};rows.push(row)}
  row.granted=d.granted;row.revision++;row.history.push({granted:d.granted,evidenceRef:d.evidenceRef,at:ctx.now,actorId:ctx.actorId,revision:row.revision});return {status:'UPDATED',revision:row.revision};
 }

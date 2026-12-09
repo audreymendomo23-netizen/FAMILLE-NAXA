@@ -1,4 +1,5 @@
 // ORG-07: separate client-facing projection. No internal notes, finance, configuration or staff identity.
+import {marketingConsent} from './studio-reference.mjs';
 import {partyAccess} from './portfolio-reference.mjs';
 const id=v=>typeof v==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(v);
 const exact=(v,k)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===k.length&&k.every(x=>Object.hasOwn(v,x));
@@ -8,12 +9,31 @@ export const visibleDoc=(s,p,d)=>d.partyId===p&&['issued','accepted','declined']
 export function portalView(s,partyId){
  const p=s.parties.find(x=>x.id===partyId);need(p);
  need(!(s.partyLinks??[]).some(x=>x.sourceId===partyId&&x.status==='active'));
- return {status:'OK',customer:{id:p.id,name:p.name},documents:s.documents.filter(d=>visibleDoc(s,partyId,d)).map(d=>({id:d.id,version:d.version,kind:d.kind,title:d.title,currency:d.currency,lines:d.lines,totalMinor:d.totalMinor,status:d.status,issuedAt:d.issuedAt,issuedDigest:d.issuedDigest,attachments:d.digestVersion===2?(d.attachmentManifest??[]):[]})),requests:(s.portalRequests??[]).filter(r=>r.partyId===partyId).map(r=>({id:r.id,subject:r.subject,body:r.body,createdAt:r.createdAt,status:r.status,...(r.kind==='renewal'?{kind:r.kind,productId:r.productId,expectedValidUntil:r.expectedValidUntil,classification:'REQUEST_ONLY'}:{}),replies:r.replies.map(({body,at})=>({body,at}))}))};
+ return {status:'OK',customer:{id:p.id,name:p.name},marketingPreferences:(s.marketingConsents??[]).filter(x=>x.partyId===partyId).map(({productId,granted,revision})=>({productId,granted,revision})),documents:s.documents.filter(d=>visibleDoc(s,partyId,d)).map(d=>({id:d.id,version:d.version,kind:d.kind,title:d.title,currency:d.currency,lines:d.lines,totalMinor:d.totalMinor,status:d.status,issuedAt:d.issuedAt,issuedDigest:d.issuedDigest,attachments:d.digestVersion===2?(d.attachmentManifest??[]):[]})),requests:(s.portalRequests??[]).filter(r=>r.partyId===partyId).map(r=>({id:r.id,subject:r.subject,body:r.body,createdAt:r.createdAt,status:r.status,...(r.kind==='renewal'?{kind:r.kind,productId:r.productId,expectedValidUntil:r.expectedValidUntil,classification:'REQUEST_ONLY'}:r.kind==='privacy'?{kind:r.kind,category:r.category,classification:'REQUEST_ONLY'}:{}),replies:r.replies.map(({body,at})=>({body,at}))}))};
 }
 export function applyPortalCommand(s,ctx,command,billing=null){
  const view=portalView(s,ctx.partyId);
  if(!command)return {state:s,changed:false,result:view};
- need(exact(command,['requestId','action','data'])&&id(command.requestId)&&['portal-request','portal-renewal-request'].includes(command.action),'INVALID_INPUT');
+ need(exact(command,['requestId','action','data'])&&id(command.requestId)&&['portal-request','portal-renewal-request','portal-marketing-withdraw','portal-data-request'].includes(command.action),'INVALID_INPUT');
+ if(command.action==='portal-marketing-withdraw'){
+  const d=command.data;need(exact(d,['productId','expectedRevision'])&&id(d.productId)&&Number.isSafeInteger(d.expectedRevision)&&d.expectedRevision>=1,'INVALID_INPUT');
+  const row=(s.marketingConsents??[]).find(x=>x.partyId===ctx.partyId&&x.productId===d.productId);need(row,'FORBIDDEN');
+  const old=(s.portalConsentActions??[]).find(x=>x.partyId===ctx.partyId&&x.id===command.requestId);
+  if(old){need(old.actorId===ctx.actorId&&old.productId===d.productId&&old.expectedRevision===d.expectedRevision,'IDEMPOTENCY_CONFLICT');need(row.granted===false&&row.revision===old.revision,'STALE_REVISION');return {state:s,changed:false,result:{status:'UPDATED',revision:old.revision,replayed:true}}}
+  need(row.revision===d.expectedRevision,'STALE_REVISION');need(row.granted===true,'INVALID_TRANSITION');
+  const next=structuredClone(s),r=marketingConsent(next,ctx,{partyId:ctx.partyId,productId:d.productId,expectedRevision:d.expectedRevision,granted:false,evidenceRef:command.requestId});
+  (next.portalConsentActions??=[]).push({id:command.requestId,partyId:ctx.partyId,actorId:ctx.actorId,productId:d.productId,expectedRevision:d.expectedRevision,revision:r.revision,at:ctx.now});
+  return {state:next,changed:true,result:r};
+ }
+ if(command.action==='portal-data-request'){
+  const d=command.data;need(exact(d,['category'])&&['access','correction','erasure','portability'].includes(d.category),'INVALID_INPUT');
+  const old=(s.portalRequests??[]).find(x=>x.partyId===ctx.partyId&&x.id===command.requestId);
+  if(old){need(old.kind==='privacy'&&old.category===d.category,'IDEMPOTENCY_CONFLICT');return {state:s,changed:false,result:{status:'REQUESTED',id:old.id,classification:'REQUEST_ONLY',replayed:true}}}
+  need(!(s.portalRequests??[]).some(x=>x.partyId===ctx.partyId&&x.kind==='privacy'&&x.category===d.category&&x.status==='open'),'ALREADY_EXISTS');
+  const labels={access:'Accès aux données',correction:'Correction de données',erasure:'Suppression de données',portability:'Portabilité des données'};
+  const next=structuredClone(s);(next.portalRequests??=[]).push({id:command.requestId,partyId:ctx.partyId,kind:'privacy',category:d.category,subject:labels[d.category],body:'Demande de prise en charge. Vérification et traitement selon les obligations applicables ; aucune opération automatique.',createdAt:ctx.now,status:'open',replies:[]});
+  return {state:next,changed:true,result:{status:'REQUESTED',id:command.requestId,classification:'REQUEST_ONLY'}};
+ }
  if(command.action==='portal-renewal-request'){
   const d=command.data;need(exact(d,['productId','expectedValidUntil'])&&id(d.productId)&&typeof d.expectedValidUntil==='string'&&d.expectedValidUntil.length<=40&&Number.isFinite(Date.parse(d.expectedValidUntil)),'INVALID_INPUT');
   // Recheck current grant, source product and observed expiry before accepting/replaying an intent.
@@ -27,7 +47,7 @@ export function applyPortalCommand(s,ctx,command,billing=null){
  }
  const d=command.data;need(exact(d,['subject','body'])&&text(d.subject,200)&&text(d.body,4000),'INVALID_INPUT');
  const old=(s.portalRequests??[]).find(x=>x.partyId===ctx.partyId&&x.id===command.requestId);
- if(old){need(old.kind!=='renewal'&&old.subject===d.subject&&old.body===d.body,'IDEMPOTENCY_CONFLICT');return {state:s,changed:false,result:{status:'CREATED',id:old.id,replayed:true}}}
+ if(old){need(old.kind!=='renewal'&&old.kind!=='privacy'&&old.subject===d.subject&&old.body===d.body,'IDEMPOTENCY_CONFLICT');return {state:s,changed:false,result:{status:'CREATED',id:old.id,replayed:true}}}
  const next=structuredClone(s);(next.portalRequests??=[]).push({id:command.requestId,partyId:ctx.partyId,subject:d.subject,body:d.body,createdAt:ctx.now,status:'open',replies:[]});
  return {state:next,changed:true,result:{status:'CREATED',id:command.requestId}};
 }
