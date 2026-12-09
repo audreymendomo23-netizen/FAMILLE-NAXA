@@ -69,7 +69,7 @@ export async function enrichedHealth(s,ctx,d,p,lifecycle,sat,read){
  const r=planCustomer({tenantId:ctx.tenantId,customer:q.customer,policies:q.policies,rules:[],asOf:ctx.now,maxSourceAgeDays:p.value.maxSourceAgeDays});
  const state=r.lifecycle?.result?.state;if(!['active','dormant','inactive'].includes(state))return {status:'DATA_UNAVAILABLE',missing:['lifecycle']};
  const v=p.value,life=v.stateScoresBps[state],score=Number(roundRatio(BigInt(b.scoreBps)*BigInt(v.weights.base)+BigInt(life)*BigInt(v.weights.lifecycle),10000n,'half_up'));
- return {status:'OK',classification:'MIXED_REFERENCE_HEALTH',scoreBps:score,signal:score<=v.riskAtOrBelowBps?'AT_RISK':score>=v.healthyAtBps?'HEALTHY':'WATCH',components:{baseBps:b.scoreBps,lifecycleBps:life},references:{...b.references,lifecycleState:state,sourceAsOf:q.customer.sourceAsOf},suggestions:b.suggestions};
+ return {status:'OK',classification:'MIXED_REFERENCE_HEALTH',scoreBps:score,signal:score<=v.riskAtOrBelowBps?'AT_RISK':score>=v.healthyAtBps?'HEALTHY':'WATCH',components:{baseBps:b.scoreBps,lifecycleBps:life},references:{...b.references,lifecycleState:state,sourceAsOf:q.customer.sourceAsOf},suggestions:lifecycle.value.offers.filter(o=>score>=o.minHealthBps).map(o=>({...o,classification:'REVIEW_ONLY_PURCHASE_ELIGIBILITY_UNVERIFIED'}))};
 }
 export async function dashboardRead(ctx,d,p,kpi,preview){
  need(exact(d,['policyId','version','asOf'])&&iso(d.asOf)&&d.asOf<=ctx.now&&ctx.capabilities.includes(p.value.profile),'FORBIDDEN');

@@ -165,7 +165,7 @@ export async function applyBusinessCommand(state,ctx,command,ports={}){
   return {state,result:await enrichedHealth(state,ctx,d,p,l,sat,ports.customerContext),changed:false};
  }
  function hasWorkflowAccess(){return ctx.capabilities.includes('workflow')&&partyAccess(state,ctx,d.partyId,'workflow')}
- if(a==='dashboard-layout-read'){const p=published(state,'dashboard-layout',d.policyId,d.version),k=published(state,'kpi',p.value.kpi.id,p.value.kpi.version);return {state,result:await dashboardRead(ctx,d,p,k,q=>typeof ports.preview==='function'?ports.preview(ctx,q):null),changed:false};}
+ if(a==='dashboard-layout-read'){const p=published(state,'dashboard-layout',d.policyId,d.version),k=published(state,'kpi',p.value.kpi.id,p.value.kpi.version);return {state,result:await dashboardRead(ctx,d,p,k,typeof ports.preview==='function'?q=>ports.preview(ctx,q):null),changed:false};}
  if(a==='organization-plan-preview'){const p=published(state,'organization-plan',d.policyId,d.version);return {state,result:organizationPreview(ctx,d,p),changed:false};}
  if(a==='integration-prospect-check'){
   need(exact(d,['partyId'])&&id(d.partyId));const link=(state.nativeProspectLinks??[]).find(x=>x.partyId===d.partyId);

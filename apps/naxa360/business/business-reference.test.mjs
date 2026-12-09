@@ -210,5 +210,25 @@ await check('signed satisfaction consent, retention follow-up and withdrawal per
  assert.equal((await call(cmd('sat-withdraw','satisfaction-consent',{...c,granted:false,expectedRevision:1,evidenceRef:'withdrawal-1'}))).status,'UPDATED');
  assert.equal((await call()).satisfactionSummaries.length,0);assert.equal((await call(request)).code,403);
 });
+await check('signed marketing audience and staging respect distinct consent after withdrawal',async()=>{
+ const c={segments:[{id:'target',label:'Target'}],taskKinds:[{id:'review',label:'Review'}],priorities:[{id:'normal',label:'Normal'}]};
+ assert.equal((await call(cmd('marketing-cat','policy-save',{id:'marketing-cat',kind:'crm-catalogue',version:1,value:c}))).status,'DRAFT');
+ assert.equal((await call(cmd('marketing-cat-pub','policy-publish',{id:'marketing-cat',version:1}),b.token())).status,'PUBLISHED');
+ const v={productId:'P',catalogue:{id:'marketing-cat',version:1},segmentIds:['target'],kindId:'review',priorityId:'normal',title:'Review campaign',delayDays:1};
+ assert.equal((await call(cmd('marketing-plan','policy-save',{id:'marketing-plan',kind:'marketing-plan',version:1,value:v}))).status,'DRAFT');
+ assert.equal((await call(cmd('marketing-plan-pub','policy-publish',{id:'marketing-plan',version:1}),b.token())).status,'PUBLISHED');
+ assert.equal((await call(cmd('marketing-segment','segment-set',{partyId:'org',policyId:'marketing-cat',version:1,segmentId:'target',expectedRevision:0,reason:'Review'}))).status,'UPDATED');
+ const q={policyId:'marketing-plan',version:1,afterId:null};
+ assert.equal((await call(cmd('audience-1','marketing-audience',q))).parties.length,0);
+ const consent={partyId:'org',productId:'P',granted:true,expectedRevision:0,evidenceRef:'marketing-opt-in'};
+ assert.equal((await call(cmd('marketing-opt-in','marketing-consent',consent))).status,'UPDATED');
+ assert.equal((await call(cmd('audience-2','marketing-audience',q))).parties[0].id,'org');
+ assert.equal((await call(cmd('audience-denied','marketing-audience',q),b.token())).code,403);
+ const task=cmd('marketing-stage','marketing-stage',{id:'marketing-action',partyId:'org',policyId:'marketing-plan',version:1});
+ assert.equal((await call(task)).status,'CREATED');assert.equal((await call(task)).replayed,true);
+ assert.equal((await call()).crmTasks.find(x=>x.id==='marketing-action').title,'Review campaign');
+ assert.equal((await call(cmd('marketing-opt-out','marketing-consent',{...consent,granted:false,expectedRevision:1,evidenceRef:'marketing-withdrawal'}))).status,'UPDATED');
+ assert.equal((await call(task)).code,403);assert.equal((await call(cmd('audience-3','marketing-audience',q))).parties.length,0);
+});
 await check('revoked workspace access blocks replay',async()=>{sql("delete from naxa360_ref.business_access where tenant_id='A' and actor_id='alice'");assert.equal((await call(party)).code,403)});
 console.log('NAXA360_BUSINESS_POSTGRES_PASS '+n);
