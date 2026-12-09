@@ -75,6 +75,10 @@ export function applyStudio(s,c){
  const e=get('experiments',p.experimentId);if(!fresh('measurements')||!e||e.status!=='running'||!['control','variant'].includes(p.arm)||!day(p.date)||!label(p.reference))return fail('INVALID_MEASUREMENT');
  let result;try{result=physicalScenario(p.model,p.inputs)}catch{return fail('INVALID_MEASUREMENT')}
  add('measurements',{experimentId:e.id,arm:p.arm,date:p.date,reference:p.reference.trim(),result,mode:'arithmetic_hypothesis'});break;}
+ case 'experiment.closeMeasured':{
+ const e=get('experiments');const rows=(s.fieldTrials??[]).filter(x=>x.farmId===c.farmId&&x.experimentId===c.entityId);
+ if(!match(e)||e.status!=='running'||!label(p.conclusion)||!day(p.date)||rows.some(x=>x.date>p.date)||!['control','variant'].every(a=>rows.filter(x=>x.arm===a).length>=2))return fail('MEASURED_REPLICATES_REQUIRED');
+ patch('experiments',e,{status:'closed',conclusion:p.conclusion.trim(),closedDate:p.date,closureMode:'declared_measurements',scientificValidation:false});break;}
  case 'experiment.close':{
  const e=get('experiments');if(!match(e)||e.status!=='running'||!label(p.conclusion)||!['control','variant'].every(arm=>n.trialRuns.some(r=>r.experimentId===e.id&&r.farmId===c.farmId&&r.arm===arm)))return fail('INCOMPLETE_TRIAL');
  patch('experiments',e,{status:'closed',conclusion:p.conclusion.trim()});break;}

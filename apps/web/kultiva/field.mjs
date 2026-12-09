@@ -5,7 +5,7 @@ const int=v=>Number.isSafeInteger(v)&&v>=0;
 const day=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;
 const canon=v=>Array.isArray(v)?v.map(canon):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,canon(v[k])])):v;
 const no=reason=>({ok:false,reason});
-export const fieldState=s=>({nurseries:s.nurseries??[],irrigations:s.irrigations??[],animals:s.animals??[],animalChecks:s.animalChecks??[],waterChecks:s.waterChecks??[],fieldTrials:s.fieldTrials??[],climateDays:s.climateDays??[]});
+export const fieldState=s=>({nurseries:s.nurseries??[],irrigations:s.irrigations??[],animals:s.animals??[],animalChecks:s.animalChecks??[],waterChecks:s.waterChecks??[],fieldTrials:s.fieldTrials??[],climateDays:s.climateDays??[],fertilizations:s.fertilizations??[]});
 export function climateImport(data,asOf){
  if(!day(asOf)||!data||typeof data!=='object'||JSON.stringify(data).length>250000||data.type!=='Feature'||data.geometry?.type!=='Point')return null;
  const [lon,lat]=data.geometry.coordinates??[];
@@ -43,14 +43,28 @@ export function applyField(s,c){
   const cy=get('cycles',p.cycleId);
   if(!fresh('irrigations')||!cy||cy.status!=='active'||!day(p.date)||p.date<cy.start||!int(p.ml)||!p.ml||!label(p.reference))return no('INVALID_IRRIGATION');
   add('irrigations',{cycleId:cy.id,date:p.date,ml:p.ml,reference:p.reference.trim(),measurement:'declared'});break;}
+ case 'field.fertilize':{
+  const cy=get('cycles',p.cycleId),item=(s.inputs??[]).find(x=>x.id===p.inputId&&x.farmId===c.farmId);
+  if(!fresh('fertilizations')||!cy||cy.status!=='active'||!item||item.category!=='fertilizer'||item.version!==p.inputVersion||!['g','ml'].includes(item.unit)||!int(p.quantity)||!p.quantity||p.quantity>item.quantity||!day(p.date)||p.date<cy.start||!label(p.reference))return no('INVALID_FERTILIZATION');
+  add('fertilizations',{cycleId:cy.id,inputId:item.id,date:p.date,quantity:p.quantity,unit:item.unit,reference:p.reference.trim(),prescription:false});
+  const inputs=s.inputs.map(x=>x.id===item.id?{...x,quantity:x.quantity-p.quantity,version:x.version+1}:x);
+  const movements=[...(s.movements??[]),{id:c.id,farmId:c.farmId,inputId:item.id,type:'issue',quantity:p.quantity,unit:item.unit,date:p.date,reference:p.reference.trim(),cycleId:cy.id,supplier:null,purpose:'fertilization'}];
+  return {ok:true,state:{...s,...n,inputs,movements,outbox:[...s.outbox,{id:c.id,command:JSON.parse(JSON.stringify(c)),state:'local_only'}]}};}
  case 'field.animal':{
   const herd=get('herds',p.herdId);
-  if(!fresh('animals')||!herd||!day(p.date)||p.date<herd.start||!label(p.tag)||n.animals.some(x=>x.farmId===c.farmId&&x.tag.toLowerCase()===p.tag.trim().toLowerCase())||n.animals.filter(x=>x.herdId===herd.id&&x.farmId===c.farmId).length>=herd.count)return no('INVALID_ANIMAL');
+  if(!fresh('animals')||!herd||!day(p.date)||p.date<herd.start||!label(p.tag)||n.animals.some(x=>x.farmId===c.farmId&&x.tag.toLowerCase()===p.tag.trim().toLowerCase())||n.animals.filter(x=>x.herdId===herd.id&&x.farmId===c.farmId&&x.status==='registered').length>=herd.count)return no('INVALID_ANIMAL');
   add('animals',{herdId:herd.id,tag:p.tag.trim(),date:p.date,status:'registered'});break;}
  case 'field.animalCheck':{
   const a=get('animals',p.animalId);
-  if(!fresh('animalChecks')||!a||!day(p.date)||p.date<a.date||!['observation','quarantine','reproduction','veterinary_review'].includes(p.type)||!label(p.reference))return no('INVALID_ANIMAL_CHECK');
+  if(!fresh('animalChecks')||!a||a.status!=='registered'||!day(p.date)||p.date<a.date||!['observation','quarantine','reproduction','veterinary_review'].includes(p.type)||!label(p.reference))return no('INVALID_ANIMAL_CHECK');
   add('animalChecks',{animalId:a.id,date:p.date,type:p.type,reference:p.reference.trim(),verification:'declared'});break;}
+ case 'field.animalExit':{
+  const a=get('animals'),herd=a&&get('herds',a.herdId);
+  if(!a||a.status!=='registered'||a.version!==c.expectedVersion||!herd||herd.version!==p.herdVersion||herd.count<1||!['death','departure'].includes(p.type)||!day(p.date)||p.date<a.date||!label(p.reference)||(s.animalEvents??[]).some(x=>x.farmId===c.farmId&&x.herdId===herd.id&&x.date>p.date)||n.animalChecks.some(x=>x.animalId===a.id&&x.farmId===c.farmId&&x.date>p.date))return no('INVALID_ANIMAL_EXIT');
+  patch('animals',a,{status:p.type,exitDate:p.date,exitReference:p.reference.trim()});
+  const herds=s.herds.map(x=>x.id===herd.id?{...x,count:x.count-1,version:x.version+1}:x);
+  const animalEvents=[...(s.animalEvents??[]),{id:c.id,farmId:c.farmId,herdId:herd.id,animalId:a.id,type:p.type,date:p.date,note:p.reference.trim(),quantity:1,unit:'head',verification:'declared'}];
+  return {ok:true,state:{...s,...n,herds,animalEvents,outbox:[...s.outbox,{id:c.id,command:JSON.parse(JSON.stringify(c)),state:'local_only'}]}};}
  case 'field.water':{
   const f=get('fishCycles',p.cycleId);
   if(!fresh('waterChecks')||!f||f.status!=='active'||!day(p.date)||p.date<f.start||!int(p.phHundredths)||p.phHundredths>1400||!Number.isSafeInteger(p.temperatureDeciC)||p.temperatureDeciC< -100||p.temperatureDeciC>600||!int(p.oxygenMilli)||p.oxygenMilli>100000||!label(p.reference))return no('INVALID_WATER_CHECK');

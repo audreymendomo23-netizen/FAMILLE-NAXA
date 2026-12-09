@@ -11,6 +11,10 @@ export const references=[
 ,
  {id:'yt-pPOHRpxCM7M',title:'Multiplication rapide du manioc, partie 2 (sous-titres français)',topic:'manioc',type:'video',publisher:'IITA Videos',url:'https://www.youtube.com/watch?v=pPOHRpxCM7M'},
  {id:'yt-fG433qvH1T8',title:'Farm Smart with Cassava: Practical Skills for Bigger Yields',topic:'manioc',type:'video',publisher:'Radio IITA Cassava Farmers Outreach (description)',url:'https://www.youtube.com/watch?v=fG433qvH1T8'}
+,
+ {id:'yt-c7T-w0uZYlk',title:'Plantation du manioc : pratiques de production (anglais)',topic:'manioc',type:'video',publisher:'IITA Videos',url:'https://www.youtube.com/watch?v=c7T-w0uZYlk'},
+ {id:'yt-pEAm68jypzg',title:'Collecte des eaux de pluie : retour d’expérience des écoles pratiques en Syrie',topic:'irrigation',type:'video',publisher:'FAO',url:'https://www.youtube.com/watch?v=pEAm68jypzg'},
+ {id:'nuru-evaluation',title:'Évaluation de PlantVillage Nuru sur les symptômes foliaires du manioc',topic:'santé végétale',type:'study',publisher:'PubMed / article scientifique',url:'https://pubmed.ncbi.nlm.nih.gov/33391304/'}
 ].map(x=>Object.freeze({...x,checkedOn:'2026-12-09',rights:'link_only',offlineAllowed:false,review:'source_identified_not_agronomic_validation'}));
 const nextSteps=[
  ['Préciser vos objectifs et le temps disponible','Noter vos contraintes et compétences'],

@@ -28,6 +28,7 @@ export function applySectors(s,c){
   if(p.type==='vaccination'&&p.quantity>h.count||p.type==='health_observation'&&p.quantity!==1||['feed','weight','health_observation'].includes(p.type)&&h.count===0)return no('INVALID_HERD_EVENT');
   const delta=['birth','arrival'].includes(p.type)?p.quantity:['death','departure'].includes(p.type)?-p.quantity:0;
   const next=h.count+delta;if(!Number.isSafeInteger(next)||next<0)return no('INSUFFICIENT_ANIMALS');
+  if(delta<0&&next<(s.animals??[]).filter(a=>a.farmId===c.farmId&&a.herdId===h.id&&a.status==='registered').length)return no('IDENTIFIED_ANIMAL_EXIT_REQUIRED');
   patch('herds',h,{count:next});
   n.animalEvents=[...n.animalEvents,{id:c.id,farmId:c.farmId,herdId:h.id,type:p.type,date:p.date,note:p.note.trim(),quantity:p.quantity,unit,verification:'declared'}];break;}
  case 'pond.create':
