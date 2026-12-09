@@ -157,3 +157,6 @@ Rôle : Principal ERP Integration & Multiplatform Architecture Engineer (revue m
 - Campagne 48311038427: 1/1 jobs terminés SUCCESS.
 - Campagne 48311038679: 7/8 jobs terminés SUCCESS; autres B08 Android native build and unit tests 148327958063 in_progress .
 Verdict : incréments enregistrés, B24/B25/M18 restent PARTIELS jusqu'aux preuves manquantes. Pas de taux métier global inventé.
+
+## 09/12/2026 — B35 journal métier Web
+48311038679 8/8 SUCCESS. Raccordement du journal chiffré avant envoi aux écritures des onze sections connectées, transferts compris, namespace séparé de caisse, restauration après autorisation serveur et même identifiant local, suppression seulement après validation par bridge existant. Tests mémoire/WebCrypto ; navigateur réel, coordination multi-onglets inter-journaux et résolution des refus non attestées. Budget reconnu par contrat mais UI budget création non branchée. Aucun SMS ni production.
