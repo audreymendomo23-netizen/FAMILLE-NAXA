@@ -1,10 +1,11 @@
 import {sectors} from './sectors.mjs';
 const el=(tag,value)=>{const x=document.createElement(tag);if(value!==undefined)x.textContent=value;return x};
+const opened=new Set();
 export function mountSectors(host,s,commit,enabled){
  if(!s.farms.length)return;
  const n=sectors(s),farms=s.farms.map(f=>[f.id,f.name]);
  const opts=(xs,name)=>xs.map(x=>[x.id,name(x)]);
- const section=(title)=>{const d=el('details');d.className='panel';d.append(el('summary',title));host.append(d);return d};
+ const section=(title)=>{const d=el('details');d.className='panel';d.append(el('summary',title));d.open=opened.has(title);d.addEventListener('toggle',()=>{if(!d.isConnected)return;if(d.open)opened.add(title);else opened.delete(title)});host.append(d);return d};
  const form=(host,title,fields,handler)=>{const f=el('form');f.className='panel';f.append(el('h2',title));const controls={};
  for(const [key,name,kind] of fields){const l=el('label',name),x=el(Array.isArray(kind)?'select':'input');if(Array.isArray(kind)){for(const [v,n] of kind){const o=el('option',n);o.value=v;x.append(o)}}else{x.type=kind??'text';x.maxLength=120;if(kind==='number'){x.min='1';x.step='1'}if(kind==='date')x.value=new Date().toISOString().slice(0,10)}x.required=true;l.append(x);f.append(l);controls[key]=x}
  const b=el('button','Enregistrer');b.type='submit';b.disabled=!enabled;f.append(b);f.onsubmit=async e=>{e.preventDefault();b.disabled=true;try{await handler(Object.fromEntries(Object.entries(controls).map(([k,v])=>[k,v.value])))}finally{b.disabled=!enabled}};host.append(f)};
