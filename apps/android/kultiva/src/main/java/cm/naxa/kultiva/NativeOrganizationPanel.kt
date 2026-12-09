@@ -31,7 +31,7 @@ private fun orgId()=UUID.randomUUID().toString()
     if(m.active)Button(enabled=enabled,onClick={submit(FarmCommand(orgId(),"org.pledge.create",farmId,orgId(),plotId=m.id,name=name,date=start,studioValue=n))}){Text("Prévoir une cotisation")}
    }
   }
-  s.nativePledges.filter{it.farmId==farmId}.forEach{p->Text(p.purpose+" · "+p.amountXaf+" FCFA · "+(if(p.status=="pledged")"Paiement non vérifié" else "Annulé"));if(p.status=="pledged")OutlinedButton(enabled=enabled,onClick={submit(FarmCommand(orgId(),"org.pledge.cancel",farmId,p.id,reference=ref,expectedVersion=p.version))}){Text("Annuler l’engagement")}}
+  s.nativePledges.filter{it.farmId==farmId}.forEach{p->Text(p.purpose+" · "+p.amountXaf+" FCFA · "+(if(p.status=="pledged")"Paiement non vérifié" else "Annulé"));if(p.status=="pledged")OutlinedButton(enabled=enabled,onClick={submit(FarmCommand(orgId(),"org.pledge.cancel",farmId,p.id,date=start,reference=ref,expectedVersion=p.version))}){Text("Annuler l’engagement")}}
   Button(enabled=enabled,onClick={submit(FarmCommand(orgId(),"org.equipment.create",farmId,orgId(),name=name,reference=ref))}){Text("Ajouter un équipement")}
   s.nativeEquipment.filter{it.farmId==farmId}.forEach{e->
    Text(e.name+" · "+(if(e.maintenance)"Maintenance" else "Disponible"))

@@ -1,5 +1,6 @@
 import sys,threading,secrets,json,urllib.request,urllib.error,subprocess
 from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
 from uuid import uuid4
 from isolated_bridge import token,literal
 from canonical_bridge import make_canonical_server,trusted_db,jsonarg
@@ -52,6 +53,19 @@ try:
     snap=call("/v1/canonical/read",{})
     assert snap["revision"]==rev and len(snap["snapshot"]["outbox"])==rev
     assert snap["snapshot"]["orders"][0]["deliveredG"]==2000 and snap["snapshot"]["batches"][0]["inputG"]==5000 and snap["snapshot"]["pledges"][0]["status"]=="cancelled"
+    # Two independent clients compete for the same 3000 g remaining; no last-write-wins.
+    prior=rev
+    competitors=[cmd("offer.create",uid(),{"lotId":lot,"title":"Concurrent","quantityG":2000,"priceXafPerKg":1000}) for _ in range(2)]
+    def race(c):
+        req=urllib.request.Request(base+"/v1/canonical/push",data=json.dumps({"siteId":site,"revision":prior,"command":c}).encode(),headers={"Authorization":"Bearer "+token(secret,admin,org),"Content-Type":"application/json"})
+        try:
+            with urllib.request.urlopen(req,timeout=25) as r: return r.status
+        except urllib.error.HTTPError as e: return e.code
+    with ThreadPoolExecutor(max_workers=2) as pool: outcomes=list(pool.map(race,competitors))
+    assert sorted(outcomes)==[200,409],outcomes
+    after=call("/v1/canonical/read",{})
+    assert after["revision"]==prior+1 and len([o for o in after["snapshot"]["offers"] if o["state"]=="open"])==1
+    print("AGRICOLTE canonical concurrent stock allocation CAS PASS")
     subprocess.run(["node",str(Path(__file__).parent/"canonical_web_client.mjs"),base,token(secret,admin,org),site,org,uid(),uid()],check=True,timeout=40)
     print("AGRICOLTE canonical production, stock, order, transformation and cooperative HTTP PASS")
 finally:server.shutdown();server.server_close()

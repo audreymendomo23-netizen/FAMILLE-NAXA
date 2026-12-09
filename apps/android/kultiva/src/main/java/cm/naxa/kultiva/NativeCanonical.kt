@@ -61,8 +61,8 @@ object NativeCanonical {
  // Read-only candidate snapshot, never merge into Room. Native full replay parity is not established.
  fun read(base:String,token:String,s:FinanceScope):CanonicalNativeRead{
   require(valid(s));val r=Json.decodeFromString<CanonicalNativeRead>(request(base,token,"/v1/canonical/read",buildJsonObject{put("siteId",s.siteId)}))
-  val farms=r.snapshot["farms"] as? JsonArray;val events=r.snapshot["outbox"] as? JsonArray
-  require(r.siteId==s.siteId&&r.organizationId==s.organizationId&&r.revision in 0..1000&&r.snapshot["schema"]?.jsonPrimitive?.intOrNull==1&&farms?.size==1&&farms[0].jsonObject["id"]?.jsonPrimitive?.content==s.siteId&&events?.size==r.revision)
+  val farms=requireNotNull(r.snapshot["farms"] as? JsonArray);val events=requireNotNull(r.snapshot["outbox"] as? JsonArray)
+  require(r.siteId==s.siteId&&r.organizationId==s.organizationId&&r.revision in 0..1000&&r.snapshot["schema"]?.jsonPrimitive?.intOrNull==1&&farms.size==1&&farms[0].jsonObject["id"]?.jsonPrimitive?.content==s.siteId&&events.size==r.revision)
   return r
  }
 }
