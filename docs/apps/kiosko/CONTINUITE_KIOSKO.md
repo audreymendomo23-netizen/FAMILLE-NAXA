@@ -65,3 +65,6 @@ Contrat Web candidat treasury-contract : correspondance stricte des huit paramè
 
 ### Contre-recette SQL
 Campagne 48248695591 FAILURE, job 148113439617 : erreur syntaxique ligne 91, délimiteur PL/pgSQL réduit à un seul dollar par interpolation de remplacement JS. Correction des deux délimiteurs sans changement des assertions ni des autorisations. Relance par commit. Aucun verdict sur concurrence avant nouvelle preuve.
+
+## 09/12/2026 — Chantier float multisite et commissions
+Preuves 48248799629 8/8 SUCCESS ; 48248799807 SUCCESS ; SQL 48248902401 FAILURE (job 148114130262, fin dollar-quote ligne 94). Correction via délimiteur nommé et remplacement fonctionnel. Nouveau draft 0002 : demande sans mutation, approbateur distinct autorisé sur deux sites, verrouillage dans ordre stable, versions attendues, débit/crédit atomiques du même réseau, conservation, rejouement ; commission déclarée séparée du principal et de la caisse, référence unique. Choix conservateur : aucun mouvement opérateur ni règlement de commission ; droits source+destination exigés jusqu'à validation métier de délégation ; transfert journalisé dans registre dédié, consolidation unifiée à faire. Tests SQL ajoutés sur fixture à deux utilisateurs, aucun résultat nouveau encore attesté. Pas de migration hébergée, SMS exclus. Baseline 2bfe8f3feaf9ee58fcf1eadd2f4073db6090327b.

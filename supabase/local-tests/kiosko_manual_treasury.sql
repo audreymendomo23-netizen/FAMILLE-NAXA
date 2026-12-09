@@ -86,9 +86,9 @@ reset role;
 delete from auth.sessions where id='97000000-0000-0000-0000-000000000001';
 set role authenticated;
 select set_config('request.jwt.claims',jsonb_build_object('session_id','97000000-0000-0000-0000-000000000001','app_metadata',jsonb_build_object('active_app_id',(select id::text from famille_core.applications where code='kiosko')))::text,true);
-do $$
+do $revocation$
 begin
  begin perform kiosko_private.read_treasury('92000000-0000-0000-0000-000000000001',(select id from famille_core.applications where code='kiosko'),'93000000-0000-0000-0000-000000000001');raise exception 'expected revoked session denial';exception when insufficient_privilege then null;end;
-end $;
+end $revocation$
 reset role;
 rollback;
