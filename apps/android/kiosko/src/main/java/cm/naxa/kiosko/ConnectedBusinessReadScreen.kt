@@ -12,6 +12,7 @@ import java.util.UUID
 
 @Composable fun ConnectedBusinessReadScreen(scope:TreasuryScope,gateway:NativeTreasuryGateway,canWrite:Boolean,onBack:()->Unit){
  var section by remember{mutableStateOf("products")}
+ var references by remember{mutableStateOf<Map<String,List<Map<String,String>>>>(emptyMap())}
  var rows by remember{mutableStateOf<NativeBusinessRecords?>(null)}
  var status by remember{mutableStateOf("")}
  var refresh by remember{mutableStateOf(0)}
@@ -26,20 +27,33 @@ import java.util.UUID
  var ready by remember{mutableStateOf(false)}
  LaunchedEffect(scope,gateway){try{val c=recovery.restore();pending=c;if(c!=null){section=NativeBusinessWritePolicy.sectionFor(c.op);selected=NativeBusinessWritePolicy.actions(section).indexOf(c.op);status="Demande précédente à confirmer"};ready=true}catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception){status="Récupération indisponible"}}
  fun submit(){if(busy||!canWrite||op==null||!ready)return;val c=try{pending?:NativeBusinessWritePolicy.prepare(op,UUID.randomUUID().toString(),input)}catch(e:Exception){status="Vérifiez les champs";return};val fresh=pending==null;busy=true;coroutine.launch{try{if(fresh){recovery.stage(c);pending=c};recovery.send(c.id);pending=null;input=emptyMap();status="Enregistrement déclaré";refresh++}catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception){status="Réponse non confirmée. Reprendre la même demande."}finally{busy=false}}}
- LaunchedEffect(scope,section,refresh){rows=null;status="Chargement…";try{rows=gateway.records(scope,section);status=""}catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception){status="Accès ou données indisponibles."}}
+ LaunchedEffect(scope,section,refresh){rows=null;references=emptyMap();if(pending==null)status="Chargement…";try{val loaded=gateway.records(scope,section);val related=when(section){"planning","pay"->mapOf("staff" to gateway.records(scope,"staff").rows);"loyalty"->mapOf("customers" to gateway.records(scope,"customers").rows);else->emptyMap()};rows=loaded;references=related+(section to loaded.rows);if(pending==null)status=""}catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception){status="Accès ou données indisponibles."}}
  Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
   Button(enabled=ready&&!busy&&pending==null,onClick=onBack){Text("Retour à la trésorerie")}
   Text("Gestion métier",style=MaterialTheme.typography.headlineSmall)
-  NativeBusinessPolicy.sections.forEach{(k,label)->OutlinedButton(enabled=!busy&&pending==null,onClick={section=k;selected=0;input=emptyMap()},modifier=Modifier.fillMaxWidth()){Text(label)}}
+  NativeBusinessPolicy.sections.forEach{(k,label)->OutlinedButton(enabled=ready&&!busy&&pending==null,onClick={section=k;selected=0;input=emptyMap()},modifier=Modifier.fillMaxWidth()){Text(label)}}
   Text(NativeBusinessPolicy.sections.getValue(section),style=MaterialTheme.typography.titleLarge)
-  Button(enabled=!busy&&pending==null,onClick={refresh++}){Text("Actualiser")}
+  Button(enabled=ready&&!busy&&pending==null,onClick={refresh++}){Text("Actualiser")}
   if(canWrite&&ready&&pending==null){NativeBusinessWritePolicy.actions(section).forEachIndexed{i,a->OutlinedButton(enabled=!busy,onClick={selected=i;input=emptyMap()}){Text(mapOf("post_credit" to "Crédit / remboursement","post_attendance" to "Pointage","publish_shift" to "Publier horaire","prepare_pay" to "Préparer rémunération","define_loyalty" to "Définir règle","record_loyalty_consent" to "Consentement")[a]?:"Créer / déclarer")}}}
   if(canWrite&&ready&&op!=null&&rows!=null&&pending==null){
-   NativeBusinessWritePolicy.fields.getValue(op).forEach{k->OutlinedTextField(value=input[k]?:"",onValueChange={input=input+(k to it)},enabled=!busy&&pending==null,label={Text(mapOf("p_name" to "Nom","p_sku" to "Référence article","p_price" to "Prix FCFA","p_limit" to "Plafond FCFA","p_reference" to "Référence","p_amount" to "Montant FCFA","p_category" to "Catégorie (rent, utilities, staff, transport, other)","p_network" to "Réseau (OM ou MTN)")[k]?:k)},modifier=Modifier.fillMaxWidth())}
+   NativeBusinessWritePolicy.fields.getValue(op).forEach{k->
+    val referenceSection=when(k){"p_customer"->"customers";"p_staff"->"staff";"p_rule"->"loyalty";else->null}
+    if(referenceSection!=null){
+     val key=when(k){"p_customer"->"customer_id";"p_staff"->"staff_id";else->"rule_id"}
+     Text(when(k){"p_customer"->"Client";"p_staff"->"Agent";else->"Règle de fidélité"})
+     val options=references[referenceSection].orEmpty()
+     if(options.isEmpty())Text("Aucun choix disponible")
+     options.forEach{row->val id=row[key];if(id!=null)OutlinedButton(enabled=!busy,onClick={input=input+(k to id);if("p_version" in NativeBusinessWritePolicy.fields.getValue(op))input=input+("p_version" to (row["version"]?:""))}){Text((if(input[k]==id)"✓ " else "")+(row["name"]?:row["terms_version"]?:"Règle"))}}
+    }else if(k=="p_version"){ /* taken from selected scoped server record */ }
+    else if(k=="p_kind"||k=="p_consent"||k=="p_network"||k=="p_category"){
+     val choices=when(k){"p_consent"->listOf("true" to "Accord","false" to "Retrait");"p_network"->listOf("OM" to "Orange Money","MTN" to "MTN MoMo");"p_category"->listOf("rent" to "Loyer","utilities" to "Services","staff" to "Personnel","transport" to "Transport","other" to "Autre");else->when(op){"post_credit"->listOf("credit" to "Crédit","repay" to "Remboursement");"post_attendance"->listOf("in" to "Arrivée","out" to "Départ");else->listOf("advance" to "Avance","bonus" to "Prime","commercial_commission" to "Commission commerciale")}}
+     choices.forEach{(value,label)->OutlinedButton(enabled=!busy,onClick={input=input+(k to value)}){Text((if(input[k]==value)"✓ " else "")+label)}}
+    }else OutlinedTextField(value=input[k]?:"",onValueChange={input=input+(k to it)},enabled=!busy&&pending==null,label={Text(mapOf("p_name" to "Nom","p_sku" to "Référence article","p_price" to "Prix FCFA","p_limit" to "Plafond FCFA","p_reference" to "Référence","p_amount" to "Montant FCFA","p_category" to "Catégorie (rent, utilities, staff, transport, other)","p_network" to "Réseau","p_start" to "Début (AAAA-MM-JJThh:mm:ss+01:00)","p_end" to "Fin (AAAA-MM-JJThh:mm:ss+01:00)","p_break" to "Pause (minutes)","p_ref" to "Référence","p_threshold" to "Seuil FCFA","p_points" to "Points par seuil","p_expiry" to "Validité (jours)","p_terms" to "Version des conditions")[k]?:k)},modifier=Modifier.fillMaxWidth())}
    Button(enabled=!busy,onClick={submit()}){Text("Enregistrer")}
   }
   if(canWrite&&ready&&pending!=null)Button(enabled=!busy,onClick={submit()}){Text("Reprendre la demande précédente")}
+  if(!ready&&!busy)Text("Quittez puis rouvrez l’application pour retenter la récupération.")
   Text(status)
-  rows?.let{result->if(result.truncated)Text("100 premiers enregistrements uniquement");if(result.rows.isEmpty())Text("Aucun enregistrement");result.rows.forEach{row->Card(Modifier.fillMaxWidth()){Column(Modifier.padding(12.dp)){row.values.forEach{Text(it)}}}}}
+  rows?.let{result->if(result.truncated)Text("100 premiers enregistrements uniquement");if(result.rows.isEmpty())Text("Aucun enregistrement");result.rows.forEach{row->Card(Modifier.fillMaxWidth()){Column(Modifier.padding(12.dp)){row.filterKeys{!it.endsWith("_id")&&it!="version"}.values.forEach{Text(it)}}}}}
  }
 }
