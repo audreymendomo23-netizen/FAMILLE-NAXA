@@ -34,6 +34,7 @@ private fun sectorId()=UUID.randomUUID().toString()
  listOf("mortality" to "Mortalité","harvest" to "Récolte","feed" to "Alimentation (g)","weight" to "Pesée (g)","water_observation" to "Observation eau (1)").forEach{(v,l)->OutlinedButton(onClick={fishType=v}){Text((if(fishType==v)"✓ " else "")+l)}}
  s.nativeFish.filter{it.farmId==farmId}.forEach{f->Text(f.species+" · "+f.count+" poissons · "+(f.end?:"Actif"));if(f.end==null){Button(enabled=enabled,onClick={submit(FarmCommand(sectorId(),"sector.fish.event",farmId,f.id,date=date,type=fishType,reference=reference,studioValue=q,expectedVersion=f.version))}){Text("Consigner événement piscicole")};if(f.count==0L)Button(enabled=enabled,onClick={submit(FarmCommand(sectorId(),"sector.fish.close",farmId,f.id,date=date,expectedVersion=f.version))}){Text("Clôturer le cycle")}}}
  s.nativeSectorEvents.filter{it.farmId==farmId}.takeLast(10).forEach{Text(it.date+" · "+it.type+" · "+it.quantity+" · "+it.note)}
+ NativeFieldPanel(s,farmId,enabled,submit)
  NativeHerdSafetyPanel(s,farmId,enabled,submit)
  NativeOrganizationPanel(s,farmId,enabled,submit)
  NativeFactoryPanel(s,farmId,enabled,submit)

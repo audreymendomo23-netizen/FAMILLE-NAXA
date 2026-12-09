@@ -28,6 +28,7 @@ object NativeSectors {
     if(c.type=="vaccination"&&q>h.count||c.type=="health_observation"&&q!=1L||c.type in setOf("feed","weight","health_observation")&&h.count==0L)return reject()
     val delta=when(c.type){"birth","arrival"->q;"death","departure"->-q;else->0L}
     val count=h.count+delta;if(count !in 0..MAX)return reject()
+    if(delta<0&&count<s.nativeAnimals.count{it.farmId==c.farmId&&it.herdId==h.id&&it.status=="registered"}.toLong())return reject()
     s.copy(nativeHerds=s.nativeHerds.map{if(it.id==h.id&&it.farmId==h.farmId)it.copy(count=count,version=h.version+1)else it},nativeSectorEvents=s.nativeSectorEvents+NativeSectorEvent(c.id,c.farmId,h.id,"herd",c.type,c.date,q,c.reference.trim()))
    }
    "sector.pond.create"->{
@@ -42,7 +43,7 @@ object NativeSectors {
     val f=s.nativeFish.find{it.id==c.entityId&&it.farmId==c.farmId&&it.end==null}?:return reject()
     if(f.version!=c.expectedVersion||f.version==Int.MAX_VALUE||!Agriculture.date(c.date)||c.date<f.start||later(s,c,"fish"))return reject()
     if(c.kind=="sector.fish.close"){
-     if(f.count!=0L)return reject()
+     if(f.count!=0L||s.nativePondChecks.any{it.farmId==c.farmId&&it.cycleId==f.id&&it.date>c.date})return reject()
      s.copy(nativeFish=s.nativeFish.map{if(it.id==f.id&&it.farmId==f.farmId)it.copy(end=c.date,version=f.version+1)else it})
     }else{
      val q=c.studioValue
