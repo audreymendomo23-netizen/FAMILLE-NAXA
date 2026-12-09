@@ -32,9 +32,6 @@ await check('multiple opportunities per prospect permitted',async()=>{const r=aw
 await check('new opportunity follows existing pipeline',async()=>{const r=await req(pipeline,'A/crm/opportunities/'+opportunityId,{requestId:'move1',toStageId:'qualified',expectedRevision:1,reason:null});assert.equal(r.code,201);assert.equal(r.opportunity.stageId,'qualified')});
 await check('another actor cannot see prospect',()=>assert.equal(sql('select count(*) from naxa360_ref.crm_prospect','n360_crm_b'),'0'));
 await check('cannot alter prospect provenance',()=>assert.throws(()=>sql("update naxa360_ref.crm_prospect set event_id='other'",'n360_collect_vertical'),/permission denied/));
-await check('product permission revoked prevents creation',async()=>{sql("delete from naxa360_ref.collect_grant where db_login='n360_collect_vertical'");assert.equal((await create('op-create-3')).code,403)});
-await check('no confirmed sale in activity or transition',()=>{assert.equal(sql("select count(*) from naxa360_ref.collect_submission where event_type<>'activity.declared'"),'0');assert.equal(sql("select count(*) from naxa360_ref.crm_transition_log where event->>'eventType'<>'opportunity.stage_changed'"),'0')});
-await check('revoked session stops reads',async()=>{sql("update naxa360_ref.identity_session set active=false where session_id='s-a'");assert.equal((await req(prospects,'A/crm/prospects/'+prospectId,null)).code,401)});
 await check('business prospect adapter preserves tenant owner and source event',async()=>{
  const read=createBusinessProspectPort({roleFor:async()=> 'n360_collect_vertical'});
  const c={tenantId:'A',actorId:'alice'};const q={prospectId};
@@ -42,4 +39,8 @@ await check('business prospect adapter preserves tenant owner and source event',
  assert.equal((await read({...c,actorId:'bob'},q)).status,'FORBIDDEN');
  assert.equal((await read({...c,tenantId:'B'},q)).status,'FORBIDDEN');
 });
+await check('product permission revoked prevents creation',async()=>{sql("delete from naxa360_ref.collect_grant where db_login='n360_collect_vertical'");assert.equal((await create('op-create-3')).code,403)});
+await check('business prospect adapter denies revoked product grant',async()=>{const read=createBusinessProspectPort({roleFor:async()=> 'n360_collect_vertical'});assert.equal((await read({tenantId:'A',actorId:'alice'},{prospectId})).status,'FORBIDDEN')});
+await check('no confirmed sale in activity or transition',()=>{assert.equal(sql("select count(*) from naxa360_ref.collect_submission where event_type<>'activity.declared'"),'0');assert.equal(sql("select count(*) from naxa360_ref.crm_transition_log where event->>'eventType'<>'opportunity.stage_changed'"),'0')});
+await check('revoked session stops reads',async()=>{sql("update naxa360_ref.identity_session set active=false where session_id='s-a'");assert.equal((await req(prospects,'A/crm/prospects/'+prospectId,null)).code,401)});
 console.log('NAXA360_PROSPECT_VERTICAL_PASS '+n);
