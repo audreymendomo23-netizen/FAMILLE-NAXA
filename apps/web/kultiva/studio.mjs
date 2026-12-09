@@ -1,0 +1,96 @@
+import {scenario} from './lab.mjs';
+// Experimental and care workflows share the local journal but never mutate production from a simulation.
+const id=x=>typeof x==='string'&&/^[a-zA-Z0-9_-]{1,100}$/.test(x);
+const label=x=>typeof x==='string'&&x.trim().length>0&&x.trim().length<=500;
+const int=x=>Number.isSafeInteger(x)&&x>=0;
+const day=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;
+const canonical=x=>Array.isArray(x)?x.map(canonical):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;
+const fail=reason=>({ok:false,reason});
+export const stages=['Orientation','Marché','Terrain et vérifications','Sol et eau','Choix de filière','Budget et financement','Préparation','Installation','Suivi','Récolte','Commercialisation','Bilan'];
+export const specialties=['phytopathologie','agronomie','sols','irrigation','élevage','aquaculture','agroéconomie'];
+export const categories=['culture','santé végétale','élevage','aquaculture','économie','climat','transformation','équipement'];
+export const studioState=s=>({experiments:s.experiments??[],trialRuns:s.trialRuns??[],cases:s.cases??[],careEvents:s.careEvents??[],experts:s.experts??[],grants:s.grants??[],consults:s.consults??[],coach:s.coach??[],resources:s.resources??[],study:s.study??[]});
+const coordinate=(lat,lon)=>Number.isFinite(lat)&&Number.isFinite(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180;
+export function nearbyExperts(rows,{specialty,lat,lon,radiusKm=100}={}){
+ if(!specialties.includes(specialty)||!coordinate(lat,lon)||!Number.isFinite(radiusKm)||radiusKm<=0||radiusKm>500)return [];
+ const rad=Math.PI/180;
+ return rows.filter(x=>x.specialty===specialty&&coordinate(x.lat,x.lon)).map(x=>{const a=Math.sin((x.lat-lat)*rad/2)**2+Math.cos(lat*rad)*Math.cos(x.lat*rad)*Math.sin((x.lon-lon)*rad/2)**2;return {id:x.id,name:x.name,specialty:x.specialty,distanceKm:6371*2*Math.asin(Math.sqrt(Math.min(1,Math.max(0,a)))),verified:false}}).filter(x=>x.distanceKm<=radiusKm).sort((a,b)=>a.distanceKm-b.distanceKm);
+}
+export function resourceKey(url){
+ try{const u=new URL(url);if(u.protocol!=='https:'||u.username||u.password)return null;
+ if(['www.youtube.com','youtube.com','m.youtube.com','youtu.be'].includes(u.hostname)){
+ const v=u.hostname==='youtu.be'?u.pathname.slice(1):u.pathname==='/watch'?u.searchParams.get('v'):null;
+ if(!/^[A-Za-z0-9_-]{11}$/.test(v??''))return null;return 'youtube:'+v;
+ }return null; // books require separate editorial permission workflow, not arbitrary executable links
+ }catch{return null}
+}
+export function caseSummary(s,farmId,caseId){
+ const n=studioState(s),c=n.cases.find(x=>x.id===caseId&&x.farmId===farmId);if(!c)return null;
+ const events=n.careEvents.filter(x=>x.caseId===caseId&&x.farmId===farmId);
+ return {id:c.id,farmId,subject:c.subject,status:c.status,observations:events.map(e=>({date:e.date,severity:e.severity,note:e.note,type:e.type})),diagnosis:null,advice:'Observation et avis qualifié si aggravation; aucun diagnostic ou traitement automatique',verified:false};
+}
+export function applyStudio(s,c){
+ if(!s||s.schema!==1||!c||!['id','farmId','entityId'].every(k=>id(c[k]))||!int(c.expectedVersion))return fail('INVALID_COMMAND');
+ const prior=s.outbox.find(x=>x.id===c.id);if(prior)return JSON.stringify(canonical(prior.command))===JSON.stringify(canonical(c))?{ok:true,state:s,duplicate:true}:fail('EVENT_ID_COLLISION');
+ const n=studioState(s),p=c.payload??{},global=['coach.create','coach.advance','resource.add','study.complete'].includes(c.kind);
+ if(global?c.farmId!=='personal':!s.farms.some(f=>f.id===c.farmId))return fail('UNKNOWN_SCOPE');
+ const get=(k,eid=c.entityId)=>n[k].find(x=>x.id===eid&&x.farmId===c.farmId);
+ const fresh=k=>c.expectedVersion===0&&!n[k].some(x=>x.id===c.entityId);
+ const add=(k,v)=>{n[k]=[...n[k],{id:c.entityId,farmId:c.farmId,version:1,...v}]};
+ const patch=(k,x,v)=>{n[k]=n[k].map(y=>y.id===x.id&&y.farmId===x.farmId?{...y,...v,version:y.version+1}:y)};
+ const match=x=>x&&x.version===c.expectedVersion;
+ switch(c.kind){
+ case 'experiment.create':{
+ const cycle=p.cycleId?s.cycles.find(x=>x.id===p.cycleId&&x.farmId===c.farmId):null;
+ if(!fresh('experiments')||!label(p.title)||!categories.includes(p.category)||!label(p.hypothesis)||p.cycleId&&!cycle)return fail('INVALID_EXPERIMENT');
+ add('experiments',{title:p.title.trim(),category:p.category,hypothesis:p.hypothesis.trim(),cycleId:cycle?.id??null,status:'draft',mode:'simulation_only'});break;}
+ case 'experiment.start':{
+ const e=get('experiments');if(!match(e)||e.status!=='draft'||!label(p.control)||!label(p.variant)||p.control.trim()===p.variant.trim())return fail('INVALID_PROTOCOL');
+ patch('experiments',e,{control:p.control.trim(),variant:p.variant.trim(),status:'running'});break;}
+ case 'experiment.run':{
+ const e=get('experiments',p.experimentId);if(!fresh('trialRuns')||!e||e.status!=='running'||!['control','variant'].includes(p.arm)||!day(p.date))return fail('INVALID_RUN');
+ let result;try{result=scenario(p.inputs)}catch{return fail('INVALID_SCENARIO')}
+ add('trialRuns',{experimentId:e.id,arm:p.arm,date:p.date,inputs:{...p.inputs},result,mode:'simulation_only'});break;}
+ case 'experiment.close':{
+ const e=get('experiments');if(!match(e)||e.status!=='running'||!label(p.conclusion)||!['control','variant'].every(arm=>n.trialRuns.some(r=>r.experimentId===e.id&&r.farmId===c.farmId&&r.arm===arm)))return fail('INCOMPLETE_TRIAL');
+ patch('experiments',e,{status:'closed',conclusion:p.conclusion.trim()});break;}
+ case 'case.create':{
+ const cycle=s.cycles.find(x=>x.id===p.cycleId&&x.farmId===c.farmId);
+ if(!fresh('cases')||!cycle||!label(p.subject)||!day(p.date)||p.date<cycle.start||!label(p.symptoms)||!['self','expert'].includes(p.mode))return fail('INVALID_CASE');
+ add('cases',{cycleId:cycle.id,subject:p.subject.trim(),symptoms:p.symptoms.trim(),date:p.date,mode:p.mode,status:'open',diagnosis:null});break;}
+ case 'care.record':{
+ const x=get('cases',p.caseId);
+ if(!fresh('careEvents')||!x||x.status!=='open'||!day(p.date)||p.date<x.date||!int(p.severity)||p.severity>5||!label(p.note)||!['observation','action_declared','followup'].includes(p.type))return fail('INVALID_CARE');
+ add('careEvents',{caseId:x.id,date:p.date,severity:p.severity,note:p.note.trim(),type:p.type,verification:'declared'});break;}
+ case 'case.close':{
+ const x=get('cases');if(!match(x)||x.status!=='open'||!label(p.reference)||!['improved_declared','referred','stopped'].includes(p.outcome)||!n.careEvents.some(y=>y.caseId===x.id&&y.farmId===c.farmId&&y.type==='followup'))return fail('FOLLOWUP_REQUIRED');
+ patch('cases',x,{status:'closed',outcome:p.outcome,reference:p.reference.trim(),verifiedCure:false});break;}
+ case 'expert.create':
+ if(!fresh('experts')||!label(p.name)||!specialties.includes(p.specialty)||!coordinate(p.lat,p.lon)||!label(p.contactAlias))return fail('INVALID_EXPERT');
+ add('experts',{name:p.name.trim(),specialty:p.specialty,lat:p.lat,lon:p.lon,contactAlias:p.contactAlias.trim(),verified:false,mode:'fixture_only'});break;
+ case 'grant.create':{
+ const x=get('cases',p.caseId),e=get('experts',p.expertId);
+ if(!fresh('grants')||!x||x.status!=='open'||!e||p.consent!==true||!day(p.expires)||p.expires<x.date||!Array.isArray(p.fields)||!p.fields.length||p.fields.some(f=>!['subject','observations'].includes(f)))return fail('INVALID_GRANT');
+ add('grants',{caseId:x.id,expertId:e.id,fields:[...new Set(p.fields)],expires:p.expires,status:'draft_local',remoteAccess:false});break;}
+ case 'grant.revoke':{
+ const g=get('grants');if(!match(g)||g.status!=='draft_local')return fail('INVALID_GRANT');
+ patch('grants',g,{status:'revoked',remoteAccess:false});break;}
+ case 'consult.create':{
+ const g=get('grants',p.grantId);if(!fresh('consults')||!g||g.status!=='draft_local'||!day(p.date)||p.date>g.expires||!label(p.note)||!n.cases.some(x=>x.id===g.caseId&&x.farmId===c.farmId&&x.status==='open'))return fail('INVALID_CONSULT');
+ add('consults',{caseId:g.caseId,expertId:g.expertId,grantId:g.id,date:p.date,note:p.note.trim(),status:'draft_local',notificationSent:false});break;}
+ case 'coach.create':
+ if(!fresh('coach')||!label(p.goal)||!label(p.region)||!int(p.budgetXaf)||!['none','owned','rent','partner'].includes(p.land)||!label(p.track))return fail('INVALID_PROFILE');
+ add('coach',{goal:p.goal.trim(),region:p.region.trim(),budgetXaf:p.budgetXaf,land:p.land,track:p.track.trim(),stage:0,evidence:[],mode:'guided_checklist'});break;
+ case 'coach.advance':{
+ const x=get('coach');if(!match(x)||x.stage>=stages.length||!label(p.reference)||p.confirm!==true||x.stage===2&&p.landChecked!==true)return fail('PREREQUISITE_REQUIRED');
+ patch('coach',x,{stage:x.stage+1,evidence:[...x.evidence,{stage:x.stage,reference:p.reference.trim(),verification:'self_declared'}]});break;}
+ case 'resource.add':{
+ const key=resourceKey(p.url);if(!fresh('resources')||!key||!label(p.title)||!label(p.topic)||!label(p.publisher)||n.resources.some(x=>x.key===key))return fail('INVALID_OR_DUPLICATE_RESOURCE');
+ add('resources',{key,title:p.title.trim(),topic:p.topic.trim(),publisher:p.publisher.trim(),url:'https://www.youtube.com/watch?v='+key.slice(8),status:'pending_review',offlineAllowed:false});break;}
+ case 'study.complete':{
+ const x=get('resources',p.resourceId);if(!fresh('study')||!x||!label(p.note)||!day(p.date))return fail('INVALID_STUDY');
+ add('study',{resourceId:x.id,date:p.date,note:p.note.trim(),status:'self_declared',credential:false});break;}
+ default:return fail('UNKNOWN_KIND');
+ }
+ return {ok:true,state:{...s,...n,outbox:[...s.outbox,{id:c.id,command:JSON.parse(JSON.stringify(c)),state:'local_only'}]}};
+}
