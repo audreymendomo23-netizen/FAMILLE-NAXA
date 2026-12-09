@@ -8,7 +8,7 @@ import {createDurableTreasury,recoveryMessage} from "./durable-treasury.mjs";
 import {OfflineCapturePanel} from "./offline-capture-panel";
 import {OperationsPanel} from "./operations-panel";
 import {ConnectedBusiness} from "./connected-business";
-import {readOrganizationSubscription} from "./central-contract.mjs";
+import {readOrganizationSubscription,createBillingEvidence} from "./central-contract.mjs";
 import {createWorkspaceBridge} from "./workspace-bridge.mjs";
 const fmt=(n:number|string)=>new Intl.NumberFormat("fr-CM").format(BigInt(n))+" FCFA";
 const month=()=>new Intl.DateTimeFormat("sv-SE",{timeZone:"Africa/Douala"}).format(new Date()).slice(0,7)+"-01";
@@ -27,12 +27,31 @@ export function ConnectedWorkspace({invoke}:{invoke:(op:string,args:Record<strin
  const chosen=ctx?.sites.find((x:any)=>x.site_id===site&&x.read);
  return <main className="k-shell"><header><strong>KIOSKO</strong><span>Espace connecté</span></header>
  {error&&<p role="alert">{error}</p>}{!ctx&&<button onClick={()=>R(x=>x+1)}>Vérifier la session</button>}
- {ctx&&!chosen&&<><p>Aucun établissement opérationnel autorisé. Contactez votre administrateur.</p><BillingOnly context={ctx} invoke={invoke}/></>}
+ {ctx&&!chosen&&<><p>Aucun établissement opérationnel autorisé. Contactez votre administrateur.</p><BillingOnly context={ctx} invoke={invoke} onReload={()=>R(x=>x+1)}/></>}
  {chosen&&<ScopedWorkspace key={ctx.actor+":"+chosen.org_id+":"+site} context={ctx} chosen={chosen} invoke={invoke} changeSite={S}/>}
  </main>;
 }
-function BillingOnly({context,invoke}:any){
- const [billing,L]=useState<any>(null),[status,M]=useState("");return <section className="k-panel"><h2>Abonnements</h2>{(context.billing_orgs??[]).map((o:any)=><button key={o.org_id} onClick={async()=>{L(null);M("");try{L(await readOrganizationSubscription({orgId:o.org_id,appId:context.app_id},invoke))}catch{M("Abonnement indisponible")}}}>{o.name}</button>)}{billing&&<><p>{billing.workspace_allowed?"Accès autorisé":"Accès métier suspendu"}</p>{billing.subscriptions.map((x:any)=><p key={x.id}>{x.plan_code} · {x.status} · {fmt(x.amount_xaf)}</p>)}</>}<p role="status">{status}</p></section>
+function BillingEvidencePanel({orgId,appId,userId,invoke,disabled=false}:any){
+ const bridge=React.useMemo(()=>createBillingEvidence({orgId,appId,userId},invoke),[orgId,appId,userId,invoke]);
+ const [history,H]=useState<any[]>([]),[claims,C]=useState<any[]>([]),[intent,I]=useState(""),[provider,P]=useState("OM"),[reference,F]=useState(""),[amount,A]=useState(""),[status,M]=useState(""),[busy,B]=useState(false),[loaded,L]=useState(false);
+ const pending=useRef<Record<string,unknown>|null>(null),guard=useRef(false);
+ async function refresh(){const [h,c]=await Promise.all([bridge.history(),bridge.claims()]);H(h);C(c);L(true)}
+ async function run(fn:()=>Promise<void>){if(guard.current||disabled)return;guard.current=true;B(true);M("");try{await fn()}catch{M(pending.current?"Réponse non confirmée. Reprendre le même justificatif ou vérifier son état.":"Accès ou données indisponibles.")}finally{guard.current=false;B(false)}}
+ async function send(){await run(async()=>{if(!pending.current){const selected=history.find(x=>x.id===intent&&["pending","submitted","matched"].includes(x.status));if(!selected)throw Error("INVALID_INTENT");if(!/^\d+$/.test(amount))throw Error("INVALID_AMOUNT");pending.current=bridge.prepare(intent,provider,reference,Number(amount),crypto.randomUUID())}const r=await bridge.submit(pending.current);pending.current=null;F("");A("");M(r.amount_matches?"Justificatif enregistré, en attente de rapprochement.":"Justificatif enregistré : montant à examiner.");await refresh()})}
+ const locked=busy||disabled,fieldsLocked=locked||!!pending.current;
+ return <section className="k-panel"><h3>Justificatifs de paiement My NAXA</h3><p>Déclarez uniquement un règlement déjà effectué. Ne saisissez jamais de PIN, OTP ou SMS brut. Aucun paiement ni activation ne sera déclenché ici.</p>
+ <button disabled={locked} onClick={()=>run(async()=>{await refresh();if(pending.current){const c=(await bridge.claims()).find(x=>x.event_id===pending.current?.p_id&&x.intent_id===pending.current?.p_intent&&x.provider===pending.current?.p_provider&&x.reference===pending.current?.p_reference&&x.amount_xaf===String(pending.current?.p_amount));if(c){pending.current=null;F("");A("");M("Justificatif retrouvé dans le registre.")}}})}>Actualiser les intentions et justificatifs</button>
+ {loaded&&<><label>Intention de paiement<select disabled={fieldsLocked} value={intent} onChange={e=>I(e.target.value)}><option value="">Choisir</option>{history.filter(x=>["pending","submitted","matched"].includes(x.status)).map(x=><option key={x.id} value={x.id}>{fmt(x.amount_xaf)} · {x.status} · {x.id.slice(-8)}</option>)}</select></label>
+ <label>Réseau<select disabled={fieldsLocked} value={provider} onChange={e=>P(e.target.value)}><option value="OM">Orange Money</option><option value="MTN">MTN MoMo</option></select></label>
+ <label>Référence opérateur<input disabled={fieldsLocked} value={reference} maxLength={64} onChange={e=>F(e.target.value)}/></label><label>Montant réellement réglé (FCFA)<input disabled={fieldsLocked} inputMode="numeric" value={amount} onChange={e=>A(e.target.value)}/></label>
+ <button disabled={locked||!pending.current&&(!intent||!reference||!amount)} onClick={send}>{pending.current?"Reprendre le même justificatif":"Déclarer le justificatif"}</button>
+ {claims.length===0&&<p>Aucun justificatif enregistré.</p>}{claims.map(x=><article key={x.event_id}><p>{x.provider} · {x.reference} · {fmt(x.amount_xaf)} · {x.status==="canonical_match"?"Rapprochement central confirmé":"À examiner"}</p>{x.acknowledged_at?<p>Accusé local enregistré.</p>:x.status==="canonical_match"&&<button disabled={fieldsLocked} onClick={()=>run(async()=>{await bridge.acknowledge(x.event_id);await refresh()})}>Enregistrer l’accusé local</button>}</article>)}</>}
+ <p role="status">{status}</p></section>
+}
+function BillingOnly({context,invoke,onReload}:any){
+ const [billing,L]=useState<any>(null),[status,M]=useState(""),[busy,B]=useState(false),[org,O]=useState("");
+ const guard=useRef(false);
+ return <section className="k-panel"><h2>Abonnements</h2>{(context.billing_orgs??[]).map((o:any)=><button disabled={busy} key={o.org_id} onClick={async()=>{if(guard.current)return;guard.current=true;B(true);L(null);O("");M("");try{L(await readOrganizationSubscription({orgId:o.org_id,appId:context.app_id},invoke));O(o.org_id)}catch{M("Abonnement indisponible")}finally{guard.current=false;B(false)}}}>{o.name}</button>)}{billing&&<><p>{billing.workspace_allowed?"Accès autorisé":"Accès métier suspendu"}</p>{billing.subscriptions.map((x:any)=><p key={x.id}>{x.plan_code} · {x.status} · {fmt(x.amount_xaf)}</p>)}<button onClick={onReload}>Revérifier mon accès auprès de My NAXA</button></>}{org&&<BillingEvidencePanel key={org} orgId={org} appId={context.app_id} userId={context.actor} invoke={invoke}/>}<p role="status">{status}</p></section>
 }
 function ScopedWorkspace({context,chosen,invoke,changeSite}:any){
  const [bridge]=useState(()=>createWorkspaceBridge({appCode:"kiosko",orgId:chosen.org_id,appId:context.app_id,siteId:chosen.site_id,userId:context.actor},invoke));
@@ -70,6 +89,7 @@ function ScopedWorkspace({context,chosen,invoke,changeSite}:any){
  <p role="status">{status}</p>{!ready&&!busy&&<button onClick={()=>location.reload()}>Réessayer la récupération sécurisée</button>}{ready&&!data&&!busy&&<button onClick={()=>run(load)}>Recharger les soldes</button>}</section>
  <section className="k-panel"><h2>Abonnement</h2><button disabled={locked} onClick={()=>run(async()=>L(await bridge.subscription()))}>Consulter l’abonnement</button>{billing&&<><p>{billing.workspace_allowed?"Accès autorisé":"Accès indisponible"}</p>{billing.subscriptions.map((x:any)=><p key={x.id}>{x.plan_code} · {x.status} · {fmt(x.amount_xaf)}</p>)}</>}
  <h2>Budget mensuel</h2><button disabled={locked} onClick={()=>run(async()=>G(await bridge.budget(month())))}>Consulter le budget</button>{budget&&<ul>{budget.lines.map((x:any)=><li key={x.category}>{x.category} : {x.budget_xaf===null?"Non défini":fmt(x.budget_xaf)} · Charges déclarées {fmt(x.declared_expense_xaf)}</li>)}</ul>}</section>
+ <BillingEvidencePanel orgId={chosen.org_id} appId={context.app_id} userId={context.actor} invoke={invoke} disabled={locked}/>
  <section className="k-panel"><h2>Export du journal déclaratif</h2>{["pdf","xlsx"].map(f=><button key={f} disabled={locked} onClick={()=>run(async()=>{await exportConnectedJournal({appCode:"kiosko",orgId:chosen.org_id,appId:context.app_id,siteId:chosen.site_id,userId:context.actor},invoke,f);M("Export du journal effectué.")})}>{f.toUpperCase()}</button>)}<p>100 premiers enregistrements au maximum. Aucun paiement opérateur confirmé.</p></section>
  {chosen.write&&<OfflineCapturePanel scope={{appCode:"kiosko",orgId:chosen.org_id,appId:context.app_id,siteId:chosen.site_id,userId:context.actor}} invoke={invoke} disabled={locked} onSynced={load}/>}
  <OperationsPanel scope={{appCode:"kiosko",orgId:chosen.org_id,appId:context.app_id,siteId:chosen.site_id,userId:context.actor}} invoke={invoke} disabled={locked}/>
