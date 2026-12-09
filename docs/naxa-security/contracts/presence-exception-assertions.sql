@@ -29,4 +29,23 @@ do $q$declare v jsonb;begin
  v:=public.sec_presence_report('10000000-0000-0000-0000-000000000421','20000000-0000-0000-0000-000000000421','40000000-0000-0000-0000-000000000422');if v->>'attendance_status'<>'absence_reviewed' or v->'worked_seconds'<>'null'::jsonb then raise exception 'absence disposition %',v;end if;
  if exists(select 1 from public.sec_attendance_drafts where organization_id='10000000-0000-0000-0000-000000000421') then raise exception 'fabricated GPS';end if;
 end $q$;
+select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000422',true);
+do $q$declare o uuid:='10000000-0000-0000-0000-000000000421';s uuid:='20000000-0000-0000-0000-000000000421';sh uuid:='40000000-0000-0000-0000-000000000421';e uuid:='50000000-0000-0000-0000-000000000425';d jsonb;v jsonb;begin
+ d:=jsonb_build_object('starts_at',now()-interval '1 hour','ends_at',now()-interval '30 minutes','reason','QA additional duty');
+ v:=public.sec_presence_overtime(o,s,'submit',e,sh,d);
+ if v->'result'->>'seconds'<>'1800' or v->'result'->>'state'<>'pending_review' or v<>public.sec_presence_overtime(o,s,'submit',e,sh,d) then raise exception 'overtime declaration';end if;
+ begin perform public.sec_presence_overtime(o,s,'submit',gen_random_uuid(),sh,d);raise exception 'duplicate claim accepted';exception when unique_violation then null;end;
+ begin perform public.sec_presence_overtime(o,s,'review',gen_random_uuid(),sh,jsonb_build_object('claim_id',e,'decision','approved','reason','self'));raise exception 'self review';exception when insufficient_privilege then null;end;
+end $q$;
+select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000423',true);
+do $q$begin begin perform public.sec_presence_overtime('10000000-0000-0000-0000-000000000421','20000000-0000-0000-0000-000000000421','list',null,'40000000-0000-0000-0000-000000000421');raise exception 'foreign worker overtime';exception when insufficient_privilege then null;end;end $q$;
+select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000421',true);
+do $q$declare o uuid:='10000000-0000-0000-0000-000000000421';s uuid:='20000000-0000-0000-0000-000000000421';sh uuid:='40000000-0000-0000-0000-000000000421';e uuid:=gen_random_uuid();d jsonb:='{"claim_id":"50000000-0000-0000-0000-000000000425","decision":"approved","reason":"QA independent approval"}';v jsonb;begin
+ v:=public.sec_presence_overtime(o,s,'review',e,sh,d);
+ if v->'result'->>'state'<>'approved' or v->>'payroll_instruction'<>'false' or v<>public.sec_presence_overtime(o,s,'review',e,sh,d) then raise exception 'overtime approval';end if;
+ if public.sec_presence_report(o,s,sh)->>'worked_seconds'<>'18000' then raise exception 'ordinary attendance modified';end if;
+ begin perform public.sec_presence_overtime(o,s,'review',gen_random_uuid(),sh,d);raise exception 'second review';exception when unique_violation then null;end;
+end $q$;
+select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000422',true);
+do $q$begin if public.sec_presence_overtime('10000000-0000-0000-0000-000000000421','20000000-0000-0000-0000-000000000421','list',null,'40000000-0000-0000-0000-000000000421')->'result'->0->>'decision'<>'approved' then raise exception 'worker decision missing';end if;end $q$;
 reset role;rollback;

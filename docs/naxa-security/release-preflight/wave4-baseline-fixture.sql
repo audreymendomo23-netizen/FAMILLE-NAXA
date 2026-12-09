@@ -1,5 +1,7 @@
 -- Disposable CI restoration only: reconstruct historical function bodies.
 BEGIN;
+DROP FUNCTION public.sec_presence_overtime(uuid,uuid,text,uuid,uuid,jsonb);
+DROP FUNCTION sec_private.presence_overtime(uuid,uuid,text,uuid,uuid,jsonb);
 DROP FUNCTION public.sec_presence_period(uuid,uuid,timestamptz,timestamptz);
 create or replace function sec_private.erp_action(p_org uuid,p_site uuid,p_event uuid,p_op text,p_target uuid,p_detail jsonb) returns jsonb language plpgsql security definer set search_path=pg_catalog as $f$
 declare r text;old public.sec_erp_events%rowtype;h text;out jsonb;sh public.sec_shifts%rowtype;w public.sec_work_orders%rowtype;m public.sec_maintenance_details%rowtype;agent uuid;dev uuid;st timestamptz;en timestamptz;label_value text;diag text;amount bigint;next_state text;

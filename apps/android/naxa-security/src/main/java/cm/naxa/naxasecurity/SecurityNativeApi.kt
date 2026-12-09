@@ -113,6 +113,9 @@ internal object SecurityNativeApi {
  suspend fun evidencePolicy(s:SecurityNativeSession,site:SecurityNativeSite,body:JSONObject):JSONObject=withContext(Dispatchers.IO){
   checkScope(s,site);val p=JSONObject(body.toString()).put("p_org",site.organization).put("p_site",site.id);val v=JSONObject(call("/rest/v1/rpc/sec_evidence_site_policy",s.token,p));check(v.optString("organization_id")==site.organization&&v.optString("site_id")==site.id&&v.optString("actor_id")==s.user&&v.opt("preview_only")==true&&v.opt("commercial_quota")==false);v
  }
+ suspend fun presenceOvertime(s:SecurityNativeSession,site:SecurityNativeSite,body:JSONObject):JSONObject=withContext(Dispatchers.IO){
+  checkScope(s,site);val p=JSONObject(body.toString()).put("p_org",site.organization).put("p_site",site.id);val v=JSONObject(call("/rest/v1/rpc/sec_presence_overtime",s.token,p));check(v.optString("organization_id")==site.organization&&v.optString("site_id")==site.id&&v.optString("actor_id")==s.user&&v.optString("operation")==p.optString("p_op")&&v.optString("shift_id")==p.optString("p_shift")&&v.opt("event_id")==p.opt("p_event")&&v.opt("payroll_instruction")==false&&v.opt("physical_presence_certified")==false);v
+ }
  suspend fun presenceException(s:SecurityNativeSession,site:SecurityNativeSite,body:JSONObject):JSONObject=withContext(Dispatchers.IO){
   checkScope(s,site);val p=JSONObject(body.toString()).put("p_org",site.organization).put("p_site",site.id);val v=JSONObject(call("/rest/v1/rpc/sec_presence_exception",s.token,p));check(v.optString("organization_id")==site.organization&&v.optString("site_id")==site.id&&v.optString("actor_id")==s.user&&v.optString("shift_id")==p.optString("p_shift")&&v.optString("operation")==p.optString("p_op")&&v.opt("physical_presence_certified")==false);v
  }
