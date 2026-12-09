@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {route,makeTask,toggleTask,pending} from '../domain.mjs';
+test('four routes and safe fallback',()=>{for(const key of ['today','farm','market','assistant'])assert.equal(route('#'+key),key);assert.equal(route('#bad'),'today');});
+test('validated local task',()=>{const t=makeTask('  Semis  ','id','2026-12-09T00:00:00Z');assert.equal(t.title,'Semis');assert.equal(t.completed,false);assert.throws(()=>makeTask(' ','id','date'));assert.throws(()=>makeTask('a'.repeat(121),'id','date'));});
+test('toggle only matching task without mutation',()=>{const a=makeTask('A','a','date'),b=makeTask('B','b','date');const next=toggleTask([a,b],'a');assert.equal(a.completed,false);assert.equal(next[0].completed,true);assert.equal(next[1].completed,false);assert.equal(pending(next),1);});

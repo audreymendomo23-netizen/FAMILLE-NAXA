@@ -1,0 +1,2 @@
+# KULTIVA Web/PWA
+From this directory: npm test; npm run build (syntax checks only); npm run dev then localhost:8080. No runtime dependencies. Demo shell with four hash routes, responsive rail and extra panel, local tasks in IndexedDB, static service worker, reduced motion and dark theme. Not connected to Supabase or AI. Use fictitious labels only. First load needs network; test install/relaunch offline separately. Fonts and material symbols not bundled yet. No deployment authorized.

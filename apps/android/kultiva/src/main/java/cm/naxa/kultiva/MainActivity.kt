@@ -1,0 +1,171 @@
+package cm.naxa.kultiva
+
+import android.os.Bundle
+import android.content.Context
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.core.spring
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.List
+import androidx.compose.material.icons.filled.ShoppingCart
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import androidx.navigation3.runtime.NavKey
+import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
+import androidx.navigation3.ui.NavDisplay
+import kotlinx.serialization.Serializable
+import kotlinx.coroutines.delay
+import java.util.UUID
+import org.json.JSONArray
+import org.json.JSONObject
+
+@Serializable data object Today : NavKey
+@Serializable data object Farm : NavKey
+@Serializable data object Market : NavKey
+@Serializable data object Assistant : NavKey
+@Serializable data class Detail(val section: String) : NavKey
+
+data class DemoTask(val id: String, val title: String, val completed: Boolean = false)
+class DemoTasks(context: Context) {
+    private val prefs = context.getSharedPreferences("kultiva_demo_tasks", Context.MODE_PRIVATE)
+    fun load(): List<DemoTask> = runCatching {
+        val a = JSONArray(prefs.getString("tasks", "[]") ?: "[]")
+        List(a.length()) { i -> a.getJSONObject(i).let { DemoTask(it.getString("id"), it.getString("title"), it.getBoolean("completed")) } }
+    }.getOrDefault(emptyList())
+    fun save(tasks: List<DemoTask>) {
+        val a = JSONArray()
+        tasks.forEach { a.put(JSONObject().put("id", it.id).put("title", it.title).put("completed", it.completed)) }
+        prefs.edit().putString("tasks", a.toString()).apply()
+    }
+}
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        installSplashScreen()
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent { KultivaTheme { KultivaApp() } }
+    }
+}
+@Composable private fun KultivaTheme(content: @Composable () -> Unit) {
+    val context = LocalContext.current
+    val dark = isSystemInDarkTheme()
+    val dynamic = false // explicit opt-in setting planned; brand first
+    val scheme = if (dynamic && android.os.Build.VERSION.SDK_INT >= 31) {
+        if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+    } else if (dark) darkColorScheme(primary = Color(0xFFA9D3AD), background = Color(0xFF101C17), surface = Color(0xFF182820))
+    else lightColorScheme(primary = Color(0xFF386A4B), secondaryContainer = Color(0xFFDCEAD9), background = Color(0xFFF5F7F1), surface = Color.White)
+    MaterialTheme(colorScheme = scheme, content = content)
+}
+@Composable private fun KultivaApp() {
+    val context = LocalContext.current
+    val store = remember { DemoTasks(context) }
+    var tasks by remember { mutableStateOf(store.load()) }
+    var selected by rememberSaveable { mutableIntStateOf(0) }
+    val today = rememberNavBackStack(Today)
+    val farm = rememberNavBackStack(Farm)
+    val market = rememberNavBackStack(Market)
+    val assistant = rememberNavBackStack(Assistant)
+    val stacks = listOf(today, farm, market, assistant)
+    val stack = stacks[selected]
+    val holder = rememberSaveableStateHolder()
+    val labels = listOf("Aujourd’hui", "Exploitation", "Marché", "Assistant")
+    val icons = listOf(Icons.Default.Home, Icons.Default.List, Icons.Default.ShoppingCart, Icons.Default.Info)
+    var input by rememberSaveable { mutableStateOf("") }
+    var showTask by rememberSaveable { mutableStateOf(false) }
+    val open: (String) -> Unit = { stack.add(Detail(it)) }
+    if (showTask) AlertDialog(onDismissRequest = { showTask = false }, title = { Text("Nouvelle tâche de démonstration") },
+        text = { OutlinedTextField(value = input, onValueChange = { input = it.take(120) }, label = { Text("Libellé fictif") }) },
+        confirmButton = { TextButton(enabled = input.isNotBlank(), onClick = {
+            tasks = tasks + DemoTask(UUID.randomUUID().toString(), input.trim()); store.save(tasks); input = ""; showTask = false
+        }) { Text("Enregistrer") } }, dismissButton = { TextButton(onClick = { showTask = false }) { Text("Annuler") } })
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val wide = maxWidth >= 840.dp
+        Scaffold(containerColor = MaterialTheme.colorScheme.background,
+            topBar = { Row(Modifier.fillMaxWidth().statusBarsPadding().padding(16.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                Column { Text("KULTIVA", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary); Text("Espace de démonstration") }
+                Row { IconButton(onClick = { open("Notifications") }) { Icon(Icons.Default.Notifications, "Notifications") }; IconButton(onClick = { open("Profil") }) { Icon(Icons.Default.Person, "Profil") } }
+            } },
+            bottomBar = { if (!wide) NavigationBar { labels.forEachIndexed { index, label -> NavigationBarItem(selected == index, { selected = index }, { Icon(icons[index], null) }, label = { Text(label) }) } } }
+        ) { padding ->
+            Row(Modifier.fillMaxSize().padding(padding)) {
+                if (wide) NavigationRail { labels.forEachIndexed { index, label -> NavigationRailItem(selected == index, { selected = index }, { Icon(icons[index], null) }, label = { Text(label) }) } }
+                Box(Modifier.weight(1f).fillMaxHeight()) {
+                    holder.SaveableStateProvider(selected) {
+                        NavDisplay(backStack = stack, onBack = { if (stack.size > 1) stack.removeAt(stack.lastIndex) },
+                            entryDecorators = listOf(rememberSaveableStateHolderNavEntryDecorator()),
+                            entryProvider = entryProvider {
+                                entry<Today> { Dashboard(tasks, { showTask = true }, open, { id -> tasks = tasks.map { if (it.id == id) it.copy(completed = !it.completed) else it }; store.save(tasks) }) }
+                                entry<Farm> { Module("Exploitation", "Parcelles, cycles et journal à construire.", { showTask = true }) }
+                                entry<Market> { Module("Marché", "Offres et commandes non connectées.", { open("Catalogue — à construire") }) }
+                                entry<Assistant> { Module("Assistant", "Aucun moteur IA actif. Conseils non disponibles.", { open("Aide") }) }
+                                entry<Detail> { key -> Module(key.section, "Fonction de démonstration ; intégration métier à construire.", { if (stack.size > 1) stack.removeAt(stack.lastIndex) }, "Retour") }
+                            })
+                    }
+                }
+                if (wide) Column(Modifier.weight(0.65f).fillMaxHeight().padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text("Vue complémentaire", style = MaterialTheme.typography.headlineSmall)
+                    Text("Tâches locales : ${tasks.count { !it.completed }} à faire")
+                    Text("Aucune donnée serveur ni satellite connectée.")
+                }
+            }
+        }
+    }
+}
+@Composable private fun Dashboard(tasks: List<DemoTask>, add: () -> Unit, open: (String) -> Unit, toggle: (String) -> Unit) {
+    var reveal by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { delay(40); reveal = true }
+    LazyColumn(state = rememberLazyListState(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        item { Text("Bonjour, cultivateur", style = MaterialTheme.typography.headlineMedium); Text("Votre journée, en un regard") }
+        item {
+            AnimatedVisibility(reveal, enter = fadeIn() + slideInVertically(animationSpec = spring()) { it / 4 }) {
+                Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary), shape = RoundedCornerShape(28.dp)) {
+                    Column(Modifier.fillMaxWidth().padding(24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text("MON EXPLOITATION", color = MaterialTheme.colorScheme.onPrimary)
+                        Text("Préparer la prochaine action", color = MaterialTheme.colorScheme.onPrimary, style = MaterialTheme.typography.headlineSmall)
+                        Text("Données fictives • aucune mesure en direct", color = MaterialTheme.colorScheme.onPrimary)
+                    }
+                }
+            }
+        }
+        item { Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            OutlinedButton(onClick = { open("Observer") }, modifier = Modifier.weight(1f)) { Text("Observer") }
+            OutlinedButton(onClick = add, modifier = Modifier.weight(1f)) { Text("Tâche") }
+            OutlinedButton(onClick = { open("Vendre") }, modifier = Modifier.weight(1f)) { Text("Vendre") }
+        } }
+        item { Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Card(Modifier.weight(1f)) { Column(Modifier.padding(16.dp)) { Text("Tâches à faire"); Text(tasks.count { !it.completed }.toString(), style = MaterialTheme.typography.headlineMedium) } }
+            Card(Modifier.weight(1f)) { Column(Modifier.padding(16.dp)) { Text("Récolte"); Text("—", style = MaterialTheme.typography.headlineMedium) } }
+        } }
+        item { Text("Mon journal local", style = MaterialTheme.typography.titleLarge); if (tasks.isEmpty()) Text("Aucune tâche enregistrée.") }
+        items(tasks, key = { it.id }) { task -> Row { Checkbox(task.completed, { toggle(task.id) }); Text(task.title, Modifier.padding(top = 12.dp)) } }
+    }
+}
+@Composable private fun Module(title: String, body: String, action: () -> Unit, label: String = "Ouvrir") {
+    Column(Modifier.fillMaxSize().padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Text(title, style = MaterialTheme.typography.headlineMedium); Text(body); Button(onClick = action) { Text(label) }
+    }
+}

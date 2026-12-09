@@ -1,0 +1,7 @@
+# KULTIVA — Design direction / Terra Sage
+[V] Mobile First, quatre onglets, trois actions, navigation adaptative, Material 3.
+[P] Palette : primary #386A4B, sage #DCEAD9, ink #192B25, slate #475C64, background #F5F7F1, surface #FFFFFF, dark #101C17, accent #D9E79D. Erreur #B3261E ; ne jamais coder l'état par couleur seule. Respect AA, 48dp cibles tactiles, 200% texte, clavier et TalkBack.
+Titres/montants Plus Jakarta Sans 600/700, texte Inter 400/500 : versions OFL à intégrer localement et attribuer, fallback système tant qu'absentes. Material Symbols Rounded outlined/filled : ressources locales à intégrer ; prototype emploie symboles/textes de secours.
+Bento : header accueil + profil/cloche, carte dominante prochaine action (données démo explicitement), actions Observer/Tâche/Vendre, activités et deux KPI. Navigation Aujourd’hui/Exploitation/Marché/Assistant. Profil hors onglets. En large : rail + panneaux côte à côte, pas de masquage des actions. Mode sombre par défaut système, palette dynamique Android optionnelle sous contrôle de contraste.
+Motion : splash OS logo puis morph/translation vers marque (transition complète à construire) ; cascade 35–60ms, maximum 350ms ; spring doux, shared elements photo→détail, predictive back Nav3 ; respecter animation scale/reduced motion. Les démos ne prétendent pas encore implémenter chaque animation.
+États : vide, chargement, erreur, hors ligne, synchronisation, conflit, autorisation refusée, quota épuisé. Pas d'IA fictive. Aucun paiement réel.

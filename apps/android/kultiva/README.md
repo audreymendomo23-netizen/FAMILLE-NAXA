@@ -1,0 +1,2 @@
+# KULTIVA Android
+Projet Gradle isolé pour ne pas imposer une migration aux APK existantes. JDK17, SDK36, Gradle 8.13, AGP 8.13.2, Kotlin 2.2.21, Nav3 1.0.1. Depuis ce dossier : gradle assembleDebug (Gradle local requis, wrapper à intégrer après qualification). Ne pas publier l'APK. Splash système, Compose natif, quatre stacks, état sauvegardé, rail en large, tâches fictives persistées. Police/symboles OFL, shared elements, morph splash, cascade complète, vraie navigation list-detail adaptative et Room/synchronisation : à construire. Aucun build Android exécuté à l'écriture.
