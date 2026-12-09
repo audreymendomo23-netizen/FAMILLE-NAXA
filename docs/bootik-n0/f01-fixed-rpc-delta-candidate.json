@@ -1,0 +1,217 @@
+{
+  "status": "DRAFT_NOT_DEPLOYABLE",
+  "source": {
+    "branch": "work/bootik-n0-20261126",
+    "serviceBlob": "36b4f9ba33f2772edc4d0f5b6c634fdd0405ab86",
+    "edgeVersion": 6,
+    "edgeBundleSha256": "5c8efb1ad9337e419e7b4374d0ef0035019ef4f26316e97499febf4fb0bb000c",
+    "existingRpcCount": 113
+  },
+  "staticAudit": {
+    "sqlLiteralOccurrences": 129,
+    "unmatchedOccurrences": 20,
+    "typedPriority": 7,
+    "otherUnmatched": 9,
+    "excludedOccurrences": 4,
+    "limitations": "Static literal extraction; dynamic query branches, roles, actual SQL execution and output encoding require independent verification."
+  },
+  "priority": [
+    {
+      "id": "bk_r114",
+      "name": "bk_reserve_activation_attempt",
+      "role": "runtime",
+      "types": [
+        "uuid",
+        "uuid",
+        "uuid",
+        "bigint"
+      ],
+      "columns": {
+        "allowed": "boolean"
+      },
+      "q": "select bootik.bk_reserve_activation_attempt($1,$2,$3,$4) as allowed",
+      "line": 124
+    },
+    {
+      "id": "bk_r115",
+      "name": "bk_complete_setup",
+      "role": "security",
+      "types": [
+        "uuid",
+        "uuid",
+        "uuid",
+        "text",
+        "bigint",
+        "text",
+        "text",
+        "text"
+      ],
+      "columns": {
+        "changed": "boolean"
+      },
+      "q": "select bootik.bk_complete_setup($1,$2,$3,$4,$5,$6,$7,$8) as changed",
+      "line": 156
+    },
+    {
+      "id": "bk_r116",
+      "name": "bk_complete_recovery_v2",
+      "role": "security",
+      "types": [
+        "uuid",
+        "uuid",
+        "uuid",
+        "uuid",
+        "uuid",
+        "text",
+        "text",
+        "text",
+        "text"
+      ],
+      "columns": {
+        "completed": "boolean"
+      },
+      "q": "select bootik.bk_complete_recovery_v2($1,$2,$3,$4,$5,$6,$7,$8,$9) as completed",
+      "line": 370
+    },
+    {
+      "id": "bk_r117",
+      "name": "bk_consignment_return",
+      "role": "runtime",
+      "types": [
+        "uuid",
+        "uuid",
+        "uuid",
+        "uuid",
+        "uuid",
+        "jsonb"
+      ],
+      "columns": {
+        "data": "jsonb"
+      },
+      "q": "select bootik.bk_consignment_return($1,$2,$3,$4,$5,$6::jsonb) as data",
+      "line": 287
+    },
+    {
+      "id": "bk_r118",
+      "name": "bk_network_trade",
+      "role": "runtime",
+      "types": [
+        "uuid",
+        "uuid",
+        "uuid",
+        "uuid",
+        "uuid",
+        "jsonb"
+      ],
+      "columns": {
+        "data": "jsonb"
+      },
+      "q": "select bootik.bk_network_trade($1,$2,$3,$4,$5,$6::jsonb) as data",
+      "line": 291
+    },
+    {
+      "id": "bk_r119",
+      "name": "bk_network_invitation",
+      "role": "runtime",
+      "types": [
+        "uuid",
+        "uuid",
+        "uuid",
+        "uuid",
+        "uuid",
+        "jsonb"
+      ],
+      "columns": {
+        "data": "jsonb"
+      },
+      "q": "select bootik.bk_network_invitation($1,$2,$3,$4,$5,$6::jsonb) as data",
+      "line": 295
+    },
+    {
+      "id": "bk_r120",
+      "name": "bk_network_links",
+      "role": "runtime",
+      "types": [
+        "uuid",
+        "uuid",
+        "uuid",
+        "uuid",
+        "uuid"
+      ],
+      "columns": {
+        "data": "jsonb"
+      },
+      "q": "select bootik.bk_network_links($1,$2,$3,$4,$5) as data",
+      "line": 298
+    }
+  ],
+  "otherUnmatched": [
+    {
+      "q": "select bootik.bk_scope_stamp($1,$2,$3) as scope_stamp,(select function_code from bootik.bk_member_functions where organization_id=$1 and app_id=$2 and user_id=$3) as function_code,(extract(epoch from clock_timestamp())*1000)::bigint as server_now,coalesce((select offline_minutes from bootik.bk_security_settings where organization_id=$1 and app_id=$2),15) as offline_minutes,(select (extract(epoch from min(valid_until))*1000)::bigint from bootik.bk_member_sites where organization_id=$1 and app_id=$2 and user_id=$3 and (valid_from is null or valid_from<=now()) and valid_until>now()) as assignment_end,(select (extract(epoch from min(valid_from))*1000)::bigint from bootik.bk_member_sites where organization_id=$1 and app_id=$2 and user_id=$3 and valid_from>now() and (valid_until is null or valid_until>valid_from)) as assignment_start,(select count(*)::int from bootik.bk_member_sites where organization_id=$1 and app_id=$2 and user_id=$3 and (valid_from is null or valid_from<=now()) and (valid_until is null or valid_until>now())) as active_sites",
+      "line": 66
+    },
+    {
+      "q": "select c.*,m.role,coalesce(pc.version,0) as version,coalesce(pc.requires_change,false) as requires_change,pc.activation_expires_at from bootik.bk_credentials c join bootik.bk_members m using(organization_id,app_id,user_id) left join bootik.bk_password_controls pc using(organization_id,app_id,user_id) where c.identifier=$1 and m.active",
+      "line": 120
+    },
+    {
+      "q": "select c.salt_hex,c.verifier_hex,pc.version from bootik.bk_credentials c join bootik.bk_password_controls pc using(organization_id,app_id,user_id) where c.organization_id=$1 and c.app_id=$2 and c.user_id=$3 and pc.requires_change",
+      "line": 154
+    },
+    {
+      "q": "select c.salt_hex,c.verifier_hex,coalesce(pc.version,0) as version,pc.activation_expires_at from bootik.bk_credentials c left join bootik.bk_password_controls pc using(organization_id,app_id,user_id) where c.organization_id=$1 and c.app_id=$2 and c.user_id=$3",
+      "line": 159
+    },
+    {
+      "q": "select bootik.bk_has_capability($1,$2,$3,'finance') as enabled",
+      "line": 273
+    },
+    {
+      "q": "with eligible as (select a.id from bootik.bk_activities a join bootik.bk_activity_locations al on (al.activity_id,al.organization_id,al.app_id)=(a.id,a.organization_id,a.app_id) where a.organization_id=$1 and a.app_id=$2 and al.location_id=$4 and a.universe_code=$5 and a.status='active' and bootik.bk_can_access_activity($1,$2,$3,$4,a.id) and bootik.bk_resource_activity_access($1,$2,$3,$4,a.id)), sold as (select count(*)::text as sales_lines,coalesce(sum(s.total_fcfa),0)::text as revenue_fcfa from bootik.bk_sales s join eligible e on e.id=s.activity_id where s.organization_id=$1 and s.app_id=$2 and s.location_id=$4 and s.created_at>=(((now() at time zone 'Africa/Douala')::date-($6::int-1))::timestamp at time zone 'Africa/Douala') and s.created_at<=now())  , flags as (select bootik.bk_has_capability($1,$2,$5,'consolidation') as premium,bootik.bk_has_capability($1,$2,$5,'stock') as stock_allowed), physical as (select count(distinct (b.activity_id,b.item_id)) filter(where b.quantity_on_hand>0)::text as stocked_references,count(*) filter(where b.quantity_on_hand>0 and b.unit_cost_fcfa is null)::text as unknown_cost_balances,case when count(*) filter(where b.quantity_on_hand>0 and b.unit_cost_fcfa is null)>0 then null else coalesce(sum(b.quantity_on_hand*b.unit_cost_fcfa),0)::text end as physical_value_fcfa from bootik.bk_inventory_balances b join eligible e on e.id=b.activity_id where b.organization_id=$1 and b.app_id=$2 and b.location_id=$4 and bootik.bk_resource_catalog($1,$2,$3,$4,b.activity_id,b.storage_location_id) and (select premium and stock_allowed from flags)), transit as (select count(*)::text as outgoing_open_transfers,count(*) filter(where t.unit_cost_snapshot_fcfa is null)::text as unknown_cost_transfers,case when count(*) filter(where t.unit_cost_snapshot_fcfa is null)>0 then null else coalesce(sum((t.quantity-t.received)*t.unit_cost_snapshot_fcfa),0)::text end as transit_value_fcfa from bootik.bk_stock_transfers t join eligible e on e.id=t.activity_id join bootik.bk_inventory_balances b on (b.id,b.organization_id,b.app_id,b.activity_id,b.location_id)=(t.source_balance,t.organization_id,t.app_id,t.activity_id,t.source_site) where t.organization_id=$1 and t.app_id=$2 and t.source_site=$4 and t.quantity>t.received and bootik.bk_resource_catalog($1,$2,$3,$4,b.activity_id,b.storage_location_id) and (select premium and stock_allowed from flags)), posted_rows as (select f.id,f.activity_id,f.lines from bootik.bk_finance_entries f join eligible e on e.id=f.activity_id where f.organization_id=$1 and f.app_id=$2 and f.location_id=$4 and f.entry_date between (now() at time zone 'Africa/Douala')::date-($6::int-1) and (now() at time zone 'Africa/Douala')::date and (select premium from flags)), posted as (select count(*)::text as posted_entries from posted_rows), ledger as (select coalesce(sum((ln->>'debit_fcfa')::numeric),0)::text as debit_fcfa,coalesce(sum((ln->>'credit_fcfa')::numeric),0)::text as credit_fcfa,coalesce(sum(case when ac.category='revenue' then (ln->>'credit_fcfa')::numeric-(ln->>'debit_fcfa')::numeric else 0 end),0)::text as revenue_fcfa,coalesce(sum(case when ac.category='expense' then (ln->>'debit_fcfa')::numeric-(ln->>'credit_fcfa')::numeric else 0 end),0)::text as expense_fcfa,count(*) filter(where ac.id is null)::text as unmatched_lines from posted_rows f cross join lateral jsonb_array_elements(f.lines) ln left join bootik.bk_finance_accounts ac on ac.id=(ln->>'account_id')::uuid and ac.organization_id=$1 and ac.app_id=$2 and ac.activity_id=f.activity_id) select $5::text as universe,$6::int as days,now() as as_of,(select count(*)::int from eligible) as activity_count,sold.*,case when (select premium from flags) then jsonb_build_object('posted_entries',posted.posted_entries,'ledger',to_jsonb(ledger)||jsonb_build_object('start_date',((now() at time zone 'Africa/Douala')::date-($6::int-1))::text,'end_date',(now() at time zone 'Africa/Douala')::date::text),'inventory',case when (select stock_allowed from flags) then to_jsonb(physical)||to_jsonb(transit) else null end) else null end as consolidation from sold cross join physical cross join transit cross join posted cross join ledger",
+      "line": 274
+    },
+    {
+      "q": "select bootik.bk_assert_business_scope($1,$2,$3,$4,$5,'dashboard')",
+      "line": 277
+    },
+    {
+      "q": "with period as (select ((now() at time zone 'Africa/Douala')::date::timestamp at time zone 'Africa/Douala') as until_at,(((now() at time zone 'Africa/Douala')::date-$6::int)::timestamp at time zone 'Africa/Douala') as since_at), sold as (select b.item_id,sum(s.quantity) filter(where s.created_at>=p.since_at and s.created_at<p.until_at) as sold,min(s.created_at) as first_sale from bootik.bk_sales s join bootik.bk_inventory_balances b on (b.id,b.organization_id,b.app_id,b.activity_id,b.location_id)=(s.balance_id,s.organization_id,s.app_id,s.activity_id,s.location_id) cross join period p where s.organization_id=$1 and s.app_id=$2 and s.location_id=$4 and s.activity_id=$5 and bootik.bk_can_access_activity($1,$2,$3,$4,$5) and s.created_at<p.until_at group by b.item_id), stock as (select c.id,c.display_name,c.base_unit_code,r.safety_quantity,r.target_quantity,coalesce(sum(case when b.id is null or (b.lot_id is not null and (l.quality_state is distinct from 'available' or l.expires_at<current_date)) then 0 else greatest(0,b.quantity_on_hand-b.quantity_reserved-b.quantity_damaged) end),0) as available from bootik.bk_catalog_items c join bootik.bk_reorder_policies r on (r.item_id,r.organization_id,r.app_id,r.activity_id)=(c.id,c.organization_id,c.app_id,c.activity_id) and r.location_id=$4 left join bootik.bk_inventory_balances b on (b.item_id,b.organization_id,b.app_id,b.activity_id)=(c.id,c.organization_id,c.app_id,c.activity_id) and b.location_id=$4 left join bootik.bk_product_lots l on (l.id,l.item_id,l.organization_id,l.app_id,l.activity_id)=(b.lot_id,b.item_id,b.organization_id,b.app_id,b.activity_id) where c.organization_id=$1 and c.app_id=$2 and c.activity_id=$5 and c.status='active' and not c.is_serialized group by c.id,c.display_name,c.base_unit_code,r.safety_quantity,r.target_quantity), incoming as (select b.item_id,sum(o.quantity-o.received_quantity) as outstanding from bootik.bk_purchase_orders o join bootik.bk_inventory_balances b on (b.id,b.organization_id,b.app_id,b.activity_id,b.location_id)=(o.balance_id,o.organization_id,o.app_id,o.activity_id,o.location_id) where o.organization_id=$1 and o.app_id=$2 and o.location_id=$4 and o.activity_id=$5 and o.received_quantity<o.quantity group by b.item_id), estimates as (select t.*,s.sold,coalesce(i.outstanding,0) as outstanding,case when s.first_sale<=p.since_at and s.sold>0 then s.sold/$6::numeric end as daily from stock t left join sold s on s.item_id=t.id left join incoming i on i.item_id=t.id cross join period p) select id as item_id,display_name,base_unit_code,available::text,outstanding::text as open_purchase_quantity,case when daily is null then 'insufficient_history' else 'estimate' end as status,round(daily,6)::text as daily_demand,round(available/nullif(daily,0),2)::text as days_to_stockout,case when daily is not null then available-daily*$7::int<=safety_quantity end as at_risk,case when daily is not null then round(greatest(0,target_quantity-available+daily*$7::int),6)::text end as suggested_before_inbound from estimates order by (daily is not null and available-daily*$7::int<=safety_quantity) desc nulls last,display_name,id limit 201",
+      "line": 279
+    },
+    {
+      "q": "select c.id as item_id,c.sku,c.display_name,a.id as activity_id,a.display_name as activity_name,coalesce(sum(b.quantity_on_hand),0)::text as quantity_on_hand,coalesce(sum(case when c.is_serialized or (b.lot_id is not null and (l.quality_state<>'available' or l.expires_at<current_date)) then 0 else greatest(0,b.quantity_on_hand-b.quantity_reserved-b.quantity_damaged) end),0)::text as available,r.minimum_quantity,r.target_quantity,count(*) filter(where b.quantity_on_hand>0 and b.unit_cost_fcfa is null)::int as uncosted_balances,case when count(*) filter(where b.quantity_on_hand>0 and b.unit_cost_fcfa is null)>0 then null else round(coalesce(sum(b.quantity_on_hand*b.unit_cost_fcfa),0))::text end as valuation_fcfa,count(*) filter(where b.quantity_on_hand>0 and l.expires_at between current_date and current_date+30 and l.quality_state='available')::int as expiring_balances,count(*) filter(where b.quantity_on_hand>0 and (l.expires_at<current_date or l.quality_state<>'available'))::int as blocked_balances from bootik.bk_inventory_balances b join bootik.bk_catalog_items c on c.id=b.item_id and c.organization_id=b.organization_id and c.app_id=b.app_id and c.activity_id=b.activity_id join bootik.bk_activities a on a.id=b.activity_id and a.organization_id=b.organization_id and a.app_id=b.app_id left join bootik.bk_product_lots l on l.id=b.lot_id left join bootik.bk_reorder_policies r on (r.organization_id,r.app_id,r.activity_id,r.location_id,r.item_id)=(b.organization_id,b.app_id,b.activity_id,b.location_id,b.item_id) where b.organization_id=$1 and b.app_id=$2 and b.location_id=$4 and bootik.bk_can_access_activity($1,$2,$3,$4,b.activity_id) and bootik.bk_resource_catalog($1,$2,$3,$4,b.activity_id,b.storage_location_id) and a.status='active' and c.status='active' group by c.id,c.sku,c.display_name,a.id,a.display_name,r.minimum_quantity,r.target_quantity order by c.display_name,c.id limit 10001",
+      "line": 508
+    }
+  ],
+  "excluded": [
+    {
+      "q": "select id,organization_id,location_id,display_name,function_code,activities,created_at from bootik.bk_member_requests where organization_id=$1 and state='pending' order by created_at limit 100",
+      "line": 80,
+      "reason": "legacy family routes intentionally closed"
+    },
+    {
+      "q": "select bootik.bk_family_provision($1,$2,$3::jsonb,$4,$5) as result",
+      "line": 105,
+      "reason": "legacy family routes intentionally closed"
+    },
+    {
+      "q": "select bootik.",
+      "line": 231,
+      "reason": "dynamic fragment; expand allowlisted alternatives"
+    },
+    {
+      "q": "select bootik.",
+      "line": 238,
+      "reason": "dynamic fragment; expand allowlisted alternatives"
+    }
+  ],
+  "releaseBlockers": [
+    "All other unmatched queries and dynamic alternatives",
+    "Verify role mapping and exact parameter/result types",
+    "Preserve private role-owned RPC wrappers and explicit revoke; no direct schema grant",
+    "Identity activation key configuration server-only; no values collected",
+    "Fixed RPC error mapping must preserve SQLSTATE 23505 without leaking details",
+    "Verify stock-import and Edge bootstrap separately",
+    "Negative ACL, cross-tenant and HTTP recipes before any production release"
+  ]
+}
