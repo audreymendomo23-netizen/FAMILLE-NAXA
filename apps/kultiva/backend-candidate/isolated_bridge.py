@@ -49,6 +49,12 @@ def make_server(container,secret,port=0):
                     sql="select to_json(agricolte_candidate.open_case("+caseval+","+literal(org)+"::uuid,"+literal(p["subject"])+"));"
                 elif self.path=="/v1/cases/observations":
                     sql="select coalesce(json_agg(json_build_object('id',id,'caseId',case_id,'observedAt',observed_at,'note',note,'severity',severity) order by observed_at,id),'[]'::json) from agricolte_candidate.observations where case_id="+caseval+" and organization_id="+literal(org)+"::uuid;"
+                elif self.path=="/v1/sync/pull":
+                    if not db(container,actor,"select to_json("+membership+");"): raise PermissionError("scope")
+                    sql="select coalesce(json_agg(json_build_object('id',id,'caseId',case_id,'observedAt',observed_at,'note',note,'severity',severity) order by observed_at,id),'[]'::json) from (select * from agricolte_candidate.observations where case_id="+caseval+" and organization_id="+literal(org)+"::uuid order by observed_at,id limit 101) q;"
+                    rows=db(container,actor,sql)
+                    if len(rows)>100: return self.send(409,{"error":"snapshot_limit"})
+                    return self.send(200,{"scope":org,"caseId":case,"observations":rows})
                 elif self.path=="/v1/sync/observation":
                     eid=uuid(p["eventId"]); at=p["observedAt"]; parsed=datetime.fromisoformat(at.replace("Z","+00:00"))
                     if parsed.tzinfo is None: raise ValueError("timezone")

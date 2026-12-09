@@ -33,9 +33,12 @@ try:
     web_event=str(uuid4())
     subprocess.run(["node",str(Path(__file__).with_name("isolated_web_client.mjs")),base,o,org,case,web_event],check=True,timeout=20)
     assert len(call("/v1/cases/observations",{"caseId":case},e)["result"])==2
+    assert len(call("/v1/sync/pull",{"caseId":case},e)["observations"])==2
+    call("/v1/sync/pull",{"caseId":case},x,403)
     call("/v1/cases/close",{"caseId":case},e,403)
     call("/v1/cases/close",{"caseId":case},o)
     assert call("/v1/cases/observations",{"caseId":case},e)["result"]==[]
+    call("/v1/sync/pull",{"caseId":case},e,403)
     call("/v1/sync/observation",{**p,"eventId":str(uuid4())},o,403)
     print("AGRICOLTE isolated signed-token HTTP + SQL roundtrip PASS")
 finally: server.shutdown();server.server_close()
