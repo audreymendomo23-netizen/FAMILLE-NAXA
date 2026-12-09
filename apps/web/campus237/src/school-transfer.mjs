@@ -1,0 +1,12 @@
+// Campus §40.5: transfer preparation, consent, manifest and institution-specific roles. No actual notification or transfer; server verifies proofs.
+export function schoolTransfer({transfer,actor,event,proof}={}){
+ const id=x=>typeof x==='string'&&x.trim()===x&&x.length>0;
+ const fail=reason=>({status:'rejected',reason});
+ if(!transfer||!['id','studentId','originSchoolId','destinationSchoolId'].every(k=>id(transfer[k]))||transfer.originSchoolId===transfer.destinationSchoolId||!Number.isSafeInteger(transfer.version)||transfer.version<0||!actor||!id(actor.id)||!event||!id(event.id)||event.expectedVersion!==transfer.version||!Number.isSafeInteger(event.at)||event.at<0||!proof||proof.transferId!==transfer.id||proof.studentId!==transfer.studentId||!id(proof.reference))return fail('INVALID_CONTEXT');
+ const parent=actor.role==='parent'&&proof.parentAuthorityVerified===true&&proof.parentActorId===actor.id;
+ const origin=actor.role==='director'&&actor.schoolId===transfer.originSchoolId,dest=actor.role==='director'&&actor.schoolId===transfer.destinationSchoolId;
+ const rules={initiate:['draft','initiated',parent],prepare:['initiated','prepared',origin&&proof.officialRequirementsVerified===true&&proof.documentsSealed===true&&id(proof.manifestRef)],consent:['prepared','authorized',parent&&proof.transferConsentRecorded===true&&id(proof.manifestRef)],transmit:['authorized','transmitted',origin&&proof.secureDeliveryVerified===true&&id(proof.manifestRef)],accept:['transmitted','accepted',dest&&proof.integrityVerified===true&&proof.signaturesVerified===true&&id(proof.manifestRef)],return:['transmitted','returned',dest&&id(proof.reasonRef)],confirm:['accepted','confirmed',dest&&proof.enrolmentTransactionReady===true&&id(proof.manifestRef)]};
+ if(!Object.hasOwn(rules,event.action))return fail('INVALID_ACTION');const [from,to,allow]=rules[event.action];if(transfer.state!==from||!allow)return fail('TRANSITION_DENIED');
+ if(['consent','transmit','accept','confirm'].includes(event.action)&&proof.manifestRef!==transfer.manifestRef)return fail('MANIFEST_MISMATCH');
+ return {status:'ready_for_server_transaction',transferId:transfer.id,studentId:transfer.studentId,originSchoolId:transfer.originSchoolId,destinationSchoolId:transfer.destinationSchoolId,actorId:actor.id,eventId:event.id,expectedVersion:transfer.version,from,to,proofRef:proof.reference,manifestRef:proof.manifestRef??null,notifyOrigin:event.action==='initiate',preserveOriginHistory:true,at:event.at};
+}

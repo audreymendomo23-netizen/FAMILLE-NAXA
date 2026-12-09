@@ -1,0 +1,9 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {lodgingAssignmentCore,prepareBoardingAssignment} from '../src/boarding-assignment.mjs';
+const eq=assert.equal;
+const b={"bed":{"id":"bed","schoolId":"s","dormitoryId":"d","status":"active"},"student":{"id":"child","schoolId":"s","enrolmentActive":true},"actor":{"id":"a","schoolId":"s","role":"boarding_manager"},"request":{"id":"req","studentId":"child","bedId":"bed","parentAuthorizationVerified":true,"arrival":"2027-01-01","departure":"2027-01-03"},"existing":[],"online":false};const decision=(r,rs,on)=>rs.some(x=>x.roomId===r.roomId&&x.status!=='cancelled'&&x.arrival<r.departure&&r.arrival<x.departure)?'conflict':on?'server_confirmation_required':'offline_pending';
+test("offline bed assignment provisional",()=>eq(lodgingAssignmentCore(b,decision).status,'offline_pending'));
+test("bed collision blocks",()=>eq(lodgingAssignmentCore({...b,existing:[{schoolId:'s',bedId:'bed',studentId:'other',arrival:'2027-01-01',departure:'2027-01-02',status:'confirmed'}]},decision).reason,'BED_CONFLICT'));
+test("student cannot occupy two beds",()=>eq(lodgingAssignmentCore({...b,existing:[{schoolId:'s',bedId:'other',studentId:'child',arrival:'2027-01-01',departure:'2027-01-02',status:'confirmed'}]},decision).reason,'STUDENT_CONFLICT'));
+test("parent authorization required",()=>eq(lodgingAssignmentCore({...b,request:{...b.request,parentAuthorizationVerified:false}},decision).reason,'INVALID_SCOPE_OR_AUTHORIZATION'));
+test('real hotel policy reuse and adjacent stays',()=>{assert.equal(prepareBoardingAssignment(b).status,'offline_pending');assert.equal(prepareBoardingAssignment({...b,existing:[{schoolId:'s',bedId:'bed',studentId:'other',arrival:'2026-12-30',departure:'2027-01-01',status:'confirmed'}]}).status,'offline_pending')});
