@@ -64,3 +64,22 @@ select set_config('request.jwt.claim.sub','30000000-0000-4000-8000-000000000001'
 do $$ begin if exists(select 1 from agricolte_candidate.subjects) then raise exception 'RPC revoked grant visible';end if;end $$;
 reset role;
 do $$ begin if has_function_privilege('anon','agricolte_candidate.revoke_grant(uuid)','EXECUTE') then raise exception 'anonymous RPC';end if;end $$;
+
+-- New notes candidate: synthetic verified expert, owner read, revocation and no direct insert.
+set role authenticated;
+select set_config('request.jwt.claim.sub','20000000-0000-4000-8000-000000000001',false);
+select agricolte_candidate.issue_grant('50000000-0000-4000-8000-000000000010','40000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000001',now()+interval '1 day',true,false);
+select set_config('request.jwt.claim.sub','30000000-0000-4000-8000-000000000001',false);
+select agricolte_candidate.submit_expert_note('60000000-0000-4000-8000-000000000001','50000000-0000-4000-8000-000000000010','Fixture note');
+do $test$ begin if (select count(*) from agricolte_candidate.expert_notes)<>1 or has_table_privilege(current_user,'agricolte_candidate.expert_notes','INSERT') then raise exception 'expert note scope';end if;end $test$;
+select set_config('request.jwt.claim.sub','20000000-0000-4000-8000-000000000002',false);
+do $test$ begin if exists(select 1 from agricolte_candidate.expert_notes) then raise exception 'note leaked';end if;end $test$;
+select set_config('request.jwt.claim.sub','20000000-0000-4000-8000-000000000001',false);
+do $test$ begin if (select count(*) from agricolte_candidate.expert_notes)<>1 then raise exception 'owner cannot read note';end if;end $test$;
+select agricolte_candidate.revoke_grant('50000000-0000-4000-8000-000000000010');
+select set_config('request.jwt.claim.sub','30000000-0000-4000-8000-000000000001',false);
+do $test$ begin
+ if exists(select 1 from agricolte_candidate.expert_notes) then raise exception 'revoked note visible';end if;
+ begin perform agricolte_candidate.submit_expert_note('60000000-0000-4000-8000-000000000002','50000000-0000-4000-8000-000000000010','Denied');raise exception 'revoked grant accepted';exception when insufficient_privilege then null;end;
+end $test$;
+reset role;

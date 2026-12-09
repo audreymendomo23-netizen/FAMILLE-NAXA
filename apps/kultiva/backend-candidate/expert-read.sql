@@ -79,4 +79,40 @@ end $agricolte$;
 revoke all on function agricolte_candidate.issue_grant(uuid,uuid,uuid,timestamptz,boolean,boolean),agricolte_candidate.revoke_grant(uuid) from public,anon,authenticated;
 grant execute on function agricolte_candidate.issue_grant(uuid,uuid,uuid,timestamptz,boolean,boolean),agricolte_candidate.revoke_grant(uuid) to authenticated;
 -- No live transport, notification or hosted deployment.
+
+-- Candidate expert notes: only an authenticated verified expert with a current grant can submit.
+create function agricolte_candidate.grant_owner_active(p_grant uuid)
+returns boolean language sql stable security definer set search_path=pg_catalog as $ownercheck$
+ select exists(select 1 from agricolte_candidate.grants g join agricolte_candidate.cases c on c.id=g.case_id and c.organization_id=g.organization_id join agricolte_candidate.memberships m on m.organization_id=c.organization_id and m.user_id=c.owner_id where g.id=p_grant and g.expert_id=auth.uid() and m.active and c.open);
+$ownercheck$;
+revoke all on function agricolte_candidate.grant_owner_active(uuid) from public,anon,authenticated;
+grant execute on function agricolte_candidate.grant_owner_active(uuid) to authenticated;
+alter policy expert_grant on agricolte_candidate.grants using(expert_id=(select auth.uid()) and revoked_at is null and expires_at>now() and exists(select 1 from agricolte_candidate.experts e where e.user_id=expert_id and e.verified) and agricolte_candidate.grant_owner_active(id));
+create table agricolte_candidate.expert_notes(
+ id uuid primary key,grant_id uuid not null references agricolte_candidate.grants(id),case_id uuid not null,organization_id uuid not null,expert_id uuid not null,
+ note text not null check(length(btrim(note)) between 1 and 500),created_at timestamptz not null default now(),
+ foreign key(case_id,organization_id) references agricolte_candidate.cases(id,organization_id)
+);
+alter table agricolte_candidate.expert_notes enable row level security;
+revoke all on agricolte_candidate.expert_notes from public,anon,authenticated;
+grant select on agricolte_candidate.expert_notes to authenticated;
+create policy note_read on agricolte_candidate.expert_notes for select to authenticated using(
+ exists(select 1 from agricolte_candidate.cases c where c.id=case_id and c.organization_id=expert_notes.organization_id and c.owner_id=auth.uid() and exists(select 1 from agricolte_candidate.memberships m where m.organization_id=c.organization_id and m.user_id=c.owner_id and m.active))
+ or (expert_id=auth.uid() and exists(select 1 from agricolte_candidate.grants g where g.id=grant_id and g.case_id=expert_notes.case_id and g.organization_id=expert_notes.organization_id))
+);
+create function agricolte_candidate.submit_expert_note(p_id uuid,p_grant uuid,p_note text)
+returns uuid language plpgsql security definer set search_path=pg_catalog as $notes$
+declare g agricolte_candidate.grants%rowtype; c agricolte_candidate.cases%rowtype;
+begin
+ select * into g from agricolte_candidate.grants where id=p_grant;
+ if not found or g.expert_id is distinct from auth.uid() then raise exception 'note denied' using errcode='42501';end if;
+ select * into c from agricolte_candidate.cases where id=g.case_id and organization_id=g.organization_id for update;
+ select * into g from agricolte_candidate.grants where id=p_grant for update;
+ if not found or not c.open or g.revoked_at is not null or g.expires_at<=now() or not exists(select 1 from agricolte_candidate.experts e where e.user_id=g.expert_id and e.verified) or not exists(select 1 from agricolte_candidate.memberships m where m.organization_id=c.organization_id and m.user_id=c.owner_id and m.active) then raise exception 'note denied' using errcode='42501';end if;
+ if p_id is null or p_note is null or length(btrim(p_note)) not between 1 and 500 then raise exception 'note invalid' using errcode='22023';end if;
+ insert into agricolte_candidate.expert_notes(id,grant_id,case_id,organization_id,expert_id,note) values(p_id,g.id,c.id,c.organization_id,g.expert_id,btrim(p_note));
+ return p_id;
+end $notes$;
+revoke all on function agricolte_candidate.submit_expert_note(uuid,uuid,text) from public,anon,authenticated;
+grant execute on function agricolte_candidate.submit_expert_note(uuid,uuid,text) to authenticated;
 commit;

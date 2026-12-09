@@ -34,10 +34,14 @@ export function applyField(s,c){
  switch(c.kind){
  case 'field.nursery':{
   if(!fresh('nurseries')||!label(p.crop)||!label(p.seedLot)||!int(p.count)||!p.count||!day(p.date))return no('INVALID_NURSERY');
-  add('nurseries',{crop:p.crop.trim(),seedLot:p.seedLot.trim(),initial:p.count,remaining:p.count,date:p.date,moves:[]});break;}
+  add('nurseries',{crop:p.crop.trim(),seedLot:p.seedLot.trim(),initial:p.count,remaining:p.count,date:p.date,moves:[],losses:[]});break;}
+ case 'field.nurseryLoss':{
+  const x=get('nurseries');
+  if(!x||x.version!==c.expectedVersion||!int(p.count)||!p.count||p.count>x.remaining||!day(p.date)||p.date<x.date||[...x.moves,...(x.losses??[])].some(y=>y.date>p.date)||!label(p.reference)||!['mortality','damage','other'].includes(p.reason))return no('INVALID_NURSERY_LOSS');
+  patch('nurseries',x,{remaining:x.remaining-p.count,losses:[...(x.losses??[]),{count:p.count,date:p.date,reason:p.reason,reference:p.reference.trim()}]});break;}
  case 'field.nurseryMove':{
   const x=get('nurseries'),cycle=get('cycles',p.cycleId);
-  if(!x||x.version!==c.expectedVersion||!cycle||cycle.status!=='active'||cycle.crop.trim().toLowerCase()!==x.crop.toLowerCase()||!int(p.count)||!p.count||p.count>x.remaining||!day(p.date)||p.date<x.date||p.date<cycle.start||!label(p.reference))return no('INVALID_NURSERY_TRANSFER');
+  if(!x||x.version!==c.expectedVersion||!cycle||cycle.status!=='active'||cycle.crop.trim().toLowerCase()!==x.crop.toLowerCase()||!int(p.count)||!p.count||p.count>x.remaining||!day(p.date)||p.date<x.date||p.date<cycle.start||[...x.moves,...(x.losses??[])].some(y=>y.date>p.date)||!label(p.reference))return no('INVALID_NURSERY_TRANSFER');
   patch('nurseries',x,{remaining:x.remaining-p.count,moves:[...x.moves,{cycleId:cycle.id,date:p.date,count:p.count,reference:p.reference.trim()}]});break;}
  case 'field.irrigate':{
   const cy=get('cycles',p.cycleId);
@@ -47,7 +51,7 @@ export function applyField(s,c){
   const cy=get('cycles',p.cycleId),item=(s.inputs??[]).find(x=>x.id===p.inputId&&x.farmId===c.farmId);
   if(!fresh('fertilizations')||!cy||cy.status!=='active'||!item||item.category!=='fertilizer'||item.version!==p.inputVersion||!['g','ml'].includes(item.unit)||!int(p.quantity)||!p.quantity||p.quantity>item.quantity||!day(p.date)||p.date<cy.start||!label(p.reference))return no('INVALID_FERTILIZATION');
   add('fertilizations',{cycleId:cy.id,inputId:item.id,date:p.date,quantity:p.quantity,unit:item.unit,reference:p.reference.trim(),prescription:false});
-  const inputs=s.inputs.map(x=>x.id===item.id?{...x,quantity:x.quantity-p.quantity,version:x.version+1}:x);
+  const inputs=s.inputs.map(x=>x.id===item.id&&x.farmId===c.farmId?{...x,quantity:x.quantity-p.quantity,version:x.version+1}:x);
   const movements=[...(s.movements??[]),{id:c.id,farmId:c.farmId,inputId:item.id,type:'issue',quantity:p.quantity,unit:item.unit,date:p.date,reference:p.reference.trim(),cycleId:cy.id,supplier:null,purpose:'fertilization'}];
   return {ok:true,state:{...s,...n,inputs,movements,outbox:[...s.outbox,{id:c.id,command:JSON.parse(JSON.stringify(c)),state:'local_only'}]}};}
  case 'field.animal':{
@@ -62,7 +66,7 @@ export function applyField(s,c){
   const a=get('animals'),herd=a&&get('herds',a.herdId);
   if(!a||a.status!=='registered'||a.version!==c.expectedVersion||!herd||herd.version!==p.herdVersion||herd.count<1||!['death','departure'].includes(p.type)||!day(p.date)||p.date<a.date||!label(p.reference)||(s.animalEvents??[]).some(x=>x.farmId===c.farmId&&x.herdId===herd.id&&x.date>p.date)||n.animalChecks.some(x=>x.animalId===a.id&&x.farmId===c.farmId&&x.date>p.date))return no('INVALID_ANIMAL_EXIT');
   patch('animals',a,{status:p.type,exitDate:p.date,exitReference:p.reference.trim()});
-  const herds=s.herds.map(x=>x.id===herd.id?{...x,count:x.count-1,version:x.version+1}:x);
+  const herds=s.herds.map(x=>x.id===herd.id&&x.farmId===c.farmId?{...x,count:x.count-1,version:x.version+1}:x);
   const animalEvents=[...(s.animalEvents??[]),{id:c.id,farmId:c.farmId,herdId:herd.id,animalId:a.id,type:p.type,date:p.date,note:p.reference.trim(),quantity:1,unit:'head',verification:'declared'}];
   return {ok:true,state:{...s,...n,herds,animalEvents,outbox:[...s.outbox,{id:c.id,command:JSON.parse(JSON.stringify(c)),state:'local_only'}]}};}
  case 'field.water':{
@@ -81,3 +85,6 @@ export function applyField(s,c){
  }
  return {ok:true,state:{...s,...n,outbox:[...s.outbox,{id:c.id,command:JSON.parse(JSON.stringify(c)),state:'local_only'}]}};
 }
+
+// Trends only: measured observations, no biological threshold or prescription.
+export function pondTrend(s,farmId,cycleId){const cycle=(s.fishCycles??[]).find(x=>x.id===cycleId&&x.farmId===farmId);if(!cycle)return null;const rows=fieldState(s).waterChecks.filter(x=>x.farmId===farmId&&x.cycleId===cycleId).slice().sort((a,b)=>a.date.localeCompare(b.date));const first=rows[0],last=rows.at(-1);return {count:rows.length,firstDate:first?.date??null,lastDate:last?.date??null,delta:rows.length>=2?{phHundredths:last.phHundredths-first.phHundredths,temperatureDeciC:last.temperatureDeciC-first.temperatureDeciC,oxygenMilli:last.oxygenMilli-first.oxygenMilli}:null,assessment:'not_assessed'};}

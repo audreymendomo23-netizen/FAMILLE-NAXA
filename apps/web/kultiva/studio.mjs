@@ -1,5 +1,5 @@
 import {scenario} from './lab.mjs';
-import {coachReply,symptomOrientation,references} from './knowledge.mjs';
+import {coachReply,symptomOrientation,references,assessAcademy} from './knowledge.mjs';
 import {physicalScenario,photoAdmission} from './advanced.mjs';
 // Experimental and care workflows share the local journal but never mutate production from a simulation.
 const id=x=>typeof x==='string'&&/^[a-zA-Z0-9_-]{1,100}$/.test(x);
@@ -11,7 +11,7 @@ const fail=reason=>({ok:false,reason});
 export const stages=['Orientation','Marché','Terrain et vérifications','Sol et eau','Choix de filière','Budget et financement','Préparation','Installation','Suivi','Récolte','Commercialisation','Bilan'];
 export const specialties=['phytopathologie','agronomie','sols','irrigation','élevage','aquaculture','agroéconomie'];
 export const categories=['culture','santé végétale','élevage','aquaculture','économie','climat','transformation','équipement'];
-export const studioState=s=>({experiments:s.experiments??[],trialRuns:s.trialRuns??[],cases:s.cases??[],careEvents:s.careEvents??[],experts:s.experts??[],grants:s.grants??[],consults:s.consults??[],coach:s.coach??[],resources:s.resources??[],study:s.study??[],measurements:s.measurements??[],photoChecks:s.photoChecks??[],carePlans:s.carePlans??[],coachTurns:s.coachTurns??[],triages:s.triages??[],expertNotes:s.expertNotes??[]});
+export const studioState=s=>({experiments:s.experiments??[],trialRuns:s.trialRuns??[],cases:s.cases??[],careEvents:s.careEvents??[],experts:s.experts??[],grants:s.grants??[],consults:s.consults??[],coach:s.coach??[],resources:s.resources??[],study:s.study??[],measurements:s.measurements??[],photoChecks:s.photoChecks??[],carePlans:s.carePlans??[],coachTurns:s.coachTurns??[],triages:s.triages??[],expertNotes:s.expertNotes??[],academyAttempts:s.academyAttempts??[]});
 const coordinate=(lat,lon)=>Number.isFinite(lat)&&Number.isFinite(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180;
 export function nearbyExperts(rows,{specialty,lat,lon,radiusKm=100}={}){
  if(!specialties.includes(specialty)||!coordinate(lat,lon)||!Number.isFinite(radiusKm)||radiusKm<=0||radiusKm>500)return [];
@@ -49,7 +49,7 @@ export function caseSummary(s,farmId,caseId){
 export function applyStudio(s,c){
  if(!s||s.schema!==1||!c||!['id','farmId','entityId'].every(k=>id(c[k]))||!int(c.expectedVersion))return fail('INVALID_COMMAND');
  const prior=s.outbox.find(x=>x.id===c.id);if(prior)return JSON.stringify(canonical(prior.command))===JSON.stringify(canonical(c))?{ok:true,state:s,duplicate:true}:fail('EVENT_ID_COLLISION');
- const n=studioState(s),p=c.payload??{},global=['coach.create','coach.advance','resource.add','study.complete','resource.review','coach.ask','resource.batch'].includes(c.kind);
+ const n=studioState(s),p=c.payload??{},global=['coach.create','coach.advance','resource.add','study.complete','resource.review','coach.ask','resource.batch','study.quiz'].includes(c.kind);
  if(global?c.farmId!=='personal':!s.farms.some(f=>f.id===c.farmId))return fail('UNKNOWN_SCOPE');
  const get=(k,eid=c.entityId)=>n[k].find(x=>x.id===eid&&x.farmId===c.farmId);
  const fresh=k=>c.expectedVersion===0&&!n[k].some(x=>x.id===c.entityId);
@@ -124,7 +124,7 @@ export function applyStudio(s,c){
  const g=get('grants');if(!match(g)||g.status!=='draft_local')return fail('INVALID_GRANT');
  patch('grants',g,{status:'revoked',remoteAccess:false});break;}
  case 'consult.create':{
- const g=get('grants',p.grantId);if(!fresh('consults')||!g||g.status!=='draft_local'||!day(p.date)||p.date>g.expires||!label(p.note)||!n.cases.some(x=>x.id===g.caseId&&x.farmId===c.farmId&&x.status==='open'))return fail('INVALID_CONSULT');
+ const g=get('grants',p.grantId);if(!fresh('consults')||!g||g.status!=='draft_local'||!day(p.date)||p.date>g.expires||!label(p.note)||!n.cases.some(x=>x.id===g.caseId&&x.farmId===c.farmId&&x.status==='open'&&x.mode==='expert'&&p.date>=x.date))return fail('INVALID_CONSULT');
  add('consults',{caseId:g.caseId,expertId:g.expertId,grantId:g.id,date:p.date,note:p.note.trim(),status:'draft_local',notificationSent:false});break;}
  case 'expert.note':{
  const g=get('grants',p.grantId),x=g&&get('cases',g.caseId);
@@ -156,9 +156,14 @@ export function applyStudio(s,c){
  case 'resource.add':{
  const key=resourceKey(p.url);if(!fresh('resources')||!key||!label(p.title)||!label(p.topic)||!label(p.publisher)||(n.resources.some(x=>x.key===key)||references.some(x=>resourceKey(x.url)===key)))return fail('INVALID_OR_DUPLICATE_RESOURCE');
  add('resources',{key,title:p.title.trim(),topic:p.topic.trim(),publisher:p.publisher.trim(),url:'https://www.youtube.com/watch?v='+key.slice(8),status:'pending_review',offlineAllowed:false});break;}
+ case 'study.quiz':{
+ const result=assessAcademy(p.topic,p.answer);
+ if(!fresh('academyAttempts')||!result||!day(p.date))return fail('INVALID_QUIZ');
+ add('academyAttempts',{...result,date:p.date,answer:p.answer,verification:'local_assessment'});break;}
  case 'study.complete':{
- const x=get('resources',p.resourceId);if(!fresh('study')||!x||x.status==='rejected_local'||!label(p.note)||!day(p.date))return fail('INVALID_STUDY');
- add('study',{resourceId:x.id,date:p.date,note:p.note.trim(),status:'self_declared',credential:false});break;}
+ const x=get('resources',p.resourceId),r=references.find(v=>v.id===p.resourceId&&v.type!=='dataset_candidate'&&v.type!=='data_portal');
+ if(!fresh('study')||(!x&&!r)||x?.status==='rejected_local'||!label(p.note)||!day(p.date))return fail('INVALID_STUDY');
+ add('study',{resourceId:x?.id??r.id,date:p.date,note:p.note.trim(),status:'self_declared',credential:false});break;}
  default:return fail('UNKNOWN_KIND');
  }
  return {ok:true,state:{...s,...n,outbox:[...s.outbox,{id:c.id,command:JSON.parse(JSON.stringify(c)),state:'local_only'}]}};
