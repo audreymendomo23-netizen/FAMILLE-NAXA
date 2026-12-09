@@ -4,7 +4,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: agricolte-instrumented-${{ github.ref }}
+  # Do not replace a pending exact-revision offline qualification with a different SHA.
+  group: agricolte-instrumented-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   room-offline:
@@ -56,7 +57,8 @@ jobs:
           adb install /tmp/agricolte-apks/app.apk
           adb install -t /tmp/agricolte-apks/test.apk
           timeout 600 adb shell am instrument -w -r cm.naxa.kultiva.test/androidx.test.runner.AndroidJUnitRunner | tee /tmp/agricolte-instrumentation.txt
-          grep -Eq 'OK \([2-9][0-9]* tests?\)|OK \(1[0-9]+ tests?\)' /tmp/agricolte-instrumentation.txt
+          count="$(sed -nE 's/^OK \(([0-9]+) tests?\).*/\1/p' /tmp/agricolte-instrumentation.txt | tail -n 1)"
+          [[ "$count" =~ ^[0-9]+$ ]] && (( count >= 2 ))
           if grep -Eq 'FAILURES!!!|INSTRUMENTATION_FAILED|INSTRUMENTATION_ABORTED|shortMsg=' /tmp/agricolte-instrumentation.txt; then exit 1; fi
       - uses: actions/upload-artifact@v4
         if: always()

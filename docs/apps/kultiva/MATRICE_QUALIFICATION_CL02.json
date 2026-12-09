@@ -2527,7 +2527,7 @@
   ],
   "lastClosureReview": {
     "date": "2026-12-09",
-    "baseSha": "15c3569c4c4680b71e122f8550be5d9e7f4e6d81",
+    "baseSha": "ba821889afb1209fceca08c89813f852b3c182a1",
     "verdict": "OPEN",
     "inventory": 76,
     "candidateEvidenceRequirements": 76,
@@ -2540,13 +2540,20 @@
     "priorAndroidFailure": "Maven HTTP 429 dependency resolution",
     "priorInstrumentedRun": 48342979415,
     "priorInstrumentedStatus": "cancelled",
-    "latestRun": 48355150970,
-    "latestStatus": "queued",
+    "latestRun": 48355411568,
+    "latestStatus": "failure",
     "qualificationRule": "Candidate association is not coverage of every subcriterion; verify exact revision, role, UI, replay and scope before green.",
     "correctedWebRun": 48352823334,
     "correctedWebTestsPassed": 177,
     "correctedWebTestsTotal": 177,
     "correctedWebBrowserStatus": "failure",
-    "correctedWebBrowserFailure": "Strict locator ambiguity: farm h2 and two h3 sections; target exact level 2, preserve visibility assertions."
+    "correctedWebBrowserFailure": "Strict locator ambiguity: farm h2 and two h3 sections; target exact level 2, preserve visibility assertions.",
+    "latestWebPassed": 179,
+    "latestWebTotal": 180,
+    "latestWebFailure": "cl02_exchange.test.mjs:9 reads optional orders before first market command; use marketState projection; keep no-mutation and atomicity assertions",
+    "latestAndroidStatus": "success",
+    "latestAndroidJob": 148487135603,
+    "latestInstrumentedStatus": "cancelled",
+    "latestInstrumentedJob": 148495706383
   }
 }
