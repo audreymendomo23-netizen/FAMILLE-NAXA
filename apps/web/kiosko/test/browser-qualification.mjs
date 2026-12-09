@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
 try{
- const page=await browser.newPage({viewport:{width:360,height:800}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const page=await browser.newPage({viewport:{width:360,height:800}}),errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error('BROWSER_PAGE_ERROR',e.message)});
  await page.goto('http://127.0.0.1:4173/test/browser-fixture.html');
  await page.getByRole('textbox',{name:'Montant FCFA',exact:true}).fill('500');await page.getByRole('button',{name:'Dépôt',exact:true}).click();
  const retry=()=>page.getByRole('button',{name:'Reprendre la même demande',exact:true});

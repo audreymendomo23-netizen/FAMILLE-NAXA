@@ -195,3 +195,6 @@ Rôle : Principal ERP Architecture, Financial Integrity & Multiplatform Engineer
 - 48315491540 : 0/1 jobs SUCCESS; chromium completed failure.
 - 48315740344 : 7/8 jobs SUCCESS; B08 Android native build and unit tests in_progress .
 Verdict : huit périmètres engagés, incréments locaux qualifiés selon preuves ci-dessus, fermeture globale non atteinte ; prioriser levée des réserves plutôt que multiplication des BULK.
+
+### Correction Chromium finale
+48315491540 FAILURE, job 148343634662 : timeout champ Montant FCFA dès ouverture. Audit du composant operations-panel : référence expandedCenter sans import (ajout précédent n'avait pas trouvé la chaîne d'import avec centralCatalog). Import ajouté et journalisation immédiate des erreurs JS navigateur ; aucun relâchement de recette. Relance par commit ; résultat à vérifier.

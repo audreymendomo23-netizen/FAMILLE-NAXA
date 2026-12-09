@@ -1,4 +1,5 @@
 import React,{useState} from "react";
+import {expandedCenter} from "./expanded-center.mjs";
 import {createOperationsCenter,centralCatalog} from "./operations-center.mjs";
 import {createBusinessBridge} from "./business-bridge.mjs";
 import {createDurableBusiness} from "./durable-business.mjs";
