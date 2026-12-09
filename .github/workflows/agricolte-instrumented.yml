@@ -1,0 +1,85 @@
+name: AGRICOLTE — qualification Android instrumentée
+on:
+  push:
+    branches: ['work/kultiva']
+    paths: ['apps/android/kultiva/**','.github/workflows/agricolte-instrumented.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: agricolte-instrumented-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  room-offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+      - name: Install SDK and isolated emulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          manager="$sdk/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$manager" ]; then manager="$(find "$sdk/cmdline-tools" -type f -name sdkmanager -print -quit)"; fi
+          test -x "$manager"
+          set +o pipefail
+          yes | "$manager" --sdk_root="$sdk" --licenses > /tmp/agricolte-emulator-licenses.log
+          set -o pipefail
+          "$manager" --sdk_root="$sdk" "platforms;android-36" "build-tools;35.0.0" "build-tools;36.0.0" "platform-tools" "emulator" "system-images;android-35;google_apis;x86_64"
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$sdk" >> "$GITHUB_ENV"
+          echo "$sdk/platform-tools" >> "$GITHUB_PATH"
+          echo "$sdk/emulator" >> "$GITHUB_PATH"
+          test -e /dev/kvm
+          sudo chmod 0666 /dev/kvm
+          avdmanager="$(dirname "$manager")/avdmanager"
+          echo no | "$avdmanager" create avd --force --name agricolte_ci --package "system-images;android-35;google_apis;x86_64"
+      - name: Build application and instrumentation APKs
+        shell: bash
+        run: |
+          set -o pipefail
+          for attempt in 1 2 3; do
+            if gradle --no-daemon -p apps/android/kultiva assembleDebug assembleDebugAndroidTest 2>&1 | tee "/tmp/agricolte-instrument-build-$attempt.log"; then exit 0; fi
+            if ! grep -Eq 'Received status code 429 from server|HTTP (status )?429' "/tmp/agricolte-instrument-build-$attempt.log"; then exit 1; fi
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            sleep "$((attempt * 30))"
+          done
+          exit 1
+      - name: Boot emulator, disable network and execute Room instrumentation
+        shell: bash
+        run: |
+          set -euo pipefail
+          emulator -avd agricolte_ci -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > /tmp/agricolte-emulator.log 2>&1 &
+          trap 'adb logcat -d > /tmp/agricolte-logcat.txt 2>&1 || true; adb emu kill || true' EXIT
+          timeout 240 adb wait-for-device
+          timeout 240 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = "1" ]; do sleep 2; done'
+          adb shell input keyevent 82
+          adb shell svc wifi disable
+          adb shell svc data disable
+          adb shell settings put global airplane_mode_on 1
+          adb shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state true
+          test "$(adb shell settings get global airplane_mode_on | tr -d '\r')" = "1"
+          adb shell dumpsys connectivity > /tmp/agricolte-connectivity.txt
+          gradle --no-daemon -p apps/android/kultiva connectedDebugAndroidTest
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agricolte-instrumented-reports
+          path: |
+            apps/android/kultiva/build/outputs/androidTest-results/
+            apps/android/kultiva/build/reports/androidTests/
+            /tmp/agricolte-emulator.log
+            /tmp/agricolte-logcat.txt
+            /tmp/agricolte-connectivity.txt
+            /tmp/agricolte-instrument-build-*.log
+          retention-days: 7
