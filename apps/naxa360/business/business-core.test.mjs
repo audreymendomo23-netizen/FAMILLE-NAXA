@@ -566,7 +566,8 @@ await check('independent atomic score certification is required before accepting
  await assert.rejects(()=>run('staff-review-certify',cert,author),/FORBIDDEN/);
  await assert.rejects(()=>run('staff-review-certify',{...cert,sourceScoreBps:'8000'},reviewer),/DATA_UNAVAILABLE/);
  assert.equal((await run('staff-review-certify',cert,reviewer)).status,'CERTIFIED_REFERENCE');
- await run('staff-review-decide',{...accept,expectedRevision:3},reviewer);
+ await run('staff-review-decide',{...accept,expectedRevision:3},reviewer,{},'accept-certified');
+ assert.equal((await run('staff-review-decide',{...accept,expectedRevision:3},reviewer,{},'accept-certified')).replayed,true);
  const row=businessView(s,reviewer).staffReviews.find(x=>x.id===d.id);assert.equal(row.status,'accepted');assert.equal(row.certification.sourceScoreBps,'7500');assert.equal(row.certification.items[0].factIds.length,2);
 });
 await check('organization cohort candidate generated from live roster and independently approved without grants',async()=>{

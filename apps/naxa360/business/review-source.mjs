@@ -45,7 +45,7 @@ export function requireReviewSource(s,p,d){
  const row=(s.staffReviews??[]).find(x=>x.id===d.id&&x.policyId===p.id&&x.version===p.version),e=row?.sourceEvidence;
  need(b.value.mode===p.value.mode&&e&&e.bindingId===b.id&&e.bindingVersion===b.version&&e.sourcePolicyId===b.value.sourcePolicyId&&e.sourcePolicyVersion===b.value.sourceVersion,'DATA_UNAVAILABLE');
  const src=current(s,p.value.mode==='field'?'field-source-report':'score-source-preview',b.value.sourcePolicyId,b.value.sourceVersion);
- if(b.value.certificationMode==='atomic-review-required'){const cert=row.certification;need(src.value.consistency==='atomic-required'&&cert?.reviewRevision===row.revision&&cert.bindingId===b.id&&cert.bindingVersion===b.version&&cert.sourceScoreBps===e.observation.scoreBps&&cert.observedAt===e.observedAt&&cert.reviewerId===p.value.reviewerId,'DATA_UNAVAILABLE');current(s,'kpi',src.value.kpiId,src.value.kpiVersion);}
+ if(b.value.certificationMode==='atomic-review-required'){const cert=row.certification;need(src.value.consistency==='atomic-required'&&(cert?.reviewRevision===row.revision||row.status==='accepted'&&cert?.reviewRevision===d.expectedRevision&&row.revision===d.expectedRevision+1)&&cert.bindingId===b.id&&cert.bindingVersion===b.version&&cert.sourceScoreBps===e.observation.scoreBps&&cert.observedAt===e.observedAt&&cert.reviewerId===p.value.reviewerId,'DATA_UNAVAILABLE');current(s,'kpi',src.value.kpiId,src.value.kpiVersion);}
 }
 
 export function certifyReviewSource(s,ctx,d,p){
