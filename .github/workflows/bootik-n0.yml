@@ -178,6 +178,7 @@ jobs:
           deno run probe.ts
   android:
     runs-on: ubuntu-24.04
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
@@ -189,15 +190,18 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
+          cache-read-only: false
       - name: Build and test Android with Maven rate-limit recovery
         shell: bash
-        run: |
-          set -euo pipefail
-          output="$(mktemp)"
-          tasks=(:bootik:testDebugUnitTest :bootik:assembleDebug :bootik:assembleDebugAndroidTest)
-          if gradle --no-daemon "${tasks[@]}" 2>&1 | tee "$output"; then exit 0; fi
-          if ! grep -E 'repo.maven.apache.org.*(status code 429|Too Many Requests)' "$output"; then exit 1; fi
-          BOOTIK_CI_CENTRAL_ALTERNATE=true gradle --no-daemon "${tasks[@]}"
+        run: bash docs/bootik-n0/android-gradle-ci.sh
+      - name: Upload Gradle diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bootik-gradle-diagnostics
+          path: ${{ runner.temp }}/bootik-gradle-diagnostics/
+          if-no-files-found: warn
+          retention-days: 2
       - name: Record APK source revision and integrity
         shell: bash
         run: |
