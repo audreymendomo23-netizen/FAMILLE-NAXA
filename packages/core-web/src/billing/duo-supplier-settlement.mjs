@@ -1,0 +1,6 @@
+// H8/Campus §20.4: confirmed partial settlement, replay guard.
+export function supplierSettlement({debt,payment,actor,priorRefs}={}){
+ const id=x=>typeof x==='string'&&x.trim()===x&&x.length>0,fail=reason=>({status:'review_required',reason});
+ if(!debt||!['campus237','naxa-hotel'].includes(debt.appId)||!['id','organizationId','siteId','supplierId','invoiceRef'].every(k=>id(debt[k]))||debt.status!=='approved'||!Number.isSafeInteger(debt.version)||debt.version<0||!Number.isSafeInteger(debt.outstandingXaf)||debt.outstandingXaf<=0||!actor||!id(actor.id)||actor.role!=='finance_manager'||!payment||!id(payment.id)||payment.debtId!==debt.id||payment.supplierId!==debt.supplierId||payment.status!=='confirmed'||payment.currency!=='XAF'||!Number.isSafeInteger(payment.amountXaf)||payment.amountXaf<=0||payment.amountXaf>debt.outstandingXaf||!['appId','organizationId','siteId'].every(k=>actor[k]===debt[k]&&payment[k]===debt[k])||!Array.isArray(priorRefs)||priorRefs.includes(payment.id))return fail('INVALID_SETTLEMENT');
+ return {status:'ready_for_atomic_server_reconciliation',debtId:debt.id,paymentId:payment.id,expectedVersion:debt.version,remainingXaf:debt.outstandingXaf-payment.amountXaf,actorId:actor.id};
+}

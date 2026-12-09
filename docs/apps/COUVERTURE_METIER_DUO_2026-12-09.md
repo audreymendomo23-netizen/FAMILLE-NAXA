@@ -6,15 +6,15 @@ Révision antérieure vérifiée f83d753752182eb4c4e5579daa0b86a43aef1d9c. CDC H
 | 1 Organisation | A identité, consolidation, licence | Administration réelle, rôles configurables |
 | 2 PMS | A réservation, tarification, chambre, clé; N réception | prolongation, changement, liste attente, no-show, registre légal |
 | 3 Commercial | A groupes, salles | devis événement complet, contrats, participants |
-| 4 Distribution | A calendrier normalisé, projection | parseur/export iCal, publication catalogue, tarif dynamique |
-| 5 CRM | A historique, points | préférences, avis, plaintes, parrainage, roue et règles |
-| 6 Housekeeping | A linge, nettoyage; N objets trouvés | affectation quotidienne, productivité |
+| 4 Distribution | A calendrier normalisé, projection, suggestion tarifaire | parseur/export iCal, publication catalogue et validation réelle du tarif |
+| 5 CRM | A historique, points, avis/plaintes/préférences, parrainage conditionnel | roue, campagnes et activation des récompenses |
+| 6 Housekeeping | A linge, nettoyage, objets trouvés, affectation quotidienne | productivité et réalisation réelle |
 | 7 Restauration | A folio ZIPPLE; N room service | catalogue/menus, petit-déjeuner par chambre, API ZIPPLE |
-| 8 Prestations | A portail 4 entrées | commandes NAXA SERVICES, API réelle |
-| 9 Économat | A stock/import/achats/transfert | lots/péremption, inventaire, réception partielle, dettes |
+| 8 Prestations | A portail 4 entrées, demande partenaire | API NAXA SERVICES et confirmation réelle |
+| 9 Économat | A stock/import/achats/transfert, lots/péremption, inventaire, réception partielle, règlement dette | factures fournisseur et écritures réelles |
 | 10 Maintenance | A intervention | calendrier préventif, coût consolidé |
 | 11 RH | A congé, planning, paie aperçu | dossiers, contrats, pointage, passation, calcul social validé |
-| 12 Finance | A journal candidat | grand livre, états, fiscalité et clôtures |
+| 12 Finance | A journal candidat, mouvements grand livre, résultat par département et contrôle budget | soldes d'ouverture, états officiels, fiscalité et clôtures |
 | 13 Caisse | A folio, reçu, nuit | paiements réels, factures, avoirs, entreprise |
 | 14 Audit | A versions/commandes | journal persistant, délégations et audit métier |
 | 15 Sécurité | A clés, incidents partiels | coffre, liaison NAXA SECURITY, révocation réelle |
@@ -27,23 +27,23 @@ Révision antérieure vérifiée f83d753752182eb4c4e5579daa0b86a43aef1d9c. CDC H
 | Campus chapitre | Acquis / nouveau | Reste ouvert |
 |---|---|---|
 | 2–4 Organisation/pédagogie | A droits candidats et consolidation | référentiels, calendrier, affectations, rôles |
-| 5–6 Enrol/identité | A parcours nominal | exceptions, réinscription, carte signée, fratries |
+| 5–6 Enrol/identité | A parcours nominal, exceptions, réinscription, fratries | carte signée, parcours transfert final et transactions |
 | 7 Paiement | A allocation/reçu; N audit | intégrations opérateur, preuve OCR/SMS, corrections, reversement |
 | 8 Cours | A teacher session; N capsule | programme, devoirs, progression, capture vidéo, études supervisées |
-| 9 Grading | A publication/radar/bulletin; N correction | scan/OCR copies, clôture officielle, recalcul temps réel |
+| 9 Grading | A publication/radar/bulletin, correction, revue scan normalisé, clôture candidate | OCR réel, publication officielle et recalcul temps réel |
 | 10–11 Family/Gate | A droits et scan | vrais liens familles, badge signé, révocation, notifications |
 | 12 Sécurité | N revue signal normalisé | connecteur caméra, zones, protocoles et alertes réelles |
-| 13 Vie scolaire | N présence et discipline | infirmerie cloisonnée, recours complet, urgences/mesures positives |
+| 13 Vie scolaire | A présence, discipline, accès infirmerie par finalité et urgences | recours complet, mesures positives et publication réelle |
 | 14–15 Communication | A modération; N messagerie | messages réels, appels, pièces, signalement/recours |
-| 16 Services | A cantine, bibliothèque, transport, internat, patrimoine | boutique, repas/stock, incidents, réservations bibliothèque |
-| 17 Knowledge | A droits | catalogue, acquisition/licences, recherche, téléchargement autorisé |
-| 18 Opportunities | A publication/candidature | affiliation après arbitrage, catalogue et paiement |
+| 16 Services | A cantine, bibliothèque, transport, internat, patrimoine, vente/retour boutique, réservation bibliothèque | repas/stock, incidents et transactions réelles |
+| 17 Knowledge | A droits, catalogue filtré | acquisition/licences, indexation et téléchargement réel autorisé |
+| 18 Opportunities | A publication/candidature, calcul affiliation conditionnel | arbitrage et activation affiliation, catalogue et paiement réel |
 | 19/40/41 Transferts, livret, Finder | A moteurs | signature, transfert réel, retour dossier, visites/replanification |
-| 20 Administration | A journal/RH/achats | contrats, fiscalité, paie, budget, approbations |
+| 20 Administration | A journal/RH/achats, mouvements grand livre, budget, règlements fournisseur | contrats, fiscalité, paie légale, approbations réelles |
 | 21–22 IA/BI | A radar et intelligence | IA assistée, contenus, scores agrégés conformes, exports |
 | 23–24 Économie | A licence et Premium | conventions 80/20, partage multi-écoles, frais et reversements à arbitrer |
 | 30 Connect | A projection 4 catégories | certification, API, mapping complet, retrait |
-| 38–39 APE/convocation | A PV et convocation; N contribution | réunion, visioconférence, vote juridiquement validé, rappels |
+| 38–39 APE/convocation | A PV, convocation, contribution, cycle réunion et contrôle accès | visioconférence réelle, vote juridiquement validé, rappels |
 | 47 Addenda | A bulletin, radar, transport, prix | couverture exhaustive, actualisation, services Premium |
 
 ## Portes communes
@@ -60,3 +60,7 @@ Hôtel : facturation différée entreprise avec plafond/doublons (sans numéro n
 
 ### BULK M01–M04 — tarification, ménage, affiliation, clôture et fratries (09/12/2026)
 Hôtel : proposition prix selon occupation confirmée, bandes approuvées et plafond, sans publication autonome; affectation ménage selon priorité arrivée et capacité. Commun : récompense/parrainage calculé sur conversion confirmée non remboursable, délai, plafond, anti-doublon, politique approuvée obligatoire (aucun taux commercial arbitré). Campus : clôture bulletin avec conseil/direction et moteur living-report réutilisé, dossiers fratrie séparés, alerte scolaire et audience validées. 19/19 vérifications JS isolées, dont 3 clôture sur double; 20 tests Node ajoutés dont 1 intégration living-report non exécutée. Aucun acquis supprimé, aucune migration/déploiement/relance manuelle CI. Fonctions candidates : émission réelle, règles officielles, roue de la chance, paiement des récompenses et alertes réelles restent ouverts.
+
+
+### BULK M05–M08 — finance, services, réunions, Knowledge et interconnexion (09/12/2026)
+Commun : mouvements de grand livre sur écritures postées équilibrées et résultat par département (pas bilan officiel), contrôle budget/engagements, rapprochement dette fournisseur sur règlement confirmé. Campus : retour boutique plafonné cumulativement, réservation bibliothèque en file, cycle réunion mandat/invitations/présence, catalogue Knowledge avec réemploi du contrôle licence. Hôtel : demande de service partenaire NAXA SERVICES sans confirmation ni imputation fictive. 24/24 cas JS isolés (3 catalogue avec double), 25 tests Node écrits dont 1 intégration réelle non exécutée. Total intervention 43/43 cas isolés, 45 tests ajoutés. Les montants commerciaux non arbitrés, états fiscaux, numérotation, clôtures, appels/visioconférence, iCal réel, support complet, connecteurs réels et parcours UI restent ouverts. Aucun acquis retiré. Aucun runner relancé manuellement, aucun déploiement/migration.

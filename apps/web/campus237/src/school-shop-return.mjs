@@ -1,0 +1,11 @@
+// §16.3: cumulative return cap and stock condition, no refund yet.
+export function shopReturn({sale,actor,request,previous}={}){
+ const id=x=>typeof x==='string'&&x.trim()===x&&x.length>0,fail=reason=>({status:'review_required',reason});
+ if(!sale||!['id','schoolId','studentId'].every(k=>id(sale[k]))||sale.status!=='confirmed'||!Array.isArray(sale.lines)||!actor||actor.schoolId!==sale.schoolId||actor.role!=='shop_manager'||!id(actor.id)||!request||!id(request.id)||request.saleId!==sale.id||request.studentId!==sale.studentId||!id(request.reasonRef)||request.physicalReturnVerified!==true||!Array.isArray(request.lines)||!request.lines.length||!Array.isArray(previous))return fail('INVALID_RETURN');
+ const map=new Map(),returned=new Map(),refs=new Set();let total=0n;
+ for(const l of sale.lines){if(!l||!id(l.itemId)||map.has(l.itemId)||!Number.isSafeInteger(l.quantity)||l.quantity<=0||!Number.isSafeInteger(l.unitPriceXaf)||l.unitPriceXaf<0)return fail('INVALID_SALE');map.set(l.itemId,l);returned.set(l.itemId,0)}
+ for(const p of previous){if(!p||!id(p.id)||refs.has(p.id)||p.id===request.id||p.saleId!==sale.id||p.schoolId!==sale.schoolId||p.status!=='confirmed'||!Array.isArray(p.lines))return fail('INVALID_HISTORY');refs.add(p.id);for(const l of p.lines){if(!map.has(l?.itemId)||!Number.isSafeInteger(l.quantity)||l.quantity<=0)return fail('INVALID_HISTORY');const n=returned.get(l.itemId)+l.quantity;if(!Number.isSafeInteger(n)||n>map.get(l.itemId).quantity)return fail('INVALID_HISTORY');returned.set(l.itemId,n)}}
+ const seen=new Set(),lines=[];for(const l of request.lines){const orig=map.get(l?.itemId);if(!orig||seen.has(l.itemId)||!Number.isSafeInteger(l.quantity)||l.quantity<=0||l.quantity>orig.quantity-returned.get(l.itemId)||!['resellable','quarantine'].includes(l.condition))return fail('RETURN_QUANTITY_OR_CONDITION');seen.add(l.itemId);total+=BigInt(l.quantity)*BigInt(orig.unitPriceXaf);lines.push({itemId:l.itemId,quantity:l.quantity,condition:l.condition})}
+ if(total>BigInt(Number.MAX_SAFE_INTEGER))return fail('OVERFLOW');
+ return {status:'ready_for_atomic_server_review',returnId:request.id,saleId:sale.id,lines,creditCandidateXaf:Number(total),refundConfirmed:false,restockConfirmed:false};
+}
