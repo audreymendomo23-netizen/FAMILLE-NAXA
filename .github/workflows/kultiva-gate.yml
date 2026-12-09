@@ -101,3 +101,34 @@ jobs:
         run: python3 apps/kultiva/backend-candidate/isolated_bridge_test.py ${{ job.services.postgres.id }}
       - name: Vision evaluation metrics fixture
         run: python3 apps/kultiva/backend-candidate/vision_eval_test.py
+
+      - name: Corpus license and extraction fixture
+        run: python3 apps/kultiva/backend-candidate/corpus_ingest_test.py
+  research-corpus:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch two attributed open access publications
+        run: python3 apps/kultiva/backend-candidate/corpus_ingest.py --out /tmp/agricolte-research-corpus.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agricolte-oa-research-corpus
+          path: /tmp/agricolte-research-corpus.json
+          retention-days: 7
+  research-vision-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: CPU inference dependencies
+        run: |
+          python3 -m venv /tmp/agricolte-vision
+          /tmp/agricolte-vision/bin/pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0 torchvision==0.21.0
+          /tmp/agricolte-vision/bin/pip install transformers==4.51.3 pillow==11.2.1
+      - name: Research only model integrity and synthetic negative inference
+        run: /tmp/agricolte-vision/bin/python apps/kultiva/backend-candidate/vision_smoke.py

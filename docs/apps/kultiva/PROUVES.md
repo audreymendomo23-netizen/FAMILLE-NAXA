@@ -169,3 +169,5 @@ Résultats GitHub observés : [{"id":48309874447,"status":"in_progress","conclus
 - CI 48309874447 SUCCESS; 48310076063 Web/SQL SUCCESS, Android en cours au dernier contrôle. 1/1 test V8 corpus et syntaxe UI. Tests Node, Python bridge/SQL et métriques synthétiques ajoutés; CI nouveau SHA à contrôler. Aucun poids réel évalué, aucun projet Supabase isolé disponible, aucun échange Web-APK réel. 
 
 - Passe 7 transport : syntax only; test HTTP Web→bridge→SQL et JUnit HTTP loopback écrits. Pas de preuve d'exécution sur ce SHA au checkpoint.
+
+- Passe 7 recherche : révision et SHA publics du candidat identifiés; téléchargement local non réussi. Jobs CI recherche-corpus et research-vision-smoke écrits, résultats non observés à ce checkpoint. Corpus et modèle non admis dans produit.
