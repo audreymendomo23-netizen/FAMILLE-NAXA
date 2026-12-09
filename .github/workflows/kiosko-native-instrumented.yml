@@ -1,0 +1,79 @@
+name: KIOSKO — instrumented Room and Keystore qualification
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/kiosko-native-instrumented.yml'
+      - 'apps/android/kiosko/**'
+permissions:
+  contents: read
+jobs:
+  room:
+    name: KIOSKO Room and Keystore API 35
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Enable KVM for ephemeral emulator
+        run: |
+          set -euo pipefail
+          id
+          ls -l /dev/kvm
+          test -c /dev/kvm
+          # Dedicated ephemeral runner: grant access to this runner user only.
+          sudo chown "$(id -u):$(id -g)" /dev/kvm
+          sudo chmod 0600 /dev/kvm
+          ls -l /dev/kvm
+          test -r /dev/kvm
+          test -w /dev/kvm
+      - name: Install Android SDK and boot test device
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk="${ANDROID_SDK_ROOT:-${ANDROID_HOME:?SDK absent}}"
+          manager="$sdk/cmdline-tools/latest/bin/sdkmanager"
+          "$manager" --sdk_root="$sdk" "platforms;android-35" "build-tools;35.0.0" "platform-tools" "emulator" "system-images;android-35;google_apis;x86_64"
+          "$sdk/emulator/emulator" -accel-check
+          echo no | "$sdk/cmdline-tools/latest/bin/avdmanager" create avd -n kiosko_ci -k "system-images;android-35;google_apis;x86_64" --force
+          "$sdk/emulator/emulator" -avd kiosko_ci -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > "$RUNNER_TEMP/kiosko-emulator.log" 2>&1 &
+          adb="$sdk/platform-tools/adb"
+          timeout 300 "$adb" wait-for-device
+          ready=0
+          for i in $(seq 1 120); do
+            if [ "$("$adb" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ]; then ready=1; break; fi
+            sleep 2
+          done
+          test "$ready" = 1
+          "$adb" shell input keyevent 82
+      - name: Execute instrumented Room tests
+        run: gradle --no-daemon ":kiosko:connectedDebugAndroidTest"
+      - name: Verify actual execution of two instrumented recipes
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import pathlib, xml.etree.ElementTree as ET
+          root=pathlib.Path("apps/android/kiosko/build/outputs/androidTest-results")
+          cases=[x for p in root.rglob("*.xml") for x in ET.parse(p).iter("testcase") if x.get("classname","").endswith("NativeRecoveryInstrumentedTest")]
+          assert len(cases)==2, f"expected 2 instrumented tests, got {len(cases)}"
+          assert all(not any(x.find(tag) is not None for tag in ("failure","error","skipped")) for x in cases)
+          print("PASS 2 instrumented Room / Keystore tests")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kiosko-room-results
+          path: |
+            apps/android/kiosko/build/outputs/androidTest-results/
+            ${{ runner.temp }}/kiosko-emulator.log
+          if-no-files-found: warn
+          retention-days: 7
