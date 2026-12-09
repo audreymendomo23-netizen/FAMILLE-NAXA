@@ -1,0 +1,94 @@
+# KIOSKO — Registre de qualification fonctionnelle
+
+Source : CDC 2.0 §13 et §4.1 F, baseline 029d885e1a91905a50bc2625b5e1979cd543ea15. 45 critères obligatoires et 18 complémentaires. L = preuve locale antérieure, P = partiel, N = non attesté, S = suspendu, R = relancé. Aucun L ne garantit production. Les critères détaillés des modules restent à décomposer si nécessaire.
+
+| ID | Critère | Module | État au lancement | Preuve / reste |
+|---|---|---|---|---|
+| RF-01 | Un même SMS reçu deux fois ne génère qu'une seule transaction. | M03 | S | SMS suspendu |
+| RF-02 | Un SMS reçu hors connexion est traité localement et synchronisé sans doublon. | M03 | S | SMS suspendu |
+| RF-03 | Un message contenant un PIN ou un OTP n'est ni persisté ni synchronisé ni affiché. | M03 | S | SMS suspendu |
+| RF-04 | Un SMS non reconnu arrive dans la file « À classer ». | M03 | S | SMS suspendu |
+| RF-05 | Un SMS partagé deux fois ne crée qu'une opération. | M03 | S | SMS suspendu |
+| RF-06 | Un SMS partagé n'active jamais un abonnement. | M17 | S | SMS suspendu |
+| RF-07 | Une opération incohérente est marquée « à vérifier ». | M03 | P | balance-reconciliation.test : revue locale, file persistante restante |
+| RF-08 | Une transaction corrigée conserve l'opération initiale et ajoute une écriture compensatoire. | M03 | N | Écriture compensatoire non construite |
+| RF-09 | Un identifiant opérateur déjà utilisé ne peut pas être rapproché une seconde fois. | M03 | P | reconcileExtractedEvents déduplique, référence opérateur persistante restante |
+| RF-10 | Les opérations reçues dans le désordre ne créent pas de fausse rupture de solde. | M03 | P | Tri local testé, intégration serveur restante |
+| RF-11 | Les soldes espèces et floats sont tenus dans des livres distincts. | M04 | L | manual treasury + gateway : espèces/OM/MTN séparés |
+| RF-12 | Une clôture compare le théorique et le réel et trace le motif de tout écart. | M04 | P | Écart réel/théorique attesté, motif non enregistré |
+| RF-13 | Un employé ne peut pas supprimer librement une opération financière. | M04 | L | Refus accès tables et opérations hors allowlist |
+| RF-14 | Une vente d'article décrémente le stock du bon site. | M05 | L | commerce + gateway : vente et stock site |
+| RF-15 | Une réception partielle d'achat ne crédite que la quantité réellement reçue. | M06 | N | Réception partielle liée à commande non construite |
+| RF-16 | Une dépense est rattachée au site et à une catégorie. | M09 | L | crm staff finance + gateway : charge catégorie/site |
+| RF-17 | La marge d'une prestation et d'un produit est calculée à partir des coûts disponibles. | M09 | P | Marge FIFO produit, prestation restant |
+| RF-18 | Les transferts intersites sont confirmés par l'expéditeur et le destinataire. | M10 | P | Deux acteurs et versions, identité expéditeur/destinataire et transit restant |
+| RF-19 | Un responsable ne consulte pas les établissements non autorisés. | M11 | L | gateway, contexte site et refus site étranger |
+| RF-20 | Le compte mère consolide correctement les établissements de son organisation. | M11 | L | budget group : total exact et données incomplètes non inventées |
+| RF-21 | Une organisation ne peut jamais consulter les données d'une autre organisation. | M01 | L | SQL RLS et gateway refus org étrangère |
+| RF-22 | La révocation d'un appareil bloque ses accès serveur lors de la prochaine communication. | M01 | P | Révocation session prouvée, révocation appareil spécifique restante |
+| RF-23 | Une délégation expirée ne donne plus accès aux ressources. | M11 | N | Délégation expirée non intégrée |
+| RF-24 | Un changement de rôle est journalisé et effectif côté serveur. | M01 | N | Changement rôle journalisé non attesté |
+| RF-25 | Une panne réseau ne bloque pas les fonctions locales prévues. | M04 | N | Lease offline métier absent |
+| RF-26 | Une synchronisation répétée ne crée pas de doublons. | M03 | L | replay SQL, HTTP et Chromium sans doublon |
+| RF-27 | Un conflit est présenté et résolu selon la règle métier ; aucune écriture financière n'est écrasée silencieusement. | M03 | P | Conflit conservé, résolution métier finale manquante |
+| RF-28 | La dernière synchronisation et le nombre d'opérations en attente sont visibles. | M04 | P | Demande en attente visible, date dernière sync et compteur global manquants |
+| RF-29 | Les sauvegardes sont restaurables sur un nouvel appareil. | M01 | N | Restauration nouvel appareil non attestée |
+| RF-30 | Un ticket suit son cycle complet de création à fermeture. | M13 | P | Ticket création/lecture, fermeture non raccordée |
+| RF-31 | Un accès support distant n'est possible qu'après autorisation explicite et traçable. | M13 | N | Assistance distante non intégrée |
+| RF-32 | Une caméra non compatible ne produit aucune fausse alerte. | M14 | P | Fail closed sans équipement, caméra réelle non testée |
+| RF-33 | Les événements de sécurité ne donnent pas accès aux livres financiers. | M14 | P | Contrat sans accès finance, service canonique non raccordé |
+| RF-34 | L'audio est désactivé par défaut. | M14 | N | Audio physique non attesté |
+| RF-35 | L'IA ne valide pas de paiement, ne modifie pas un solde et ne change pas les droits seule. | M16 | P | Conseiller pur sans mutation, assistant connecté non attesté |
+| RF-36 | Chaque recommandation importante expose son motif. | M16 | P | Motif local coût manquant, couverture recommandation incomplète |
+| RF-37 | Aucun SMS brut ni PIN/OTP ne doit être envoyé au fournisseur IA. | M16 | S | Exclusion SMS/secret, envoi IA non raccordé |
+| RF-38 | Un abonnement n'est activé qu'après rapprochement confirmé. | M17 | P | Lecture rapprochement et expiration, activation réelle non raccordée |
+| RF-39 | Un paiement ambigu est soumis à validation manuelle. | M17 | N | Validation paiement ambigu non raccordée |
+| RF-40 | Un paiement déjà utilisé ne peut pas activer un second abonnement. | M17 | N | Unicité de consommation paiement réelle non attestée |
+| RF-41 | Les exports PDF et Excel portent le nom du site et la date. | M18 | R | Correctif nom et date, nouvelle recette lancée |
+| RF-42 | Les droits d'export sont contrôlés. | M18 | R | Rejet mauvais acteur/site et droit de lecture, nouvelle recette lancée |
+| RF-43 | Une version APK inférieure à la version minimale est bloquée après information et procédure de mise à jour. | M01 | N | Version APK minimale non raccordée |
+| RF-44 | Une APK dont la signature n'est pas reconnue ne peut pas synchroniser et déclenche une alerte. | M01 | N | Signature APK vérifiée serveur/alerte non raccordée |
+| RF-45 | Les contrats et consentements requis sont disponibles avant les fonctions qui les nécessitent. | M07 | P | Consentements fidélité/support, contrats complets manquants |
+| REUSE-01 | Source donneur et SHA identifiés, compatibilité/licence/dépendances vérifiées, périmètre importé et exclusions documentés | M01 | P | Provenance portages documentée, licence/dépendances à vérifier |
+| REUSE-02 | Calculs FCFA exacts, bornes, montants invalides, aucune fuite de principal vers le CA | M09 | L | Montants sûrs, principal exclu, tests SQL/Web |
+| REUSE-03 | Auth et accès KIOSKO uniquement ; comptes d'autres apps et sites non autorisés refusés côté serveur | M01 | L | Refus autre app/site/acteur, Auth synthétique |
+| REUSE-04 | Réception SMS avec consentement, permission et provenance ; message PIN/OTP rejeté sans stockage/affichage ; notification seule non vérifiante | M03 | S | SMS suspendu |
+| REUSE-05 | Corpus agent OM/MoMo et réseaux compatibles : dépôt/retrait/approvisionnement/déstockage/C2C, ordre perturbé, doublon, faux SMS, contrôle du solde et file à classer | M03 | P | Partie SMS suspendue; cas manuels C2C/déstockage non construits |
+| REUSE-06 | Caisse commerciale, espèces et wallets séparés ; double confirmation intersite, écarts et écritures compensatoires ; pas de double consolidation | M04 | P | Livres principaux séparés, compensation et caisse commerciale complète restantes |
+| REUSE-07 | POS produit/prestation, achats multi-lignes, réception partielle, inventaire, sérialisation/validité, export/import contrôlé, aucune donnée pharma/resto | M06 | P | Stock/vente/import aperçu; achats complexes restants |
+| REUSE-08 | CRM, créances, crédit partiel et fidélité éligible ; dépôt/retrait brut ne crée aucun point | M07 | P | Crédit, points internes et principal exclu; rappels/consommation restants |
+| REUSE-09 | Shifts, rôle, pointage facultatif et délégation ; preuve GPS soumise à politique, aucune collecte permanente | M08 | P | Planning, pointage, contrôle dual; délégation non intégrée |
+| REUSE-10 | Multisite modes indépendant/centralisé/hybride, quotas propres, hors périmètre refusé, agrégats justes | M11 | P | Modes UI et agrégats; quotas persistants restants |
+| REUSE-11 | Offline Android/Web : idempotence, conflit durable, redémarrage, changement de compte, recul horloge et retour réseau sans mélange | M04 | P | Rejeu durable testé navigateur, offline/appareil et horloge non attestés |
+| REUSE-12 | Support FAQ/ticket/média autorisé et journalisé ; accès financier interdit par défaut, une conversation ne s'ouvre pas au mauvais tenant | M13 | P | Ticket consenti, média et cycle complet absents |
+| REUSE-13 | Connecteur NAXA SECURITY : équipements compatibles uniquement, scopes par site, aucune alerte inventée, audio off, qualification physique distincte | M14 | P | Fail closed, matériel/audio réels absents |
+| REUSE-14 | Parrainage idempotent après paiement réel, aucun auto-parrainage, règles KIOSKO sans reprise de barème voisin | M15 | P | Registre et éligibilité lecture, récompense réelle absente |
+| REUSE-15 | IA avec motif et données insuffisantes signalées ; refus de modifier solde, droits ou paiement sans action humaine | M16 | P | Signaux locaux, intégration assistant restante |
+| REUSE-16 | Facturation quatre prix, cycle 1/12 uniquement, rejet 3/6, preuve de paiement canonique et activation après contrôle ; tests concurrence et replay | M17 | P | Prix/cycles testés, activation paiement réelle restante |
+| REUSE-17 | Exports PDF/Excel réellement générés et ouverts, métadonnées, total rapprochement, accès comptable limité | M18 | R | Nom/date et contrôle accès relancés, ouverture indépendante et totaux complets restants |
+| REUSE-18 | Parité Android natif/Web/PWA, aucun texte technique ou donnée de démo exposé en parcours commercial, aucune régression donneur/backend partagé | M01 | P | Web et Android build, parité et appareil réel non attestés |
+
+## Matrice d'exécution
+
+| Module | Tests Node associés | Recettes serveur existantes | Réserve |
+|---|---|---|---|
+| M01 Organisation, comptes et configuration | identity-central.test.mjs, identity-client.test.mjs, identity-integration.test.mjs, session-broker.test.mjs, rpc-transport.test.mjs, bulk-contracts.test.mjs, workspace-bridge.test.mjs | identity registry, identity E2E, gateway E2E | Provisionnement central hébergé, délégations et droits réels |
+| M02 Réseaux et opérateurs | cash-float-preview.test.mjs, treasury-contract.test.mjs, balance-reconciliation.test.mjs | manual treasury, float commission | Multi-wallet, barèmes et réseau externe |
+| M03 Transactions hors SMS | balance-reconciliation.test.mjs, treasury-contract.test.mjs, durable-treasury.test.mjs | manual treasury, concurrency, gateway E2E | Compensation, référence opérateur persistante, C2C/déstockage |
+| M04 Caisse et floats | manual-domain.test.mjs, cash-float-preview.test.mjs, treasury-contract.test.mjs, workspace-bridge.test.mjs, durable-treasury.test.mjs | manual treasury, concurrency, gateway E2E | Motif d'écart, rapprochement et comptabilité unifiée |
+| M05 Catalogue et POS | manual-domain.test.mjs, business-bridge.test.mjs, business-extended.test.mjs | commerce, margin, gateway E2E | Prestations, panier, retours et règlement effectif |
+| M06 Stocks, achats et fournisseurs | manual-domain.test.mjs, recovered.test.mjs, business-bridge.test.mjs, durable-business.test.mjs | commerce, margin, gateway E2E | Achats multi-lignes, réceptions partielles, inventaire et import persistant |
+| M07 CRM, crédits et fidélité | manual-domain.test.mjs, business-bridge.test.mjs, business-extended.test.mjs, durable-business.test.mjs | crm staff finance, roster rewards, gateway E2E | Échéances, consommation et LOYABLE |
+| M08 Équipes et RH | manual-domain.test.mjs, business-extended.test.mjs, operations-bulk.test.mjs | crm staff finance, roster rewards, gateway E2E | Absences, délégations, paie effective |
+| M09 Finance et comptabilité | manual-domain.test.mjs, recovered.test.mjs, expanded-center.test.mjs, connected-report.test.mjs | margin, budget group, gateway E2E | Grand livre complet, bénéfice, certification |
+| M10 Logistique float | transfer-bridge.test.mjs, operations-bulk.test.mjs, treasury-contract.test.mjs | float commission, gateway E2E | Transit/livraison et confirmation expéditeur/destinataire exhaustive |
+| M11 Multisite | recovered.test.mjs, recovered-bulk.test.mjs, operations-bulk.test.mjs, rpc-transport.test.mjs | budget group, gateway E2E | Modes organisationnels persistants, quotas, délégations |
+| M12 Notifications | expanded-center.test.mjs, durable-business.test.mjs | gateway E2E | FCM réel et diffusion en arrière-plan |
+| M13 Assistance | central-contract.test.mjs, recovered-bulk.test.mjs, durable-business.test.mjs | gateway E2E | Cycle complet, console support et accès distant |
+| M14 NAXA SECURITY | central-contract.test.mjs, expanded-center.test.mjs | gateway E2E | Transport canonique, équipement, audio et autorisations |
+| M15 Parrainage et partenaires | recovered-bulk.test.mjs, expanded-center.test.mjs | gateway E2E | Récompense, plafonds et preuve de paiement réelle |
+| M16 Assistant et BI | recovered.test.mjs, recovered-bulk.test.mjs | gateway E2E (agrégats uniquement) | Assistant connecté, motifs complets et contrôle des actions |
+| M17 Administration et abonnements | bulk-contracts.test.mjs, central-contract.test.mjs, workspace-bridge.test.mjs, identity-integration.test.mjs, expanded-center.test.mjs | central billing, identity E2E, gateway E2E | Paiement et activation réels, administration centrale |
+| M18 Rapports et documents | connected-report.test.mjs, recovered.test.mjs, expanded-center.test.mjs | gateway E2E | Ouverture indépendante PDF/XLSX, autres rapports et droits comptables détaillés |
+
+Les jobs par module exécutent les tests associés, pas les fonctions manquantes. Le workflow SQL exécute ses fixtures dans leur ordre nécessaire, tandis que les campagnes Web, Android, Chromium et SQL démarrent en parallèle. Exclusion SMS explicite dans la matrice fonctionnelle.

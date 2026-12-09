@@ -1,0 +1,28 @@
+name: KIOSKO — 18 functional module recipes
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/web/kiosko/**'
+      - 'docs/apps/kiosko/RECETTES_FONCTIONNELLES.json'
+      - '.github/workflows/kiosko-functional.yml'
+permissions:
+  contents: read
+jobs:
+  functional:
+    name: ${{ matrix.module }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [M01, M02, M03, M04, M05, M06, M07, M08, M09, M10, M11, M12, M13, M14, M15, M16, M17, M18]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node apps/web/kiosko/test/run-functional-module.mjs ${{ matrix.module }}

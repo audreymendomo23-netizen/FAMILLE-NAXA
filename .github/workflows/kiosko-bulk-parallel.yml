@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'docs/apps/kiosko/RECETTES_FONCTIONNELLES.json'
       - 'apps/web/kiosko/**'
       - 'apps/android/kiosko/**'
       - 'supabase/functions/kiosko-identity-v2/**'

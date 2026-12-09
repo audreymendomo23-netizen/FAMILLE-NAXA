@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'docs/apps/kiosko/RECETTES_FONCTIONNELLES.json'
       - 'apps/web/kiosko/**'
       - '.github/workflows/kiosko-reprise.yml'
 permissions:

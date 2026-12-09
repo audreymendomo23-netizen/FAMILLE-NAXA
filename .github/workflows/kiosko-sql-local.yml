@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'docs/apps/kiosko/RECETTES_FONCTIONNELLES.json'
       - 'supabase/drafts/kiosko/**'
       - 'supabase/local-tests/kiosko_*'
       - '.github/workflows/kiosko-sql-local.yml'
