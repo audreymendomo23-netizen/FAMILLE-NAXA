@@ -97,14 +97,23 @@ function cohortCandidate(s,ctx,d,p){
  need(new Set(assignments.map(x=>x.commercialId)).size===assignments.length,'CONFIGURATION_REQUIRED');
  return {tenantId:ctx.tenantId,rootId:v.rootId,productId:v.productId,asOf:d.asOf,currency:d.currency,periodStart:d.periodStart,periodEnd:d.periodEnd,knownAt:d.knownAt,metric:d.metric,nodes,assignments,planId:a.value.planId,planVersion:a.value.planVersion,assignmentsId:a.id,assignmentsVersion:a.version};
 }
+// An approval is a historical decision, not a perpetual authorization to provision.
+function cohortStillCurrent(s,ctx,row){
+ try{
+  const p=s.policies.find(x=>x.id===row.policyId&&x.kind==='organization-projection'&&x.version===row.version&&x.status==='published');
+  if(!p||s.policies.some(x=>x.id===p.id&&x.kind===p.kind&&x.status==='published'&&x.version>p.version))return false;
+  return JSON.stringify(cohortCandidate(s,ctx,row.input,p))===JSON.stringify(row.candidate);
+ }catch{return false}
+}
 export function cohortProposalView(s,ctx){
- return ctx.accessMode==='scoped'&&ctx.capabilities.some(x=>['config-author','config-approve'].includes(x))?(s.organizationCohortProposals??[]):[];
+ if(ctx.accessMode!=='scoped'||!ctx.capabilities.some(x=>['config-author','config-approve'].includes(x)))return [];
+ return (s.organizationCohortProposals??[]).map(row=>({...row,exportEligible:row.status==='approved'&&cohortStillCurrent(s,ctx,row),classification:row.status==='approved'&&!cohortStillCurrent(s,ctx,row)?'COHORT_APPROVAL_STALE_NOT_PROVISIONABLE':row.classification}));
 }
 export function cohortProposalCommand(s,ctx,a,d,p){
  need(ctx.accessMode==='scoped','FORBIDDEN');const rows=s.organizationCohortProposals??=[];
  if(a==='organization-cohort-propose'){
   const candidate=cohortCandidate(s,ctx,d,p);
-  need(!rows.some(x=>x.id===d.id||x.status!=='rejected'&&x.candidate.rootId===candidate.rootId&&x.candidate.productId===candidate.productId&&x.candidate.asOf===candidate.asOf),'ALREADY_EXISTS');
+  need(!rows.some(x=>x.id===d.id||x.status!=='rejected'&&cohortStillCurrent(s,ctx,x)&&x.candidate.rootId===candidate.rootId&&x.candidate.productId===candidate.productId&&x.candidate.asOf===candidate.asOf),'ALREADY_EXISTS');
   rows.push({id:d.id,policyId:p.id,version:p.version,input:structuredClone(d),candidate,status:'pending',revision:1,author:ctx.actorId,createdAt:ctx.now,classification:'COHORT_CANDIDATE_NOT_PROVISIONED'});return {status:'CREATED',id:d.id,revision:1};
  }
  need(exact(d,['id','policyId','version','expectedRevision','decision','reason'])&&id(d.id)&&ver(d.expectedRevision)&&['approve','reject'].includes(d.decision)&&typeof d.reason==='string'&&d.reason.trim()&&d.reason.length<=500);
