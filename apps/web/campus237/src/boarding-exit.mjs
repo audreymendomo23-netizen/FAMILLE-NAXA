@@ -1,0 +1,9 @@
+// §16.5: sortie autorisée, retour et retard, notification uniquement après transaction.
+export function boardingExit({assignment,permission,actor,event,priorIds}={}){
+ const id=x=>typeof x==='string'&&x.trim()===x&&x.length>0,fail=reason=>({status:'rejected',reason});
+ if(!assignment||assignment.status!=='confirmed'||!['id','schoolId','studentId'].every(k=>id(assignment[k]))||!permission||permission.assignmentId!==assignment.id||permission.schoolId!==assignment.schoolId||permission.studentId!==assignment.studentId||!id(permission.id)||!Number.isSafeInteger(permission.version)||!Number.isSafeInteger(permission.start)||!Number.isSafeInteger(permission.end)||permission.end<=permission.start||!actor||!id(actor.id)||actor.schoolId!==assignment.schoolId||actor.role!=='boarding_agent'||!event||!id(event.id)||event.expectedVersion!==permission.version||!Number.isSafeInteger(event.at)||!Array.isArray(priorIds)||priorIds.includes(event.id)||event.identityVerified!==true)return fail('INVALID_CONTEXT');
+ if(event.action==='exit'){if(permission.state!=='approved'||permission.guardianAuthorizationVerified!==true||event.at<permission.start||event.at>=permission.end||event.pickupVerified!==true)return fail('EXIT_NOT_AUTHORIZED')}
+ else if(event.action==='return'){if(permission.state!=='out'||!Number.isSafeInteger(permission.exitedAt)||event.at<permission.exitedAt)return fail('RETURN_NOT_VALID')}
+ else return fail('INVALID_ACTION');
+ return {status:'ready_for_server_transaction',assignmentId:assignment.id,permissionId:permission.id,schoolId:assignment.schoolId,studentId:assignment.studentId,eventId:event.id,actorId:actor.id,expectedVersion:permission.version,to:event.action==='exit'?'out':'returned',at:event.at,lateReturn:event.action==='return'&&event.at>permission.end,notifyAfterCommit:true};
+}
