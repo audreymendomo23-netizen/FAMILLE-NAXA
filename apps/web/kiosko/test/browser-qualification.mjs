@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {chromium} from 'playwright';
+const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+try{
+ const page=await browser.newPage({viewport:{width:360,height:800}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://127.0.0.1:4173/test/browser-fixture.html');
+ await page.getByRole('textbox',{name:'Montant FCFA',exact:true}).fill('500');await page.getByRole('button',{name:'Dépôt',exact:true}).click();
+ const retry=()=>page.getByRole('button',{name:'Reprendre la même demande',exact:true});
+ await retry().waitFor();await page.reload();await retry().click();await page.getByText('Opération déclarative enregistrée. Aucun paiement opérateur confirmé.',{exact:true}).waitFor();
+ assert.equal(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('kiosko-browser-synthetic')).version),1);
+ await page.getByRole('button',{name:'Fournisseurs',exact:true}).click();await page.getByRole('textbox',{name:'Nom',exact:true}).fill('Synthetic Supplier');await page.getByRole('button',{name:'Créer un fournisseur',exact:true}).click();
+ await retry().waitFor();await page.reload();await retry().click();await page.getByText('Synthetic Supplier',{exact:true}).waitFor();
+ assert.equal(await page.evaluate(()=>Object.keys(JSON.parse(sessionStorage.getItem('kiosko-browser-synthetic')).suppliers).length),1);
+ for(const width of [360,768,1280]){await page.setViewportSize({width,height:800});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow at '+width)}
+ assert.deepEqual(errors,[]);console.log('PASS Chromium IndexedDB reload/replay cash and supplier, responsive 360/768/1280, synthetic server');
+}finally{await browser.close()}
