@@ -9,7 +9,7 @@ begin
  or not exists(select 1 from famille_core.identities i where i.user_id=u and i.status='active')
  or not exists(select 1 from famille_core.client_app_access c where c.user_id=u and c.app_id=a and c.status='granted') then raise exception 'scope_denied' using errcode='42501';end if;
  if auth.jwt()->'app_metadata'->>'must_change_password'='true' then raise exception 'setup_required' using errcode='42501';end if;
- return jsonb_build_object('app_code','kiosko','app_id',a,'actor',u,'sites',coalesce((
+ return jsonb_build_object('app_code','kiosko','app_id',a,'actor',u,'billing_orgs',coalesce((select jsonb_agg(jsonb_build_object('org_id',oa.organization_id,'name',o.name) order by o.name) from famille_core.organization_apps oa join famille_core.organizations o on o.id=oa.organization_id where oa.app_id=a and oa.status in ('active','pending','suspended') and o.status in ('active','pending','suspended') and famille_core.can_manage_billing(oa.organization_id,a)),'[]'::jsonb),'sites',coalesce((
  select jsonb_agg(jsonb_build_object('org_id',t.org_id,'site_id',t.site_id,'name',l.name,'read',kiosko_private.authorized(t.org_id,a,t.site_id,false),'write',kiosko_private.authorized(t.org_id,a,t.site_id,true)) order by l.name,t.site_id)
  from kiosko_private.treasury t join famille_core.locations l on l.id=t.site_id and l.organization_id=t.org_id
  where t.app_id=a and (kiosko_private.authorized(t.org_id,a,t.site_id,false) or kiosko_private.authorized(t.org_id,a,t.site_id,true))), '[]'::jsonb));
@@ -130,6 +130,10 @@ begin
   if (select count(*) from jsonb_object_keys(p_args))<>2 or not p_args ?& array['p_org','p_app'] then raise exception 'invalid_args' using errcode='22023';end if;
   if (jsonb_typeof(p_args->'p_org') <> 'string') or (jsonb_typeof(p_args->'p_app') <> 'string') then raise exception 'invalid_arg_type' using errcode='22023';end if;
   return kiosko_private.billing_snapshot((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid);
+ when 'workspace_records' then
+  if (select count(*) from jsonb_object_keys(p_args))<>5 or not p_args ?& array['p_org','p_app','p_site','p_section','p_limit'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if jsonb_typeof(p_args->'p_org')<>'string' or jsonb_typeof(p_args->'p_app')<>'string' or jsonb_typeof(p_args->'p_site')<>'string' or jsonb_typeof(p_args->'p_section')<>'string' or jsonb_typeof(p_args->'p_limit')<>'number' then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.workspace_records((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,p_args->>'p_section',(p_args->>'p_limit')::integer);
  else raise exception 'unknown_operation' using errcode='22023';
  end case;
 end;

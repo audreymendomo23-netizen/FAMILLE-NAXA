@@ -51,5 +51,13 @@ try{
  assert.throws(()=>call('read_treasury',{...p,p_site:uid(999)}),/scope_denied/);assert.throws(()=>call('workspace_context',{},'anon'),/permission denied/);
  assert.throws(()=>call('read_treasury',p,'setup'),/scope_denied/);
  assert.throws(()=>call('read_treasury',p,'owner',uid(999)),/scope_denied/);
+ const products=await invoke('workspace_records',{...p,p_section:'products',p_limit:1});assert.equal(products.rows[0].product_id,product);assert.equal(products.rows[0].stock,7);assert.equal(products.rows[0].version,2);assert.equal(products.site_id,site);
+ const customers=await invoke('workspace_records',{...p,p_section:'customers',p_limit:100});assert.equal(customers.rows[0].outstanding,2000);
+ assert.throws(()=>call('workspace_records',{...p,p_section:'customers',p_limit:101}),/invalid_limit/);
+ assert.throws(()=>call('workspace_records',{...p,p_site:uid(999),p_section:'products',p_limit:1}),/scope_denied/);
+ assert.throws(()=>call('workspace_records',{...p,p_section:'auth.users',p_limit:1}),/unknown_section/);
+ assert.equal(context.billing_orgs[0].org_id,org);
+ query("update famille_core.subscriptions set status='expired' where organization_id='"+org+"' and app_id='"+app+"'");
+ const expired=await readWorkspaceContext(invoke);assert.equal(expired.sites.length,0);assert.equal(expired.billing_orgs[0].org_id,org);assert.equal((await bridge.subscription()).workspace_allowed,false);
  console.log('PASS HTTP / PostgreSQL: scope, treasury replay, billing, budget, commerce, credit, staff, finance and authorization negatives');
 }finally{await new Promise(ok=>server.close(ok))}

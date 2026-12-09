@@ -1,5 +1,6 @@
 // Generated from exact 0001–0008 candidate signatures; not an authorization boundary.
 export const operations=Object.freeze({
+ "workspace_records":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_section":"text","p_limit":"integer"},
   "post_manual": {
     "p_org": "uuid",
     "p_app": "uuid",

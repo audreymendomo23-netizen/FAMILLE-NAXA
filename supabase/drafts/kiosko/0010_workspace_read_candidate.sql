@@ -1,0 +1,50 @@
+-- Local-only scoped read models; no direct table grants.
+begin;
+create function kiosko_private.workspace_records(p_org uuid,p_app uuid,p_site uuid,p_section text,p_limit integer) returns jsonb
+language plpgsql stable security definer set search_path=pg_catalog as $body$
+declare rows jsonb;
+begin
+ if not kiosko_private.authorized(p_org,p_app,p_site,false) then raise exception 'scope_denied' using errcode='42501';end if;
+ if p_limit is null or p_limit not between 1 and 100 then raise exception 'invalid_limit' using errcode='22023';end if;
+ case p_section
+ when 'products' then
+  
+  select coalesce(jsonb_agg(to_jsonb(q)),'[]'::jsonb) into rows from (select product_id,sku,name,price,stock,version from kiosko_private.products where org_id=p_org and app_id=p_app and site_id=p_site order by product_id limit p_limit+1) q;
+ when 'suppliers' then
+  
+  select coalesce(jsonb_agg(to_jsonb(q)),'[]'::jsonb) into rows from (select supplier_id,name from kiosko_private.suppliers where org_id=p_org and app_id=p_app and site_id=p_site order by supplier_id limit p_limit+1) q;
+ when 'customers' then
+  if not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
+  select coalesce(jsonb_agg(to_jsonb(q)),'[]'::jsonb) into rows from (select customer_id,name,credit_limit,outstanding,version from kiosko_private.customers where org_id=p_org and app_id=p_app and site_id=p_site order by customer_id limit p_limit+1) q;
+ when 'staff' then
+  if not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
+  select coalesce(jsonb_agg(to_jsonb(q)),'[]'::jsonb) into rows from (select staff_id,name,present,version from kiosko_private.staff_profiles where org_id=p_org and app_id=p_app and site_id=p_site order by staff_id limit p_limit+1) q;
+ when 'planning' then
+  if not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
+  select coalesce(jsonb_agg(to_jsonb(q)),'[]'::jsonb) into rows from (select shift_id,staff_id,starts_at,ends_at,break_minutes,status,revision from kiosko_private.planned_shifts where org_id=p_org and app_id=p_app and site_id=p_site order by starts_at desc,shift_id limit p_limit+1) q;
+ when 'pay' then
+  if not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
+  select coalesce(jsonb_agg(to_jsonb(q)),'[]'::jsonb) into rows from (select event_id,staff_id,kind,amount,reference,status,created_at from kiosko_private.pay_preparations where org_id=p_org and app_id=p_app and site_id=p_site order by created_at desc,event_id limit p_limit+1) q;
+ when 'loyalty' then
+  if not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
+  select coalesce(jsonb_agg(to_jsonb(q)),'[]'::jsonb) into rows from (select rule_id,threshold_xaf,points_per_threshold,expiry_days,terms_version from kiosko_private.loyalty_rules where org_id=p_org and app_id=p_app and site_id=p_site order by rule_id limit p_limit+1) q;
+ when 'journal' then
+  
+  select coalesce(jsonb_agg(to_jsonb(q)),'[]'::jsonb) into rows from (select event_id,kind,network,amount,result_version,cash_after,om_after,mtn_after,status,created_at from kiosko_private.journal where org_id=p_org and app_id=p_app and site_id=p_site order by result_version desc limit p_limit+1) q;
+ when 'expenses' then
+  if not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
+  select coalesce(jsonb_agg(to_jsonb(q)),'[]'::jsonb) into rows from (select event_id,amount,reference,category,status,created_at from kiosko_private.expenses where org_id=p_org and app_id=p_app and site_id=p_site order by created_at desc,event_id limit p_limit+1) q;
+ when 'commissions' then
+  if not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
+  select coalesce(jsonb_agg(to_jsonb(q)),'[]'::jsonb) into rows from (select event_id,network,amount,reference,status,created_at from kiosko_private.commissions where org_id=p_org and app_id=p_app and site_id=p_site order by created_at desc,event_id limit p_limit+1) q;
+ when 'transfers' then
+  if not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
+  select coalesce(jsonb_agg(to_jsonb(q)),'[]'::jsonb) into rows from (select transfer_id,source_site,target_site,network,amount,status,requested_at,source_version,target_version from kiosko_private.float_transfers where org_id=p_org and app_id=p_app and (source_site=p_site or target_site=p_site) and kiosko_private.authorized(p_org,p_app,source_site,false) and kiosko_private.authorized(p_org,p_app,target_site,false) order by requested_at desc,transfer_id limit p_limit+1) q;
+ else raise exception 'unknown_section' using errcode='22023';
+ end case;
+ return jsonb_build_object('org_id',p_org,'app_id',p_app,'site_id',p_site,'section',p_section,'truncated',jsonb_array_length(rows)>p_limit,'rows',case when jsonb_array_length(rows)>p_limit then rows-p_limit else rows end);
+end;
+$body$;
+revoke all on function kiosko_private.workspace_records(uuid,uuid,uuid,text,integer) from public,anon,authenticated;
+grant execute on function kiosko_private.workspace_records(uuid,uuid,uuid,text,integer) to authenticated;
+commit;
