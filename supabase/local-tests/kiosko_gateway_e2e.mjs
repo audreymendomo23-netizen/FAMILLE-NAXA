@@ -84,6 +84,14 @@ try{
  const recovered=await restarted.send(command.eventId);assert.equal(recovered.event_id,command.eventId);assert.deepEqual(await bridge.treasury(),afterLost);assert.equal(rows.size,0);
  const reportRows=await connectedJournalRows(scope,invoke);assert.ok(reportRows.some(x=>x[0]==='deposit'&&x[2]==='100'));assert.equal(Buffer.from(journalBytes(reportRows,'pdf')).subarray(0,4).toString(),'%PDF');assert.equal(Buffer.from(journalBytes(reportRows,'xlsx')).subarray(0,2).toString(),'PK');
  console.log('PASS durable recovery after committed lost HTTP response and scoped live journal PDF/XLSX');
+ const paymentBefore=await bridge.treasury(),settlement={...p,p_id:uid(122),p_sale:uid(106),p_customer:customer,p_amount:6000,p_reference:'Synthetic receipt'};
+ const sr=await invoke('declare_sale_settlement',settlement);assert.equal(sr.status,'declared');assert.equal(sr.external_payment_verified,false);assert.deepEqual(await invoke('declare_sale_settlement',settlement),sr);
+ await assert.rejects(invoke('review_sale_settlement',{...p,p_id:uid(122)}));const rr=await review('review_sale_settlement',{...p,p_id:uid(122)});assert.equal(rr.status,'reviewed_internal');assert.deepEqual(await review('review_sale_settlement',{...p,p_id:uid(122)}),rr);
+ const candidate={...p,p_settlement:uid(122),p_rule:uid(114)};assert.equal((await invoke('reward_candidate',candidate)).candidate_points,'0');
+ await business.submit(business.prepare('record_loyalty_consent',{p_customer:customer,p_rule:uid(114),p_consent:true},uid(123)));const reward=await invoke('reward_candidate',candidate);assert.equal(reward.candidate_points,'6');assert.equal(reward.awarded,false);
+ await assert.rejects(invoke('declare_sale_settlement',{...settlement,p_id:uid(124),p_sale:uid(118),p_amount:100}));assert.deepEqual(await bridge.treasury(),paymentBefore);
+ const referral=await invoke('referral_snapshot',{p_org:org,p_app:app});assert.equal(referral.eligible_review_count,0);assert.equal(referral.reward_issued,false);
+ console.log('PASS internal sale review, consent-gated reward candidate, principal exclusion and no automatic award');
  const center=createOperationsCenter(scope,invoke);
  const unset=await center.alerts();assert.equal(unset.configured,false);
  const threshold=business.prepare('configure_alerts',{p_cash:9007199254740991,p_om:0,p_mtn:0},uid(119));await business.submit(threshold);assert.equal((await center.alerts()).cash_low,true);assert.equal((await center.alerts()).om_low,false);

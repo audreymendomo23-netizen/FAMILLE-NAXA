@@ -1,5 +1,9 @@
 // Generated from exact 0001–0008 candidate signatures; not an authorization boundary.
 export const operations=Object.freeze({
+"declare_sale_settlement":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_id":"uuid","p_sale":"uuid","p_customer":"uuid","p_amount":"bigint","p_reference":"text"},
+"review_sale_settlement":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_id":"uuid"},
+"reward_candidate":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_settlement":"uuid","p_rule":"uuid"},
+"referral_snapshot":{"p_org":"uuid","p_app":"uuid"},
 "configure_alerts":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_id":"uuid","p_cash":"bigint","p_om":"bigint","p_mtn":"bigint"},
 "alert_snapshot":{"p_org":"uuid","p_app":"uuid","p_site":"uuid"},
 "submit_support":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_id":"uuid","p_subject":"text","p_description":"text","p_consent":"boolean"},

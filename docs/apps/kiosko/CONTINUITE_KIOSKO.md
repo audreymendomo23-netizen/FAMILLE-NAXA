@@ -169,3 +169,6 @@ Création article/fournisseur/client/personnel, déclaration charge et commissio
 
 ### Interfaces et recettes B36/B38/B39/B40
 Panneau de pilotage : seuils/alertes, tickets personnels, synthèse financière et marge FIFO déclarative, catalogue central My NAXA ; écritures seuils/ticket/budget via le même journal métier, reçu scoped. E2E ajouté. Aucun push, attribution fidélité, règlement ni paiement opérateur ; pas de connecteur SECURITY réellement activé. Aucun SMS ou production.
+
+### B37/B39 — Rapprochement et fidélité candidats
+0015 : rapprochement commercial interne vente exacte/client/référence, second responsable, replay, principal MM exclu ; aucun mouvement de caisse. Points candidats après revue et consentement courant, jamais attribués. Registre parrainage réservé à autorité centrale, compteurs de premiers paiements rapprochés à revoir, pas de récompense ni commission. UI rapprochement, anti-fraude/plafonds et LOYABLE restent ouverts. Recette HTTP/PG ajoutée. Aucun SMS ni production.
