@@ -238,3 +238,7 @@ Contrôle direct campagne 48312479756 : 10/10 jobs success, alertes/scénarios q
 
 ### 09/12/2026 — contrôle contradictoire recette prospect natif
 Relecture du candidat daa7f40df549c9a65e396f086e63262cc4dfc4d1 : le scénario positif du port prospect avait été placé après la révocation volontaire de collect_grant dans la suite existante. Déplacement avant révocation, ajout d'une assertion négative après révocation, aucun affaiblissement RLS. Cinq scénarios nouveaux au total (3 domaine, 2 adaptateur PostgreSQL). Qualification exacte à confirmer. Aucun changement autre produit ni déploiement.
+
+
+### 09/12/2026 — preuve cycle client élargi
+Candidat corrigé 2335a65907f236ff5e7f732edef0682e77855997 ; campagne 48313426562 queued/null au relevé. Preuve https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48313426562. Ne pas déclarer les nouveaux scénarios verts sans conclusion exacte. PR #8 non fusionnée au contrôle précédent. Continuité et registre relus. Aucun déploiement ni autre produit.
