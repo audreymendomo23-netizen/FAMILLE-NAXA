@@ -1,0 +1,636 @@
+{
+  "revision": "a00e4f20029191e44de47c3cfd890f784d9e9770",
+  "date": "2026-12-09",
+  "modules": [
+    {
+      "id": "NS-01",
+      "bulk": 3,
+      "name": "Core IAM",
+      "existing": "Organisation/site/roles et RLS existants",
+      "exit": "Identity V2 : alias unique, code initial, rotation, révocation, session Web/native et comptes QA distincts",
+      "dependencies": "IAM, hébergement",
+      "status": "open",
+      "gates": {
+        "business": false,
+        "server": false,
+        "web": false,
+        "android": false,
+        "hosted": false,
+        "external": false
+      },
+      "evidence": []
+    },
+    {
+      "id": "NS-02",
+      "bulk": 4,
+      "name": "Vidéo",
+      "existing": "Grant média scoped et révocation, pas de transport",
+      "exit": "Flux réel, enregistrement, recherche, lecture et export autorisé, expiration/retrait",
+      "dependencies": "Transport média, matériel",
+      "status": "open",
+      "gates": {
+        "business": false,
+        "server": false,
+        "web": false,
+        "android": false,
+        "hosted": false,
+        "external": false
+      },
+      "evidence": []
+    },
+    {
+      "id": "NS-03",
+      "bulk": 4,
+      "name": "Audio",
+      "existing": "Média autorisé et consentement partiels",
+      "exit": "Interphonie, écoute/parole avec consentement, interruption et audit réel",
+      "dependencies": "Transport média, matériel",
+      "status": "open",
+      "gates": {
+        "business": false,
+        "server": false,
+        "web": false,
+        "android": false,
+        "hosted": false,
+        "external": false
+      },
+      "evidence": []
+    },
+    {
+      "id": "NS-04",
+      "bulk": 4,
+      "name": "GPS",
+      "existing": "Historique actifs, zones et suspension",
+      "exit": "Consentement personnes, précision, perte signal, permission, géofence, native/offline",
+      "dependencies": "Matériel GPS, politique données",
+      "status": "open",
+      "gates": {
+        "business": false,
+        "server": false,
+        "web": false,
+        "android": false,
+        "hosted": false,
+        "external": false
+      },
+      "evidence": []
+    },
+    {
+      "id": "NS-05",
+      "bulk": 1,
+      "name": "Présence",
+      "existing": "QR, pointeur guidé, revue, overtime et bilan collectif",
+      "exit": "Convergence QR/GPS/manuels atomique, règles RH et calculs validés, badge/NFC/BLE, recette native et distante",
+      "dependencies": "Matériel, règles RH, hébergement",
+      "status": "open",
+      "gates": {
+        "business": false,
+        "server": false,
+        "web": false,
+        "android": false,
+        "hosted": false,
+        "external": false
+      },
+      "evidence": []
+    },
+    {
+      "id": "NS-06",
+      "bulk": 1,
+      "name": "Rondes",
+      "existing": "Séquence, remplacement, anomalies, revue administrative",
+      "exit": "Checkpoint QR/NFC/BLE/GPS réel, déviation/assistance, offline, preuve liée et rapport signé",
+      "dependencies": "Matériel, identité, stockage",
+      "status": "open",
+      "gates": {
+        "business": false,
+        "server": false,
+        "web": false,
+        "android": false,
+        "hosted": false,
+        "external": false
+      },
+      "evidence": []
+    },
+    {
+      "id": "NS-07",
+      "bulk": 4,
+      "name": "Accès",
+      "existing": "Registre et autorisations déclaratives",
+      "exit": "Contrôleur certifié, droit effectif révocable, preuve d'état, sortie de secours indépendante",
+      "dependencies": "Matériel, installateur",
+      "status": "open",
+      "gates": {
+        "business": false,
+        "server": false,
+        "web": false,
+        "android": false,
+        "hosted": false,
+        "external": false
+      },
+      "evidence": []
+    },
+    {
+      "id": "NS-08",
+      "bulk": 4,
+      "name": "Alarmes",
+      "existing": "Cycle incident/alarme, ack et escalade logique",
+      "exit": "Alarme locale autonome, sirène, panne réseau et sabotage, état réel sans désactivation de protection",
+      "dependencies": "Matériel, installateur",
+      "status": "open",
+      "gates": {
+        "business": false,
+        "server": false,
+        "web": false,
+        "android": false,
+        "hosted": false,
+        "external": false
+      },
+      "evidence": []
+    },
+    {
+      "id": "NS-09",
+      "bulk": 4,
+      "name": "Commandes distantes",
+      "existing": "Contrats et diagnostic autorisé",
+      "exit": "Double validation, anti-rejeu, expiration et preuve d'exécution réelle, fail-safe indépendant",
+      "dependencies": "Matériel, EDGE, installateur",
+      "status": "open",
+      "gates": {
+        "business": false,
+        "server": false,
+        "web": false,
+        "android": false,
+        "hosted": false,
+        "external": false
+      },
+      "evidence": []
+    },
+    {
+      "id": "NS-10",
+      "bulk": 4,
+      "name": "IA sécurité",
+      "existing": "Corrélation et revue humaine candidates",
+      "exit": "Modèle validé sur corpus autorisé, métriques erreurs, supervision humaine et limites",
+      "dependencies": "Corpus, modèle, budget IA",
+      "status": "open",
+      "gates": {
+        "business": false,
+        "server": false,
+        "web": false,
+        "android": false,
+        "hosted": false,
+        "external": false
+      },
+      "evidence": []
+    },
+    {
+      "id": "NS-11",
+      "bulk": 4,
+      "name": "Incendie",
+      "existing": "Accusés et données de source, pas de certification",
+      "exit": "Centrale compatible, détection réelle et autonomie locale, essais par technicien qualifié",
+      "dependencies": "Centrale, installateur, sécurité incendie",
+      "status": "open",
+      "gates": {
+        "business": false,
+        "server": false,
+        "web": false,
+        "android": false,
+        "hosted": false,
+        "external": false
+      },
+      "evidence": []
+    },
+    {
+      "id": "NS-12",
+      "bulk": 4,
+      "name": "Environnement",
+      "existing": "Seuils et instantanés",
+      "exit": "Capteurs calibrés, qualité mesure, alerte réelle, pertes de signal et historique",
+      "dependencies": "Capteurs, installateur",
+      "status": "open",
+      "gates": {
+        "business": false,
+        "server": false,
+        "web": false,
+        "android": false,
+        "hosted": false,
+        "external": false
+      },
+      "evidence": []
+    },
+    {
+      "id": "NS-13",
+      "bulk": 1,
+      "name": "Visiteurs",
+      "existing": "Passage, code unique, annulation/sortie et occupation E2E",
+      "exit": "Hôte/zone/badge, expiration, registre natif, contrôle matériel autorisé",
+      "dependencies": "Identité, matériel",
+      "status": "open",
+      "gates": {
+        "business": false,
+        "server": false,
+        "web": false,
+        "android": false,
+        "hosted": false,
+        "external": false
+      },
+      "evidence": []
+    },
+    {
+      "id": "NS-14",
+      "bulk": 1,
+      "name": "Véhicules",
+      "existing": "Entrée/sortie, annulation et reporting E2E",
+      "exit": "Flotte autorisée, parking/zone, alertes inconnus, matériel et GPS",
+      "dependencies": "Matériel, GPS",
+      "status": "open",
+      "gates": {
+        "business": false,
+        "server": false,
+        "web": false,
+        "android": false,
+        "hosted": false,
+        "external": false
+      },
+      "evidence": []
+    },
+    {
+      "id": "NS-15",
+      "bulk": 4,
+      "name": "SOS",
+      "existing": "Déclarations internes et journal",
+      "exit": "Escalade et accusés réels, homme à terre, procédure de secours et essais",
+      "dependencies": "Notification, matériel, protocole secours",
+      "status": "open",
+      "gates": {
+        "business": false,
+        "server": false,
+        "web": false,
+        "android": false,
+        "hosted": false,
+        "external": false
+      },
+      "evidence": []
+    },
+    {
+      "id": "NS-16",
+      "bulk": 1,
+      "name": "Incidents",
+      "existing": "Cycle non-P1, notes/preuves, accusé administratif P1",
+      "exit": "Qualification/escalade P1 selon protocole approuvé, notifications et preuve de résolution, sources liées",
+      "dependencies": "Protocole P1, notifications",
+      "status": "open",
+      "gates": {
+        "business": false,
+        "server": false,
+        "web": false,
+        "android": false,
+        "hosted": false,
+        "external": false
+      },
+      "evidence": []
+    },
+    {
+      "id": "NS-17",
+      "bulk": 4,
+      "name": "Control 360",
+      "existing": "Instantané multisite et agrégats",
+      "exit": "Flux supervisés, cohérence multi-org, fraîcheur, dégradations et charge réelle",
+      "dependencies": "EDGE, flux, hébergement",
+      "status": "open",
+      "gates": {
+        "business": false,
+        "server": false,
+        "web": false,
+        "android": false,
+        "hosted": false,
+        "external": false
+      },
+      "evidence": []
+    },
+    {
+      "id": "NS-18",
+      "bulk": 4,
+      "name": "EDGE",
+      "existing": "Spool et vérification virtuelle",
+      "exit": "Identité gateway, transport authentifié, panne/reconnexion, matériel et autonomie locale",
+      "dependencies": "Matériel, certificats, hébergement",
+      "status": "open",
+      "gates": {
+        "business": false,
+        "server": false,
+        "web": false,
+        "android": false,
+        "hosted": false,
+        "external": false
+      },
+      "evidence": []
+    },
+    {
+      "id": "NS-19",
+      "bulk": 4,
+      "name": "Compatibilité",
+      "existing": "Inventaire et provision déclarative",
+      "exit": "Matrice modèles/firmware, essais réels et preuve par configuration, aucun badge certifié sans test",
+      "dependencies": "Catalogue, appareils, installateurs",
+      "status": "open",
+      "gates": {
+        "business": false,
+        "server": false,
+        "web": false,
+        "android": false,
+        "hosted": false,
+        "external": false
+      },
+      "evidence": []
+    },
+    {
+      "id": "NS-20",
+      "bulk": 1,
+      "name": "Maintenance",
+      "existing": "Ordre, revue, coûts, catalogue, prochain entretien",
+      "exit": "Récurrence configurée, déduplication, licences/fin support, disponibilité équipements",
+      "dependencies": "Catalogue matériel, politique entretien",
+      "status": "open",
+      "gates": {
+        "business": false,
+        "server": false,
+        "web": false,
+        "android": false,
+        "hosted": false,
+        "external": false
+      },
+      "evidence": []
+    },
+    {
+      "id": "NS-21",
+      "bulk": 1,
+      "name": "ERP",
+      "existing": "Registres, planning, remplacement, affectation, lien contractuel",
+      "exit": "Recettes budgets/engagements, équipe multi-agent, coûts réels, remplacement lié atomique, droits Professional",
+      "dependencies": "Entitlements, My NAXA, hébergement",
+      "status": "open",
+      "gates": {
+        "business": false,
+        "server": false,
+        "web": false,
+        "android": false,
+        "hosted": false,
+        "external": false
+      },
+      "evidence": []
+    },
+    {
+      "id": "NS-22",
+      "bulk": 1,
+      "name": "Reporting",
+      "existing": "Site/org, CSV, occupation et bilan RH",
+      "exit": "Recette consolidation overtime, sources exhaustives, exports et native, contrôle de charge",
+      "dependencies": "Hébergement, sources, formats",
+      "status": "open",
+      "gates": {
+        "business": false,
+        "server": false,
+        "web": false,
+        "android": false,
+        "hosted": false,
+        "external": false
+      },
+      "evidence": []
+    },
+    {
+      "id": "NS-23",
+      "bulk": 3,
+      "name": "Abonnements",
+      "existing": "Plans et allocation selon reçu, rapprochement local",
+      "exit": "Quotas et droits effectifs par plan, extensions, expiration et cas de renouvellement réels",
+      "dependencies": "Arbitrages tarifs/quotas, My NAXA",
+      "status": "open",
+      "gates": {
+        "business": false,
+        "server": false,
+        "web": false,
+        "android": false,
+        "hosted": false,
+        "external": false
+      },
+      "evidence": []
+    },
+    {
+      "id": "NS-24",
+      "bulk": 3,
+      "name": "Paiements",
+      "existing": "Reçu fournisseur requis, allocation isolée",
+      "exit": "Orange/MTN/banque, rapprochement et déduplication réels, factures et litiges",
+      "dependencies": "Fournisseurs, comptes receveurs",
+      "status": "open",
+      "gates": {
+        "business": false,
+        "server": false,
+        "web": false,
+        "android": false,
+        "hosted": false,
+        "external": false
+      },
+      "evidence": []
+    },
+    {
+      "id": "NS-25",
+      "bulk": 3,
+      "name": "Livecare",
+      "existing": "Tickets, agent, pièces et FAQ E2E",
+      "exit": "Agent réel connecté, notification, audio/vidéo/écran consentis, SLA",
+      "dependencies": "Support, transport, hébergement",
+      "status": "open",
+      "gates": {
+        "business": false,
+        "server": false,
+        "web": false,
+        "android": false,
+        "hosted": false,
+        "external": false
+      },
+      "evidence": []
+    },
+    {
+      "id": "NS-26",
+      "bulk": 3,
+      "name": "Notifications",
+      "existing": "Intentions et consentement",
+      "exit": "Réception réelle push/SMS/mail/WhatsApp, désabonnement et suivi erreurs",
+      "dependencies": "Fournisseurs, configuration",
+      "status": "open",
+      "gates": {
+        "business": false,
+        "server": false,
+        "web": false,
+        "android": false,
+        "hosted": false,
+        "external": false
+      },
+      "evidence": []
+    },
+    {
+      "id": "NS-27",
+      "bulk": 3,
+      "name": "Assistant IA",
+      "existing": "Aide/FAQ et parcours partiels",
+      "exit": "Modèle et corpus autorisé, réponses fondées, refus hors périmètre, évaluation qualité",
+      "dependencies": "Corpus, fournisseur, budget",
+      "status": "open",
+      "gates": {
+        "business": false,
+        "server": false,
+        "web": false,
+        "android": false,
+        "hosted": false,
+        "external": false
+      },
+      "evidence": []
+    },
+    {
+      "id": "NS-28",
+      "bulk": 3,
+      "name": "Langues",
+      "existing": "Navigation FR/EN et Fulfulde partiel",
+      "exit": "Toutes chaînes Web/native, formulaires/erreurs, revue humaine Fulfulde",
+      "dependencies": "Traducteurs, corpus",
+      "status": "open",
+      "gates": {
+        "business": false,
+        "server": false,
+        "web": false,
+        "android": false,
+        "hosted": false,
+        "external": false
+      },
+      "evidence": []
+    },
+    {
+      "id": "NS-29",
+      "bulk": 2,
+      "name": "Administration",
+      "existing": "Administration site et délégation partielle",
+      "exit": "Configuration centrale versionnée, révocation et contrôles de séparation des tâches",
+      "dependencies": "IAM, My NAXA",
+      "status": "open",
+      "gates": {
+        "business": false,
+        "server": false,
+        "web": false,
+        "android": false,
+        "hosted": false,
+        "external": false
+      },
+      "evidence": []
+    },
+    {
+      "id": "NS-30",
+      "bulk": 2,
+      "name": "Audit",
+      "existing": "Journaux, accès, export et rétention",
+      "exit": "Traçabilité exhaustive, détection altération, rétention légale et export distant testé",
+      "dependencies": "Stockage, politique rétention",
+      "status": "open",
+      "gates": {
+        "business": false,
+        "server": false,
+        "web": false,
+        "android": false,
+        "hosted": false,
+        "external": false
+      },
+      "evidence": []
+    },
+    {
+      "id": "NS-31",
+      "bulk": 2,
+      "name": "Stockage/preuves",
+      "existing": "Intégrité, partage/retrait et legal hold E2E",
+      "exit": "Stockage privé hébergé, contrôle octets, clés, conservation/effacement et accès réel",
+      "dependencies": "Stockage, politique données",
+      "status": "open",
+      "gates": {
+        "business": false,
+        "server": false,
+        "web": false,
+        "android": false,
+        "hosted": false,
+        "external": false
+      },
+      "evidence": []
+    },
+    {
+      "id": "NS-32",
+      "bulk": 3,
+      "name": "Offline/sync",
+      "existing": "Outbox et validation de préférences, EDGE spool",
+      "exit": "Queue native/Web durable et chiffrée, conflits, dédoublonnage, sync réelle sans action physique fictive",
+      "dependencies": "IAM, hébergement, matériel",
+      "status": "open",
+      "gates": {
+        "business": false,
+        "server": false,
+        "web": false,
+        "android": false,
+        "hosted": false,
+        "external": false
+      },
+      "evidence": []
+    },
+    {
+      "id": "NS-33",
+      "bulk": 3,
+      "name": "Intégrations",
+      "existing": "Frontières et révocation candidates",
+      "exit": "API famille authentifiée, scope, révocation et preuve aller-retour My NAXA",
+      "dependencies": "Identité, autres apps",
+      "status": "open",
+      "gates": {
+        "business": false,
+        "server": false,
+        "web": false,
+        "android": false,
+        "hosted": false,
+        "external": false
+      },
+      "evidence": []
+    },
+    {
+      "id": "NS-34",
+      "bulk": 2,
+      "name": "Backup/recovery",
+      "existing": "Restauration synthétique historique PASS",
+      "exit": "Corriger dernier écart fingerprint, preuve upgrade courant, restauration hébergée isolée, RPO/RTO et stockage",
+      "dependencies": "Environnement QA, politique reprise",
+      "status": "open",
+      "gates": {
+        "business": false,
+        "server": false,
+        "web": false,
+        "android": false,
+        "hosted": false,
+        "external": false
+      },
+      "evidence": []
+    },
+    {
+      "id": "NS-35",
+      "bulk": 2,
+      "name": "Partenaires",
+      "existing": "Registre, validité et révision",
+      "exit": "Rôles tiers réels, cycle contrat/fin de droits, accès limité, preuves habilitations",
+      "dependencies": "IAM, partenaires, arbitrages",
+      "status": "open",
+      "gates": {
+        "business": false,
+        "server": false,
+        "web": false,
+        "android": false,
+        "hosted": false,
+        "external": false
+      },
+      "evidence": []
+    }
+  ]
+}
