@@ -9,7 +9,7 @@ const cases=[
 ["02.1",["workspace private chat exact retry","B2 group cursor","B2 Web group actual attachment upload/download"],"Parité V2 et UI master"],
 ["02.2",[],"Appels directs: signalisation et transport réel; Meet seul ne suffit pas"],
 ["02.3",["B2 collective group: three accounts","B2 real private Storage verified deletion","PASS V2 private chat deletion","PASS V2 group chat deletion","PASS V2 Chromium direct chat deletion","PASS V2 Chromium group chat deletion"],"Exécution réelle des suppressions Android/Web, médias et reçus complets"],
-["02.4",["PASS V2 chat professional identity","PASS V2 Chromium chat professional profile"],"Présence masquable, non-divulgation et filtre En ligne ; parité fiche"],
+["02.4",["PASS V2 chat professional identity","PASS V2 Chromium chat professional profile","PASS V2 Edge presence opt-in"],"Présence masquable et filtre raccordés ; qualification TTL/révocation/multi-appareil, UI Web/Android et parité fiche"],
 ["03.1",["PASS V2 enterprise feed and official announcement","PASS V2 private company post attachment","PASS V2 company team targeting","PASS V2 company agency targeting","PASS V2 Chromium private professional video"],"Qualification vidéo et audience Android/Web/PWA, quotas à arbitrer"],
 ["03.2",["B4 actual Edge majority rules","PASS V2 company interactions","PASS V2 Chromium reaction","PASS V2 company poll","PASS V2 Chromium company poll"],"Réactions/commentaires/favoris/sondages dans le fil, modération et vidéos"],
 ["03.3",["actual N4 recipient-scoped in-app notice","PASS V2 enterprise feed and official announcement"],"Ciblage, pièces jointes et qualification UI"],
