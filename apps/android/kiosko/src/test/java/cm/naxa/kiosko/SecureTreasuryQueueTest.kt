@@ -15,4 +15,5 @@ class SecureTreasuryQueueTest {
   }
   try{TreasuryEncryption.open(s.copy(siteId=u(9)),stamp,row,key);fail("foreign scope accepted")}catch(e:Exception){}
  }
+ @Test fun closeReasonSurvivesEncryption(){val s=TreasuryScope(u(1),u(2),u(3),u(4));val c=TreasuryCommand(u(5),"close",null,54900,1,"investigation_pending");val key=KeyGenerator.getInstance("AES").apply{init(256)}.generateKey();val stamp="a".repeat(32);assertEquals(c,TreasuryEncryption.open(s,stamp,TreasuryEncryption.seal(s,stamp,c,key),key))}
 }
