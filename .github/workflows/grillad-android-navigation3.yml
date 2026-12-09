@@ -74,6 +74,7 @@ jobs:
           path: |
             ${{ runner.temp }}/grillad-visual-reception/grillad-auth-*.png
             ${{ runner.temp }}/grillad-visual-reception/grillad-workspace-*.png
+            ${{ runner.temp }}/grillad-visual-reception/grillad-emulator-startup.txt
           if-no-files-found: warn
           retention-days: 7
       - name: Destroy isolated stack and credentials
