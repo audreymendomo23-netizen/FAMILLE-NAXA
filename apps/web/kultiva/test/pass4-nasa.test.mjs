@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {fetchNasaHistory} from '../intelligence.mjs';
+const params={lat:4.123,lon:9.876,start:'2026-12-01',end:'2026-12-02',asOf:'2026-12-09',consent:true};
+const data={type:'Feature',geometry:{type:'Point',coordinates:[9.9,4.1]},properties:{parameter:{T2M:{20261201:25},PRECTOTCORR:{20261201:2}}}};
+const response=d=>new Response(JSON.stringify(d),{headers:{'content-type':'application/json'}});
+test('explicit history request is rounded, no credentials, validated and not a forecast',async()=>{const r=await fetchNasaHistory(params,async(url,options)=>{assert.ok(url.includes('latitude=4.1')&&url.includes('longitude=9.9'));assert.equal(options.credentials,'omit');return response(data)});assert.equal(r.ok,true);assert.equal(r.summary.rows.length,1);assert.equal(r.forecast,false);assert.equal(r.summary.verifiedSource,false)});
+test('no consent, service failure and out-of-period data fail closed',async()=>{let calls=0;assert.equal((await fetchNasaHistory({...params,consent:false},async()=>{calls++})).ok,false);assert.equal(calls,0);assert.equal((await fetchNasaHistory(params,async()=>new Response('',{status:503}))).ok,false);assert.equal((await fetchNasaHistory({...params,start:'2026-12-02'},async()=>response(data))).ok,false);assert.equal((await fetchNasaHistory(params,async()=>response({...data,geometry:{type:'Point',coordinates:[0,0]}}))).ok,false)});

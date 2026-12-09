@@ -141,3 +141,6 @@ CI 48299639431 (b88b2a15) : SUCCESS confirmé, Web et Android. CI 48299892626 (f
 ## Passe 4 approfondissement
 - 48301592754 : SUCCESS Web/Android/PostgreSQL jetable sur 96d7a9ef.
 - 4/4 tests directs V8 nouveaux : fiches, climat conflictuel, scope expert, sync. Tests Node/JUnit et fixtures RPC ajoutés, CI nouveau SHA non attestée au checkpoint. Aucun modèle, terrain, vrai JWT, appareil ou transport réel.
+
+## Passe 4 alimentation externe
+- 5/5 tests catalogue V8 passés (46 références, 19 vidéos, unicité et garde documentaire), syntaxe intelligence et field-ui passée. Tests NASA mock écrits non exécutés dans V8; CI à qualifier. Pas d'appel réel au service ou vidéo vérifiée en lecture.

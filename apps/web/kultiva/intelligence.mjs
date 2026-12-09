@@ -1,5 +1,6 @@
 import {references,coachReply,topicSources} from './knowledge.mjs';
 import {farmOverview} from './overview.mjs';
+import {climateImport} from './field.mjs';
 // Deterministic, local recommendations with provenance; no inference model or diagnosis.
 export function farmBrain(s,farmId,asOf){
  const x=farmOverview(s,farmId,asOf);if(!x)return null;
@@ -46,4 +47,22 @@ export function climateWindow(s,farmId,asOf,days=7){
  const start=new Date(Date.parse(asOf)-(days-1)*86400000).toISOString().slice(0,10),rows=new Map(),conflicts=new Set();
  for(const g of s.climateDays??[]){if(g.farmId!==farmId||!Array.isArray(g.rows))continue;for(const r of g.rows){if(!date(r.date)||r.date<start||r.date>asOf||!Number.isSafeInteger(r.temperatureDeciC)||r.temperatureDeciC< -1000||r.temperatureDeciC>800||!Number.isSafeInteger(r.rainMicromm)||r.rainMicromm<0||r.rainMicromm>2000000)continue;const p=rows.get(r.date);if(p&&(p.temperatureDeciC!==r.temperatureDeciC||p.rainMicromm!==r.rainMicromm))conflicts.add(r.date);else rows.set(r.date,r);}}
  for(const d of conflicts)rows.delete(d);return {start,end:asOf,days,observed:rows.size,missing:days-rows.size,conflicts:conflicts.size,rainMicromm:[...rows.values()].reduce((n,x)=>n+x.rainMicromm,0),complete:rows.size===days,verifiedSource:false,forecast:false};
+}
+
+/** User-initiated historical request only. Coordinates rounded by nasaRequest. Never retry silently. */
+export async function fetchNasaHistory(params,fetcher=globalThis.fetch){
+ const url=nasaRequest(params);
+ if(!url||typeof fetcher!=='function')return {ok:false,reason:'INVALID_REQUEST'};
+ try{
+ const res=await fetcher(url,{method:'GET',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(15000)});
+ if(!res.ok||!res.body||!res.headers.get('content-type')?.includes('json'))return {ok:false,reason:'SOURCE_UNAVAILABLE'};
+ const reader=res.body.getReader(),parts=[];let bytes=0;
+ try{for(;;){const {done,value}=await reader.read();if(done)break;bytes+=value.byteLength;if(bytes>250000){await reader.cancel();return {ok:false,reason:'RESPONSE_TOO_LARGE'}}parts.push(value)}}finally{reader.releaseLock()}
+ const buffer=new Uint8Array(bytes);let offset=0;for(const p of parts){buffer.set(p,offset);offset+=p.byteLength}
+ const data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(buffer)),parsed=climateImport(data,params.asOf);
+ if(!parsed||parsed.rows.some(r=>r.date<params.start||r.date>params.end))return {ok:false,reason:'INVALID_SOURCE_DATA'};
+ const [lon,lat]=data.geometry.coordinates;
+ if(Math.abs(lon-Number(params.lon.toFixed(1)))>0.51||Math.abs(lat-Number(params.lat.toFixed(1)))>0.51)return {ok:false,reason:'LOCATION_MISMATCH'};
+ return {ok:true,data,summary:parsed,reference:'NASA POWER – historique demandé, coordonnées arrondies',forecast:false};
+ }catch{return {ok:false,reason:'SOURCE_UNAVAILABLE'}}
 }

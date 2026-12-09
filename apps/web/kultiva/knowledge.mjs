@@ -35,6 +35,21 @@ export const references=Object.freeze([
  {"id":"fao-prices","title":"Prix agricoles et suivi des marchés","topic":"marché","type":"data_portal","publisher":"FAO","url":"https://www.fao.org/prices/en","region":"global","tags":["prix","budget","vente"]},
  {"id":"plantdoc-dataset","title":"PlantDoc : jeu d’images de recherche candidat","topic":"vision","type":"dataset_candidate","publisher":"PlantDoc","url":"https://github.com/pratikkayal/PlantDoc-Dataset","region":"global","tags":["images","diagnostic","évaluation"]},
  {"id":"plantvillage-dataset","title":"PlantVillage : jeu d’images de recherche candidat","topic":"vision","type":"dataset_candidate","publisher":"PlantVillage","url":"https://github.com/spmohanty/PlantVillage-Dataset","region":"global","tags":["images","diagnostic","évaluation"]}
+,
+ {"id":"aa-poulets-alimentation","title":"Alimentation des poulets","topic":"élevage","type":"video","publisher":"Access Agriculture","url":"https://www.accessagriculture.org/fr/alimentation-des-poulets","region":"global","tags":["formation","vidéo","français"]},
+ {"id":"aa-poissons","title":"Nourrir les poissons","topic":"aquaculture","type":"video","publisher":"Access Agriculture","url":"https://www.accessagriculture.org/fr/nourrir-les-poissons","region":"global","tags":["formation","vidéo","français"]},
+ {"id":"aa-semences","title":"La préservation de la semence","topic":"production","type":"video","publisher":"Access Agriculture","url":"https://www.accessagriculture.org/fr/la-preservation-de-la-semence","region":"global","tags":["formation","vidéo","français"]},
+ {"id":"aa-poissons-micro","title":"Utiliser les bons microorganismes pour l’élevage de poissons","topic":"aquaculture","type":"video","publisher":"Access Agriculture","url":"https://www.accessagriculture.org/fr/utiliser-les-bons-microorganismes-pour-lelevage-de-poissons","region":"global","tags":["formation","vidéo","français"]},
+ {"id":"aa-recolte-manioc","title":"Rendre facile la récolte du manioc","topic":"manioc","type":"video","publisher":"Access Agriculture","url":"https://www.accessagriculture.org/fr/rendre-facile-la-recolte-du-manioc","region":"global","tags":["formation","vidéo","français"]},
+ {"id":"aa-poussiniere","title":"Préparer une poussinière à petite échelle","topic":"élevage","type":"video","publisher":"Access Agriculture","url":"https://www.accessagriculture.org/fr/preparer-une-poussiniere-petite-echelle","region":"global","tags":["formation","vidéo","français"]},
+ {"id":"aa-cochenilles","title":"Gérer les cochenilles du manioc","topic":"santé végétale","type":"video","publisher":"Access Agriculture","url":"https://www.accessagriculture.org/fr/gerer-les-cochenilles-du-manioc","region":"global","tags":["formation","vidéo","français"]},
+ {"id":"aa-mosaique","title":"La mosaïque du manioc","topic":"santé végétale","type":"video","publisher":"Access Agriculture","url":"https://www.accessagriculture.org/fr/la-mosaique-du-manioc","region":"global","tags":["formation","vidéo","français"]},
+ {"id":"aa-poussins","title":"Travailler ensemble pour des poussins en bonne santé","topic":"élevage","type":"video","publisher":"Access Agriculture","url":"https://www.accessagriculture.org/fr/travailler-ensemble-pour-des-poussins-en-bonne-sante","region":"global","tags":["formation","vidéo","français"]},
+ {"id":"aa-sechage","title":"Le bon séchage des semences","topic":"production","type":"video","publisher":"Access Agriculture","url":"https://www.accessagriculture.org/fr/le-bon-sechage-des-semences","region":"global","tags":["formation","vidéo","français"]},
+ {"id":"aa-striga","title":"Lutte intégrée contre striga","topic":"santé végétale","type":"video","publisher":"Access Agriculture","url":"https://www.accessagriculture.org/fr/lutte-integree-contre-striga","region":"global","tags":["formation","vidéo","français"]},
+ {"id":"aa-poulets-locaux","title":"Augmenter la production de poulets locaux","topic":"élevage","type":"video","publisher":"Access Agriculture","url":"https://www.accessagriculture.org/fr/augmenter-la-production-de-poulets-locaux","region":"global","tags":["formation","vidéo","français"]},
+ {"id":"aa-soins-poulets","title":"Prendre soin des poulets locaux","topic":"élevage","type":"video","publisher":"Access Agriculture","url":"https://www.accessagriculture.org/fr/prendre-soin-des-poulets-locaux","region":"global","tags":["formation","vidéo","français"]},
+ {"id":"aa-essai-semences","title":"Réussir avec des semences","topic":"recherche","type":"video","publisher":"Access Agriculture","url":"https://www.accessagriculture.org/fr/reussir-avec-des-semences","region":"global","tags":["formation","vidéo","français"]}
 ].map(x=>Object.freeze({...x,checkedOn:'2026-12-09',rights:'link_only',offlineAllowed:false,review:'source_identified_not_agronomic_validation',tags:Object.freeze(x.tags??[]),region:x.region??'unspecified'})));
 const nextSteps=[
  ['Préciser vos objectifs et le temps disponible','Noter vos contraintes et compétences'],
@@ -63,7 +78,7 @@ export function searchReferences(q=''){
 export function topicSources(topic){
  const topics={production:['production','manioc','maïs','riz'],health:['santé végétale'],animal:['élevage'],aquaculture:['aquaculture'],climate:['climat','sol','télédétection'],market:['marché'],research:['recherche'],learning:['formation','recherche']};
  const wanted=topics[topic]??[];
- return references.filter(x=>wanted.includes(x.topic)&&x.type!=='dataset_candidate').sort((a,b)=>Number(b.region==='CM')-Number(a.region==='CM')).map(x=>x.id);
+ return references.filter(x=>(wanted.includes(x.topic)||(topic==='learning'&&x.type==='video'))&&x.type!=='dataset_candidate').sort((a,b)=>Number(b.region==='CM')-Number(a.region==='CM')).map(x=>x.id);
 }
 
 export function coachReply(project,question){
