@@ -201,3 +201,7 @@ CI 48313419736 sur b94c88a2 : 5/5 SUCCESS Web, Android, SQL/HTTP, corpus et visi
 
 ### Correctif E2E passe 9
 CI 48314249227, Web FAILURE job 148339375454 : secteurs_e2e.py attend le texte « 2500 FCFA · paiement non vérifié », perturbé par insertion du statut pledged. Libellé historique préservé, annulation affichée distinctement, compte membres actifs corrigé, états adhésion visibles en français. Recette E2E élargie : suspension, réactivation, annulation et persistance offline après reload, assertions initiales conservées. Cache v34. Syntaxe UI passée; nouvelle CI requise. Aucun vert anticipé. CI 48313419736 (passe 8) 5/5 SUCCESS confirmée.
+
+
+## Passe 10 — commerce et parité métier (09/12/2026)
+Rôle Principal Agritech ERP, Commerce & Distributed Systems Architect. Base 6ef3e6eda31fd17d28282d2048fe96b95423ec86; CI 48314753588 SUCCESS. Livraison locale : Android livraisons fractionnées, annulation du seul reliquat, clôture offre, calcul du stock après clôture, conservation des montants livrés; Web annulation reliquat avec libération de la quantité non livrée, trace et replay, UI. 1/1 test V8 direct, syntaxe UI validée, JUnit ajouté non encore exécuté. Cache v35. Aucun paiement, publication externe, livraison vérifiée ni synchronisation distante. Dernier SHA à qualifier.

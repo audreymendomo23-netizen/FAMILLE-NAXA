@@ -4,7 +4,8 @@ import kotlinx.serialization.Serializable
 import java.math.BigInteger
 
 @Serializable data class OfferRecord(val id:String,val farmId:String,val lotId:String,val title:String,val quantityG:Long,val priceXafPerKg:Long,val state:String="open",val version:Int=1)
-@Serializable data class OrderRecord(val id:String,val farmId:String,val offerId:String,val lotId:String,val buyerAlias:String,val quantityG:Long,val totalXaf:Long,val state:String="reserved",val paymentState:String="unverified",val version:Int=1,val deliveryReference:String?=null)
+@Serializable data class OrderRecord(val id:String,val farmId:String,val offerId:String,val lotId:String,val buyerAlias:String,val quantityG:Long,val totalXaf:Long,val state:String="reserved",val paymentState:String="unverified",val version:Int=1,val deliveryReference:String?=null,val deliveredG:Long?=null,val deliveredXaf:Long?=null,val deliveryParts:List<NativeDeliveryPart> = emptyList())
+@Serializable data class NativeDeliveryPart(val quantityG:Long,val amountXaf:Long,val reference:String)
 data class FarmTwinSnapshot(val plots:Int,val activeCycles:Int,val unallocatedHarvestG:String,val reservedOrders:Int,val deliveredOrders:Int,val deliveredValueXaf:String,val next:String)
 object Commerce {
     private val max=BigInteger.valueOf(9007199254740991L)
@@ -19,14 +20,18 @@ object Commerce {
         val parts=product.divideAndRemainder(thousand)
         return if(parts[1]==BigInteger.ZERO&&parts[0]<=max)parts[0].toLong() else null
     }
+    fun deliveredG(o:OrderRecord)=o.deliveredG?:if(o.state=="delivered")o.quantityG else 0L
+    fun deliveredXaf(o:OrderRecord)=o.deliveredXaf?:if(o.state=="delivered")o.totalXaf else 0L
+    fun allocated(o:OrderRecord)=if(o.state=="remainder_cancelled")deliveredG(o) else o.quantityG
     fun availableLot(s:FarmState,farmId:String,lotId:String):Long? {
         val h=s.events.find{it.id==lotId&&it.farmId==farmId&&it.type=="harvest"&&it.unit=="g"}?:return null
         val quantity=h.quantity?:return null
-        val free=BigInteger.valueOf(quantity)-sum(s.offers.filter{it.farmId==farmId&&it.lotId==lotId&&it.state=="open"}.map{it.quantityG})
+        val free=BigInteger.valueOf(quantity)-sum(s.offers.filter{it.farmId==farmId&&it.lotId==lotId&&it.state=="open"}.map{it.quantityG})-sum(s.orders.filter{it.farmId==farmId&&it.lotId==lotId&&s.offers.any{o->o.id==it.offerId&&o.farmId==farmId&&o.state=="closed"}}.map{deliveredG(it)})
         return if(free.signum()>=0)free.toLong() else null
     }
     fun availableOffer(s:FarmState,o:OfferRecord):Long? {
-        val free=BigInteger.valueOf(o.quantityG)-sum(s.orders.filter{it.farmId==o.farmId&&it.offerId==o.id&&it.state!="cancelled"}.map{it.quantityG})
+        if(o.state!="open")return 0L
+        val free=BigInteger.valueOf(o.quantityG)-sum(s.orders.filter{it.farmId==o.farmId&&it.offerId==o.id&&it.state!="cancelled"}.map{allocated(it)})
         return if(free.signum()>=0)free.toLong() else null
     }
     // Internal domain transition; Agriculture.apply validates command ids, versions and idempotency.
@@ -49,6 +54,10 @@ object Commerce {
                 if(orders.any{it.offerId==offer.id&&it.state!="cancelled"})return no("ORDER_EXISTS")
                 offers=offers.map{if(it.id==offer.id)it.copy(state="cancelled",version=it.version+1)else it}
             }
+            "offer.close"->{
+                if(offer==null||offer.state!="open"||offer.version!=c.expectedVersion||!label(c.reference)||orders.any{it.farmId==c.farmId&&it.offerId==offer.id&&it.state in setOf("reserved","partial")})return no("OFFER_NOT_READY")
+                offers=offers.map{if(it.id==offer.id)it.copy(state="closed",version=it.version+1)else it}
+            }
             "order.reserve"->{
                 if(offer==null||offer.state!="open"||orders.any{it.id==c.entityId}||!label(c.buyerAlias)||!valid(quantity))return no("INVALID_ORDER")
                 if(offer.version!=c.expectedVersion)return no("VERSION_CONFLICT")
@@ -57,6 +66,19 @@ object Commerce {
                 if(quantity>free)return no("INSUFFICIENT_OR_INVALID_QUANTITY")
                 orders=orders+OrderRecord(c.entityId,c.farmId,offer.id,offer.lotId,c.buyerAlias.trim(),quantity,amount)
                 offers=offers.map{if(it.id==offer.id)it.copy(version=it.version+1)else it}
+            }
+            "order.partial"->{
+                if(order==null||order.state !in setOf("reserved","partial")||order.version!=c.expectedVersion||!label(c.reference)||order.deliveryParts.any{it.reference==c.reference.trim()}||!valid(quantity)||quantity>order.quantityG-deliveredG(order))return no("INVALID_PARTIAL_DELIVERY")
+                val parent=offers.find{it.id==order.offerId&&it.farmId==c.farmId&&it.state=="open"}?:return no("INVALID_OFFER")
+                val amount=total(quantity,parent.priceXafPerKg)?:return no("INVALID_PARTIAL_QUANTITY")
+                val g=deliveredG(order)+quantity;val x=deliveredXaf(order)+amount
+                if(x>order.totalXaf)return no("INVALID_PARTIAL_QUANTITY")
+                orders=orders.map{if(it.id==order.id)it.copy(state=if(g==order.quantityG)"delivered" else "partial",deliveredG=g,deliveredXaf=x,deliveryReference=c.reference.trim(),deliveryParts=it.deliveryParts+NativeDeliveryPart(quantity,amount,c.reference.trim()),version=it.version+1)else it}
+            }
+            "order.cancelRemainder"->{
+                if(order==null||order.state!="partial"||order.version!=c.expectedVersion||!label(c.reference)||deliveredG(order)<=0||deliveredG(order)>=order.quantityG)return no("INVALID_REMAINDER")
+                orders=orders.map{if(it.id==order.id)it.copy(state="remainder_cancelled",version=it.version+1)else it}
+                offers=offers.map{if(it.id==order.offerId&&it.farmId==c.farmId)it.copy(version=it.version+1)else it}
             }
             "order.cancel","order.deliver"->{
                 if(order==null||order.state!="reserved")return no("INVALID_ORDER")
@@ -76,9 +98,9 @@ object Commerce {
         val active=s.cycles.count{it.farmId==farmId&&it.end==null}
         val harvests=s.events.filter{it.farmId==farmId&&it.type=="harvest"}
         val available=sum(harvests.mapNotNull{availableLot(s,farmId,it.id)})
-        val reserved=s.orders.count{it.farmId==farmId&&it.state=="reserved"}
-        val delivered=s.orders.filter{it.farmId==farmId&&it.state=="delivered"}
+        val reserved=s.orders.count{it.farmId==farmId&&it.state in setOf("reserved","partial")}
+        val delivered=s.orders.filter{it.farmId==farmId&&deliveredG(it)>0}
         val next=when{plots==0->"Créer une parcelle";active==0&&harvests.isEmpty()->"Ouvrir un cycle";reserved>0->"Préparer la livraison réservée";available.signum()>0->"Préparer une offre de récolte";else->"Mettre à jour le journal agricole"}
-        return FarmTwinSnapshot(plots,active,available.toString(),reserved,delivered.size,sum(delivered.map{it.totalXaf}).toString(),next)
+        return FarmTwinSnapshot(plots,active,available.toString(),reserved,delivered.size,sum(delivered.map{deliveredXaf(it)}).toString(),next)
     }
 }

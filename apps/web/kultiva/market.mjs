@@ -8,6 +8,7 @@ const stable=v=>Array.isArray(v)?v.map(stable):v&&typeof v==='object'?Object.fro
 export const lotHeld=(s,farmId,lotId)=>(s.launchDossiers??[]).some(x=>x.farmId===farmId&&x.domain==='recall'&&x.fields.f0===lotId&&x.status==='reviewed_local');
 export const deliveredQuantity=o=>o.deliveredG??(o.state==='delivered'?o.quantityG:0);
 export const deliveredAmount=o=>o.deliveredXaf??(o.state==='delivered'?o.totalXaf:0);
+export const allocatedQuantity=o=>o.state==='remainder_cancelled'?deliveredQuantity(o):o.quantityG;
 export const marketState=s=>({offers:s.offers??[],orders:s.orders??[]});
 export function lotAvailability(s,farmId,lotId){
  const harvest=s.events.find(x=>x.id===lotId&&x.farmId===farmId&&x.type==='harvest'&&x.unit==='g');
@@ -22,7 +23,7 @@ export function lotAvailability(s,farmId,lotId){
 export function offerAvailability(s,offer){
  if(offer.state!=='open'||lotHeld(s,offer.farmId,offer.lotId))return 0;
  const {orders}=marketState(s);
- const used=orders.filter(x=>x.offerId===offer.id&&x.farmId===offer.farmId&&x.state!=='cancelled').reduce((n,x)=>n+BigInt(x.quantityG),0n);
+ const used=orders.filter(x=>x.offerId===offer.id&&x.farmId===offer.farmId&&x.state!=='cancelled').reduce((n,x)=>n+BigInt(allocatedQuantity(x)),0n);
  const free=BigInt(offer.quantityG)-used;
  return free>=0n?Number(free):null;
 }
@@ -67,6 +68,10 @@ export function applyMarket(s,c){
   if(p.quantityG>remaining||amount===null||!Number.isSafeInteger(deliveredAmount(order)+amount)||(order.deliveryParts??[]).some(x=>x.reference===p.reference.trim()))return no('INVALID_PARTIAL_QUANTITY');
   const deliveredG=prior+p.quantityG,deliveredXaf=deliveredAmount(order)+amount;
   orders=orders.map(x=>x.id===order.id?{...x,state:deliveredG===order.quantityG?'delivered':'partial',deliveredG,deliveredXaf,deliveryReference:p.reference.trim(),deliveryParts:[...(x.deliveryParts??[]),{quantityG:p.quantityG,amountXaf:amount,reference:p.reference.trim()}],version:x.version+1}:x);break;}
+ case 'order.cancelRemainder':{
+  if(!order||order.state!=='partial'||order.version!==c.expectedVersion||!text(p.reference)||deliveredQuantity(order)<=0||deliveredQuantity(order)>=order.quantityG)return no('INVALID_REMAINDER');
+  orders=orders.map(x=>x.id===order.id?{...x,state:'remainder_cancelled',remainderCancelReference:p.reference.trim(),version:x.version+1}:x);
+  offers=offers.map(x=>x.id===order.offerId&&x.farmId===c.farmId?{...x,version:x.version+1}:x);break;}
  case 'order.cancel':case 'order.deliver':{
   if(!order||order.state!=='reserved')return no('INVALID_ORDER');
   if(order.version!==c.expectedVersion)return no('VERSION_CONFLICT');
