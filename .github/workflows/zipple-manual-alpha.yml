@@ -67,7 +67,7 @@ jobs:
         run: |
           set -o pipefail
           for attempt in 1 2 3; do
-            if gradle -p /tmp/zipple-alpha-project --no-daemon --stacktrace :zipple:checkDebugAarMetadata :zipple:compileDebugKotlin :zipple:testDebugUnitTest --tests cm.naxa.zipple.ZippleDemoBillingTest :zipple:assembleDebug -PZIPPLE_EXPERIENCE_CANDIDATE=true -PZIPPLE_API_URL=https://127.0.0.1:1/zipple-n1 -PZIPPLE_BUSINESS_API_URL=https://127.0.0.1:1/zipple-business 2>&1 | tee /tmp/zipple-manual-build.log; then break; fi
+            if gradle -p /tmp/zipple-alpha-project --no-daemon --stacktrace :zipple:checkDebugAarMetadata :zipple:compileDebugKotlin :zipple:testDebugUnitTest --tests cm.naxa.zipple.ZippleDemoBillingTest :zipple:assembleDebug :zipple:assembleDebugAndroidTest -PZIPPLE_EXPERIENCE_CANDIDATE=true -PZIPPLE_API_URL=https://127.0.0.1:1/zipple-n1 -PZIPPLE_BUSINESS_API_URL=https://127.0.0.1:1/zipple-business 2>&1 | tee /tmp/zipple-manual-build.log; then break; fi
             if [ "$attempt" = 3 ] || ! grep -q '429.*Too Many Requests' /tmp/zipple-manual-build.log; then exit 1; fi
             sleep $((attempt * 30))
           done
@@ -92,3 +92,54 @@ jobs:
           path: /tmp/zipple-manual/
           if-no-files-found: error
           retention-days: 14
+
+      - name: Package instrumented guest test separately
+        run: |
+          mkdir -p /tmp/zipple-demo-instrumented
+          cp /tmp/zipple-alpha-project/apps/android/zipple/build/outputs/apk/androidTest/debug/zipple-debug-androidTest.apk /tmp/zipple-demo-instrumented/
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify /tmp/zipple-demo-instrumented/zipple-debug-androidTest.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ZIPPLE-ALPHA-DEMO-instrumented
+          path: /tmp/zipple-demo-instrumented/
+          if-no-files-found: error
+  guest-emulator:
+    needs: manual-alpha
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ZIPPLE-ALPHA-DEMO-installable
+          path: /tmp/zipple-demo-app
+      - uses: actions/download-artifact@v4
+        with:
+          name: ZIPPLE-ALPHA-DEMO-instrumented
+          path: /tmp/zipple-demo-test
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Enable KVM for emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 26
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: |
+            mkdir -p /tmp/zipple-demo-proof
+            cd /tmp/zipple-demo-app && sha256sum -c SHA256SUMS && grep -Fx "source_sha=$GITHUB_SHA" provenance.txt
+            adb install /tmp/zipple-demo-app/ZIPPLE-ALPHA-DEMO.apk
+            adb install /tmp/zipple-demo-test/zipple-debug-androidTest.apk
+            bash -euo pipefail -c 'adb shell am instrument -w -r -e class cm.naxa.zipple.ZippleDemoGuestInstrumentedTest cm.naxa.zipple.manualalpha.test/androidx.test.runner.AndroidJUnitRunner | tee /tmp/zipple-demo-proof/guest-cycle.txt; grep -F "OK (1 test)" /tmp/zipple-demo-proof/guest-cycle.txt'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ZIPPLE-ALPHA-DEMO-guest-cycle-proof
+          path: /tmp/zipple-demo-proof/
+          if-no-files-found: warn

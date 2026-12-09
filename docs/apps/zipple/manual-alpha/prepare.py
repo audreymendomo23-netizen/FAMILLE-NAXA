@@ -74,3 +74,58 @@ s=workspace.read_text();start=s.index('        "billing"->{');end=s.index('     
 workspace.write_text(s[:start]+'        "billing"->{ ZippleDemoSubscription(session,en) }\n'+s[end:])
 # No CALL_PHONE permission even if a dependency requests it. No real USSD code in the overlay.
 edit(manifest,'<uses-permission android:name="android.permission.INTERNET" tools:node="remove"/>','<uses-permission android:name="android.permission.INTERNET" tools:node="remove"/><uses-permission android:name="android.permission.CALL_PHONE" tools:node="remove"/>')
+
+# Client demo reuses approved dining assets (exact labels, no new remote fetch).
+import hashlib
+catalog=json.loads((root/'apps/web/zipple/public/zipple-dining/index.json').read_text())
+choices={'Poulet braisé':'chicken','Poisson braisé':'fish','Salade composée':'mixed-salad','Jus de gingembre':'ginger','Omelette':'omelette','Brochettes de bœuf':'soya','Jus de mangue':'mango-juice'}
+drawables=p/'apps/android/zipple/src/main/res/drawable-nodpi'
+drawables.mkdir(parents=True,exist_ok=True)
+clauses=[]
+for label,id in choices.items():
+    r=next(x for x in catalog['references'] if x['id']==id)
+    assert label in r['aliases'] and r['license'] in ('CC0-1.0','CC-BY-3.0','CC-BY-4.0','CC-BY-SA-3.0','CC-BY-SA-4.0')
+    source=root/'apps/web/zipple/public'/r['path'].lstrip('/')
+    assert hashlib.sha256(source.read_bytes()).hexdigest()==r['sha256']
+    res='zipple_demo_'+id.replace('-','_')
+    shutil.copy2(source,drawables/(res+'.webp'))
+    credit=r['author']+' · '+r['license']+' · '+r['file']+' · '+r['source']+' · '+r['license_url']+' · '+r['modifications']
+    clauses.append('  '+json.dumps(label,ensure_ascii=False)+' -> R.drawable.'+res+' to '+json.dumps(credit,ensure_ascii=False))
+(src/'ZippleDemoFoodPhoto.kt').write_text('''package cm.naxa.zipple
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.dp
+@Composable internal fun ZippleDemoFoodPhoto(name:String){
+ val image=when(name){
+'''+ '\n'.join(clauses)+'''
+  else->null
+ }?:return
+ Image(painterResource(image.first),contentDescription=name,modifier=Modifier.fillMaxWidth().height(150.dp).clip(RoundedCornerShape(12.dp)),contentScale=ContentScale.Crop)
+ var credits by remember(name){mutableStateOf(false)}
+ TextButton(onClick={credits=!credits}){Text("Crédit photo")}
+ if(credits)Text(image.second,style=MaterialTheme.typography.bodySmall)
+}
+''')
+shutil.copy2(root/'docs/apps/zipple/manual-alpha/ZippleDemoGuest.kt',src/'ZippleDemoGuest.kt')
+instrument=p/'apps/android/zipple/src/androidTest/java/cm/naxa/zipple/ZippleDemoGuestInstrumentedTest.kt'
+instrument.parent.mkdir(parents=True,exist_ok=True)
+shutil.copy2(root/'docs/apps/zipple/manual-alpha/ZippleDemoGuestInstrumentedTest.kt',instrument)
+edit(main,'var dark by remember { mutableStateOf(false) };var en by remember { mutableStateOf(false) }','var dark by remember { mutableStateOf(false) };var en by remember { mutableStateOf(false) };var guestSpace by remember{mutableStateOf("")}')
+edit(main,' if(current!=null&&unlocked){',' if(guestSpace.isNotBlank()&&current==null){\n  ZippleDemoGuest(guestSpace,en){guestSpace=""}\n }else if(current!=null&&unlocked){')
+edit(main,' ZippleActivityChoice(activity,{activity=it;identifier="";password=""},en,!busy)',''' Text("Accès client sans compte",style=MaterialTheme.typography.titleMedium)
+ Button(enabled=!busy,onClick={guestSpace="restaurant"},modifier=Modifier.fillMaxWidth()){Text("Client Restaurant-Bar")}
+ OutlinedButton(enabled=!busy,onClick={guestSpace="snack_bar"},modifier=Modifier.fillMaxWidth()){Text("Client Snack-Bar")}
+ HorizontalDivider()
+ Text("Accès professionnel",style=MaterialTheme.typography.titleMedium)
+ ZippleActivityChoice(activity,{activity=it;identifier="";password=""},en,!busy)''')
+# The existing cashier screen handles individual payments; grouped bills use exact local total.
+edit(workspace,'if(collaborationCandidate&&canCash)key(session.member,site,session.token){ZippleCollaborativeCash(api,session,site,snapshot?.rows("tables").orEmpty(),cash,en,canCashWrite){load()}}','''if(collaborationCandidate&&canCash)key(session.member,site,session.token){ZippleCollaborativeCash(api,session,site,snapshot?.rows("tables").orEmpty(),cash,en,canCashWrite){load()}}
+                if(canCash)ZippleDemoGroupCash(session,site,en){run{load()}}''')
+edit(workspace,'it.optString("status")=="served"&&!it.optBoolean("settled",it.optBoolean("paid"))','it.optString("status")=="served"&&!it.optBoolean("settled",it.optBoolean("paid"))&&it.optString("demo_mode") !in setOf("M1","M3")')

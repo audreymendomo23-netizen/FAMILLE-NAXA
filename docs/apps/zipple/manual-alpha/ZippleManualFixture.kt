@@ -43,14 +43,100 @@ internal object ZippleManualFixture {
  private val itemsBySite=mutableMapOf<String,JSONArray>()
  private val ordersBySite=mutableMapOf<String,JSONArray>()
  private val requests=mutableMapOf<String,JSONObject>()
+ private val cashBySite=mutableMapOf<String,JSONObject>()
+ private val cashReceipts=mutableMapOf<String,JSONObject>()
+ private data class GuestTable(val id:String,val mode:String,val organizer:String)
+ private val guestTables=mutableMapOf<String,GuestTable>()
+ private fun table(space:String)=guestTables[space]
+ private fun validSpace(space:String){require(space in setOf("restaurant","snack_bar"))}
+ private fun validGuest(guest:String){require(guest in setOf("A","B"))}
+ private fun clone(o:JSONObject)=JSONObject(o.toString())
+ private fun groupOrders(space:String,group:String)=rows(orders(space)).filter{it.optString("demo_group")==group}
+ private fun options(row:JSONObject):List<String> = when(row.optString("name")){
+  "Poulet braisé","Poisson braisé","Brochettes de bœuf"->listOf("Sans piment","Piment à part","Bien cuit")
+  "Omelette"->listOf("Nature","Oignons","Tomates")
+  "Salade composée"->listOf("Sauce à part","Sans oignon")
+  else->listOf("Sans glaçons","Avec glaçons")
+ }
+ @Synchronized fun guestMenu(space:String):JSONArray{validSpace(space);return JSONArray(rows(items(space)).map{clone(it).put("options",JSONArray(options(it)))})}
+ @Synchronized fun guestMode(space:String,guest:String,mode:String):String{
+  validSpace(space);validGuest(guest);require(mode in setOf("M1","M2","M3"))
+  val active=table(space)
+  if(active!=null){require(active.mode==mode);return active.mode}
+  guestTables[space]=GuestTable(UUID.randomUUID().toString(),mode,guest)
+  return mode
+ }
+ @Synchronized fun guestState(space:String,guest:String):JSONObject{
+  validSpace(space);validGuest(guest)
+  val t=table(space)?:return obj("mode" to JSONObject.NULL,"can_order" to false,"orders" to JSONArray(),"total_xaf" to 0,"paid_xaf" to 0,"group_visible" to false)
+  val all=groupOrders(space,t.id)
+  val visible=when(t.mode){"M1"->all;"M2"->all.filter{it.optString("demo_guest")==guest};else->if(t.organizer==guest)all else emptyList()}
+  return obj("mode" to t.mode,"organizer" to (guest==t.organizer),"can_order" to (t.mode!="M3"||guest==t.organizer),"group_visible" to (t.mode!="M3"||guest==t.organizer),"orders" to JSONArray(visible.map{clone(it).removePrivateGuestFields()}),"total_xaf" to visible.sumOf{it.optLong("total_xaf")},"paid_xaf" to visible.filter{it.optBoolean("settled")}.sumOf{it.optLong("total_xaf")})
+ }
+ private fun JSONObject.removePrivateGuestFields():JSONObject{remove("demo_guest");remove("demo_group");return this}
+ @Synchronized fun guestOrder(space:String,guest:String,key:String,lines:JSONArray):JSONObject{
+  validSpace(space);validGuest(guest)
+  val t=table(space)?:deny()
+  if(t.mode=="M3"&&guest!=t.organizer)deny()
+  val body=obj("request_id" to key,"channel" to "table","table_session_id" to "${site(space)}-session-1","lines" to lines)
+  val row=createOrder(space,"guest:${t.id}:$guest",body,t.id,t.mode,guest)
+  return clone(row).removePrivateGuestFields()
+ }
+ @Synchronized fun guestReset(space:String){
+  validSpace(space);val t=table(space)?:return
+  require(groupOrders(space,t.id).all{it.optBoolean("settled")})
+  guestTables.remove(space)
+ }
+ private fun groupPayable(space:String):List<JSONObject>{
+  val t=table(space)?:return emptyList()
+  if(t.mode=="M2")return emptyList()
+  return groupOrders(space,t.id).filter{!it.optBoolean("settled")}.takeIf{it.isNotEmpty()&&it.all{r->r.optString("status")=="served"}}?:emptyList()
+ }
+ @Synchronized fun demoGroupBill(session:Session,siteId:String):JSONObject{
+  val p=sessions[session.token]?.profile?:deny()
+  if(!session.permits(siteId)||(!manage(p)&&"cashier" !in p.ops))deny()
+  val space=if(siteId==site(p.space))p.space else if(p.multi&&siteId==site("snack_bar"))"snack_bar" else deny()
+  val rows=groupPayable(space)
+  return obj("amount_xaf" to rows.sumOf{it.optLong("total_xaf")},"count" to rows.size,"mode" to table(space)?.mode,"cash_open" to cashBySite.containsKey(siteId))
+ }
+ @Synchronized fun demoGroupPay(session:Session,siteId:String,method:String,expected:Long,reference:String):JSONObject{
+  val bill=demoGroupBill(session,siteId)
+  if(!bill.optBoolean("cash_open")||bill.optInt("count")==0||bill.optLong("amount_xaf")!=expected||expected<=0)deny()
+  if(method !in setOf("cash","orange_money","mtn_momo")||(method!="cash"&&reference.length<4))deny()
+  val space=if(siteId==site("restaurant"))"restaurant" else "snack_bar"
+  val rows=groupPayable(space);val receipt="DEMO-"+UUID.randomUUID().toString()
+  rows.forEach{it.put("settled",true).put("demo_receipt",receipt).put("demo_payment_method",method)}
+  val cash=cashBySite.getValue(siteId)
+  if(method=="cash")cash.put("collected_xaf",cash.optLong("collected_xaf")+expected)
+  return obj("receipt" to receipt,"amount_xaf" to expected)
+ }
  private fun items(space:String)=itemsBySite.getOrPut(site(space)){
-  val rows=if(space=="restaurant")listOf(Triple("Poulet braisé",4500,"kitchen"),Triple("Poisson braisé",5000,"kitchen"),Triple("Salade fraîche",2000,"kitchen"),Triple("Jus de gingembre",1500,"bar")) else listOf(Triple("Omelette",1500,"snack"),Triple("Brochettes",2500,"snack"),Triple("Poisson braisé",4000,"snack"),Triple("Jus de fruits",1000,"snack"))
-  JSONArray(rows.mapIndexed{i,v->obj("id" to "${site(space)}-item-$i","name" to v.first,"category" to if(v.third=="bar")"Boissons" else "Plats","post" to v.third,"price_xaf" to v.second,"available_qty" to 25,"active" to true)})
+  val rows=if(space=="restaurant")listOf(Triple("Poulet braisé",4500,"kitchen"),Triple("Poisson braisé",5000,"kitchen"),Triple("Salade composée",2000,"kitchen"),Triple("Jus de gingembre",1500,"bar")) else listOf(Triple("Omelette",1500,"snack"),Triple("Brochettes de bœuf",2500,"snack"),Triple("Poisson braisé",4000,"snack"),Triple("Jus de mangue",1000,"snack"))
+  JSONArray(rows.mapIndexed{i,v->obj("id" to "${site(space)}-item-$i","name" to v.first,"category" to if(v.first.startsWith("Jus"))"Boissons" else if(v.first.startsWith("Salade"))"Salades" else "Plats","post" to v.third,"price_xaf" to v.second,"available_qty" to 25,"active" to true)})
  }
  private fun orders(space:String)=ordersBySite.getOrPut(site(space)){JSONArray()}
  private fun tables(space:String)=arr(obj("id" to "${site(space)}-table-1","label" to "Table 1","kind" to "table","session_id" to "${site(space)}-session-1"),obj("id" to "${site(space)}-table-2","label" to "Table 2","kind" to "table","session_id" to JSONObject.NULL))
  private fun rows(x:JSONArray)=(0 until x.length()).mapNotNull{x.optJSONObject(it)}
  private fun manage(p:Profile)=p.role!="staff"
+ private fun createOrder(space:String,actor:String,body:JSONObject,group:String?=null,mode:String?=null,guest:String?=null):JSONObject{
+  val key=body.optString("request_id");if(key.isBlank())deny()
+  val scopedKey="$actor:${site(space)}:$key";requests[scopedKey]?.let{return clone(it)}
+  val channel=body.optString("channel");if(channel !in listOf("counter","takeaway","table"))deny()
+  if(channel=="table"&&body.optString("table_session_id")!="${site(space)}-session-1")deny()
+  val selected=rows(body.optJSONArray("lines")?:deny());if(selected.isEmpty()||selected.map{it.optString("item_id")}.distinct().size!=selected.size)deny()
+  val lines=JSONArray();val updates=mutableListOf<Pair<JSONObject,Int>>();var total=0L
+  for(l in selected){
+   val row=rows(items(space)).firstOrNull{it.optString("id")==l.optString("item_id")&&it.optBoolean("active")}?:deny()
+   val qty=l.optInt("qty");if(qty<1||qty>row.optInt("available_qty"))deny()
+   val choice=l.optString("choice","");if(choice.isNotEmpty()&&choice !in options(row))deny()
+   total+=row.optLong("price_xaf")*qty;updates.add(row to qty)
+   val instructions=if(choice.isBlank())JSONArray() else arr(obj("qty" to qty,"note" to choice))
+   lines.put(obj("item_id" to row.optString("id"),"name" to row.optString("name"),"qty" to qty,"post" to row.optString("post"),"state" to "received","instructions" to instructions))
+  }
+  updates.forEach{(row,qty)->row.put("available_qty",row.optInt("available_qty")-qty)}
+  val o=obj("id" to UUID.randomUUID().toString(),"number" to (orders(space).length()+1),"status" to "received","channel" to channel,"table_session_id" to body.opt("table_session_id"),"total_xaf" to total,"lines" to lines,"settled" to false,"demo_group" to group,"demo_mode" to mode,"demo_guest" to guest)
+  orders(space).put(o);requests[scopedKey]=clone(o);return clone(o)
+ }
  private fun deny():Nothing=throw ZippleHttpException(403)
  @Synchronized fun request(endpoint:String,action:String,body:JSONObject,bearer:String?):JSONObject{
   if(endpoint=="https://127.0.0.1:1/zipple-n1"){
@@ -71,8 +157,8 @@ internal object ZippleManualFixture {
   val canOrder=manage(p)||p.ops.any{it in listOf("server","cashier")}
   val data:Any=when(action){
    "experience_context"->obj("role" to p.role,"space" to space,"configured" to true,"business_access" to true,"operation_roles" to JSONArray(p.ops),"bar_enabled" to (space=="restaurant"),"delivery_enabled" to (space=="restaurant"))
-   "snapshot"->{if(!canOrder)deny();obj("mode" to mode,"operation_roles" to JSONArray(p.ops),"items" to items(space),"orders" to orders(space),"tables" to tables(space),"cash_session" to JSONObject.NULL,"server_now" to Instant.now().toString())}
-   "station_snapshot"->{if(p.post==null&&!manage(p))deny();val posts=p.post?.let{listOf(it)}?:if(space=="restaurant")listOf("kitchen","bar")else listOf("snack");val lines=rows(orders(space)).flatMap{o->rows(o.optJSONArray("lines")?:JSONArray()).filter{it.optString("post") in posts}.map{JSONObject(it.toString()).put("order_id",o.optString("id")).put("number",o.optString("number"))}};obj("posts" to JSONArray(posts),"items" to JSONArray(rows(items(space)).filter{it.optString("post") in posts}),"lines" to JSONArray(lines))}
+   "snapshot"->{if(!canOrder)deny();obj("mode" to mode,"operation_roles" to JSONArray(p.ops),"items" to items(space),"orders" to orders(space),"tables" to tables(space),"cash_session" to cashBySite[requested],"server_now" to Instant.now().toString())}
+   "station_snapshot"->{if(p.post==null&&!manage(p))deny();val posts=p.post?.let{listOf(it)}?:if(space=="restaurant")listOf("kitchen","bar")else listOf("snack");val lines=rows(orders(space)).flatMap{o->rows(o.optJSONArray("lines")?:JSONArray()).filter{it.optString("post") in posts}.map{JSONObject(it.toString()).put("order_id",o.optString("id")).put("number",o.optString("number")).put("handoff_allowed",manage(p))}};obj("posts" to JSONArray(posts),"items" to JSONArray(rows(items(space)).filter{it.optString("post") in posts}),"lines" to JSONArray(lines))}
    "connection_snapshot"->{if(!manage(p)&&!p.courier)deny();obj("restaurant" to (space=="restaurant"),"can_courier" to p.courier,"missions" to JSONArray(),"rows" to JSONArray())}
    "own_preferences"->{if(body.optString("operation","get")!="get")deny();obj("photo" to JSONObject.NULL,"large_text" to false)}
    "own_history"->obj("rows" to JSONArray(),"orders" to JSONArray(),"receipts" to JSONArray())
@@ -83,18 +169,30 @@ internal object ZippleManualFixture {
    "accountant_workspace"->{if(!manage(p)&&p.special!="accountant")deny();obj("accounts" to JSONArray(),"entries" to JSONArray(),"pending" to JSONArray(),"entry_count" to 0)}
    "sales_workspace"->{if(space!="restaurant"||(!manage(p)&&p.special!="sales"))deny();obj("manage" to manage(p),"customers" to JSONArray(),"employees" to JSONArray(),"assignments" to JSONArray(),"followups" to JSONArray(),"objectives" to JSONArray())}
    "specialist_count_snapshot","specialist_receipt_snapshot"->{if(!manage(p)&&p.special!="stock")deny();obj("lots" to JSONArray(),"observations" to JSONArray(),"orders" to JSONArray(),"proposals" to JSONArray(),"can_decide" to manage(p))}
-   "order_create"->{
-    if(!canOrder)deny()
+   "order_create"->{if(!canOrder)deny();createOrder(space,p.id,body)}
+   "cash_open"->{
+    if(!manage(p)&&"cashier" !in p.ops)deny()
+    val amount=body.optLong("opening_xaf",-1);if(amount !in 0L..2147483647L||cashBySite.containsKey(requested))deny()
+    obj("id" to UUID.randomUUID().toString(),"opening_xaf" to amount,"collected_xaf" to 0).also{cashBySite[requested]=it}
+   }
+   "cash_record"->{
+    if(!manage(p)&&"cashier" !in p.ops)deny()
+    val cash=cashBySite[requested]?:deny();if(cash.optString("id")!=body.optString("cash_id"))deny()
     val key=body.optString("request_id");if(key.isBlank())deny()
-    val scopedKey="${p.id}:$requested:$key";requests[scopedKey]?.let{return obj("data" to JSONObject(it.toString()))}
-    val channel=body.optString("channel");if(channel !in listOf("counter","takeaway","table"))deny()
-    if(channel=="table"&&body.optString("table_session_id")!="${site(space)}-session-1")deny()
-    val selected=rows(body.optJSONArray("lines")?:deny());if(selected.isEmpty()||selected.map{it.optString("item_id")}.distinct().size!=selected.size)deny()
-    val lines=JSONArray();val updates=mutableListOf<Pair<JSONObject,Int>>();var total=0L
-    for(l in selected){val row=rows(items(space)).firstOrNull{it.optString("id")==l.optString("item_id")}?:deny();val qty=l.optInt("qty");if(qty<1||qty>row.optInt("available_qty"))deny();total+=row.optLong("price_xaf")*qty;updates.add(row to qty);lines.put(obj("item_id" to row.optString("id"),"name" to row.optString("name"),"qty" to qty,"post" to row.optString("post"),"state" to "received"))}
-    updates.forEach{(row,qty)->row.put("available_qty",row.optInt("available_qty")-qty)}
-    val o=obj("id" to UUID.randomUUID().toString(),"number" to (orders(space).length()+1),"status" to "received","channel" to channel,"table_session_id" to body.opt("table_session_id"),"total_xaf" to total,"lines" to lines)
-    orders(space).put(o);requests[scopedKey]=JSONObject(o.toString());o
+    val scoped="$requested:$key";cashReceipts[scoped]?.let{return obj("data" to clone(it))}
+    val o=rows(orders(space)).firstOrNull{it.optString("id")==body.optString("order_id")}?:deny()
+    if(o.optString("status")!="served"||o.optBoolean("settled")||o.optString("demo_mode") in setOf("M1","M3"))deny()
+    val method=body.optString("method");val amount=body.optLong("amount_xaf",-1)
+    if(amount!=o.optLong("total_xaf")||method !in setOf("cash","orange_money","mtn_momo","bank","card")||(method!="cash"&&body.optString("reference").length<4))deny()
+    val receipt="DEMO-"+UUID.randomUUID().toString();o.put("settled",true).put("demo_receipt",receipt).put("demo_payment_method",method)
+    if(method=="cash")cash.put("collected_xaf",cash.optLong("collected_xaf")+amount)
+    obj("receipt" to receipt,"amount_xaf" to amount).also{cashReceipts[scoped]=clone(it)}
+   }
+   "cash_close"->{
+    if(!manage(p)&&"cashier" !in p.ops)deny()
+    val cash=cashBySite[requested]?:deny();val counted=body.optLong("counted_xaf",-1)
+    if(cash.optString("id")!=body.optString("cash_id")||counted<0)deny()
+    cashBySite.remove(requested);obj("variance_xaf" to (counted-cash.optLong("opening_xaf")-cash.optLong("collected_xaf")))
    }
    "line_advance"->{
     val o=rows(orders(space)).firstOrNull{it.optString("id")==body.optString("order_id")}?:deny()
