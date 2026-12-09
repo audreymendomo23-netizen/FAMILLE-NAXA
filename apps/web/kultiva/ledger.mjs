@@ -1,0 +1,35 @@
+// Local operational journal; not a certified SYSCOHADA ledger or payment confirmation.
+const id=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,100}$/.test(x);
+const label=x=>typeof x==='string'&&x.trim().length>0&&x.trim().length<=120;
+const date=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;
+const account=x=>typeof x==='string'&&/^[A-Z0-9][A-Z0-9_-]{0,19}$/.test(x);
+const no=reason=>({ok:false,reason});
+export function applyLedger(s,c){
+ if(s?.schema!==1||!c||![c.id,c.farmId,c.entityId].every(id)||c.expectedVersion!==0)return no('INVALID_COMMAND');
+ const prior=s.outbox.find(e=>e.id===c.id);if(prior)return JSON.stringify(prior.command)===JSON.stringify(c)?{ok:true,state:s,duplicate:true}:no('EVENT_ID_COLLISION');
+ if(!s.farms.some(f=>f.id===c.farmId))return no('INVALID_FARM');
+ const entries=s.ledgerEntries??[],closures=s.ledgerClosures??[],p=c.payload??{};
+ const own=entries.filter(e=>e.farmId===c.farmId),closed=closures.filter(e=>e.farmId===c.farmId);
+ if(!date(p.date)||!label(p.reference)||own.some(e=>e.reference.toUpperCase()===p.reference.trim().toUpperCase())||closed.some(e=>e.reference.toUpperCase()===p.reference.trim().toUpperCase()))return no('INVALID_REFERENCE_OR_DATE');
+ if(closed.some(e=>p.date<=e.date))return no('PERIOD_CLOSED');
+ let next;
+ if(c.kind==='ledger.close'){
+  if(closures.some(e=>e.id===c.entityId)||!own.some(e=>e.date<=p.date))return no('INVALID_CLOSE');
+  next={...s,ledgerClosures:[...closures,{id:c.entityId,farmId:c.farmId,date:p.date,reference:p.reference.trim()}]};
+ }else{
+  if(entries.some(e=>e.id===c.entityId))return no('DUPLICATE_ENTRY');
+  let debit,credit,amountXaf,reversalOf=null;
+  if(c.kind==='ledger.post'){({debit,credit,amountXaf}=p);if(!account(debit)||!account(credit)||debit===credit||!Number.isSafeInteger(amountXaf)||amountXaf<=0)return no('INVALID_ENTRY');}
+  else if(c.kind==='ledger.reverse'){
+   const original=own.find(e=>e.id===p.originalId);
+   if(!original||original.reversalOf||own.some(e=>e.reversalOf===original.id)||p.date<original.date)return no('INVALID_REVERSAL');
+   debit=original.credit;credit=original.debit;amountXaf=original.amountXaf;reversalOf=original.id;
+  }else return no('UNKNOWN_KIND');
+  next={...s,ledgerEntries:[...entries,{id:c.entityId,farmId:c.farmId,date:p.date,reference:p.reference.trim(),debit,credit,amountXaf,reversalOf}]};
+ }
+ return {ok:true,state:{...next,outbox:[...s.outbox,{id:c.id,command:JSON.parse(JSON.stringify(c)),state:'local_only'}]}};
+}
+export function ledgerBalances(s,farmId){
+ const a=new Map();for(const e of (s.ledgerEntries??[]).filter(e=>e.farmId===farmId)){const n=BigInt(e.amountXaf);a.set(e.debit,(a.get(e.debit)??0n)+n);a.set(e.credit,(a.get(e.credit)??0n)-n)}
+ return [...a].sort(([a],[b])=>a.localeCompare(b)).map(([account,netDebit])=>({account,netDebitXaf:String(netDebit)}));
+}
