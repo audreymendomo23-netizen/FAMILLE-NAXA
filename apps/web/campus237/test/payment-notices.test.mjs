@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+const eq=assert.equal;
+import {prepareCommittedSchoolNotices} from '../server/payment-notices.mjs';
+const pay={"id":"p","schoolId":"s","studentId":"st","receiptRef":"r","status":"committed"};
+const rec={"recipient":{"id":"parent","status":"active"},"grant":{"parentId":"parent","schoolId":"s","studentId":"st","active":true,"permissions":["receipt"],"expiresAt":200}};
+const nx={"payment":{"id":"p","schoolId":"s","studentId":"st","receiptRef":"r","status":"committed"},"recipients":[{"recipient":{"id":"parent","status":"active"},"grant":{"parentId":"parent","schoolId":"s","studentId":"st","active":true,"permissions":["receipt"],"expiresAt":200}}],"now":100};
+test("authorized receipt notice",()=>eq(prepareCommittedSchoolNotices(nx).entries.length,1));
+test("foreign parent excluded",()=>eq(prepareCommittedSchoolNotices({...nx,recipients:[{...rec,grant:{...rec.grant,studentId:'foreign'}}]}).entries.length,0));
+test("pending payment denied",()=>eq(prepareCommittedSchoolNotices({...nx,payment:{...pay,status:'pending'}}).reason,'COMMITTED_PAYMENT_REQUIRED'));
+test("no sensitive lock screen",()=>eq(prepareCommittedSchoolNotices(nx).entries[0].containsSensitiveDetails,false));

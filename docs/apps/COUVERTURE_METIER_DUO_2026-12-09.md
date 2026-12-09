@@ -10,7 +10,7 @@ Révision antérieure vérifiée f83d753752182eb4c4e5579daa0b86a43aef1d9c. CDC H
 | 5 CRM | A historique, points, avis/plaintes/préférences, parrainage conditionnel | échange de points et tirage promotionnel candidats; campagnes, arbitrages et activation réelle |
 | 6 Housekeeping | A linge, nettoyage, objets trouvés, affectation quotidienne | productivité et réalisation réelle |
 | 7 Restauration | A folio ZIPPLE; N room service | registre petit-déjeuner par chambre construit; catalogue/menus et adaptateur ZIPPLE réel; orchestration folio avec outbox candidate |
-| 8 Prestations | A portail 4 entrées, demande partenaire | API NAXA SERVICES et confirmation réelle |
+| 8 Prestations | A portail 4 entrées, demande partenaire | cycle retour NAXA SERVICES candidat; transport et confirmation réelle |
 | 9 Économat | A stock/import/achats/transfert, lots/péremption, inventaire, réception partielle, règlement dette | rapprochement facture/commande/réception construit; écritures réelles |
 | 10 Maintenance | A intervention et maintenance préventive candidates | planification effective et coût consolidé |
 | 11 RH | A congé, planning, paie aperçu | pointage, passation et cycle contrats candidats; contrôle d'accès dossier RH candidat; stockage chiffré, paie légale, signature et persistance |
@@ -28,7 +28,7 @@ Révision antérieure vérifiée f83d753752182eb4c4e5579daa0b86a43aef1d9c. CDC H
 |---|---|---|
 | 2–4 Organisation/pédagogie | A droits candidats et consolidation | référentiels et profils de droits configurables candidats; calendriers, affectations et activation réelle |
 | 5–6 Enrol/identité | A parcours nominal, exceptions, réinscription, fratries | carte signée, parcours transfert final et transactions |
-| 7 Paiement | A allocation/reçu; N audit | orchestration de rapprochement et reçu candidate; intégrations opérateur, preuve OCR/SMS, corrections, reversement et persistance |
+| 7 Paiement | A allocation/reçu; N audit | orchestration rapprochement/reçu et banc SQLite candidat avec outbox; intégrations opérateur, preuve OCR/SMS, corrections, reversement et persistance hébergée |
 | 8 Cours | A teacher session, capsule, plans/devoirs, étude surveillée, récupération cumulative | remplacement/report/annulation raccordés au handler; réaffectation calendrier et progression complète, capture vidéo réelle |
 | 9 Grading | A publication/radar/bulletin, correction, revue scan normalisé, clôture candidate | OCR réel, publication officielle et recalcul temps réel |
 | 10–11 Family/Gate | A droits et scan | vrais liens familles, badge signé, révocation, notifications |
@@ -144,3 +144,7 @@ Preuves de la passe précédente : 48312721153 5/5 qualification technique, 4831
 
 ### BULK M01–M04 — finalisation métier (09/12/2026)
 Preuves antérieures 48313674074 5/5 et 48313674035 succès navigateur, 48313674070 RLS/SQL OK mais validation globale échoue sur typages KIOSKO hors périmètre; 48312721202 Android instrumenté 0/2 timeout démarrage (exit124, KVM détecté). M01 : adaptateur SQLite synthétique réception séjour/chambre, verrou BEGIN IMMEDIATE, versions, commit/audit atomiques, réouverture et rollback injecté; 4 tests SQLite écrits non exécutés ici. M02 : clôture quotidienne calcule caisse à partir registre complet, mouvements confirmés et comptage vérifié, réutilise nightAudit; transaction réelle restante. M03 : retour de dossier conserve manifest et raison, révision exige nouveau manifest et consentement renouvelé; projection et transfert effectifs restants. M04 : orchestration règlement via paymentAudit + allocateSchoolPayment, rapprochement exact de la ligne de frais, refus du surplus (à arbitrer plutôt que réaffectation silencieuse), commit reçu/solde atomique exigé; adaptateur réel absent. 13/13 contrôles JS isolés (4 caisse, 4 transfert, 5 paiement dont repo simulé), 17 tests Node écrits incluant 4 SQLite; aucun résultat Node préjugé. Pas de migration ni mise en production. Les règles du questionnaire non validées restent ouvertes. Acquis conservés.
+
+
+### BULK M05–M08 — finalisation métier, lot A (09/12/2026)
+Preuves M01–M04 : 48314507223 5/5, Hôtel job 148340191405 178/178 Node incluant réception SQLite réelle réouverture/rejeu, rollback injecté, stale room et checkout; 48314507482 navigateur succès. Campagne globale 48314507212 annulée. M05 : cycle retour NAXA SERVICES soumis→accepté/refusé→en cours→terminé/annulé, vérification grant, portée, version et preuve; pas de débit automatique ni livraison réelle. M07 : banc SQLite réel candidat règlement scolaire, écriture atomique solde/ref fournisseur/reçu/outbox, réutilise paymentAudit/allocateSchoolPayment et schoolNotification; reçu laboratoire non fiscal; projection justificatif validé réutilise duo-receipt, autorisation de lecture serveur indispensable. 12/12 contrôles JS isolés sur fonctions effectives (4 notification,5 service,3 reçu). 16 tests Node écrits dont quatre SQLite non exécutés ici. M06/M08 : écran connecté et recettes exhaustives encore ouverts. Pas de migration, déploiement, transfert de données réelles ni arbitrage présumé. Acquis préservés.
