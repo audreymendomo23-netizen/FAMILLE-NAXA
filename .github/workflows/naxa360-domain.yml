@@ -162,6 +162,7 @@ jobs:
       - run: node apps/naxa360/crm/workflow-worker-reference.test.mjs
       - run: node apps/naxa360/crm/workflow-published-reference.test.mjs
       - run: node apps/naxa360/crm/workflow-activation-reference.test.mjs
+      - run: node apps/naxa360/crm/workflow-scheduler-reference.test.mjs
   collect-reference:
     runs-on: ubuntu-latest
     services:

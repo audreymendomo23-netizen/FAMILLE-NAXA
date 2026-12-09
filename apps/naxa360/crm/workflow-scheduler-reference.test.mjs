@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {tickWorkflowScheduler} from './workflow-scheduler-reference.mjs';
+import {runWorkflowReference} from './workflow-worker-reference.mjs';
+const sql=q=>execFileSync('psql',['-X','-q','-A','-t','-v','ON_ERROR_STOP=1','-c',q],{encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
+const at='2026-12-06T00:10:00.000Z',later='2026-12-06T00:11:00.000Z';
+sql("update naxa360_ref.workflow_context set customer=jsonb_set(customer,'{paused}','false') where customer_id='c3'; create role n360_work_signal_a login password 'disposable-ci-only'; grant n360_workflow_signal to n360_work_signal_a; insert into naxa360_ref.membership values('A','n360_work_signal_a','read'); insert into naxa360_ref.workflow_signal_authority values('A','P','billing','renewal','n360_work_signal_a'),('A','P','crm','response','n360_work_signal_a')");
+const tick=(over={})=>tickWorkflowScheduler({role:'n360_work_a',tenantId:'A',asOf:at,intervalSeconds:60,limit:10,...over});
+const event={sourceId:'crm',eventId:'response1',kind:'response',referenceKind:'last_significant_activity',referenceId:'act1',occurredAt:at};
+const stop=(over={})=>runWorkflowReference({role:'n360_work_signal_a',tenantId:'A',customerId:'c3',productId:'P',asOf:at,stopEvent:event,...over});
+let n=0;async function check(name,f){await f();n++;console.log('PASS',name)}
+await check('parallel ticks serialize on context and durable due time',async()=>{const r=await Promise.all([tick(),tick()]);assert.equal(r.flatMap(x=>x.results).filter(x=>x.status==='OK').length,1);assert.equal(sql("select count(*) from naxa360_ref.workflow_schedule where customer_id='c3'"),'1');assert.equal(sql("select status from naxa360_ref.workflow_outbox where customer_id='c3'"),'pending')});
+await check('early tick has no due context',async()=>assert.equal((await tick()).results.length,0));
+await check('foreign tenant not enumerated',async()=>assert.equal((await tick({role:'n360_work_b'})).results.length,0));
+await check('unauthorized signal cannot stop',async()=>{await assert.rejects(()=>stop({stopEvent:{...event,sourceId:'unknown'}}),/FORBIDDEN/);await assert.rejects(()=>stop({role:'n360_work_a'}),/INVALID_STOP_EVENT/)});
+await check('response cancels pending occurrence immediately',async()=>{assert.equal((await stop()).status,'STOPPED_BY_EVENT');assert.equal(sql("select status from naxa360_ref.workflow_outbox where customer_id='c3'"),'cancelled')});
+await check('replay identical, conflicting replay denied',async()=>{assert.equal((await stop()).mutations,0);await assert.rejects(()=>stop({stopEvent:{...event,kind:'renewal',sourceId:'crm'}}),/FORBIDDEN/);assert.equal(sql('select count(*) from naxa360_ref.workflow_stop_event'),'1')});
+await check('later tick cannot reopen stopped occurrence',async()=>{const r=await tick({asOf:later});assert.equal(r.results[0].status,'STOPPED_BY_EVENT');assert.equal(sql("select status from naxa360_ref.workflow_outbox where customer_id='c3'"),'cancelled')});
+await check('new canonical relationship occurrence is not blocked by old response',async()=>{sql("update naxa360_ref.workflow_context set customer=jsonb_set(customer,'{relationship}','{\"referenceId\":\"act2\",\"at\":\"2026-10-02T00:00:00.000Z\"}') where customer_id='c3'");const r=await tick({asOf:'2026-12-06T00:12:00.000Z'});assert.equal(r.results[0].status,'OK');assert.equal(sql("select count(*) from naxa360_ref.workflow_outbox where customer_id='c3' and status='pending'"),'1')});
+console.log('NAXA360_WORKFLOW_SCHEDULER_PASS '+n);

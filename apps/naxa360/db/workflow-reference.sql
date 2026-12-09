@@ -72,4 +72,40 @@ create policy activation_update on naxa360_ref.workflow_activation for update to
 grant select on naxa360_ref.workflow_activation to n360_workflow;
 grant insert,update(policy_version,activated_by,activated_at) on naxa360_ref.workflow_activation to n360_workflow_config;
 revoke all on naxa360_ref.workflow_activation from public;
+-- Durable reconciliation cadence, not a delivery schedule or provider acknowledgement.
+create table naxa360_ref.workflow_schedule(
+ tenant_id text not null,customer_id text not null,product_id text not null,
+ next_run_at timestamptz not null,last_run_at timestamptz,
+ primary key(tenant_id,customer_id,product_id),
+ foreign key(tenant_id,customer_id,product_id) references naxa360_ref.workflow_activation
+);
+alter table naxa360_ref.workflow_schedule enable row level security;
+create policy schedule_read on naxa360_ref.workflow_schedule for select to n360_workflow using(naxa360_ref.can_access(tenant_id,'read'));
+create policy schedule_insert on naxa360_ref.workflow_schedule for insert to n360_workflow with check(naxa360_ref.can_access(tenant_id,'read'));
+create policy schedule_update on naxa360_ref.workflow_schedule for update to n360_workflow using(naxa360_ref.can_access(tenant_id,'read')) with check(naxa360_ref.can_access(tenant_id,'read'));
+grant select,insert,update(next_run_at,last_run_at) on naxa360_ref.workflow_schedule to n360_workflow;
+-- Trusted event adapters have a separate role and provisioned source/type authority.
+create role n360_workflow_signal nologin;
+grant n360_workflow to n360_workflow_signal;
+create table naxa360_ref.workflow_signal_authority(
+ tenant_id text not null,product_id text not null,source_id text not null,kind text not null check(kind in ('response','payment','renewal')),
+ db_login name not null,primary key(tenant_id,product_id,source_id,kind,db_login)
+);
+alter table naxa360_ref.workflow_signal_authority enable row level security;
+create policy signal_authority_read on naxa360_ref.workflow_signal_authority for select to n360_workflow_signal using(db_login=current_user and naxa360_ref.can_access(tenant_id,'read'));
+grant select on naxa360_ref.workflow_signal_authority to n360_workflow_signal;
+create table naxa360_ref.workflow_stop_event(
+ tenant_id text not null,customer_id text not null,product_id text not null,source_id text not null,event_id text not null,
+ kind text not null check(kind in ('response','payment','renewal')),
+ reference_kind text not null check(reference_kind in ('last_significant_activity','subscription_expiry')),
+ reference_id text not null,occurred_at timestamptz not null,received_at timestamptz not null,
+ check(occurred_at<=received_at),primary key(tenant_id,source_id,event_id),
+ foreign key(tenant_id,customer_id,product_id) references naxa360_ref.workflow_context
+);
+alter table naxa360_ref.workflow_stop_event enable row level security;
+create policy stop_read on naxa360_ref.workflow_stop_event for select to n360_workflow using(naxa360_ref.can_access(tenant_id,'read'));
+create policy stop_insert on naxa360_ref.workflow_stop_event for insert to n360_workflow_signal with check(naxa360_ref.can_access(tenant_id,'read') and exists(select 1 from naxa360_ref.workflow_signal_authority a where a.tenant_id=workflow_stop_event.tenant_id and a.product_id=workflow_stop_event.product_id and a.source_id=workflow_stop_event.source_id and a.kind=workflow_stop_event.kind and a.db_login=current_user));
+grant select on naxa360_ref.workflow_stop_event to n360_workflow;
+grant insert on naxa360_ref.workflow_stop_event to n360_workflow_signal;
+revoke all on naxa360_ref.workflow_schedule,naxa360_ref.workflow_stop_event,naxa360_ref.workflow_signal_authority from public;
 commit;
