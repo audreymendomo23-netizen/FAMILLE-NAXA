@@ -1,4 +1,5 @@
-import json, os, sys, threading, urllib.request, urllib.error, secrets, time
+import json, os, sys, threading, urllib.request, urllib.error, secrets, time, subprocess
+from pathlib import Path
 from isolated_bridge import make_server,token
 from uuid import uuid4
 secret=secrets.token_bytes(32); server=make_server(sys.argv[1],secret)
@@ -28,6 +29,10 @@ try:
     call("/v1/cases/grant",{"caseId":case,"grantId":grant,"expertId":expert,"subject":True,"observations":True},o)
     assert len(call("/v1/cases/observations",{"caseId":case},e)["result"])==1
     call("/v1/cases/note",{"caseId":case,"grantId":grant,"noteId":str(uuid4()),"note":"Avis fixture"},e)
+    # Execute the actual browser-compatible JS adapter against the same HTTP/Postgres server.
+    web_event=str(uuid4())
+    subprocess.run(["node",str(Path(__file__).with_name("isolated_web_client.mjs")),base,o,org,case,web_event],check=True,timeout=20)
+    assert len(call("/v1/cases/observations",{"caseId":case},e)["result"])==2
     call("/v1/cases/close",{"caseId":case},e,403)
     call("/v1/cases/close",{"caseId":case},o)
     assert call("/v1/cases/observations",{"caseId":case},e)["result"]==[]

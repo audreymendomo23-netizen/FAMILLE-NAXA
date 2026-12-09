@@ -5,10 +5,10 @@ from pathlib import Path
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 def evaluate(rows,threshold=.85):
     if not rows or not 0<threshold<1: raise ValueError("evaluation")
-    labels=sorted({r["expected"] for r in rows if r["expected"]!="unknown"})
-    pred=[r["predicted"] if r["confidence"]>=threshold else "unknown" for r in rows]
     for r in rows:
         if not isinstance(r["expected"],str) or not isinstance(r["predicted"],str) or not math.isfinite(r["confidence"]) or not 0<=r["confidence"]<=1: raise ValueError("row")
+    labels=sorted({r["expected"] for r in rows if r["expected"]!="unknown"})
+    pred=[r["predicted"] if r["confidence"]>=threshold else "unknown" for r in rows]
     f1=[]
     for label in labels:
         tp=sum(p==label and r["expected"]==label for p,r in zip(pred,rows))

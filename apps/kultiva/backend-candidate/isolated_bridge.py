@@ -50,7 +50,8 @@ def make_server(container,secret,port=0):
                 elif self.path=="/v1/cases/observations":
                     sql="select coalesce(json_agg(json_build_object('id',id,'caseId',case_id,'observedAt',observed_at,'note',note,'severity',severity) order by observed_at,id),'[]'::json) from agricolte_candidate.observations where case_id="+caseval+" and organization_id="+literal(org)+"::uuid;"
                 elif self.path=="/v1/sync/observation":
-                    eid=uuid(p["eventId"]); at=p["observedAt"]; datetime.fromisoformat(at.replace("Z","+00:00"))
+                    eid=uuid(p["eventId"]); at=p["observedAt"]; parsed=datetime.fromisoformat(at.replace("Z","+00:00"))
+                    if parsed.tzinfo is None: raise ValueError("timezone")
                     if type(p.get("severity")) is not int or not 0<=p["severity"]<=5: raise ValueError("severity")
                     if not db(container,actor,"select to_json("+membership+");"): raise PermissionError("scope")
                     sql="select to_json(agricolte_candidate.record_observation("+literal(eid)+"::uuid,"+caseval+","+literal(at)+"::timestamptz,"+literal(p["note"])+","+str(p["severity"])+"::smallint));"

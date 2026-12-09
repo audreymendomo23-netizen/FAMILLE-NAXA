@@ -14,7 +14,7 @@ object IsolatedObservationTransport {
   val c=URI(base+"/v1/sync/observation").toURL().openConnection() as HttpURLConnection
   try{c.instanceFollowRedirects=false;c.connectTimeout=5000;c.readTimeout=10000;c.requestMethod="POST";c.doOutput=true;c.setRequestProperty("Content-Type","application/json");c.setRequestProperty("Authorization","Bearer "+token)
    c.outputStream.use{it.write(Json.encodeToString(observation).toByteArray(Charsets.UTF_8))}
-   require(c.responseCode==200);val raw=c.inputStream.use{it.readNBytes(16385)};require(raw.size<=16384)
+   require(c.responseCode==200);val raw=c.inputStream.use{input->val out=java.io.ByteArrayOutputStream();val buf=ByteArray(1024);while(true){val n=input.read(buf);if(n<0)break;require(out.size()+n<=16384);out.write(buf,0,n)};out.toByteArray()}
    val receipt=Json.decodeFromString<IsolatedReceipt>(raw.toString(Charsets.UTF_8));require(receipt.eventId==observation.eventId&&receipt.caseId==observation.caseId&&receipt.scope==org&&receipt.state=="acknowledged");return receipt
   }finally{c.disconnect()}
  }
