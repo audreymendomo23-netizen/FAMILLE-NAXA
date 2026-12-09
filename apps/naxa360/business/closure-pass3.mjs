@@ -75,15 +75,24 @@ export async function recheckKyc(s,ctx,d,p,verify){
  return {status:'OK',classification:'CURRENT_SOURCE_ATTESTATIONS_REOBSERVED',id:r.id,validUntil:r.validUntil,observedAt:ctx.now};
 }
 
-export async function temporalActuals(s,ctx,d,p,project){
+export async function temporalActuals(s,ctx,d,p,project,projectBatch){
  need(exact(d,['policyId','version','total','currency','asOf','knownAt','metric'])&&typeof d.currency==='string'&&/^[A-Z]{3}$/.test(d.currency)&&iso(d.asOf)&&iso(d.knownAt)&&p.value.periodEnd<=d.asOf&&d.asOf<=d.knownAt&&d.knownAt<=ctx.now&&['net_count','net_minor'].includes(d.metric));
  const plan=temporalCapacity(s,ctx,{policyId:d.policyId,version:d.version,total:d.total},p);
- if(typeof project!=='function')return missing();
+ const queries=plan.segments.map(row=>({tenantId:ctx.tenantId,commercialId:row.actorId,productId:plan.productId,currency:d.currency,periodStart:row.from,periodEnd:row.until,asOf:d.asOf,knownAt:d.knownAt}));
+ let facts,atomic=false;
+ try{
+  if(typeof projectBatch==='function'){
+   const snapshot=await projectBatch(ctx,queries);
+   if(snapshot?.status==='FORBIDDEN')return {status:'FORBIDDEN'};
+   if(snapshot?.status!=='OK'||snapshot.consistency!=='REPEATABLE_READ'||!Array.isArray(snapshot.facts)||snapshot.facts.length!==queries.length)return missing();
+   facts=snapshot.facts;atomic=true;
+  }else if(typeof project==='function'){facts=[];for(const q of queries)facts.push(await project(ctx,q))}
+  else return missing();
+ }catch{return missing()}
  const refs=new Set(),people=new Map(),units=new Map(),segments=[];
  const add=(map,id,target,actual)=>{const old=map.get(id)??{target:0n,actual:0n};map.set(id,{target:old.target+target,actual:old.actual+actual})};
- for(const row of plan.segments){
-  const q={tenantId:ctx.tenantId,commercialId:row.actorId,productId:plan.productId,currency:d.currency,periodStart:row.from,periodEnd:row.until,asOf:d.asOf,knownAt:d.knownAt};let f;
-  try{f=await project(ctx,q)}catch{return missing()}
+ for(let i=0;i<plan.segments.length;i++){
+  const row=plan.segments[i],q=queries[i],f=facts[i];
   if(f?.status==='FORBIDDEN')return {status:'FORBIDDEN'};
   const value=f?.[d.metric==='net_count'?'netCount':'netMinor'];
   if(f?.status!=='OK'||!['tenantId','commercialId','productId','currency'].every(k=>f[k]===q[k])||!id(f.coverageId)||!money(value)||!Array.isArray(f.eventRefs)||f.eventRefs.length>10000)return missing();
@@ -92,7 +101,7 @@ export async function temporalActuals(s,ctx,d,p,project){
   segments.push({...row,actual:value,coverageId:f.coverageId});
  }
  const out=map=>[...map.entries()].sort(([a],[b])=>a.localeCompare(b)).map(([id,x])=>({id,target:x.target.toString(),actual:x.actual.toString()}));
- return {status:'OK',classification:'TEMPORAL_SEGMENT_SOURCE_PROJECTIONS_NOT_ATOMIC_OR_PUBLISHED_TARGET',metric:d.metric,currency:d.currency,totalTarget:plan.total,totalActual:[...people.values()].reduce((n,x)=>n+x.actual,0n).toString(),segments,people:out(people),units:out(units),asOf:d.asOf,knownAt:d.knownAt};
+ return {status:'OK',classification:atomic?'TEMPORAL_ATOMIC_SOURCE_PROJECTION_NOT_PUBLISHED_TARGET':'TEMPORAL_SEGMENT_SOURCE_PROJECTIONS_NOT_ATOMIC_OR_PUBLISHED_TARGET',consistency:atomic?'REPEATABLE_READ':'SEPARATE_READS',metric:d.metric,currency:d.currency,totalTarget:plan.total,totalActual:[...people.values()].reduce((n,x)=>n+x.actual,0n).toString(),segments,people:out(people),units:out(units),asOf:d.asOf,knownAt:d.knownAt};
 }
 function currentSurveyPolicy(s,id,version){
  const p=s.policies.find(x=>x.kind==='ticket-survey'&&x.id===id&&x.version===version&&x.status==='published');

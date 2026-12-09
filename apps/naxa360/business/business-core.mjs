@@ -239,7 +239,7 @@ export async function applyBusinessCommand(state,ctx,command,ports={}){
  if(a==='interaction-record'){need(ctx.accessMode==='scoped'&&partyAccess(state,ctx,d.partyId,'crm'),'FORBIDDEN');published(state,'interaction-catalogue',d.policyId,d.version);}
  if(a==='margin-read')return {state,result:await marginRead(state,ctx,d,ports.project),changed:false};
  if(['cost-propose','cost-decide'].includes(a))need(ctx.accessMode==='scoped','FORBIDDEN');
- if(a==='temporal-actuals-read'){const p=published(state,'temporal-capacity',d.policyId,d.version);return {state,result:await temporalActuals(state,ctx,d,p,ports.project),changed:false};}
+ if(a==='temporal-actuals-read'){const p=published(state,'temporal-capacity',d.policyId,d.version);return {state,result:await temporalActuals(state,ctx,d,p,ports.project,ports.projectBatch),changed:false};}
  if(a==='ticket-survey-invite'){need(ctx.accessMode==='scoped','FORBIDDEN');published(state,'ticket-survey',d.policyId,d.version);}
  if(a==='temporal-capacity-simulate'){const p=published(state,'temporal-capacity',d.policyId,d.version);return {state,result:temporalCapacity(state,ctx,d,p),changed:false};}
  if(a==='invoice-source-read'){const p=published(state,'invoice-source',d.policyId,d.version);return {state,result:await invoiceRead(state,ctx,d,p,ports.invoiceSource),changed:false};}

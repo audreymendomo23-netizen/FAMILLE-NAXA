@@ -145,6 +145,25 @@ export function createBusinessPacePort({roleFor}){
   }finally{db.close()}
  };
 }
+// All segment roles are independently resolved before using one read-only snapshot.
+export function createBusinessProjectionBatch({roleFor}){
+ if(typeof roleFor!=='function')throw Error('INVALID_REPOSITORY');
+ return async(ctx,queries)=>{
+  if(!Array.isArray(queries)||queries.length===0||queries.length>200||queries.some(q=>q.tenantId!==ctx.tenantId))return {status:'FORBIDDEN'};
+  const roles=[];for(const q of queries){const role=await roleFor(ctx,q);if(typeof role!=='string'||!/^n360_project_[a-z0-9_]+$/.test(role))return {status:'FORBIDDEN'};roles.push(role)}
+  if(new Set(roles).size!==1)return {status:'FORBIDDEN'};
+  const db=connect(roles[0]);try{
+   await db.query("set statement_timeout='10s'");await db.query('begin isolation level repeatable read read only');
+   const facts=[];
+   for(const q of queries){
+    const f=await db.json("select naxa360_ref.project_sales("+[q.tenantId,q.productId,q.commercialId,q.currency].map(lit).concat([q.periodStart,q.periodEnd,q.asOf,q.knownAt].map(ts)).join(',')+")");
+    if(f?.status!=='OK'){await db.query('rollback');return {status:f?.status==='FORBIDDEN'?'FORBIDDEN':'DATA_UNAVAILABLE'}}
+    facts.push(f);
+   }
+   await db.query('commit');return {status:'OK',consistency:'REPEATABLE_READ',facts};
+  }catch(e){try{await db.query('rollback')}catch{}return {status:'DATA_UNAVAILABLE'}}finally{db.close()}
+ };
+}
 export function createBusinessRepository({role,projectionRoleFor,customerContext,preview,activateWorkflow,attachmentKey,attachmentTtlSeconds,cascade,portalBilling,pace,prospect,collectEvidence,opportunity,kycEvidence,atomicScore,myNaxaObservation,myNaxaSessionFor,recurringRevenue,commissionPayments,invoiceSource,referenceSourceObservations=false}){
  if(!/^n360_business_[a-z0-9_]+$/.test(role)||typeof projectionRoleFor!=='function')throw Error('INVALID_REPOSITORY');
  if(myNaxaObservation&&myNaxaSessionFor)throw Error('INVALID_REPOSITORY');
@@ -208,7 +227,7 @@ export function createBusinessRepository({role,projectionRoleFor,customerContext
     if(context.tenantId!==tenantId||context.workspaceId!==workspaceId||context.actorId!==actorId||row.access_mode!=='scoped')return forbidden();
     return await db.json("select coalesce((select payload from naxa360_ref.business_source_observation where "+where+" and actor_id="+lit(actorId)+" and source_kind="+lit(kind)+" and query="+lit(JSON.stringify(q))+"::jsonb and revoked_at is null and valid_from<="+ts(now)+" and valid_until>"+ts(now)+"),jsonb_build_object('status','DATA_UNAVAILABLE'))");
    }:injected;
-   const out=command?await applyBusinessCommand(row.state,ctx,command,{project,provisionCohort,customerContext,preview,activateWorkflow,cascade,pace,prospect,collectEvidence,opportunity,kycEvidence:sourcePort('kyc',kycEvidence),atomicScore,recurringRevenue:sourcePort('recurring',recurringRevenue),commissionPayments:sourcePort('commission',commissionPayments),invoiceSource:sourcePort('invoice',invoiceSource),myNaxaObservation:observationPort,attachmentManifest:async(_ctx,doc)=>db.json("select coalesce(jsonb_agg(jsonb_build_object('attachmentId',attachment_id,'filename',filename,'digest',digest,'size',octet_length(content)) order by attachment_id),'[]'::jsonb) from naxa360_ref.business_attachment where "+where+" and document_id="+lit(doc.id)+" and document_version="+doc.version)}):{changed:false,result:{status:'OK',...businessView(row.state,ctx)}};
+   const out=command?await applyBusinessCommand(row.state,ctx,command,{project,projectBatch:createBusinessProjectionBatch({roleFor:projectionRoleFor}),provisionCohort,customerContext,preview,activateWorkflow,cascade,pace,prospect,collectEvidence,opportunity,kycEvidence:sourcePort('kyc',kycEvidence),atomicScore,recurringRevenue:sourcePort('recurring',recurringRevenue),commissionPayments:sourcePort('commission',commissionPayments),invoiceSource:sourcePort('invoice',invoiceSource),myNaxaObservation:observationPort,attachmentManifest:async(_ctx,doc)=>db.json("select coalesce(jsonb_agg(jsonb_build_object('attachmentId',attachment_id,'filename',filename,'digest',digest,'size',octet_length(content)) order by attachment_id),'[]'::jsonb) from naxa360_ref.business_attachment where "+where+" and document_id="+lit(doc.id)+" and document_version="+doc.version)}):{changed:false,result:{status:'OK',...businessView(row.state,ctx)}};
    if(out.changed&&command.action==='commission-estimate'){
     const item=out.state.commissions.find(x=>x.id===out.result.id),e=item.estimate;
     const inserted=await db.json("with claim as (insert into naxa360_ref.business_commission_claim(tenant_id,workspace_id,commission_id,commercial_id,product_id,currency,period) values("+[tenantId,workspaceId,item.id,item.commercialId,item.productId,e.currency].map(lit).concat("tstzrange("+ts(e.periodStart)+","+ts(e.periodEnd)+",'[)')").join(',')+") on conflict do nothing returning 1) select to_json(count(*)=1) from claim");

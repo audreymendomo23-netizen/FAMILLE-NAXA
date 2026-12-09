@@ -431,7 +431,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
   status.textContent='Lecture terminée.';return;
  }
  if(['temporal-actuals-read','temporal-capacity-simulate','invoice-source-read','kyc-source-recheck'].includes(command.action)){
-  body.append(el('h3',{'temporal-actuals-read':'Réalisations par affectation — lectures non atomiques','temporal-capacity-simulate':'Ventilation temporelle','invoice-source-read':'Factures observées','kyc-source-recheck':'Vérification KYC actuelle'}[command.action]));
+  body.append(el('h3',{'temporal-actuals-read':'Réalisations par affectation','temporal-capacity-simulate':'Ventilation temporelle','invoice-source-read':'Factures observées','kyc-source-recheck':'Vérification KYC actuelle'}[command.action]));
   if(r.status==='OK')body.append(el('pre',JSON.stringify(r,null,2)));else body.append(el('p',r.status==='EXPIRED'?'Attestation expirée.':'Source indisponible ou non concordante.'));
   status.textContent='Contrôle terminé.';return;
  }

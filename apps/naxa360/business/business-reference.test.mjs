@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {emptyBusinessState} from './business-core.mjs';
-import {createBusinessRepository,createBusinessHandler,createBusinessCustomerPort,createBusinessPreviewPort,createBusinessActivationPort,createBusinessPacePort,createBusinessAtomicScorePort} from './business-reference.mjs';
+import {createBusinessRepository,createBusinessHandler,createBusinessCustomerPort,createBusinessPreviewPort,createBusinessActivationPort,createBusinessPacePort,createBusinessAtomicScorePort,createBusinessProjectionBatch} from './business-reference.mjs';
 import {signedFixture} from '../api/signed-session-fixture.mjs';
 const sql=q=>execFileSync('psql',['-X','-q','-A','-t','-v','ON_ERROR_STOP=1','-c',q],{encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
 const lit=x=>"'"+String(x).replaceAll("'","''")+"'";
@@ -376,6 +376,16 @@ await check('persistent source observations are scope bound, read only and fail 
  assert.equal((await ca(recheck,b.token())).status,'OK');
  sql("update naxa360_ref.business_source_observation set revoked_at='2026-12-06' where tenant_id='A' and workspace_id='"+workspace+"'");
  assert.equal((await ca(read)).status,'DATA_UNAVAILABLE');assert.equal((await ca(recheck,b.token())).status,'DATA_UNAVAILABLE');
+});
+await check('atomic segment projection uses canonical PostgreSQL coverage and denies partial or mixed role batches',async()=>{
+ const lo='2026-11-01T00:00:00.000Z',mid='2026-11-15T00:00:00.000Z',hi='2026-12-01T00:00:00.000Z',cut='2026-12-03T00:00:00.000Z',known='2026-12-05T00:00:00.000Z';
+ sql("insert into naxa360_ref.projection_coverage values('A','P','XAF','"+lo+"','"+mid+"','"+cut+"','"+known+"','closure-segment-before'),('A','P','XAF','"+mid+"','"+hi+"','"+cut+"','"+known+"','closure-segment-after')");
+ const ctx={tenantId:'A',actorId:'alice'},q={tenantId:'A',commercialId:'alice',productId:'P',currency:'XAF',periodStart:lo,periodEnd:mid,asOf:cut,knownAt:known},qs=[q,{...q,periodStart:mid,periodEnd:hi}];
+ const read=createBusinessProjectionBatch({roleFor:async(c,q)=>c.actorId==='alice'&&q.commercialId==='alice'?'n360_project_a':null});
+ const r=await read(ctx,qs);assert.equal(r.consistency,'REPEATABLE_READ');assert.equal(r.facts.length,2);assert.equal(r.facts.reduce((a,f)=>a+BigInt(f.netCount),0n),1n);
+ assert.equal((await read(ctx,[q,{...qs[1],knownAt:'2026-12-06T00:00:00.000Z'}])).status,'DATA_UNAVAILABLE');
+ assert.equal((await read(ctx,[q,{...qs[1],commercialId:'bob'}])).status,'FORBIDDEN');
+ assert.equal((await read(ctx,[q,{...qs[1],tenantId:'B'}])).status,'FORBIDDEN');
 });
 await check('revoked workspace access blocks replay',async()=>{sql("delete from naxa360_ref.business_access where tenant_id='A' and actor_id='alice'");assert.equal((await call(party)).code,403)});
 console.log('NAXA360_BUSINESS_POSTGRES_PASS '+n);
