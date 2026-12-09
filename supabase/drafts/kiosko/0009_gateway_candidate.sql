@@ -274,6 +274,10 @@ begin
   if (select count(*) from jsonb_object_keys(p_args))<>7 or not p_args ?& array['p_org','p_app','p_id','p_intent','p_provider','p_reference','p_amount'] then raise exception 'invalid_args' using errcode='22023';end if;
   if jsonb_typeof(p_args->'p_org')<>'string' or jsonb_typeof(p_args->'p_app')<>'string' or jsonb_typeof(p_args->'p_id')<>'string' or jsonb_typeof(p_args->'p_intent')<>'string' or jsonb_typeof(p_args->'p_provider')<>'string' or jsonb_typeof(p_args->'p_reference')<>'string' or jsonb_typeof(p_args->'p_amount')<>'number' then raise exception 'invalid_arg_type' using errcode='22023';end if;
   return kiosko_private.declare_billing_claim((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_id')::uuid,(p_args->>'p_intent')::uuid,(p_args->>'p_provider')::text,(p_args->>'p_reference')::text,(p_args->>'p_amount')::bigint);
+ when 'acknowledge_billing_match' then
+  if (select count(*) from jsonb_object_keys(p_args))<>4 or not p_args ?& array['p_org','p_app','p_id','p_claim'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if jsonb_typeof(p_args->'p_org')<>'string' or jsonb_typeof(p_args->'p_app')<>'string' or jsonb_typeof(p_args->'p_id')<>'string' or jsonb_typeof(p_args->'p_claim')<>'string' then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.acknowledge_billing_match((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_id')::uuid,(p_args->>'p_claim')::uuid);
  when 'billing_claim_snapshot' then
   if (select count(*) from jsonb_object_keys(p_args))<>2 or not p_args ?& array['p_org','p_app'] then raise exception 'invalid_args' using errcode='22023';end if;
   if jsonb_typeof(p_args->'p_org')<>'string' or jsonb_typeof(p_args->'p_app')<>'string' then raise exception 'invalid_arg_type' using errcode='22023';end if;
