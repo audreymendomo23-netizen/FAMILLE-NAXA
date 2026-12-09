@@ -27,3 +27,10 @@ export function validateQueue(entries,scope){
  for(const e of entries){if(!same(e,scope)||!uuid(e.eventId)||!Number.isSafeInteger(e.sequence)||e.sequence<1||ids.has(e.eventId)||seqs.has(e.sequence)||!['queued','acknowledged','conflict','rejected'].includes(e.state))return {ok:false,reason:'INVALID_QUEUE'};ids.add(e.eventId);seqs.add(e.sequence)}
  return {ok:true,pending:pendingForScope(entries,scope).map(x=>x.eventId),transportConnected:false};
 }
+
+// Validate the local journal without converting it into authenticated server events.
+export function localJournalAudit(entries){
+ if(!Array.isArray(entries))return {ok:false,reason:'INVALID_JOURNAL'};
+ const seen=new Set();for(const e of entries){if(!e||typeof e.id!=='string'||!e.id||seen.has(e.id)||e.command?.id!==e.id||e.state!=='local_only')return {ok:false,reason:'INVALID_JOURNAL'};seen.add(e.id)}
+ return {ok:true,pendingLocal:entries.length,transportConnected:false,acknowledged:0};
+}
