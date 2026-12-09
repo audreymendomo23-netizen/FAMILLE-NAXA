@@ -39,6 +39,14 @@ begin
 
  begin perform public.grillad_payment_prepare(gen_random_uuid(),'mtn_momo');raise exception 'client payment admin';exception when insufficient_privilege then null;end;
  perform public.grillad_action(o,s,i,'add_item','{"name":"Poulet test","family":"Poulet","price":1000,"cost":400}');
+ perform set_config('grillad.test.variant_item',i::text,true);
+ v:=public.grillad_variant_write(o,s,i,0,'{"type":"Poulet","cuisson":"Braisé"}');
+ if (v->>'revision')::int<>1 or v->'attributes'->>'cuisson' is distinct from 'Braisé' then raise exception 'variant write';end if;
+ begin perform public.grillad_variant_write(o,s,i,0,'{"cuisson":"Frit"}');raise exception 'stale variant accepted';exception when serialization_failure then null;end;
+ begin perform public.grillad_variant_write(o,s,i,1,'{"price":"0"}');raise exception 'invalid variant accepted';exception when invalid_parameter_value then null;end;
+ perform public.grillad_action(o,s,'c6000000-0000-0000-0000-000000000001','add_item','{"name":"Plantain test","family":"Accompagnements","price":500,"cost":200}');
+ perform public.grillad_action(o,s,gen_random_uuid(),'prepare','{"item":"c6000000-0000-0000-0000-000000000001","qty":3}');
+
  l:=jsonb_build_array(jsonb_build_object('event',gen_random_uuid(),'operation','prepare','payload',jsonb_build_object('item',i,'qty',2)),jsonb_build_object('event',gen_random_uuid(),'operation','prepare','payload',jsonb_build_object('item',i,'qty',3)));
  v:=public.grillad_offline_batch(o,s,e,d,null,l);
  if (v->>'count')::int<>2 or public.grillad_offline_batch(o,s,e,d,null,l)<>v then raise exception 'offline replay';end if;
@@ -97,6 +105,7 @@ do $test$ declare o uuid:=current_setting('grillad.test.org')::uuid;s uuid:=curr
  begin perform public.grillad_partner_zipple(e,o,s,zo,zs,repeat('c',64),now()+interval '1 day');raise exception 'missing consent accepted';exception when insufficient_privilege then null;end;
  perform public.grillad_partner_approval('zipple',o,s,zo,zs,op,repeat('a',64),repeat('b',64));
  if not public.grillad_partner_zipple(e,o,s,zo,zs,repeat('c',64),now()+interval '1 day') then raise exception 'zipple link';end if;
+ perform set_config('grillad.test.first_partner',e::text,true);
  if public.grillad_connect_catalog(repeat('c',64))->>'merchant'<>'GRILLAD' then raise exception 'zipple catalog';end if;
  begin perform public.grillad_connect_pair_check(repeat('c',64),repeat('9',64));raise exception 'unpaired table accepted';exception when insufficient_privilege then null;end;
  if not public.grillad_connect_pair_set(e,repeat('9',64),op,repeat('8',64),true) then raise exception 'pair registration';end if;
@@ -118,6 +127,48 @@ do $test$ declare o uuid:=current_setting('grillad.test.org')::uuid;s uuid:=curr
  if not public.grillad_security_bind(o,s,so,ss,so,ss) then raise exception 'security bind';end if;
  v:=public.grillad_security_project(o,s,so,ss);if (v->>'cameras')::int<>1 or (v->>'incidents')::int<>0 or (v->>'live_available')::boolean then raise exception 'security projection';end if;
  v:=public.grillad_security_project(o,s,so,ss);if (v->>'incidents')::int<>0 then raise exception 'security duplicate';end if;
+end $test$;
+reset role;
+-- B3: independent partner, real SKU composition and separate supplement lines. All rows rolled back.
+insert into famille_core.organizations(id,legal_name,organization_type,status) values('c3000000-0000-0000-0000-000000000003','Second grillad fixture','retail','active');
+insert into famille_core.organization_apps(organization_id,app_id,status) select 'c3000000-0000-0000-0000-000000000003',id,'active' from famille_core.applications where code='grillad';
+insert into famille_core.locations(id,organization_id,name) values('c4000000-0000-0000-0000-000000000003','c3000000-0000-0000-0000-000000000003','Second grillad point');
+insert into grillad_private.enabled_sites(org,site) values('c3000000-0000-0000-0000-000000000003','c4000000-0000-0000-0000-000000000003');
+insert into famille_core.subscriptions(organization_id,app_id,plan_id,status,starts_at,ends_at) select 'c3000000-0000-0000-0000-000000000003',app_id,id,'active',now()-interval '1 day',now()+interval '1 day' from famille_core.plans where code='grillad_premium_month';
+set role service_role;
+do $test$ declare o uuid:='c3000000-0000-0000-0000-000000000003';s uuid:='c4000000-0000-0000-0000-000000000003';op uuid:='c1000000-0000-0000-0000-000000000002';zo uuid:='c3000000-0000-0000-0000-000000000001';zs uuid:='c4000000-0000-0000-0000-000000000001';e uuid:='c6000000-0000-0000-0000-000000000002';begin
+ perform public.grillad_partner_approval('zipple',o,s,zo,zs,op,repeat('1',64),repeat('2',64));
+ if not public.grillad_partner_zipple(e,o,s,zo,zs,repeat('3',64),now()+interval '1 day') then raise exception 'second partner';end if;
+ if not public.grillad_connect_pair_set(e,repeat('6',64),op,repeat('5',64),true) then raise exception 'second partner pair';end if;
+end $test$;
+reset role;
+-- Existing first link uses a new table binding, not the revoked binding.
+set role service_role;
+do $test$ declare e uuid;op uuid:='c1000000-0000-0000-0000-000000000002';begin
+ -- Link id was retained from the first fixture.
+ e:=current_setting('grillad.test.first_partner')::uuid;
+ if not public.grillad_connect_pair_set(e,repeat('6',64),op,repeat('4',64),true) then raise exception 'first partner pair';end if;
+ if jsonb_array_length(public.grillad_market_list(repeat('6',64))->'partners')<>2 then raise exception 'two independent partners missing';end if;
+end $test$;
+reset role;
+insert into grillad_private.connect_catalog(link,org,site,item)
+select current_setting('grillad.test.first_partner')::uuid,current_setting('grillad.test.org')::uuid,current_setting('grillad.test.site')::uuid,x
+from unnest(array[current_setting('grillad.test.variant_item')::uuid,'c6000000-0000-0000-0000-000000000001'::uuid]) x;
+set role service_role;
+do $test$ declare e uuid:=current_setting('grillad.test.first_partner')::uuid;other uuid:='c6000000-0000-0000-0000-000000000002';i uuid:=current_setting('grillad.test.variant_item')::uuid;sup uuid:='c6000000-0000-0000-0000-000000000001';q uuid:=gen_random_uuid();l jsonb;v jsonb;op uuid:='c1000000-0000-0000-0000-000000000002';begin
+ v:=public.grillad_market_request(repeat('6',64),e,'catalog',null,null);
+ if not exists(select 1 from jsonb_array_elements(v->'items') x where x->>'id'=i::text and x->>'variant_revision'='1' and x->'attributes'->>'cuisson'='Braisé') then raise exception 'variant missing from public catalog';end if;
+ if not exists(select 1 from jsonb_array_elements(v->'items') x where x->>'id'=sup::text and x->>'family'='Accompagnements' and x->>'price'='500' and x->>'available'='true') then raise exception 'supplement missing from public catalog';end if;
+ begin perform public.grillad_market_request(repeat('6',64),e,'submit',gen_random_uuid(),jsonb_build_array(jsonb_build_object('item',i,'qty',1,'variant_revision',0,'attributes','{}'::jsonb)));raise exception 'stale variant order accepted';exception when invalid_parameter_value then null;end;
+ l:=jsonb_build_array(jsonb_build_object('item',i,'qty',1,'variant_revision',1,'attributes','{"type":"Poulet","cuisson":"Braisé"}'::jsonb),jsonb_build_object('item',sup,'qty',2));
+ v:=public.grillad_market_request(repeat('6',64),e,'submit',q,l);
+ if v->>'status' is distinct from 'submitted' or (v->>'total')::bigint is distinct from 2000::bigint then raise exception 'independent supplement total';end if;
+ v:=public.grillad_market_request(repeat('6',64),e,'submit',q,l);
+ if v->>'id' is distinct from q::text or (v->>'total')::bigint is distinct from 2000::bigint then raise exception 'order replay';end if;
+ begin perform public.grillad_market_request(repeat('6',64),other,'status',q,null);raise exception 'other partner accessed order';exception when insufficient_privilege then null;end;
+ if not public.grillad_connect_pair_set(e,repeat('6',64),op,repeat('4',64),false) then raise exception 'first pair revoke';end if;
+ if jsonb_array_length(public.grillad_market_list(repeat('6',64))->'partners')<>1 then raise exception 'revocation affected other partner';end if;
+ if jsonb_array_length(public.grillad_market_request(repeat('6',64),other,'catalog',null,null)->'items')<>0 then raise exception 'cross-partner items leaked';end if;
 end $test$;
 reset role;
 -- A second renewal request with an expired intent is a fixture, not a real debit.
