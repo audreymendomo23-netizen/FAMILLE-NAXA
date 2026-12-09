@@ -42,7 +42,6 @@ internal class PropertyWorkspaceDraft(initialTab:Int){
  val amount=mutableStateOf("")
  val channel=mutableStateOf("cash")
  val reference=mutableStateOf("")
- val confirm=mutableStateOf(false)
  val neighborhood=mutableStateOf("")
  val neighborhoodFilter=mutableStateOf("")
  val buildingSite=mutableStateOf("")
@@ -77,7 +76,7 @@ internal class PropertyWorkspaceDraft(initialTab:Int){
  // A navigation request must not be discarded while the shared data is loading.
  // Selecting a tab does not mutate data; form actions remain disabled while busy.
  LaunchedEffect(focusRequest){val target=when(focusRequest?.first){"unit"->0;"receipt"->3;else->null};if(target!=null&&target in availableTabs)tab=target}
- var site by draft.site;var label by draft.label;var unit by draft.unit;var member by draft.member;var start by draft.start;var end by draft.end;var rent by draft.rent;var lease by draft.lease;var date by draft.date;var due by draft.due;var amount by draft.amount;var channel by draft.channel;var reference by draft.reference;var confirm by draft.confirm
+ var site by draft.site;var label by draft.label;var unit by draft.unit;var member by draft.member;var start by draft.start;var end by draft.end;var rent by draft.rent;var lease by draft.lease;var date by draft.date;var due by draft.due;var amount by draft.amount;var channel by draft.channel;var reference by draft.reference;var confirm by remember{mutableStateOf(false)}
  val bp=when(locale){"en"->listOf("Buildings","Building site","Building name","Building address","Add building","Unit profile","Unit to detail","Associated building","Unit address","Property type","Room count","Equipment","Save profile");"ff-CM"->listOf("Cuɓoraaɗi","Nokku cuɓorgal","Innde cuɓorgal","Ñiiɓirde cuɓorgal","Ɓeydu cuɓorgal","Fiilde suudu","Suudu","Cuɓorgal jokkondiral","Ñiiɓirde suudu","Fannu suudu","Limre suuduji","Kaɓirɗe","Danndu fiilde");else->listOf("Immeubles","Site de l’immeuble","Nom de l’immeuble","Adresse de l’immeuble","Ajouter l’immeuble","Fiche du logement","Logement à détailler","Immeuble de rattachement","Adresse du logement","Type de bien","Nombre de pièces","Équipements","Enregistrer la fiche")}
  val areaCopy=when(locale){"en"->listOf("Unit neighborhood","Filter by neighborhood","All neighborhoods","Neighborhood not specified");"ff-CM"->listOf("Nokku suudu","Seerndu nokku","Nokkuuje fuu","Nokku heftinaaka");else->listOf("Quartier du logement","Filtrer par quartier","Tous les quartiers","Quartier non renseigné")}
  var neighborhood by draft.neighborhood;var neighborhoodFilter by draft.neighborhoodFilter
