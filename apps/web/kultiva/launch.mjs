@@ -1913,7 +1913,7 @@ export function applyLaunch(s,c){
   if(d.key==='quote'){const demand=candidates(s,c.farmId,'demand').find(x=>x.id===v.f0);if(v.f1>demand.fields.f1||BigInt(v.f1)*BigInt(v.f2)%1000n!==0n||BigInt(v.f1)*BigInt(v.f2)/1000n>BigInt(Number.MAX_SAFE_INTEGER))return reject('INVALID_QUOTE')}
   if(d.key==='payment'||d.key==='transport'){const order=candidates(s,c.farmId,'order').find(x=>x.id===v.f0);if(order.state==='cancelled'||d.key==='payment'&&v.f1!==order.totalXaf||d.key==='transport'&&v.f3<order.quantityG)return reject('ORDER_MISMATCH')}
   if(d.key==='warehouse'){const lot=candidates(s,c.farmId,'harvest').find(x=>x.id===v.f0);if(v.f3>lot.quantity)return reject('QUANTITY_EXCEEDS_LOT')}
-  if(d.key==='journal'||d.key==='payment'){const ref=(d.key==='journal'?v.f3:v.f2).trim();if(rows.some(x=>x.farmId===c.farmId&&x.domain===d.key&&x.fields[d.key==='journal'?'f3':'f2']===ref&&x.status!=='cancelled'))return reject('DUPLICATE_REFERENCE')}
+  if(d.key==='journal'||d.key==='payment'){const ref=(d.key==='journal'?v.f3:v.f2).trim().toLowerCase();if(rows.some(x=>x.farmId===c.farmId&&x.domain===d.key&&x.fields[d.key==='journal'?'f3':'f2'].trim().toLowerCase()&&x.status!=='cancelled'))return reject('DUPLICATE_REFERENCE')}
   if(d.key==='harvestGrade'){const lot=candidates(s,c.farmId,'harvest').find(x=>x.id===v.f0);if(v.f2>lot.quantity||v.f3>v.f2)return reject('INVALID_GRADE')}
   if(d.key==='animalCare'&&v.f4<v.f3||d.key==='pondWater'&&v.f2>1400||d.key==='assessment'&&v.f1>100)return reject('INVALID_RANGE');
   if(d.key==='partialDelivery'){const order=candidates(s,c.farmId,'order').find(x=>x.id===v.f0);if(order.state==='cancelled'||v.f1>order.quantityG)return reject('ORDER_MISMATCH')}
@@ -1951,6 +1951,15 @@ export function applyLaunch(s,c){
    decision='locked_declaration';details={posted:false,verified:false};
   }else return reject('UNSUPPORTED_DECISION');
   next=rows.map(y=>y.id===x.id?{...y,decision,decisionDetails:details,decisionDate:p.date,decisionReference:p.reference.trim(),version:y.version+1}:y);
+ }else if(c.kind==='launch.transportStep'){
+  const x=rows.find(y=>y.id===c.entityId&&y.farmId===c.farmId&&y.domain==='transport');
+  if(d.key!=='transport'||!x||x.version!==c.expectedVersion||x.status!=='reviewed_local'||!day(p.date)||p.date<x.fields.f2||!label(p.reference)||p.confirm!==true)return reject('INVALID_TRANSPORT_STEP');
+  const previous=x.transportStatus??'planned',allowed={planned:['dispatched','cancelled'],dispatched:['received','returned']};
+  if(!allowed[previous]?.includes(p.to)||(x.transportHistory??[]).some(y=>y.date>p.date))return reject('INVALID_TRANSPORT_TRANSITION');
+  const order=candidates(s,c.farmId,'order').find(y=>y.id===x.fields.f0);
+  const held=order&&rows.some(y=>y.farmId===c.farmId&&y.domain==='recall'&&y.status==='reviewed_local'&&y.fields.f0===order.lotId);
+  if(!order||p.to==='dispatched'&&(!['reserved','partial'].includes(order.state)||held||rows.some(y=>y.id!==x.id&&y.farmId===c.farmId&&y.domain==='transport'&&y.fields.f0===order.id&&y.transportStatus==='dispatched'))||p.to==='received'&&(order.state!=='delivered'||held))return reject('TRANSPORT_ORDER_NOT_READY');
+  next=rows.map(y=>y.id===x.id?{...y,transportStatus:p.to,transportHistory:[...(x.transportHistory??[]),{date:p.date,status:p.to,reference:p.reference.trim()}],version:y.version+1}:y);
  }else if(c.kind==='launch.closeVote'){
   const x=rows.find(x=>x.id===c.entityId&&x.farmId===c.farmId&&x.domain==='vote');
   if(!x||d.key!=='vote'||x.version!==c.expectedVersion||x.status!=='reviewed_local'||x.closedLocal||!day(p.date)||p.date<x.fields.f4||!label(p.reference))return reject('INVALID_VOTE_CLOSE');
@@ -1967,3 +1976,12 @@ export function financialDraftSummary(s,farmId){
 }
 
 export function localBallotSummary(s,farmId,voteId){const v=dossiers(s).find(x=>x.farmId===farmId&&x.domain==='vote'&&x.id===voteId&&x.status!=='cancelled');if(!v)return null;const counts={yes:0,no:0,abstain:0};for(const b of dossiers(s).filter(x=>x.farmId===farmId&&x.domain==='ballot'&&x.fields.f0===voteId&&x.status!=='cancelled'))counts[b.fields.f2]++;const total=counts.yes+counts.no+counts.abstain;return {counts,total,quorumReached:total>=v.fields.f3,official:false};}
+
+export function financePeriod(s,farmId,start,end){
+ if(!day(start)||!day(end)||start>end||!s.farms.some(x=>x.id===farmId))return null;
+ const keys=['income','expense','receivable','payable','budget'],declared=Object.fromEntries(keys.map(k=>[k,0n])),locked=Object.fromEntries(keys.map(k=>[k,0n]));
+ const rows=dossiers(s).filter(x=>x.farmId===farmId&&x.domain==='journal'&&x.status!=='cancelled'&&x.fields.f0>=start&&x.fields.f0<=end);
+ for(const x of rows){declared[x.fields.f1]+=BigInt(x.fields.f2);if(x.decision==='locked_declaration')locked[x.fields.f1]+=BigInt(x.fields.f2)}
+ const convert=x=>Object.fromEntries(keys.map(k=>[k,x[k].toString()]));
+ return {start,end,declared:convert(declared),locked:convert(locked),balanceDeclared:(declared.income-declared.expense).toString(),budgetRemaining:(declared.budget-declared.expense).toString(),entries:rows.length,lockedEntries:rows.filter(x=>x.decision==='locked_declaration').length,verified:false,posted:false};
+}

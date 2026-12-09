@@ -30,6 +30,9 @@ export function applySupply(s,c){
   const b=get('batches');if(!match(b))return no('SCOPE_OR_VERSION');
   if(b.quality!=='held'||p.decision==='released_declared'&&lotHeld(s,c.farmId,b.lotId)||!['released_declared','rejected'].includes(p.decision)||!label(p.reference))return no('INVALID_REVIEW');
   patch('batches',b,{quality:p.decision,reviewReference:p.reference.trim()});break;}
+ case 'batch.hold':{
+  const b=get('batches');if(!match(b)||b.quality!=='released_declared'||!label(p.reference)||!day(p.date)||p.date<b.date)return no('INVALID_BATCH_HOLD');
+  patch('batches',b,{quality:'held',holdReference:p.reference.trim(),holdDate:p.date});break;}
  case 'cold.record':{
   const b=get('batches',p.batchId);if(!fresh('coldEvents')||!b||!day(p.date)||p.date<b.date||!Number.isSafeInteger(p.temperatureDeciC)||p.temperatureDeciC< -1000||p.temperatureDeciC>1000||!label(p.reference))return no('INVALID_COLD_EVENT');
   add('coldEvents',{batchId:b.id,date:p.date,temperatureDeciC:p.temperatureDeciC,reference:p.reference.trim(),source:'declared',compliance:'not_assessed'});break;}
@@ -54,5 +57,5 @@ export function applySupply(s,c){
 }
 export function passport(s,farmId,lotId){
  const t=lotTrace(s,farmId,lotId);if(!t)return null;
- return {schema:'kultiva.local.passport.v1',lotId:t.lotId,crop:t.crop,harvestDate:t.harvestDate,harvestG:t.harvestG,availableG:t.availableG,batches:(s.batches??[]).filter(x=>x.farmId===farmId&&x.lotId===lotId).map(x=>({id:x.id,product:x.product,inputG:x.inputG,outputG:x.outputG,lossG:x.lossG,quality:x.quality})),held:t.held,verification:'local_declaration',certified:false};
+ return {schema:'kultiva.local.passport.v1',lotId:t.lotId,crop:t.crop,harvestDate:t.harvestDate,harvestG:t.harvestG,availableG:t.availableG,batches:(s.batches??[]).filter(x=>x.farmId===farmId&&x.lotId===lotId).map(x=>({id:x.id,product:x.product,inputG:x.inputG,outputG:x.outputG,lossG:x.lossG,quality:lotHeld(s,farmId,lotId)?'held_by_recall':x.quality})),deliveries:t.deliveries,held:t.held,verification:'local_declaration',certified:false};
 }
