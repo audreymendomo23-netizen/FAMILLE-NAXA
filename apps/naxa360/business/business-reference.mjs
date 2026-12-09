@@ -25,6 +25,11 @@ export function createBusinessRepository({role,projectionRoleFor,customerContext
     }finally{p.close()}
    };
    const out=command?await applyBusinessCommand(row.state,ctx,command,{project,customerContext,preview}):{changed:false,result:{status:'OK',...businessView(row.state,ctx)}};
+   if(out.changed&&command.action==='commission-estimate'){
+    const item=out.state.commissions.find(x=>x.id===out.result.id),e=item.estimate;
+    const inserted=await db.json("with claim as (insert into naxa360_ref.business_commission_claim(tenant_id,workspace_id,commission_id,commercial_id,product_id,currency,period) values("+[tenantId,workspaceId,item.id,item.commercialId,item.productId,e.currency].map(lit).concat("tstzrange("+ts(e.periodStart)+","+ts(e.periodEnd)+",'[)')").join(',')+") on conflict do nothing returning 1) select to_json(count(*)=1) from claim");
+    if(!inserted)throw Error('PERIOD_ALREADY_ESTIMATED');
+   }
    if(out.changed)await db.query('update naxa360_ref.business_workspace set state='+lit(JSON.stringify(out.state))+'::jsonb,revision=revision+1 where '+where);
    await db.query('commit');return out.result;
   }catch(e){try{await db.query('rollback')}catch{}throw e}finally{db.close()}

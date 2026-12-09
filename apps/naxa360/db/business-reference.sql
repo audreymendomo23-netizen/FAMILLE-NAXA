@@ -25,5 +25,18 @@ create policy workspace_update on naxa360_ref.business_workspace for update to n
 create policy access_read on naxa360_ref.business_access for select to n360_business_service using(exists(select 1 from naxa360_ref.business_service_tenant t where t.tenant_id=business_access.tenant_id and t.db_login=current_user));
 grant select on naxa360_ref.business_workspace,naxa360_ref.business_access to n360_business_service;
 grant update(state,revision) on naxa360_ref.business_workspace to n360_business_service;
-revoke all on naxa360_ref.business_workspace,naxa360_ref.business_access,naxa360_ref.business_service_tenant from public;
+-- Cross-workspace exclusion: a commercial/product/currency interval can be estimated only once.
+create table naxa360_ref.business_commission_claim(
+ tenant_id text not null,workspace_id text not null,commission_id text not null,
+ commercial_id text not null,product_id text not null,currency text not null check(currency ~ '^[A-Z]{3}$'),
+ period tstzrange not null check(not isempty(period) and lower_inc(period) and not upper_inc(period) and not lower_inf(period) and not upper_inf(period)),
+ primary key(tenant_id,workspace_id,commission_id),
+ foreign key(tenant_id,workspace_id) references naxa360_ref.business_workspace,
+ exclude using gist(tenant_id with =,commercial_id with =,product_id with =,currency with =,period with &&)
+);
+alter table naxa360_ref.business_commission_claim enable row level security;
+create policy claim_insert on naxa360_ref.business_commission_claim for insert to n360_business_service with check(exists(select 1 from naxa360_ref.business_service_tenant t where t.tenant_id=business_commission_claim.tenant_id and t.db_login=current_user));
+create policy claim_read on naxa360_ref.business_commission_claim for select to n360_business_service using(exists(select 1 from naxa360_ref.business_service_tenant t where t.tenant_id=business_commission_claim.tenant_id and t.db_login=current_user));
+grant select,insert on naxa360_ref.business_commission_claim to n360_business_service;
+revoke all on naxa360_ref.business_workspace,naxa360_ref.business_access,naxa360_ref.business_service_tenant,naxa360_ref.business_commission_claim from public;
 commit;

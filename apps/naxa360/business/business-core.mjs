@@ -24,7 +24,7 @@ function authorize(ctx,cap){need(ctx.capabilities.includes(cap),'FORBIDDEN')}
 function validateContext(ctx){need(id(ctx?.tenantId)&&id(ctx.workspaceId)&&id(ctx.actorId)&&iso(ctx.now)&&Array.isArray(ctx.capabilities)&&ctx.capabilities.every(x=>roles.includes(x)),'FORBIDDEN')}
 function validateConfig(kind,v){
  if(kind==='commission'){
-  need(exact(v,['commercialId','productId','currency','rounding','bands','minimumNetCount','bonusMinor','bonusNetCount','capMinor','validFrom','validTo'])&&id(v.commercialId)&&id(v.productId)&&/^[A-Z]{3}$/.test(v.currency)&&iso(v.validFrom)&&(v.validTo===null||iso(v.validTo)&&v.validFrom<v.validTo));
+  need(exact(v,['commercialId','productId','currency','rounding','bands','minimumNetCount','bonusMinor','bonusNetCount','capMinor','validFrom','validTo'])&&id(v.commercialId)&&id(v.productId)&&/^[A-Z]{3}$/.test(v.currency)&&iso(v.validFrom)&&(v.validTo===null||iso(v.validTo)&&Date.parse(v.validTo)-Date.parse(v.validFrom)>1));
   // Reuse the qualified estimator's full configuration validation with no fact.
   estimateTieredCommission({tenantId:'validation',commercialId:v.commercialId,productId:v.productId,periodStart:v.validFrom,periodEnd:new Date(Date.parse(v.validFrom)+1).toISOString(),asOf:new Date(Date.parse(v.validFrom)+1).toISOString(),knownAt:new Date(Date.parse(v.validFrom)+1).toISOString(),configuration:{tenantId:'validation',policyId:'validation',version:1,status:'published',...v},fact:null});
  }else if(kind==='workflow'){
@@ -44,6 +44,7 @@ export function businessView(state,ctx){validateContext(ctx);const caps=ctx.capa
  parties:has('crm')?state.parties:has('support','documents','workflow')?state.parties.map(({id,kind,name})=>({id,kind,name})):[],contacts:has('crm')?state.contacts:[],
  tickets:has('support')?state.tickets:[],documents:has('documents')?state.documents:[],
  policies:has('config-author','config-approve')?state.policies:[],
+ availablePolicies:state.policies.filter(p=>p.status==='published'&&((p.kind==='sla'&&has('support'))||(p.kind==='commission'&&has('finance-estimate'))||(p.kind==='workflow'&&has('workflow'))||(p.kind==='kpi'&&has(p.value.profile)))).map(p=>({id:p.id,kind:p.kind,version:p.version,profile:p.kind==='kpi'?p.value.profile:null})),
  commissions:has('finance-estimate','finance-approve')?state.commissions:[],
  workflowRuns:has('workflow')?state.workflowRuns:[],capabilities:caps};}
 export async function applyBusinessCommand(state,ctx,command,ports={}){
