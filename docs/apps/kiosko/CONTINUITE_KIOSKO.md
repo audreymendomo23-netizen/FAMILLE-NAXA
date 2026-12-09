@@ -142,3 +142,6 @@ Journal Web avant envoi, stockage IndexedDB par portée/acteur, clé AES-GCM non
 
 ### Contre-audit et extension native
 Correction du bouton de récupération hors portée (BillingOnly), verrouillage UI et identifiant attendu avant rejeu, vérification version avant staging, relire le solde réel après reçu historique. Portage online write-ahead vers Android : DB Room dédiée, transaction slot unique, AES-GCM/Keystore existants, restauration après lecture autorisée, suppression après reçu exact. Pas de lease offline ni migration ancienne file. Tests policy JVM ; appareil réel/Room/Keystore non attestés. Nouvelle CI à contrôler.
+
+### Recette traversante supplémentaire
+Scénario PostgreSQL réel via HTTP : réponse perdue après commit, journal chiffré conservé dans store mémoire simulant redémarrage du contrôleur, restauration même événement, refus événement étranger, rejeu sans deuxième mouvement ; export PDF/XLSX depuis journal serveur et signatures de fichiers. Tests JVM NativeRecoveryPolicy exigés CI. Aucune preuve IndexedDB/Room sur appareil réel ; aucun SMS ou production.
