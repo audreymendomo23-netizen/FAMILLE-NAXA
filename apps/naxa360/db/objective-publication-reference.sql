@@ -128,7 +128,7 @@ grant execute on function naxa360_ref.objective_command(text,text,text,timestamp
 -- overlapping managed product periods. Broad (no product) targets also overlap.
 -- The command's trusted owner bypasses RLS; ordinary authors/approvers do not.
 create function naxa360_ref.objective_generic_target_allowed(t text,k text,s jsonb,e tstzrange)
-returns boolean language sql stable security definer set search_path=pg_catalog as $
+returns boolean language sql stable security definer set search_path=pg_catalog as $guard$
  select case
  when not exists(select 1 from naxa360_ref.membership m where m.tenant_id=t and m.db_login=session_user and m.capability in ('author','approve')) then false
  when k<>'target' then true
@@ -139,7 +139,7 @@ returns boolean language sql stable security definer set search_path=pg_catalog 
    and (s->>'productId' is null or s->>'productId'=p.product_id)
    and e && tstzrange(c.period_start,p.as_of+interval '1 microsecond','[)')
  ) end
-$;
+$guard$;
 revoke execute on function naxa360_ref.objective_generic_target_allowed(text,text,jsonb,tstzrange) from public;
 grant execute on function naxa360_ref.objective_generic_target_allowed(text,text,jsonb,tstzrange) to n360_author,n360_approver;
 create policy objective_generic_version_guard on naxa360_ref.policy_version

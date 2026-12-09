@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {signedFixture} from '../api/signed-session-fixture.mjs';
+import {createObjectiveStudioHandler} from './objective-studio-reference.mjs';
+const sql=q=>execFileSync('psql',['-X','-q','-A','-t','-v','ON_ERROR_STOP=1','-c',q],{encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
+sql("alter role n360_obj_author password 'disposable-ci-only'; alter role n360_obj_approver password 'disposable-ci-only'; insert into naxa360_ref.identity_session values ('studio-author','studio-a','STUDIO','phone',true,'2027-01-01'),('studio-approver','studio-b','STUDIO','phone',true,'2027-01-01')");
+sql("insert into naxa360_ref.team_cohort values ('STUDIO','root','P','2026-12-03',1,'[{\"tenantId\":\"STUDIO\",\"id\":\"root\",\"parentId\":null}]','[{\"tenantId\":\"STUDIO\",\"unitId\":\"root\",\"commercialId\":\"alice\"}]','XAF','2026-11-01','2026-12-01','2026-12-05','net_count'); insert into naxa360_ref.objective_period values ('STUDIO','root','P','2026-12-03',1,null); insert into naxa360_ref.objective_authority values ('STUDIO','root','P','n360_obj_author','author'),('STUDIO','root','P','n360_obj_author','approve'),('STUDIO','root','P','n360_obj_approver','approve'),('STUDIO','root','P','n360_obj_approver','close')");
+const clock=()=>new Date('2026-12-06T00:00:00.000Z'),a=signedFixture({subject:'studio-author',sessionId:'studio-a',clock}),b=signedFixture({subject:'studio-approver',sessionId:'studio-b',clock});
+const handler=createObjectiveStudioHandler({authenticate:async jwt=>await a.authenticate(jwt)??await b.authenticate(jwt),roleFor:async p=>({'studio-author':'n360_obj_author','studio-approver':'n360_obj_approver'})[p.subject],clock});
+const url='https://reference.test/v1/tenants/STUDIO/performance/objective-studio/root/P?asOf=2026-12-03T00%3A00%3A00.000Z';
+const call=async (command=null,jwt=a.token(),path=url)=>{const r=await handler(new Request(path,{method:command?'POST':'GET',headers:{authorization:'Bearer '+jwt,'content-type':'application/json'},...(command?{body:JSON.stringify(command)}:{})}));return {code:r.status,...await r.json()}};
+const plan=[{kind:'unit',id:'root',target:10,priority:100},{kind:'personal',id:'alice',target:10,priority:101}];
+const cmd=(action,expectedRevision,plan=null)=>({action,expectedRevision,plan});
+let n=0;async function check(name,f){await f();n++;console.log('PASS',name)}
+await check('signed state provides authorized roster',async()=>{const r=await call();assert.equal(r.code,200);assert.equal(r.revision,0);assert.equal(r.roster.length,2)});
+await check('cross tenant denied',async()=>assert.equal((await call(null,a.token(),url.replace('/STUDIO/','/OBJ/'))).code,403));
+await check('forged identity denied',async()=>assert.equal((await call(null,a.token({},true))).code,401));
+await check('unbalanced plan denied',async()=>assert.equal((await call(cmd('save',0,[plan[0],{...plan[1],target:9}]))).status,'ALLOCATION_MISMATCH'));
+await check('save through canonical command',async()=>assert.equal((await call(cmd('save',0,plan))).status,'SAVE'));
+await check('stale retry does not duplicate',async()=>assert.equal((await call(cmd('save',0,plan))).status,'STALE_REVISION'));
+await check('reload retrieves exact persisted plan',async()=>{const r=await call();assert.equal(r.revision,1);assert.deepEqual(r.plan,plan);assert.equal(r.ownDraft,true)});
+await check('approval requires simulation',async()=>assert.equal((await call(cmd('publish',1),b.token())).status,'SIMULATION_REQUIRED'));
+await check('simulation persists',async()=>{assert.equal((await call(cmd('simulate',1))).status,'SIMULATE');assert.equal((await call()).simulated,true)});
+await check('self approval refused',async()=>assert.equal((await call(cmd('publish',1))).status,'SELF_APPROVAL'));
+await check('independent approval publishes two canonical policies',async()=>{assert.equal((await call(cmd('publish',1),b.token())).status,'PUBLISH');assert.equal(sql("select count(*) from naxa360_ref.publication where tenant_id='STUDIO'"),'2')});
+await check('close and block subsequent changes',async()=>{assert.equal((await call(cmd('close',1),b.token())).status,'CLOSE');assert.equal((await call(cmd('save',1,plan))).status,'PERIOD_CLOSED');assert.equal((await call()).closed,true)});
+await check('revocation denies state',async()=>{sql("update naxa360_ref.identity_session set active=false where session_id='studio-a'");assert.equal((await call()).code,401)});
+console.log('NAXA360_OBJECTIVE_STUDIO_PASS '+n);
