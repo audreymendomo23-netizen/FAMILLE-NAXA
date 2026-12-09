@@ -136,6 +136,7 @@ create function kiosko_private.submit_capture_declaration(p_org uuid,p_app uuid,
 language plpgsql security definer set search_path=pg_catalog as $body$
 declare l jsonb;
 begin
+ if not kiosko_private.authorized(p_org,p_app,p_site,true) then raise exception 'scope_denied' using errcode='42501';end if;
  perform 1 from kiosko_private.treasury where org_id=p_org and app_id=p_app and site_id=p_site for update;
  l:=kiosko_private.check_capture_lease(p_org,p_app,p_site,p_lease);
  if p_occurred is null or p_occurred<(l->>'issued_at')::timestamptz or p_occurred>(l->>'expires_at')::timestamptz then raise exception 'capture_outside_lease' using errcode='22023';end if;
