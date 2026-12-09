@@ -60,9 +60,10 @@ update famille_core.applications set status='active' where code in ('kiosko','ca
 update famille_core.organizations set status='active' where id='92000000-0000-0000-0000-000000000001';
 insert into kiosko_private.treasury(org_id,app_id,site_id,cash,om,mtn)
  select '92000000-0000-0000-0000-000000000001',id,'93000000-0000-0000-0000-000000000001',50000,50000,50000 from famille_core.applications where code='kiosko';
+insert into auth.sessions(id,user_id) values('97000000-0000-0000-0000-000000000001','91000000-0000-0000-0000-000000000001');
 set role authenticated;
 select set_config('request.jwt.claim.sub','91000000-0000-0000-0000-000000000001',true);
-select set_config('request.jwt.claims',jsonb_build_object('app_metadata',jsonb_build_object('active_app_id',(select id::text from famille_core.applications where code='kiosko')))::text,true);
+select set_config('request.jwt.claims',jsonb_build_object('session_id','97000000-0000-0000-0000-000000000001','app_metadata',jsonb_build_object('active_app_id',(select id::text from famille_core.applications where code='kiosko')))::text,true);
 do $$
 declare a uuid:=(select id from famille_core.applications where code='kiosko');o uuid:='92000000-0000-0000-0000-000000000001';s uuid:='93000000-0000-0000-0000-000000000001';e uuid:='99000000-0000-0000-0000-000000000002';r jsonb;
 begin
@@ -81,5 +82,13 @@ begin
  perform set_config('request.jwt.claims','{}',true);
  begin perform kiosko_private.read_treasury(o,a,s);raise exception 'expected claim denial';exception when insufficient_privilege then null;end;
 end $$;
+reset role;
+delete from auth.sessions where id='97000000-0000-0000-0000-000000000001';
+set role authenticated;
+select set_config('request.jwt.claims',jsonb_build_object('session_id','97000000-0000-0000-0000-000000000001','app_metadata',jsonb_build_object('active_app_id',(select id::text from famille_core.applications where code='kiosko')))::text,true);
+do $
+begin
+ begin perform kiosko_private.read_treasury('92000000-0000-0000-0000-000000000001',(select id from famille_core.applications where code='kiosko'),'93000000-0000-0000-0000-000000000001');raise exception 'expected revoked session denial';exception when insufficient_privilege then null;end;
+end $;
 reset role;
 rollback;

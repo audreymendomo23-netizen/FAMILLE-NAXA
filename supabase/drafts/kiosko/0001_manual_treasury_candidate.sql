@@ -40,6 +40,7 @@ create function kiosko_private.authorized(p_org uuid,p_app uuid,p_site uuid,p_wr
 returns boolean language sql stable security definer set search_path=pg_catalog
 as $$
  select coalesce(auth.uid() is not null and famille_core.current_app_id()=p_app
+  and exists(select 1 from auth.sessions sess where sess.user_id=auth.uid() and sess.id::text=auth.jwt()->>'session_id')
   and exists(select 1 from famille_core.applications a where a.id=p_app and a.code='kiosko' and a.status='active')
   and exists(select 1 from famille_core.organizations o where o.id=p_org and o.status='active')
   and exists(select 1 from famille_core.identities i where i.user_id=auth.uid() and i.status='active')
@@ -59,6 +60,8 @@ begin
  (p_kind in ('deposit','withdrawal','supply') and (p_network is null or p_network not in ('OM','MTN') or p_amount=0)) then raise exception 'invalid_command' using errcode='22023'; end if;
  select * into t from kiosko_private.treasury where org_id=p_org and app_id=p_app and site_id=p_site for update;
  if not found then raise exception 'treasury_not_configured' using errcode='P0002'; end if;
+ -- Recheck permissions after waiting on the site lock; do not trust a stale authorization decision.
+ if not kiosko_private.authorized(p_org,p_app,p_site,true) then raise exception 'scope_denied' using errcode='42501'; end if;
  -- The row lock serializes all commands at the same site, including replay.
  select * into j from kiosko_private.journal where org_id=p_org and app_id=p_app and event_id=p_event;
  if found then
