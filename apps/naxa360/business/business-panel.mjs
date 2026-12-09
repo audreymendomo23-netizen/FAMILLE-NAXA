@@ -69,6 +69,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
    form('Audience interne — '+p.id,[],'marketing-audience',()=>({policyId:p.id,version:p.version,afterId:null}));
   }
   if(has('workflow'))for(const p of state.availablePolicies.filter(x=>x.kind==='health-enriched'))form('Santé enrichie — '+p.id,[['partyId','Client','select',opt(activeParties())]],'health-enriched-read',v=>({partyId:v.partyId,policyId:p.id,version:p.version}));
+  for(const p of state.availablePolicies.filter(x=>x.kind==='opportunity-enrichment'))form('Consulter une opportunité — '+p.id,[['partyId','Fiche','select',opt(activeParties())],['opportunityId','Identifiant opportunité native']],'opportunity-detail-read',v=>({...v,policyId:p.id,version:p.version}));
   form('Vérifier la source prospect',[['partyId','Client','select',opt(activeParties())]],'integration-prospect-check',v=>v);
   form('Aide à la décision — règles internes',[['partyId','Client','select',opt(activeParties())],['assistant','Assistant','select',['Customer Intelligence','Retention Agent']]],'decision-brief',v=>v);
   form('Importer un prospect Smart Collect',[['prospectId','Identifiant prospect source']],'prospect-import',v=>({id:newId(),prospectId:v.prospectId}));
@@ -192,6 +193,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
    form('Catalogue de sites et relations',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'relationship-catalogue',version:numeric(v.version),value:JSON.parse(v.configuration)}));
    for(const [kind,label] of [['field-source-report','Rapport Smart Collect'],['score-source-preview','Score de performance source']])form(label,[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind,version:numeric(v.version),value:JSON.parse(v.configuration)}));
    form('Liaison preuve et évaluation',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'staff-evidence-binding',version:numeric(v.version),value:JSON.parse(v.configuration)}));
+   form('Enrichissement des opportunités',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'opportunity-enrichment',version:numeric(v.version),value:JSON.parse(v.configuration)}));
    form('Restaurer une version en brouillon',[['id','Règle'],['sourceVersion','Version source','number'],['newVersion','Nouvelle version','number'],['reason','Motif']],'policy-restore-draft',v=>({id:v.id,sourceVersion:numeric(v.sourceVersion),newVersion:numeric(v.newVersion),reason:v.reason}));
    form('Règles de qualification',[...base,['weights','Pondérations JSON (10000 au total)'],['bands','Seuils JSON (minBps, segmentId)']],'policy-save',v=>({id:v.id,kind:'crm-qualification',version:numeric(v.version),value:{weights:JSON.parse(v.weights),bands:JSON.parse(v.bands)}}));
    form('Territory Studio',[...base,['territories','Territoires JSON (id, label, owners)']],'policy-save',v=>({id:v.id,kind:'territory-routing',version:numeric(v.version),value:{territories:JSON.parse(v.territories)}}));
@@ -274,6 +276,12 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
  async function submit(command){if(locked||busy)return;pending=command;busy=true;refresh.disabled=true;retry.hidden=true;try{const r=await request(command);if(locked)return;
  if(r.code>=500){status.textContent='Réponse non confirmée. Réessayez la même demande.';retry.hidden=false;return}
  pending=null;if(r.code!==200){if(r.code===401||r.code===403){clearReports();state=null;nav.replaceChildren();body.replaceChildren();}status.textContent=errors[r.status]??'Action refusée.';return}
+ if(command.action==='opportunity-detail-read'){
+  body.append(el('h3','Opportunité native — '+r.stageId),el('p','Révision '+r.nativeRevision+' · Prévision déclarée, non une vente'));
+  if(r.details)body.append(el('p',r.details.amountMinor+' '+r.details.currency+' · '+r.details.expectedCloseAt+' · '+r.details.nextStep+(r.details.stale?' · À actualiser':'')),el('p','Pondéré : '+(r.weightedMinor??'Non disponible')));
+  form('Actualiser les détails commerciaux',[['amountMinor','Montant en unités mineures'],['expectedCloseAt','Clôture prévue UTC','datetime-local'],['nextStep','Prochaine action'],['lossReasonOptional','Motif de perte (facultatif)']],'opportunity-detail-save',v=>({...command.data,expectedRevision:r.detailRevision,expectedNativeRevision:r.nativeRevision,amountMinor:v.amountMinor,expectedCloseAt:at(v.expectedCloseAt),nextStep:v.nextStep,lossReason:v.lossReasonOptional||null}));
+  status.textContent='Étape issue du pipeline natif.';return;
+ }
  if(command.action==='field-source-read'||command.action==='score-source-read'){
   body.append(el('h3',command.action==='field-source-read'?'Activités déclarées acceptées':'Aperçu du score source'));
   if(r.status!=='OK')body.append(el('p','Données indisponibles ou accès non autorisé.'));

@@ -28,6 +28,17 @@ export function createBusinessCollectEvidencePort({roleFor}){
   }finally{db.close()}
  };
 }
+export function createBusinessOpportunityPort({roleFor}){
+ if(typeof roleFor!=='function')throw Error('INVALID_REPOSITORY');
+ return async(ctx,q)=>{
+  if(![ctx.tenantId,ctx.actorId,q.prospectId,q.opportunityId].every(id))return {status:'FORBIDDEN'};
+  const role=await roleFor(ctx,q);if(typeof role!=='string'||!/^n360_collect_[a-z0-9_]+$/.test(role))return {status:'FORBIDDEN'};
+  const db=connect(role);try{await db.query("set statement_timeout='10s'");
+   const row=await db.json("select coalesce((select jsonb_build_object('tenantId',p.tenant_id,'actorId',p.owner_id,'prospectId',p.prospect_id,'sourceEventId',p.event_id,'productId',p.product_id,'opportunityId',o.opportunity_id,'stageId',o.stage_id,'revision',o.revision) from naxa360_ref.crm_prospect p join naxa360_ref.crm_opportunity o on o.tenant_id=p.tenant_id and o.prospect_ref=p.prospect_id and o.product_id=p.product_id where p.tenant_id="+lit(ctx.tenantId)+" and p.owner_id="+lit(ctx.actorId)+" and p.prospect_id="+lit(q.prospectId)+" and o.opportunity_id="+lit(q.opportunityId)+" and exists(select 1 from naxa360_ref.crm_opportunity_grant g where g.tenant_id=o.tenant_id and g.opportunity_id=o.opportunity_id and g.actor_id=p.owner_id and g.can_transition) and exists(select 1 from naxa360_ref.collect_grant g where g.tenant_id=p.tenant_id and g.actor_id=p.owner_id and g.product_id=p.product_id)),'null'::jsonb)");
+   return row?{status:'OK',...row}:{status:'FORBIDDEN'};
+  }finally{db.close()}
+ };
+}
 export function createBusinessProspectPort({roleFor}){
  if(typeof roleFor!=='function')throw Error('INVALID_REPOSITORY');
  return async(ctx,q)=>{
@@ -95,7 +106,7 @@ export function createBusinessPacePort({roleFor}){
   }finally{db.close()}
  };
 }
-export function createBusinessRepository({role,projectionRoleFor,customerContext,preview,activateWorkflow,attachmentKey,attachmentTtlSeconds,cascade,portalBilling,pace,prospect,collectEvidence}){
+export function createBusinessRepository({role,projectionRoleFor,customerContext,preview,activateWorkflow,attachmentKey,attachmentTtlSeconds,cascade,portalBilling,pace,prospect,collectEvidence,opportunity}){
  if(!/^n360_business_[a-z0-9_]+$/.test(role)||typeof projectionRoleFor!=='function')throw Error('INVALID_REPOSITORY');
  return {async execute({tenantId,workspaceId,actorId,now,command,portal=false}){
   const db=connect(role),where='tenant_id='+lit(tenantId)+' and workspace_id='+lit(workspaceId);
@@ -129,7 +140,7 @@ export function createBusinessRepository({role,projectionRoleFor,customerContext
      return await p.json("select naxa360_ref.project_sales("+[q.tenantId,q.productId,q.commercialId,q.currency].map(lit).concat([q.periodStart,q.periodEnd,q.asOf,q.knownAt].map(ts)).join(',')+")");
     }finally{p.close()}
    };
-   const out=command?await applyBusinessCommand(row.state,ctx,command,{project,customerContext,preview,activateWorkflow,cascade,pace,prospect,collectEvidence,attachmentManifest:async(_ctx,doc)=>db.json("select coalesce(jsonb_agg(jsonb_build_object('attachmentId',attachment_id,'filename',filename,'digest',digest,'size',octet_length(content)) order by attachment_id),'[]'::jsonb) from naxa360_ref.business_attachment where "+where+" and document_id="+lit(doc.id)+" and document_version="+doc.version)}):{changed:false,result:{status:'OK',...businessView(row.state,ctx)}};
+   const out=command?await applyBusinessCommand(row.state,ctx,command,{project,customerContext,preview,activateWorkflow,cascade,pace,prospect,collectEvidence,opportunity,attachmentManifest:async(_ctx,doc)=>db.json("select coalesce(jsonb_agg(jsonb_build_object('attachmentId',attachment_id,'filename',filename,'digest',digest,'size',octet_length(content)) order by attachment_id),'[]'::jsonb) from naxa360_ref.business_attachment where "+where+" and document_id="+lit(doc.id)+" and document_version="+doc.version)}):{changed:false,result:{status:'OK',...businessView(row.state,ctx)}};
    if(out.changed&&command.action==='commission-estimate'){
     const item=out.state.commissions.find(x=>x.id===out.result.id),e=item.estimate;
     const inserted=await db.json("with claim as (insert into naxa360_ref.business_commission_claim(tenant_id,workspace_id,commission_id,commercial_id,product_id,currency,period) values("+[tenantId,workspaceId,item.id,item.commercialId,item.productId,e.currency].map(lit).concat("tstzrange("+ts(e.periodStart)+","+ts(e.periodEnd)+",'[)')").join(',')+") on conflict do nothing returning 1) select to_json(count(*)=1) from claim");

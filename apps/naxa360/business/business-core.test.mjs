@@ -434,4 +434,17 @@ await check('KPI observation attaches to scorecard without replacing declared sc
  await run('staff-review-attach-source',a,author,ports);await run('staff-review-decide',{id:d.id,policyId:d.policyId,version:1,expectedRevision:2,decision:'accept',reason:'Compared observations'},reviewer);
  const row=businessView(s,reviewer).staffReviews.find(x=>x.id===d.id);assert.equal(row.scoreBps,'8000');assert.equal(row.sourceEvidence.observation.scoreBps,'7500');assert.equal(row.sourceEvidence.observation.consistency,'INDEPENDENT_PREVIEWS');assert.equal(row.classification,'DECLARED_ASSESSMENT_NO_HR_DECISION');
 });
+
+await check('opportunity enrichment reuses native stage and refuses stale or revoked source',async()=>{
+ await publish('opp-details','opportunity-enrichment',{productId:'P',currency:'XAF',stageProbabilities:[{stageId:'qualified',probabilityBps:5000,terminal:false},{stageId:'lost',probabilityBps:0,terminal:true}],lossReasons:['budget'],maxHorizonDays:90});
+ const source={status:'OK',tenantId:'A',actorId:'a',prospectId:'native-1',sourceEventId:'event-1',productId:'P',opportunityId:'native-opp',stageId:'qualified',revision:2};
+ const ports={opportunity:async()=>source},q={partyId:'native-party',opportunityId:'native-opp',policyId:'opp-details',version:1};
+ const d={...q,expectedRevision:0,expectedNativeRevision:2,amountMinor:'1001',expectedCloseAt:'2026-12-31T00:00:00.000Z',nextStep:'Follow up',lossReason:null};
+ await assert.rejects(()=>run('opportunity-detail-save',{...d,expectedNativeRevision:1},ctx,ports),/STALE_REVISION/);
+ await run('opportunity-detail-save',d,ctx,ports,'opp-details-save');
+ assert.equal((await run('opportunity-detail-read',q,ctx,ports)).weightedMinor,'501');
+ const stale=await run('opportunity-detail-read',q,ctx,{opportunity:async()=>({...source,stageId:'lost',revision:3})});assert.equal(stale.details.stale,true);assert.equal(stale.weightedMinor,null);
+ await assert.rejects(()=>run('opportunity-detail-save',d,ctx,{opportunity:async()=>({status:'FORBIDDEN'})},'opp-details-save'),/FORBIDDEN/);
+ await assert.rejects(()=>run('opportunity-detail-read',q,{...ctx,accessMode:'scoped',objectGrants:[]},ports),/FORBIDDEN/);
+});
 console.log('NAXA360_BUSINESS_CORE_PASS '+n);

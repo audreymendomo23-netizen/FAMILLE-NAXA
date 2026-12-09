@@ -1,0 +1,39 @@
+// Native pipeline enrichment; never modifies the native stage or records a confirmed sale.
+import {activeParty} from './business-extension.mjs';
+import {roundRatio} from '../domain/domain.mjs';
+const id=x=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(x);
+const uint=x=>Number.isSafeInteger(x)&&x>=0;
+const iso=x=>typeof x==='string'&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString()===x;
+const txt=(x,n)=>typeof x==='string'&&x.trim().length>0&&x.length<=n;
+const exact=(x,k)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===k.length&&k.every(y=>Object.hasOwn(x,y));
+const need=(x,e='INVALID_INPUT')=>{if(!x)throw Error(e)};
+export const pipelineKinds=['opportunity-enrichment'];
+export function validatePipelineEnrichment(kind,v){
+ need(kind==='opportunity-enrichment'&&exact(v,['productId','currency','stageProbabilities','lossReasons','maxHorizonDays'])&&id(v.productId)&&/^[A-Z]{3}$/.test(v.currency)&&Array.isArray(v.stageProbabilities)&&v.stageProbabilities.length>=1&&v.stageProbabilities.length<=32&&Array.isArray(v.lossReasons)&&v.lossReasons.length<=32&&uint(v.maxHorizonDays)&&v.maxHorizonDays>=1&&v.maxHorizonDays<=3660);
+ const seen=new Set();for(const x of v.stageProbabilities){need(exact(x,['stageId','probabilityBps','terminal'])&&id(x.stageId)&&!seen.has(x.stageId)&&uint(x.probabilityBps)&&x.probabilityBps<=10000&&typeof x.terminal==='boolean');seen.add(x.stageId)}
+ need(v.lossReasons.every(id)&&new Set(v.lossReasons).size===v.lossReasons.length);
+}
+export async function readLinkedOpportunity(s,ctx,d,read){
+ activeParty(s,d.partyId);need(id(d.opportunityId),'INVALID_INPUT');
+ const l=(s.nativeProspectLinks??[]).find(x=>x.partyId===d.partyId);need(l,'CONFIGURATION_REQUIRED');need(typeof read==='function','DATA_UNAVAILABLE');
+ const o=await read(ctx,{prospectId:l.prospectId,opportunityId:d.opportunityId});
+ need(o?.status==='OK'&&o.tenantId===ctx.tenantId&&o.actorId===ctx.actorId&&o.prospectId===l.prospectId&&o.sourceEventId===l.sourceEventId&&o.productId===l.productId&&o.opportunityId===d.opportunityId&&id(o.stageId)&&uint(o.revision)&&o.revision>=1,'FORBIDDEN');return o;
+}
+export function saveOpportunity(s,ctx,d,p,o){
+ need(exact(d,['partyId','opportunityId','policyId','version','expectedRevision','expectedNativeRevision','amountMinor','expectedCloseAt','nextStep','lossReason'])&&uint(d.expectedRevision)&&d.expectedRevision<Number.MAX_SAFE_INTEGER&&uint(d.expectedNativeRevision)&&typeof d.amountMinor==='string'&&/^(0|[1-9][0-9]{0,39})$/.test(d.amountMinor)&&iso(d.expectedCloseAt)&&d.expectedCloseAt>=ctx.now&&Date.parse(d.expectedCloseAt)-Date.parse(ctx.now)<=p.value.maxHorizonDays*86400000&&txt(d.nextStep,500)&&(d.lossReason===null||p.value.lossReasons.includes(d.lossReason)));
+ need(o.productId===p.value.productId,'CONFIGURATION_REQUIRED');need(o.revision===d.expectedNativeRevision,'STALE_REVISION');const stage=p.value.stageProbabilities.find(x=>x.stageId===o.stageId);need(stage,'CONFIGURATION_REQUIRED');
+ need(!d.lossReason||stage.terminal,'INVALID_TRANSITION');
+ const rows=s.opportunityDetails??=[];let r=rows.find(x=>x.opportunityId===o.opportunityId);
+ need(!r||r.partyId===d.partyId,'FORBIDDEN');need((r?.revision??0)===d.expectedRevision,'STALE_REVISION');
+ if(!r){r={partyId:d.partyId,opportunityId:o.opportunityId,revision:0,history:[]};rows.push(r)}
+ if(r.revision)r.history.push({revision:r.revision,policyId:r.policyId,version:r.version,nativeRevision:r.nativeRevision,stageId:r.stageId,amountMinor:r.amountMinor,expectedCloseAt:r.expectedCloseAt,nextStep:r.nextStep,lossReason:r.lossReason,at:r.updatedAt,actorId:r.updatedBy});
+ Object.assign(r,{policyId:p.id,version:p.version,nativeRevision:o.revision,stageId:o.stageId,amountMinor:d.amountMinor,currency:p.value.currency,expectedCloseAt:d.expectedCloseAt,nextStep:d.nextStep,lossReason:d.lossReason,revision:r.revision+1,updatedBy:ctx.actorId,updatedAt:ctx.now});
+ return {status:'UPDATED',id:r.opportunityId,revision:r.revision};
+}
+export function opportunityView(s,ctx,d,p,o){
+ need(exact(d,['partyId','opportunityId','policyId','version']));
+ need(o.productId===p.value.productId,'CONFIGURATION_REQUIRED');const stage=p.value.stageProbabilities.find(x=>x.stageId===o.stageId);need(stage,'CONFIGURATION_REQUIRED');
+ const r=(s.opportunityDetails??[]).find(x=>x.opportunityId===o.opportunityId&&x.partyId===d.partyId);
+ const stale=!!r&&(r.nativeRevision!==o.revision||r.policyId!==p.id||r.version!==p.version);
+ return {status:'OK',classification:'DECLARED_PIPELINE_ESTIMATE_NOT_REVENUE',opportunityId:o.opportunityId,stageId:o.stageId,nativeRevision:o.revision,detailRevision:r?.revision??0,details:r?{amountMinor:r.amountMinor,currency:r.currency,expectedCloseAt:r.expectedCloseAt,nextStep:r.nextStep,lossReason:r.lossReason,updatedAt:r.updatedAt,stale}:null,weightedMinor:!r||stale||stage.terminal?null:roundRatio(BigInt(r.amountMinor)*BigInt(stage.probabilityBps),10000n,'half_up').toString(),probabilityBps:stage.probabilityBps};
+}
