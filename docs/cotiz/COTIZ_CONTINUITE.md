@@ -1220,3 +1220,37 @@ Sur 3a89a9f1973a5edb95ed5c22725fc6a983f3d805, les quatre campagnes sont terminal
 | B2-X.08 | Séparation abonnement/cotisations FIN-10 | JAUNE |
 
 Aucune modification de code ni migration/déploiement dans cette mise à jour documentaire. Prochaine étape : établir par critère les preuves P1–P6, distinguer ce qui est déjà satisfait en laboratoire, les variantes réellement restantes et les prérequis cible/B6 ; ne pas rejouer sans raison les campagnes vertes.
+
+
+## 9 décembre 2026 — Follow-up war room de fermeture individuelle B2 après 15/15 SUCCESS
+Mandat limité aux 24 critères résiduels de B2 ; profils Ledger/QA/Android/SMS/Privacy/Governance/Treasury/Reporting/Integration, revue contradictoire par l'assistant (pas d'experts humains indépendants). Base 3a89a9f1 : 15/15 jobs, 77/77 Web et 24/24 mappés. Ne pas reconstruire ce qui fonctionne. Probabilités qualitatives : régression générale moteur faible, lacunes de variantes et parité élevées, réserves historiques partiellement dépassées élevées, cible non entièrement qualifiée certaine. Aucun taux probabiliste numérique non fondé.
+
+| Critère | Fondement déjà prouvé (laboratoire) | Réserve à fermer |
+|---|---|---|
+| B2-10.05 | Ledger / E17,E42,E54 | Affectations et combinaisons avances/régularisations/restitutions ; ne pas refaire le moteur |
+| B2-10.08 | Offline / E55, natif groupé et outbox réelle | Parcours UI Android hors ligne et toutes variantes de droits/rejeu |
+| B2-11.03 | Déclarations / E24,E33,E39, contestation native | Expiration Android, règle et variantes de rejet |
+| B2-11.05 | Storage / E56 scanner réel local, révocation et nettoyage | Parcours natif complet et raccordement scanner cible |
+| B2-12.04 | Import / E41,E50, XLSX 1900/1904 et JSON | Variantes natives, lots et contexte asynchrone |
+| B2-12.05 | SMS / E37–45, double SMS natif | Variantes groupées/restitution et sélection native, contexte action |
+| B2-13.03 | PDF / E23,E48 et garde période native | Téléchargement natif réel et bornes ; trois assertions E48 ajoutées |
+| B2-14.03 | Calendrier / E28,E32,E44,E57 | Source nationale actualisable et variantes de dates approuvées |
+| B2-15.04 | Tours / E16,E25,E36,E56, report natif | Indisponibilité, pièce, substitution non consensuelle selon règlement |
+| B2-15.05 | Vote / E34,E35,E40 | Bulletins individuels/pondérés et variantes Android |
+| B2-16.01 | DRAW / SQL, Web, Android 3/3 au SHA 3a89a9f1 | Variantes gouvernance et qualification cible, pas de nouveau moteur |
+| B2-16.02 | DRAW / PV, recours, annulation, restauration et trois acteurs | Variantes officielles et autorisation cible |
+| B2-20.03 | Ledger / E14,E15,E42,E51,E54 | Combinaisons comptables exhaustives |
+| B2-21.04 | Caisse / E14,E19,E20,E51 | Variantes permissions, passation et journal natif |
+| B2-21.05 | Clôture / E10,E14,E20,E49,E54 | Variantes conditionnelles et définitives, anomalies |
+| B2-21.06 | Rapports / E23,E49,E54 et rapports existants | Rendu/export natif exhaustif et agrégats confidentiels |
+| B2-22.03 | Objectifs / E30,E43,E53 | Variantes retraits, bénéficiaires et PDF natifs |
+| B2-23.04 | Prêts documentaires / E07,E26,E52 | Contrat, comité, garants et recouvrement exhaustifs ; aucun crédit réel |
+| B2-24.01 | Solidarité / E31,E52, révocation examinateur | Toutes variantes de permissions et confidentialité native |
+| B2-24.03 | Solidarité / E31,E52, recours natif et mêmes/nouveaux comités Web | Parcours natif des variantes comité |
+| B2-24.04 | Solidarité / E52,E56 | Pièces, quorum et variantes de comité natives |
+| B2-X.05 | Parité / E05,E21,E23,E47,E55, Android connecté | Accessibilité FR/EN et navigation exhaustive ; import contextuel |
+| B2-X.07 | Intégration / contrats de parité, schéma 29 RLS hébergé, scanner local | E2E cible et autorisation distincte ; aucune activation implicite |
+| B2-X.08 | Séparation / E48 et contrat SQL B2/B6 | Qualification commerciale intégrée au B6, ne pas construire B6 en B2 |
+
+Contre-exemple statique confirmé : dans Finance.kt, importTarget conserve groupe/cycle/champ mais pas l'action d'origine ; la lecture asynchrone d'un fichier texte peut revenir après changement de débit vers crédit dans le même groupe/cycle. Aucun incident réel reproduit. Finance.tsx possède un formulaire indexé groupe/cycle/action et contrôle de connexion du champ, mais les sélecteurs cycle/action restent modifiables pendant lecture ; renforcer cohérence. Candidat et sources actives lus et identiques avant intervention. Une tentative de modification atomique des deux clients et tests a été refusée par l'outil ; ne pas présenter le correctif comme appliqué. Une première préparation locale avait échoué sur un ancrage ambigu ; aucune écriture lors de ces deux tentatives. Le périmètre correctif reste ouvert B2-12.04/12.05/X.05. Préserver contrôles serveur, consentement et absence de garde de fonds.
+Action réellement versionnée : [a93fce10](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/commit/a93fce1038a1773e71dca3112a4b3112d61d4de6) ajoute à E48 trois assertions serveur (date inexistante refusée, période de 366 jours acceptée, 367 jours refusés) pour B2-13.03 et séparation documentaire X.08. Extension de recette, non correction d'un défaut métier reproduit. Campagnes sur SHA a93fce10 confirmées : [B2 global 48241965763](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48241965763) queued, [DRAW 48241965835](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48241965835) queued, [Android 48241965794](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48241965794) in_progress, [B1 48241965785](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48241965785) queued. Aucun résultat terminal au contrôle. Aucun critère strict promu : 37 V historiques/24 J/0 R, 0/12 lots clos ; aucune migration, publication, activation, modification d'autres applications. Prochain contrôle : résultats E48, appliquer la correction d'import par voie autorisée, qualifier les variantes résiduelles et les portes P1–P6, conserver la séparation B6 et la cible sous autorisation.
