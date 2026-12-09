@@ -179,5 +179,26 @@ await check('signed CRM catalogue and tasks persist with scoped transfer and rep
  assert.equal((await callB(cmd('done','task-update',{id:'task',partyId:'client',expectedRevision:1,decision:'complete',dueAt:null,reason:'Done'}))).status,'UPDATED');
  assert.equal((await callB(null)).crmTasks[0].status,'completed');
 });
+await check('signed satisfaction consent, retention follow-up and withdrawal persist',async()=>{
+ const cat={segments:[{id:'s',label:'Segment'}],taskKinds:[{id:'visit',label:'Visit'}],priorities:[{id:'p',label:'Priority'}]};
+ assert.equal((await call(cmd('sat-cat','policy-save',{id:'sat-cat',kind:'crm-catalogue',version:1,value:cat}))).status,'DRAFT');
+ assert.equal((await call(cmd('sat-cat-pub','policy-publish',{id:'sat-cat',version:1}),b.token())).status,'PUBLISHED');
+ const v={productId:'P',scaleMax:10,satisfiedAt:8,riskAtOrBelow:4,maxAgeDays:5,followUp:{catalogueId:'sat-cat',catalogueVersion:1,kindId:'visit',priorityId:'p',delayDays:2}};
+ assert.equal((await call(cmd('sat-config','policy-save',{id:'sat',kind:'satisfaction',version:1,value:v}))).status,'DRAFT');
+ assert.equal((await call(cmd('sat-pub','policy-publish',{id:'sat',version:1}),b.token())).status,'PUBLISHED');
+ const d={id:'sat-feedback',partyId:'org',policyId:'sat',version:1,score:3,evidenceRef:'feedback-1',respondedAt:'2026-12-06T00:00:00.000Z'},request=cmd('sat-response','satisfaction-record',d);
+ assert.equal((await call(request)).code,403);
+ const c={partyId:'org',productId:'P',granted:true,expectedRevision:0,evidenceRef:'consent-1'};
+ assert.equal((await call(cmd('sat-consent','satisfaction-consent',c))).status,'UPDATED');
+ assert.equal((await call(request)).status,'RECORDED');
+ assert.equal((await call()).satisfactionSummaries[0].signal,'AT_RISK');
+ assert.equal((await call(null,b.token())).satisfactionSummaries.length,0);
+ const action={id:'retention-task-1',partyId:'org',policyId:'sat',version:1,feedbackId:d.id};
+ assert.equal((await call(cmd('sat-follow','retention-task',action))).status,'CREATED');
+ assert.equal((await call()).crmTasks.find(x=>x.id===action.id).dueAt,'2026-12-08T00:00:00.000Z');
+ assert.equal((await call(cmd('sat-follow-duplicate','retention-task',{...action,id:'retention-task-2'}))).code,409);
+ assert.equal((await call(cmd('sat-withdraw','satisfaction-consent',{...c,granted:false,expectedRevision:1,evidenceRef:'withdrawal-1'}))).status,'UPDATED');
+ assert.equal((await call()).satisfactionSummaries.length,0);assert.equal((await call(request)).code,403);
+});
 await check('revoked workspace access blocks replay',async()=>{sql("delete from naxa360_ref.business_access where tenant_id='A' and actor_id='alice'");assert.equal((await call(party)).code,403)});
 console.log('NAXA360_BUSINESS_POSTGRES_PASS '+n);

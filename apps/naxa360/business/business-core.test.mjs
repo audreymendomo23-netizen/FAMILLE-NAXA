@@ -80,4 +80,32 @@ await check('territory routing uses only eligible actors and existing versioned 
  assert.equal(businessView(s,{...ctx,accessMode:'scoped'}).territoryRouting.length,0);
  assert.equal(businessView(s,{...admin,actorId:'b',capabilities:['crm']}).territoryRouting.length,1);
 });
+
+const satisfaction={productId:'P',scaleMax:10,satisfiedAt:8,riskAtOrBelow:4,maxAgeDays:5,followUp:{catalogueId:'crm-cat',catalogueVersion:1,kindId:'visit',priorityId:'normal',delayDays:2}};
+const feedback={id:'feedback-one',partyId:'org',policyId:'sat',version:1,score:3,evidenceRef:'response-1',respondedAt:now};
+const consentData={partyId:'org',productId:'P',granted:true,expectedRevision:0,evidenceRef:'consent-1'};
+await check('satisfaction policy and consent are required for declared feedback',async()=>{
+ await assert.rejects(()=>run('policy-save',{id:'bad-sat',kind:'satisfaction',version:1,value:{...satisfaction,riskAtOrBelow:8}}),/INVALID_INPUT/);
+ await publish('sat','satisfaction',satisfaction);
+ await assert.rejects(()=>run('satisfaction-record',feedback),/FORBIDDEN/);
+ await run('satisfaction-consent',consentData);
+ await assert.rejects(()=>run('satisfaction-record',{...feedback,score:11}),/INVALID_INPUT/);
+ await run('satisfaction-record',feedback,ctx,{},'feedback-replay');
+ await assert.rejects(()=>run('satisfaction-record',{...feedback,id:'feedback-duplicate'}),/ALREADY_EXISTS/);
+ const summary=businessView(s,ctx).satisfactionSummaries[0];assert.equal(summary.signal,'AT_RISK');assert.equal(summary.classification,'DECLARED_FEEDBACK');
+ assert.equal(businessView(s,{...ctx,now:'2026-12-12T00:00:00.000Z'}).satisfactionSummaries[0].status,'DATA_UNAVAILABLE');
+ assert.equal(businessView(s,{...ctx,accessMode:'scoped',objectGrants:[]}).satisfactionSummaries.length,0);
+});
+await check('retention task uses published CRM catalogue and deduplicates evidence',async()=>{
+ const d={id:'retention-one',partyId:'org',policyId:'sat',version:1,feedbackId:'feedback-one'};
+ await run('retention-task',d);
+ assert.equal(s.crmTasks.find(x=>x.id===d.id).dueAt,'2026-12-08T00:00:00.000Z');
+ await assert.rejects(()=>run('retention-task',{...d,id:'retention-two'}),/ALREADY_EXISTS/);
+ await run('satisfaction-consent',{...consentData,granted:false,expectedRevision:1,evidenceRef:'withdrawal-1'});
+ assert.equal(businessView(s,ctx).satisfactionSummaries.length,0);
+ await assert.rejects(()=>run('satisfaction-record',feedback,ctx,{},'feedback-replay'),/FORBIDDEN/);
+ await assert.rejects(()=>run('retention-task',{...d,id:'retention-three'}),/FORBIDDEN/);
+ await run('satisfaction-consent',{...consentData,expectedRevision:2,evidenceRef:'consent-2'});
+ assert.equal(businessView(s,ctx).satisfactionSummaries[0].status,'DATA_UNAVAILABLE');
+});
 console.log('NAXA360_BUSINESS_CORE_PASS '+n);
