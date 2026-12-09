@@ -65,15 +65,21 @@ begin
  return to_jsonb(r)||jsonb_build_object('provider_verified',false,'treasury_changed',false);
 end $body$;
 create function kiosko_private.review_service_payment(p_org uuid,p_app uuid,p_site uuid,p_id uuid,p_decision text) returns jsonb language plpgsql security definer set search_path=pg_catalog as $body$
-declare r kiosko_private.service_payments%rowtype;a kiosko_private.service_accounts%rowtype;s kiosko_private.service_catalog%rowtype;proof text;
+declare r kiosko_private.service_payments%rowtype;a kiosko_private.service_accounts%rowtype;s kiosko_private.service_catalog%rowtype;proof text;solo boolean;
 begin
  if not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
  if p_decision is null or p_decision not in ('record','reject') then raise exception 'invalid_decision' using errcode='22023';end if;
  select * into r from kiosko_private.service_payments where org_id=p_org and app_id=p_app and site_id=p_site and event_id=p_id;
- if not found or r.actor=auth.uid() then raise exception 'scope_denied' using errcode='42501';end if;
+ if not found then raise exception 'scope_denied' using errcode='42501';end if;
  select * into a from kiosko_private.service_accounts where org_id=p_org and app_id=p_app and site_id=p_site and event_id=r.account_id for update;
  select * into r from kiosko_private.service_payments where org_id=p_org and app_id=p_app and site_id=p_site and event_id=p_id for update;
  if not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
+ -- A genuine independent operator may explicitly resolve only a documented missing-reference exception.
+ -- Teams/multisite retain independent review; any stale version still fails.
+ select coalesce((select mode='solo' from kiosko_private.declaration_policies where org_id=p_org and app_id=p_app and site_id=p_site order by created_at desc,event_id desc limit 1),false)
+ and (select count(*) from famille_core.memberships where organization_id=p_org and app_id=p_app and status in ('active','invited'))=1
+ and (select count(*) from kiosko_private.treasury where org_id=p_org and app_id=p_app)=1 into solo;
+ if r.actor=auth.uid() and not (solo and (p_decision='reject' or r.reason='missing_reference')) then raise exception 'scope_denied' using errcode='42501';end if;
  if r.status<>'needs_review' then
  if r.reviewer<>auth.uid() or (p_decision='record')<>(r.status='recorded_internal') then raise exception 'event_conflict' using errcode='23505';end if;
  else
@@ -87,6 +93,7 @@ begin
  update kiosko_private.service_accounts set due_on=r.next_due,version=version+1 where org_id=p_org and app_id=p_app and site_id=p_site and event_id=r.account_id;
  end if;
  update kiosko_private.service_payments set status=case when p_decision='record' then 'recorded_internal' else 'rejected' end,reviewer=auth.uid(),reviewed_at=clock_timestamp() where org_id=p_org and app_id=p_app and event_id=p_id returning * into r;
+ if r.actor=auth.uid() then insert into famille_core.audit_events(app_id,organization_id,location_id,actor_id,action_code,entity_type,entity_id,metadata) values(p_app,p_org,p_site,auth.uid(),'kiosko_solo_service_review','service_payment',p_id::text,jsonb_build_object('decision',p_decision,'reason',r.reason));end if;
  end if;
  return to_jsonb(r)||jsonb_build_object('provider_verified',false,'treasury_changed',false);
 end $body$;
