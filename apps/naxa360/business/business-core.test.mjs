@@ -229,11 +229,14 @@ await check('marketing audience enforces separate consent and current published 
  const c={partyId:d.partyId,productId:'P',granted:true,expectedRevision:0,evidenceRef:'marketing-consent'};
  await run('marketing-consent',c);assert.equal((await run('marketing-audience',q)).parties[0].id,d.partyId);
  assert.equal((await run('marketing-audience',q,{...ctx,accessMode:'scoped',objectGrants:[]})).parties.length,0);
- await run('marketing-stage',d,ctx,{},'marketing-once');await assert.rejects(()=>run('marketing-stage',{...d,id:'duplicate-marketing'}),/ALREADY_EXISTS/);
+ await run('marketing-stage',d,ctx,{},'marketing-once');
+ const batchCtx={...ctx,accessMode:'scoped',objectGrants:[{partyId:d.partyId,capability:'crm'}]},batch={policyId:'marketing',version:1,partyIds:[d.partyId]};
+ assert.equal((await run('marketing-stage-batch',batch,batchCtx,{},'batch-once')).existing,1);
+ await assert.rejects(()=>run('marketing-stage-batch',{...batch,partyIds:[d.partyId,'org']},batchCtx),/FORBIDDEN/);await assert.rejects(()=>run('marketing-stage',{...d,id:'duplicate-marketing'}),/ALREADY_EXISTS/);
  await run('marketing-consent',{...c,granted:false,expectedRevision:1,evidenceRef:'withdraw-marketing'});
  const metrics={policyId:'marketing',version:1,from:start,until:'2026-12-06T01:00:00.000Z'},scoped={...ctx,now:metrics.until,accessMode:'scoped',objectGrants:[{partyId:d.partyId,capability:'crm'}]};
  const m=await run('marketing-metrics',metrics,scoped);assert.equal(m.staged,1);assert.equal(m.withdrawn,1);assert.equal((await run('marketing-metrics',metrics,{...scoped,actorId:'unrelated',objectGrants:[]})).staged,0);
- assert.equal((await run('marketing-audience',q)).parties.length,0);await assert.rejects(()=>run('marketing-stage',d,ctx,{},'marketing-once'),/FORBIDDEN/);
+ assert.equal((await run('marketing-audience',q)).parties.length,0);await assert.rejects(()=>run('marketing-stage',d,ctx,{},'marketing-once'),/FORBIDDEN/);await assert.rejects(()=>run('marketing-stage-batch',batch,batchCtx,{},'batch-once'),/FORBIDDEN/);
 });
 await check('enriched health requires workflow scope and consented current feedback',async()=>{
  const c={...consentData,expectedRevision:4,evidenceRef:'consent-again'};await run('satisfaction-consent',c);

@@ -375,6 +375,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
  if(command.action==='marketing-audience'){
   body.append(el('h3','Audience interne autorisée'));
   for(const x of r.parties??[]){body.append(el('p',x.name+(x.staged?' · Suivi préparé':'')));if(!x.staged)form('Préparer le suivi — '+x.name,[],'marketing-stage',()=>({id:newId(),partyId:x.id,policyId:command.data.policyId,version:command.data.version}));}
+  const pending=(r.parties??[]).filter(x=>!x.staged).map(x=>x.id);if(state.accessMode==='scoped'&&pending.length)form('Préparer les '+pending.length+' suivis de cette page',[],'marketing-stage-batch',()=>({policyId:command.data.policyId,version:command.data.version,partyIds:pending}));
   if(r.nextAfterId)form('Suite de l’audience',[],'marketing-audience',()=>({...command.data,afterId:r.nextAfterId}));
   status.textContent='Aucune communication envoyée.';return;
  }

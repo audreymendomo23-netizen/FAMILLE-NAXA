@@ -1,5 +1,6 @@
 // Configurable reference studios, marketing preparation and evidence-bound decision support.
 // No external contact, IAM grants, provider credential changes, model calls or production deployment.
+import {createHash} from 'node:crypto';
 import {validateHierarchy,roundRatio} from '../domain/domain.mjs';
 import {planCustomer} from '../crm/customer-workflow.mjs';
 import {crmActivity} from './crm-activity.mjs';
@@ -59,6 +60,20 @@ export function stageMarketing(s,ctx,d,p,c){
  checkMarketingStage(s,d,p,c);const rows=s.marketingActions??=[];need(!rows.some(x=>x.partyId===d.partyId&&x.policyId===p.id&&x.version===p.version),'ALREADY_EXISTS');
  const v=p.value;const result=crmActivity(s,ctx,'task-create',{id:d.id,partyId:d.partyId,policyId:c.id,version:c.version,kindId:v.kindId,priorityId:v.priorityId,title:v.title,dueAt:new Date(Date.parse(ctx.now)+v.delayDays*86400000).toISOString()},c);
  rows.push({partyId:d.partyId,policyId:p.id,version:p.version,taskId:d.id,actorId:ctx.actorId,at:ctx.now});return result;
+}
+export function checkMarketingBatch(s,ctx,d,p,c,allowed){
+ need(ctx.accessMode==='scoped'&&ctx.capabilities.includes('crm'),'FORBIDDEN');
+ need(exact(d,['policyId','version','partyIds'])&&id(d.policyId)&&ver(d.version)&&Array.isArray(d.partyIds)&&d.partyIds.length>0&&d.partyIds.length<=50&&d.partyIds.every(id)&&new Set(d.partyIds).size===d.partyIds.length);
+ checkMarketingCatalogue(p,c);need(d.partyIds.every(x=>allowed(x)&&marketingEligible(s,x,p,c)),'FORBIDDEN');
+}
+export function stageMarketingBatch(s,ctx,d,p,c,allowed){
+ checkMarketingBatch(s,ctx,d,p,c,allowed);let created=0,existing=0;
+ for(const partyId of [...d.partyIds].sort()){
+  if((s.marketingActions??[]).some(x=>x.partyId===partyId&&x.policyId===p.id&&x.version===p.version)){existing++;continue}
+  const taskId='marketing-'+createHash('sha256').update(JSON.stringify([ctx.tenantId,ctx.workspaceId,p.id,p.version,partyId])).digest('hex');
+  stageMarketing(s,ctx,{id:taskId,partyId,policyId:p.id,version:p.version},p,c);created++;
+ }
+ return {status:'RECORDED',classification:'INTERNAL_TASKS_ONLY_NO_EXTERNAL_DELIVERY',created,existing};
 }
 export function studioView(s,allowed){return {marketingConsents:(s.marketingConsents??[]).filter(x=>allowed(x.partyId)&&!(s.partyLinks??[]).some(l=>l.sourceId===x.partyId&&l.status==='active')).map(({partyId,productId,granted,revision})=>({partyId,productId,granted,revision}))}}
 export async function enrichedHealth(s,ctx,d,p,lifecycle,sat,read){
