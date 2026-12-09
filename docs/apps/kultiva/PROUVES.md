@@ -129,3 +129,6 @@ CI 48296764842 (c003b368) : Web et Android SUCCESS confirmés. CI 48297471851 (a
 | 48299892626 | CI fcea7604 avec SQL et E2E | pending |
 | présent commit | prédicat appartenance active supplémentaire | CI requise |
 SQL PostgreSQL jetable avec auth.uid simulé : scénario écrit, non exécuté au checkpoint. Aucune preuve de Supabase hébergé, vrai JWT, notifications, vision, LLM, terrain, instrumenté Android ou parité complète. Catalogue 13 liens dont 5 vidéos, pas de copie ni validation éditoriale/scientifique des sources externes attestée.
+
+### Dernier contrôle passe 3
+CI 48299639431 (b88b2a15) : SUCCESS confirmé, Web et Android. CI 48299892626 (fcea7604) en cours et CI 48300199679 (3f774f55, durcissement RLS) en attente au dernier contrôle. Les nouvelles recettes PostgreSQL isolé et E2E import par lot ne sont pas encore attestées vertes. La réussite intermédiaire ne clôture pas la passe.
