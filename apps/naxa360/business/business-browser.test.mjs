@@ -36,11 +36,15 @@ try{
  await check('configuration forms and session lock',async()=>{await page.getByRole('button',{name:'Studios de configuration'}).click();await page.getByRole('heading',{name:'Barème de commission'}).waitFor();await page.evaluate(()=>fixture.lock());assert.equal(await page.locator('#app').textContent(),'Session verrouillée.')});
  await check('client portal real signed route and isolated support request',async()=>{
   sql("update naxa360_ref.business_portal_access set active=true where tenant_id='A' and workspace_id='W' and actor_id='alice'");
+  const staff=await page.evaluate(async()=>window.browserTransport({requestId:'browser-portal-share',action:'portal-share',data:{id:'private-doc',version:1}}));assert.equal(staff.status,'SHARED');
   await page.goto(base+'/apps/naxa360/business/customer-portal-panel.html');
   await page.evaluate(async token=>{const {mountCustomerPortal,createPortalTransport}=await import('/apps/naxa360/business/customer-portal-panel.mjs');window.portal=mountCustomerPortal(document.getElementById('app'),{request:createPortalTransport({tenantId:'A',workspaceId:'W',getToken:async()=>token}),newId:()=> 'browser-portal-request'});await portal.reload()},a.token());
   assert.equal(await page.getByRole('status').textContent(),'Espace actualisé.');await page.getByRole('heading',{name:'Mes demandes'}).waitFor();assert.equal(await page.getByRole('button',{name:'Commissions'}).count(),0);
+  await page.getByRole('button',{name:'Télécharger quote.pdf'}).click();
+  const link=page.getByRole('link',{name:'Enregistrer quote.pdf'});await link.waitFor();const [download]=await Promise.all([page.waitForEvent('download'),link.click()]);assert.deepEqual(await readFile(await download.path()),Buffer.from('%PDF-1.7\nsynthetic fixture\n%%EOF'));
+  assert.equal(await page.getByText('Données d’abonnement indisponibles.',{exact:true}).count(),1);
   await page.getByLabel('Objet',{exact:true}).fill('Question browser');await page.getByLabel('Message',{exact:true}).fill('Message client');await page.getByRole('button',{name:'Envoyer une demande'}).click();await page.getByRole('heading',{name:'Question browser',exact:true}).waitFor();
-  sql("update naxa360_ref.business_portal_access set active=false where tenant_id='A' and workspace_id='W' and actor_id='alice'");await page.getByRole('button',{name:'Actualiser'}).click();await page.getByText('Accès indisponible.',{exact:true}).waitFor();assert.equal(await page.getByRole('heading',{name:'Question browser',exact:true}).count(),0);
+  sql("update naxa360_ref.business_portal_access set active=false where tenant_id='A' and workspace_id='W' and actor_id='alice'");await page.getByRole('button',{name:'Actualiser'}).click();await page.getByText('Accès indisponible.',{exact:true}).waitFor();assert.equal(await page.getByRole('heading',{name:'Question browser',exact:true}).count(),0);assert.equal(await page.getByRole('link',{name:'Enregistrer quote.pdf'}).count(),0);
  });
  console.log('NAXA360_BUSINESS_BROWSER_PASS '+n);
 }finally{await browser.close();server.close()}
