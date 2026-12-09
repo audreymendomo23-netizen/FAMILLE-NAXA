@@ -10,10 +10,10 @@ Source : CDC 2.0 §13 et §4.1 F, baseline 029d885e1a91905a50bc2625b5e1979cd543e
 | RF-04 | Un SMS non reconnu arrive dans la file « À classer ». | M03 | S | SMS suspendu |
 | RF-05 | Un SMS partagé deux fois ne crée qu'une opération. | M03 | S | SMS suspendu |
 | RF-06 | Un SMS partagé n'active jamais un abonnement. | M17 | S | SMS suspendu |
-| RF-07 | Une opération incohérente est marquée « à vérifier ». | M03 | P | balance-reconciliation.test : revue locale, file persistante restante |
+| RF-07 | Une opération incohérente est marquée « à vérifier ». | M03 | P | 0019 : file needs_review persistante pour écart, historique et nature non mappée ; SQL 48322836224 PASS ; résolution complète/UI navigateur spécifique restante |
 | RF-08 | Une transaction corrigée conserve l'opération initiale et ajoute une écriture compensatoire. | M03 | P | 48320498199 / 148361388277 PASS RF08 : compensation dépôt/retrait, second acteur, conservation initiale et rejeu ; autres familles et interface restantes |
-| RF-09 | Un identifiant opérateur déjà utilisé ne peut pas être rapproché une seconde fois. | M03 | P | reconcileExtractedEvents déduplique, référence opérateur persistante restante |
-| RF-10 | Les opérations reçues dans le désordre ne créent pas de fausse rupture de solde. | M03 | P | Tri local testé, intégration serveur restante |
+| RF-09 | Un identifiant opérateur déjà utilisé ne peut pas être rapproché une seconde fois. | M03 | P | 0019 référence normalisée unique par organisation/app/réseau, replay et refus doublon ; SQL 48322836224 PASS ; rapprochement historique et multi-wallet/inter-parcours non couverts |
+| RF-10 | Les opérations reçues dans le désordre ne créent pas de fausse rupture de solde. | M03 | P | 0019 historique antérieur à dernière écriture mis en revue sans mouvement ; SQL 48322836224 PASS ; reconstruction chronologique complète restante |
 | RF-11 | Les soldes espèces et floats sont tenus dans des livres distincts. | M04 | L | manual treasury + gateway : espèces/OM/MTN séparés |
 | RF-12 | Une clôture compare le théorique et le réel et trace le motif de tout écart. | M04 | P | Écart réel/théorique attesté, motif non enregistré |
 | RF-13 | Un employé ne peut pas supprimer librement une opération financière. | M04 | L | Refus accès tables et opérations hors allowlist |
@@ -28,7 +28,7 @@ Source : CDC 2.0 §13 et §4.1 F, baseline 029d885e1a91905a50bc2625b5e1979cd543e
 | RF-22 | La révocation d'un appareil bloque ses accès serveur lors de la prochaine communication. | M01 | P | Révocation session prouvée, révocation appareil spécifique restante |
 | RF-23 | Une délégation expirée ne donne plus accès aux ressources. | M11 | N | Délégation expirée non intégrée |
 | RF-24 | Un changement de rôle est journalisé et effectif côté serveur. | M01 | N | Changement rôle journalisé non attesté |
-| RF-25 | Une panne réseau ne bloque pas les fonctions locales prévues. | M04 | N | Lease offline métier absent |
+| RF-25 | Une panne réseau ne bloque pas les fonctions locales prévues. | M04 | N | 48321246806 / 148364047187 PASS 2 tests Room/Keystore sur émulateur ; lease offline métier non construit |
 | RF-26 | Une synchronisation répétée ne crée pas de doublons. | M03 | L | replay SQL, HTTP et Chromium sans doublon |
 | RF-27 | Un conflit est présenté et résolu selon la règle métier ; aucune écriture financière n'est écrasée silencieusement. | M03 | P | Conflit conservé, résolution métier finale manquante |
 | RF-28 | La dernière synchronisation et le nombre d'opérations en attente sont visibles. | M04 | P | Demande en attente visible, date dernière sync et compteur global manquants |
@@ -53,13 +53,13 @@ Source : CDC 2.0 §13 et §4.1 F, baseline 029d885e1a91905a50bc2625b5e1979cd543e
 | REUSE-02 | Calculs FCFA exacts, bornes, montants invalides, aucune fuite de principal vers le CA | M09 | L | Montants sûrs, principal exclu, tests SQL/Web |
 | REUSE-03 | Auth et accès KIOSKO uniquement ; comptes d'autres apps et sites non autorisés refusés côté serveur | M01 | L | Refus autre app/site/acteur, Auth synthétique |
 | REUSE-04 | Réception SMS avec consentement, permission et provenance ; message PIN/OTP rejeté sans stockage/affichage ; notification seule non vérifiante | M03 | S | SMS suspendu |
-| REUSE-05 | Corpus agent OM/MoMo et réseaux compatibles : dépôt/retrait/approvisionnement/déstockage/C2C, ordre perturbé, doublon, faux SMS, contrôle du solde et file à classer | M03 | P | Partie SMS suspendue; cas manuels C2C/déstockage non construits |
+| REUSE-05 | Corpus agent OM/MoMo et réseaux compatibles : dépôt/retrait/approvisionnement/déstockage/C2C, ordre perturbé, doublon, faux SMS, contrôle du solde et file à classer | M03 | P | 0019 déclaration structurée toutes natures, trois natures écrites via revue ; C2C/déstockage/crédit/forfait/facture classés sans mouvement, mapping à arbitrer |
 | REUSE-06 | Caisse commerciale, espèces et wallets séparés ; double confirmation intersite, écarts et écritures compensatoires ; pas de double consolidation | M04 | P | Livres principaux séparés, compensation et caisse commerciale complète restantes |
 | REUSE-07 | POS produit/prestation, achats multi-lignes, réception partielle, inventaire, sérialisation/validité, export/import contrôlé, aucune donnée pharma/resto | M06 | P | Stock/vente/import aperçu; achats complexes restants |
 | REUSE-08 | CRM, créances, crédit partiel et fidélité éligible ; dépôt/retrait brut ne crée aucun point | M07 | P | Crédit, points internes et principal exclu; rappels/consommation restants |
 | REUSE-09 | Shifts, rôle, pointage facultatif et délégation ; preuve GPS soumise à politique, aucune collecte permanente | M08 | P | Planning, pointage, contrôle dual; délégation non intégrée |
 | REUSE-10 | Multisite modes indépendant/centralisé/hybride, quotas propres, hors périmètre refusé, agrégats justes | M11 | P | Modes UI et agrégats; quotas persistants restants |
-| REUSE-11 | Offline Android/Web : idempotence, conflit durable, redémarrage, changement de compte, recul horloge et retour réseau sans mélange | M04 | P | Rejeu durable testé navigateur, offline/appareil et horloge non attestés |
+| REUSE-11 | Offline Android/Web : idempotence, conflit durable, redémarrage, changement de compte, recul horloge et retour réseau sans mélange | M04 | P | 48321246806 PASS stockage réel Room/Keystore ; serveur simulé, lease, recul horloge et offline complet restant |
 | REUSE-12 | Support FAQ/ticket/média autorisé et journalisé ; accès financier interdit par défaut, une conversation ne s'ouvre pas au mauvais tenant | M13 | P | Ticket consenti, média et cycle complet absents |
 | REUSE-13 | Connecteur NAXA SECURITY : équipements compatibles uniquement, scopes par site, aucune alerte inventée, audio off, qualification physique distincte | M14 | P | Fail closed, matériel/audio réels absents |
 | REUSE-14 | Parrainage idempotent après paiement réel, aucun auto-parrainage, règles KIOSKO sans reprise de barème voisin | M15 | P | Registre et éligibilité lecture, récompense réelle absente |
@@ -109,3 +109,6 @@ Recensement 63 critères (45 RF, 18 REUSE), 55 actifs, état {"S":8,"P":32,"L":1
 
 ### Verdict de la relance intégrale
 48320895718 : 18/18 jobs fonctionnels exécutables SUCCESS ; porte documentaire de clôture 148362799148 FAILURE (42 critères actifs ouverts, résultat attendu du contrôle de complétude, pas un test métier échoué). 48320895629 8/8 SUCCESS, 48320895688 Chromium SUCCESS, 48320895720 SQL SUCCESS, 48320895806 Web SUCCESS, 48320895808 ouverture PDF/Excel SUCCESS. Émulateur précédent 48320895719 en cours au contrôle, correctif 91873f99 relancé en campagne 48321246806 en cours. Registre 13 L, 32 P, 10 N, 8 S. Objectif intégral non atteint. Les 42 réserves exigent des corrections/constructions et/ou une qualification opérationnelle, pas une simple relance. Aucun SMS, aucune production.
+
+## 09/12/2026 — Proposition déclarative et contre-audit
+39b4d899 enregistré : déclaration guidée, référence unique org/app/réseau, date/solde observé, file needs_review et examen indépendant, reprise durable Web (25 types), aucune preuve opérateur fabriquée. SQL 48322836224 / 148369768194 SUCCESS (PASS declarative intake), Web 48322836176 SUCCESS. Recette instrumentée précédente 48321246806 / 148364047187 SUCCESS (2 tests Room/Keystore sur émulateur, transport simulé). Aucun changement du dénominateur : 13 L, 32 P, 10 N, 8 S ; 42 actifs ouverts. Proposition PROPOSITION_DECLARATIVE.md regroupe exhaustivement les 42 réserves en 7 lots et 6 critères de substitution, en attente arbitrage du mode solo, règles C2C/déstockage, références et bascule du parcours historique. Les autres réserves ne sont pas corrigées par la simple proposition. Aucun SMS ni production.

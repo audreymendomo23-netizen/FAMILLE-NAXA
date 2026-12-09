@@ -264,7 +264,7 @@
       "criterion": "Une opération incohérente est marquée « à vérifier ».",
       "status": "P",
       "module": "M03",
-      "evidence": "balance-reconciliation.test : revue locale, file persistante restante"
+      "evidence": "0019 : file needs_review persistante pour écart, historique et nature non mappée ; SQL 48322836224 PASS ; résolution complète/UI navigateur spécifique restante"
     },
     {
       "id": "RF-08",
@@ -278,14 +278,14 @@
       "criterion": "Un identifiant opérateur déjà utilisé ne peut pas être rapproché une seconde fois.",
       "status": "P",
       "module": "M03",
-      "evidence": "reconcileExtractedEvents déduplique, référence opérateur persistante restante"
+      "evidence": "0019 référence normalisée unique par organisation/app/réseau, replay et refus doublon ; SQL 48322836224 PASS ; rapprochement historique et multi-wallet/inter-parcours non couverts"
     },
     {
       "id": "RF-10",
       "criterion": "Les opérations reçues dans le désordre ne créent pas de fausse rupture de solde.",
       "status": "P",
       "module": "M03",
-      "evidence": "Tri local testé, intégration serveur restante"
+      "evidence": "0019 historique antérieur à dernière écriture mis en revue sans mouvement ; SQL 48322836224 PASS ; reconstruction chronologique complète restante"
     },
     {
       "id": "RF-11",
@@ -390,7 +390,7 @@
       "criterion": "Une panne réseau ne bloque pas les fonctions locales prévues.",
       "status": "N",
       "module": "M04",
-      "evidence": "Lease offline métier absent"
+      "evidence": "48321246806 / 148364047187 PASS 2 tests Room/Keystore sur émulateur ; lease offline métier non construit"
     },
     {
       "id": "RF-26",
@@ -565,7 +565,7 @@
       "criterion": "Corpus agent OM/MoMo et réseaux compatibles : dépôt/retrait/approvisionnement/déstockage/C2C, ordre perturbé, doublon, faux SMS, contrôle du solde et file à classer",
       "status": "P",
       "module": "M03",
-      "evidence": "Partie SMS suspendue; cas manuels C2C/déstockage non construits"
+      "evidence": "0019 déclaration structurée toutes natures, trois natures écrites via revue ; C2C/déstockage/crédit/forfait/facture classés sans mouvement, mapping à arbitrer"
     },
     {
       "id": "REUSE-06",
@@ -607,7 +607,7 @@
       "criterion": "Offline Android/Web : idempotence, conflit durable, redémarrage, changement de compte, recul horloge et retour réseau sans mélange",
       "status": "P",
       "module": "M04",
-      "evidence": "Rejeu durable testé navigateur, offline/appareil et horloge non attestés"
+      "evidence": "48321246806 PASS stockage réel Room/Keystore ; serveur simulé, lease, recul horloge et offline complet restant"
     },
     {
       "id": "REUSE-12",
@@ -664,5 +664,138 @@
     "sqlJob": 148361388277,
     "modules": 48320498094,
     "previousInstrumented": 48319276665
+  },
+  "declarativeProposal": {
+    "status": "PROPOSED",
+    "originalSmsCriteriaUnchanged": true,
+    "substitutes": [
+      {
+        "id": "DEC-01",
+        "source": "RF-01/RF-05",
+        "criterion": "Identifiant idempotent + référence unique",
+        "status": "P"
+      },
+      {
+        "id": "DEC-02",
+        "source": "RF-02",
+        "criterion": "Déclaration hors ligne chiffrée, synchronisation et droits bornés",
+        "status": "P"
+      },
+      {
+        "id": "DEC-03",
+        "source": "RF-03/RF-37",
+        "criterion": "Champs fermés sans SMS brut ni PIN/OTP ; aucune transmission IA",
+        "status": "P"
+      },
+      {
+        "id": "DEC-04",
+        "source": "RF-04",
+        "criterion": "File de classement persistante",
+        "status": "P"
+      },
+      {
+        "id": "DEC-05",
+        "source": "RF-06",
+        "criterion": "Déclaration de paiement sans activation automatique",
+        "status": "P"
+      },
+      {
+        "id": "DEC-06",
+        "source": "REUSE-04",
+        "criterion": "Provenance manuelle et consentements appropriés",
+        "status": "P"
+      }
+    ],
+    "groups": [
+      {
+        "name": "A — Collecte déclarative, caisse et rapprochement",
+        "ids": [
+          "RF-07",
+          "RF-08",
+          "RF-09",
+          "RF-10",
+          "RF-12",
+          "RF-17",
+          "RF-18",
+          "RF-27",
+          "REUSE-05",
+          "REUSE-06"
+        ],
+        "description": "Fintech, comptabilité, trésorerie : 0019 qualifié pour dépôt/retrait/approvisionnement; référence et incohérence. Motifs de clôture, autres mouvements, rapprochement historique, multi-wallet et règles commissions à terminer."
+      },
+      {
+        "name": "B — Identités, droits et appareils",
+        "ids": [
+          "RF-22",
+          "RF-23",
+          "RF-24",
+          "RF-43",
+          "RF-44",
+          "REUSE-09",
+          "REUSE-10"
+        ],
+        "description": "IAM, Android release : délégations à expiration serveur et journal des rôles, preuve d'attestation signée et politique version APK; ne jamais croire une signature déclarée par client."
+      },
+      {
+        "name": "C — Offline, reprise et sauvegarde",
+        "ids": [
+          "RF-25",
+          "RF-28",
+          "RF-29",
+          "REUSE-11",
+          "REUSE-18"
+        ],
+        "description": "Offline-first : lease borné, queue chiffrée, contrôle du temps, réconciliation sans doublon, restauration autorisée sur nouvel appareil; 2 tests instrumentés Room/Keystore réussis, pas de lease ni parité complète."
+      },
+      {
+        "name": "D — Commerce, fidélité et rapports",
+        "ids": [
+          "REUSE-07",
+          "REUSE-08",
+          "REUSE-17"
+        ],
+        "description": "ERP et comptabilité : achats multi-lignes, prestations, consommation des points et export complet; réceptions partielles et exports existants repris."
+      },
+      {
+        "name": "E — Support, sécurité physique et IA",
+        "ids": [
+          "RF-30",
+          "RF-31",
+          "RF-32",
+          "RF-33",
+          "RF-34",
+          "RF-35",
+          "RF-36",
+          "RF-45",
+          "REUSE-12",
+          "REUSE-13",
+          "REUSE-15"
+        ],
+        "description": "Cybersécurité, support, IA : tickets complets et consentement; aucune caméra/audio ou accès distant sans preuve et autorisation; assistant explicatif sans écriture financière."
+      },
+      {
+        "name": "F — Paiements, abonnement et croissance",
+        "ids": [
+          "RF-38",
+          "RF-39",
+          "RF-40",
+          "REUSE-14",
+          "REUSE-16"
+        ],
+        "description": "Fintech et My NAXA : déclaration séparée des opérations agents, revue manuelle des ambiguïtés, preuve canonique et consommation unique atomique; aucun déclenchement de récompense avant preuve."
+      },
+      {
+        "name": "G — Capitalisation",
+        "ids": [
+          "REUSE-01"
+        ],
+        "description": "Architecte plateforme : provenance SHA, droits et dépendances donneurs."
+      }
+    ],
+    "evidence": {
+      "sql": 48322836224,
+      "web": 48322836176,
+      "instrumented": 48321246806
+    }
   }
 }
