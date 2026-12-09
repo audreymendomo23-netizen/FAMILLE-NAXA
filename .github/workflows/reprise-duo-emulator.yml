@@ -51,6 +51,19 @@ jobs:
           manager="$sdk/cmdline-tools/latest/bin/sdkmanager"
           "$manager" --sdk_root="$sdk" "platforms;android-35" "build-tools;35.0.0" "platform-tools" "emulator" "system-images;android-35;google_apis;x86_64" "system-images;android-34;default;x86_64"
           gradle --no-daemon ":${{ matrix.app }}:assembleDebug" ":${{ matrix.app }}:assembleDebugAndroidTest"
+      - name: Verify and install emulator native runtime dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk="${ANDROID_SDK_ROOT:-${ANDROID_HOME:?SDK absent}}"
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libpulse0 libnss3 libx11-6 libxcb1 libxcomposite1 libxcursor1 libxi6 libxrandr2 libxrender1 libxext6 libxfixes3 libxdamage1 libxkbcommon0 libxkbcommon-x11-0 libgl1 libegl1 libgbm1 libdrm2 libasound2t64 libdbus-1-3 libfontconfig1 libfreetype6
+          qemu="$sdk/emulator/qemu/linux-x86_64/qemu-system-x86_64"
+          test -x "$qemu"
+          export LD_LIBRARY_PATH="$sdk/emulator/lib64:$sdk/emulator/lib64/qt/lib:${LD_LIBRARY_PATH:-}"
+          ldd "$qemu" | tee "$RUNNER_TEMP/duo-emulator-dependencies.log"
+          if grep -q 'not found' "$RUNNER_TEMP/duo-emulator-dependencies.log"; then exit 1; fi
+          "$sdk/emulator/emulator" -version
       - name: Boot explicit emulator and verify ADB
         shell: bash
         run: |
