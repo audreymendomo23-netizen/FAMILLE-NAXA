@@ -24,20 +24,27 @@ object NativeSitePolicy {
 @Composable fun ConnectedHostScreen(gateway:NativeTreasuryGateway?){
  if(gateway==null){Column(Modifier.padding(20.dp)){Text("KIOSKO",style=MaterialTheme.typography.headlineMedium);Text("Session centrale indisponible. Aucun accès métier.")};return}
  var sites by remember{mutableStateOf<List<AuthorizedSite>>(emptyList())}
+ var billingOrgs by remember{mutableStateOf<List<Pair<NativeBillingScope,String>>>(emptyList())}
+ var billing by remember{mutableStateOf<NativeBillingScope?>(null)}
+ var reload by remember{mutableStateOf(0)}
  var chosen by remember{mutableStateOf<AuthorizedSite?>(null)}
  var status by remember{mutableStateOf("Vérification de la session…")}
- LaunchedEffect(gateway){
+ LaunchedEffect(gateway,reload){
+  sites=emptyList();billingOrgs=emptyList();chosen=null;billing=null;status="Vérification de la session…"
   try{
    val c=gateway.context();val app=c.getString("app_id");val actor=c.getString("actor");val rows=c.getJSONArray("sites")
    val values=(0 until rows.length()).map{i->val x=rows.getJSONObject(i);require(x.get("read") is Boolean&&x.get("write") is Boolean);AuthorizedSite(TreasuryScope(x.getString("org_id"),app,x.getString("site_id"),actor),x.getString("name"),x.getBoolean("read"),x.getBoolean("write"))}
-   sites=NativeSitePolicy.authorized(app,actor,values);status=if(sites.isEmpty())"Aucun établissement autorisé. Consultez My NAXA." else "Sélectionnez votre établissement."
-  }catch(e:Exception){sites=emptyList();chosen=null;status="Session indisponible ou accès refusé."}
+   sites=NativeSitePolicy.authorized(app,actor,values);val orgs=c.optJSONArray("billing_orgs");billingOrgs=if(orgs==null)emptyList() else (0 until orgs.length()).map{i->val x=orgs.getJSONObject(i);val s=NativeBillingScope(x.getString("org_id"),app,actor);val name=x.getString("name");require(NativeBillingPolicy.validScope(s)&&name.isNotBlank());s to name}.also{require(it.map{p->p.first.orgId}.distinct().size==it.size)};status=if(sites.isEmpty())"Aucun établissement autorisé. Consultez My NAXA." else "Sélectionnez votre établissement."
+  }catch(e:Exception){sites=emptyList();billingOrgs=emptyList();billing=null;chosen=null;status="Session indisponible ou accès refusé."}
  }
  var business by remember{mutableStateOf(false)}
- val current=chosen
- if(current!=null) { if(business) ConnectedBusinessReadScreen(current.scope,gateway,current.canWrite){business=false} else ConnectedTreasuryScreen(current.scope,gateway,current.canWrite,onBusiness={business=true}) }
+ val current=chosen;val selectedBilling=billing
+ if(selectedBilling!=null) NativeBillingScreen(selectedBilling,gateway,onBack={billing=null},onRefreshAccess={business=false;reload++})
+ else if(current!=null) { if(business) ConnectedBusinessReadScreen(current.scope,gateway,current.canWrite){business=false} else ConnectedTreasuryScreen(current.scope,gateway,current.canWrite,onBusiness={business=true},onBilling={billing=NativeBillingScope(current.scope.orgId,current.scope.appId,current.scope.userId)}) }
  else Column(Modifier.fillMaxSize().padding(20.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
   Text("KIOSKO",style=MaterialTheme.typography.headlineMedium);Text(status)
-  sites.forEach{s->Button(onClick={chosen=s},modifier=Modifier.fillMaxWidth()){Text(s.name)}}
+  sites.forEach{s->Button(onClick={chosen=s;business=false},modifier=Modifier.fillMaxWidth()){Text(s.name)}}
+  billingOrgs.forEach{(s,name)->OutlinedButton(onClick={billing=s},modifier=Modifier.fillMaxWidth()){Text("Abonnement — "+name)}}
+  OutlinedButton(onClick={reload++}){Text("Revérifier la session")}
  }
 }
