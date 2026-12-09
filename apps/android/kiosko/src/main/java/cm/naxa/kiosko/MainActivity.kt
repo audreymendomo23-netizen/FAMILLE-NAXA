@@ -11,7 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 class MainActivity:ComponentActivity(){
- override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);setContent{MaterialTheme{KioskoDemo()}}}
+ override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);setContent{MaterialTheme{if(BuildConfig.KIOSKO_DEMO)KioskoDemo() else ConnectedHostScreen((application as? KioskoSessionHost)?.authenticatedTreasuryGateway())}}}
 }
 @Composable private fun KioskoDemo(){
  var treasury by remember { mutableStateOf(Treasury(50000,50000,50000)) }
