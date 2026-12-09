@@ -34,7 +34,7 @@ export function checkStaffReview(s,ctx,a,d,p){
  need(staffAccess(s,ctx,p),'FORBIDDEN');
  if(a==='staff-review-submit'){need(ctx.actorId===p.value.subjectId,'FORBIDDEN');return}
  const row=(s.staffReviews??[]).find(x=>x.id===d.id&&x.policyId===p.id&&x.version===p.version);need(row,'FORBIDDEN');
- need(ctx.actorId===(['staff-review-dispute','staff-review-resubmit'].includes(a)?p.value.subjectId:p.value.reviewerId),'FORBIDDEN');
+ need(ctx.actorId===(['staff-review-dispute','staff-review-resubmit','staff-review-attach-source'].includes(a)?p.value.subjectId:p.value.reviewerId),'FORBIDDEN');
 }
 function reviewInput(s,ctx,d,p){
  const v=p.value;need(d.values&&typeof d.values==='object'&&!Array.isArray(d.values)&&id(d.evidenceRef));
@@ -56,7 +56,7 @@ export function staffReviewCommand(s,ctx,a,d,p){
  if(a==='staff-review-resubmit'){
   need(exact(d,['id','policyId','version','expectedRevision','values','evidenceRef'])&&row.status==='returned','INVALID_TRANSITION');
   const input=reviewInput(s,ctx,{...d,periodStart:row.periodStart,periodEnd:row.periodEnd},p);
-  row.history.push({decision:'resubmit',at:ctx.now,actorId:ctx.actorId,previous:{values:row.values,evidenceRef:row.evidenceRef,scoreBps:row.scoreBps,completedAppointmentCount:row.completedAppointmentCount}});Object.assign(row,input,{status:'submitted'});
+  row.history.push({decision:'resubmit',at:ctx.now,actorId:ctx.actorId,previous:{values:row.values,evidenceRef:row.evidenceRef,scoreBps:row.scoreBps,completedAppointmentCount:row.completedAppointmentCount,sourceEvidence:row.sourceEvidence??null}});delete row.sourceEvidence;Object.assign(row,input,{status:'submitted'});
  }else{
   need(exact(d,['id','policyId','version','expectedRevision','decision','reason'])&&txt(d.reason,500));
   if(a==='staff-review-dispute'){need(row.status==='accepted'&&d.decision==='dispute','INVALID_TRANSITION');row.status='disputed'}

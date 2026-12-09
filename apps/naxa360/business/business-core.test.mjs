@@ -402,4 +402,36 @@ await check('source score uses authorized KPI previews and configured normalizat
  assert.equal((await run('score-source-read',d,ctx,{})).status,'DATA_UNAVAILABLE');
  await assert.rejects(()=>run('score-source-read',d,other,{preview}),/FORBIDDEN/);
 });
+
+await check('field source is persisted on submitted report and independent acceptance requires binding',async()=>{
+ const v={mode:'field',subjectId:'a',subjectProfile:'commercial',reviewerId:'b',reviewerProfile:'supervisor',weights:null,metrics:['visits'],maxPeriodDays:7};await publish('bound-field','staff-review',v);
+ await publish('field-binding','staff-evidence-binding',{reviewPolicyId:'bound-field',reviewVersion:1,sourcePolicyId:'field-source',sourceVersion:1,mode:'field',required:true});
+ const roster=[{actorId:'a',profile:'commercial'},{actorId:'b',profile:'supervisor'}],author={...ctx,accessMode:'scoped',eligibleLearners:roster,capabilities:['commercial']},reviewer={...author,actorId:'b',capabilities:['supervisor']};
+ const d={id:'bound-report',policyId:'bound-field',version:1,periodStart:'2026-12-03T00:00:00.000Z',periodEnd:'2026-12-04T00:00:00.000Z',values:{visits:3},evidenceRef:'declared-evidence'};
+ await run('staff-review-submit',d,author);
+ const accept={id:d.id,policyId:d.policyId,version:1,expectedRevision:1,decision:'accept',reason:'Reviewed'};
+ await assert.rejects(()=>run('staff-review-decide',accept,reviewer),/DATA_UNAVAILABLE/);
+ const a={id:d.id,policyId:d.policyId,version:1,expectedRevision:1,bindingId:'field-binding',bindingVersion:1};
+ const ports={collectEvidence:async(c,q)=>({status:'OK',tenantId:c.tenantId,actorId:c.actorId,...q,count:'2'})};
+ await assert.rejects(()=>run('staff-review-attach-source',a,reviewer,ports),/FORBIDDEN/);
+ await run('staff-review-attach-source',a,author,ports,'attach-field');
+ assert.equal((await run('staff-review-attach-source',a,author,ports,'attach-field')).replayed,true);
+ await run('staff-review-decide',{...accept,expectedRevision:2,decision:'return'},reviewer);
+ await run('staff-review-resubmit',{id:d.id,policyId:d.policyId,version:1,expectedRevision:3,values:{visits:2},evidenceRef:'corrected-evidence'},author);
+ assert.equal(s.staffReviews.find(x=>x.id===d.id).sourceEvidence,undefined);
+ await assert.rejects(()=>run('staff-review-decide',{...accept,expectedRevision:4},reviewer),/DATA_UNAVAILABLE/);
+ await run('staff-review-attach-source',{...a,expectedRevision:4},author,ports);
+ await run('staff-review-decide',{...accept,expectedRevision:5},reviewer);
+ const row=businessView(s,reviewer).staffReviews.find(x=>x.id===d.id);assert.equal(row.sourceEvidence.observation.count,'2');assert.equal(row.status,'accepted');assert.equal(row.history.find(x=>x.decision==='resubmit').previous.sourceEvidence.observation.count,'2');
+});
+await check('KPI observation attaches to scorecard without replacing declared score or claiming certification',async()=>{
+ await publish('bound-score','staff-review',{mode:'score',subjectId:'a',subjectProfile:'commercial',reviewerId:'b',reviewerProfile:'supervisor',weights:{results:10000},metrics:null,maxPeriodDays:7});
+ await publish('score-binding','staff-evidence-binding',{reviewPolicyId:'bound-score',reviewVersion:1,sourcePolicyId:'source-score',sourceVersion:1,mode:'score',required:true});
+ const roster=[{actorId:'a',profile:'commercial'},{actorId:'b',profile:'supervisor'}],author={...ctx,accessMode:'scoped',eligibleLearners:roster,capabilities:['commercial']},reviewer={...author,actorId:'b',capabilities:['supervisor']};
+ const d={id:'bound-scorecard',policyId:'bound-score',version:1,periodStart:'2026-10-25T00:00:00.000Z',periodEnd:'2026-10-31T00:00:00.000Z',values:{results:8000},evidenceRef:'self-assessment'};
+ await run('staff-review-submit',d,author);const a={id:d.id,policyId:d.policyId,version:1,expectedRevision:1,bindingId:'score-binding',bindingVersion:1};
+ const ports={preview:async()=>({code:200,body:{status:'PREVIEW',policyId:'target',policyVersion:1,calculation:{status:'OK',achievementBps:'6000',met:false,remaining:4}}})};
+ await run('staff-review-attach-source',a,author,ports);await run('staff-review-decide',{id:d.id,policyId:d.policyId,version:1,expectedRevision:2,decision:'accept',reason:'Compared observations'},reviewer);
+ const row=businessView(s,reviewer).staffReviews.find(x=>x.id===d.id);assert.equal(row.scoreBps,'8000');assert.equal(row.sourceEvidence.observation.scoreBps,'7500');assert.equal(row.sourceEvidence.observation.consistency,'INDEPENDENT_PREVIEWS');assert.equal(row.classification,'DECLARED_ASSESSMENT_NO_HR_DECISION');
+});
 console.log('NAXA360_BUSINESS_CORE_PASS '+n);
