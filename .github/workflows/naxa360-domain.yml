@@ -1,7 +1,7 @@
 name: NAXA 360 - qualification domaine
 on:
   push:
-    branches: [main]
+    branches: [main, work/naxa360-report-schedule-20261209]
     paths: ['apps/naxa360/**', '.github/workflows/naxa360-domain.yml']
   workflow_dispatch:
 permissions:
