@@ -1,0 +1,134 @@
+-- Local candidate, additive KIOSKO-only controls. No external payment, media or deployment.
+begin;
+-- B: canonical role catalogue and expiry, audit at assignment and revocation.
+create function kiosko_private.grant_site_delegation(p_org uuid,p_app uuid,p_site uuid,p_id uuid,p_member uuid,p_expires timestamptz) returns jsonb
+language plpgsql security definer set search_path=pg_catalog as $body$
+declare r famille_core.role_assignments%rowtype;
+begin
+ if not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
+ if p_id is null or p_expires is null or not isfinite(p_expires) or p_expires<=clock_timestamp() or p_expires>clock_timestamp()+interval '7 days' then raise exception 'invalid_delegation' using errcode='22023';end if;
+ perform 1 from famille_core.memberships where id=p_member and organization_id=p_org and app_id=p_app and status='active' and user_id<>auth.uid() for update;
+ if not found or not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
+ select * into r from famille_core.role_assignments where id=p_id;
+ if found then
+  if r.membership_id<>p_member or r.organization_id<>p_org or r.app_id<>p_app or r.location_id is distinct from p_site or r.role_code<>'manager' or r.expires_at is distinct from p_expires or r.granted_by is distinct from auth.uid() then raise exception 'event_conflict' using errcode='23505';end if;
+ else
+  insert into famille_core.role_assignments(id,membership_id,app_id,organization_id,role_code,location_id,expires_at,granted_by) values(p_id,p_member,p_app,p_org,'manager',p_site,p_expires,auth.uid()) returning * into r;
+  insert into famille_core.audit_events(app_id,organization_id,location_id,actor_id,action_code,entity_type,entity_id,correlation_id,metadata) values(p_app,p_org,p_site,auth.uid(),'kiosko_delegation_granted','role_assignment',p_id::text,p_id,jsonb_build_object('role','manager','expires_at',p_expires));
+ end if;
+ return jsonb_build_object('org_id',p_org,'app_id',p_app,'site_id',p_site,'event_id',p_id,'member_id',p_member,'actor',auth.uid(),'role','manager','status',r.status,'expires_at',r.expires_at);
+end $body$;
+create function kiosko_private.revoke_site_delegation(p_org uuid,p_app uuid,p_site uuid,p_id uuid) returns jsonb
+language plpgsql security definer set search_path=pg_catalog as $body$
+declare r famille_core.role_assignments%rowtype;
+begin
+ if not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
+ select * into r from famille_core.role_assignments where id=p_id and organization_id=p_org and app_id=p_app and location_id=p_site and role_code='manager' and expires_at is not null for update;
+ if not found or not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
+ if r.status='active' then
+ update famille_core.role_assignments set status='revoked',revoked_by=auth.uid(),revoked_at=clock_timestamp() where id=p_id returning * into r;
+ insert into famille_core.audit_events(app_id,organization_id,location_id,actor_id,action_code,entity_type,entity_id,correlation_id,metadata) values(p_app,p_org,p_site,auth.uid(),'kiosko_delegation_revoked','role_assignment',p_id::text,p_id,jsonb_build_object('role','manager'));
+ elsif r.status<>'revoked' or r.revoked_by is distinct from auth.uid() then raise exception 'event_conflict' using errcode='23505';end if;
+ return jsonb_build_object('org_id',p_org,'app_id',p_app,'site_id',p_site,'event_id',p_id,'actor',auth.uid(),'status',r.status,'revoked_at',r.revoked_at);
+end $body$;
+-- C: online-issued, revocable-by-session lease for capture only; no offline financial authority.
+create table kiosko_private.capture_leases(org_id uuid not null,app_id uuid not null,site_id uuid not null,lease_id uuid not null default gen_random_uuid(),actor uuid not null references auth.users(id),session_id uuid not null,issued_at timestamptz not null,expires_at timestamptz not null,primary key(lease_id),foreign key(org_id,app_id,site_id) references kiosko_private.treasury(org_id,app_id,site_id),check(expires_at>issued_at and expires_at<=issued_at+interval '8 hours'));
+alter table kiosko_private.capture_leases enable row level security;
+revoke all on kiosko_private.capture_leases from public,anon,authenticated;
+create function kiosko_private.issue_capture_lease(p_org uuid,p_app uuid,p_site uuid) returns jsonb
+language plpgsql security definer set search_path=pg_catalog as $body$
+declare r kiosko_private.capture_leases%rowtype;ts timestamptz:=clock_timestamp();
+begin
+ if not kiosko_private.authorized(p_org,p_app,p_site,true) then raise exception 'scope_denied' using errcode='42501';end if;
+ insert into kiosko_private.capture_leases(org_id,app_id,site_id,actor,session_id,issued_at,expires_at) values(p_org,p_app,p_site,auth.uid(),(auth.jwt()->>'session_id')::uuid,ts,ts+interval '8 hours') returning * into r;
+ return jsonb_build_object('org_id',p_org,'app_id',p_app,'site_id',p_site,'actor',auth.uid(),'lease_id',r.lease_id,'issued_at',r.issued_at,'expires_at',r.expires_at,'permission','capture_only');
+end $body$;
+create function kiosko_private.check_capture_lease(p_org uuid,p_app uuid,p_site uuid,p_lease uuid) returns jsonb
+language plpgsql stable security definer set search_path=pg_catalog as $body$
+declare r kiosko_private.capture_leases%rowtype;
+begin
+ if not kiosko_private.authorized(p_org,p_app,p_site,true) then raise exception 'scope_denied' using errcode='42501';end if;
+ select * into r from kiosko_private.capture_leases where lease_id=p_lease and org_id=p_org and app_id=p_app and site_id=p_site and actor=auth.uid() and session_id::text=auth.jwt()->>'session_id' and expires_at>clock_timestamp();
+ if not found then raise exception 'lease_expired_or_denied' using errcode='42501';end if;
+ return jsonb_build_object('org_id',p_org,'app_id',p_app,'site_id',p_site,'actor',auth.uid(),'lease_id',r.lease_id,'issued_at',r.issued_at,'expires_at',r.expires_at,'permission','capture_only');
+end $body$;
+-- D: internal non-monetary redemption, one award lock, consent and expiry, no wallet or discount.
+create table kiosko_private.point_uses(org_id uuid not null,app_id uuid not null,site_id uuid not null,event_id uuid not null,award_id uuid not null,points bigint not null check(points>0),actor uuid not null references auth.users(id),created_at timestamptz not null default clock_timestamp(),primary key(org_id,app_id,event_id),foreign key(org_id,app_id,award_id) references kiosko_private.loyalty_awards(org_id,app_id,event_id));
+alter table kiosko_private.point_uses enable row level security;
+revoke all on kiosko_private.point_uses from public,anon,authenticated;
+create function kiosko_private.use_points(p_org uuid,p_app uuid,p_site uuid,p_id uuid,p_award uuid,p_points bigint) returns jsonb
+language plpgsql security definer set search_path=pg_catalog as $body$
+declare a kiosko_private.loyalty_awards%rowtype;r kiosko_private.point_uses%rowtype;used numeric;allowed boolean;
+begin
+ if not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
+ if p_id is null or p_points is null or p_points<=0 then raise exception 'invalid_points' using errcode='22023';end if;
+ select * into a from kiosko_private.loyalty_awards where org_id=p_org and app_id=p_app and site_id=p_site and event_id=p_award for update;
+ if not found then raise exception 'award_missing' using errcode='P0002';end if;
+ perform 1 from kiosko_private.customers where org_id=p_org and app_id=p_app and site_id=p_site and customer_id=a.customer_id for update;
+ if not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
+ select * into r from kiosko_private.point_uses where org_id=p_org and app_id=p_app and event_id=p_id;
+ if found then
+  if r.site_id<>p_site or r.actor<>auth.uid() or r.award_id<>p_award or r.points<>p_points then raise exception 'event_conflict' using errcode='23505';end if;
+ else
+  select consent into allowed from kiosko_private.loyalty_consents where org_id=p_org and app_id=p_app and site_id=p_site and customer_id=a.customer_id and rule_id=a.rule_id order by recorded_at desc,event_id desc limit 1;
+  select coalesce(sum(points),0) into used from kiosko_private.point_uses where org_id=p_org and app_id=p_app and award_id=p_award;
+  if not coalesce(allowed,false) or a.expires_at<=clock_timestamp() or used+p_points>a.points then raise exception 'points_unavailable' using errcode='22023';end if;
+  insert into kiosko_private.point_uses(org_id,app_id,site_id,event_id,award_id,points,actor) values(p_org,p_app,p_site,p_id,p_award,p_points,auth.uid()) returning * into r;
+ end if;
+ return to_jsonb(r)||jsonb_build_object('status','consumed_internal','cash_value_xaf','0','external_reward_issued',false);
+end $body$;
+-- E: customer closes own resolved ticket. Consent for remote support is a separate, short-lived request, not access.
+create function kiosko_private.close_support_ticket(p_org uuid,p_app uuid,p_site uuid,p_id uuid) returns jsonb
+language plpgsql security definer set search_path=pg_catalog as $body$
+declare t famille_core.support_tickets%rowtype;
+begin
+ if not kiosko_private.authorized(p_org,p_app,p_site,false) then raise exception 'scope_denied' using errcode='42501';end if;
+ select x.* into t from famille_core.support_tickets x join kiosko_private.support_receipts r on r.event_id=x.id where r.org_id=p_org and r.app_id=p_app and r.site_id=p_site and r.actor=auth.uid() and x.user_id=auth.uid() and x.organization_id=p_org and x.app_id=p_app and x.id=p_id and x.deleted_at is null for update of x;
+ if not found or not kiosko_private.authorized(p_org,p_app,p_site,false) then raise exception 'scope_denied' using errcode='42501';end if;
+ if t.status='resolved' then
+ update famille_core.support_tickets set status='closed',updated_at=clock_timestamp() where id=p_id returning * into t;
+ insert into famille_core.audit_events(app_id,organization_id,location_id,actor_id,action_code,entity_type,entity_id) values(p_app,p_org,p_site,auth.uid(),'kiosko_ticket_closed','support_ticket',p_id::text);
+ elsif t.status<>'closed' then raise exception 'ticket_not_resolved' using errcode='22023';end if;
+ return jsonb_build_object('org_id',p_org,'app_id',p_app,'site_id',p_site,'event_id',p_id,'actor',auth.uid(),'status',t.status,'updated_at',t.updated_at);
+end $body$;
+create table kiosko_private.remote_consents(org_id uuid not null,app_id uuid not null,site_id uuid not null,event_id uuid not null,ticket_id uuid not null references famille_core.support_tickets(id),actor uuid not null references auth.users(id),created_at timestamptz not null default clock_timestamp(),expires_at timestamptz not null,revoked_at timestamptz,primary key(org_id,app_id,event_id),check(expires_at>created_at),foreign key(org_id,app_id,site_id) references kiosko_private.treasury(org_id,app_id,site_id));
+alter table kiosko_private.remote_consents enable row level security;
+revoke all on kiosko_private.remote_consents from public,anon,authenticated;
+create function kiosko_private.request_remote_consent(p_org uuid,p_app uuid,p_site uuid,p_id uuid,p_ticket uuid,p_consent boolean) returns jsonb
+language plpgsql security definer set search_path=pg_catalog as $body$
+declare r kiosko_private.remote_consents%rowtype;
+begin
+ if not kiosko_private.authorized(p_org,p_app,p_site,false) then raise exception 'scope_denied' using errcode='42501';end if;
+ if p_id is null or p_consent is distinct from true then raise exception 'consent_required' using errcode='22023';end if;
+ if not exists(select 1 from kiosko_private.support_receipts s join famille_core.support_tickets t on t.id=s.event_id where s.org_id=p_org and s.app_id=p_app and s.site_id=p_site and s.actor=auth.uid() and t.id=p_ticket and t.user_id=auth.uid() and t.status in ('open','in_progress','waiting_user') and t.deleted_at is null) then raise exception 'scope_denied' using errcode='42501';end if;
+ insert into kiosko_private.remote_consents(org_id,app_id,site_id,event_id,ticket_id,actor,expires_at) values(p_org,p_app,p_site,p_id,p_ticket,auth.uid(),clock_timestamp()+interval '15 minutes') on conflict do nothing;
+ select * into r from kiosko_private.remote_consents where org_id=p_org and app_id=p_app and event_id=p_id;
+ if r.site_id<>p_site or r.actor<>auth.uid() or r.ticket_id<>p_ticket then raise exception 'event_conflict' using errcode='23505';end if;
+ return to_jsonb(r)||jsonb_build_object('scope','support_only','finance_access',false,'audio_enabled',false,'transport_available',false);
+end $body$;
+-- F: payment claim isolated from operator declarations; pending review, canonical match read only.
+create table kiosko_private.billing_claims(org_id uuid not null,app_id uuid not null,event_id uuid not null,intent_id uuid not null references famille_core.payment_intents(id),actor uuid not null references auth.users(id),provider text not null check(provider in ('OM','MTN')),reference text not null check(reference~'^[A-Z0-9][A-Z0-9_-]{9,63}$' and reference!~'^[0-9]+$'),amount bigint not null check(amount between 1 and 9007199254740991),created_at timestamptz not null default clock_timestamp(),primary key(org_id,app_id,event_id),unique(app_id,provider,reference),foreign key(org_id,app_id) references famille_core.organization_apps(organization_id,app_id));
+alter table kiosko_private.billing_claims enable row level security;
+revoke all on kiosko_private.billing_claims from public,anon,authenticated;
+create function kiosko_private.declare_billing_claim(p_org uuid,p_app uuid,p_id uuid,p_intent uuid,p_provider text,p_reference text,p_amount bigint) returns jsonb
+language plpgsql security definer set search_path=pg_catalog as $body$
+declare r kiosko_private.billing_claims%rowtype;expected bigint;
+begin
+ perform kiosko_private.billing_snapshot(p_org,p_app);
+ if p_id is null or p_intent is null or p_provider is null or p_provider not in ('OM','MTN') or p_reference is null or upper(trim(p_reference))!~'^[A-Z0-9][A-Z0-9_-]{9,63}$' or trim(p_reference)~'^[0-9]+$' or p_amount is null or p_amount not between 1 and 9007199254740991 then raise exception 'invalid_claim' using errcode='22023';end if;
+ select i.expected_amount_fcfa into expected from famille_core.payment_intents i join famille_core.subscriptions s on s.id=i.subscription_id where i.id=p_intent and s.organization_id=p_org and s.app_id=p_app and i.status in ('pending','submitted','matched');
+ if not found then raise exception 'scope_denied' using errcode='42501';end if;
+ insert into kiosko_private.billing_claims values(p_org,p_app,p_id,p_intent,auth.uid(),p_provider,upper(trim(p_reference)),p_amount,clock_timestamp()) on conflict(org_id,app_id,event_id) do nothing;
+ select * into r from kiosko_private.billing_claims where org_id=p_org and app_id=p_app and event_id=p_id;
+ if r.actor<>auth.uid() or r.intent_id<>p_intent or r.provider<>p_provider or r.reference<>upper(trim(p_reference)) or r.amount<>p_amount then raise exception 'event_conflict' using errcode='23505';end if;
+ return to_jsonb(r)||jsonb_build_object('status','pending_manual_review','amount_matches',p_amount=expected,'subscription_activated',false);
+end $body$;
+create function kiosko_private.billing_claim_snapshot(p_org uuid,p_app uuid) returns jsonb
+language plpgsql stable security definer set search_path=pg_catalog as $body$
+begin
+ perform kiosko_private.billing_snapshot(p_org,p_app);
+ return jsonb_build_object('org_id',p_org,'app_id',p_app,'rows',coalesce((select jsonb_agg(to_jsonb(q)) from (select c.event_id,c.intent_id,c.provider,c.reference,c.amount::text as amount_xaf,case when exists(select 1 from famille_core.payment_matches m where m.payment_intent_id=i.id and m.provider=c.provider and m.transaction_reference=c.reference and m.amount_fcfa=c.amount and m.amount_fcfa=i.expected_amount_fcfa and m.status='confirmed' and i.status='matched' and m.verified_at is not null and m.verified_by is not null) then 'canonical_match' else 'pending_manual_review' end as status from kiosko_private.billing_claims c join famille_core.payment_intents i on i.id=c.intent_id where c.org_id=p_org and c.app_id=p_app order by c.created_at desc,c.event_id limit 100)q),'[]'::jsonb),'activation_available',false);
+end $body$;
+revoke all on function kiosko_private.grant_site_delegation(uuid,uuid,uuid,uuid,uuid,timestamptz),kiosko_private.revoke_site_delegation(uuid,uuid,uuid,uuid),kiosko_private.issue_capture_lease(uuid,uuid,uuid),kiosko_private.check_capture_lease(uuid,uuid,uuid,uuid),kiosko_private.use_points(uuid,uuid,uuid,uuid,uuid,bigint),kiosko_private.close_support_ticket(uuid,uuid,uuid,uuid),kiosko_private.request_remote_consent(uuid,uuid,uuid,uuid,uuid,boolean),kiosko_private.declare_billing_claim(uuid,uuid,uuid,uuid,text,text,bigint),kiosko_private.billing_claim_snapshot(uuid,uuid) from public,anon,authenticated;
+grant execute on function kiosko_private.grant_site_delegation(uuid,uuid,uuid,uuid,uuid,timestamptz),kiosko_private.revoke_site_delegation(uuid,uuid,uuid,uuid),kiosko_private.issue_capture_lease(uuid,uuid,uuid),kiosko_private.check_capture_lease(uuid,uuid,uuid,uuid),kiosko_private.use_points(uuid,uuid,uuid,uuid,uuid,bigint),kiosko_private.close_support_ticket(uuid,uuid,uuid,uuid),kiosko_private.request_remote_consent(uuid,uuid,uuid,uuid,uuid,boolean),kiosko_private.declare_billing_claim(uuid,uuid,uuid,uuid,text,text,bigint),kiosko_private.billing_claim_snapshot(uuid,uuid) to authenticated;
+commit;

@@ -1,5 +1,14 @@
 // Generated from exact 0001–0008 candidate signatures; not an authorization boundary.
 export const operations=Object.freeze({
+"grant_site_delegation":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_id":"uuid","p_member":"uuid","p_expires":"timestamptz"},
+"revoke_site_delegation":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_id":"uuid"},
+"issue_capture_lease":{"p_org":"uuid","p_app":"uuid","p_site":"uuid"},
+"check_capture_lease":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_lease":"uuid"},
+"use_points":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_id":"uuid","p_award":"uuid","p_points":"bigint"},
+"close_support_ticket":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_id":"uuid"},
+"request_remote_consent":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_id":"uuid","p_ticket":"uuid","p_consent":"boolean"},
+"declare_billing_claim":{"p_org":"uuid","p_app":"uuid","p_id":"uuid","p_intent":"uuid","p_provider":"text","p_reference":"text","p_amount":"bigint"},
+"billing_claim_snapshot":{"p_org":"uuid","p_app":"uuid"},
 "configure_declarations":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_id":"uuid","p_mode":"text","p_above":"bigint","p_om_bps":"integer","p_mtn_bps":"integer"},
 "declare_operation":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_id":"uuid","p_network":"text","p_kind":"text","p_amount":"bigint","p_reference":"text","p_observed":"bigint","p_occurred":"timestamptz"},
 "review_declaration":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_id":"uuid","p_decision":"text"},
