@@ -70,4 +70,18 @@ class LivingRootNavigationTest{
   val closed=b.closeDirect(b.revision)
   assertEquals(3,closed.back(closed.revision).selected)
  }
+ @Test fun scrollResetOnlyForExplicitEntryNotBackOrDirectReturn(){
+  val finance=LivingRootNavigation().navigate(2)
+  val account=finance.navigate(4)
+  assertEquals(finance.scrollResetSerial+1,account.scrollResetSerial)
+  val faq=account.openDirect(LivingDirectDestination.FAQ,"owner")
+  assertEquals(account.scrollResetSerial,faq.scrollResetSerial)
+  val closed=faq.closeDirect(faq.revision)
+  assertEquals(account.scrollResetSerial,closed.scrollResetSerial)
+  val returned=closed.back(closed.revision)
+  assertEquals(2,returned.selected)
+  assertEquals(account.scrollResetSerial,returned.scrollResetSerial)
+  assertEquals(returned,returned.navigate(99))
+  assertEquals(returned.scrollResetSerial+1,returned.navigate(2).scrollResetSerial)
+ }
 }
