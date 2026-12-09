@@ -51,6 +51,17 @@ begin
  when 'declaration_policy' then
   if not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
   select coalesce(jsonb_agg(to_jsonb(q)),'[]'::jsonb) into rows from (select event_id,mode,review_above,om_bps,mtn_bps,created_at from kiosko_private.declaration_policies where org_id=p_org and app_id=p_app and site_id=p_site order by created_at desc,event_id desc limit 1)q;
+ when 'services' then
+  select coalesce(jsonb_agg(to_jsonb(q)),'[]'::jsonb) into rows from (select event_id,provider,name,recurring,lead_days,commission_bps from kiosko_private.service_catalog where org_id=p_org and app_id=p_app and site_id=p_site order by name,event_id limit p_limit+1)q;
+ when 'service_accounts' then
+  if not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
+  select coalesce(jsonb_agg(to_jsonb(q)),'[]'::jsonb) into rows from (select a.event_id,a.service_id,a.customer_id,a.account_ref,a.due_on,a.reminders,a.version,c.name customer_name,s.name service_name from kiosko_private.service_accounts a join kiosko_private.customers c on (c.org_id,c.app_id,c.site_id,c.customer_id)=(a.org_id,a.app_id,a.site_id,a.customer_id) join kiosko_private.service_catalog s on (s.org_id,s.app_id,s.site_id,s.event_id)=(a.org_id,a.app_id,a.site_id,a.service_id) where a.org_id=p_org and a.app_id=p_app and a.site_id=p_site order by a.event_id limit p_limit+1)q;
+ when 'service_payments' then
+  if not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
+  select coalesce(jsonb_agg(to_jsonb(q)),'[]'::jsonb) into rows from (select event_id,actor,provider,amount,reference,channel,occurred_on,next_due,status,reason,commission_estimate,commission_actual from kiosko_private.service_payments where org_id=p_org and app_id=p_app and site_id=p_site order by created_at desc,event_id limit p_limit+1)q;
+ when 'attendance' then
+  if not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
+  select coalesce(jsonb_agg(to_jsonb(q)),'[]'::jsonb) into rows from (select e.event_id,s.name staff_name,e.kind,e.recorded_at,e.actor from kiosko_private.attendance_events e join kiosko_private.staff_profiles s on (s.org_id,s.app_id,s.site_id,s.staff_id)=(e.org_id,e.app_id,e.site_id,e.staff_id) where e.org_id=p_org and e.app_id=p_app and e.site_id=p_site order by e.recorded_at desc,e.event_id limit p_limit+1)q;
  else raise exception 'unknown_section' using errcode='22023';
  end case;
  return jsonb_build_object('org_id',p_org,'app_id',p_app,'site_id',p_site,'section',p_section,'truncated',jsonb_array_length(rows)>p_limit,'rows',case when jsonb_array_length(rows)>p_limit then rows-p_limit else rows end);

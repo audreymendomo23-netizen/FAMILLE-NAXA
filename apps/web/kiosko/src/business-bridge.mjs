@@ -1,7 +1,13 @@
 import {validateArgs} from './rpc-transport.mjs';
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const sections=['products','suppliers','customers','staff','planning','pay','loyalty','journal','expenses','commissions','transfers','sales','settlements','declarations','declaration_policy'];
+const sections=['products','suppliers','customers','staff','planning','pay','loyalty','journal','expenses','commissions','transfers','sales','settlements','declarations','declaration_policy','services','service_accounts','service_payments','attendance'];
 const writes={
+ create_service:['event_id','p_id',{provider:'p_provider',name:'p_name',recurring:'p_recurring',lead_days:'p_lead',commission_bps:'p_bps'}],
+ link_service_customer:['event_id','p_id',{service_id:'p_service',customer_id:'p_customer',account_ref:'p_account',initial_due_on:'p_due',reminders:'p_reminders'}],
+ declare_service_payment:['event_id','p_id',{account_id:'p_account',amount:'p_amount',reference:'p_reference',channel:'p_channel',occurred_on:'p_occurred',next_due:'p_next_due',expected_version:'p_version'}],
+ review_service_payment:['event_id','p_id',{},null,'reviewer'],
+ service_commission:['event_id','p_id',{commission_actual:'p_amount'},null,'commission_actor'],
+
  configure_declarations:['event_id','p_id',{mode:'p_mode',review_above:'p_above',om_bps:'p_om_bps',mtn_bps:'p_mtn_bps'}],
  declare_operation:['event_id','p_id',{network:'p_network',kind:'p_kind',amount:'p_amount',reference:'p_reference',observed_after:'p_observed'}],
  review_declaration:['event_id','p_id',{},null,'reviewer'],
@@ -34,13 +40,14 @@ export function createBusinessBridge(s,invoke){
  async records(section,limit=100){if(!sections.includes(section)||!Number.isInteger(limit)||limit<1||limit>100)throw Error('INVALID_SECTION');const r=await invoke('workspace_records',{...scope,p_section:section,p_limit:limit});if(r?.org_id!==s.orgId||r.app_id!==s.appId||r.site_id!==s.siteId||r.section!==section||typeof r.truncated!=='boolean'||!Array.isArray(r.rows)||r.rows.length>limit)throw Error('INVALID_RECORDS');return r},
  prepare(op,fields,id){const spec=Object.hasOwn(writes,op)?writes[op]:null;if(!spec||!uuid.test(id)||Object.keys(fields).some(k=>['p_org','p_app','p_site','p_id','p_event'].includes(k)))throw Error('INVALID_OPERATION');const args={...fields,...scope,[spec[1]]:id};validateArgs(op,args);return Object.freeze({op,args:Object.freeze(args)})},
  async submit(request){const {op,args}=request;const spec=Object.hasOwn(writes,op)?writes[op]:null;if(!spec||args.p_org!==s.orgId||args.p_app!==s.appId||args.p_site!==s.siteId)throw Error('INVALID_SCOPE');validateArgs(op,args);const r=await invoke(op,args);if(r?.org_id!==s.orgId||r.app_id!==s.appId||r.site_id!==s.siteId||r[spec[4]??'actor']!==s.userId||r[spec[0]]!==args[spec[1]]||spec[3]&&r.status!==spec[3])throw Error('RECEIPT_MISMATCH');
- for(const [key,param] of Object.entries(spec[2])){let expected=args[param];if(typeof expected==='string'&&['p_name','p_reference','p_sku','p_ref','p_terms','p_reason','p_subject','p_description'].includes(param))expected=(param==='p_sku'||op==='declare_operation'&&param==='p_reference')?expected.trim().toUpperCase():expected.trim();if(op==='declare_operation'&&param==='p_reference'&&expected==='')expected=null;if(r[key]!==expected)throw Error('RECEIPT_MISMATCH')}
+ for(const [key,param] of Object.entries(spec[2])){let expected=args[param];if(typeof expected==='string'&&['p_name','p_reference','p_sku','p_ref','p_terms','p_reason','p_subject','p_description'].includes(param))expected=(param==='p_sku'||op==='declare_operation'&&param==='p_reference')?expected.trim().toUpperCase():expected.trim();if(op==='declare_operation'&&param==='p_reference'&&expected==='')expected=null;if((op==='create_service'&&param==='p_provider')||(op==='link_service_customer'&&param==='p_account')||(op==='declare_service_payment'&&param==='p_reference'))expected=expected.trim().toUpperCase();if(['p_due','p_next_due','p_reference'].includes(param)&&['link_service_customer','declare_service_payment'].includes(op)&&expected==='')expected=null;if(r[key]!==expected)throw Error('RECEIPT_MISMATCH')}
  if(op==='declare_operation'&&(Date.parse(r.occurred_at)!==Date.parse(args.p_occurred)||r.source!=='manual_declaration'||r.operator_verified!==false||!['ready_for_review','needs_review','recorded_internal','rejected'].includes(r.status)))throw Error('RECEIPT_MISMATCH');
  if(op==='review_declaration'&&(r.operator_verified!==false||r.source!=='manual_declaration'||(args.p_decision==='record'?r.status!=='recorded_internal'||r.journal_id!==args.p_id:r.status!=='rejected'||r.reason!==args.p_decision)))throw Error('RECEIPT_MISMATCH');
  if(['declare_sale_settlement','review_sale_settlement'].includes(op)&&(r.external_payment_verified!==false||!['declared','reviewed_internal'].includes(r.status)))throw Error('RECEIPT_MISMATCH');
  if(op==='award_loyalty'&&(r.external_reward_issued!==false||r.cash_value_xaf!=='0'||!Number.isSafeInteger(r.points)||r.points<=0))throw Error('RECEIPT_MISMATCH');
  if(op==='submit_support'&&(r.source!=='famille_core'||!['open','in_progress','waiting_user','resolved','closed'].includes(r.status)))throw Error('RECEIPT_MISMATCH');
  if(op==='publish_shift'&&(Date.parse(r.starts_at)!==Date.parse(args.p_start)||Date.parse(r.ends_at)!==Date.parse(args.p_end)))throw Error('RECEIPT_MISMATCH');
- if(Object.hasOwn(args,'p_version')&&r.result_version!==args.p_version+1)throw Error('RECEIPT_MISMATCH');return r}
+ if(['declare_service_payment','review_service_payment','service_commission'].includes(op)&&(r.provider_verified!==false||r.treasury_changed!==false||!['needs_review','recorded_internal','rejected'].includes(r.status)))throw Error('RECEIPT_MISMATCH');if(op==='review_service_payment'&&r.status!==(args.p_decision==='record'?'recorded_internal':'rejected'))throw Error('RECEIPT_MISMATCH');
+ if(op!=='declare_service_payment'&&Object.hasOwn(args,'p_version')&&r.result_version!==args.p_version+1)throw Error('RECEIPT_MISMATCH');return r}
  })
 }

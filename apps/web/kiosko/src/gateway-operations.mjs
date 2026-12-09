@@ -1,5 +1,12 @@
 // Generated from exact 0001–0008 candidate signatures; not an authorization boundary.
 export const operations=Object.freeze({
+"create_service":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_id":"uuid","p_provider":"text","p_name":"text","p_recurring":"boolean","p_lead":"integer","p_bps":"integer"},
+"link_service_customer":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_id":"uuid","p_service":"uuid","p_customer":"uuid","p_account":"text","p_due":"text","p_reminders":"boolean"},
+"declare_service_payment":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_id":"uuid","p_account":"uuid","p_amount":"bigint","p_reference":"text","p_channel":"text","p_occurred":"date","p_next_due":"text","p_version":"bigint"},
+"review_service_payment":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_id":"uuid","p_decision":"text"},
+"service_commission":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_id":"uuid","p_amount":"bigint"},
+"service_reminder_center":{"p_org":"uuid","p_app":"uuid","p_site":"uuid"},
+"mark_service_contacted":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_id":"uuid"},
 "submit_capture_declaration":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_lease":"uuid","p_id":"uuid","p_network":"text","p_kind":"text","p_amount":"bigint","p_reference":"text","p_observed":"bigint","p_occurred":"timestamptz"},
 "grant_site_delegation":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_id":"uuid","p_member":"uuid","p_expires":"timestamptz"},
 "revoke_site_delegation":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_id":"uuid"},
