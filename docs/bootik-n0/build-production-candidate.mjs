@@ -42,5 +42,11 @@ const parts=files.map(path=>{
  return '-- Source: '+path+'\n'+sql;
 });
 if(seen.size!==roles.size)throw Error('Role set changed');
-const checks=readFileSync(new URL('./production-isolation.sql',import.meta.url),'utf8');
+let checks=readFileSync(new URL('./production-isolation.sql',import.meta.url),'utf8');
+if(preIdentity){
+ // Legacy fixture lacks Identity V2 objects by design. Retain all other isolation checks.
+ checks=checks.replace(/^ if not has_function_privilege\('bootik_runtime','bootik\.bk_reserve_activation_attempt[^\n]*\n/m,'')
+ .replace(/^ if has_any_column_privilege\('bootik_runtime','bootik\.bk_retired_identifiers[^\n]*\n/m," if has_column_privilege('bootik_security_runtime','bootik.bk_credentials','verifier_hex','SELECT') then raise exception 'BOOTIK_ALIAS_ROLE_SCOPE';end if;\n");
+ if(checks.includes('bk_reserve_activation_attempt')||checks.includes('bk_retired_identifiers'))throw Error('LEGACY_ISOLATION_FIXTURE_DRIFT');
+}
 process.stdout.write('begin;\n'+parts.join('\n\n')+'\n'+checks+'\ncommit;\n');
