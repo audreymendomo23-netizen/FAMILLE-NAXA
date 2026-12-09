@@ -32,9 +32,12 @@ export function replicaTotals(state){
 }
 // Convert only explicit local finance declarations and locks. Local review is not a server event.
 export function financeEventsFromLocal(s,scope){
- if(!scopeOk(scope)||!Array.isArray(s?.outbox))return null;
- const out=[],known=new Set(),cancelled=new Set((s.launchDossiers??[]).filter(x=>x.farmId===scope.siteId&&x.domain==='journal'&&x.status==='cancelled').map(x=>x.id));
- for(const row of s.outbox){const c=row.command,p=c?.payload;if(c?.farmId!==scope.siteId||p?.domain!=='journal'||cancelled.has(c.entityId))continue;
+ if(!scopeOk(scope))return null;return preflightFinanceLocal(s,scope.siteId);
+}
+export function preflightFinanceLocal(s,siteId){
+ if(!uuid(siteId)||!Array.isArray(s?.outbox))return null;
+ const out=[],known=new Set(),cancelled=new Set((s.launchDossiers??[]).filter(x=>x.farmId===siteId&&x.domain==='journal'&&x.status==='cancelled').map(x=>x.id));
+ for(const row of s.outbox){const c=row.command,p=c?.payload;if(c?.farmId!==siteId||p?.domain!=='journal'||cancelled.has(c.entityId))continue;
   if(c.kind==='launch.create'){const f=p.fields;if(!uuid(c.id)||!uuid(c.entityId)||!f||!date(f.f0)||!kinds.includes(f.f1)||!Number.isSafeInteger(f.f2)||f.f2<=0||!label(f.f3)||known.has(c.entityId))return null;known.add(c.entityId);out.push({eventId:c.id,entryId:c.entityId,expectedVersion:0,command:{kind:'record',date:f.f0,nature:f.f1,amountXaf:f.f2,reference:f.f3.trim()}})}
   else if(c.kind==='launch.decide'&&p.action==='lock_journal'){if(!uuid(c.id)||!known.has(c.entityId)||!date(p.date)||!label(p.reference)||p.confirm!==true)return null;out.push({eventId:c.id,entryId:c.entityId,expectedVersion:1,command:{kind:'lock',date:p.date,reference:p.reference.trim()}})}
  }

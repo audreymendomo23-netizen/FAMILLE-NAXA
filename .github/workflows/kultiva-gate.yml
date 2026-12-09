@@ -105,6 +105,8 @@ jobs:
           cat apps/kultiva/backend-candidate/finance-sync.sql apps/kultiva/backend-candidate/finance-sync-test.sql | docker exec -i ${{ job.services.postgres.id }} psql -U postgres -d postgres -v ON_ERROR_STOP=1
       - name: Finance journal HTTP roundtrip and revocation
         run: python3 apps/kultiva/backend-candidate/finance_http_test.py ${{ job.services.postgres.id }}
+      - name: My NAXA donor subscription contract candidate
+        run: node --test apps/kultiva/backend-candidate/subscription-candidate.test.mjs
       - name: Vision evaluation metrics fixture
         run: python3 apps/kultiva/backend-candidate/vision_eval_test.py
 
