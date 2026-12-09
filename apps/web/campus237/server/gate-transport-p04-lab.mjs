@@ -18,8 +18,9 @@ export function openGateTransportP04Lab({filename,resolveBadge,resolveRecipients
     let valid=false;try{valid=verify(null,badgeSigningBytes(b.badge),b.publicKey,b.signature)}catch{}if(!valid)return deny('SIGNATURE');
     const badge={...b.badge,signatureVerified:true},school=badge.schoolId,student=badge.studentId,channel=trip?'bus':'gate',tripId=trip?.id??'',digest=hash(JSON.stringify([actor.id,actor.deviceId,event,channel,tripId,student]));
     const prior=db.prepare('SELECT digest FROM scans WHERE school=? AND id=?').get(school,event.id);if(prior)return prior.digest===digest?{status:'committed',replayed:true}:{status:'rejected',reason:'COLLISION'};
-    const previous=latest(school,student,channel,tripId);
-    const result=trip?transportScan({trip,assignment,actor,event:{...event,badgeVerified:true},previous,seenIds:[]}):gateEvent({badge,actor,event:{...event,pickupVerified:event.pickupRequired===true?resolvePickup(badge,actor,event)===true:false},previous,seenEventIds:[]});
+    const priorScan=latest(school,student,channel,tripId),previous=priorScan?{...priorScan,at:priorScan.occurredAt}:null;
+    if(!trip&&event.direction==='exit'&&typeof b.pickupRequired!=='boolean')return deny('PICKUP_POLICY_REQUIRED');
+    const result=trip?transportScan({trip,assignment,actor,event:{...event,badgeVerified:true},previous,seenIds:[]}):gateEvent({badge,actor,event:{...event,pickupRequired:b.pickupRequired===true,pickupVerified:b.pickupRequired===true&&event.direction==='exit'?resolvePickup(badge,actor,event)===true:false},previous,seenEventIds:[]});
     if(trip&&assignment?.studentId!==student)return deny('BADGE_STUDENT');
     if(!['ready_for_server_transaction','offline_pending'].includes(result.status))return result;
     const saved={...result,status:'committed',delayed:event.online===false};db.prepare('INSERT INTO scans VALUES(?,?,?,?,?,?,?,?)').run(school,event.id,student,channel,tripId,event.at,digest,JSON.stringify(saved));
