@@ -160,3 +160,6 @@ Verdict : incréments enregistrés, B24/B25/M18 restent PARTIELS jusqu'aux preuv
 
 ## 09/12/2026 — B35 journal métier Web
 48311038679 8/8 SUCCESS. Raccordement du journal chiffré avant envoi aux écritures des onze sections connectées, transferts compris, namespace séparé de caisse, restauration après autorisation serveur et même identifiant local, suppression seulement après validation par bridge existant. Tests mémoire/WebCrypto ; navigateur réel, coordination multi-onglets inter-journaux et résolution des refus non attestées. Budget reconnu par contrat mais UI budget création non branchée. Aucun SMS ni production.
+
+### B34 : six écritures Android raccordées
+Création article/fournisseur/client/personnel, déclaration charge et commission ; champs fermés, scope et acteur serveur, reçu exact, même requête en mémoire, navigation bloquée pendant incertitude. Les autres écritures et persistance de ces nouvelles commandes natives après arrêt du processus restent ouvertes (ne pas utiliser pour production). B35 correction du nombre de types (18). Tests JVM ajoutés, nouvelle qualification non attestée.

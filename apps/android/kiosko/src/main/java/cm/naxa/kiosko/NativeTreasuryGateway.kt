@@ -16,7 +16,7 @@ class NativeTreasuryGateway(origin:String,private val publishableKey:String,priv
   endpoint=URL(u,"/rest/v1/rpc/kiosko_gateway")
  }
  private suspend fun call(op:String,args:JSONObject,actor:String?):JSONObject{
-  require(op in setOf("workspace_context","read_treasury","post_manual","workspace_records"))
+  require(op in setOf("workspace_context","read_treasury","post_manual","workspace_records")||op in NativeBusinessWritePolicy.fields)
   val access=token();require(access.length>=20&&access.none{it.isWhitespace()})
   val body=JSONObject().put("p_operation",op).put("p_args",args).put("p_actor",actor?:JSONObject.NULL).toString().toByteArray(Charsets.UTF_8)
   return withContext(Dispatchers.IO){
@@ -54,6 +54,13 @@ class NativeTreasuryGateway(origin:String,private val publishableKey:String,priv
   check(j.get("truncated") is Boolean)
   val fields=NativeBusinessPolicy.fields.getValue(section)
   return NativeBusinessRecords((0 until rows.length()).map{i->val row=rows.getJSONObject(i);fields.associateWith{k->val v=row.get(k);check(v==JSONObject.NULL||v is String||v is Int||v is Long||v is Boolean);if(v==JSONObject.NULL)"—" else if(v is Boolean)if(v)"Oui" else "Non" else v.toString()}},j.getBoolean("truncated"))
+ }
+ suspend fun writeBusiness(s:TreasuryScope,c:BusinessWrite){
+  check(TreasuryContract.valid(s,TreasuryCommand(s.userId,"open",null,0,0)))
+  val checked=NativeBusinessWritePolicy.prepare(c.op,c.id,c.fields.mapValues{it.value.toString()});check(checked==c)
+  val p=args(s).put("p_id",c.id);c.fields.forEach{(k,v)->p.put(k,v)}
+  val j=call(c.op,p,s.userId);val r=j.keys().asSequence().associateWith{j.get(it)}
+  check(NativeBusinessWritePolicy.accepts(s,c,r)){"RECEIPT_MISMATCH"}
  }
  suspend fun post(s:TreasuryScope,c:TreasuryCommand):TreasuryReceipt{
   check(TreasuryContract.valid(s,c))
