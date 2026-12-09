@@ -37,7 +37,8 @@ internal fun bounds(period:String):Pair<String,String>{val d=LocalDate.parse(day
  var pushRegistered by remember{mutableStateOf(false)}
  var phone by remember{mutableStateOf("")};var password by remember{mutableStateOf("")};var inviteRequest by remember{mutableStateOf("")};var inviteToken by remember{mutableStateOf("")};var authStage by remember{mutableStateOf("login")};var confirmPassword by remember{mutableStateOf("")};var firstUsePassword by remember{mutableStateOf("")};var showPassword by remember{mutableStateOf(false)};var securityOptions by remember{mutableStateOf(false)}
  var history by remember{mutableStateOf(listOf("Accueil"))}
- val navPolicy=remember(site?.optString("role")){GrilladNavigationPolicy(site?.optString("role"))}
+ val soloOwner=grilladOrganizationContext(site,session,data?.optJSONObject("pilotage")).let{it.owner&&it.actual=="solo"}
+ val navPolicy=remember(site?.optString("role"),soloOwner){GrilladNavigationPolicy(site?.optString("role"),soloOwner)}
  val page=history.lastOrNull()?.takeIf(navPolicy::permits)?:"Accueil"
  LaunchedEffect(site?.optString("role"),site?.optString("site")){history=listOf("Accueil")}
  fun navigate(value:String){history=grilladNavigate(history,value,navPolicy)}
