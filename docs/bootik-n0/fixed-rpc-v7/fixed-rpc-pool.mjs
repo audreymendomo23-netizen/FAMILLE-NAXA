@@ -15,7 +15,7 @@ export function createFixedRpcPool({role,catalog,url,service,fetcher=fetch}){
   const res=await fetcher(url.replace(/\/$/,'')+'/rest/v1/rpc/bootik_rpc_'+e.id,{method:'POST',headers:{apikey:service,authorization:'Bearer '+service,'content-type':'application/json'},body:JSON.stringify(body),redirect:'error',cache:'no-store',signal:AbortSignal.timeout(15000)});
   if(!res.ok){
    const raw=await res.json().catch(()=>null);
-   const codes=new Set(['42501','23505']);const messages=new Set(["BOOTIK_IDEMPOTENCY_CONFLICT","BOOTIK_STOCK_INSUFFICIENT","BOOTIK_LOT_UNAVAILABLE","BOOTIK_ENTITLEMENT_REQUIRED","BOOTIK_BALANCE_DENIED","BOOTIK_ACTIVITY_INACTIVE","BOOTIK_ITEM_UNAVAILABLE","BOOTIK_PRICE_MISMATCH","BOOTIK_FRACTIONAL_XAF","BOOTIK_INVALID_SALE","BOOTIK_INVALID_UNIT","BOOTIK_FEFO_REQUIRED"]);
+   const codes=new Set(['42501','23505']);const messages=new Set(["BOOTIK_IDEMPOTENCY_CONFLICT","BOOTIK_STOCK_INSUFFICIENT","BOOTIK_LOT_UNAVAILABLE","BOOTIK_ENTITLEMENT_REQUIRED","BOOTIK_BALANCE_DENIED","BOOTIK_ACTIVITY_INACTIVE","BOOTIK_ITEM_UNAVAILABLE","BOOTIK_PRICE_MISMATCH","BOOTIK_FRACTIONAL_XAF","BOOTIK_INVALID_SALE","BOOTIK_INVALID_UNIT","BOOTIK_FEFO_REQUIRED","BOOTIK_STOCK_VERSION_CONFLICT","BOOTIK_STOCK_EVENT_INVALID"]);
    const err=new Error(messages.has(raw?.message)?raw.message:'BOOTIK_RPC_REJECTED');
    if(codes.has(raw?.code))err.code=raw.code;throw err;
   }

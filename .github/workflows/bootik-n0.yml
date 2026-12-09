@@ -43,6 +43,22 @@ jobs:
           node docs/bootik-n0/fixed-rpc-v7/assemble.mjs "$RUNNER_TEMP/bootik-fixed-rpc"
           cd "$RUNNER_TEMP/bootik-fixed-rpc"
           deno check index.ts
+      - name: Real PostgREST HTTP qualification (disposable)
+        env:
+          PGPASSWORD: test
+        run: |
+          set -euo pipefail
+          psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f docs/bootik-n0/edge-throttle.sql
+          psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f docs/bootik-n0/fixed-rpc-v7/v6-baseline.fixture.sql
+          psql -h localhost -U postgres -v ON_ERROR_STOP=1 -c "create role f01_authenticator login noinherit password 'test-only'; grant anon, authenticated, service_role to f01_authenticator;"
+          export F01_JWT_SECRET="$(openssl rand -hex 32)"
+          echo "::add-mask::$F01_JWT_SECRET"
+          docker run --rm -d --name bootik-f01-postgrest --network host -e PGRST_DB_URI=postgres://f01_authenticator:test-only@127.0.0.1:5432/postgres -e PGRST_DB_SCHEMAS=public -e PGRST_DB_ANON_ROLE=anon -e PGRST_JWT_SECRET="$F01_JWT_SECRET" postgrest/postgrest:v16.7
+          trap 'docker logs bootik-f01-postgrest || true; docker rm -f bootik-f01-postgrest || true' EXIT
+          for i in $(seq 1 40); do if curl -fsS http://127.0.0.1:3000/ >/dev/null; then break; fi; sleep 1; done
+          cp docs/bootik-n0/fixed-rpc-v7/http.test.mjs "$RUNNER_TEMP/bootik-fixed-rpc/http.test.mjs"
+          cd "$RUNNER_TEMP/bootik-fixed-rpc"
+          node --test http.test.mjs
   contracts:
     runs-on: ubuntu-24.04
     services:
