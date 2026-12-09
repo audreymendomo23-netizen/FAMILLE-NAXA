@@ -249,6 +249,8 @@ end $$;
 revoke all on function famille_core.is_admin() from public,anon,authenticated;
 grant execute on function famille_core.is_admin() to authenticated;
 revoke all on function famille_core.has_app_access(uuid) from public,anon,authenticated;
+-- Narrow self-only boolean helper; the body is scoped to auth.uid(). No anon/PUBLIC grant.
+grant execute on function famille_core.has_app_access(uuid) to authenticated;
 revoke all on function famille_core.can_read_financial_aggregates(uuid,uuid) from public,anon,authenticated;
 revoke all on function famille_core.can_manage_billing(uuid,uuid) from public,anon,authenticated;
 grant execute on function famille_core.can_manage_billing(uuid,uuid) to authenticated;

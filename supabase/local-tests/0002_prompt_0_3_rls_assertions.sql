@@ -4,6 +4,12 @@ insert into auth.users(id,email) values ('10000000-0000-0000-0000-000000000001',
 -- This isolated matrix runs against drafts 0001 + migration 0002 + contextual draft 0003.
 -- Its existing platform_admin role assignment below is the authority used by is_admin().
 -- No global family_admins table is created or required in that historical schema.
+-- The newer 0004 matrix uses a distinct central-admin table when present; preserve its fixture too.
+do $fixture$ begin
+ if to_regclass('famille_core.family_admins') is not null then
+  execute $sql$insert into famille_core.family_admins(user_id,status) values('10000000-0000-0000-0000-000000000004','active') on conflict(user_id) do update set status='active',revoked_at=null$sql$;
+ end if;
+end $fixture$;
 insert into famille_core.client_app_access(user_id,app_id,status)
  select x.uid,a.id,'granted' from (values
   ('10000000-0000-0000-0000-000000000001'::uuid,'kiosko'::text),

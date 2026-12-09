@@ -84,6 +84,10 @@ create trigger admin_mutation_audit_probe_trigger after insert or update or dele
  execute function famille_core.audit_central_admin_mutation();
 grant insert on famille_test.admin_mutation_audit_probe to authenticated;
 
+-- Synthetic activation only; rolled back at the end of this isolated test.
+update famille_core.applications set status='active' where code in ('kiosko','campus237');
+select set_config('duo.fixture.kiosko_id',(select id::text from famille_core.applications where code='kiosko'),true);
+select set_config('duo.fixture.campus_id',(select id::text from famille_core.applications where code='campus237'),true);
 set role authenticated;
 select set_config('request.jwt.claim.sub','97000000-0000-0000-0000-000000000001',true);
 select set_config('request.jwt.claims','{"sub":"97000000-0000-0000-0000-000000000001","role":"authenticated","app_metadata":{}}',true);
@@ -106,30 +110,30 @@ begin
  end if;
 end $$;
 
--- Normal identities are independent and app-scoped.
+-- Normal identities are independent and app-scoped. Test app IDs must not depend on RLS visibility while changing identity.
 select set_config('request.jwt.claim.sub','97000000-0000-0000-0000-000000000002',true);
-select set_config('request.jwt.claims',jsonb_build_object('sub','97000000-0000-0000-0000-000000000002','role','authenticated','app_metadata',jsonb_build_object('active_app_id',(select id::text from famille_core.applications where code='kiosko')))::text,true);
+select set_config('request.jwt.claims',jsonb_build_object('sub','97000000-0000-0000-0000-000000000002','role','authenticated','app_metadata',jsonb_build_object('active_app_id',current_setting('duo.fixture.kiosko_id')))::text,true);
 do $$
 begin
  if famille_core.is_admin() then raise exception 'ordinary Kiosko user became central admin'; end if;
- if famille_core.current_app_id() is distinct from (select id from famille_core.applications where code='kiosko') then raise exception 'Kiosko identity has wrong app context'; end if;
- if not famille_core.has_app_access((select id from famille_core.applications where code='kiosko')) then raise exception 'Kiosko assigned app access missing: uid %, claim %, visible grants %',auth.uid(),famille_core.current_app_id(),(select count(*) from famille_core.client_app_access where user_id=auth.uid()); end if;
- if famille_core.has_app_access((select id from famille_core.applications where code='campus237')) then raise exception 'Kiosko identity crossed into Campus237'; end if;
+ if famille_core.current_app_id() is distinct from current_setting('duo.fixture.kiosko_id')::uuid then raise exception 'Kiosko identity has wrong app context'; end if;
+ if not famille_core.has_app_access(current_setting('duo.fixture.kiosko_id')::uuid) then raise exception 'Kiosko assigned app access missing: uid %, claim %, visible grants %',auth.uid(),famille_core.current_app_id(),(select count(*) from famille_core.client_app_access where user_id=auth.uid()); end if;
+ if famille_core.has_app_access(current_setting('duo.fixture.campus_id')::uuid) then raise exception 'Kiosko identity crossed into Campus237'; end if;
 end $$;
 
 select set_config('request.jwt.claim.sub','97000000-0000-0000-0000-000000000003',true);
-select set_config('request.jwt.claims',jsonb_build_object('sub','97000000-0000-0000-0000-000000000003','role','authenticated','app_metadata',jsonb_build_object('active_app_id',(select id::text from famille_core.applications where code='campus237')))::text,true);
+select set_config('request.jwt.claims',jsonb_build_object('sub','97000000-0000-0000-0000-000000000003','role','authenticated','app_metadata',jsonb_build_object('active_app_id',current_setting('duo.fixture.campus_id')))::text,true);
 do $$
 begin
  if famille_core.is_admin() then raise exception 'ordinary Campus237 user became central admin'; end if;
- if famille_core.current_app_id() is distinct from (select id from famille_core.applications where code='campus237') then raise exception 'Campus237 identity has wrong app context'; end if;
- if not famille_core.has_app_access((select id from famille_core.applications where code='campus237')) then raise exception 'Campus237 assigned app access missing'; end if;
+ if famille_core.current_app_id() is distinct from current_setting('duo.fixture.campus_id')::uuid then raise exception 'Campus237 identity has wrong app context'; end if;
+ if not famille_core.has_app_access(current_setting('duo.fixture.campus_id')::uuid) then raise exception 'Campus237 assigned app access missing'; end if;
 end $$;
 
 select set_config('request.jwt.claim.sub','97000000-0000-0000-0000-000000000004',true);
-select set_config('request.jwt.claims',jsonb_build_object('sub','97000000-0000-0000-0000-000000000004','role','authenticated','app_metadata',jsonb_build_object('active_app_id',(select id::text from famille_core.applications where code='kiosko')))::text,true);
+select set_config('request.jwt.claims',jsonb_build_object('sub','97000000-0000-0000-0000-000000000004','role','authenticated','app_metadata',jsonb_build_object('active_app_id',current_setting('duo.fixture.kiosko_id')))::text,true);
 do $unassigned_access$ begin
- if famille_core.has_app_access((select id from famille_core.applications where code='kiosko')) then raise exception 'unassigned account received platform access'; end if;
+ if famille_core.has_app_access(current_setting('duo.fixture.kiosko_id')::uuid) then raise exception 'unassigned account received platform access'; end if;
 end $unassigned_access$;
 
 reset role;
