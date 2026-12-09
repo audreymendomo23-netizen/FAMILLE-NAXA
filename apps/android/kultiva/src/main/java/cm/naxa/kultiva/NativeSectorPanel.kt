@@ -36,6 +36,7 @@ private fun sectorId()=UUID.randomUUID().toString()
  s.nativeSectorEvents.filter{it.farmId==farmId}.takeLast(10).forEach{Text(it.date+" · "+it.type+" · "+it.quantity+" · "+it.note)}
  NativeFieldPanel(s,farmId,enabled,submit)
  NativeHerdSafetyPanel(s,farmId,enabled,submit)
+ NativeWorkforcePanel(s,farmId,enabled,submit)
  NativeOrganizationPanel(s,farmId,enabled,submit)
  NativeFactoryPanel(s,farmId,enabled,submit)
  NativeLogisticsPanel(s,farmId,enabled,submit)

@@ -76,6 +76,10 @@ private fun commerceId()=UUID.randomUUID().toString()
             Text(farm.name,style=MaterialTheme.typography.titleLarge);Text("Parcelles : "+t.plots+" · Cycles actifs : "+t.activeCycles)
             Text("Récoltes non affectées : "+t.unallocatedHarvestG+" g")
             Text("Valeur déclarée livrée : "+t.deliveredValueXaf+" FCFA — revenu non vérifié")
+            Text("Pointages locaux : "+NativeWorkforce.minutes(s,farm.id)+" min · "+s.nativeAttendance.count{it.farmId==farm.id}+" relevés")
+            Text("Achats réceptionnés : "+s.nativePurchases.count{it.farmId==farm.id&&it.received})
+            Text("Dossiers Doctor ouverts : "+s.nativeCare.count{x->x.farmId==farm.id&&s.nativeCareClosures.none{it.farmId==farm.id&&it.caseId==x.id}})
+            Text("Intrants : "+s.nativeInputs.count{it.farmId==farm.id}+" références · "+s.ledgerEntries.count{it.farmId==farm.id}+" écritures locales")
             Text("Prochaine action proposée : "+t.next);Text("Prévisions, diagnostic et paiements vérifiés indisponibles")
         }}}
         if(s.farms.isEmpty())item{Text("Créez d'abord une exploitation.")}

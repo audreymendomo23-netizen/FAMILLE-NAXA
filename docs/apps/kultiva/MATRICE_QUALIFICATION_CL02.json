@@ -1,0 +1,1246 @@
+{
+  "version": 1,
+  "scope": "CL02",
+  "baselineSha": "804473f2e2e89cc16f0f5ff9fb8ec168266688a1",
+  "policy": "No green without individually applicable gates and exact SHA evidence. Candidate filenames are not execution proofs.",
+  "requirements": [
+    {
+      "id": "FARM-01",
+      "baseline": "farm/geo/launch land+landSearch",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "FARM-02",
+      "baseline": "launch variety",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "FARM-03",
+      "baseline": "farm/operations plans; variété",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "FARM-04",
+      "baseline": "farm event journal; photo metadata",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "FARM-05",
+      "baseline": "operations inputs + launch supplier",
+      "status": "partial_or_unverified",
+      "evidence": [
+        {
+          "file": "operations.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeProcurement.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        }
+      ],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "FARM-06",
+      "baseline": "market lot + launch harvestGrade",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "FARM-07",
+      "baseline": "lab bilan eau + launch soil",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "FARM-08",
+      "baseline": "launch rotation",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "FARM-09",
+      "baseline": "supply equipment + launch assetCost",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "FARM-10",
+      "baseline": "lab scenario + coach",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "BIO-03",
+      "baseline": "launch focus + studio expert",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "BIO-08",
+      "baseline": "care.plan / care.complete",
+      "status": "partial_or_unverified",
+      "evidence": [
+        {
+          "file": "NativeCareFlow.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeWorkforceCareTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        }
+      ],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "BIO-09",
+      "baseline": "launch focus",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "BIO-11",
+      "baseline": "studio case",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "BIO-14",
+      "baseline": "care events/alerts; photos non conservées",
+      "status": "partial_or_unverified",
+      "evidence": [
+        {
+          "file": "NativeCareFlow.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeWorkforceCareTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        }
+      ],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "BIO-15",
+      "baseline": "case.close; prévention launch focus",
+      "status": "partial_or_unverified",
+      "evidence": [
+        {
+          "file": "NativeCareFlow.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeWorkforceCareTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        }
+      ],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "ANI-01",
+      "baseline": "sectors herd + launch animal",
+      "status": "partial_or_unverified",
+      "evidence": [
+        {
+          "file": "NativeField.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeFieldTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        }
+      ],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "ANI-02",
+      "baseline": "launch animalCare/animal; blocage sanitaire réel à construire",
+      "status": "partial_or_unverified",
+      "evidence": [
+        {
+          "file": "herd-safety.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeHerdSafety.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeFieldTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        }
+      ],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "ANI-03",
+      "baseline": "launch animalProduct + herd feed",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "ANI-04",
+      "baseline": "launch animalProduct/cold",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "AQUA-01",
+      "baseline": "sectors fish + launch pondWater",
+      "status": "partial_or_unverified",
+      "evidence": [
+        {
+          "file": "NativeField.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeFieldTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        }
+      ],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "AQUA-02",
+      "baseline": "launch fishing",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "MKT-01",
+      "baseline": "market offer + launch demand",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "MKT-02",
+      "baseline": "launch demand",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "MKT-03",
+      "baseline": "launch quote; contrats réels à construire",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "MKT-04",
+      "baseline": "market order",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "MKT-05",
+      "baseline": "market allocation + launch partialDelivery, pas de mouvement partiel réel",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "MKT-06",
+      "baseline": "launch prices",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "MKT-07",
+      "baseline": "launch dispute",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "MKT-08",
+      "baseline": "launch purchase/demand",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "LOG-01",
+      "baseline": "market delivery + launch transport/partialDelivery",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "LOG-02",
+      "baseline": "launch transport",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "LOG-03",
+      "baseline": "supply cold + launch warehouse",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "FACT-01",
+      "baseline": "supply batch",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "FACT-02",
+      "baseline": "supply batch.review + launch harvestGrade",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "TRACE-01",
+      "baseline": "supply passport + launch traceLabel; QR rendu/signature non construits",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "TRACE-03",
+      "baseline": "launch recall; pas de blocage réel",
+      "status": "partial_or_unverified",
+      "evidence": [
+        {
+          "file": "NativeRecall.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeDeliveryRecallTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        }
+      ],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "ENV-01",
+      "baseline": "launch environment/rotation; pas certification",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "FIN-01",
+      "baseline": "launch journal + financialDraftSummary, non comptabilisé",
+      "status": "partial_or_unverified",
+      "evidence": [
+        {
+          "file": "ledger.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeLedger.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        }
+      ],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "FIN-02",
+      "baseline": "cycleEconomics + launch journal",
+      "status": "partial_or_unverified",
+      "evidence": [
+        {
+          "file": "ledger.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeLedger.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        }
+      ],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "FIN-05",
+      "baseline": "launch vote/ballot + tally non officiel",
+      "status": "partial_or_unverified",
+      "evidence": [
+        {
+          "file": "NativeCoopVote.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeHerdCoopTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        }
+      ],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "FIN-06",
+      "baseline": "sectors pledge + launch vote; pas fonds",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "FIN-07",
+      "baseline": "launch purchase",
+      "status": "partial_or_unverified",
+      "evidence": [
+        {
+          "file": "procurement.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeProcurement.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "cl02_procurement.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        }
+      ],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "FIN-09",
+      "baseline": "lab scenario + launch funding; aucun crédit automatisé",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "JOB-02",
+      "baseline": "launch team",
+      "status": "partial_or_unverified",
+      "evidence": [
+        {
+          "file": "workforce.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeWorkforce.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "cl02_workforce.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeWorkforceCareTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        }
+      ],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "JOB-03",
+      "baseline": "launch matching + local shortlist",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "ACA-02",
+      "baseline": "sectors learning + launch assessment",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "ACA-03",
+      "baseline": "studio catalogue + launch assessment",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "ACA-04",
+      "baseline": "studio resource.add + canonical URL",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "ACA-05",
+      "baseline": "knowledge search + catalogue",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "ACA-06",
+      "baseline": "studio study.complete",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "ACA-11",
+      "baseline": "coachNext liens pédagogiques; personnalisation avancée ouverte",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "ACA-12",
+      "baseline": "launch assessment + study",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "EQP-01",
+      "baseline": "supply equipment/booking/hold + assetCost",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "EQP-02",
+      "baseline": "launch dispute/transport + supply booking",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "COM-01",
+      "baseline": "launch community/report, locaux",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "AI-04",
+      "baseline": "farmTwin",
+      "status": "partial_or_unverified",
+      "evidence": [
+        {
+          "file": "overview-ui.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "MarketScreen.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        }
+      ],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "COACH-01",
+      "baseline": "studio coach.create",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "COACH-02",
+      "baseline": "coachNext marché + launch demand",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "COACH-03",
+      "baseline": "launch landSearch",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "COACH-04",
+      "baseline": "garde foncière déclarée + launch land",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "COACH-05",
+      "baseline": "coachNext sol/eau + launch soil",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "COACH-06",
+      "baseline": "coachNext choix",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "COACH-07",
+      "baseline": "coach budget + launch journal",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "COACH-08",
+      "baseline": "coachNext préparation",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "COACH-09",
+      "baseline": "coachNext installation + farm",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "COACH-10",
+      "baseline": "coachNext suivi + doctor",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "COACH-11",
+      "baseline": "coachNext récolte/market",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "COACH-12",
+      "baseline": "coachNext commercialisation/bilan",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "LAB-01",
+      "baseline": "studio UI progression ZIPPLE",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "LAB-02",
+      "baseline": "experiment.create",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "LAB-03",
+      "baseline": "experiment.start témoin/variante",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "LAB-04",
+      "baseline": "pause/resume/close",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "LAB-07",
+      "baseline": "trialComparison",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "LAB-08",
+      "baseline": "simulation isolée; promotion à construire",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    },
+    {
+      "id": "LAB-09",
+      "baseline": "cycle link; autres liens à étendre",
+      "status": "partial_or_unverified",
+      "evidence": [],
+      "gates": {
+        "G1": "open",
+        "G2": "open",
+        "G3": "open",
+        "G4": "review_applicability",
+        "G5": "review_applicability",
+        "G6": "review_applicability"
+      }
+    }
+  ]
+}
