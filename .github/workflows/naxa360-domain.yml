@@ -225,6 +225,8 @@ jobs:
       - run: psql -v ON_ERROR_STOP=1 -f apps/naxa360/db/reference.sql -f apps/naxa360/db/collect-reference.sql
       - run: node apps/naxa360/collect/collect-reference.test.mjs
       - run: N360_BROWSER_MODULES="$RUNNER_TEMP/n360-browser" node apps/naxa360/collect/collect-browser.test.mjs
+      - run: psql -v ON_ERROR_STOP=1 -f apps/naxa360/db/form-studio-reference.sql
+      - run: N360_BROWSER_MODULES="$RUNNER_TEMP/n360-browser" node apps/naxa360/collect/form-studio-browser.test.mjs
   crm-reference:
     runs-on: ubuntu-24.04
     services:
