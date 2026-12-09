@@ -9,6 +9,7 @@ on:
       - 'docs/cotiz/b1/candidat-2026-11-29/apps/web/cotiz/package.json'
       - 'docs/cotiz/b2/qualification-draw-meeting/**'
       - 'docs/cotiz/b2/qualification-native-live/DrawNativeLiveTest.kt'
+      - 'docs/cotiz/ci/gradle-precompile.sh'
       - '.github/workflows/cotiz-draw-meeting.yml'
   workflow_dispatch:
 permissions:
@@ -192,7 +193,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          gradle -p "$RUNNER_TEMP/cotiz-lab" --no-daemon --max-workers=2 -PcotizB1Endpoint=https://127.0.0.1:4443/gateway -PcotizTermsVersion=fixture-b1 :cotiz:assembleDebug :cotiz:assembleDebugAndroidTest
+          bash docs/cotiz/ci/gradle-precompile.sh -p "$RUNNER_TEMP/cotiz-lab" --no-daemon --max-workers=2 -PcotizB1Endpoint=https://127.0.0.1:4443/gateway -PcotizTermsVersion=fixture-b1 :cotiz:assembleDebug :cotiz:assembleDebugAndroidTest
       - name: Démarrer Supabase local jetable et configurer MFA de test
         shell: bash
         run: |
