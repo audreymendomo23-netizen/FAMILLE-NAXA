@@ -21,6 +21,18 @@ import androidx.compose.ui.unit.dp
  var expanded by remember{mutableStateOf(false)}
  val motion=grilladDecorativeMotion()
  androidx.activity.compose.BackHandler(enabled=expanded){expanded=false}
+ // Reduced motion and low-RAM devices need no transition tree or steam canvas.
+ // Keep exactly the same semantics, dimensions and expand/collapse behavior.
+ if(!motion){
+  val detail=expanded
+  Box(Modifier.fillMaxWidth().aspectRatio(if(detail)1f else 4f/3f).clip(MaterialTheme.shapes.medium)){
+   Image(painterResource(R.drawable.grillad_auth_braise),description,
+    Modifier.matchParentSize().clickable(onClickLabel=tr(if(detail)"Fermer la photo"else"Agrandir la photo")){expanded=!detail}
+     .testTag(if(detail)"grillad.auth.photo.expanded"else"grillad.auth.photo.compact"),
+    contentScale=ContentScale.Fit)
+  }
+  return
+ }
  SharedTransitionLayout(Modifier.fillMaxWidth()){
   AnimatedContent(targetState=expanded,transitionSpec={
    if(motion)fadeIn(tween(180)) togetherWith fadeOut(tween(120))
