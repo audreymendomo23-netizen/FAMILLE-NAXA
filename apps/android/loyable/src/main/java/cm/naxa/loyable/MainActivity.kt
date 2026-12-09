@@ -222,7 +222,7 @@ class MainActivity:ComponentActivity(){
    else{val out=withContext(Dispatchers.IO){api.login(identifier,password,rememberMe)};persist(out)}
   }catch(e:CancellationException){throw e}catch(e:Exception){message=authErrorText(e,session==null&&!recovery)}finally{password="";next="";confirm="";busy=false}
  }}
- val ownProfile=remember(session?.let{localScope(it)},roleNav,lockGeneration){LivingProfileState()}
+ val ownProfile=remember(session?.let{localScope(it)},session?.role,roleNav,lockGeneration){LivingProfileState()}
  LaunchedEffect(roleNav,session?.access,lockGeneration){
   val current=session
   if(roleNav&&current!=null){
