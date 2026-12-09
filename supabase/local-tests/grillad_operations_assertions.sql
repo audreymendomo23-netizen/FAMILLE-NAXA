@@ -88,6 +88,8 @@ do $test$ declare e uuid:='c2000000-0000-0000-0000-000000000002';v jsonb;begin
  begin perform public.grillad_employee_accept(e,repeat('z',40));raise exception 'wrong invitation accepted';exception when insufficient_privilege then null;end;
  begin perform public.grillad_employee_accept(e,repeat('b',40));raise exception 'old token accepted';exception when insufficient_privilege then null;end;
  v:=public.grillad_employee_accept(e,repeat('d',40));
+ begin perform public.grillad_employee_delegation_authority(current_setting('grillad.test.org')::uuid,current_setting('grillad.test.site')::uuid);raise exception 'seller gained delegated account authority';exception when insufficient_privilege then null;end;
+ begin perform public.grillad_organization_preference(current_setting('grillad.test.org')::uuid,current_setting('grillad.test.site')::uuid,'team',0);raise exception 'seller changed owner preference';exception when insufficient_privilege then null;end;
  begin perform public.grillad_menu_design_write(current_setting('grillad.test.org')::uuid,current_setting('grillad.test.site')::uuid,2,'{"title":"Bad","accent":"#C2410C","photos":true,"logo":null,"cover":null}',true);raise exception 'seller published menu';exception when insufficient_privilege then null;end;
 
  if v->>'status'<>'processed' or public.grillad_employee_accept(e,repeat('d',40))<>v then raise exception 'employee accept replay';end if;
