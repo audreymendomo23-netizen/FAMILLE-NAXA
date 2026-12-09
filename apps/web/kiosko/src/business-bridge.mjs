@@ -2,6 +2,7 @@ import {validateArgs} from './rpc-transport.mjs';
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const sections=['products','suppliers','customers','staff','planning','pay','loyalty','journal','expenses','commissions','transfers','sales','settlements','declarations','declaration_policy','services','service_accounts','service_payments','attendance'];
 const writes={
+ set_service_reminders:['event_id','p_id',{account_id:'p_account',enabled:'p_enabled'}],
  create_service:['event_id','p_id',{provider:'p_provider',name:'p_name',recurring:'p_recurring',lead_days:'p_lead',commission_bps:'p_bps'}],
  link_service_customer:['event_id','p_id',{service_id:'p_service',customer_id:'p_customer',account_ref:'p_account',initial_due_on:'p_due',reminders:'p_reminders'}],
  declare_service_payment:['event_id','p_id',{account_id:'p_account',amount:'p_amount',reference:'p_reference',channel:'p_channel',occurred_on:'p_occurred',next_due:'p_next_due',expected_version:'p_version'}],

@@ -196,6 +196,13 @@ try{
  const commission=await invoke('service_commission',{...p,p_id:uid(172),p_amount:9});assert.equal(commission.commission_actual,9);await assert.rejects(invoke('service_commission',{...p,p_id:uid(172),p_amount:10}));
  await invoke('post_attendance',{...p,p_id:uid(175),p_staff:staff,p_kind:'out',p_version:1});const punches=(await business.records('attendance')).rows;assert.equal(punches.length,2);assert.equal(punches[0].kind,'out');await assert.rejects(invoke('post_attendance',{...p,p_id:uid(176),p_staff:staff,p_kind:'out',p_version:2}));
  console.log('PASS services CRM due reminders, deduplication, missing-reference draft, internal renewal, commission separation and attendance history');
+ const eneo={...svc,p_id:uid(177),p_provider:'ENEO',p_name:'Facture électricité',p_bps:0,p_lead:5};await invoke('create_service',eneo);
+ const eneoAccount={...link,p_id:uid(178),p_service:uid(177),p_account:'SYNTH-METER-02'};await invoke('link_service_customer',eneoAccount);
+ const dueEneo=await invoke('service_reminder_center',p);assert.equal(dueEneo.rows.length,1);assert.equal(dueEneo.rows[0].provider,'ENEO');
+ const optOut={...p,p_id:uid(179),p_account:uid(178),p_enabled:false};assert.equal((await invoke('set_service_reminders',optOut)).enabled,false);assert.equal((await invoke('service_reminder_center',p)).rows.length,0);assert.equal((await invoke('link_service_customer',eneoAccount)).reminders,false);
+ const optIn={...optOut,p_id:uid(180),p_enabled:true};await invoke('set_service_reminders',optIn);assert.equal((await invoke('service_reminder_center',p)).rows.length,1);await invoke('set_service_reminders',optOut);assert.equal((await invoke('service_reminder_center',p)).rows.length,1);
+ const prepaid={...svc,p_id:uid(181),p_provider:'ENEO',p_name:'Recharge prépayée',p_recurring:false,p_lead:0,p_bps:0};await invoke('create_service',prepaid);await invoke('link_service_customer',{...link,p_id:uid(182),p_service:uid(181),p_account:'SYNTH-PREPAID-03',p_due:'',p_reminders:false});assert.equal((await invoke('service_reminder_center',p)).rows.length,1);
+ console.log('PASS ENEO invoice reminder, consent opt-out/replay, prepaid no recurring reminder');
  assert.equal(context.billing_orgs[0].org_id,org);
  query("update famille_core.subscriptions set status='expired' where organization_id='"+org+"' and app_id='"+app+"'");
  const expired=await readWorkspaceContext(invoke);assert.equal(expired.sites.length,0);assert.equal(expired.billing_orgs[0].org_id,org);assert.equal((await bridge.subscription()).workspace_allowed,false);

@@ -4,10 +4,10 @@ create table kiosko_private.service_catalog(
  org_id uuid not null,app_id uuid not null,site_id uuid not null,event_id uuid not null,provider text not null check(provider~'^[A-Z][A-Z0-9_-]{1,39}$'),name text not null check(length(name) between 1 and 80),recurring boolean not null,lead_days integer not null check(lead_days between 0 and 30),commission_bps integer not null check(commission_bps between 0 and 10000),actor uuid not null references auth.users(id),
  primary key(org_id,app_id,site_id,event_id),unique(org_id,app_id,site_id,provider,name),foreign key(org_id,app_id,site_id) references kiosko_private.treasury(org_id,app_id,site_id));
 create table kiosko_private.service_accounts(
- org_id uuid not null,app_id uuid not null,site_id uuid not null,event_id uuid not null,service_id uuid not null,customer_id uuid not null,account_ref text not null check(account_ref~'^[A-Z0-9][A-Z0-9_-]{6,63}$'),due_on date,initial_due_on date,reminders boolean not null,actor uuid not null references auth.users(id),version bigint not null default 0,
+ org_id uuid not null,app_id uuid not null,site_id uuid not null,event_id uuid not null,service_id uuid not null,customer_id uuid not null,account_ref text not null check(account_ref~'^[A-Z0-9][A-Z0-9_-]{6,63}$'),due_on date,initial_due_on date,reminders boolean not null,initial_reminders boolean not null,actor uuid not null references auth.users(id),version bigint not null default 0,
  primary key(org_id,app_id,site_id,event_id),unique(org_id,app_id,site_id,service_id,account_ref),foreign key(org_id,app_id,site_id,service_id) references kiosko_private.service_catalog(org_id,app_id,site_id,event_id),foreign key(org_id,app_id,site_id,customer_id) references kiosko_private.customers(org_id,app_id,site_id,customer_id));
 create table kiosko_private.service_payments(
- org_id uuid not null,app_id uuid not null,site_id uuid not null,event_id uuid not null,account_id uuid not null,actor uuid not null references auth.users(id),provider text not null,amount bigint not null check(amount between 1 and 9007199254740991),reference text check(reference~'^[A-Z0-9][A-Z0-9_-]{9,63}$' and reference!~'^[0-9]+$'),channel text not null check(channel in ('cash','OM','MTN','other')),occurred_on date not null,next_due date,expected_version bigint not null,commission_estimate bigint not null,commission_actual bigint check(commission_actual between 0 and 9007199254740991),status text not null check(status in ('needs_review','recorded_internal','rejected')),reason text not null,reviewer uuid references auth.users(id),reviewed_at timestamptz,created_at timestamptz not null default clock_timestamp(),
+ org_id uuid not null,app_id uuid not null,site_id uuid not null,event_id uuid not null,account_id uuid not null,actor uuid not null references auth.users(id),provider text not null,amount bigint not null check(amount between 1 and 9007199254740991),reference text check(reference~'^[A-Z0-9][A-Z0-9_-]{9,63}$' and reference!~'^[0-9]+$'),channel text not null check(channel in ('cash','OM','MTN','other')),occurred_on date not null,next_due date,expected_version bigint not null,commission_estimate bigint not null,commission_actual bigint check(commission_actual between 0 and 9007199254740991),commission_actor uuid references auth.users(id),commission_at timestamptz,status text not null check(status in ('needs_review','recorded_internal','rejected')),reason text not null,reviewer uuid references auth.users(id),reviewed_at timestamptz,created_at timestamptz not null default clock_timestamp(),
  primary key(org_id,app_id,event_id),unique(org_id,app_id,provider,reference),foreign key(org_id,app_id,site_id,account_id) references kiosko_private.service_accounts(org_id,app_id,site_id,event_id));
 create table kiosko_private.service_reminders(
  org_id uuid not null,app_id uuid not null,site_id uuid not null,actor uuid not null references auth.users(id),event_id uuid not null default gen_random_uuid(),account_id uuid not null,due_on date not null,created_at timestamptz not null default clock_timestamp(),contacted_at timestamptz,
@@ -35,9 +35,9 @@ begin
  due:=nullif(p_due,'')::date;
  select * into s from kiosko_private.service_catalog where org_id=p_org and app_id=p_app and site_id=p_site and event_id=p_service;
  if not found or s.recurring<>(due is not null) or (p_reminders and not s.recurring) then raise exception 'invalid_service_due' using errcode='22023';end if;
- insert into kiosko_private.service_accounts(org_id,app_id,site_id,event_id,service_id,customer_id,account_ref,due_on,initial_due_on,reminders,actor) values(p_org,p_app,p_site,p_id,p_service,p_customer,upper(trim(p_account)),due,due,p_reminders,auth.uid()) on conflict(org_id,app_id,site_id,event_id) do nothing;
+ insert into kiosko_private.service_accounts(org_id,app_id,site_id,event_id,service_id,customer_id,account_ref,due_on,initial_due_on,reminders,initial_reminders,actor) values(p_org,p_app,p_site,p_id,p_service,p_customer,upper(trim(p_account)),due,due,p_reminders,p_reminders,auth.uid()) on conflict(org_id,app_id,site_id,event_id) do nothing;
  select * into r from kiosko_private.service_accounts where org_id=p_org and app_id=p_app and site_id=p_site and event_id=p_id;
- if r.actor<>auth.uid() or r.service_id<>p_service or r.customer_id<>p_customer or r.account_ref<>upper(trim(p_account)) or r.initial_due_on is distinct from due or r.reminders<>p_reminders then raise exception 'event_conflict' using errcode='23505';end if;
+ if r.actor<>auth.uid() or r.service_id<>p_service or r.customer_id<>p_customer or r.account_ref<>upper(trim(p_account)) or r.initial_due_on is distinct from due or r.initial_reminders<>p_reminders then raise exception 'event_conflict' using errcode='23505';end if;
  return to_jsonb(r);
 end $body$;
 create function kiosko_private.declare_service_payment(p_org uuid,p_app uuid,p_site uuid,p_id uuid,p_account uuid,p_amount bigint,p_reference text,p_channel text,p_occurred date,p_next_due text,p_version bigint) returns jsonb language plpgsql security definer set search_path=pg_catalog as $body$
@@ -88,8 +88,8 @@ begin
  if p_amount is null or p_amount not between 0 and 9007199254740991 then raise exception 'invalid_commission' using errcode='22023';end if;
  select * into r from kiosko_private.service_payments where org_id=p_org and app_id=p_app and site_id=p_site and event_id=p_id for update;
  if not found or r.status<>'recorded_internal' then raise exception 'invalid_payment' using errcode='22023';end if;
- if r.commission_actual is not null and r.commission_actual<>p_amount then raise exception 'event_conflict' using errcode='23505';end if;
- update kiosko_private.service_payments set commission_actual=p_amount where org_id=p_org and app_id=p_app and event_id=p_id returning * into r;
+ if r.commission_actual is not null and (r.commission_actual<>p_amount or r.commission_actor<>auth.uid()) then raise exception 'event_conflict' using errcode='23505';end if;
+ update kiosko_private.service_payments set commission_actual=p_amount,commission_actor=coalesce(commission_actor,auth.uid()),commission_at=coalesce(commission_at,clock_timestamp()) where org_id=p_org and app_id=p_app and event_id=p_id returning * into r;
  return to_jsonb(r)||jsonb_build_object('commission_actor',auth.uid(),'provider_verified',false,'treasury_changed',false);
 end $body$;
 create function kiosko_private.service_reminder_center(p_org uuid,p_app uuid,p_site uuid) returns jsonb language plpgsql security definer set search_path=pg_catalog as $body$
@@ -110,4 +110,26 @@ begin
 end $body$;
 revoke all on function kiosko_private.create_service(uuid,uuid,uuid,uuid,text,text,boolean,integer,integer),kiosko_private.link_service_customer(uuid,uuid,uuid,uuid,uuid,uuid,text,text,boolean),kiosko_private.declare_service_payment(uuid,uuid,uuid,uuid,uuid,bigint,text,text,date,text,bigint),kiosko_private.review_service_payment(uuid,uuid,uuid,uuid,text),kiosko_private.service_commission(uuid,uuid,uuid,uuid,bigint),kiosko_private.service_reminder_center(uuid,uuid,uuid),kiosko_private.mark_service_contacted(uuid,uuid,uuid,uuid) from public,anon,authenticated;
 grant execute on function kiosko_private.create_service(uuid,uuid,uuid,uuid,text,text,boolean,integer,integer),kiosko_private.link_service_customer(uuid,uuid,uuid,uuid,uuid,uuid,text,text,boolean),kiosko_private.declare_service_payment(uuid,uuid,uuid,uuid,uuid,bigint,text,text,date,text,bigint),kiosko_private.review_service_payment(uuid,uuid,uuid,uuid,text),kiosko_private.service_commission(uuid,uuid,uuid,uuid,bigint),kiosko_private.service_reminder_center(uuid,uuid,uuid),kiosko_private.mark_service_contacted(uuid,uuid,uuid,uuid) to authenticated;
+create table kiosko_private.service_reminder_preferences(org_id uuid not null,app_id uuid not null,site_id uuid not null,event_id uuid not null,account_id uuid not null,enabled boolean not null,actor uuid not null references auth.users(id),recorded_at timestamptz not null default clock_timestamp(),primary key(org_id,app_id,event_id),foreign key(org_id,app_id,site_id,account_id) references kiosko_private.service_accounts(org_id,app_id,site_id,event_id));
+alter table kiosko_private.service_reminder_preferences enable row level security;
+revoke all on kiosko_private.service_reminder_preferences from public,anon,authenticated;
+create function kiosko_private.set_service_reminders(p_org uuid,p_app uuid,p_site uuid,p_id uuid,p_account uuid,p_enabled boolean) returns jsonb language plpgsql security definer set search_path=pg_catalog as $body$
+declare a kiosko_private.service_accounts%rowtype;r kiosko_private.service_reminder_preferences%rowtype;
+begin
+ if not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
+ if p_id is null or p_enabled is null then raise exception 'invalid_preference' using errcode='22023';end if;
+ select * into a from kiosko_private.service_accounts where org_id=p_org and app_id=p_app and site_id=p_site and event_id=p_account for update;
+ if not found or a.due_on is null or not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
+ select * into r from kiosko_private.service_reminder_preferences where org_id=p_org and app_id=p_app and event_id=p_id;
+ if found then
+ if r.site_id<>p_site or r.actor<>auth.uid() or r.account_id<>p_account or r.enabled<>p_enabled then raise exception 'event_conflict' using errcode='23505';end if;
+ else
+ insert into kiosko_private.service_reminder_preferences(org_id,app_id,site_id,event_id,account_id,enabled,actor) values(p_org,p_app,p_site,p_id,p_account,p_enabled,auth.uid()) returning * into r;
+ update kiosko_private.service_accounts set reminders=p_enabled where org_id=p_org and app_id=p_app and site_id=p_site and event_id=p_account;
+ end if;
+ return to_jsonb(r);
+end $body$;
+revoke all on function kiosko_private.set_service_reminders(uuid,uuid,uuid,uuid,uuid,boolean) from public,anon,authenticated;
+grant execute on function kiosko_private.set_service_reminders(uuid,uuid,uuid,uuid,uuid,boolean) to authenticated;
+
 commit;

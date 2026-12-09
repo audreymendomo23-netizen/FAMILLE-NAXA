@@ -11,11 +11,14 @@ import kotlinx.coroutines.launch
 import java.util.UUID
 
 @Composable fun ConnectedBusinessReadScreen(scope:TreasuryScope,gateway:NativeTreasuryGateway,canWrite:Boolean,onBack:()->Unit){
+ var reminders by remember(scope){mutableStateOf<List<NativeServiceReminder>>(emptyList())}
+ var reminderError by remember(scope){mutableStateOf(false)}
  var section by remember{mutableStateOf("products")}
  var references by remember{mutableStateOf<Map<String,List<Map<String,String>>>>(emptyMap())}
  var rows by remember{mutableStateOf<NativeBusinessRecords?>(null)}
  var status by remember{mutableStateOf("")}
  var refresh by remember{mutableStateOf(0)}
+ LaunchedEffect(scope,gateway,refresh){while(true){try{reminders=gateway.reminders(scope);reminderError=false}catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception){reminders=emptyList();reminderError=true};kotlinx.coroutines.delay(60000)}}
  var input by remember{mutableStateOf<Map<String,String>>(emptyMap())}
  var pending by remember{mutableStateOf<BusinessWrite?>(null)}
  var busy by remember{mutableStateOf(false)}
@@ -31,6 +34,9 @@ import java.util.UUID
  Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
   Button(enabled=ready&&!busy&&pending==null,onClick=onBack){Text("Retour à la trésorerie")}
   Text("Gestion métier",style=MaterialTheme.typography.headlineSmall)
+  Text("Relances CRM : "+reminders.count{!it.contacted})
+  if(reminderError)Text("Relances indisponibles pour ce compte")
+  reminders.forEach{r->Text(r.customer+" · "+r.service+" · "+r.due+" · "+if(r.days<0)"En retard" else if(r.days==0)"Aujourd’hui" else "Dans "+r.days+" j");if(!r.contacted)OutlinedButton(enabled=!busy&&pending==null,onClick={busy=true;coroutine.launch{try{gateway.markContacted(scope,r.id);refresh++}catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception){status="Relance non confirmée"}finally{busy=false}}}){Text("Marquer comme relancé")}}
   NativeBusinessPolicy.sections.forEach{(k,label)->OutlinedButton(enabled=ready&&!busy&&pending==null,onClick={section=k;selected=0;input=emptyMap()},modifier=Modifier.fillMaxWidth()){Text(label)}}
   Text(NativeBusinessPolicy.sections.getValue(section),style=MaterialTheme.typography.titleLarge)
   if(section=="service_payments")Text("Date AAAA-MM-JJ. Déclaration interne : aucun règlement fournisseur effectué par KIOSKO.")
