@@ -511,6 +511,17 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
    rule.onNodeWithTag("living-direct-"+id).assertIsDisplayed()
    rule.onNodeWithTag("living-route-heading-4").assertIsNotDisplayed()
    rule.onNodeWithTag("living-hero-"+role).assertIsNotDisplayed()
+   // Verify a real module control, not a marker on the enclosing route.
+   when(id){
+    "notifications"->rule.onNodeWithTag("living-notification-refresh").assertIsDisplayed().assertHasClickAction()
+    "archive"->rule.onNodeWithTag("living-archive-refresh").assertIsDisplayed().assertHasClickAction()
+    "support"->rule.onNodeWithTag("living-support-subject").assertIsDisplayed()
+    "security"->rule.onNodeWithTag("living-security-gateway").assertIsDisplayed()
+    "backup"->rule.onNodeWithText("Connecter Google Drive").assertIsDisplayed().assertHasClickAction()
+    "subscription"->rule.onNodeWithText("Choisissez votre formule").assertIsDisplayed()
+    "collaborators"->rule.onNodeWithText("Nom du collaborateur").assertIsDisplayed()
+   }
+   captureLivingPng("direct-"+role+"-"+id+".png")
    if(id=="faq"){
     rule.onNodeWithTag("living-faq-search").assertIsDisplayed()
     rule.onNodeWithText("Comment accéder à mon compte ?").assertIsDisplayed().performClick()
@@ -528,11 +539,24 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
    rule.runOnIdle{rule.activity.onBackPressedDispatcher.onBackPressed()}
    rule.waitForIdle()
   }
+  // Validate origin preservation outside the home screen, via both return mechanisms.
+  rule.onNodeWithTag("living-nav-2").performClick()
+  rule.onNodeWithTag("living-route-heading-2").assertIsDisplayed()
   rule.onNodeWithTag("living-notifications").performClick()
   rule.waitForIdle()
   rule.onNodeWithTag("living-direct-title-notifications").assertIsDisplayed()
   rule.runOnIdle{rule.activity.onBackPressedDispatcher.onBackPressed()}
   rule.waitForIdle()
+  rule.onNodeWithTag("living-route-heading-2").assertIsDisplayed()
+  rule.onNodeWithTag("living-drawer-open").performClick()
+  rule.waitForIdle()
+  rule.onNodeWithTag("living-drawer-secondary-faq").performScrollTo().performClick()
+  rule.waitForIdle()
+  rule.onNodeWithTag("living-faq-search").assertIsDisplayed()
+  rule.onNodeWithTag("living-direct-back").performClick()
+  rule.waitForIdle()
+  rule.onNodeWithTag("living-route-heading-2").assertIsDisplayed()
+  rule.onNodeWithTag("living-nav-0").performClick()
   rule.onNodeWithTag("living-hero-"+role).assertIsDisplayed()
  }
  private fun captureLivingPng(name:String){

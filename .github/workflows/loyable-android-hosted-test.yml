@@ -1,11 +1,14 @@
 name: LOYABLE Android — hosted test APK
 on:
-  push:
-    branches: ['work/loyable-android-identity-v2-20261208']
-    paths: ['.github/workflows/loyable-android-hosted-test.yml']
   workflow_dispatch:
+    inputs:
+      qualification_run_id:
+        description: 'Successful native qualification run for the exact selected commit'
+        required: true
+        type: string
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: loyable-android-hosted-test-${{ github.ref }}
   cancel-in-progress: false
@@ -14,6 +17,18 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
+      - name: Require exact-SHA native qualification before hosted test export
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QUALIFICATION_RUN: ${{ inputs.qualification_run_id }}
+        run: |
+          set -euo pipefail
+          [[ "$QUALIFICATION_RUN" =~ ^[0-9]+$ ]]
+          expected_workflow=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/loyable-android-navigation3.yml" --jq .id)
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$QUALIFICATION_RUN" > "$RUNNER_TEMP/qualification.json"
+          jq -e --arg sha "$GITHUB_SHA" --argjson wf "$expected_workflow" '.head_sha==$sha and .workflow_id==$wf and .status=="completed" and .conclusion=="success"' "$RUNNER_TEMP/qualification.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$QUALIFICATION_RUN/jobs?per_page=100" | jq -e '(.jobs|any(.name=="native-real-auth" and .conclusion=="success")) and (.jobs|any(.name=="android" and .conclusion=="success"))'
+          echo "EXACT_SHA_NATIVE_GATE_PASS: $GITHUB_SHA / $QUALIFICATION_RUN"
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
