@@ -2,7 +2,7 @@
 import {createActivationV2} from './activation-v2.mjs';
 import {initialLogin,canonicalPersonalLogin} from './identity-v2.mjs';
 const uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
-const validAlias=v=>canonicalPersonalLogin('kiosko',v)===v&&!/^KS-[A-F0-9]{20,32}$/.test(v);
+const validAlias=v=>typeof v==='string'&&canonicalPersonalLogin('kiosko',v)===v&&!/^KS-[A-F0-9]{20,32}$/.test(v);
 export function createKioskoIdentityRuntime({transport,store,provider,passwordAllowed,allowAttempt,key,crypto=globalThis.crypto}){
  if(!['prepare','verifyIssuer'].every(k=>typeof transport?.[k]==='function')||!['issue','exchange','reserve','finish','uncertain'].every(k=>typeof store?.[k]==='function')||typeof provider?.rotateAndVerify!=='function'||typeof passwordAllowed!=='function'||typeof allowAttempt!=='function')throw Error('KIOSKO_IDENTITY_CONFIG');
  const engine={

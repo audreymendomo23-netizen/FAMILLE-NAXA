@@ -1,7 +1,7 @@
 // Same-origin session broker. Auth verifies bearer; SQL verifies application and live session.
 const cookieName='__Host-kiosko-access';
 const uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
-const jwt=v=>typeof v==='string'&&v.length<=8192&&/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(v);
+const jwt=v=>typeof v==='string'&&v.length<=3800&&/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(v);
 const secureOrigin=v=>{const u=new URL(v);if(u.protocol!=='https:'||u.username||u.password||u.pathname!=='/'||u.search||u.hash)throw Error('CONFIG');return u.origin};
 function cookie(req){const rows=(req.headers.get('Cookie')??'').split(';').map(x=>x.trim()).filter(x=>x.startsWith(cookieName+'='));return rows.length===1?rows[0].slice(cookieName.length+1):null}
 function response(body,status=200,setCookie){return new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store, private','Pragma':'no-cache','X-Content-Type-Options':'nosniff','Vary':'Cookie',...(setCookie?{'Set-Cookie':setCookie}:{})}})}
