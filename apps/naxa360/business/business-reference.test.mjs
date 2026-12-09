@@ -118,7 +118,12 @@ await check('client portal explicitly shared issued documents and separate suppo
  assert.equal((await call(request,a.token(),path)).status,'CREATED');assert.equal((await call(request,a.token(),path)).replayed,true);
  assert.equal((await call(cmd('staff-reply','portal-request-reply',{partyId:'org',id:'client-request',body:'Answer'}),b.token())).status,'RECORDED');
  const after=await call(null,a.token(),path);assert.deepEqual(after.requests[0].replies,[{body:'Answer',at:'2026-12-06T00:00:00.000Z'}]);
- assert.equal((await call(cmd('unshare','portal-unshare',{id:'private-doc',version:1}),b.token())).status,'UNSHARED');assert.equal((await call(null,a.token(),path)).documents.length,0);
+ assert.equal(view.documents[0].attachments.length,1);
+ const ticket=await call(cmd('client-ticket','attachment-ticket',{attachmentId:'file1'}),a.token(),path);assert.equal(ticket.status,'AUTHORIZED');
+ const read=cmd('client-read','attachment-read',{ticket:ticket.ticket});assert.equal((await call(read,a.token(),path)).base64,Buffer.from('%PDF-1.7\nsynthetic fixture\n%%EOF').toString('base64'));
+ assert.equal((await call(read,b.token(),path)).code,403);assert.equal((await call(read,a.token(),url)).code,403);
+ assert.equal((await call(cmd('client-list','attachment-list',{documentId:'private-doc',version:1}),a.token(),path)).code,403);
+ assert.equal((await call(cmd('unshare','portal-unshare',{id:'private-doc',version:1}),b.token())).status,'UNSHARED');assert.equal((await call(read,a.token(),path)).code,403);assert.equal((await call(null,a.token(),path)).documents.length,0);
  sql("update naxa360_ref.business_portal_access set active=false where actor_id='alice'");assert.equal((await call(request,a.token(),path)).code,403);
 });
 await check('revoked workspace access blocks replay',async()=>{sql("delete from naxa360_ref.business_access where tenant_id='A' and actor_id='alice'");assert.equal((await call(party)).code,403)});

@@ -4,11 +4,11 @@ const id=v=>typeof v==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(v);
 const exact=(v,k)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===k.length&&k.every(x=>Object.hasOwn(v,x));
 const text=(v,max)=>typeof v==='string'&&v.trim()&&v.length<=max;
 const need=(v,e='FORBIDDEN')=>{if(!v)throw Error(e)};
-const visibleDoc=(s,p,d)=>d.partyId===p&&['issued','accepted','declined'].includes(d.status)&&d.issuedDigest&&(s.portalShares??[]).some(x=>x.id===d.id&&x.version===d.version&&x.digest===d.issuedDigest&&x.active);
+export const visibleDoc=(s,p,d)=>d.partyId===p&&['issued','accepted','declined'].includes(d.status)&&d.issuedDigest&&(s.portalShares??[]).some(x=>x.id===d.id&&x.version===d.version&&x.digest===d.issuedDigest&&x.active);
 export function portalView(s,partyId){
  const p=s.parties.find(x=>x.id===partyId);need(p);
  need(!(s.partyLinks??[]).some(x=>x.sourceId===partyId&&x.status==='active'));
- return {status:'OK',customer:{id:p.id,name:p.name},documents:s.documents.filter(d=>visibleDoc(s,partyId,d)).map(d=>({id:d.id,version:d.version,kind:d.kind,title:d.title,currency:d.currency,lines:d.lines,totalMinor:d.totalMinor,status:d.status,issuedAt:d.issuedAt,issuedDigest:d.issuedDigest})),requests:(s.portalRequests??[]).filter(r=>r.partyId===partyId).map(r=>({id:r.id,subject:r.subject,body:r.body,createdAt:r.createdAt,status:r.status,replies:r.replies.map(({body,at})=>({body,at}))}))};
+ return {status:'OK',customer:{id:p.id,name:p.name},documents:s.documents.filter(d=>visibleDoc(s,partyId,d)).map(d=>({id:d.id,version:d.version,kind:d.kind,title:d.title,currency:d.currency,lines:d.lines,totalMinor:d.totalMinor,status:d.status,issuedAt:d.issuedAt,issuedDigest:d.issuedDigest,attachments:d.digestVersion===2?(d.attachmentManifest??[]):[]})),requests:(s.portalRequests??[]).filter(r=>r.partyId===partyId).map(r=>({id:r.id,subject:r.subject,body:r.body,createdAt:r.createdAt,status:r.status,replies:r.replies.map(({body,at})=>({body,at}))}))};
 }
 export function applyPortalCommand(s,ctx,command){
  const view=portalView(s,ctx.partyId);
