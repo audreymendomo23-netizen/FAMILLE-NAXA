@@ -1,0 +1,26 @@
+import {fieldState,fieldTrialSummary} from './field.mjs';
+const el=(t,v)=>{const x=document.createElement(t);if(v!==undefined)x.textContent=v;return x};
+const opened=new Set();
+export function mountField(host,s,commit,enabled,tab){
+ const n=fieldState(s),section=el('details');section.className='panel';section.append(el('summary',tab==='farm'?'Production et mesures terrain':'Mesures expérimentales'));section.open=opened.has(tab);section.ontoggle=()=>{if(section.isConnected){if(section.open)opened.add(tab);else opened.delete(tab)}};host.append(section);
+ const form=(title,farmId,kind,fields,transform,entityId=null,version=0)=>{const f=el('form');f.className='panel';f.append(el('h3',title));const controls={};for(const [key,label,type] of fields){const l=el('label',label),x=el(Array.isArray(type)?'select':type==='json'?'textarea':'input');x.setAttribute('aria-label',label);if(Array.isArray(type)){for(const [v,name] of type){const o=el('option',name);o.value=v;x.append(o)}}else if(type!=='json'){x.type=type??'text';if(type==='number')x.step='1';if(type==='date')x.value=new Date().toISOString().slice(0,10)}x.required=true;l.append(x);f.append(l);controls[key]=x}const b=el('button','Enregistrer');b.type='submit';b.disabled=!enabled;f.append(b);f.onsubmit=async e=>{e.preventDefault();b.disabled=true;try{const raw=Object.fromEntries(Object.entries(controls).map(([k,x])=>[k,x.value]));await commit({kind,id:crypto.randomUUID(),farmId,entityId:entityId??crypto.randomUUID(),expectedVersion:version,payload:transform(raw)})}catch{f.append(el('p','Données invalides.'))}finally{b.disabled=!enabled}};section.append(f)};
+ const opts=(xs,fn)=>xs.map(x=>[x.id,fn(x)]),date=['date','Date','date'],ref=['reference','Référence'],number=(k,l)=>[k,l,'number'],nums=(v,...keys)=>({...v,...Object.fromEntries(keys.map(k=>[k,Number(v[k])]))});
+ for(const farm of s.farms){const f=farm.id;section.append(el('h2',farm.name));const cycles=s.cycles.filter(x=>x.farmId===f&&x.status==='active'),herds=(s.herds??[]).filter(x=>x.farmId===f),fish=(s.fishCycles??[]).filter(x=>x.farmId===f&&x.status==='active');
+ if(tab==='farm'){
+ form('Ouvrir une pépinière',f,'field.nursery',[['crop','Culture'],['seedLot','Lot de semences'],number('count','Plants disponibles'),date],v=>nums(v,'count'));
+ for(const x of n.nurseries.filter(x=>x.farmId===f)){section.append(el('p',x.crop+' · '+x.remaining+' plants restants'));if(x.remaining&&cycles.some(c=>c.crop.toLowerCase()===x.crop.toLowerCase()))form('Transférer des plants',f,'field.nurseryMove',[['cycleId','Cycle destinataire',opts(cycles.filter(c=>c.crop.toLowerCase()===x.crop.toLowerCase()),c=>c.crop)],number('count','Plants transférés'),date,ref],v=>nums(v,'count'),x.id,x.version)}
+ if(cycles.length)form('Consigner une irrigation',f,'field.irrigate',[['cycleId','Cycle',opts(cycles,c=>c.crop)],number('ml','Eau apportée (ml)'),date,ref],v=>nums(v,'ml'));
+ for(const x of n.irrigations.filter(x=>x.farmId===f))section.append(el('p',x.ml+' ml déclarés · '+x.date));
+ if(herds.length)form('Identifier un animal',f,'field.animal',[['herdId','Cheptel',opts(herds,h=>h.name)],['tag','Identifiant du sujet'],date],v=>v);
+ const animals=n.animals.filter(x=>x.farmId===f);if(animals.length)form('Suivre un sujet animal',f,'field.animalCheck',[['animalId','Sujet',opts(animals,a=>a.tag)],['type','Type de suivi',[['observation','Observation'],['quarantine','Quarantaine déclarée'],['reproduction','Reproduction'],['veterinary_review','Avis vétérinaire déclaré']]],date,ref],v=>v);
+ for(const a of animals)section.append(el('p',a.tag+' · '+n.animalChecks.filter(x=>x.farmId===f&&x.animalId===a.id).length+' suivis déclarés'));
+ if(fish.length)form('Mesurer l’eau du bassin',f,'field.water',[['cycleId','Cycle piscicole',opts(fish,x=>x.species)],date,number('phHundredths','pH × 100'),number('temperatureDeciC','Température × 10 °C'),number('oxygenMilli','Oxygène × 1000 mg/L'),ref],v=>nums(v,'phHundredths','temperatureDeciC','oxygenMilli'));
+ for(const x of n.waterChecks.filter(x=>x.farmId===f))section.append(el('p','pH '+x.phHundredths/100+' · '+x.temperatureDeciC/10+' °C · '+x.oxygenMilli/1000+' mg/L · non évalué'));
+ form('Importer des observations climatiques',f,'field.climate',[['data','JSON NASA POWER','json'],['asOf','Date de référence','date'],['consent','Confirmer l’import local',[['no','Non'],['yes','Oui']]],ref],v=>({data:JSON.parse(v.data),asOf:v.asOf,consent:v.consent==='yes',reference:v.reference}));
+ for(const x of n.climateDays.filter(x=>x.farmId===f))section.append(el('p',x.rows.length+' journées historiques importées · '+x.missing+' manquantes · origine déclarée'));
+ }else{
+ const experiments=(s.experiments??[]).filter(x=>x.farmId===f&&x.status==='running');if(experiments.length)form('Consigner une mesure expérimentale réelle',f,'field.trial',[['experimentId','Essai',opts(experiments,x=>x.title)],['arm','Bras',[['control','Témoin'],['variant','Variante']]],['sample','Identifiant échantillon'],number('quantityG','Masse mesurée (g)'),number('areaM2','Surface (m²)'),date,ref],v=>nums(v,'quantityG','areaM2'));
+ for(const x of (s.experiments??[]).filter(x=>x.farmId===f))for(const a of fieldTrialSummary(s,f,x.id))if(a.count)section.append(el('p',x.title+' · '+a.arm+' · '+a.count+' mesures · '+a.gPerM2+' g/m² déclarés, non validés'));
+ }
+ }
+}

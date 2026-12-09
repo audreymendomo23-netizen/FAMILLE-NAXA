@@ -24,7 +24,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm test
-      - run: node --check app.mjs && node --check domain.mjs && node --check farm.mjs && node --check farm-ui.mjs && node --check market.mjs && node --check market-ui.mjs && node --check twin.mjs && node --check sync.mjs && node --check operations.mjs && node --check operations-ui.mjs && node --check lab.mjs && node --check sectors.mjs && node --check sectors-ui.mjs && node --check geo.mjs && node --check supply.mjs && node --check supply-ui.mjs && node --check studio.mjs && node --check studio-ui.mjs && node --check advanced.mjs && node --check knowledge.mjs && node --check launch.mjs && node --check launch-ui.mjs && node --check overview.mjs && node --check overview-ui.mjs && node --check sw.js
+      - run: node --check app.mjs && node --check domain.mjs && node --check farm.mjs && node --check farm-ui.mjs && node --check market.mjs && node --check market-ui.mjs && node --check twin.mjs && node --check sync.mjs && node --check operations.mjs && node --check operations-ui.mjs && node --check lab.mjs && node --check sectors.mjs && node --check sectors-ui.mjs && node --check geo.mjs && node --check supply.mjs && node --check supply-ui.mjs && node --check studio.mjs && node --check studio-ui.mjs && node --check advanced.mjs && node --check knowledge.mjs && node --check launch.mjs && node --check launch-ui.mjs && node --check overview.mjs && node --check overview-ui.mjs && node --check field.mjs && node --check field-ui.mjs && node --check sw.js
       - run: python3 -m pip install playwright==1.56.0 && python3 -m playwright install --with-deps chromium
       - name: Browser offline qualification
         run: |
