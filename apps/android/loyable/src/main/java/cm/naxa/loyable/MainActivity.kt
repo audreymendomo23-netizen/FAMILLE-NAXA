@@ -399,6 +399,8 @@ class MainActivity:ComponentActivity(){
   val propertyDraft=remember(localScope(s),s.role,lockGeneration){PropertyWorkspaceDraft(LivingSections.propertyWorkspace.minOrNull()!!)}
   val financeDraft=remember(localScope(s),s.role,lockGeneration){PropertyWorkspaceDraft(LivingSections.financeWorkspace.minOrNull()!!)}
   val tenantMaintenanceDraft=remember(localScope(s),s.role,lockGeneration){TenantMaintenanceDraft()}
+  val propertyB5Memory=remember(localScope(s),s.role,lockGeneration){B5RootMemory()}
+  val serviceB5Memory=remember(localScope(s),s.role,lockGeneration){B5RootMemory()}
   val propertyAdvancedDraft=remember(localScope(s),s.role,lockGeneration){PropertyAdvancedDraft(livingAdvancedTabs(owner,LivingSections.propertyAdvanced).firstOrNull()?:0)}
   val financeAdvancedDraft=remember(localScope(s),s.role,lockGeneration){PropertyAdvancedDraft(livingAdvancedTabs(owner,LivingSections.financeAdvanced).firstOrNull()?:0)}
   LivingRouteHost(rootNavigation.root,rootNavigation.origin,backProgress,backDirection){destination->
@@ -423,7 +425,7 @@ class MainActivity:ComponentActivity(){
      LoyableModule{PropertyWorkspace(api,s,locale,propertyState,LivingSections.propertyWorkspace,false,false,selectedNav in 0..2,secondaryRequest.takeIf{selectedNav==1},loadEpoch=selectedNav,draft=propertyDraft)}
      LoyableModule{TenantAccounts(api,s,legacyLocale,active=selectedNav==1)}
      LoyableModule{PropertyDraftPanel(api,s,locale)}
-     LoyableModule{B5Pages(api,s,locale,LivingSections.propertyPages)}
+     LoyableModule{B5Pages(api,s,locale,LivingSections.propertyPages,memory=propertyB5Memory)}
     }else{
      LoyableModule{TenantDossiers(api,s,locale,tenantState,showMaintenance=false)}
      key(landlordFocus){LoyableModule{TenantMemberships(api,s,legacyLocale,landlordFocus){landlordFocus=null}}}
@@ -449,7 +451,7 @@ class MainActivity:ComponentActivity(){
     LivingSectionTitle(labels[3],modifier=Modifier.testTag("living-route-heading-3"))
     if(!owner)LivingOfferCard(labels[3],when(locale){"en"->"Report a problem and follow its progress.";"ar"->"أبلغ عن مشكلة وتابع تقدمها.";"ff-CM"->"Hollu caɗeele tee rewindo majje.";else->"Signalez un problème et suivez vos interventions."},Modifier.fillMaxWidth().testTag("tenant-services-card"),emphasized=true)
     if(!owner)LivingFocusedModule("maintenance",secondaryRequest.takeIf{selectedNav==3}){TenantDossiers(api,s,locale,tenantState,showSummary=false,autoLoad=false,draft=tenantMaintenanceDraft)}
-    LoyableModule{B5Pages(api,s,locale,LivingSections.servicePages)}
+    LoyableModule{B5Pages(api,s,locale,LivingSections.servicePages,memory=serviceB5Memory)}
     
    }
   }
