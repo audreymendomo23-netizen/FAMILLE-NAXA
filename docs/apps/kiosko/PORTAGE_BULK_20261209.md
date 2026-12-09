@@ -32,3 +32,6 @@ B12–14 : draft 0004 CRM, présence, dépenses et synthèse partielle ; preuves
 Campagne 48292829481: 148264468392 completed success.
 Campagne 48293016116: 148265105302 in_progress sans conclusion.
 Web minimisation 48251925534 SUCCESS ; matrice 48251925358 SUCCESS. Campagne familiale 48251925470 FAILURE et 48292829493 CANCELLED ; pas de verdict familial. État métier toujours PARTIEL : aucun raccordement production, fidélité active/LOYABLE, paie, comptabilité complète et offline natif non attestés. SMS différés.
+
+## B17–B19 — budgets et contrats centraux
+0007 budgets et consolidation (ZIPPLE), 0008 lecture abonnement famille_core, contrat Web support/LOYABLE/SECURITY (ZIPPLE supportDraft). Aucune activation, aucune récompense, aucun accès caméra ; intégrations réelles restent à qualifier. Tests nouveaux non attestés.

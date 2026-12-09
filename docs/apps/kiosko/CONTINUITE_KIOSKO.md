@@ -97,3 +97,6 @@ Web minimisation 48251925534 SUCCESS ; matrice 48251925358 SUCCESS. Campagne fam
 
 ## 09/12/2026 — B17 budgets et consolidation
 48293016116 / 148265105302 SUCCESS. Draft 0007 budget mensuel par catégorie/site, replay strict, écarts déclaratifs et agrégats multi-sites, refus des totaux si site actif non couvert, marge null si coût inconnu, transferts internes exclus et profit null. Budget initial immuable ; révisions/plan de comptes à construire. Référentiel locations partagé : couverture volontairement conservatrice. Recette locale ajoutée, non attestée. Aucun déploiement ou SMS.
+
+## 09/12/2026 — B18/B19 intégrations centrales
+Draft 0008 : lecture abonnement canonique famille_core par titulaire autorisé, session active, y compris abonnement expiré sans réouverture métier ; aucun paiement ou activation. Contrat Web lecture stricte, brouillon support consenti (ZIPPLE), capacité LOYABLE/SECURITY/support liée à app/org/site/acteur ; aucune intégration distante active, aucune donnée donneuse. Tests SQL et Node ajoutés. Aucun SMS ni production. B18/B19 PARTIEL.
