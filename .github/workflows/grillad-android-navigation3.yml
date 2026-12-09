@@ -66,12 +66,14 @@ jobs:
             bash scripts/grillad/android-connected-recipe.sh
             adb logcat -d -s GRILLAD_RECIPE_STAGE:I > "$RUNNER_TEMP/grillad-navigation-stage.log"
             grep -q 'NAVIGATION_PASS' "$RUNNER_TEMP/grillad-navigation-stage.log"
-      - name: Archive B4 visual reception evidence
+      - name: Archive B4 auth and isolated workspace visual reception evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: grillad-b4-auth-visual-reception
-          path: ${{ runner.temp }}/grillad-visual-reception/grillad-auth-*.png
+          path: |
+            ${{ runner.temp }}/grillad-visual-reception/grillad-auth-*.png
+            ${{ runner.temp }}/grillad-visual-reception/grillad-workspace-*.png
           if-no-files-found: warn
           retention-days: 7
       - name: Destroy isolated stack and credentials
