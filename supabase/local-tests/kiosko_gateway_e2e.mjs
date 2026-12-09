@@ -194,6 +194,17 @@ try{
  query("insert into famille_core.organizations(id,legal_name,organization_type,created_by,status) values('"+soloOrg+"','Synthetic solo','retail','"+user+"','active');insert into famille_core.organization_apps(organization_id,app_id,status) values('"+soloOrg+"','"+app+"','active');insert into famille_core.locations(id,organization_id,code,name) values('"+soloSite+"','"+soloOrg+"','SOLO','Synthetic solo');insert into famille_core.memberships(id,user_id,organization_id,app_id,status) values('"+soloMember+"','"+user+"','"+soloOrg+"','"+app+"','active');insert into famille_core.role_assignments(id,membership_id,app_id,organization_id,role_code,status) values('"+soloRole+"','"+soloMember+"','"+app+"','"+soloOrg+"','owner','active');insert into famille_core.subscriptions(id,organization_id,app_id,plan_id,status,starts_at,ends_at) values('"+soloSub+"','"+soloOrg+"','"+app+"','"+plan+"','active',now()-interval '1 day',now()+interval '1 day');insert into kiosko_private.treasury(org_id,app_id,site_id,cash,om,mtn,shift_open) values('"+soloOrg+"','"+app+"','"+soloSite+"',5000,5000,5000,true)");
  const sp={p_org:soloOrg,p_app:app,p_site:soloSite};await invoke('configure_declarations',{...sp,p_id:uid(195),p_mode:'solo',p_above:0,p_om_bps:100,p_mtn_bps:100});
  const sc={...sp,p_id:uid(196),p_network:'OM',p_kind:'deposit',p_amount:100,p_reference:'SYNTH-SOLO-196',p_observed:4900,p_occurred:new Date().toISOString()};const soloReceipt=await invoke('declare_operation',sc);assert.equal(soloReceipt.status,'recorded_internal');assert.equal(soloReceipt.reviewer,user);assert.equal(soloReceipt.commission_estimate,1);assert.equal((await invoke('read_treasury',sp)).om,4900);assert.deepEqual(await invoke('declare_operation',sc),soloReceipt);
+
+ const soloCustomer=uid(236),soloService=uid(237),soloAccount=uid(238),soloDraft=uid(239);
+ await invoke('create_customer',{...sp,p_id:soloCustomer,p_name:'Synthetic independent customer',p_limit:0});
+ await invoke('create_service',{...sp,p_id:soloService,p_provider:'ENEO',p_name:'Synthetic prepaid',p_recurring:false,p_lead:0,p_bps:100});
+ await invoke('link_service_customer',{...sp,p_id:soloAccount,p_service:soloService,p_customer:soloCustomer,p_account:'SYNTH-SOLO-ACCOUNT',p_due:'',p_reminders:false});
+ const soloPayment={...sp,p_id:soloDraft,p_account:soloAccount,p_amount:100,p_reference:'',p_channel:'cash',p_occurred:new Date().toISOString().slice(0,10),p_next_due:'',p_version:0};
+ const draftSolo=await invoke('declare_service_payment',soloPayment);assert.equal(draftSolo.reason,'missing_reference');
+ const soloReview={...sp,p_id:soloDraft,p_decision:'record'};await assert.rejects(invoke('review_service_payment',soloReview));
+ await invoke('attach_service_draft_evidence',{...sp,p_id:uid(240),p_draft:soloDraft,p_reference:'SYNTH-SOLO-EVIDENCE-240'});
+ const soloReviewed=await invoke('review_service_payment',soloReview);assert.equal(soloReviewed.status,'recorded_internal');assert.equal(soloReviewed.provider_verified,false);assert.equal(soloReviewed.treasury_changed,false);assert.deepEqual(await invoke('review_service_payment',soloReview),soloReviewed);
+ console.log('PASS documented solo service exception; proof required, exact replay and no treasury change');
  query("update famille_core.subscriptions set status='expired' where id='"+soloSub+"'");
  console.log('PASS approved independent direct mode with one authorized member and site');
  const svc={...p,p_id:uid(170),p_provider:'CANAL_PLUS',p_name:'Abonnement CANAL+',p_recurring:true,p_lead:3,p_bps:200};
