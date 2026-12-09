@@ -102,6 +102,12 @@ try{
  assert.equal((await invoke('notice_preference',{...p,p_enabled:false})).enabled,false);assert.equal((await invoke('notice_center',p)).enabled,false);
  const ledger=await invoke('principal_ledger',{...p,p_from:date,p_to:date});assert.equal(ledger.debits_xaf,ledger.credits_xaf);assert.equal(ledger.revenue_xaf,'0');assert.equal(ledger.certified,false);assert.ok(ledger.rows.some(x=>x.kind==='deposit'&&x.debit_account==='cash'&&x.credit_account==='om_float'));
  console.log('PASS persistent scoped notices, read isolation, preferences and balanced principal ledger');
+ const award={...p,p_id:uid(125),p_settlement:uid(122),p_rule:uid(114)};await assert.rejects(invoke('award_loyalty',award));
+ const aw=await review('award_loyalty',award);assert.equal(aw.points,6);assert.equal(aw.status,'awarded_internal');assert.equal(aw.external_reward_issued,false);assert.deepEqual(await review('award_loyalty',award),aw);await assert.rejects(review('award_loyalty',{...award,p_id:uid(126)}));
+ assert.equal((await invoke('loyalty_award_snapshot',p)).rows[0].points,'6');assert.deepEqual(await bridge.treasury(),paymentBefore);
+ const connectors=await invoke('connector_snapshot',p);assert.equal(connectors.rows.length,2);assert.ok(connectors.rows.every(x=>x.authorization==='unavailable'&&x.transport_available===false));
+ const history=await invoke('billing_history',{p_org:org,p_app:app});assert.equal(history.source,'famille_core');assert.equal(history.submission_available,false);
+ console.log('PASS internal loyalty award once, no cash value, connector fail-closed and central payment history');
  assert.equal(context.billing_orgs[0].org_id,org);
  query("update famille_core.subscriptions set status='expired' where organization_id='"+org+"' and app_id='"+app+"'");
  const expired=await readWorkspaceContext(invoke);assert.equal(expired.sites.length,0);assert.equal(expired.billing_orgs[0].org_id,org);assert.equal((await bridge.subscription()).workspace_allowed,false);
