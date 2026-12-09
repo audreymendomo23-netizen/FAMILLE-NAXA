@@ -30,8 +30,10 @@ insert into public.sec_payment_receipts(organization_id,site_id,channel,referenc
 set local role authenticated;
 select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000331',true);
 insert into public.sec_module_requests(organization_id,site_id,reporter_id,request_id,kind,payload) values ('10000000-0000-0000-0000-000000000331','20000000-0000-0000-0000-000000000331','00000000-0000-0000-0000-000000000331','30000000-0000-0000-0000-000000000333','payment','{"reference":"qa-declined","amount_fcfa":5000,"channel":"bank"}');
-select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000333',true);
-select public.sec_review_module_request('30000000-0000-0000-0000-000000000333','10000000-0000-0000-0000-000000000331','20000000-0000-0000-0000-000000000331','declined','QA dispute');
+-- Payments are deliberately excluded from generic administrative review; inject the trusted disputed state in this synthetic fixture only.
+reset role;
+update public.sec_module_requests set state='declined',reviewed_by='00000000-0000-0000-0000-000000000333',reviewed_at=now(),review_reason='QA dispute' where request_id='30000000-0000-0000-0000-000000000333';
+set local role authenticated;
 select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000331',true);
 do $q$begin
  begin perform public.sec_service_action('10000000-0000-0000-0000-000000000331','20000000-0000-0000-0000-000000000331',gen_random_uuid(),'subscription','30000000-0000-0000-0000-000000000333','{"plan":"Essentiel","period":"monthly"}');raise exception 'declined declaration allocated';exception when invalid_parameter_value then null;end;
