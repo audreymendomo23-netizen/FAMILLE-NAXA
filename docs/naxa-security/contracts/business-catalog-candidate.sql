@@ -30,7 +30,7 @@ grant select on public.sec_business_catalog,public.sec_business_catalog_events t
 create policy catalog_read on public.sec_business_catalog for select to authenticated using(sec_private.field_role(organization_id,site_id) in ('owner','manager'));
 create policy catalog_event_read on public.sec_business_catalog_events for select to authenticated using(sec_private.field_role(organization_id,site_id) in ('owner','manager'));
 create function sec_private.catalog_action(p_org uuid,p_site uuid,p_event uuid,p_op text,p_target uuid,p_detail jsonb) returns jsonb language plpgsql security definer set search_path=pg_catalog as $f$
-declare k text;row public.sec_business_catalog%rowtype;old public.sec_business_catalog_events%rowtype;h text;v jsonb;delta bigint;parent uuid;member uuid;device uuid;d1 date;d2 date;money bigint;minimum_value bigint;
+declare k text;row public.sec_business_catalog%rowtype;old public.sec_business_catalog_events%rowtype;h text;v jsonb;delta bigint;parent uuid;member uuid;device uuid;d1 date;d2 date;money bigint;minimum_value bigint;before_revision jsonb;after_revision jsonb;new_label text;new_until date;revision_reason text;
 begin
  if coalesce(sec_private.field_role(p_org,p_site),'') not in ('owner','manager') then raise exception 'manager required' using errcode='42501';end if;
  if p_event is null or p_op is null or jsonb_typeof(p_detail) is distinct from 'object' or octet_length(p_detail::text)>4096 then raise exception 'invalid request' using errcode='22023';end if;
@@ -52,13 +52,30 @@ begin
   if k='partner' and (d1 is null or d2 is null) then raise exception 'partner authorization dates required' using errcode='22023';end if;
   insert into public.sec_business_catalog(id,organization_id,site_id,kind,label,reference,parent_id,member_id,device_id,valid_from,valid_until,amount_fcfa,minimum,created_by)
   values(p_event,p_org,p_site,k,trim(p_detail->>'label'),p_detail->>'reference',parent,member,device,d1,d2,money,minimum_value,auth.uid()) returning * into row;
- elsif p_op in ('archive','stock_move') then
+ elsif p_op in ('archive','stock_move','revise') then
   select * into row from public.sec_business_catalog where id=p_target and organization_id=p_org and site_id=p_site for update;
   if not found then raise exception 'target denied' using errcode='42501';end if;
   if row.state<>'active' then raise exception 'inactive target' using errcode='22023';end if;
   if p_op='archive' then
    if p_detail<>'{}'::jsonb or (row.kind='part' and row.quantity<>0) or exists(select 1 from public.sec_business_catalog where parent_id=row.id and state='active') then raise exception 'active dependencies or stock' using errcode='22023';end if;
    update public.sec_business_catalog set state='archived' where id=row.id returning * into row;
+  elsif p_op='revise' then
+   if p_detail-'label'-'reason'-'expected'-'minimum'-'valid_until'<>'{}'::jsonb or jsonb_typeof(p_detail->'label') is distinct from 'string' or jsonb_typeof(p_detail->'reason') is distinct from 'string' then raise exception 'invalid revision' using errcode='22023';end if;
+   before_revision:=jsonb_build_object('label',row.label,'minimum',row.minimum,'valid_until',row.valid_until);
+   if p_detail->'expected' is distinct from before_revision then raise exception 'stale revision' using errcode='40001';end if;
+   new_label:=trim(p_detail->>'label');revision_reason:=trim(p_detail->>'reason');minimum_value:=row.minimum;new_until:=row.valid_until;
+   if length(new_label) not between 1 and 120 or length(revision_reason) not between 1 and 200 then raise exception 'invalid revision text' using errcode='22023';end if;
+   if p_detail?'minimum' then
+    if row.kind<>'part' or jsonb_typeof(p_detail->'minimum') is distinct from 'number' or (p_detail->>'minimum') !~ '^[0-9]+$' then raise exception 'invalid minimum' using errcode='22023';end if;
+    minimum_value:=(p_detail->>'minimum')::bigint;if minimum_value not between 0 and 100000000 then raise exception 'invalid minimum' using errcode='22023';end if;
+   end if;
+   if p_detail?'valid_until' then
+    if row.kind not in ('contract','partner','asset') or row.valid_until is null or jsonb_typeof(p_detail->'valid_until') is distinct from 'string' or (p_detail->>'valid_until') !~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' then raise exception 'invalid extension' using errcode='22023';end if;
+    new_until:=(p_detail->>'valid_until')::date;if new_until<row.valid_until then raise exception 'extension cannot shorten validity' using errcode='22023';end if;
+   end if;
+   after_revision:=jsonb_build_object('label',new_label,'minimum',minimum_value,'valid_until',new_until);
+   if before_revision=after_revision then raise exception 'no revision' using errcode='22023';end if;
+   update public.sec_business_catalog set label=new_label,minimum=minimum_value,valid_until=new_until where id=row.id returning * into row;
   else
    if row.kind<>'part' or p_detail-'delta'-'reason'<>'{}'::jsonb or jsonb_typeof(p_detail->'delta') is distinct from 'number' or (p_detail->>'delta') !~ '^-?[0-9]+$' or length(trim(coalesce(p_detail->>'reason',''))) not between 1 and 200 then raise exception 'invalid stock movement' using errcode='22023';end if;
    delta:=(p_detail->>'delta')::bigint;
@@ -67,6 +84,7 @@ begin
   end if;
  else raise exception 'unknown operation' using errcode='22023';end if;
  v:=jsonb_build_object('event_id',p_event,'organization_id',p_org,'site_id',p_site,'actor_id',auth.uid(),'operation',p_op,'target_id',row.id,'kind',row.kind,'state',row.state,'quantity',row.quantity,'below_minimum',row.kind='part' and row.quantity<=row.minimum,'physical_access',false);
+ if p_op='revise' then v:=v||jsonb_build_object('before',before_revision,'revision',after_revision,'reason',revision_reason);end if;
  insert into public.sec_business_catalog_events(id,organization_id,site_id,actor_id,operation,target_id,delta,detail_hash,receipt) values(p_event,p_org,p_site,auth.uid(),p_op,row.id,delta,h,v);return v;
 end $f$;
 revoke all on function sec_private.catalog_action(uuid,uuid,uuid,text,uuid,jsonb) from public,anon,authenticated;

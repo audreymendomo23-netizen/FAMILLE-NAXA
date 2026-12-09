@@ -7,7 +7,7 @@ insert into public.sec_site_memberships values ('10000000-0000-0000-0000-0000000
 insert into public.sec_devices(id,organization_id,site_id,label,kind) values ('40000000-0000-0000-0000-000000000281','10000000-0000-0000-0000-000000000281','20000000-0000-0000-0000-000000000281','QA camera','camera');
 set local role authenticated;
 select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000281',true);
-do $q$declare o uuid:='10000000-0000-0000-0000-000000000281';s uuid:='20000000-0000-0000-0000-000000000281';c uuid:=gen_random_uuid();p uuid:=gen_random_uuid();e uuid:=gen_random_uuid();v jsonb;begin
+do $q$declare o uuid:='10000000-0000-0000-0000-000000000281';s uuid:='20000000-0000-0000-0000-000000000281';c uuid:=gen_random_uuid();p uuid:=gen_random_uuid();e uuid:=gen_random_uuid();rev uuid:=gen_random_uuid();v jsonb;d jsonb;partner uuid;begin
  perform public.sec_catalog_action(o,s,c,'create',null,'{"kind":"customer","label":"QA customer","reference":"C1"}');
  perform public.sec_catalog_action(o,s,gen_random_uuid(),'create',null,jsonb_build_object('kind','contract','label','QA contract','reference','CO1','parent_id',c,'valid_from','2026-01-01','valid_until','2027-01-01','amount_fcfa',50000));
  perform public.sec_catalog_action(o,s,gen_random_uuid(),'create',null,'{"kind":"team","label":"QA team","reference":"T1","member_id":"00000000-0000-0000-0000-000000000282"}');
@@ -21,6 +21,17 @@ do $q$declare o uuid:='10000000-0000-0000-0000-000000000281';s uuid:='20000000-0
  if v->>'quantity'<>'2' or v->>'below_minimum'<>'true' then raise exception 'stock count';end if;
  begin perform public.sec_catalog_action(o,s,gen_random_uuid(),'stock_move',p,'{"delta":-3,"reason":"usage"}');raise exception 'negative stock';exception when invalid_parameter_value then null;end;
  begin perform public.sec_catalog_action(o,s,gen_random_uuid(),'archive',c,'{}');raise exception 'active contract dependency';exception when invalid_parameter_value then null;end;
+ d:=jsonb_build_object('label','QA parts revised','minimum',5,'reason','stock policy','expected',jsonb_build_object('label','QA parts','minimum',3,'valid_until',null));
+ v:=public.sec_catalog_action(o,s,rev,'revise',p,d);
+ if v->'revision'->>'minimum'<>'5' or v->>'quantity'<>'2' or v->'before'->>'label'<>'QA parts' or v<>public.sec_catalog_action(o,s,rev,'revise',p,d) then raise exception 'revision or replay';end if;
+ begin perform public.sec_catalog_action(o,s,gen_random_uuid(),'revise',p,d);raise exception 'stale revision accepted';exception when serialization_failure then null;end;
+ begin perform public.sec_catalog_action(o,s,gen_random_uuid(),'revise',p,jsonb_build_object('label','Denied','reason','QA','expected',v->'revision','quantity',999));raise exception 'forbidden quantity edit';exception when invalid_parameter_value then null;end;
+ select id into partner from public.sec_business_catalog where reference='P1';
+ d:=jsonb_build_object('label','QA partner','valid_until','2028-01-01','reason','renewal','expected',jsonb_build_object('label','QA partner','minimum',0,'valid_until','2027-01-01'));
+ v:=public.sec_catalog_action(o,s,gen_random_uuid(),'revise',partner,d);
+ if v->'revision'->>'valid_until'<>'2028-01-01' or (select valid_until from public.sec_business_catalog where id=partner)<>date '2028-01-01' then raise exception 'partner renewal';end if;
+ begin perform public.sec_catalog_action(o,s,gen_random_uuid(),'revise',partner,jsonb_build_object('label','QA partner','valid_until','2026-01-01','reason','QA','expected',v->'revision'));raise exception 'shortening accepted';exception when invalid_parameter_value then null;end;
+ if not exists(select 1 from public.sec_audit_timeline where source='catalog' and object_id=p and operation='revise') then raise exception 'revision audit missing';end if;
  if (select count(*) from public.sec_business_catalog)<>7 or has_table_privilege(current_user,'public.sec_business_catalog','INSERT') then raise exception 'catalog coverage or privileges';end if;
 end $q$;
 select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000282',true);
