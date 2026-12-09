@@ -921,12 +921,30 @@ test("Commercial responsiveness: all modules are reachable on a 320px screen",as
   const labels=await page.locator(".side-nav .nav-item").allTextContents();
   expect(labels.length).toBeGreaterThan(12);
   for(let i=0;i<labels.length;i++){
-    await page.getByRole("button",{name:"Tous les modules"}).click();
+    const menu=page.getByRole("button",{name:"Tous les modules"});
+    await expect(menu).toBeVisible();
+    await expect.poll(()=>menu.evaluate(el=>{
+      const r=el.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+      return r.width>=44&&r.height>=44&&r.left>=0&&r.right<=innerWidth&&!!hit&&el.contains(hit);
+    })).toBe(true);
+    await menu.click();
     const link=page.locator(".side-nav .nav-item").nth(i);
     await expect(link).toBeVisible();await link.click();
     await expect(page.locator(".sidebar")).not.toBeVisible();
     await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
     await expect(page.locator("main")).not.toContainText(/détermine les scopes|entitlements indépendants|dans la liste locale|session Auth|avec Auth|profil Auth|postes Auth|cross-site|Enregistrement côté serveur|reçu serveur/i);
+  }
+  for(const width of [320,390,480,768]){
+    await page.setViewportSize({width,height:900});
+    const menu=page.getByRole("button",{name:"Tous les modules"});
+    const language=page.locator(".topbar").getByRole("combobox",{name:"Langue"});
+    for(const control of [menu,language]){
+      await expect(control).toBeVisible();
+      await expect.poll(()=>control.evaluate(el=>{
+        const r=el.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+        return r.width>0&&r.height>0&&r.left>=0&&r.right<=innerWidth&&!!hit&&el.contains(hit);
+      })).toBe(true);
+    }
   }
   for(const width of [390,768,1024,1440]){
     await page.setViewportSize({width,height:900});
