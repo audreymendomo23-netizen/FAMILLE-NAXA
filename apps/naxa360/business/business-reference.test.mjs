@@ -288,6 +288,14 @@ await check('signed privacy disposition requires scoped independent reviewer and
  const d=cmd('privacy-review','privacy-decide',{partyId:p.partyId,id:p.id,expectedRevision:1,decision:'accept',reason:'Reviewed'});
  assert.equal((await ca(d)).code,403);assert.equal((await cb(d)).status,'UPDATED');
  assert.equal((await cp(null)).requests.find(x=>x.id===p.id).status,'closed');
+ const copyRequest=cmd('privacy-portability','portal-data-request',{category:'portability'}),copyRead=cmd('privacy-copy-read','portal-data-export',{id:'privacy-portability'});
+ assert.equal((await cp(copyRequest)).status,'REQUESTED');assert.equal((await cp(copyRead)).code,403);
+ assert.equal((await ca(cmd('privacy-copy-prepare','privacy-prepare-export',{partyId:'client',id:'privacy-portability',expectedRevision:0}))).status,'UPDATED');
+ const accept=cmd('privacy-copy-accept','privacy-decide',{partyId:'client',id:'privacy-portability',expectedRevision:1,decision:'accept',reason:'Verified scope'});
+ assert.equal((await ca(accept)).code,403);assert.equal((await cb(accept)).status,'UPDATED');
+ const copy=await cp(copyRead);assert.equal(copy.status,'OK');assert.equal(copy.data.customer.id,'client');assert.equal(copy.digest.length,64);assert.equal((await cp(null)).requests.find(x=>x.id==='privacy-portability').localExportAvailable,true);
+ assert.equal((await cp(cmd('forged-copy','portal-data-export',{id:'privacy-portability',partyId:'other'}))).code,422);
+ sql("update naxa360_ref.business_portal_access set active=false where tenant_id='A' and workspace_id='"+workspace+"' and actor_id='alice'");assert.equal((await cp(copyRead)).code,403);
  sql("delete from naxa360_ref.business_object_grant where tenant_id='A' and workspace_id='"+workspace+"' and actor_id='bob' and capability='privacy-review'");
  assert.equal((await cb(null)).privacyCases.length,0);assert.equal((await cb(d)).code,403);
 });
