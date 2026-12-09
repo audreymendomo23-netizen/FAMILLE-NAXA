@@ -9,7 +9,7 @@ export async function prepareStockSegments(csv,scope){
  const plan=splitStockCsv(csv,scope);
  const fingerprint=await hash(JSON.stringify(['BOOTIK-stock-v1',scope.organization_id,scope.member_id,scope.site_id,scope.activity_id,csv]));
  const segments=await Promise.all(plan.segments.map(async s=>({...s,batch_id:batch(await hash(JSON.stringify([fingerprint,s.first_record,s.last_record,s.csv])))})));
- return {...plan,fingerprint,journal_key:'bootik-import-v1:'+await hash(JSON.stringify([fingerprint,scope.scope_stamp])),segments};
+ return {...plan,fingerprint,lock_key:'bootik-import-lock-v1:'+fingerprint,journal_key:'bootik-import-v1:'+await hash(JSON.stringify([fingerprint,scope.scope_stamp])),segments};
 }
 export async function previewStockSegments(plan,call){
  const rows=[],sku=new Set(),barcode=new Set();
@@ -42,4 +42,30 @@ export async function applyStockSegments(plan,call,onProgress=()=>{}){
   count+=r.report.length;onProgress(count);
  }
  return count;
+}
+
+/** Never start an import if the durable resume marker cannot be read or written.
+ * The lock is file + actor/site/activity scoped, independent of session renewal.
+ * Server idempotency remains the authority across devices.
+ */
+export function readStockImportJournal(plan,storage=globalThis.localStorage){
+ if(!storage||typeof storage.getItem!=='function')throw Error('IMPORT_JOURNAL_UNAVAILABLE');
+ const value=storage.getItem(plan.journal_key);
+ if(value!==null&&value!=='started')throw Error('INVALID_IMPORT_JOURNAL');
+ return value==='started';
+}
+export async function withStockImportLock(plan,task,locks=globalThis.navigator?.locks){
+ if(!locks||typeof locks.request!=='function')throw Error('IMPORT_LOCK_UNAVAILABLE');
+ return locks.request(plan.lock_key,{mode:'exclusive',ifAvailable:true},async lock=>{
+  if(!lock)throw Error('IMPORT_IN_PROGRESS');
+  return task();
+ });
+}
+export async function commitStockImport(plan,call,onProgress=()=>{},storage=globalThis.localStorage,locks=globalThis.navigator?.locks){
+ return withStockImportLock(plan,async()=>{
+  readStockImportJournal(plan,storage);
+  storage.setItem(plan.journal_key,'started');
+  if(!readStockImportJournal(plan,storage))throw Error('IMPORT_JOURNAL_UNAVAILABLE');
+  return applyStockSegments(plan,call,onProgress);
+ },locks);
 }

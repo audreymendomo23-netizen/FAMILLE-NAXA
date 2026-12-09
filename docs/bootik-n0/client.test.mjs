@@ -390,3 +390,24 @@ test('incremental network reuses exactly the existing network source and scoped 
  assert.throws(()=>splitNetworkSource(sql.replace('create function bootik.bk_network_links(','create function bootik.bk_network_links_changed('),grants),{message:'NETWORK_SOURCE_DRIFT'});
  assert.throws(()=>splitNetworkSource(sql,grants.replace('grant execute on function bootik.bk_network_links','-- removed grant bootik.bk_network_links')),{message:'NETWORK_GRANT_DRIFT'});
 });
+
+test('F02 import journal and cross-tab lock fail closed before the first stock mutation',async()=>{
+ const {readStockImportJournal,commitStockImport}=await import('../../apps/web/bootik/src/stock-import-flow.mjs');
+ const plan={journal_key:'scope-a',lock_key:'same-file',segments:[{batch_id:'batch',csv:'synthetic',first_record:1,last_record:1}]};
+ const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
+ const active=new Set(),locks={async request(k,options,task){assert.deepEqual(options,{mode:'exclusive',ifAvailable:true});if(active.has(k))return task(null);active.add(k);try{return await task({name:k})}finally{active.delete(k)}}};
+ const id=n=>'00000000-0000-0000-0000-'+String(n).padStart(12,'0');
+ let calls=0,release;const hold=new Promise(r=>release=r);
+ const call=async()=>{calls++;await hold;return {batch_id:'batch',report:[{row:2,item_id:id(1),balance_id:id(2)}]}};
+ assert.equal(readStockImportJournal(plan,storage),false);
+ await assert.rejects(commitStockImport(plan,call,()=>{},{...storage,setItem(){throw Error('blocked')}},locks),{message:'blocked'});
+ await assert.rejects(commitStockImport(plan,call,()=>{},{...storage,setItem(){}},locks),{message:'IMPORT_JOURNAL_UNAVAILABLE'});
+ await assert.rejects(commitStockImport(plan,call,()=>{},storage,null),{message:'IMPORT_LOCK_UNAVAILABLE'});
+ assert.equal(calls,0);
+ const first=commitStockImport(plan,call,()=>{},storage,locks);
+ await assert.rejects(commitStockImport({...plan,journal_key:'renewed-scope'},call,()=>{},storage,locks),{message:'IMPORT_IN_PROGRESS'});
+ assert.equal(calls,1);assert.equal(readStockImportJournal(plan,storage),true);
+ release();assert.equal(await first,1);
+ assert.equal(await commitStockImport(plan,call,()=>{},storage,locks),1);assert.equal(calls,2);
+ data.set(plan.journal_key,'corrupt');await assert.rejects(commitStockImport(plan,call,()=>{},storage,locks),{message:'INVALID_IMPORT_JOURNAL'});assert.equal(calls,2);
+});

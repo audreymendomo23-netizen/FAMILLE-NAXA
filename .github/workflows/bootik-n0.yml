@@ -45,6 +45,11 @@ jobs:
           psql -h localhost -U postgres -d bootik_release_candidate -v ON_ERROR_STOP=1 -Atq -F '|' -f docs/bootik-n0/hosted-preflight.sql > "$RUNNER_TEMP/bootik-candidate-preflight.txt"
           cat "$RUNNER_TEMP/bootik-candidate-preflight.txt"
           awk -F '|' 'NF != 2 || $2 != "t" || seen[$1]++ {bad=1} END {exit (bad || NR != 13)}' "$RUNNER_TEMP/bootik-candidate-preflight.txt"
+          # Negative IAM control: missing activation grant must block the same catalog preflight.
+          psql -h localhost -U postgres -d bootik_release_candidate -v ON_ERROR_STOP=1 -c 'revoke execute on function bootik.bk_reserve_activation_attempt(uuid,uuid,uuid,bigint) from bootik_runtime;'
+          psql -h localhost -U postgres -d bootik_release_candidate -v ON_ERROR_STOP=1 -Atq -F '|' -f docs/bootik-n0/hosted-preflight.sql > "$RUNNER_TEMP/bootik-identity-negative.txt"
+          grep -Fxq 'identity_v2_activation|f' "$RUNNER_TEMP/bootik-identity-negative.txt"
+          psql -h localhost -U postgres -d bootik_release_candidate -v ON_ERROR_STOP=1 -c 'grant execute on function bootik.bk_reserve_activation_attempt(uuid,uuid,uuid,bigint) to bootik_runtime;'
           # Negative control on the disposable database: missing grant must be visible.
           psql -h localhost -U postgres -d bootik_release_candidate -v ON_ERROR_STOP=1 -c 'revoke execute on function bootik.bk_consignment_return(uuid,uuid,uuid,uuid,uuid,jsonb) from bootik_runtime;'
           psql -h localhost -U postgres -d bootik_release_candidate -v ON_ERROR_STOP=1 -Atq -F '|' -f docs/bootik-n0/hosted-preflight.sql > "$RUNNER_TEMP/bootik-candidate-negative.txt"
@@ -163,7 +168,19 @@ jobs:
           openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj '/CN=127.0.0.1' -keyout /tmp/bootik-test-key.pem -out /tmp/bootik-test-cert.pem >/dev/null 2>&1
           (cd apps/web/bootik && npx vite preview --host 127.0.0.1 --port 4173) >/tmp/bootik-preview.log 2>&1 &
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
-          node --test apps/server/bootik/browser.test.mjs
+          BOOTIK_VISUAL_DIR="$RUNNER_TEMP/bootik-visual" node --test apps/server/bootik/browser.test.mjs
+          cd "$RUNNER_TEMP/bootik-visual"
+          test "$(find . -maxdepth 1 -name '*.png' -size +0c | wc -l)" -eq 6
+          grep -Fx "source_sha=$GITHUB_SHA" provenance.txt
+          sha256sum *.png provenance.txt > SHA256SUMS
+          sha256sum --check SHA256SUMS
+      - name: Upload BOOTIK visual qualification evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: bootik-web-visual-evidence
+          path: ${{ runner.temp }}/bootik-visual/
+          if-no-files-found: error
+          retention-days: 2
       # Deno must run after npm/Playwright: its npm resolver must not mutate the monorepo workspace before the Node recipes.
       - uses: denoland/setup-deno@v2
         with:
