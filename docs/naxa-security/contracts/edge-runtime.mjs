@@ -31,10 +31,11 @@ export function createEdgeSpool({directory,binding,secret,transport,clock=Date.n
   // Sort by observation timestamp (UUIDs are not temporal); invalid entries remain visible for operator review.
   const batch=[];for(const name of entries){try{const p=join(directory,name);const st=await stat(p);if(st.size>16384)throw Error("OVERSIZE");const env=JSON.parse(await readFile(p,"utf8"));if(env?.payload?.event_id?.toLowerCase()+".json"!==name)throw Error("FILE_MISMATCH");batch.push({name,env,t:Date.parse(env.payload.observed_at)})}catch{summary.invalid++}}
   batch.sort((a,b)=>(a.t||0)-(b.t||0)||a.name.localeCompare(b.name));
-  for(const {name,env,t} of batch.slice(0,limit)){
+  let attempted=0;
+  for(const {name,env,t} of batch){
    const now=clock();if(!Number.isFinite(t)||t>now){summary.invalid++;continue}
    if(now-t>86400000){summary.expired++;continue} // retain for explicit supervised disposal; never silently delete.
-   try{const p=verifyObservation(env,binding,secret,now);let receipt;try{receipt=await transport(p,env)}catch{summary.pending++;continue}
+   try{const p=verifyObservation(env,binding,secret,now);if(attempted>=limit)continue;attempted++;let receipt;try{receipt=await transport(p,env)}catch{summary.pending++;continue}
     if(!checkReceipt(p,receipt)){summary.pending++;continue}
     await unlink(join(directory,name));await syncDirectory();summary.confirmed++;
    }catch{summary.invalid++}
