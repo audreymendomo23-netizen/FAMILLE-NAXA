@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {commercialDocument} from '../src/commercial-document.mjs';
+const eq=assert.equal;const x={"document":{"organizationId":"o","siteId":"s","id":"d","customerRef":"c","kind":"quote","status":"draft","date":"2026-12-09","version":1,"lines":[{"id":"l","descriptionRef":"r","quantity":2,"unitPriceXaf":1000,"taxCode":"t","priceVerified":true}]},"policy":{"organizationId":"o","siteId":"s","status":"approved","version":"v","professionalApprovalRef":"p","from":"2026-01-01","until":"2026-12-31","rounding":"per_line_half_up","taxCodes":[{"id":"t","rateBps":1000}]},"actor":{"organizationId":"o","siteId":"s","id":"u","role":"accountant"},"now":100};
+test("configured tax exact",()=>(x=>eq(commercialDocument(x).totalXaf,2200))(x));
+test("unapproved tax policy blocked",()=>(x=>eq(commercialDocument({...x,policy:{...x.policy,status:'draft'}}).reason,'FISCAL_POLICY_REQUIRED'))(x));
+test("invoice needs source approval",()=>(x=>eq(commercialDocument({...x,document:{...x.document,kind:'invoice'}}).reason,'INVOICE_APPROVAL_REQUIRED'))(x));

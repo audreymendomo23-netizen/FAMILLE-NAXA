@@ -6,7 +6,7 @@ Révision antérieure vérifiée f83d753752182eb4c4e5579daa0b86a43aef1d9c. CDC H
 | 1 Organisation | A identité, consolidation, licence | Administration réelle, rôles configurables |
 | 2 PMS | A réservation, tarification, chambre, clé; N réception | prolongation, changement, liste attente, no-show, registre légal |
 | 3 Commercial | A groupes, salles | devis événement complet, contrats, participants |
-| 4 Distribution | A calendrier normalisé, projection, suggestion tarifaire | parseur/export iCal, publication catalogue et validation réelle du tarif |
+| 4 Distribution | A calendrier normalisé, projection, suggestion tarifaire | codec iCal date-only construit; synchronisation réseau/horaires/récurrences, publication catalogue et validation réelle du tarif |
 | 5 CRM | A historique, points, avis/plaintes/préférences, parrainage conditionnel | roue, campagnes et activation des récompenses |
 | 6 Housekeeping | A linge, nettoyage, objets trouvés, affectation quotidienne | productivité et réalisation réelle |
 | 7 Restauration | A folio ZIPPLE; N room service | catalogue/menus, petit-déjeuner par chambre, API ZIPPLE |
@@ -15,14 +15,14 @@ Révision antérieure vérifiée f83d753752182eb4c4e5579daa0b86a43aef1d9c. CDC H
 | 10 Maintenance | A intervention | calendrier préventif, coût consolidé |
 | 11 RH | A congé, planning, paie aperçu | dossiers, contrats, pointage, passation, calcul social validé |
 | 12 Finance | A journal candidat, mouvements grand livre, résultat par département et contrôle budget | soldes d'ouverture, états officiels, fiscalité et clôtures |
-| 13 Caisse | A folio, reçu, nuit | paiements réels, factures, avoirs, entreprise |
+| 13 Caisse | A folio, reçu, nuit | calcul devis/proforma/facture, avoir et entreprise construits; paiements, numérotation et émission réelle |
 | 14 Audit | A versions/commandes | journal persistant, délégations et audit métier |
 | 15 Sécurité | A clés, incidents partiels | coffre, liaison NAXA SECURITY, révocation réelle |
 | 16 Portail | A projection quatre entrées | QR réel et catalogue public |
 | 17 Énergie | N lecture compteur | coûts, tableaux historiques, reset compteur |
 | 18 BI/IA | A occupation/BI; N briefing | prévision demande, pricing, rapports soir/nuit |
 | 19 Livechat | N contrat support | échanges et pièces, présence, canal réel |
-| 20 Support | N reprise draft ZIPPLE | helpdesk central et escalade, SLA |
+| 20 Support | N reprise draft ZIPPLE | projection de statut central construite; service central réel, escalade et SLA |
 
 | Campus chapitre | Acquis / nouveau | Reste ouvert |
 |---|---|---|
@@ -64,3 +64,7 @@ Hôtel : proposition prix selon occupation confirmée, bandes approuvées et pla
 
 ### BULK M05–M08 — finance, services, réunions, Knowledge et interconnexion (09/12/2026)
 Commun : mouvements de grand livre sur écritures postées équilibrées et résultat par département (pas bilan officiel), contrôle budget/engagements, rapprochement dette fournisseur sur règlement confirmé. Campus : retour boutique plafonné cumulativement, réservation bibliothèque en file, cycle réunion mandat/invitations/présence, catalogue Knowledge avec réemploi du contrôle licence. Hôtel : demande de service partenaire NAXA SERVICES sans confirmation ni imputation fictive. 24/24 cas JS isolés (3 catalogue avec double), 25 tests Node écrits dont 1 intégration réelle non exécutée. Total intervention 43/43 cas isolés, 45 tests ajoutés. Les montants commerciaux non arbitrés, états fiscaux, numérotation, clôtures, appels/visioconférence, iCal réel, support complet, connecteurs réels et parcours UI restent ouverts. Aucun acquis retiré. Aucun runner relancé manuellement, aucun déploiement/migration.
+
+
+### BULK complémentaire M04/M07/M08 — documents, calendrier, support et notifications (09/12/2026)
+Hôtel : calcul devis/proforma/facture avec codes fiscaux datés approuvés et arrondi explicite (choix candidat, pas émission ni numérotation); codec iCalendar réel limité VEVENT dates entières, UID opaques, import normalisé, récurrences/horaires refusés pour revue, sans fetch ni partage public. Commun : suivi ticket à partir de reçu central vérifié, conservation clés idempotence et pas de helpdesk concurrent. Campus : projection notification après commit, droit parent lié enfant/école, texte verrouillé générique. 13/13 vérifications isolées, 13 tests Node ajoutés; quatre imports relatifs de tests communs antérieurs corrigés. Cumul intervention 56/56 vérifications isolées, 58 tests Node ajoutés non exécutés dans Node. Acquis conservés. Aucune migration, aucun déploiement, aucune relance manuelle CI. Restent notamment émission définitive/fiscalité, adaptation iCal horaires/récurrence, transport notifications, chat/appels, roue, connecteurs réels et recettes complètes. Ne pas déclarer CDC terminé.

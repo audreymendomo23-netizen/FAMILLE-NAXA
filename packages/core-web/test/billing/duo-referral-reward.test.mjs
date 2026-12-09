@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {referralReward} from '../src/billing/duo-referral-reward.mjs';
+import test from 'node:test';import assert from 'node:assert/strict';import {referralReward} from '../../src/billing/duo-referral-reward.mjs';
 const eq=assert.equal;const x={"appId":"campus237","organizationId":"o","referral":{"appId":"campus237","organizationId":"o","id":"r","referrerId":"a","referredId":"b","code":"C","status":"attributed"},"conversion":{"appId":"campus237","organizationId":"o","id":"c","referralId":"r","customerId":"b","status":"confirmed_non_refundable","eligibleNetXaf":10000,"confirmedAt":50},"policy":{"appId":"campus237","organizationId":"o","status":"approved","version":"v","validFrom":0,"validUntil":200,"rateBps":1000,"capXaf":500,"validationDelayMs":20},"actor":{"appId":"campus237","organizationId":"o","id":"f","role":"finance_manager"},"priorRefs":[],"now":100};
 test("policy cap",()=>(x=>eq(referralReward(x).amountXaf,500))(x));
 test("unapproved terms",()=>(x=>eq(referralReward({...x,policy:{...x.policy,status:'draft'}}).status,'review_required'))(x));

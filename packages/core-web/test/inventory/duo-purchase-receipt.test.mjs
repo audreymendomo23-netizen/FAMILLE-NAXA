@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {purchaseReceipt} from '../src/inventory/duo-purchase-receipt.mjs';
+import test from 'node:test';import assert from 'node:assert/strict';import {purchaseReceipt} from '../../src/inventory/duo-purchase-receipt.mjs';
 const eq=assert.equal;const x={"order":{"organizationId":"o","siteId":"s","appId":"naxa-hotel","id":"o1","supplierId":"sup","state":"ordered","version":1,"lines":[{"itemId":"i","unit":"piece","quantityMilli":4000,"receivedMilli":0,"expiryRequired":true}]},"delivery":{"organizationId":"o","siteId":"s","appId":"naxa-hotel","id":"d","orderId":"o1","supplierId":"sup","expectedVersion":1,"lines":[{"itemId":"i","unit":"piece","quantityMilli":2000,"lotRef":"l","expiresAt":200}]},"actor":{"organizationId":"o","siteId":"s","appId":"naxa-hotel","id":"a","role":"stock_manager"},"priorRefs":[],"now":100};
 test("partial receipt",()=>(x=>eq(purchaseReceipt(x).to,'partially_received'))(x));
 test("expired lot blocked",()=>(x=>eq(purchaseReceipt({...x,delivery:{...x.delivery,lines:[{...x.delivery.lines[0],expiresAt:90}]}}).reason,'INVALID_LOT'))(x));
