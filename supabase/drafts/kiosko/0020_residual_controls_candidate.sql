@@ -89,6 +89,10 @@ begin
  update famille_core.support_tickets set status='closed',updated_at=clock_timestamp() where id=p_id returning * into t;
  insert into famille_core.audit_events(app_id,organization_id,location_id,actor_id,action_code,entity_type,entity_id) values(p_app,p_org,p_site,auth.uid(),'kiosko_ticket_closed','support_ticket',p_id::text);
  elsif t.status<>'closed' then raise exception 'ticket_not_resolved' using errcode='22023';end if;
+ -- Ticket closure and consent withdrawal commit together. Replays do not duplicate audit records.
+ with revoked as (update kiosko_private.remote_consents set revoked_at=clock_timestamp() where org_id=p_org and app_id=p_app and site_id=p_site and ticket_id=p_id and actor=auth.uid() and revoked_at is null returning event_id)
+ insert into famille_core.audit_events(app_id,organization_id,location_id,actor_id,action_code,entity_type,entity_id)
+ select p_app,p_org,p_site,auth.uid(),'kiosko_remote_consent_revoked','remote_consent',event_id::text from revoked;
  return jsonb_build_object('org_id',p_org,'app_id',p_app,'site_id',p_site,'event_id',p_id,'actor',auth.uid(),'status',t.status,'updated_at',t.updated_at);
 end $body$;
 create table kiosko_private.remote_consents(org_id uuid not null,app_id uuid not null,site_id uuid not null,event_id uuid not null,ticket_id uuid not null references famille_core.support_tickets(id),actor uuid not null references auth.users(id),created_at timestamptz not null default clock_timestamp(),expires_at timestamptz not null,revoked_at timestamptz,primary key(org_id,app_id,event_id),check(expires_at>created_at),foreign key(org_id,app_id,site_id) references kiosko_private.treasury(org_id,app_id,site_id));
@@ -100,7 +104,8 @@ declare r kiosko_private.remote_consents%rowtype;
 begin
  if not kiosko_private.authorized(p_org,p_app,p_site,false) then raise exception 'scope_denied' using errcode='42501';end if;
  if p_id is null or p_consent is distinct from true then raise exception 'consent_required' using errcode='22023';end if;
- if not exists(select 1 from kiosko_private.support_receipts s join famille_core.support_tickets t on t.id=s.event_id where s.org_id=p_org and s.app_id=p_app and s.site_id=p_site and s.actor=auth.uid() and t.id=p_ticket and t.user_id=auth.uid() and t.status in ('open','in_progress','waiting_user') and t.deleted_at is null) then raise exception 'scope_denied' using errcode='42501';end if;
+ perform 1 from kiosko_private.support_receipts s join famille_core.support_tickets t on t.id=s.event_id where s.org_id=p_org and s.app_id=p_app and s.site_id=p_site and s.actor=auth.uid() and t.id=p_ticket and t.user_id=auth.uid() and t.organization_id=p_org and t.app_id=p_app and t.status in ('open','in_progress','waiting_user') and t.deleted_at is null for update of t;
+ if not found or not kiosko_private.authorized(p_org,p_app,p_site,false) then raise exception 'scope_denied' using errcode='42501';end if;
  insert into kiosko_private.remote_consents(org_id,app_id,site_id,event_id,ticket_id,actor,expires_at) values(p_org,p_app,p_site,p_id,p_ticket,auth.uid(),clock_timestamp()+interval '15 minutes') on conflict do nothing;
  select * into r from kiosko_private.remote_consents where org_id=p_org and app_id=p_app and event_id=p_id;
  if r.site_id<>p_site or r.actor<>auth.uid() or r.ticket_id<>p_ticket then raise exception 'event_conflict' using errcode='23505';end if;
