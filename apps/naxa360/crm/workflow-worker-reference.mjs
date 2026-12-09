@@ -27,6 +27,8 @@ export async function runWorkflowReference({role,tenantId,customerId,productId,a
    if(!binding){await db.query('rollback');return {status:'NOT_ACTIVATED',mutations:0,executed:null}}
    const due=await db.json("select coalesce((select to_json(next_run_at<="+t(asOf)+") from naxa360_ref.workflow_schedule where "+where+"),'true'::json)");
    if(!due){await db.query('commit');return {status:'NOT_DUE',mutations:0,executed:null}}
+   const retry=await db.json("select coalesce((select to_jsonb(r) from naxa360_ref.workflow_reconcile_retry r where "+where+"),'null'::jsonb)");
+   if(retry&&(retry.quarantined||Date.parse(retry.next_retry_at)>Date.parse(asOf))){await db.query('commit');return {status:retry.quarantined?'QUARANTINED':'RETRY_NOT_DUE',mutations:0,executed:null}}
   }
   if(stopEvent){
    const e=stopEvent,ref=e.referenceKind==='last_significant_activity'?ctx.customer.relationship:ctx.customer.billing;
@@ -88,6 +90,8 @@ export async function runWorkflowReference({role,tenantId,customerId,productId,a
    }
   }
   if(scheduled){
+   const recovered=await db.json("with cleared as (delete from naxa360_ref.workflow_reconcile_retry where "+where+" and not quarantined returning failures) select coalesce((select to_json(failures) from cleared),'null'::json)");
+   if(recovered!==null)await db.query("insert into naxa360_ref.workflow_reconcile_incident values("+[tenantId,customerId,productId].map(lit).concat(t(asOf),"'RECOVERED'",recovered).join(',')+") on conflict do nothing");
    const next=new Date(Date.parse(asOf)+scheduled.intervalSeconds*1000).toISOString();
    await db.query("insert into naxa360_ref.workflow_schedule(tenant_id,customer_id,product_id,next_run_at,last_run_at) values("+[tenantId,customerId,productId].map(lit).concat(t(next),t(asOf)).join(',')+") on conflict(tenant_id,customer_id,product_id) do update set next_run_at=excluded.next_run_at,last_run_at=excluded.last_run_at");
   }

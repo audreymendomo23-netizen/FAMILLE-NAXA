@@ -108,4 +108,31 @@ create policy stop_insert on naxa360_ref.workflow_stop_event for insert to n360_
 grant select on naxa360_ref.workflow_stop_event to n360_workflow;
 grant insert on naxa360_ref.workflow_stop_event to n360_workflow_signal;
 revoke all on naxa360_ref.workflow_schedule,naxa360_ref.workflow_stop_event,naxa360_ref.workflow_signal_authority from public;
+-- Reconciliation failures are distinct from delivery attempts; never create a delivery receipt.
+create table naxa360_ref.workflow_reconcile_retry(
+ tenant_id text not null,customer_id text not null,product_id text not null,
+ failures integer not null check(failures>0),last_failed_at timestamptz not null,next_retry_at timestamptz not null,
+ quarantined boolean not null default false,primary key(tenant_id,customer_id,product_id),
+ foreign key(tenant_id,customer_id,product_id) references naxa360_ref.workflow_activation
+);
+alter table naxa360_ref.workflow_reconcile_retry enable row level security;
+create policy retry_read on naxa360_ref.workflow_reconcile_retry for select to n360_workflow using(naxa360_ref.can_access(tenant_id,'read'));
+create policy retry_write on naxa360_ref.workflow_reconcile_retry for insert to n360_workflow with check(naxa360_ref.can_access(tenant_id,'read'));
+create policy retry_update on naxa360_ref.workflow_reconcile_retry for update to n360_workflow using(naxa360_ref.can_access(tenant_id,'read')) with check(naxa360_ref.can_access(tenant_id,'read'));
+create policy retry_delete on naxa360_ref.workflow_reconcile_retry for delete to n360_workflow using(naxa360_ref.can_access(tenant_id,'read') and not quarantined);
+grant select,insert,update(failures,last_failed_at,next_retry_at,quarantined),delete on naxa360_ref.workflow_reconcile_retry to n360_workflow;
+-- Durable incident history; no raw error/PII stored.
+create table naxa360_ref.workflow_reconcile_incident(
+ tenant_id text not null,customer_id text not null,product_id text not null,
+ occurred_at timestamptz not null,event_kind text not null check(event_kind in ('FAILED','RECOVERED','QUARANTINED','RESUMED')),
+ failures integer not null check(failures>=0),primary key(tenant_id,customer_id,product_id,occurred_at,event_kind),
+ foreign key(tenant_id,customer_id,product_id) references naxa360_ref.workflow_activation
+);
+alter table naxa360_ref.workflow_reconcile_incident enable row level security;
+create policy incident_read on naxa360_ref.workflow_reconcile_incident for select to n360_workflow using(naxa360_ref.can_access(tenant_id,'read'));
+create policy incident_insert on naxa360_ref.workflow_reconcile_incident for insert to n360_workflow with check(naxa360_ref.can_access(tenant_id,'read'));
+grant select,insert on naxa360_ref.workflow_reconcile_incident to n360_workflow;
+-- Explicit recovery after repair; ordinary tick cannot automatically unquarantine.
+create policy retry_admin_delete on naxa360_ref.workflow_reconcile_retry for delete to n360_workflow_config using(naxa360_ref.can_access(tenant_id,'read'));
+revoke all on naxa360_ref.workflow_reconcile_retry,naxa360_ref.workflow_reconcile_incident from public;
 commit;

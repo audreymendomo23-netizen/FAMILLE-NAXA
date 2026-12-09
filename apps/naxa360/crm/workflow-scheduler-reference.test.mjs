@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
-import {tickWorkflowScheduler} from './workflow-scheduler-reference.mjs';
+import {tickWorkflowScheduler,resumeWorkflowReconciliation} from './workflow-scheduler-reference.mjs';
 import {runWorkflowReference} from './workflow-worker-reference.mjs';
 const sql=q=>execFileSync('psql',['-X','-q','-A','-t','-v','ON_ERROR_STOP=1','-c',q],{encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
 const at='2026-12-06T00:10:00.000Z',later='2026-12-06T00:11:00.000Z';
@@ -17,4 +17,13 @@ await check('response cancels pending occurrence immediately',async()=>{assert.e
 await check('replay identical, conflicting replay denied',async()=>{assert.equal((await stop()).mutations,0);await assert.rejects(()=>stop({stopEvent:{...event,kind:'renewal',sourceId:'crm'}}),/FORBIDDEN/);assert.equal(sql('select count(*) from naxa360_ref.workflow_stop_event'),'1')});
 await check('later tick cannot reopen stopped occurrence',async()=>{const r=await tick({asOf:later});assert.equal(r.results[0].status,'STOPPED_BY_EVENT');assert.equal(sql("select status from naxa360_ref.workflow_outbox where customer_id='c3'"),'cancelled')});
 await check('new canonical relationship occurrence is not blocked by old response',async()=>{sql("update naxa360_ref.workflow_context set customer=jsonb_set(customer,'{relationship}','{\"referenceId\":\"act2\",\"at\":\"2026-10-02T00:00:00.000Z\"}') where customer_id='c3'");const r=await tick({asOf:'2026-12-06T00:12:00.000Z'});assert.equal(r.results[0].status,'OK');assert.equal(sql("select count(*) from naxa360_ref.workflow_outbox where customer_id='c3' and status='pending'"),'1')});
+const retry={maxAttempts:2,baseDelaySeconds:60,maxDelaySeconds:300};
+const ts=m=>'2026-12-06T00:'+m+':00.000Z';
+const snapshot=sql("select rules::text from naxa360_ref.workflow_context where customer_id='c3'");
+const corrupt=()=>sql("update naxa360_ref.workflow_context set rules='[{}]' where customer_id='c3'");
+const repair=()=>sql("update naxa360_ref.workflow_context set rules='"+snapshot.replaceAll("'","''")+"'::jsonb where customer_id='c3'");
+await check('reconciliation failure recorded once under parallel ticks',async()=>{corrupt();const r=await Promise.all([tick({asOf:ts('13'),retry}),tick({asOf:ts('13'),retry})]);assert.equal(r.flatMap(x=>x.results).filter(x=>x.status==='RETRY_SCHEDULED').length,1);assert.equal(sql("select failures from naxa360_ref.workflow_reconcile_retry where customer_id='c3'"),'1');assert.equal((await tick({asOf:ts('13'),retry})).results.length,0)});
+await check('automatic retry succeeds after repair and records recovery',async()=>{repair();assert.equal((await tick({asOf:ts('14'),retry})).results[0].status,'OK');assert.equal(sql("select count(*) from naxa360_ref.workflow_reconcile_retry"),'0');assert.equal(sql("select count(*) from naxa360_ref.workflow_reconcile_incident where event_kind='RECOVERED'"),'1')});
+await check('bounded failures quarantine and ordinary worker cannot resume',async()=>{corrupt();assert.equal((await tick({asOf:ts('15'),retry})).results[0].status,'RETRY_SCHEDULED');assert.equal((await tick({asOf:ts('16'),retry})).results[0].status,'QUARANTINED');assert.equal((await tick({asOf:ts('20'),retry})).results.length,0);await assert.rejects(()=>resumeWorkflowReconciliation({role:'n360_work_a',tenantId:'A',customerId:'c3',productId:'P',asOf:ts('20')}),/INVALID_SCHEDULE/)});
+await check('authorized repair resumes without marking any delivery',async()=>{repair();assert.equal((await resumeWorkflowReconciliation({role:'n360_work_config_a',tenantId:'A',customerId:'c3',productId:'P',asOf:ts('20')})).status,'RESUMED');assert.equal((await tick({asOf:ts('20'),retry})).results[0].status,'OK');assert.equal(sql("select count(*) from naxa360_ref.workflow_attempt a join naxa360_ref.workflow_outbox o using(tenant_id,job_key) where o.customer_id='c3'"),'0')});
 console.log('NAXA360_WORKFLOW_SCHEDULER_PASS '+n);
