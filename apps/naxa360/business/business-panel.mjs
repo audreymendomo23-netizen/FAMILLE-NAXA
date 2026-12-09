@@ -318,15 +318,16 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
  }
  if(command.action==='pipeline-forecast'){
   body.append(el('h3','Prévision du portefeuille enrichi'));
-  if(r.status==='OK'){body.append(el('p','Brut '+r.grossMinor+' · Pondéré '+r.weightedMinor+' '+r.currency+' · '+r.openCount+' ouvertes'));for(const x of r.stages)body.append(el('p',x.stageId+' · '+x.count+' · '+x.weightedMinor));body.append(el('p','Lectures indépendantes ; prévision déclarée, non un revenu confirmé.'))}
+  if(r.status==='OK'){body.append(el('p','Brut '+r.grossMinor+' · Pondéré '+r.weightedMinor+' '+r.currency+' · '+r.openCount+' ouvertes'));for(const x of r.stages)body.append(el('p',x.stageId+' · '+x.count+' · '+x.weightedMinor));body.append(el('p',(r.consistency==='REPEATABLE_READ_SINGLE_TRANSACTION'?'Lecture native en transaction unique':'Lectures indépendantes')+' ; prévision déclarée, non un revenu confirmé.'),el('p',r.forecastFormula?'Formule publiée : '+r.forecastFormula.id+' v'+r.forecastFormula.version:'Pondération de référence'))}
   else body.append(el('p','Prévision indisponible : '+(r.reason??r.status)));status.textContent='Lecture terminée.';return;
  }
  if(command.action==='formula-simulate'){
   body.append(el('h3','Résultat de simulation'),el('p',r.value+' · '+r.unit),el('p','Entrées déclarées, aucun effet métier.'));status.textContent='Simulation terminée.';return;
  }
  if(command.action==='opportunity-detail-read'){
+  if(r.status!=='OK'){body.append(el('p','Prévision indisponible : '+(r.reason??r.status)));status.textContent='Lecture terminée.';return;}
   body.append(el('h3','Opportunité native — '+r.stageId),el('p','Révision '+r.nativeRevision+' · Prévision déclarée, non une vente'));
-  if(r.details)body.append(el('p',r.details.amountMinor+' '+r.details.currency+' · '+r.details.expectedCloseAt+' · '+r.details.nextStep+(r.details.stale?' · À actualiser':'')),el('p','Pondéré : '+(r.weightedMinor??'Non disponible')));
+  if(r.details)body.append(el('p',r.details.amountMinor+' '+r.details.currency+' · '+r.details.expectedCloseAt+' · '+r.details.nextStep+(r.details.stale?' · À actualiser':'')),el('p','Pondéré : '+(r.weightedMinor??'Non disponible')),el('p',r.forecastFormula?'Formule publiée : '+r.forecastFormula.id+' v'+r.forecastFormula.version:'Pondération de référence'));
   form('Actualiser les détails commerciaux',[['amountMinor','Montant en unités mineures'],['expectedCloseAt','Clôture prévue UTC','datetime-local'],['nextStep','Prochaine action'],['lossReasonOptional','Motif de perte (facultatif)']],'opportunity-detail-save',v=>({...command.data,expectedRevision:r.detailRevision,expectedNativeRevision:r.nativeRevision,amountMinor:v.amountMinor,expectedCloseAt:at(v.expectedCloseAt),nextStep:v.nextStep,lossReason:v.lossReasonOptional||null}));
   status.textContent='Étape issue du pipeline natif.';return;
  }
