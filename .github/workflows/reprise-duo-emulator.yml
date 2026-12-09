@@ -63,16 +63,17 @@ jobs:
           "$adb" shell input keyevent 82
       - name: Execute instrumented Room tests
         run: gradle --no-daemon ":${{ matrix.app }}:connectedDebugAndroidTest"
-      - name: Verify actual execution of all three tests
+      - name: Verify actual execution of both Room suites
         shell: bash
         run: |
           python3 - <<'PY'
           import pathlib, xml.etree.ElementTree as ET
           root=pathlib.Path("apps/android/${{ matrix.app }}/build/outputs/androidTest-results")
-          cases=[x for p in root.rglob("*.xml") for x in ET.parse(p).iter("testcase") if x.get("classname","").endswith("ScopedOutboxInstrumentedTest")]
-          assert len(cases)==3, f"expected exactly 3 tests, got {len(cases)}"
+          cases=[x for p in root.rglob("*.xml") for x in ET.parse(p).iter("testcase") if x.get("classname","").endswith(("ScopedOutboxInstrumentedTest","CommandOutboxV2InstrumentedTest"))]
+          assert len(cases)==6, f"expected exactly 6 tests, got {len(cases)}"
+          assert sum(x.get("classname","").endswith("CommandOutboxV2InstrumentedTest") for x in cases)==3
           assert all(not any(x.find(tag) is not None for tag in ("failure","error","skipped")) for x in cases)
-          print("3 instrumented Room tests passed")
+          print("6 instrumented Room tests passed")
           PY
       - uses: actions/upload-artifact@v4
         if: always()

@@ -1,0 +1,13 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {createHmac} from 'node:crypto';import {receiveSignedSecurity} from '../../src/operations/duo-security-signed-intake.mjs';
+const scope={targetApp:'campus237',organizationId:'o',siteId:'s'},secret=Buffer.alloc(32,7),event={...scope,sourceApp:'naxa-security',id:'e',zoneId:'z',cameraId:'c',type:'smoke',confidence:.9,occurredAt:90};
+const raw=Buffer.from(JSON.stringify(event)),sign=b=>'v1='+createHmac('sha256',secret).update(b).digest('hex');
+const context={grant:{...scope,id:'g',sourceApp:'naxa-security',status:'active',expiresAt:200},zone:{...scope,id:'z',videoAuthorized:true,privateZone:false,cameraIds:['c']},policy:{...scope,status:'approved',version:'v',minConfidence:.8,maxAgeMs:20},priorRefs:[]};
+const key={...scope,sourceApp:'naxa-security',status:'active',secret,grantId:'g',expiresAt:200};
+const repo=(k=key,ctx=context)=>({transaction:async run=>run({loadActiveKey:async()=>k,lockVerifiedContext:async()=>ctx,appendUniqueReview:async d=>({sourceRef:d.sourceRef})})});
+const base={raw,signature:sign(raw),keyId:'test',repository:repo(),now:100};
+test('signed event queued with simulated transaction',async()=>assert.equal((await receiveSignedSecurity(base)).status,'queued_for_human_review'));
+test('tampered event denied',async()=>assert.equal((await receiveSignedSecurity({...base,raw:Buffer.from(JSON.stringify({...event,confidence:1}))})).reason,'SIGNATURE_INVALID'));
+test('foreign scope denied even signed',async()=>{const b=Buffer.from(JSON.stringify({...event,siteId:'foreign'}));assert.equal((await receiveSignedSecurity({...base,raw:b,signature:sign(b)})).reason,'KEY_SCOPE')});
+test('revoked key denied',async()=>assert.equal((await receiveSignedSecurity({...base,repository:repo({...key,status:'revoked'})})).reason,'KEY_REQUIRED'));
+test('duplicate denied',async()=>assert.equal((await receiveSignedSecurity({...base,repository:repo(key,{...context,priorRefs:['e']})})).reason,'INVALID_EVENT_OR_REPLAY'));
+test('private zone denied',async()=>assert.equal((await receiveSignedSecurity({...base,repository:repo(key,{...context,zone:{...context.zone,privateZone:true}})})).reason,'ZONE_NOT_AUTHORIZED'));
