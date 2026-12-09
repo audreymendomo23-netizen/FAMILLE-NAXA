@@ -1,5 +1,6 @@
 import {activationActions,handleActivationAction} from './identity-v2-candidate/http-routes.mjs';
 import {rotateFirstUse} from './first-use.mjs';
+import {delegateEmployee,employeeTypes,validateDelegation} from './employee-delegation.mjs';
 import {resolveReadableLogin,readableLogin,validReadableRequest} from './readable-login.mjs';
 import {start as startDrive} from '../grillad-drive/worker.mjs';
 // Dedicated GRILLAD gateway, adapted from the family accounting bearer/RPC pattern.
@@ -228,6 +229,26 @@ const c=ctx.result;const parsed=parsePromoteurPaymentSms(body.sms,c.channel,leve
   if(body.action==='subscription_declare'&&uuid.test(body.request)&&typeof body.reference==='string'&&Number.isSafeInteger(body.amount)&&typeof body.payer==='string'&&typeof body.occurred==='string')return upstream(await post('/rest/v1/rpc/grillad_subscription_declare',{...scope,p_request:body.request,p_reference:body.reference,p_amount:body.amount,p_payer:body.payer,p_occurred:body.occurred},token));
   if(body.action==='payment_quote'&&uuid.test(body.request)&&['mtn_momo','orange_money','bank'].includes(body.channel))return upstream(await post('/rest/v1/rpc/grillad_payment_quote',{...scope,p_request:body.request,p_channel:body.channel},token));
   if(['offline_batch','offline_cancel'].includes(body.action)&&uuid.test(body.event)&&date.test(body.day)&&(body.cash==null||uuid.test(body.cash))&&Array.isArray(body.lines)&&body.lines.length>=1&&body.lines.length<=30)return upstream(await post(body.action==='offline_cancel'?'/rest/v1/rpc/grillad_offline_cancel':'/rest/v1/rpc/grillad_offline_batch',{...scope,p_event:body.event,p_day:body.day,p_cash:body.cash??null,p_lines:body.lines},token));
+  if(body.action==='employee_delegation_capability'||body.action==='employee_delegation_create'){
+   const provider=env.employeeDelegationProvider;
+   if(!provider||typeof provider.ready!=='function'||typeof provider.issue!=='function'||await provider.ready()!==true)return body.action==='employee_delegation_capability'?reply(200,{result:{enabled:false}}):reply(503,{error:'DELEGATION_NOT_CONFIGURED'});
+   const x=await post('/rest/v1/rpc/grillad_employee_delegation_authority',scope,token);
+   if(!x.ok)return upstream(x);
+   const authority=x.result;
+   if(authority?.org!==body.org||authority?.role!=='owner'||authority?.active!==true||!Array.isArray(authority.sites)||!authority.sites.includes(body.site))return reply(403,{error:'DELEGATION_DENIED'});
+   if(body.action==='employee_delegation_capability'){
+    if(Object.keys(body).sort().join(',')!=='action,org,site')return reply(400,{error:'INVALID_EMPLOYEE'});
+    const roles=employeeTypes(authority.plan);
+    return reply(200,{result:{enabled:roles.length>0,roles,sites:authority.sites}});
+   }
+   if(Object.keys(body).sort().join(',')!=='action,employee,org,site')return reply(400,{error:'INVALID_EMPLOYEE'});
+   try{validateDelegation(body.employee,authority)}catch{return reply(400,{error:'INVALID_EMPLOYEE_SCOPE'});}
+   try{
+    // Only a server-injected, qualified central provider can reserve and issue. The token is never sent to the client.
+    const v=await delegateEmployee(body.employee,authority,provider,{token,anchor:body.site});
+    return reply(200,{result:v});
+   }catch{return reply(409,{error:'DELEGATION_REVIEW_REQUIRED'});}
+  }
   if(body.action==='organization_preference_get'&&Object.keys(body).sort().join(',')==='action,org,site')return upstream(await post('/rest/v1/rpc/grillad_organization_preference',{...scope,p_mode:null,p_revision:null},token));
   if(body.action==='organization_preference_set'&&Object.keys(body).sort().join(',')==='action,mode,org,revision,site'&&['solo','team','multisite'].includes(body.mode)&&Number.isSafeInteger(body.revision)&&body.revision>=0&&body.revision<=2147483647)return upstream(await post('/rest/v1/rpc/grillad_organization_preference',{...scope,p_mode:body.mode,p_revision:body.revision},token));
   if(body.action==='profile_get')return upstream(await post('/rest/v1/rpc/grillad_profile_get',scope,token));
