@@ -1,6 +1,10 @@
 package cm.naxa.grillad
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -22,10 +26,22 @@ import androidx.fragment.app.FragmentActivity
 import cm.naxa.core.security.BiometricGate
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+@OptIn(ExperimentalFoundationApi::class)
 @Composable internal fun GrilladPinGate(user:String,manager:LocalAccessPinManager,locale:String="fr",enabled:Boolean=true,onUnlocked:()->Unit,onSignOut:()->Unit){
  fun tr(k:String)=grilladLabel(k,locale)
  val setup=!manager.isConfigured(user);val activity=LocalContext.current as? FragmentActivity;var alive by remember{mutableStateOf(true)};DisposableEffect(user){onDispose{alive=false}}
  var pin by remember{mutableStateOf("")};var repeat by remember{mutableStateOf("")};var message by remember{mutableStateOf("")}
+ // Reposition the primary action after the keyboard's viewport resize has settled.
+ val primaryAction=remember{BringIntoViewRequester()}
+ val density=LocalDensity.current
+ val keyboardBottom=WindowInsets.ime.getBottom(density)
+ val readyForLayout=enabled&&LocalAccessPinPolicy.isValid(pin)&&(!setup||pin==repeat)
+ LaunchedEffect(readyForLayout,keyboardBottom){
+  if(readyForLayout&&keyboardBottom==0){
+   withFrameNanos{}
+   primaryAction.bringIntoView()
+  }
+ }
  BackHandler(true){}
  Box(Modifier.fillMaxSize().safeDrawingPadding().imePadding(),contentAlignment=Alignment.TopCenter){Column(Modifier.widthIn(max=440.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(24.dp),verticalArrangement=Arrangement.spacedBy(16.dp)){
  GrilladBrandMark()
@@ -34,7 +50,7 @@ import androidx.compose.ui.unit.dp
  Text(tr("Code personnel à quatre chiffres. Une connexion à votre compte reste nécessaire."),color=MaterialTheme.colorScheme.onSurfaceVariant)
  GrilladPinField(pin,{pin=it;message=""},tr("Code local"),enabled,"grillad.pin.input",hasNext=setup)
  if(setup)GrilladPinField(repeat,{repeat=it;message=""},tr("Confirmer le code"),enabled,"grillad.pin.confirm")
- Button({val r=if(setup)manager.enroll(user,pin)else manager.verify(user,pin);pin="";repeat="";if(r.code==LocalAccessPinCode.SUCCESS)onUnlocked() else message=when(r.code){LocalAccessPinCode.LOCKED->"Code verrouillé temporairement. Réessayez après le délai.";LocalAccessPinCode.INVALID->"Code incorrect. Tentatives restantes : "+r.attemptsRemaining;else->"Code indisponible ou invalide. Reconnectez-vous si nécessaire."}},enabled=enabled&&LocalAccessPinPolicy.isValid(pin)&&(!setup||pin==repeat),modifier=Modifier.fillMaxWidth().heightIn(min=52.dp).testTag("grillad.pin.submit")){Text(tr(if(setup)"Enregistrer et ouvrir" else "Déverrouiller"))}
+ Button({val r=if(setup)manager.enroll(user,pin)else manager.verify(user,pin);pin="";repeat="";if(r.code==LocalAccessPinCode.SUCCESS)onUnlocked() else message=when(r.code){LocalAccessPinCode.LOCKED->"Code verrouillé temporairement. Réessayez après le délai.";LocalAccessPinCode.INVALID->"Code incorrect. Tentatives restantes : "+r.attemptsRemaining;else->"Code indisponible ou invalide. Reconnectez-vous si nécessaire."}},enabled=enabled&&LocalAccessPinPolicy.isValid(pin)&&(!setup||pin==repeat),modifier=Modifier.fillMaxWidth().heightIn(min=52.dp).bringIntoViewRequester(primaryAction).testTag("grillad.pin.submit")){Text(tr(if(setup)"Enregistrer et ouvrir" else "Déverrouiller"))}
  if(enabled&&!setup&&activity!=null&&manager.biometricEnabled(user)&&BiometricGate.available(activity))TextButton({if(manager.isLocked(user)){message="Code verrouillé temporairement."}else BiometricGate.prompt(activity,{if(alive&&!manager.isLocked(user))onUnlocked()},{if(alive)message="Biométrie indisponible. Utilisez votre code local."})}){Text(tr("Déverrouiller par biométrie"))}
  if(message.isNotBlank())Text(message,modifier=Modifier.testTag("grillad.pin.error"))
  TextButton(onSignOut,enabled=enabled,modifier=Modifier.fillMaxWidth()){Text(tr("Se déconnecter"))}
