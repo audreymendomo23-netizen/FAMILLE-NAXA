@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {capsulePublication} from '../src/capsule-publication.mjs';
+const eq=assert.equal;const x={"lesson":{"schoolId":"s","id":"l","classId":"c","teacherId":"a"},"capsule":{"schoolId":"s","id":"v","lessonId":"l","classId":"c","teacherId":"a","assetRef":"asset","state":"draft","format":"mp4","bytes":100,"seconds":10},"actor":{"schoolId":"s","id":"a","role":"teacher"},"review":{"capsuleId":"v","assetRef":"asset","humanVerified":true,"containsPupils":false,"containsSensitiveMaterial":false,"ref":"r"},"policy":{"schoolId":"s","status":"approved","maxBytes":200,"maxSeconds":20,"retentionMs":1000,"formats":["mp4"]},"now":100};
+test("approved capsule limited audience",()=>(x=>eq(capsulePublication(x).audience,'authorized_class_parents'))(x));
+test("pupils in video denied",()=>(x=>eq(capsulePublication({...x,review:{...x.review,containsPupils:true}}).reason,'PRIVACY_REVIEW'))(x));
+test("oversized asset denied",()=>(x=>eq(capsulePublication({...x,capsule:{...x.capsule,bytes:300}}).reason,'MEDIA_POLICY'))(x));
