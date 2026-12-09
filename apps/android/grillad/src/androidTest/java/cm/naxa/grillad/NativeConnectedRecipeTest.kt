@@ -18,7 +18,32 @@ class NativeConnectedRecipeTest {
  @get:Rule val ui=createAndroidComposeRule<MainActivity>()
  private fun id()=UUID.randomUUID().toString()
  private fun readyText(label:String){ui.waitUntil(60000){ui.onAllNodes(hasText(label,substring=false) and isEnabled()).fetchSemanticsNodes().isNotEmpty()}}
- private fun pinSubmit(){ui.waitUntil(10000){ui.onAllNodes(hasTestTag("grillad.pin.submit") and isEnabled()).fetchSemanticsNodes().isNotEmpty()};ui.onNodeWithTag("grillad.pin.submit").performScrollTo().assertIsEnabled().performClick();ui.waitUntil(10000){ui.onAllNodesWithTag("grillad.pin.submit").fetchSemanticsNodes().isEmpty()||ui.onAllNodesWithTag("grillad.pin.error").fetchSemanticsNodes().isNotEmpty()};ui.onNodeWithTag("grillad.pin.error").assertDoesNotExist()}
+ private fun enterPin(){
+  fun fill(tag:String){
+   ui.waitUntil(30000){ui.onAllNodes(hasTestTag(tag) and isEnabled()).fetchSemanticsNodes().size==1}
+   val field=ui.onNodeWithTag(tag)
+   field.performScrollTo().assertIsDisplayed().assertIsEnabled().performTextReplacement("1357")
+   ui.waitForIdle()
+   // Record no entered code, password or semantics tree in CI diagnostics.
+   check(field.fetchSemanticsNode().config[androidx.compose.ui.semantics.SemanticsProperties.EditableText].length==4){"PIN field did not retain four characters: "+tag}
+  }
+  fill("grillad.pin.input")
+  val confirm=ui.onAllNodesWithTag("grillad.pin.confirm").fetchSemanticsNodes().isNotEmpty()
+  if(confirm)fill("grillad.pin.confirm")
+  ui.onNodeWithTag(if(confirm)"grillad.pin.confirm" else "grillad.pin.input").performImeAction()
+  ui.waitForIdle()
+  stage("PIN_FIELDS_READY")
+ }
+ private fun pinSubmit(){
+  ui.waitUntil(30000){ui.onAllNodes(hasTestTag("grillad.pin.submit") and isEnabled()).fetchSemanticsNodes().size==1}
+  stage("PIN_SUBMIT_READY")
+  ui.onNodeWithTag("grillad.pin.submit").performScrollTo().assertIsDisplayed().assertIsEnabled().performClick()
+  stage("PIN_SUBMITTED")
+  ui.waitUntil(30000){ui.onAllNodesWithTag("grillad.pin.submit").fetchSemanticsNodes().isEmpty()||ui.onAllNodesWithTag("grillad.pin.error").fetchSemanticsNodes().isNotEmpty()}
+  ui.onNodeWithTag("grillad.pin.error").assertDoesNotExist()
+  ui.onNodeWithTag("grillad.pin.submit").assertDoesNotExist()
+  stage("PIN_GATE_CONFIRMED")
+ }
  private fun stage(name:String){android.util.Log.i("GRILLAD_RECIPE_STAGE",name)}
  @Test fun realNativeLoginPinRolesAndDurableFifo(){
   check(BuildConfig.DEBUG&&BuildConfig.GRILLAD_LOCAL_RECIPE&&BuildConfig.GRILLAD_API_URL=="http://127.0.0.1:4182/functions/v1/grillad")
@@ -114,7 +139,7 @@ class NativeConnectedRecipeTest {
   ui.onAllNodes(hasSetTextAction())[1].performTextInput(seller.getString("password"))
   ui.onNodeWithText("Se connecter").performScrollTo().performClick()
   ui.waitUntil(60000){ui.onAllNodesWithText("Créer votre code local").fetchSemanticsNodes().isNotEmpty()}
-  stage("PIN_ENROLL");ui.onNodeWithTag("grillad.pin.input").performTextReplacement("1357");ui.onNodeWithTag("grillad.pin.confirm").performTextReplacement("1357");pinSubmit()
+  stage("PIN_ENROLL");enterPin();pinSubmit()
   ui.waitUntil(60000){ui.onAllNodesWithText("Nouvelle vente").fetchSemanticsNodes().isNotEmpty()}
   // Accessibility semantics on a real authenticated isolated fixture, not a TalkBack certification.
   ui.onNodeWithTag("grillad.navigation.tab.Accueil").assertIsSelected().assertHasClickAction()
@@ -149,7 +174,7 @@ class NativeConnectedRecipeTest {
   stage("NAVIGATION_PASS")
   readyText("Verrouiller");stage("LOCK");ui.onNodeWithText("Verrouiller",substring=false).assertIsEnabled().performClick()
   ui.waitUntil(10000){ui.onAllNodesWithText("Déverrouiller GRILLAD").fetchSemanticsNodes().isNotEmpty()}
-  stage("PIN_UNLOCK");ui.onNodeWithTag("grillad.pin.input").performTextReplacement("1357");pinSubmit();stage("PIN_GATE_EXITED")
+  stage("PIN_UNLOCK");enterPin();pinSubmit();stage("PIN_GATE_EXITED")
   ui.waitUntil(60000){ui.onAllNodesWithText("Nouvelle vente").fetchSemanticsNodes().isNotEmpty()}
   readyText("Déconnexion");stage("UNLOCK_WORKSPACE_READY");ui.onNodeWithText("Déconnexion",substring=false).assertIsEnabled().performClick()
   ui.waitUntil(30000){ui.onAllNodesWithText("Accès professionnel GRILLAD").fetchSemanticsNodes().isNotEmpty()}
@@ -162,8 +187,7 @@ class NativeConnectedRecipeTest {
    fields[1].performScrollTo().performTextReplacement(account.getString("password"))
    ui.onNodeWithText("Se connecter",substring=false).performScrollTo().performClick()
    ui.waitUntil(60000){ui.onAllNodesWithTag("grillad.pin.input").fetchSemanticsNodes().isNotEmpty()}
-   ui.onNodeWithTag("grillad.pin.input").performTextReplacement("1357")
-   if(ui.onAllNodesWithTag("grillad.pin.confirm").fetchSemanticsNodes().isNotEmpty())ui.onNodeWithTag("grillad.pin.confirm").performTextReplacement("1357")
+   enterPin()
    pinSubmit();readyText("Nouvelle vente")
   }
   fun destination(name:String){
@@ -245,7 +269,7 @@ class NativeConnectedRecipeTest {
   ui.onNode(isToggleable()).performScrollTo().performClick()
   ui.onNodeWithText("Se connecter").performScrollTo().performClick()
   ui.waitUntil(60000){ui.onAllNodesWithTag("grillad.pin.input").fetchSemanticsNodes().isNotEmpty()}
-  ui.onNodeWithTag("grillad.pin.input").performTextReplacement("1357");pinSubmit()
+  enterPin();pinSubmit()
   readyText("Nouvelle vente")
   stage("OFFLINE_BEGIN")
   runBlocking {
@@ -259,7 +283,7 @@ class NativeConnectedRecipeTest {
   }
   ui.activityRule.scenario.recreate()
   ui.waitUntil(60000){ui.onAllNodesWithTag("grillad.pin.input").fetchSemanticsNodes().isNotEmpty()}
-  ui.onNodeWithTag("grillad.pin.input").performTextReplacement("1357");pinSubmit()
+  enterPin();pinSubmit()
   ui.waitUntil(60000){ui.onAllNodesWithText("GRILLAD — Hors ligne").fetchSemanticsNodes().isNotEmpty()}
   ui.onNodeWithText("Ventes",substring=false).performScrollTo().performClick()
   ui.onNodeWithText("Native CI",substring=false).performScrollTo().performClick()
@@ -273,7 +297,7 @@ class NativeConnectedRecipeTest {
   val savedEvent=checkNotNull(stored.read(user)).getString("event")
   ui.activityRule.scenario.recreate()
   ui.waitUntil(60000){ui.onAllNodesWithTag("grillad.pin.input").fetchSemanticsNodes().isNotEmpty()}
-  ui.onNodeWithTag("grillad.pin.input").performTextReplacement("1357");pinSubmit()
+  enterPin();pinSubmit()
   ui.waitUntil(60000){ui.onAllNodesWithText("GRILLAD — Hors ligne").fetchSemanticsNodes().isNotEmpty()}
   assertEquals(savedEvent,checkNotNull(GrilladUncertainJournal(context).read(user)).getString("event"))
   stage("OFFLINE_RESTORE")
