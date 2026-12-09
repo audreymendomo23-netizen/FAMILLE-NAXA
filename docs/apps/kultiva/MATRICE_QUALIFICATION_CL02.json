@@ -37,6 +37,30 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Limites GPS/manuelles, surface, baux et pièces foncières sur les deux clients; aucun titre certifié.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/cl02_production.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -72,6 +96,30 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Catalogue versionné des cultures/variétés et traçabilité des semences, mise à jour et échéance.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/cl02_production.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -107,6 +155,30 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Cycle complet pépinière→préparation→semis→tâches→fertilisation/irrigation→récolte, conservation de quantité et dates.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/cl02_production.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -137,6 +209,31 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Journal photos, observations, temps, coûts; conservation et reprise des médias, historique et confidentialité.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/farm.test.mjs",
+            "apps/web/kultiva/test/advanced.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/AgricultureTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -222,6 +319,36 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Entrées/sorties/pertes, fournisseurs, lot et péremption, FEFO, stock historique et rejets atomiques.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/cl02_lots.test.mjs",
+            "apps/web/kultiva/test/cl02_partial_procurement.test.mjs",
+            "apps/web/kultiva/test/cl02_tracked_procurement.test.mjs",
+            "apps/web/kultiva/test/cl02_stock_value.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeResidualsTest.kt",
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativePartialProcurementTest.kt",
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeTrackedProcurementTest.kt",
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeStockValueTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -252,6 +379,31 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Récoltes partielles, classement, pertes, rendement et conservation de la filiation lot.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/market.test.mjs",
+            "apps/web/kultiva/test/launch.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/CommerceTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -282,6 +434,31 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Mesures et bilan hydrique, unités et bornes, distinction estimation/mesure sans seuil biologique inventé.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/launch.test.mjs",
+            "apps/web/kultiva/test/advanced.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeIrrigationTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -317,6 +494,30 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Rotations et mesures agroforesterie/compost/érosion, planification et preuve de réalisation.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/cl02_production.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -347,6 +548,31 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Matériel, carburant, amortissement, maintenance et affectation aux cycles.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/supply.test.mjs",
+            "apps/web/kultiva/test/launch.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeOrganizationTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -382,6 +608,30 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Scénarios de diversification, contraintes et comparaison explicite sans mutation réelle.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/cl02_cycle_costs.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeCycleCostsTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -412,6 +662,31 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Foyers/ravageurs, avis expert et partage agrégé consenti, contrôle de confidentialité.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/launch.test.mjs",
+            "apps/web/kultiva/test/studio.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeDoctorContextTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -442,6 +717,28 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "EXTENSION_DOCTOR_ACADEMY_COACH.md",
+        "criteriaToDemonstrate": "Plan, tâches, stock, coût, rappel, photos avant/après, escalade et absence de guérison garantie.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeWorkforceCareTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -472,6 +769,31 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "EXTENSION_DOCTOR_ACADEMY_COACH.md",
+        "criteriaToDemonstrate": "Carte agrégée des foyers consentis, seuil d'anonymisation et alertes non fictives.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/launch.test.mjs",
+            "apps/web/kultiva/test/studio.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeCareTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -502,6 +824,31 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "EXTENSION_LAB_EXPERT_360.md",
+        "criteriaToDemonstrate": "Dossier sujet/cycle, symptômes, observations et contexte facultatif; médias et scope.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/studio.test.mjs",
+            "apps/web/kultiva/test/advanced.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeCareTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -537,6 +884,28 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "EXTENSION_LAB_EXPERT_360.md",
+        "criteriaToDemonstrate": "Suivi daté, intensité, photos avant/après, comparaison et alerte aggravation, avis expert.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeWorkforceCareTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -567,6 +936,28 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "EXTENSION_LAB_EXPERT_360.md",
+        "criteriaToDemonstrate": "Clôture déclarée/avis expert, audit, prévention de récidive et revue scientifique distincte.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeWorkforceCareTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -602,6 +993,28 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Espèces, individus/bandes, poids, reproduction, traitements, mortalité et mouvements cohérents.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeFieldTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -642,6 +1055,28 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Vaccination et délais déclarés, quarantaine bloquante pour sorties, levée et sécurité des produits.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeFieldTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -672,6 +1107,31 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Ponte, alimentation, coûts avicoles, unités et liaison au cheptel.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/sectors.test.mjs",
+            "apps/web/kultiva/test/cl02_health.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeHerdCoopTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -702,6 +1162,31 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Lait, qualité, froid, traçabilité et restriction sanitaire.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/cl02_health.test.mjs",
+            "apps/web/kultiva/test/launch.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeHerdCoopTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -737,6 +1222,28 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Bassin, alevinage, alimentation, mesures, mortalité/récolte et cohérence des effectifs.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeFieldTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -772,6 +1279,30 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Sorties de pêche, captures, zone, glace, raccordement stock et conformité non présumée.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/cl02_production.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -802,6 +1333,31 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Catalogue présent/futur, grade, quantité/unité/prix, lieu approximatif.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/market.test.mjs",
+            "apps/web/kultiva/test/deep.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/CommerceTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -837,6 +1393,29 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Besoins B2C/B2B, appel d'offres, devis rattachés, capacité restante, droits et dates sur les deux clients.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/launch.test.mjs",
+            "apps/web/kultiva/test/deep.test.mjs"
+          ],
+          "androidCandidateFiles": [],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -872,6 +1451,30 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Devis et contre-offres, précommandes/contrats brouillons consentis, séparation de la signature réelle.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/cl02_exchange.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeExchangeTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -907,6 +1510,30 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Automate commande, historique/version et transitions interdites, reprise sans double commande.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/cl02_exchange.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeExchangeTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -937,6 +1564,31 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Réservation atomique, livraison partielle et substitution avec consentement et conservation stock.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/deep.test.mjs",
+            "apps/web/kultiva/test/pass10-market.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/CommercePartialTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -962,6 +1614,30 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Prix datés, qualité/unité, provenance, agrégats et données futures exclues.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/cl02_last_residuals.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLastResidualsTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -997,6 +1673,30 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Évaluations, litiges, médiation et recours; aucune autorité distante fictive.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/cl02_exchange.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeExchangeTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -1027,6 +1727,31 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Groupage coopératif, demandes NAXA consenties et séparation des effets externes.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/deep.test.mjs",
+            "apps/web/kultiva/test/cl02_partial_procurement.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativePartialProcurementTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -1057,6 +1782,31 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Collecte/créneau, preuve et GPS facultatif consenti, lien livraison.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/market.test.mjs",
+            "apps/web/kultiva/test/deep.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLogisticsTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -1082,6 +1832,30 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Transporteur, capacité, devis, tournées, réaffectation et preuves.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/pass9-logistics.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLogisticsTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -1117,6 +1891,30 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Entrepôt, chaîne du froid, FIFO/FEFO, pertes et stockage par lot.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/cl02_production.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -1142,6 +1940,30 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Nomenclature, transformation, bilan matière, coût et filiation.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/supply.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeFactoryTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -1172,6 +1994,31 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Contrôle qualité, retenue/libération, impossibilité de libérer un lot rappelé.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/supply.test.mjs",
+            "apps/web/kultiva/test/pass9-logistics.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeFactoryTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -1207,6 +2054,30 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "QR local unique, filiation, fraction/fusion lots et export; aucune signature fictive.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/cl02_exchange.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeExchangeTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -1237,6 +2108,28 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Rappel amont/aval, propagation multi-niveaux, blocage et suivi des lots et livraisons.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeDeliveryRecallTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -1272,6 +2165,30 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Mesures eau/énergie/déchets, déforestation indicative, pas de certification environnementale.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/cl02_production.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -1367,6 +2284,38 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Journal partie double, caisse, dettes/créances, budget, clôture et contrepassation XAF entier.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/cl02_distribution_value.test.mjs",
+            "apps/web/kultiva/test/cl02_partial_procurement.test.mjs",
+            "apps/web/kultiva/test/cl02_tracked_procurement.test.mjs",
+            "apps/web/kultiva/test/cl02_stock_value.test.mjs",
+            "apps/web/kultiva/test/cl02_cycle_costs.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeDistributionValueTest.kt",
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativePartialProcurementTest.kt",
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeTrackedProcurementTest.kt",
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeStockValueTest.kt",
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeCycleCostsTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -1462,6 +2411,38 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Coûts directs/indirects et de lots, marges, seuil rentabilité, réconciliation sans double coût.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/cl02_distribution_value.test.mjs",
+            "apps/web/kultiva/test/cl02_partial_procurement.test.mjs",
+            "apps/web/kultiva/test/cl02_tracked_procurement.test.mjs",
+            "apps/web/kultiva/test/cl02_stock_value.test.mjs",
+            "apps/web/kultiva/test/cl02_cycle_costs.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeDistributionValueTest.kt",
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativePartialProcurementTest.kt",
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeTrackedProcurementTest.kt",
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeStockValueTest.kt",
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeCycleCostsTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -1497,6 +2478,28 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Membres, parts, électorat, règles versionnées, vote, quorum, PV local et limites officielles.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeHerdCoopTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -1527,6 +2530,31 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Registre COTIZ et rapprochement de liaison, aucune détention de fonds/crédit autonome.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/sectors.test.mjs",
+            "apps/web/kultiva/test/deep.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeOrganizationTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -1592,6 +2620,36 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Achats groupés, réceptions partielles, répartition, valorisation et écritures rectificatives.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/cl02_procurement.test.mjs",
+            "apps/web/kultiva/test/cl02_allocation.test.mjs",
+            "apps/web/kultiva/test/cl02_distribution_value.test.mjs",
+            "apps/web/kultiva/test/cl02_partial_procurement.test.mjs",
+            "apps/web/kultiva/test/cl02_tracked_procurement.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeDistributionValueTest.kt",
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativePartialProcurementTest.kt",
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeTrackedProcurementTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -1627,6 +2685,30 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Simulations explicables, recours humain et biais, aucune décision de crédit automatique.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/cl02_cycle_costs.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeCycleCostsTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -1662,6 +2744,30 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Pointage consenti, équipes, horaires, sécurité du travail et absence de chevauchements.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/cl02_workforce.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeWorkforceCareTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -1697,6 +2803,28 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Matching volontaire explicable, préférences, critères et recours, sans candidature externe implicite.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeResidualsTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -1732,6 +2860,30 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Parcours et quiz, mentorat et attestations non officielles, progression/reprise.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/cl02_learning_flow.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLearningAssessmentTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -1762,6 +2914,31 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "EXTENSION_DOCTOR_ACADEMY_COACH.md",
+        "criteriaToDemonstrate": "Catalogue documentaire, livres/fiches/audio et niveaux progressifs; droits contrôlés.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/pass5.test.mjs",
+            "apps/web/kultiva/test/cl02_learning_flow.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLearningAssessmentTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -1792,6 +2969,31 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "EXTENSION_DOCTOR_ACADEMY_COACH.md",
+        "criteriaToDemonstrate": "Provenance/licence/date/version, URL officielle, revue/dédoublonnage et retrait.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/studio.test.mjs",
+            "apps/web/kultiva/test/field.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeKnowledgeTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -1822,6 +3024,31 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "EXTENSION_DOCTOR_ACADEMY_COACH.md",
+        "criteriaToDemonstrate": "Recherche et filtres filière/étape/région/langue/durée/niveau.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/advanced.test.mjs",
+            "apps/web/kultiva/test/pass5.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeAgriculturalSearchTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -1857,6 +3084,30 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "EXTENSION_DOCTOR_ACADEMY_COACH.md",
+        "criteriaToDemonstrate": "Reprise, favoris, notes, historique et progression locale; portée exacte à réconcilier avec extension groupée.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/cl02_learning_flow.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLearningAssessmentTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -1887,6 +3138,31 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "EXTENSION_DOCTOR_ACADEMY_COACH.md",
+        "criteriaToDemonstrate": "Recommandations pédagogiques contextualisées Coach/Doctor, pertinence et droits; extension groupée.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/pass4-completion.test.mjs",
+            "apps/web/kultiva/test/field.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeKnowledgeTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -1922,6 +3198,30 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "EXTENSION_DOCTOR_ACADEMY_COACH.md",
+        "criteriaToDemonstrate": "Évaluation, progression et packs licites hors connexion, sans diplôme; extension groupée.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/cl02_learning_flow.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLearningAssessmentTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -1947,6 +3247,30 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Catalogue, créneaux, tarifs, location et maintenance, conflits.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/supply.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeOrganizationTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -1982,6 +3306,30 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Devis groupés, opérateur, état, preuves, intervention et litige.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/cl02_exchange.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeExchangeTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -2017,6 +3365,30 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Publication, signalement, modération et recours, distinction local/distant.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/cl02_exchange.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeExchangeTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -2043,6 +3415,16 @@
           "file": "NativeCL02ParityTest.kt",
           "kind": "related_test_candidate_partial_scope",
           "verified": false
+        },
+        {
+          "file": "deep.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "CommercePartialTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
         }
       ],
       "gates": {
@@ -2052,6 +3434,26 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "CAHIER_DES_CHARGES_360.md",
+        "criteriaToDemonstrate": "Projection canonique en lecture seule, isolation ferme, parité des livraisons partielles, décision humaine.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [],
+          "androidCandidateFiles": [],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Écart de comptage partiel détecté et corrigé Web; nouvelle qualification attendue."
       }
     },
     {
@@ -2077,6 +3479,30 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "EXTENSION_DOCTOR_ACADEMY_COACH.md",
+        "criteriaToDemonstrate": "Orientation/profil sans terrain obligatoire, objectifs, capital, expérience et contraintes.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/studio.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeStudioTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -2107,6 +3533,31 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "EXTENSION_DOCTOR_ACADEMY_COACH.md",
+        "criteriaToDemonstrate": "Étude de marché et alternatives filières, données prix datées et hypothèses.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/studio.test.mjs",
+            "apps/web/kultiva/test/deep.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeStudioTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -2142,6 +3593,30 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "EXTENSION_DOCTOR_ACADEMY_COACH.md",
+        "criteriaToDemonstrate": "Recherche foncière achat/location/partenariat, budget et alternatives.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/cl02_production.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -2177,6 +3652,30 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "EXTENSION_DOCTOR_ACADEMY_COACH.md",
+        "criteriaToDemonstrate": "Visite, checklist et vérifications foncières par autorité compétente; pas de titre validé par IA.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/cl02_production.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -2207,6 +3706,31 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "EXTENSION_DOCTOR_ACADEMY_COACH.md",
+        "criteriaToDemonstrate": "Sol/eau/climat, choix de filière et hypothèses explicites.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/studio.test.mjs",
+            "apps/web/kultiva/test/field.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeStudioTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -2237,6 +3761,31 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "EXTENSION_DOCTOR_ACADEMY_COACH.md",
+        "criteriaToDemonstrate": "Business plan, financement, contraintes et risques, sans engagement automatique.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/studio.test.mjs",
+            "apps/web/kultiva/test/field.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeStudioTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -2267,6 +3816,31 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "EXTENSION_DOCTOR_ACADEMY_COACH.md",
+        "criteriaToDemonstrate": "Préparation, approvisionnement, tâches et budget, références de preuve.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/studio.test.mjs",
+            "apps/web/kultiva/test/cl02_cycle_costs.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeCycleCostsTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -2297,6 +3871,31 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "EXTENSION_DOCTOR_ACADEMY_COACH.md",
+        "criteriaToDemonstrate": "Semis/alevinage/installation, décision humaine et preuve, prérequis.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/studio.test.mjs",
+            "apps/web/kultiva/test/cl02_cycle_costs.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeStudioTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -2342,6 +3941,28 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "EXTENSION_DOCTOR_ACADEMY_COACH.md",
+        "criteriaToDemonstrate": "Suivi quotidien/prévention et lien exploitation/cycle/Doctor; réconcilier décalage numérotation historique.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/cl02_cycle_costs.test.mjs"
+          ],
+          "androidCandidateFiles": [],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -2382,6 +4003,28 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "EXTENSION_DOCTOR_ACADEMY_COACH.md",
+        "criteriaToDemonstrate": "Récolte/stock/qualité et suivi associé; réconcilier décalage numérotation historique.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/cl02_cycle_costs.test.mjs"
+          ],
+          "androidCandidateFiles": [],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -2422,6 +4065,28 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "EXTENSION_DOCTOR_ACADEMY_COACH.md",
+        "criteriaToDemonstrate": "Vente/livraison et encaissement séparé du montant déclaré; aucune confirmation fictive.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/cl02_cycle_costs.test.mjs"
+          ],
+          "androidCandidateFiles": [],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -2462,6 +4127,28 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "EXTENSION_DOCTOR_ACADEMY_COACH.md",
+        "criteriaToDemonstrate": "Bilan, coûts, cycle suivant, plan révisable et aucune transition automatique.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/cl02_cycle_costs.test.mjs"
+          ],
+          "androidCandidateFiles": [],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -2497,6 +4184,28 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "EXTENSION_LAB_EXPERT_360.md",
+        "criteriaToDemonstrate": "Espace Assistant mobile-first, composition progressive, animation et reduced-motion, accessibilité.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLabProtocolTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -2532,6 +4241,28 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "EXTENSION_LAB_EXPERT_360.md",
+        "criteriaToDemonstrate": "Domaine/filière/cycle/sujet, hypothèse/objectif et brouillon récupérable.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLabProtocolTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -2567,6 +4298,28 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "EXTENSION_LAB_EXPERT_360.md",
+        "criteriaToDemonstrate": "Témoin/variantes, unités, facteurs contrôlés, échantillonnage et répétitions.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLabProtocolTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -2602,6 +4355,28 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "EXTENSION_LAB_EXPERT_360.md",
+        "criteriaToDemonstrate": "Brouillon/prêt/exécution/pause/reprise/analyse/clôture/archivage et historique versionné.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLabProtocolTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -2642,6 +4417,28 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "EXTENSION_LAB_EXPERT_360.md",
+        "criteriaToDemonstrate": "Comparaison, courbes, coûts, incertitude/sensibilité, reproductibilité et export.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLabProtocolTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -2667,6 +4464,30 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "EXTENSION_LAB_EXPERT_360.md",
+        "criteriaToDemonstrate": "Sandbox isolé, aucune écriture opérationnelle, promotion uniquement après décision humaine explicite.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [
+            "apps/web/kultiva/test/cl02_last_residuals.test.mjs"
+          ],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLastResidualsTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     },
     {
@@ -2697,12 +4518,34 @@
         "G4": "review_applicability",
         "G5": "review_applicability",
         "G6": "review_applicability"
+      },
+      "closureReview": {
+        "date": "2026-12-09",
+        "contractSource": "EXTENSION_LAB_EXPERT_360.md",
+        "criteriaToDemonstrate": "Liens canoniques Farm Twin/Doctor/cycle/tâches/intrants/commerce/coach/bibliothèque.",
+        "evidenceAtPriorQualifiedSha": {
+          "sha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+          "run": 48396207326,
+          "webCandidateFiles": [],
+          "androidCandidateFiles": [
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeLabProtocolTest.kt"
+          ],
+          "scope": "Collective suite success, not individual gate verification"
+        },
+        "missingProof": [
+          "G1: résultat nominal/négatif/limite/rôle par sous-critère et par plateforme",
+          "G2: 72h/100 opérations, redémarrage, conflit et rejeu sans doublon",
+          "G3: Web/Android UI, FR/EN, accessibilité clavier/TalkBack, texte 200%, tailles requises",
+          "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
+        ],
+        "verdict": "OPEN",
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
       }
     }
   ],
   "lastClosureReview": {
     "date": "2026-12-09",
-    "baseSha": "a5041862eb6393495d5ebeef3d668ae539d5511d",
+    "baseSha": "f7a147ccbd802c126c3c66d178ee71b2f16165fe",
     "verdict": "OPEN",
     "inventory": 76,
     "candidateEvidenceRequirements": 76,
@@ -2714,9 +4557,9 @@
     "priorAndroidRun": 48349592462,
     "priorAndroidFailure": "Maven HTTP 429 dependency resolution",
     "priorInstrumentedRun": 48342979415,
-    "priorInstrumentedStatus": "cancelled",
-    "latestRun": 48396207326,
-    "latestStatus": "in_progress",
+    "priorInstrumentedStatus": "in_progress",
+    "latestRun": 48398393442,
+    "latestStatus": "queued",
     "qualificationRule": "Candidate association is not coverage of every subcriterion; verify exact revision, role, UI, replay and scope before green.",
     "correctedWebRun": 48352823334,
     "correctedWebTestsPassed": 177,
@@ -2733,6 +4576,9 @@
     "latestQualifiedAppSha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
     "latestWebBrowserScripts": 13,
     "bothPlatformTestCandidates": 76,
-    "newTestsPending": true
+    "newTestsPending": true,
+    "reviewedContractRequirements": 76,
+    "priorQualifiedRun": 48396207326,
+    "gatePolicy": "No promotion from collective success or document review; require exact SHA and all applicable individual gates."
   }
 }
