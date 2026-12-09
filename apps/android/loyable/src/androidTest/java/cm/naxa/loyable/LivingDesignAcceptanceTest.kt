@@ -7,6 +7,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
@@ -33,8 +34,15 @@ class LivingDesignAcceptanceTest {
   val output=InstrumentationRegistry.getArguments().getString("additionalTestOutputDir")
   val dir=if(!output.isNullOrBlank())java.io.File(output) else requireNotNull(rule.activity.getExternalFilesDir("living-b2-evidence"))
   assertTrue(dir.isDirectory||dir.mkdirs())
-  val png=requireNotNull(InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot())
-  try{java.io.File(dir,name).outputStream().use{assertTrue(png.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it))}}finally{png.recycle()}
+  // Compose pixel capture is synchronized to the tested root. Fail rather than publish a blank screenshot.
+  val png=rule.onRoot().captureToImage().asAndroidBitmap()
+  try{
+   assertTrue("Component capture must have positive dimensions",png.width>0&&png.height>0)
+   val colors=mutableSetOf<Int>()
+   for(y in 0 until png.height step 4)for(x in 0 until png.width step 4)colors.add(png.getPixel(x,y))
+   assertTrue("Component proof is blank: "+name,colors.size>4)
+   java.io.File(dir,name).outputStream().use{assertTrue(png.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it))}
+  }finally{png.recycle()}
  }
  @Test fun designStatesAndAccessibility(){
   var chosen=0
