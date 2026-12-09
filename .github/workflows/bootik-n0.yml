@@ -283,14 +283,70 @@ jobs:
       - uses: android-actions/setup-android@v4
         with:
           packages: platform-tools
-      - name: Enable KVM
+      - name: Enable and verify KVM on the hosted runner
         shell: bash
         run: |
           set -euo pipefail
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          logdir="$RUNNER_TEMP/bootik-android-diagnostics"
+          mkdir -p "$logdir"
+          exec > >(tee "$logdir/kvm-preflight.log") 2>&1
+          echo "KVM preflight: runner user and device"
+          id
+          uname -m
+          if [ ! -c /dev/kvm ]; then
+            echo "::warning::KVM character device not yet present"
+            if [ ! -e /sys/class/misc/kvm ]; then
+              sudo modprobe kvm || echo "::warning::KVM module unavailable"
+              if grep -qw vmx /proc/cpuinfo; then
+                sudo modprobe kvm_intel || echo "::warning::Intel KVM module unavailable"
+              elif grep -qw svm /proc/cpuinfo; then
+                sudo modprobe kvm_amd || echo "::warning::AMD KVM module unavailable"
+              fi
+            fi
+          fi
+          # Apply rules on this disposable GitHub-hosted VM only.
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0660", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-bootik-kvm.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-          test -r /dev/kvm && test -w /dev/kvm
+          sudo udevadm settle --timeout=20 || echo "::warning::udev queue did not settle within 20s"
+          for attempt in {1..15}; do
+            if [ -c /dev/kvm ]; then break; fi
+            sleep 2
+          done
+          if [ ! -c /dev/kvm ]; then
+            ls -ld /sys/class/misc/kvm /dev/kvm || true
+            lsmod | grep -E '^kvm(_intel|_amd)?[[:space:]]' || true
+            echo "::error::KVM character device absent on hosted runner"
+            exit 1
+          fi
+          # Grant only the current runner account access; no global 0666 fallback.
+          if [ ! -r /dev/kvm ] || [ ! -w /dev/kvm ]; then
+            sudo chown "$(id -u):$(id -g)" /dev/kvm
+            sudo chmod 0660 /dev/kvm
+          fi
+          for attempt in {1..10}; do
+            if [ -r /dev/kvm ] && [ -w /dev/kvm ]; then break; fi
+            sleep 1
+          done
+          stat -c 'KVM device: %F mode=%a owner=%U group=%G major:minor=%t:%T' /dev/kvm
+          if [ ! -r /dev/kvm ] || [ ! -w /dev/kvm ]; then
+            echo "::error::KVM device exists but runner lacks read/write permission"
+            exit 1
+          fi
+          # Probe the actual KVM API as the unprivileged runner, not just file mode.
+          python3 - <<'PY'
+          import fcntl, os
+          fd = os.open("/dev/kvm", os.O_RDWR | os.O_CLOEXEC)
+          try:
+              version = fcntl.ioctl(fd, 0xAE00, 0)
+              if version != 12:
+                  raise RuntimeError(f"Unexpected KVM API version: {version}")
+              vm = fcntl.ioctl(fd, 0xAE01, 0)
+              os.close(vm)
+              print("BOOTIK_KVM_READY api=12 vm_create=ok")
+          finally:
+              os.close(fd)
+          PY
       - name: Locate Android API 35 system image cache
         id: bootik-sdk-image
         shell: bash
