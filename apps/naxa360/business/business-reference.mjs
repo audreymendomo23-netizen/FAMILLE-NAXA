@@ -54,7 +54,8 @@ export function createBusinessRepository({role,projectionRoleFor,customerContext
    capabilities=await caps();if(!row||!capabilities.length){await db.query('rollback');return forbidden()}
    const objectGrants=row.access_mode==='scoped'?await db.json("select coalesce(jsonb_agg(jsonb_build_object('partyId',party_id,'capability',capability)),'[]'::jsonb) from naxa360_ref.business_object_grant where "+where+" and actor_id="+lit(actorId)):[];
    const eligibleOwners=row.access_mode==='scoped'&&capabilities.includes('portfolio-admin')?await db.json("select coalesce(jsonb_agg(actor_id order by actor_id),'[]'::jsonb) from naxa360_ref.business_access where "+where+" and capability='crm'"):[];
-   const ctx={tenantId,workspaceId,actorId,now,capabilities,accessMode:row.access_mode,objectGrants,eligibleOwners};
+   const eligibleLearners=capabilities.includes('coaching-admin')?await db.json("select coalesce(jsonb_agg(jsonb_build_object('actorId',actor_id,'profile',capability) order by actor_id,capability),'[]'::jsonb) from naxa360_ref.business_access where "+where+" and capability in ('commercial','supervisor','manager','director')"):[];
+   const ctx={tenantId,workspaceId,actorId,now,capabilities,accessMode:row.access_mode,objectGrants,eligibleOwners,eligibleLearners};
    if(command&&attachmentActions.has(command.action)){const result=await executeAttachment({db,state:row.state,ctx,command,key:attachmentKey,ttlSeconds:attachmentTtlSeconds});await db.query('commit');return result}
    const project=async (context,q)=>{
     // Scope-specific grant must be resolved by trusted server; no default broad projection role.

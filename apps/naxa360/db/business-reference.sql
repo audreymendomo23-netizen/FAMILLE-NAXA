@@ -11,7 +11,7 @@ create table naxa360_ref.business_workspace(
 );
 create table naxa360_ref.business_access(
  tenant_id text not null,workspace_id text not null,actor_id text not null,
- capability text not null check(capability in ('crm','support','documents','config-author','config-approve','finance-estimate','finance-approve','portfolio-admin','workflow','commercial','supervisor','manager','director')),
+ capability text not null check(capability in ('crm','support','documents','config-author','config-approve','finance-estimate','finance-approve','portfolio-admin','coaching-admin','workflow','commercial','supervisor','manager','director')),
  primary key(tenant_id,workspace_id,actor_id,capability),
  foreign key(tenant_id,workspace_id) references naxa360_ref.business_workspace
 );
