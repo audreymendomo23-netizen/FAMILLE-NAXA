@@ -64,6 +64,7 @@ function ScopedWorkspace({context,chosen,invoke,changeSite}:any){
  async function load(){const r=await bridge.treasury();if(alive.current)D(r)}
  useEffect(()=>{void run(async()=>{await load();durable.current=await createDurableTreasury({appCode:"kiosko",orgId:chosen.org_id,appId:context.app_id,siteId:chosen.site_id,userId:context.actor},invoke);pending.current=await durable.current.restore();setReady(true);if(pending.current)M("Une opération précédente attend confirmation. Reprendre la même demande.")})},[]);
  async function send(kind?:string){
+  if(businessLocked||lock.current)return;
   await run(async()=>{
    if(!chosen.write||!data||!ready||!durable.current)throw Error("ACCESS_DENIED");
    const n=kind==="open"?0:/^\d+$/.test(amount)?Number(amount):NaN;
@@ -80,7 +81,7 @@ function ScopedWorkspace({context,chosen,invoke,changeSite}:any){
  const locked=busy||!!pending.current||businessLocked||!ready||!data;
  return <><label>Établissement<select value={chosen.site_id} disabled={locked} onChange={e=>changeSite(e.target.value)}>{context.sites.filter((s:any)=>s.read).map((s:any)=><option key={s.site_id} value={s.site_id}>{s.name}</option>)}</select></label>
  <h1>Trésorerie</h1>{data&&<section className="k-grid">{[["Espèces",data.cash],["Orange Money",data.om],["MTN MoMo",data.mtn]].map(([label,n])=><article key={label}>{label}<h2>{fmt(n)}</h2></article>)}</section>}
- <section className="k-panel"><p>{data?data.shift_open?"Caisse ouverte":"Caisse fermée":"Solde non chargé"}</p>
+ <section className="k-panel" aria-label="Opérations de trésorerie" aria-busy={busy||businessLocked||!ready}><p>{data?data.shift_open?"Caisse ouverte":"Caisse fermée":"Solde non chargé"}</p>
  <button disabled={locked} onClick={()=>run(load)}>Actualiser les soldes</button>
  {chosen.write&&data&&<><label>Réseau<select value={network} disabled={locked} onChange={e=>N(e.target.value)}><option value="OM">Orange Money</option><option value="MTN">MTN MoMo</option></select></label><label>Montant FCFA<input inputMode="numeric" value={amount} disabled={locked} onChange={e=>A(e.target.value)}/></label>
  {data.declarative_enabled===true&&<p>Les nouvelles opérations passent par les déclarations opérateurs.</p>}
