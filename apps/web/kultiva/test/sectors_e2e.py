@@ -26,7 +26,7 @@ with sync_playwright() as p:
             d.locator("summary").click()
         return d
     submit(form("Créer une exploitation fictive"),{"Nom":"Ferme diversifiée"})
-    expect(page.get_by_role("heading",name="Ferme diversifiée")).to_be_visible()
+    expect(page.get_by_role("heading",name="Ferme diversifiée",level=2,exact=True)).to_be_visible()
     ctx.set_offline(True)
     section("Élevage et santé animale")
     submit(form("Créer un cheptel"),{"Nom du cheptel":"Poulets E2E","Espèce":"Volaille","Effectif initial":"100"})

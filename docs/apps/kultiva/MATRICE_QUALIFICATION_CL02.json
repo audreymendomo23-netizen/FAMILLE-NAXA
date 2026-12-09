@@ -2540,8 +2540,13 @@
     "priorAndroidFailure": "Maven HTTP 429 dependency resolution",
     "priorInstrumentedRun": 48342979415,
     "priorInstrumentedStatus": "cancelled",
-    "latestRun": 48353760028,
+    "latestRun": 48355150970,
     "latestStatus": "queued",
-    "qualificationRule": "Candidate association is not coverage of every subcriterion; verify exact revision, role, UI, replay and scope before green."
+    "qualificationRule": "Candidate association is not coverage of every subcriterion; verify exact revision, role, UI, replay and scope before green.",
+    "correctedWebRun": 48352823334,
+    "correctedWebTestsPassed": 177,
+    "correctedWebTestsTotal": 177,
+    "correctedWebBrowserStatus": "failure",
+    "correctedWebBrowserFailure": "Strict locator ambiguity: farm h2 and two h3 sections; target exact level 2, preserve visibility assertions."
   }
 }

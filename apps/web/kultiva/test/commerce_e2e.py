@@ -18,7 +18,7 @@ exec(compile(Path(__file__).with_name("browser_e2e.py").read_text().replace("   
     expect(page.get_by_text("delivered · 10000 g · 5000 FCFA")).to_be_visible()
     page.reload()
     expect(page.get_by_text("delivered · 10000 g · 5000 FCFA")).to_be_visible()
-    expect(page.get_by_text("Paiement non vérifié")).to_be_visible()
+    expect(page.locator("section").filter(has=page.get_by_role("heading",name="Commande locale",exact=True)).get_by_text("Paiement non vérifié",exact=True)).to_be_visible()
     page.get_by_role("link",name="Assistant").click()
     expect(page.get_by_text("Valeur déclarée livrée : 5000 FCFA — revenu non vérifié")).to_be_visible()
     page.get_by_role("link",name="Exploitation").click()
