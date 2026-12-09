@@ -22,5 +22,6 @@ jobs:
           node-version: '22'
       - run: node --test apps/web/kiosko/test/*.test.mjs
       - run: npm install --workspace @famille/kiosko-web --include-workspace-root=false --ignore-scripts
+      - run: npm run typecheck --workspace @famille/kiosko-web
       - run: npm run build --workspace @famille/kiosko-web
       - run: test -f apps/web/kiosko/dist/index.html

@@ -1,0 +1,2 @@
+import type {Scope,Invoke,RecordRow} from './connected-contracts';
+export function expandedCenter(scope:Scope,invoke:Invoke):{notices():Promise<RecordRow>;preference(enabled:boolean):Promise<RecordRow>;read(id:string):Promise<RecordRow>;ledger(from:string,to:string):Promise<RecordRow>;awards():Promise<RecordRow[]>;connectors():Promise<RecordRow[]>;history():Promise<RecordRow[]>;referrals():Promise<RecordRow>};

@@ -1,8 +1,6 @@
 import React,{useState} from "react";
 import {expandedCenter} from "./expanded-center.mjs";
 import {createOperationsCenter,centralCatalog} from "./operations-center.mjs";
-import {createBusinessBridge} from "./business-bridge.mjs";
-import {createDurableBusiness} from "./durable-business.mjs";
 const fmt=(v:any)=>v==null?"Non disponible":new Intl.NumberFormat("fr-CM").format(BigInt(v))+" FCFA";
 export function OperationsPanel({scope,invoke,disabled}:any){
  const [expanded]=useState(()=>expandedCenter(scope,invoke));const [notices,N]=useState<any>(null),[ledger,D]=useState<any>(null),[awards,W]=useState<any[]>([]),[connectors,K]=useState<any[]>([]),[history,H]=useState<any[]>([]),[referrals,R]=useState<any>(null);

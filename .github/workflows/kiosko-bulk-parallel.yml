@@ -30,7 +30,7 @@ jobs:
           - bulk: B05 Multisite & logistics
             files: operations-bulk.test.mjs recovered-bulk.test.mjs transfer-bridge.test.mjs
           - bulk: B06 Support, AI & subscriptions
-            files: recovered-bulk.test.mjs bulk-contracts.test.mjs central-contract.test.mjs workspace-bridge.test.mjs
+            files: recovered-bulk.test.mjs bulk-contracts.test.mjs central-contract.test.mjs workspace-bridge.test.mjs expanded-center.test.mjs
           - bulk: B07 Reports & web build
             files: recovered.test.mjs connected-report.test.mjs
     steps:
@@ -49,6 +49,7 @@ jobs:
       - if: startsWith(matrix.bulk, 'B07')
         run: |
           npm install --workspace @famille/kiosko-web --include-workspace-root=false --ignore-scripts
+          npm run typecheck --workspace @famille/kiosko-web
           npm run build --workspace @famille/kiosko-web
           test -f apps/web/kiosko/dist/index.html
   android:
@@ -79,3 +80,5 @@ jobs:
           test -f apps/android/kiosko/build/test-results/testDebugUnitTest/TEST-cm.naxa.kiosko.SecureTreasuryQueueTest.xml
           test -f apps/android/kiosko/build/test-results/testDebugUnitTest/TEST-cm.naxa.kiosko.NativeBusinessPolicyTest.xml
           test -f apps/android/kiosko/build/test-results/testDebugUnitTest/TEST-cm.naxa.kiosko.NativeRecoveryPolicyTest.xml
+          test -f apps/android/kiosko/build/test-results/testDebugUnitTest/TEST-cm.naxa.kiosko.NativeBusinessWritePolicyTest.xml
+          test -f apps/android/kiosko/build/test-results/testDebugUnitTest/TEST-cm.naxa.kiosko.NativeExtendedWritePolicyTest.xml

@@ -76,6 +76,6 @@ function ScopedWorkspace({context,chosen,invoke,changeSite}:any){
 export function ConnectedEntry(){
  const [connected,setConnected]=useState(false);
  const onConnected=useCallback(()=>setConnected(true),[]);
- const [config]=useState(()=>{try{const sessionPath=import.meta.env.VITE_KIOSKO_SESSION_PATH||"/api/session";return {invoke:configuredTransport(import.meta.env.VITE_KIOSKO_RPC_ORIGIN,import.meta.env.VITE_KIOSKO_PUBLISHABLE_KEY,sessionPath),client:createIdentityClient({endpoint:import.meta.env.VITE_KIOSKO_IDENTITY_ENDPOINT,sessionPath,origin:location.origin})}}catch{return null}});
+ const [config]=useState(()=>{try{const sessionPath=import.meta.env.VITE_KIOSKO_SESSION_PATH||"/api/session";return {invoke:configuredTransport(import.meta.env.VITE_KIOSKO_RPC_ORIGIN??"",import.meta.env.VITE_KIOSKO_PUBLISHABLE_KEY??"",sessionPath),client:createIdentityClient({endpoint:import.meta.env.VITE_KIOSKO_IDENTITY_ENDPOINT??"",sessionPath,origin:location.origin})}}catch{return null}});
  return config?(connected?<ConnectedWorkspace invoke={config.invoke}/>:<IdentityScreen client={config.client} onConnected={onConnected}/>):<main className="k-shell"><h1>KIOSKO</h1><p role="alert">Espace connecté non configuré. Aucun accès métier disponible.</p></main>;
 }

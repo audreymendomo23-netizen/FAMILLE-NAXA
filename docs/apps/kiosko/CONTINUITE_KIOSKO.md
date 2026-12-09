@@ -201,3 +201,6 @@ Verdict : huit périmètres engagés, incréments locaux qualifiés selon preuve
 
 ### Dernier contrôle B42–B49
 48315740344 : 8/8 SUCCESS, après sélection références natives. Régression Chromium 48315491540 FAILURE : import expandedCenter absent dans operations-panel.tsx, corrigé c5fd0c3a, diagnostic pageerror renforcé. Aucun changement des assertions. Relances 48316162258 in_progress ; 48316162259 in_progress . Ne pas déclarer la dernière révision Chromium verte avant preuve. SMS exclus, aucun déploiement.
+
+## 09/12/2026 — Fermeture recettes existantes
+48316162258 Chromium SUCCESS (preuve log IndexedDB et responsive 360/768/1280) ; 48316162259 8/8 SUCCESS, 48315491607 SQL SUCCESS, 48315491571 Web SUCCESS. Audit groupé 48315491558 job 148343636216 : TS7016 déclarations MJS manquantes, TS7006 callbacks, TS2339 env et TS2304 import déjà corrigé. Déclarations explicites des contrats UI, env et gate typecheck strict dédié, aucun wildcard module any ni désactivation strict ; obligation rapports JVM des nouvelles écritures et test expanded-center dans matrice. Nouvelle CI à vérifier ; aucune nouvelle fonctionnalité, SMS ou production.

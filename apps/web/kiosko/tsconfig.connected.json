@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": [
+      "DOM",
+      "DOM.Iterable",
+      "ES2022"
+    ],
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "isolatedModules": true
+  },
+  "include": [
+    "src/connected-workspace.tsx",
+    "src/connected-business.tsx",
+    "src/identity-screen.tsx",
+    "src/operations-panel.tsx",
+    "src/kiosko-env.d.ts",
+    "test/browser-fixture.tsx"
+  ]
+}
