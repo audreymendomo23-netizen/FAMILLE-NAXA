@@ -20,6 +20,7 @@ import java.util.UUID
  var pending by remember{mutableStateOf<TreasuryCommand?>(null)}
  var network by remember{mutableStateOf("OM")}
  var amount by remember{mutableStateOf("")}
+ var varianceReason by remember{mutableStateOf("")}
  var busy by remember{mutableStateOf(false)}
  var status by remember{mutableStateOf("")}
  val context=LocalContext.current
@@ -33,11 +34,12 @@ import java.util.UUID
   val s=snapshot?:return
   val c=pending?:run{
    val k=kind?:return;val n=if(k=="open")0L else amount.toLongOrNull()?:return
-   TreasuryCommand(UUID.randomUUID().toString(),k,if(k=="open"||k=="close")null else network,n,s.version).also{if(!TreasuryContract.valid(scope,it))return}
+   if(k=="close"&&n!=s.cash&&varianceReason.isEmpty()){status="Sélectionnez le motif de l’écart.";return}
+   TreasuryCommand(UUID.randomUUID().toString(),k,if(k=="open"||k=="close")null else network,n,s.version,if(k=="close"&&n!=s.cash)varianceReason else null).also{if(!TreasuryContract.valid(scope,it))return}
   }
   val newRequest=pending==null;busy=true
   coroutine.launch{
-   try{if(newRequest){recovery.stage(c);pending=c};recovery.send(c.eventId);pending=null;snapshot=null;amount="";status="Opération déclarative enregistrée";load()}
+   try{if(newRequest){recovery.stage(c);pending=c};recovery.send(c.eventId);pending=null;snapshot=null;amount="";varianceReason="";status="Opération déclarative enregistrée";load()}
    catch(e:Exception){status="Réponse non confirmée : reprendre la même demande"}
    finally{busy=false}
   }
@@ -51,6 +53,8 @@ import java.util.UUID
   if(canWrite&&snapshot!=null){
    Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){listOf("OM","MTN").forEach{n->FilterChip(selected=network==n,enabled=!busy&&pending==null,onClick={network=n},label={Text(n)})}}
    OutlinedTextField(value=amount,onValueChange={amount=it},enabled=!busy&&pending==null,label={Text("Montant FCFA")},modifier=Modifier.fillMaxWidth())
+   val counted=amount.toLongOrNull();val theoretical=snapshot?.cash
+   if(snapshot?.open==true&&counted!=null&&theoretical!=null&&counted in 0L..9007199254740991L&&counted!=theoretical){Text("Écart de clôture : ${counted-theoretical} FCFA. Le solde théorique reste inchangé.");listOf("count_error" to "Erreur de comptage","cash_missing" to "Espèces manquantes","cash_surplus" to "Excédent d’espèces","unrecorded_operation" to "Opération non enregistrée","investigation_pending" to "Écart à investiguer").forEach{(id,label)->FilterChip(selected=varianceReason==id,enabled=!busy&&pending==null,onClick={varianceReason=id},label={Text(label)})}}
    if(snapshot?.declarativeEnabled==true)Text("Utilisez les déclarations opérateurs dans Gestion métier.")
    val ops=if(snapshot?.open==true)listOf("deposit" to "Dépôt","withdrawal" to "Retrait","supply" to "Approvisionnement","close" to "Clôturer (montant compté)")else listOf("open" to "Ouvrir")
    ops.filter{snapshot?.declarativeEnabled!=true||it.first in listOf("open","close")}.forEach{(k,l)->Button(enabled=!busy&&pending==null,onClick={submit(k)},modifier=Modifier.fillMaxWidth()){Text(l)}}
