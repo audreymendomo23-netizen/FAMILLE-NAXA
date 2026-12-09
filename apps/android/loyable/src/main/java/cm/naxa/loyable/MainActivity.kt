@@ -148,7 +148,6 @@ class MainActivity:ComponentActivity(){
  var rootNavigation by remember(session?.org,session?.member,session?.device,session?.role,roleNav,lockGeneration){mutableStateOf(LivingRootNavigation())}
  val selectedNav=rootNavigation.selected
  var dashboardPhoto by remember(session?.org,session?.member,session?.device,lockGeneration){mutableStateOf<Pair<androidx.compose.ui.graphics.ImageBitmap,String>?>(null)}
- val previousNav=rootNavigation.previous
  var backProgress by remember(session?.org,session?.member,session?.device,lockGeneration){mutableFloatStateOf(0f)}
  var backDirection by remember{mutableIntStateOf(1)}
  val drawerState=key(roleNav,lockGeneration){rememberDrawerState(DrawerValue.Closed)}
@@ -392,8 +391,9 @@ class MainActivity:ComponentActivity(){
   val owner=s.role=="owner"
   val propertyState=remember(localScope(s),lockGeneration){PropertyWorkspaceState()}
   val tenantState=remember(localScope(s),lockGeneration){TenantDossierReadState()}
-  LivingRouteHost(selectedNav,previousNav,backProgress,backDirection){
-  key("living-home:"+localScope(s),lockGeneration){
+  LivingRouteHost(rootNavigation.root,rootNavigation.origin,backProgress,backDirection){destination->
+  when(destination){
+  LivingRootDestination.HOME->key("living-home:"+localScope(s),lockGeneration){
    Column(Modifier.fillMaxWidth().livingRouteSemantics(0,selectedNav),verticalArrangement=Arrangement.spacedBy(12.dp)){
     // The route owns preview interactivity; actual modal windows intercept touches separately.
     // Check live overlay/session state again at the single root opening boundary.
@@ -405,7 +405,7 @@ class MainActivity:ComponentActivity(){
     
    }
   }
-  key("living-property:"+localScope(s),lockGeneration){
+  LivingRootDestination.PROPERTY->key("living-property:"+localScope(s),lockGeneration){
    Column(Modifier.fillMaxWidth().livingRouteSemantics(1,selectedNav),verticalArrangement=Arrangement.spacedBy(12.dp)){
     LivingSectionTitle(labels[1],modifier=Modifier.testTag("living-route-heading-1"))
     if(!owner)LivingOfferCard(labels[1],when(locale){"en"->"Your rental records, leases and documents.";"ar"->"ملفات الإيجار والعقود والمستندات.";"ff-CM"->"Fiilde e konnguɗi suudu maa.";else->"Retrouvez vos dossiers locatifs, vos baux et vos documents."},Modifier.fillMaxWidth().testTag("tenant-home-card"),emphasized=true)
@@ -423,7 +423,7 @@ class MainActivity:ComponentActivity(){
     
    }
   }
-  key("living-finance:"+localScope(s),lockGeneration){
+  LivingRootDestination.FINANCE->key("living-finance:"+localScope(s),lockGeneration){
    Column(Modifier.fillMaxWidth().livingRouteSemantics(2,selectedNav),verticalArrangement=Arrangement.spacedBy(12.dp)){
     LivingSectionTitle(labels[2],modifier=Modifier.testTag("living-route-heading-2"))
     if(!owner)LivingOfferCard(labels[2],when(locale){"en"->"View rent declarations, receipts and rental records.";"ar"->"اطلع على تصريحات الإيجار والإيصالات.";"ff-CM"->"Ƴeewto hollirde njoɓdi e seedeeji.";else->"Retrouvez vos déclarations de loyer et vos justificatifs."},Modifier.fillMaxWidth().testTag("tenant-rent-card"),emphasized=true)
@@ -434,7 +434,7 @@ class MainActivity:ComponentActivity(){
     LivingFocusedModule("rent",secondaryRequest.takeIf{selectedNav==2}){ReceiptHistory(api,s,legacyLocale)}
    }
   }
-  key("living-services:"+localScope(s),lockGeneration){
+  LivingRootDestination.SERVICES->key("living-services:"+localScope(s),lockGeneration){
    Column(Modifier.fillMaxWidth().livingRouteSemantics(3,selectedNav),verticalArrangement=Arrangement.spacedBy(12.dp)){
     LivingSectionTitle(labels[3],modifier=Modifier.testTag("living-route-heading-3"))
     if(!owner)LivingOfferCard(labels[3],when(locale){"en"->"Report a problem and follow its progress.";"ar"->"أبلغ عن مشكلة وتابع تقدمها.";"ff-CM"->"Hollu caɗeele tee rewindo majje.";else->"Signalez un problème et suivez vos interventions."},Modifier.fillMaxWidth().testTag("tenant-services-card"),emphasized=true)
@@ -443,7 +443,7 @@ class MainActivity:ComponentActivity(){
     
    }
   }
-  key("living-profile:"+localScope(s),lockGeneration){
+  LivingRootDestination.ACCOUNT->key("living-profile:"+localScope(s),lockGeneration){
    Column(Modifier.fillMaxWidth().livingRouteSemantics(4,selectedNav),verticalArrangement=Arrangement.spacedBy(12.dp)){
     LivingSectionTitle(labels[4],modifier=Modifier.testTag("living-route-heading-4"))
     if(selectedNav==4)key(localScope(s),lockGeneration){LoyableModule{LivingProfilePhoto(api,s,locale,ownProfile)}}
@@ -454,6 +454,7 @@ class MainActivity:ComponentActivity(){
      LoyableTransverse(api,s,locale,emptySet(),true)
     }
    }
+  }
   }
   }
  }else{
@@ -530,13 +531,14 @@ class MainActivity:ComponentActivity(){
  }}}}}}
 
 // Keep in-memory form state during tab switches; only the selected route is measured and placed.
-@Composable private fun LivingRouteHost(selected:Int,previous:Int,progress:Float,direction:Int,content:@Composable ()->Unit){
+@Composable private fun LivingRouteHost(selected:LivingRootDestination,previous:LivingRootDestination,progress:Float,direction:Int,content:@Composable (LivingRootDestination)->Unit){
  val motionEnabled=android.animation.ValueAnimator.areAnimatorsEnabled()
  val visualProgress by animateFloatAsState(if(motionEnabled)progress else 0f,animationSpec=spring(stiffness=Spring.StiffnessMediumLow),label="predictive-back")
- Layout(content=content,modifier=Modifier.fillMaxWidth()){measurables,constraints->
-  check(measurables.size==5)
-  val active=measurables[selected].measure(constraints.copy(minHeight=0))
-  val preview=if(selected!=previous&&selected!=0&&visualProgress>0.001f)measurables[previous].measure(constraints.copy(minHeight=0)) else null
+ val destinations=LivingRootDestination.values()
+ Layout(content={destinations.forEach{destination->key(destination){content(destination)}}},modifier=Modifier.fillMaxWidth()){measurables,constraints->
+  check(measurables.size==destinations.size)
+  val active=measurables[destinations.indexOf(selected)].measure(constraints.copy(minHeight=0))
+  val preview=if(selected!=previous&&selected!=LivingRootDestination.HOME&&visualProgress>0.001f)measurables[destinations.indexOf(previous)].measure(constraints.copy(minHeight=0)) else null
   layout(active.width,active.height){
    preview?.placeRelative(0,0)
    if(visualProgress<=0.001f)active.placeRelative(0,0) else active.placeRelativeWithLayer(0,0){translationX=direction*active.width*visualProgress*.80f;scaleX=1f-.08f*visualProgress;scaleY=scaleX;alpha=1f-.10f*visualProgress;clip=true}
