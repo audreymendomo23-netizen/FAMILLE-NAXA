@@ -17,12 +17,27 @@ export function nearbyExperts(rows,{specialty,lat,lon,radiusKm=100}={}){
  return rows.filter(x=>x.specialty===specialty&&coordinate(x.lat,x.lon)).map(x=>{const a=Math.sin((x.lat-lat)*rad/2)**2+Math.cos(lat*rad)*Math.cos(x.lat*rad)*Math.sin((x.lon-lon)*rad/2)**2;return {id:x.id,name:x.name,specialty:x.specialty,distanceKm:6371*2*Math.asin(Math.sqrt(Math.min(1,Math.max(0,a)))),verified:false}}).filter(x=>x.distanceKm<=radiusKm).sort((a,b)=>a.distanceKm-b.distanceKm);
 }
 export function resourceKey(url){
- try{const u=new URL(url);if(u.protocol!=='https:'||u.username||u.password)return null;
- if(['www.youtube.com','youtube.com','m.youtube.com','youtu.be'].includes(u.hostname)){
- const v=u.hostname==='youtu.be'?u.pathname.slice(1):u.pathname==='/watch'?u.searchParams.get('v'):null;
- if(!/^[A-Za-z0-9_-]{11}$/.test(v??''))return null;return 'youtube:'+v;
- }return null; // books require separate editorial permission workflow, not arbitrary executable links
- }catch{return null}
+ if(typeof url!=='string'||url.length>2048||/[\s\\]/.test(url))return null;
+ const short=/^https:\/\/youtu\.be\/([A-Za-z0-9_-]{11})(?:[?#][^\s]*)?$/.exec(url);
+ if(short)return 'youtube:'+short[1];
+ const watch=/^https:\/\/(?:www\.|m\.)?youtube\.com\/watch\?([^#]+)(?:#.*)?$/.exec(url);
+ if(!watch)return null;
+ const matches=watch[1].split('&').filter(x=>x.startsWith('v='));
+ return matches.length===1&&/^v=[A-Za-z0-9_-]{11}$/.test(matches[0])?'youtube:'+matches[0].slice(2):null;
+}
+export function trialComparison(s,farmId,experimentId){
+ const rows=studioState(s).trialRuns.filter(x=>x.farmId===farmId&&x.experimentId===experimentId);
+ const arms=['control','variant'].map(arm=>{const runs=rows.filter(x=>x.arm===arm);const mean=key=>runs.length?(runs.reduce((sum,x)=>sum+BigInt(x.result[key]),0n)/BigInt(runs.length)).toString():null;return {arm,count:runs.length,meanHarvestG:mean('harvestG'),meanDifferenceXaf:mean('differenceXaf')}});
+ return {arms,deltaXaf:arms.every(x=>x.count>0)?(BigInt(arms[1].meanDifferenceXaf)-BigInt(arms[0].meanDifferenceXaf)).toString():null,scientificValidation:false};
+}
+export function careAlerts(s,farmId,caseId){
+ const n=studioState(s),c=n.cases.find(x=>x.id===caseId&&x.farmId===farmId);
+ if(!c||c.status!=='open')return [];
+ const rows=n.careEvents.filter(x=>x.caseId===caseId&&x.farmId===farmId).slice().sort((a,b)=>a.date.localeCompare(b.date));
+ const latest=rows.at(-1),previous=rows.at(-2),alerts=[];
+ if(latest&&(latest.severity>=4||previous&&latest.severity>previous.severity))alerts.push({type:'review',message:'Aggravation ou intensité élevée déclarée : solliciter un spécialiste qualifié.',remoteSent:false});
+ if(!rows.some(x=>x.type==='followup'))alerts.push({type:'followup',message:'Planifier une nouvelle observation du sujet.',remoteSent:false});
+ return alerts;
 }
 export function caseSummary(s,farmId,caseId){
  const n=studioState(s),c=n.cases.find(x=>x.id===caseId&&x.farmId===farmId);if(!c)return null;

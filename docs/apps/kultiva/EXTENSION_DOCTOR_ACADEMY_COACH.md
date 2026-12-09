@@ -19,3 +19,6 @@ https://www.accessagriculture.org/explore-our-platform
 https://developers.google.com/youtube/data/determine_quota_cost
 https://developers.google.com/youtube/terms/developer-policies
 https://support.google.com/youtube/answer/171780?expand=PrivacyEnhancedMode&hl=en
+
+## Validation propriétaire — 09/12/2026
+Extension validée pour construction. Voir EXTENSION_LAB_EXPERT_360.md. La cible de 1500 tutoriels reste un objectif éditorial, non un état livré.

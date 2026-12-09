@@ -1,4 +1,4 @@
-# KULTIVA — Cahier des charges directeur 360° v0.3
+# KULTIVA — Cahier des charges directeur 360° v0.4
 Date : 2026-12-09. Branche dédiée : work/kultiva. Nom provisoire. Source : CDC 360 v0.1 (16 pages, 09/12/2026) et direction UX explicite du propriétaire. [V] validé par demande, [P] proposition à qualifier, [O] ouvert. Ce texte fixe les exigences, pas leur état de livraison.
 
 ## 1. Mandat [V]
@@ -51,3 +51,6 @@ https://developer.android.com/jetpack/androidx/releases/navigation3 ; https://de
 
 ## 16. Extension demandée — Doctor, Library et Startup Coach
 Voir [EXTENSION_DOCTOR_ACADEMY_COACH.md](EXTENSION_DOCTOR_ACADEMY_COACH.md) : exigences BIO-05–10, COACH-01–12, ACA-03–12 et recettes; périmètre proposé pour validation du prochain mandat. Prioriser dès le pilote le parcours débutant, diagnostic assisté et catalogue documentaire, sans présumer des licences ni de la validation terrain. Objectif >1000 vidéos distinctes liées aux sources officielles, non encore collectées. Aucun code livré par cette extension documentaire.
+
+## 17. Décisions validées — Laboratoire 360°, Doctor et Experts
+Voir [EXTENSION_LAB_EXPERT_360.md](EXTENSION_LAB_EXPERT_360.md). Le propriétaire valide l'extension Doctor/Academy/Coach v0.3 et demande son intégration, plus un laboratoire expérimental connecté (UX de composition ZIPPLE) et un espace experts (modèle prestations à domicile NAXA+). Exigences LAB-01–12, EXP-01–12 et BIO-11–15, qualification indépendante. B03/B05/B06/B09/B11/B12/B13/B14/B15. Bibliothèque : objectif indicatif 1500+ références pertinentes, droits et quotas contrôlés. Aucun effet automatique sur une exploitation réelle depuis un essai.
