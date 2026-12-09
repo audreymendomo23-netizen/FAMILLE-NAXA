@@ -5,7 +5,7 @@ import {meetingWorkflow} from '../src/meeting-workflow.mjs';
 import {prepareSummons} from '../src/summons-workflow.mjs';
 const deny=reason=>({status:'rejected',reason});
 const id=x=>typeof x==='string'&&/^[A-Za-z0-9_.:-]{1,128}$/.test(x);
-export function openAssociationP04Lab({filename,clock=Date.now,resolveMandate}={}){
+export function openAssociationP04Lab({filename,clock=Date.now,resolveMandate,resolveInvitation,resolveProvider,providerStatus}={}){
  if(typeof resolveMandate!=='function')throw Error('RESOLVER_REQUIRED');
  const db=new DatabaseSync(filename);db.exec('PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS records(school TEXT NOT NULL,id TEXT NOT NULL,kind TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(school,id,kind)); CREATE TABLE IF NOT EXISTS contributions(school TEXT NOT NULL,ref TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(school,ref)); CREATE TABLE IF NOT EXISTS minutes(school TEXT NOT NULL,meeting TEXT NOT NULL,version INTEGER NOT NULL,body TEXT NOT NULL,PRIMARY KEY(school,meeting,version)); CREATE TABLE IF NOT EXISTS events(school TEXT NOT NULL,id TEXT NOT NULL,PRIMARY KEY(school,id)); CREATE TABLE IF NOT EXISTS notices(school TEXT NOT NULL,id TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(school,id))');
  const atomic=fn=>{db.exec('BEGIN IMMEDIATE');try{const r=fn();db.exec(r.status==='committed'?'COMMIT':'ROLLBACK');return r}catch(e){db.exec('ROLLBACK');throw e}};
@@ -27,6 +27,15 @@ export function openAssociationP04Lab({filename,clock=Date.now,resolveMandate}={
  approveMinutes({schoolId,meetingId,actor,minutes,approval}={}){
   if(actor?.verified!==true||approval?.verified!==true||approval.meetingId!==meetingId||approval.minutesId!==minutes?.id||approval.schoolId!==schoolId||approval.approverId===actor.id||!id(approval.approverId)||!id(approval.reference))return deny('APPROVAL');
   return atomic(()=>{const meeting=read(schoolId,meetingId,'meeting');if(!meeting)return deny('MEETING');const row=db.prepare('SELECT body FROM minutes WHERE school=? AND meeting=? ORDER BY version DESC LIMIT 1').get(schoolId,meetingId);const previous=row?JSON.parse(row.body):null;const r=apeMinutes({meeting,actor,minutes,previous,mandate:resolveMandate(schoolId,actor.id,meeting.apeId)});const approver=resolveMandate(schoolId,approval.approverId,meeting.apeId);if(r.status!=='ready_for_approval'||!approver||approver.active!==true||approver.role!=='ape_president'||approver.schoolId!==schoolId||approver.apeId!==meeting.apeId||approver.actorId!==approval.approverId)return deny(r.reason??'APPROVAL');db.prepare('INSERT INTO minutes VALUES(?,?,?,?)').run(schoolId,meetingId,r.version,JSON.stringify({...r,id:r.minutesId,status:'approved',approvalRef:approval.reference}));return {status:'committed',version:r.version};});
+ },
+ async verifyMeetingRoom({schoolId,meetingId,actor}={}){
+  if(actor?.verified!==true||!id(schoolId)||!id(meetingId)||typeof resolveInvitation!=='function'||typeof resolveProvider!=='function'||typeof providerStatus!=='function')return deny('SCOPE_OR_PROVIDER');
+  const meeting=read(schoolId,meetingId,'meeting');if(!meeting)return deny('MEETING');
+  const invitation=resolveInvitation(schoolId,meetingId,actor.id),provider=resolveProvider(schoolId,meetingId);
+  const r=await providerStatus({meeting,actor,invitation,provider});
+  const current=read(schoolId,meetingId,'meeting'),fresh=resolveInvitation(schoolId,meetingId,actor.id);
+  if(!current||current.version!==meeting.version||!fresh||fresh.status!=='accepted'||fresh.actorId!==actor.id||fresh.expiresAt<=clock()||r?.status!=='provider_room_verified'||r.meetingId!==meetingId||r.hostAdmissionRequired!==true||r.tokenIssued!==false||r.recordingAllowed!==false)return deny('ROOM_REVIEW');
+  return {status:'provider_room_verified',hostAdmissionRequired:true,tokenIssued:false,recordingAllowed:false};
  },
  inspect(school){return {contributions:db.prepare('SELECT body FROM contributions WHERE school=?').all(school).map(x=>JSON.parse(x.body)),minutes:db.prepare('SELECT body FROM minutes WHERE school=? ORDER BY version').all(school).map(x=>JSON.parse(x.body)),notices:db.prepare('SELECT body FROM notices WHERE school=?').all(school).map(x=>JSON.parse(x.body))}},close(){db.close()}
  }

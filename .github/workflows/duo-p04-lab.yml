@@ -23,6 +23,7 @@ on:
       - 'apps/web/naxa-hotel/server/folio-p04-lab.mjs'
       - 'apps/web/naxa-hotel/server/marketplace-p04-lab.mjs'
       - 'apps/web/campus237/server/services-p04-lab.mjs'
+      - 'apps/web/campus237/server/student-care-p04-lab.mjs'
       - 'apps/web/campus237/server/association-p04-lab.mjs'
       - 'apps/web/naxa-hotel/server/night-report-p04-lab.mjs'
       - 'apps/web/naxa-hotel/server/loyalty-p04-lab.mjs'

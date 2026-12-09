@@ -33,7 +33,7 @@ export function openServicesP04Lab({filename,clock=Date.now,failBeforeCommit=fal
   });
  },
  meal({meal,student,actor,event,recipe,entitlement}={}){
-  if(!allowed(meal?.schoolId,actor,event?.id)||!Array.isArray(recipe)||!recipe.length)return deny('SCOPE');return atomic(()=>{const school=meal.schoolId;if(seen(school,event.id)||db.prepare('SELECT meal FROM served WHERE school=? AND meal=? AND student=?').get(school,meal.id,student.id))return deny('REPLAY');
+  if(!allowed(meal?.schoolId,actor,event?.id)||!id(student?.id)||!Array.isArray(recipe)||!recipe.length)return deny('SCOPE');return atomic(()=>{const school=meal.schoolId;if(seen(school,event.id)||db.prepare('SELECT meal FROM served WHERE school=? AND meal=? AND student=?').get(school,meal.id,student.id))return deny('REPLAY');
    const ingredients=recipe.map(x=>{const i=read(school,x.itemId);return i&&{...i,itemId:i.id,requiredMilli:x.requiredMilli,recipeVersion:meal.recipeVersion}});
    const r=schoolMealStock({meal,student,actor,event,ingredients,entitlement});if(r.status!=='ready_for_atomic_server_transaction')return r;
    for(const c of r.changes){const i=read(school,c.itemId);save(school,{...i,availableMilli:i.availableMilli-c.debitMilli,version:i.version+1})}
