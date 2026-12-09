@@ -27,6 +27,24 @@ export function openEventP04Lab({filename,clock=Date.now}={}){
     body.state='confirmed';body.version++;body.contractRef=contract.ref;db.prepare("UPDATE event_holds SET state='confirmed',version=?,body=? WHERE org=? AND site=? AND id=?").run(body.version,JSON.stringify(body),...k,reference);db.prepare('INSERT INTO event_audit VALUES(?,?,?,?,?)').run(...k,eventId,reference,'confirm');return {status:'committed',state:'confirmed',version:body.version,confirmed:true};
    });
   },
+  release({venue,actor,reference,eventId,expectedVersion,reasonRef}={}){
+   if(!allowed(venue,actor)||actor.role!=='manager'||![reference,eventId,reasonRef].every(id))return deny('SCOPE');
+   return atomic(()=>{const k=scope(venue),now=clock();if(db.prepare('SELECT id FROM event_audit WHERE org=? AND site=? AND id=?').get(...k,eventId))return deny('REPLAY');
+    const row=db.prepare('SELECT * FROM event_holds WHERE org=? AND site=? AND id=? AND venue=?').get(...k,reference,venue.id);
+    if(!row||row.version!==expectedVersion||row.version>=Number.MAX_SAFE_INTEGER||!['provisional','confirmed'].includes(row.state)||row.start<=now)return deny('STATE_OR_VERSION');
+    const body=JSON.parse(row.body);body.state='cancelled';body.version++;body.cancellationReasonRef=reasonRef;body.cancelledAt=now;
+    db.prepare("UPDATE event_holds SET state='cancelled',version=?,body=? WHERE org=? AND site=? AND id=?").run(body.version,JSON.stringify(body),...k,reference);
+    db.prepare('INSERT INTO event_audit VALUES(?,?,?,?,?)').run(...k,eventId,reference,'cancel');return {status:'committed',state:'cancelled',version:body.version,refundConfirmed:false,automaticPenalty:false};
+   });
+  },
+  expire({venue,actor,eventId}={}){
+   if(!allowed(venue,actor)||actor.role!=='manager'||!id(eventId))return deny('SCOPE');
+   return atomic(()=>{const k=scope(venue),now=clock();if(db.prepare('SELECT id FROM event_audit WHERE org=? AND site=? AND id=?').get(...k,eventId))return deny('REPLAY');
+    const rows=db.prepare("SELECT id,body,version FROM event_holds WHERE org=? AND site=? AND venue=? AND state='provisional' AND expiry<=?").all(...k,venue.id,now);
+    for(const row of rows){const body=JSON.parse(row.body);body.state='expired';body.version=row.version+1;body.expiredAt=now;db.prepare("UPDATE event_holds SET state='expired',version=?,body=? WHERE org=? AND site=? AND id=?").run(body.version,JSON.stringify(body),...k,row.id)}
+    db.prepare('INSERT INTO event_audit VALUES(?,?,?,?,?)').run(...k,eventId,venue.id,'expire');return {status:'committed',expired:rows.length};
+   });
+  },
   inspect(org,site){return db.prepare('SELECT body FROM event_holds WHERE org=? AND site=?').all(org,site).map(x=>JSON.parse(x.body))},
   close(){db.close()}
  }

@@ -14,6 +14,8 @@ on:
       - 'apps/web/naxa-hotel/server/event-p04-lab.mjs'
       - 'apps/web/campus237/server/enrolment-p04-lab.mjs'
       - 'apps/web/campus237/server/grades-p04-lab.mjs'
+      - 'apps/web/campus237/server/community-p04-lab.mjs'
+      - 'apps/web/campus237/server/recovery-p04-lab.mjs'
       - 'apps/web/naxa-hotel/server/identity-vault-p04-lab.mjs'
       - 'apps/web/naxa-hotel/server/folio-p04-lab.mjs'
       - 'apps/web/campus237/src/community-appeal.mjs'
