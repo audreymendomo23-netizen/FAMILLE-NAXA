@@ -270,12 +270,18 @@ class MainActivity:ComponentActivity(){
   drawLayer(themeContent)
  },contentAlignment=Alignment.TopCenter){
  val s=session
+ // Keep the actual brand artwork; use an opaque light backing in dark mode instead of tinting it.
+ @Composable fun EntryBrand(modifier:Modifier){
+  Surface(modifier=modifier.height(44.dp).semantics(mergeDescendants=true){contentDescription="LOYABLE"},shape=MaterialTheme.shapes.small,color=if(dark)Color.White else Color.Transparent){
+   Image(painterResource(R.drawable.loyable_ui_wordmark),null,modifier=Modifier.fillMaxSize().padding(horizontal=4.dp,vertical=2.dp),contentScale=ContentScale.Fit)
+  }
+ }
  @Composable fun EntryHeader(){
   if(!roleNav){
    // Preserve the compact sign-in layout and its existing qualification.
    LoyableModule {
     Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween){
-     Image(painterResource(R.drawable.loyable_ui_wordmark),"LOYABLE",modifier=Modifier.weight(1f,fill=false).width(172.dp).height(44.dp),contentScale=ContentScale.Fit)
+     EntryBrand(Modifier.weight(1f,fill=false).width(172.dp))
      Row(verticalAlignment=Alignment.CenterVertically){
       LoyableLanguageMenu(locale){locale=it;message=""}
       Spacer(Modifier.width(36.dp))
@@ -287,7 +293,7 @@ class MainActivity:ComponentActivity(){
     IconButton(onClick={scope.launch{drawerState.open()}},modifier=Modifier.testTag("living-drawer-open").semantics{contentDescription=when(locale){"en"->"Open navigation menu";"ar"->"افتح القائمة";"ff-CM"->"Uddit dosol";else->"Ouvrir le menu"}}){Icon(painterResource(R.drawable.ly_symbol_menu),contentDescription=null)}
    }
    @Composable fun Brand(modifier:Modifier){
-    Image(painterResource(R.drawable.loyable_ui_wordmark),"LOYABLE",modifier=modifier.height(44.dp).testTag("living-header-wordmark"),contentScale=ContentScale.Fit)
+    EntryBrand(modifier.testTag("living-header-wordmark"))
    }
    @Composable fun Actions(){
     Row(verticalAlignment=Alignment.CenterVertically){
