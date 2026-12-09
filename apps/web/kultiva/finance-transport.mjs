@@ -10,7 +10,7 @@ async function request(base,token,path,p,fetcher){
 function receipt(r,scope){return r?.siteId===scope.siteId&&r.organizationId===scope.organizationId&&uuid(r.eventId)&&uuid(r.entryId)&&seq(r.sequence)&&r.sequence!=='0'&&Number.isSafeInteger(r.version)&&r.version>=1&&r.state==='acknowledged'&&r.posted===false&&r.verifiedPayment===false}
 export async function pushFinance(base,token,scope,event,fetcher=globalThis.fetch){
  validateScope(scope);if(!uuid(event?.eventId)||!uuid(event.entryId)||!Number.isSafeInteger(event.expectedVersion)||event.expectedVersion<0||!['record','lock'].includes(event.command?.kind))throw Error('INVALID_EVENT');
- const r=await request(base,token,'/v1/finance/push',{siteId:scope.siteId,...event},fetcher);
+ const r=await request(base,token,'/v1/finance/push',{siteId:scope.siteId,eventId:event.eventId,entryId:event.entryId,expectedVersion:event.expectedVersion,command:event.command},fetcher);
  if(!receipt(r,scope)||r.eventId!==event.eventId||r.entryId!==event.entryId||r.version!==event.expectedVersion+1)throw Error('INVALID_RECEIPT');return r;
 }
 export async function pullFinance(base,token,scope,after='0',fetcher=globalThis.fetch){
