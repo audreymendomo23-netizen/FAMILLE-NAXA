@@ -31,4 +31,30 @@ await check('workflow publication and simulation use current consent',async()=>{
 for(const profile of ['commercial','supervisor','manager','director']){
  await check('KPI catalog and cockpit '+profile,async()=>{const catalog=[{id:'sales',label:'Sales',type:'target',subjectId:'alice',scope:{productId:'P'}}];await publish('kpi-'+profile,'kpi',{profile,catalog});const d={policyId:'kpi-'+profile,version:1,profile,asOf:cut};const r=await run('cockpit-read',d,ctx,{preview:async()=>({code:200,body:{status:'PREVIEW',policyId:'target',policyVersion:1,calculation:{status:'OK',achievementBps:'5000',met:false,remaining:5}}})});assert.equal(r.rows[0].value.achievementBps,'5000');await assert.rejects(()=>run('cockpit-read',d,{...ctx,capabilities:[]}),/FORBIDDEN/)});
 }
+
+const catalogue={segments:[{id:'s1',label:'Segment 1'}],taskKinds:[{id:'visit',label:'Visite'}],priorities:[{id:'normal',label:'Normale'}]};
+await check('CRM catalogue requires independent publication and unique options',async()=>{
+ await assert.rejects(()=>run('policy-save',{id:'invalid-catalogue',kind:'crm-catalogue',version:1,value:{...catalogue,segments:[...catalogue.segments,...catalogue.segments]}}),/INVALID_INPUT/);
+ await publish('crm-cat','crm-catalogue',catalogue);
+});
+await check('segment history, stale revision and configured options',async()=>{
+ const d={partyId:'org',policyId:'crm-cat',version:1,segmentId:'s1',expectedRevision:0,reason:'Qualification'};
+ await assert.rejects(()=>run('segment-set',{...d,segmentId:'unknown'}),/CONFIGURATION_REQUIRED/);
+ assert.equal((await run('segment-set',d)).revision,1);await assert.rejects(()=>run('segment-set',d),/STALE_REVISION/);
+ await run('segment-set',{...d,segmentId:null,expectedRevision:1});
+ assert.equal(businessView(s,ctx).segments.find(x=>x.partyId==='org').history.length,2);
+});
+await check('follow-up task lifecycle, authorization, and revision',async()=>{
+ const d={id:'crm-task',partyId:'org',policyId:'crm-cat',version:1,kindId:'visit',priorityId:'normal',title:'Follow up',dueAt:'2026-12-07T00:00:00.000Z'};
+ await assert.rejects(()=>run('task-create',{...d,priorityId:'unknown'}),/CONFIGURATION_REQUIRED/);
+ await run('task-create',d,ctx,{},'task-once');
+ const denied={...ctx,accessMode:'scoped',objectGrants:[]};await assert.rejects(()=>run('task-create',d,denied,{},'task-once'),/FORBIDDEN/);
+ assert.equal(businessView(s,denied).crmTasks.length,0);
+ assert.equal(businessView(s,{...ctx,now:'2026-12-08T00:00:00.000Z'}).crmTasks.find(x=>x.id===d.id).overdue,true);
+ const u={id:d.id,partyId:d.partyId,expectedRevision:1,decision:'reschedule',dueAt:'2026-12-09T00:00:00.000Z',reason:'Reschedule'};
+ await run('task-update',u);await assert.rejects(()=>run('task-update',u),/STALE_REVISION/);
+ await run('task-update',{...u,expectedRevision:2,decision:'complete',dueAt:null});await assert.rejects(()=>run('task-update',{...u,expectedRevision:3}),/INVALID_TRANSITION/);
+ assert.equal(businessView(s,ctx).crmTasks.find(x=>x.id===d.id).status,'completed');
+});
+
 console.log('NAXA360_BUSINESS_CORE_PASS '+n);
