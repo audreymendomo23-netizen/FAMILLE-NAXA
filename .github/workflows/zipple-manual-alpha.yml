@@ -5,6 +5,13 @@ on:
     paths:
       - 'docs/apps/zipple/manual-alpha/**'
       - '.github/workflows/zipple-manual-alpha.yml'
+      - 'apps/android/zipple/**'
+      - 'packages/core-android/**'
+      - 'docs/apps/zipple/n2-n5/ZippleRouteHostNav3.kt'
+      - 'docs/apps/zipple/POLITIQUE_COMMERCIALE_ZIPPLE.json'
+      - 'apps/web/zipple/public/zipple-dining/**'
+      - 'build.gradle.kts'
+      - 'gradle.properties'
   workflow_dispatch:
 permissions:
   contents: read
@@ -106,7 +113,11 @@ jobs:
   guest-emulator:
     needs: manual-alpha
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [26, 35]
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -127,7 +138,7 @@ jobs:
           sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 26
+          api-level: ${{ matrix.api }}
           arch: x86_64
           target: google_apis
           disable-animations: true
@@ -137,9 +148,12 @@ jobs:
             adb install /tmp/zipple-demo-app/ZIPPLE-ALPHA-DEMO.apk
             adb install /tmp/zipple-demo-test/zipple-debug-androidTest.apk
             bash -euo pipefail -c 'adb shell am instrument -w -r -e class cm.naxa.zipple.ZippleDemoGuestInstrumentedTest cm.naxa.zipple.manualalpha.test/androidx.test.runner.AndroidJUnitRunner | tee /tmp/zipple-demo-proof/guest-cycle.txt; grep -F "OK (1 test)" /tmp/zipple-demo-proof/guest-cycle.txt'
+            bash -euo pipefail -c 'adb shell am instrument -w -r -e class cm.naxa.zipple.ZippleDemoVisualInstrumentedTest cm.naxa.zipple.manualalpha.test/androidx.test.runner.AndroidJUnitRunner | tee /tmp/zipple-demo-proof/visual-cycle.txt; grep -F "OK (1 test)" /tmp/zipple-demo-proof/visual-cycle.txt'
+            bash -euo pipefail -c 'for view in login restaurant snack; do adb exec-out run-as cm.naxa.zipple.manualalpha cat files/zipple-proof-$view.png > /tmp/zipple-demo-proof/$view.png; test -s /tmp/zipple-demo-proof/$view.png; file /tmp/zipple-demo-proof/$view.png | grep -F "PNG image data"; done'
+            cp /tmp/zipple-demo-app/provenance.txt /tmp/zipple-demo-app/SHA256SUMS /tmp/zipple-demo-proof/
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ZIPPLE-ALPHA-DEMO-guest-cycle-proof
+          name: ZIPPLE-ALPHA-DEMO-guest-cycle-proof-api${{ matrix.api }}
           path: /tmp/zipple-demo-proof/
           if-no-files-found: warn
