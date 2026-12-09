@@ -79,22 +79,23 @@ class B2CommunicationInstrumentedTest {
  }
  @Test fun groupNativeReplyReportAndResolution(){
   val s=session();val gateway=AuthGateway(context,"https://127.0.0.1/widemeet-auth");val gid=UUID.randomUUID().toString();val mid=UUID.randomUUID().toString()
-  val sent=AtomicBoolean(false);val reported=AtomicBoolean(false);val resolved=AtomicBoolean(false)
+  val sent=AtomicBoolean(false);val reported=AtomicBoolean(false);val resolved=AtomicBoolean(false);val deleted=AtomicBoolean(false)
   val group=JSONObject().put("id",gid).put("name","Fixture group").put("creator_id",member).put("member_count",3)
   val message=JSONObject().put("id",mid).put("sender_id",peer).put("display_name","Fixture peer").put("body","Fixture message").put("created_at","2026-11-27").put("read_at",JSONObject.NULL).put("mention_ids",JSONArray(listOf(member)))
   val person=JSONObject().put("member_id",peer).put("display_name","Fixture peer")
-  val thread=rows(message).put("next_before_id",JSONObject.NULL)
+  fun thread()=(if(deleted.get())rows()else rows(message)).put("next_before_id",JSONObject.NULL)
   val transport:suspend(String,JSONObject)->JSONObject={action,d->
    when(action){
     "group-chat-list"->rows(group)
     "center-contacts"->rows(person)
-    "group-chat-thread"->thread
+    "group-chat-thread"->thread()
     "group-chat-members"->rows(person)
-    "group-chat-watch"->{delay(300);JSONObject().put("changed",true).put("version","a".repeat(64)).put("thread",thread).put("members",JSONArray(listOf(person)))}
+    "group-chat-watch"->{delay(300);JSONObject().put("changed",true).put("version","a".repeat(64)).put("thread",thread()).put("members",JSONArray(listOf(person)))}
     "group-chat-send"->{assertEquals(mid,d.getString("reply_to"));assertEquals("Fixture reply",d.getString("body"));sent.set(true);JSONObject().put("sent",true)}
     "group-chat-report"->{assertEquals(mid,d.getString("message_id"));reported.set(true);JSONObject().put("reported",true)}
     "group-chat-reports"->if(reported.get()&&!resolved.get())rows(JSONObject().put("message_id",mid).put("reporter_id",member).put("preview","Fixture report"))else rows()
     "group-chat-resolve-report"->{assertEquals(mid,d.getString("message_id"));resolved.set(true);JSONObject().put("resolved",true)}
+    "group-chat-delete-self"->{assertEquals(gid,d.getString("group_id"));assertEquals(mid,d.getString("message_id"));deleted.set(true);JSONObject().put("deleted",true)}
     else->throw IllegalArgumentException(action)
    }
   }
@@ -110,6 +111,25 @@ class B2CommunicationInstrumentedTest {
   compose.onNodeWithText("Signalements du groupe").performScrollTo().performClick()
   awaitText("Clôturer le signalement");compose.onNodeWithText("Clôturer le signalement").performScrollTo().performClick()
   compose.waitUntil(10000){resolved.get()}
+  compose.onNodeWithText("Effacer pour moi",substring=false).performScrollTo().performClick()
+  compose.onNodeWithText("Confirmer",substring=false).performClick()
+  compose.waitUntil(10000){deleted.get()&&compose.onAllNodesWithText("Fixture message",substring=false).fetchSemanticsNodes().isEmpty()}
+ }
+ @Test fun companyCommentRetryKeepsCommittedIdentity(){
+  val s=session();val gateway=AuthGateway(context,"https://127.0.0.1/widemeet-auth");val pid=UUID.randomUUID().toString();val attempts=java.util.concurrent.CopyOnWriteArrayList<String>();val committed=AtomicBoolean(false)
+  fun post()=JSONObject().put("id",pid).put("author_id",peer).put("display_name","Fixture author").put("created_at","2026-11-28T12:00:00Z").put("body","Fixture post").put("comment_count",if(committed.get())1 else 0)
+  val transport:suspend(String,JSONObject)->JSONObject={action,d->when(action){
+   "list"->rows(post()).put("can_publish",false)
+   "comments"->{assertEquals(pid,d.getString("id"));if(committed.get())rows(JSONObject().put("id",attempts.first()).put("author_id",member).put("display_name","Fixture reader").put("body","Fixture comment"))else rows()}
+   "comment"->{assertEquals(pid,d.getString("id"));assertEquals("Fixture comment",d.getString("body"));attempts.add(d.getString("comment_id"));if(committed.compareAndSet(false,true))throw IllegalStateException("synthetic response loss");assertEquals(attempts.first(),attempts.last());JSONObject().put("created",true)}
+   else->throw IllegalArgumentException(action)
+  }}
+  compose.setContent{MaterialTheme{Column(Modifier.verticalScroll(rememberScrollState())){CompanyFeed(false,gateway,s,transport=transport)}}}
+  awaitText("Fixture post");compose.onNodeWithText("Commentaires (0)").performScrollTo().performClick()
+  awaitText("Votre commentaire");compose.onNodeWithText("Votre commentaire").performScrollTo().performTextInput("Fixture comment")
+  compose.onNodeWithText("Commenter",substring=false).performScrollTo().performClick()
+  awaitText("Réessayer le commentaire");compose.onNodeWithText("Réessayer le commentaire",substring=false).performScrollTo().performClick()
+  awaitText("Fixture comment");assertEquals(2,attempts.size);assertEquals(attempts.first(),attempts.last());compose.onAllNodesWithText("Fixture comment",substring=false).assertCountEquals(1)
  }
  @Test fun actualAacDecoderProducesPcm(){
   val asset=InstrumentationRegistry.getInstrumentation().context.assets.open("b2-synthetic-silence.m4a").use{it.readBytes()};assertEquals(847,asset.size)
