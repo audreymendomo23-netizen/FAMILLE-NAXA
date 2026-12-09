@@ -1,2 +1,2 @@
 import type {Scope,Invoke,Records,Request,Args,RecordRow} from './connected-contracts';
-export function createBusinessBridge(scope:Scope,invoke:Invoke):Readonly<{records(section:string,limit?:number):Promise<Records>;prepare(op:string,fields:Args,id:string):Request;submit(request:Request):Promise<RecordRow>}>;
+export function createBusinessBridge(scope:Scope,invoke:Invoke):Readonly<{serviceFinancialSummary():Promise<{estimated_xaf:string;declared_actual_xaf:string;missing_actual_count:number;pending_review_count:number;profit_xaf:null;provider_settlement_verified:false}>;records(section:string,limit?:number):Promise<Records>;prepare(op:string,fields:Args,id:string):Request;submit(request:Request):Promise<RecordRow>}>;

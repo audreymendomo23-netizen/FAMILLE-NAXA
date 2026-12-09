@@ -30,6 +30,6 @@ export function openGateTransportP04Lab({filename,resolveBadge,resolveRecipients
    });
   },
   track(input){const {child,trip}=input;const boarding=child&&trip?latest(child.schoolId,child.id,'bus',trip.id):null;return busParentTracking({...input,boarding})},
-  inspect(school){return {scans:db.prepare('SELECT body FROM scans WHERE school=?').all(school).map(r=>JSON.parse(r.body)),notices:db.prepare('SELECT body FROM notices WHERE school=?').all(school).map(r=>JSON.parse(r.body))}},close(){db.close()}
+  inspect(school){return {scans:db.prepare('SELECT body FROM scans WHERE school=? ORDER BY at,id').all(school).map(r=>JSON.parse(r.body)),notices:db.prepare('SELECT body FROM notices WHERE school=?').all(school).map(r=>JSON.parse(r.body))}},close(){db.close()}
  }
 }

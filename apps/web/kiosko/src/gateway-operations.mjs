@@ -1,5 +1,6 @@
 // Generated from exact 0001–0008 candidate signatures; not an authorization boundary.
 export const operations=Object.freeze({
+"acknowledge_billing_match":{"p_org":"uuid","p_app":"uuid","p_id":"uuid","p_claim":"uuid"},
 "attach_service_draft_evidence":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_id":"uuid","p_draft":"uuid","p_reference":"text"},
 "service_financial_summary":{"p_org":"uuid","p_app":"uuid","p_site":"uuid"},
 "revoke_staff_link":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_id":"uuid","p_link":"uuid"},

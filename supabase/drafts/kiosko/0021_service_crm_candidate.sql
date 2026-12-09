@@ -65,7 +65,7 @@ begin
  return to_jsonb(r)||jsonb_build_object('provider_verified',false,'treasury_changed',false);
 end $body$;
 create function kiosko_private.review_service_payment(p_org uuid,p_app uuid,p_site uuid,p_id uuid,p_decision text) returns jsonb language plpgsql security definer set search_path=pg_catalog as $body$
-declare r kiosko_private.service_payments%rowtype;a kiosko_private.service_accounts%rowtype;
+declare r kiosko_private.service_payments%rowtype;a kiosko_private.service_accounts%rowtype;s kiosko_private.service_catalog%rowtype;proof text;
 begin
  if not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
  if p_decision is null or p_decision not in ('record','reject') then raise exception 'invalid_decision' using errcode='22023';end if;
@@ -78,7 +78,12 @@ begin
  if r.reviewer<>auth.uid() or (p_decision='record')<>(r.status='recorded_internal') then raise exception 'event_conflict' using errcode='23505';end if;
  else
  if p_decision='record' then
- if r.reason<>'threshold_or_policy_review' or r.reference is null or a.version<>r.expected_version then raise exception 'reconciliation_required' using errcode='40001';end if;
+ select * into s from kiosko_private.service_catalog where org_id=p_org and app_id=p_app and site_id=p_site and event_id=a.service_id;
+ if r.reason='missing_reference' then
+  select e.reference into proof from kiosko_private.service_draft_evidence e where e.org_id=p_org and e.app_id=p_app and e.site_id=p_site and e.draft_id=r.event_id;
+ elsif r.reason='threshold_or_policy_review' then proof:=r.reference;
+ end if;
+ if proof is null or a.version<>r.expected_version or (s.recurring and (r.next_due is null or r.next_due<=a.due_on or r.next_due<=r.occurred_on)) or (not s.recurring and r.next_due is not null) then raise exception 'reconciliation_required' using errcode='40001';end if;
  update kiosko_private.service_accounts set due_on=r.next_due,version=version+1 where org_id=p_org and app_id=p_app and site_id=p_site and event_id=r.account_id;
  end if;
  update kiosko_private.service_payments set status=case when p_decision='record' then 'recorded_internal' else 'rejected' end,reviewer=auth.uid(),reviewed_at=clock_timestamp() where org_id=p_org and app_id=p_app and event_id=p_id returning * into r;
