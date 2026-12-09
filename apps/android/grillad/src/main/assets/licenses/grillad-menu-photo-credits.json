@@ -65,13 +65,16 @@
     "aliases": [
       "Porc braisé"
     ],
-    "path": "/grillad-menu/grilled-pork-bbbcac6a3b7aba60.webp",
+    "path": "/grillad-menu/grilled-pork-d305ff4910ade41c.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Grilled_Pork.jpg",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
-    "sha256": "bbbcac6a3b7aba60a683c02a28f1572c22a826d95072674597cf904f711ba0ac",
-    "bytes": 117208,
-    "resource": "grillad_menu_grilled_pork"
+    "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP; automatic background removal / détourage automatique",
+    "sha256": "d305ff4910ade41cfea07aca74b911ffa527712c8b89b8f13531ba56ed532edb",
+    "bytes": 198802,
+    "resource": "grillad_menu_grilled_pork",
+    "original_sha256": "bbbcac6a3b7aba60a683c02a28f1572c22a826d95072674597cf904f711ba0ac",
+    "original_path": "/grillad-menu/grilled-pork-bbbcac6a3b7aba60.webp",
+    "cutout": true
   },
   {
     "id": "chicken-skewers",
@@ -81,13 +84,16 @@
     "aliases": [
       "Brochettes de poulet"
     ],
-    "path": "/grillad-menu/chicken-skewers-f89c76f17720fa25.webp",
+    "path": "/grillad-menu/chicken-skewers-cc85ace83c914285.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Brochettes_de_poulet_marin%C3%A9_en_fin_de_cuisson_au_barbecue_%28avril_2020%29.jpg",
     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
-    "sha256": "f89c76f17720fa25cec41365b95b8cc8bad2d6f2289356dba1ceb1ecf3bf14ad",
-    "bytes": 220256,
-    "resource": "grillad_menu_chicken_skewers"
+    "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP; automatic background removal / détourage automatique; manual alpha trim of grill stand / suppression du support du gril",
+    "sha256": "cc85ace83c9142853f18cfa9fa73f12ed98f8ebcd72141aa1a68ff94bc3211b0",
+    "bytes": 220060,
+    "resource": "grillad_menu_chicken_skewers",
+    "original_sha256": "f89c76f17720fa25cec41365b95b8cc8bad2d6f2289356dba1ceb1ecf3bf14ad",
+    "original_path": "/grillad-menu/chicken-skewers-f89c76f17720fa25.webp",
+    "cutout": true
   },
   {
     "id": "pork-ribs",
@@ -116,12 +122,15 @@
     "aliases": [
       "Omelette"
     ],
-    "path": "/grillad-menu/omelette-e9cbe7cc2c90cd4f.webp",
+    "path": "/grillad-menu/omelette-f73ea585800a391f.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Omelette_1.jpg",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP",
-    "sha256": "e9cbe7cc2c90cd4f09f5506184f7147489cf65f82da44cbfe709afea007c41f8",
-    "bytes": 97486,
-    "resource": "grillad_menu_omelette"
+    "modifications": "Redimensionnement et conversion WebP / resized and converted to WebP; automatic background removal / détourage automatique",
+    "sha256": "f73ea585800a391f4a47dc8e580b006f0c4f80a5245e9070959f7e697d7cefd9",
+    "bytes": 218006,
+    "resource": "grillad_menu_omelette",
+    "original_sha256": "e9cbe7cc2c90cd4f09f5506184f7147489cf65f82da44cbfe709afea007c41f8",
+    "original_path": "/grillad-menu/omelette-e9cbe7cc2c90cd4f.webp",
+    "cutout": true
   }
 ]
