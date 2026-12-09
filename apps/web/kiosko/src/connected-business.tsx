@@ -26,6 +26,7 @@ export function ConnectedBusiness({scope,invoke,canWrite,onLock,externalLock,sit
  async function load(section:string){if(alive.current)Q(null);const r=await bridge.records(section);let s:any[]=[];if(section==="products"){s=(await bridge.records("suppliers")).rows}const extra=section==="planning"||section==="pay"?"staff":section==="loyalty"?"customers":null;const rel=extra?(await bridge.records(extra)).rows:[];if(alive.current){Q(r);U(s);setRelated(rel)}}
  async function run(fn:()=>Promise<void>){if(guard.current||externalLock)return;guard.current=true;B(true);onLock(true);try{await fn()}catch{if(alive.current)M(pending.current?"Réponse non confirmée. Reprendre la même demande.":"Accès ou données indisponibles.")}finally{guard.current=false;if(alive.current){B(false);onLock(!!pending.current)}}}
  useEffect(()=>{Q(null);I({});J(0);M("");void run(()=>load(tab))},[tab]);
+ useEffect(()=>{if(!externalLock&&!records&&!guard.current&&!pending.current)void run(()=>load(tab))},[externalLock]);
  async function submit(){
   await run(async()=>{
    if(!canWrite||!records||!chosen)throw Error("ACCESS_DENIED");

@@ -30,7 +30,7 @@ export function ConnectedWorkspace({invoke}:{invoke:(op:string,args:Record<strin
  </main>;
 }
 function BillingOnly({context,invoke}:any){
- const [billing,L]=useState<any>(null),[status,M]=useState("");return <section className="k-panel"><h2>Abonnements</h2>{(context.billing_orgs??[]).map((o:any)=><button key={o.org_id} onClick={async()=>{L(null);M("");try{L(await readOrganizationSubscription({orgId:o.org_id,appId:context.app_id},invoke))}catch{M("Abonnement indisponible")}}}>{o.name}</button>)}{billing&&<><p>{billing.workspace_allowed?"Accès autorisé":"Accès métier suspendu"}</p>{billing.subscriptions.map((x:any)=><p key={x.id}>{x.plan_code} · {x.status} · {fmt(x.amount_xaf)}</p>)}</>}<p role="status">{status}</p>{!ready&&!busy&&<button onClick={()=>location.reload()}>Réessayer la récupération sécurisée</button>}</section>
+ const [billing,L]=useState<any>(null),[status,M]=useState("");return <section className="k-panel"><h2>Abonnements</h2>{(context.billing_orgs??[]).map((o:any)=><button key={o.org_id} onClick={async()=>{L(null);M("");try{L(await readOrganizationSubscription({orgId:o.org_id,appId:context.app_id},invoke))}catch{M("Abonnement indisponible")}}}>{o.name}</button>)}{billing&&<><p>{billing.workspace_allowed?"Accès autorisé":"Accès métier suspendu"}</p>{billing.subscriptions.map((x:any)=><p key={x.id}>{x.plan_code} · {x.status} · {fmt(x.amount_xaf)}</p>)}</>}<p role="status">{status}</p></section>
 }
 function ScopedWorkspace({context,chosen,invoke,changeSite}:any){
  const [bridge]=useState(()=>createWorkspaceBridge({appCode:"kiosko",orgId:chosen.org_id,appId:context.app_id,siteId:chosen.site_id,userId:context.actor},invoke));
@@ -51,11 +51,12 @@ function ScopedWorkspace({context,chosen,invoke,changeSite}:any){
     const candidate={eventId:crypto.randomUUID(),kind,network:["open","close"].includes(kind)?null:network,amount:n,version:data.version};
     treasuryCommand({appCode:"kiosko",orgId:chosen.org_id,appId:context.app_id,siteId:chosen.site_id,userId:context.actor},candidate);await durable.current.stage(candidate);pending.current=candidate;
    }
-   const r=await durable.current.send();pending.current=null;
-   if(alive.current){D({...data,cash:r.cash_after,om:r.om_after,mtn:r.mtn_after,version:r.result_version,shift_open:r.shift_open});M("Opération déclarative enregistrée. Aucun paiement opérateur confirmé.");A("")}
+   await durable.current.send(pending.current.eventId);pending.current=null;
+   if(alive.current){D(null);M("Opération déclarative enregistrée. Aucun paiement opérateur confirmé.");A("")}
+   await load();
   });
  }
- const locked=busy||!!pending.current||businessLocked||!ready;
+ const locked=busy||!!pending.current||businessLocked||!ready||!data;
  return <><label>Établissement<select value={chosen.site_id} disabled={locked} onChange={e=>changeSite(e.target.value)}>{context.sites.filter((s:any)=>s.read).map((s:any)=><option key={s.site_id} value={s.site_id}>{s.name}</option>)}</select></label>
  <h1>Trésorerie</h1>{data&&<section className="k-grid">{[["Espèces",data.cash],["Orange Money",data.om],["MTN MoMo",data.mtn]].map(([label,n])=><article key={label}>{label}<h2>{fmt(n)}</h2></article>)}</section>}
  <section className="k-panel"><p>{data?data.shift_open?"Caisse ouverte":"Caisse fermée":"Solde non chargé"}</p>
@@ -63,7 +64,7 @@ function ScopedWorkspace({context,chosen,invoke,changeSite}:any){
  {chosen.write&&data&&<><label>Réseau<select value={network} disabled={locked} onChange={e=>N(e.target.value)}><option value="OM">Orange Money</option><option value="MTN">MTN MoMo</option></select></label><label>Montant FCFA<input inputMode="numeric" value={amount} disabled={locked} onChange={e=>A(e.target.value)}/></label>
  <div className="k-actions">{(data.shift_open?[["deposit","Dépôt"],["withdrawal","Retrait"],["supply","Approvisionnement"],["close","Clôturer (montant compté)"]]:[["open","Ouvrir la caisse"]]).map(([kind,label])=><button key={kind} disabled={locked} onClick={()=>send(kind)}>{label}</button>)}</div>
  {pending.current&&<button disabled={busy} onClick={()=>send()}>Reprendre la même demande</button>}</>}
- <p role="status">{status}</p></section>
+ <p role="status">{status}</p>{!ready&&!busy&&<button onClick={()=>location.reload()}>Réessayer la récupération sécurisée</button>}{ready&&!data&&!busy&&<button onClick={()=>run(load)}>Recharger les soldes</button>}</section>
  <section className="k-panel"><h2>Abonnement</h2><button disabled={locked} onClick={()=>run(async()=>L(await bridge.subscription()))}>Consulter l’abonnement</button>{billing&&<><p>{billing.workspace_allowed?"Accès autorisé":"Accès indisponible"}</p>{billing.subscriptions.map((x:any)=><p key={x.id}>{x.plan_code} · {x.status} · {fmt(x.amount_xaf)}</p>)}</>}
  <h2>Budget mensuel</h2><button disabled={locked} onClick={()=>run(async()=>G(await bridge.budget(month())))}>Consulter le budget</button>{budget&&<ul>{budget.lines.map((x:any)=><li key={x.category}>{x.category} : {x.budget_xaf===null?"Non défini":fmt(x.budget_xaf)} · Charges déclarées {fmt(x.declared_expense_xaf)}</li>)}</ul>}</section>
  <section className="k-panel"><h2>Export du journal déclaratif</h2>{["pdf","xlsx"].map(f=><button key={f} disabled={locked} onClick={()=>run(async()=>{await exportConnectedJournal({appCode:"kiosko",orgId:chosen.org_id,appId:context.app_id,siteId:chosen.site_id,userId:context.actor},invoke,f);M("Export du journal effectué.")})}>{f.toUpperCase()}</button>)}<p>100 premiers enregistrements au maximum. Aucun paiement opérateur confirmé.</p></section>

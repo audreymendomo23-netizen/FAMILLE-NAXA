@@ -30,7 +30,7 @@ export async function createDurableTreasury(scope,invoke,store=indexedRecoverySt
  async function pending(){const row=await store.get(id);return row?openDraft(s,row,await key(),cryptoApi):null}
  return Object.freeze({
  async restore(){await authorized();return pending()},
- async stage(command){await authorized();const row=await sealDraft(s,command,await key(),cryptoApi);await store.add(row);return command},
- async send(){await authorized();const c=await pending();if(!c)throw Error('NO_PENDING');const p=treasuryCommand(s,c),r=validateTreasuryReceipt(s,p,await invoke('post_manual',p));if(!await store.remove(id,c.eventId))throw Error('STORAGE_CONFLICT');return r}
+ async stage(command){const current=await authorized();if(current.version!==command.version)throw Error('40001');const row=await sealDraft(s,command,await key(),cryptoApi);await store.add(row);return command},
+ async send(expectedEvent){await authorized();const c=await pending();if(!c||c.eventId!==expectedEvent)throw Error('STORAGE_CONFLICT');const p=treasuryCommand(s,c),r=validateTreasuryReceipt(s,p,await invoke('post_manual',p));if(!await store.remove(id,c.eventId))throw Error('STORAGE_CONFLICT');return r}
  })
 }
