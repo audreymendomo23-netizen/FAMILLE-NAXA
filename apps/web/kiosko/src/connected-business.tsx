@@ -19,7 +19,7 @@ export function ConnectedBusiness({scope,invoke,canWrite,onLock,externalLock}:an
  const [bridge]=useState(()=>createBusinessBridge(scope,invoke));const [tab,T]=useState("products"),[records,Q]=useState<any>(null),[suppliers,U]=useState<any[]>([]),[action,J]=useState(0),[input,I]=useState<any>({}),[busy,B]=useState(false),[status,M]=useState("");
  const pending=useRef<any>(null),guard=useRef(false),alive=useRef(true);const def=defs[tab],chosen=def.actions[action];
  useEffect(()=>{alive.current=true;return()=>{alive.current=false}},[]);
- async function load(section:string){const r=await bridge.records(section);let s:any[]=[];if(section==="products"){s=(await bridge.records("suppliers")).rows}if(alive.current){Q(r);U(s)}}
+ async function load(section:string){if(alive.current)Q(null);const r=await bridge.records(section);let s:any[]=[];if(section==="products"){s=(await bridge.records("suppliers")).rows}if(alive.current){Q(r);U(s)}}
  async function run(fn:()=>Promise<void>){if(guard.current||externalLock)return;guard.current=true;B(true);onLock(true);try{await fn()}catch{if(alive.current)M(pending.current?"Réponse non confirmée. Reprendre la même demande.":"Accès ou données indisponibles.")}finally{guard.current=false;if(alive.current){B(false);onLock(!!pending.current)}}}
  useEffect(()=>{Q(null);I({});J(0);M("");void run(()=>load(tab))},[tab]);
  async function submit(){

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {createServer} from 'node:http';
 import {createRpcTransport,readWorkspaceContext} from '../../apps/web/kiosko/src/rpc-transport.mjs';
+import {createBusinessBridge} from '../../apps/web/kiosko/src/business-bridge.mjs';
 import {createWorkspaceBridge} from '../../apps/web/kiosko/src/workspace-bridge.mjs';
 if(process.env.PGHOST!=='127.0.0.1'||process.env.PGDATABASE!=='kiosko_ci')throw Error('LOCAL_ONLY');
 function query(sql){const r=spawnSync('psql',['-X','-qAt','-v','ON_ERROR_STOP=1','-c',sql],{encoding:'utf8'});if(r.status!==0)throw Error(r.stderr||'PSQL_FAILED');return r.stdout.trim()}
@@ -51,11 +52,12 @@ try{
  assert.throws(()=>call('read_treasury',{...p,p_site:uid(999)}),/scope_denied/);assert.throws(()=>call('workspace_context',{},'anon'),/permission denied/);
  assert.throws(()=>call('read_treasury',p,'setup'),/scope_denied/);
  assert.throws(()=>call('read_treasury',p,'owner',uid(999)),/scope_denied/);
- const products=await invoke('workspace_records',{...p,p_section:'products',p_limit:1});assert.equal(products.rows[0].product_id,product);assert.equal(products.rows[0].stock,7);assert.equal(products.rows[0].version,2);assert.equal(products.site_id,site);
- const customers=await invoke('workspace_records',{...p,p_section:'customers',p_limit:100});assert.equal(customers.rows[0].outstanding,2000);
+ const business=createBusinessBridge(scope,invoke);const products=await business.records('products',1);assert.equal(products.rows[0].product_id,product);assert.equal(products.rows[0].stock,7);assert.equal(products.rows[0].version,2);assert.equal(products.site_id,site);
+ const customers=await business.records('customers',100);assert.equal(customers.rows[0].outstanding,2000);
  assert.throws(()=>call('workspace_records',{...p,p_section:'customers',p_limit:101}),/invalid_limit/);
  assert.throws(()=>call('workspace_records',{...p,p_site:uid(999),p_section:'products',p_limit:1}),/scope_denied/);
  assert.throws(()=>call('workspace_records',{...p,p_section:'auth.users',p_limit:1}),/unknown_section/);
+ const declared=business.prepare('declare_expense',{p_amount:99,p_reference:'E2E-bridge',p_category:'other'},uid(111));assert.deepEqual(await business.submit(declared),await business.submit(declared));
  assert.equal(context.billing_orgs[0].org_id,org);
  query("update famille_core.subscriptions set status='expired' where organization_id='"+org+"' and app_id='"+app+"'");
  const expired=await readWorkspaceContext(invoke);assert.equal(expired.sites.length,0);assert.equal(expired.billing_orgs[0].org_id,org);assert.equal((await bridge.subscription()).workspace_allowed,false);

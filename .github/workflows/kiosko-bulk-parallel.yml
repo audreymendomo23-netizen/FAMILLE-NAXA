@@ -23,7 +23,7 @@ jobs:
           - bulk: B02 Finance & treasury
             files: manual-domain.test.mjs cash-float-preview.test.mjs
           - bulk: B03 Commerce & inventory
-            files: manual-domain.test.mjs recovered.test.mjs
+            files: manual-domain.test.mjs recovered.test.mjs business-bridge.test.mjs
           - bulk: B04 CRM & HR
             files: operations-bulk.test.mjs
           - bulk: B05 Multisite & logistics
