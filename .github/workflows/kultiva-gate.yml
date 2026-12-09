@@ -109,6 +109,8 @@ jobs:
         run: |
           set -euo pipefail
           cat apps/kultiva/backend-candidate/site-activity.sql apps/kultiva/backend-candidate/site-activity-test.sql | docker exec -i ${{ job.services.postgres.id }} psql -U postgres -d postgres -v ON_ERROR_STOP=1
+      - name: Operational journal HTTP roundtrip and role isolation
+        run: python3 apps/kultiva/backend-candidate/activity_http_test.py ${{ job.services.postgres.id }}
       - name: My NAXA donor subscription contract candidate
         run: node --test apps/kultiva/backend-candidate/subscription-candidate.test.mjs
       - name: Vision evaluation metrics fixture

@@ -53,4 +53,11 @@ begin
 end $a$;
 revoke all on function agricolte_candidate.apply_site_activity(uuid,uuid,uuid,text,integer,jsonb) from public,anon,authenticated;
 grant execute on function agricolte_candidate.apply_site_activity(uuid,uuid,uuid,text,integer,jsonb) to authenticated;
+create function agricolte_candidate.activity_site_scope(p_site uuid,p_org uuid,p_domain text,p_write boolean)
+returns boolean language sql stable security definer set search_path=pg_catalog as $a$
+ select p_domain in ('field','logistics') and p_write is not null and exists(select 1 from agricolte_candidate.sites s where s.id=p_site and s.organization_id=p_org)
+ and agricolte_candidate.has_site_role(p_site,case when p_write then array['administrator',p_domain] else array['administrator','viewer',p_domain] end)
+$a$;
+revoke all on function agricolte_candidate.activity_site_scope(uuid,uuid,text,boolean) from public,anon,authenticated;
+grant execute on function agricolte_candidate.activity_site_scope(uuid,uuid,text,boolean) to authenticated;
 commit;

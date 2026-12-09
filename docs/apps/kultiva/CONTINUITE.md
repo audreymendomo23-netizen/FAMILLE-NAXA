@@ -271,3 +271,6 @@ Base 1df185b128c7ec95d7261eb761aa413d372cf3b8. Reprise exacte de subscription-re
 
 ### Passe 12 — extension des habilitations opérationnelles
 Base 53e8a5f399e3b76770aad7844d9d0a49799587b9. SQL site : journal d'observations terrain/logistique (record/review), RLS domaine, lecteur non financier, revue admin, contrôle scope/version/référence/rejeu, révocation. Tests SQL négatifs et positifs branchés CI PG isolé. Ne modifie ni stocks ni livraisons réelles; pas de client HTTP opérationnel ni raccordement aux interfaces pour ce journal. Aucune création d'identité réelle. CI à qualifier.
+
+### Passe 12 — transport HTTP des journaux opérationnels
+Base 514d6abf6da095264e13d0d921ae6399a1c026c8. Extension passerelle loopback : push/pull des observations terrain/logistique par domaine, site et org; RLS et RPC vérifient droits, pagination, replay, revue admin, lecteur non financier, refus après révocation. Recette réelle Python HTTP→PG écrite, sans raccordement stock/commande, sans UI client connectée. CI précédente 48321646371 : Web/SQL/corpus/vision SUCCESS, Android FAILURE dépendances Maven HTTP 429 avant compilation. 48321956148 : Web FAILURE fixture 51!==46 corrigée sur 53e8a5f3; qualification ultérieure requise. Pas d'activation réelle.

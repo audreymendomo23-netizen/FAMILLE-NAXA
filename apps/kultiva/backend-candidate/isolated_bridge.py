@@ -43,6 +43,23 @@ def make_server(container,secret,port=0):
                 n=int(self.headers.get("Content-Length","0"))
                 if not 0<n<=16384: raise ValueError("size")
                 p=json.loads(self.rfile.read(n))
+                if self.path in ("/v1/activity/push","/v1/activity/pull"):
+                    site=uuid(p["siteId"]); sv=literal(site)+"::uuid"; ov=literal(org)+"::uuid"
+                    domain=p["domain"]
+                    if domain not in ("field","logistics"): raise ValueError("domain")
+                    dv=literal(domain); write=self.path=="/v1/activity/push"
+                    if not db(container,actor,"select to_json(agricolte_candidate.activity_site_scope("+sv+","+ov+","+dv+","+str(write).lower()+"));"): raise PermissionError("activity scope")
+                    if write:
+                        eid=literal(uuid(p["eventId"]))+"::uuid"; aid=literal(uuid(p["activityId"]))+"::uuid"; version=p["expectedVersion"]
+                        if type(version) is not int or not 0<=version<=2147483647 or not isinstance(p["command"],dict): raise ValueError("event")
+                        payload=json.dumps(p["command"],ensure_ascii=True,separators=(",",":"))
+                        if len(payload)>500: raise ValueError("payload bound")
+                        return self.send(200,db(container,actor,"select agricolte_candidate.apply_site_activity("+sv+","+eid+","+aid+","+dv+","+str(version)+","+literal(payload)+"::jsonb);"))
+                    cursor=p.get("after","0")
+                    if not isinstance(cursor,str) or not re.fullmatch(r"0|[1-9][0-9]{0,18}",cursor) or int(cursor)>9223372036854775807: raise ValueError("cursor")
+                    rows=db(container,actor,"select coalesce(json_agg(json_build_object('receipt',result,'command',command) order by sequence),'[]'::json) from (select * from agricolte_candidate.site_activity_events where site_id="+sv+" and organization_id="+ov+" and domain="+dv+" and sequence>"+cursor+" order by sequence limit 101) q;")
+                    page=rows[:100]
+                    return self.send(200,{"siteId":site,"organizationId":org,"domain":domain,"events":page,"next":page[-1]["receipt"]["sequence"] if page else cursor,"hasMore":len(rows)>100})
                 if self.path in ("/v1/finance/push","/v1/finance/pull"):
                     site=uuid(p["siteId"]); sv=literal(site)+"::uuid"; ov=literal(org)+"::uuid"
                     if not db(container,actor,"select to_json(agricolte_candidate.finance_site_scope("+sv+","+ov+"));"): raise PermissionError("finance scope")
