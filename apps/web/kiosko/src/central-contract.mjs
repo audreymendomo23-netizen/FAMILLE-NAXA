@@ -19,7 +19,14 @@ export function connectorAvailability(s,kind,r){scope(s);if(!['loyable','naxa_se
 export function createBillingEvidence(s,invoke){
  const {orgId,appId,userId}=s;if(![orgId,appId,userId].every(x=>typeof x==='string'&&id.test(x))||typeof invoke!=='function')throw Error('INVALID_BILLING_SCOPE');
  const p={p_org:orgId,p_app:appId},money=x=>typeof x==='string'&&/^\d+$/.test(x),scoped=r=>{if(r?.org_id!==orgId||r.app_id!==appId)throw Error('INVALID_BILLING_SCOPE');return r},ref=x=>typeof x==='string'&&/^[A-Z0-9][A-Z0-9_-]{9,63}$/.test(x)&&!/^[0-9]+$/.test(x);
+ async function stableEvent(intent,provider,reference,amount,cryptoApi=globalThis.crypto){
+  const normalized=typeof reference==='string'?reference.trim().toUpperCase():'';if(!id.test(intent)||!['OM','MTN'].includes(provider)||!ref(normalized)||!Number.isSafeInteger(amount)||amount<=0)throw Error('INVALID_CLAIM');
+  const bytes=new Uint8Array(await cryptoApi.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(['kiosko-billing-claim-v1',orgId,appId,userId,intent,provider,normalized,amount])))).slice(0,16);
+  bytes[6]=(bytes[6]&15)|128;bytes[8]=(bytes[8]&63)|128;
+  const h=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');return [h.slice(0,8),h.slice(8,12),h.slice(12,16),h.slice(16,20),h.slice(20)].join('-')
+ }
  return Object.freeze({
+ stableEvent,
  async history(){const r=scoped(await invoke('billing_history',p));if(r.source!=='famille_core'||r.submission_available!==false||!Array.isArray(r.rows)||r.rows.length>100||r.rows.some(x=>!id.test(x.id)||!money(x.amount_xaf)||typeof x.status!=='string'||typeof x.verified!=='boolean'||x.verified&&x.status!=='matched'))throw Error('INVALID_HISTORY');return r.rows},
  async claims(){const r=scoped(await invoke('billing_claim_snapshot',p));if(r.activation_available!==false||!Array.isArray(r.rows)||r.rows.length>100||r.rows.some(x=>!id.test(x.event_id)||!id.test(x.intent_id)||!['OM','MTN'].includes(x.provider)||!ref(x.reference)||!money(x.amount_xaf)||!['canonical_match','pending_manual_review'].includes(x.status)||!(x.acknowledged_at===null||typeof x.acknowledged_at==='string'&&Number.isFinite(Date.parse(x.acknowledged_at)))))throw Error('INVALID_CLAIMS');return r.rows},
  prepare(intent,provider,reference,amount,event){const normalized=typeof reference==='string'?reference.trim().toUpperCase():'';if(!id.test(intent)||!id.test(event)||!['OM','MTN'].includes(provider)||!ref(normalized)||!Number.isSafeInteger(amount)||amount<=0)throw Error('INVALID_CLAIM');return Object.freeze({...p,p_id:event,p_intent:intent,p_provider:provider,p_reference:normalized,p_amount:amount})},
