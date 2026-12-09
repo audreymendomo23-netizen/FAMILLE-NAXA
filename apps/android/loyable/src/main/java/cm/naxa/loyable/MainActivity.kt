@@ -393,8 +393,12 @@ class MainActivity:ComponentActivity(){
  if(roleNav){
   val labels=loyableNavLabels(s.role,locale)
   val owner=s.role=="owner"
-  val propertyState=remember(localScope(s),lockGeneration){PropertyWorkspaceState()}
-  val tenantState=remember(localScope(s),lockGeneration){TenantDossierReadState()}
+  // Form objects outlive an individual destination composition, never an authorization scope.
+  val propertyState=remember(localScope(s),s.role,lockGeneration){PropertyWorkspaceState()}
+  val tenantState=remember(localScope(s),s.role,lockGeneration){TenantDossierReadState()}
+  val propertyDraft=remember(localScope(s),s.role,lockGeneration){PropertyWorkspaceDraft(LivingSections.propertyWorkspace.minOrNull()!!)}
+  val financeDraft=remember(localScope(s),s.role,lockGeneration){PropertyWorkspaceDraft(LivingSections.financeWorkspace.minOrNull()!!)}
+  val tenantMaintenanceDraft=remember(localScope(s),s.role,lockGeneration){TenantMaintenanceDraft()}
   LivingRouteHost(rootNavigation.root,rootNavigation.origin,backProgress,backDirection){destination->
   when(destination){
   LivingRootDestination.HOME->key("living-home:"+localScope(s),lockGeneration){
@@ -414,7 +418,7 @@ class MainActivity:ComponentActivity(){
     LivingSectionTitle(labels[1],modifier=Modifier.testTag("living-route-heading-1"))
     if(!owner)LivingOfferCard(labels[1],when(locale){"en"->"Your rental records, leases and documents.";"ar"->"ملفات الإيجار والعقود والمستندات.";"ff-CM"->"Fiilde e konnguɗi suudu maa.";else->"Retrouvez vos dossiers locatifs, vos baux et vos documents."},Modifier.fillMaxWidth().testTag("tenant-home-card"),emphasized=true)
     if(owner){
-     LoyableModule{PropertyWorkspace(api,s,locale,propertyState,LivingSections.propertyWorkspace,false,false,selectedNav in 0..2,secondaryRequest.takeIf{selectedNav==1},loadEpoch=selectedNav)}
+     LoyableModule{PropertyWorkspace(api,s,locale,propertyState,LivingSections.propertyWorkspace,false,false,selectedNav in 0..2,secondaryRequest.takeIf{selectedNav==1},loadEpoch=selectedNav,draft=propertyDraft)}
      LoyableModule{TenantAccounts(api,s,legacyLocale,active=selectedNav==1)}
      LoyableModule{PropertyDraftPanel(api,s,locale)}
      LoyableModule{B5Pages(api,s,locale,LivingSections.propertyPages)}
@@ -431,7 +435,7 @@ class MainActivity:ComponentActivity(){
    Column(Modifier.fillMaxWidth().livingRouteSemantics(2,selectedNav),verticalArrangement=Arrangement.spacedBy(12.dp)){
     LivingSectionTitle(labels[2],modifier=Modifier.testTag("living-route-heading-2"))
     if(!owner)LivingOfferCard(labels[2],when(locale){"en"->"View rent declarations, receipts and rental records.";"ar"->"اطلع على تصريحات الإيجار والإيصالات.";"ff-CM"->"Ƴeewto hollirde njoɓdi e seedeeji.";else->"Retrouvez vos déclarations de loyer et vos justificatifs."},Modifier.fillMaxWidth().testTag("tenant-rent-card"),emphasized=true)
-    if(owner)LoyableModule{PropertyWorkspace(api,s,locale,propertyState,LivingSections.financeWorkspace,false,true,false,secondaryRequest.takeIf{selectedNav==2})}
+    if(owner)LoyableModule{PropertyWorkspace(api,s,locale,propertyState,LivingSections.financeWorkspace,false,true,false,secondaryRequest.takeIf{selectedNav==2},draft=financeDraft)}
     if(owner)LoyableModule{OfflineSummaryPanel(api,s,locale)}
     LoyableModule{PropertyAdvanced(api,s,legacyLocale,LivingSections.financeAdvanced)}
     LoyableModule{ReceiptArchive(api,s,legacyLocale)}
@@ -442,7 +446,7 @@ class MainActivity:ComponentActivity(){
    Column(Modifier.fillMaxWidth().livingRouteSemantics(3,selectedNav),verticalArrangement=Arrangement.spacedBy(12.dp)){
     LivingSectionTitle(labels[3],modifier=Modifier.testTag("living-route-heading-3"))
     if(!owner)LivingOfferCard(labels[3],when(locale){"en"->"Report a problem and follow its progress.";"ar"->"أبلغ عن مشكلة وتابع تقدمها.";"ff-CM"->"Hollu caɗeele tee rewindo majje.";else->"Signalez un problème et suivez vos interventions."},Modifier.fillMaxWidth().testTag("tenant-services-card"),emphasized=true)
-    if(!owner)LivingFocusedModule("maintenance",secondaryRequest.takeIf{selectedNav==3}){TenantDossiers(api,s,locale,tenantState,showSummary=false,autoLoad=false)}
+    if(!owner)LivingFocusedModule("maintenance",secondaryRequest.takeIf{selectedNav==3}){TenantDossiers(api,s,locale,tenantState,showSummary=false,autoLoad=false,draft=tenantMaintenanceDraft)}
     LoyableModule{B5Pages(api,s,locale,LivingSections.servicePages)}
     
    }
