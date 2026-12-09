@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {emptyBusinessState} from './business-core.mjs';
-import {createBusinessRepository,createBusinessHandler,createBusinessCustomerPort,createBusinessPreviewPort,createBusinessActivationPort} from './business-reference.mjs';
+import {createBusinessRepository,createBusinessHandler,createBusinessCustomerPort,createBusinessPreviewPort,createBusinessActivationPort,createBusinessPacePort} from './business-reference.mjs';
 import {signedFixture} from '../api/signed-session-fixture.mjs';
 const sql=q=>execFileSync('psql',['-X','-q','-A','-t','-v','ON_ERROR_STOP=1','-c',q],{encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
 const lit=x=>"'"+String(x).replaceAll("'","''")+"'";
@@ -13,7 +13,7 @@ const customer={tenantId:'A',customerId:'org',productId:'P',ownerId:'alice',supe
 sql("insert into naxa360_ref.workflow_context(tenant_id,customer_id,product_id,customer,policies,rules,max_source_age_days,max_attempts,retry_delay_seconds) values('A','org','P',"+lit(JSON.stringify(customer))+"::jsonb,'[]','[]',1,2,60)");
 sql("insert into naxa360_ref.policy_version(tenant_id,policy_id,version,policy_type,scope,priority,effective,payload,authored_by) values('A','business-life',1,'lifecycle','{\"productId\":\"P\"}',50,'[2026-01-01,2027-01-01)','{\"dormantAfter\":30,\"inactiveAfter\":90,\"unit\":\"elapsed_days\",\"reference\":\"last_significant_activity\"}','fixture_author'); insert into naxa360_ref.publication(tenant_id,policy_id,version) values('A','business-life',1)");
 sql("create role n360_work_config_business login password 'disposable-ci-only'; grant n360_workflow_config to n360_work_config_business; insert into naxa360_ref.membership values('A','n360_work_config_business','read')");
-const repository=createBusinessRepository({role:'n360_business_ci',attachmentKey:Buffer.alloc(32,7),attachmentTtlSeconds:60,activateWorkflow:createBusinessActivationPort({roleFor:async(ctx,q)=>ctx.actorId==='alice'&&q.partyId==='org'&&q.productId==='P'?'n360_work_config_business':null}),projectionRoleFor:async(ctx,q)=>ctx.actorId==='alice'&&q.commercialId==='alice'&&q.productId==='P'?'n360_project_a':null,customerContext:createBusinessCustomerPort({roleFor:async(ctx,q)=>ctx.actorId==='alice'&&q.partyId==='org'&&q.productId==='P'?'n360_work_business':null}),preview:createBusinessPreviewPort({roleFor:async(ctx)=>ctx.actorId==='alice'?'n360_demo_a':null})});
+const repository=createBusinessRepository({role:'n360_business_ci',pace:createBusinessPacePort({roleFor:async(ctx,q)=>ctx.actorId==='alice'&&q.productId==='P'?'n360_demo_a':null}),attachmentKey:Buffer.alloc(32,7),attachmentTtlSeconds:60,activateWorkflow:createBusinessActivationPort({roleFor:async(ctx,q)=>ctx.actorId==='alice'&&q.partyId==='org'&&q.productId==='P'?'n360_work_config_business':null}),projectionRoleFor:async(ctx,q)=>ctx.actorId==='alice'&&q.commercialId==='alice'&&q.productId==='P'?'n360_project_a':null,customerContext:createBusinessCustomerPort({roleFor:async(ctx,q)=>ctx.actorId==='alice'&&q.partyId==='org'&&q.productId==='P'?'n360_work_business':null}),preview:createBusinessPreviewPort({roleFor:async(ctx)=>ctx.actorId==='alice'?'n360_demo_a':null})});
 const h=createBusinessHandler({authenticate:async jwt=>await a.authenticate(jwt)??await b.authenticate(jwt),repository,clock:now});
 const url='https://reference.test/v1/tenants/A/business/W';
 const call=async(command=null,jwt=a.token(),path=url)=>{const r=await h(new Request(path,{method:command?'POST':'GET',headers:{authorization:'Bearer '+jwt,'content-type':'application/json'},...(command?{body:JSON.stringify(command)}:{})}));return {code:r.status,...await r.json()}};
@@ -56,6 +56,17 @@ await check('cockpit reuses existing signed-scope calculation and canonical proj
  assert.equal((await call(cmd('kpi-publish','policy-publish',{id:'kpi',version:1}),b.token())).status,'PUBLISHED');
  const r=await call(cmd('cockpit','cockpit-read',{policyId:'kpi',version:1,profile:'commercial',asOf:'2026-12-03T00:00:00.000Z'}));assert.equal(r.rows[0].value.achievementBps,'5000');
  assert.equal((await call(cmd('wrong-profile','cockpit-read',{policyId:'kpi',version:1,profile:'director',asOf:'2026-12-03T00:00:00.000Z'}))).code,403);
+});
+await check('personal pace uses canonical target and attested partial projection, no client facts',async()=>{
+ sql("insert into naxa360_ref.subject_grant values ('A','n360_demo_a','alice','{\"assignmentId\":\"alice\",\"productId\":\"P\"}','target','preview') on conflict do nothing");
+ const start='2026-11-01',end='2026-12-31',days=Array.from({length:60},(_,i)=>({date:new Date(Date.parse(start)+i*86400000).toISOString().slice(0,10),working:true}));
+ const value={productId:'P',currency:'XAF',metric:'net_count',start,end,days,alertBelowBps:10000};
+ assert.equal((await call(cmd('pace-config','policy-save',{id:'pace',kind:'personal-pace',version:1,value}))).status,'DRAFT');
+ assert.equal((await call(cmd('pace-publish','policy-publish',{id:'pace',version:1}),b.token())).status,'PUBLISHED');
+ const d={policyId:'pace',version:1,asOf:'2026-12-01T00:00:00.000Z',knownAt:'2026-12-01T00:00:00.000Z'};
+ const r=await call(cmd('pace','personal-pace-read',d));assert.equal(r.status,'OK');assert.equal(r.actual,'2');assert.equal(r.coverageId,'before');assert.equal(r.elapsedWorkingDays,30);assert.deepEqual(r.linearForecast,{numerator:'120',denominator:'30'});assert.equal(r.confidence,'NOT_ESTIMATED');
+ assert.equal((await call(cmd('pace-missing','personal-pace-read',{...d,knownAt:'2026-12-02T00:00:00.000Z'}))).status,'DATA_UNAVAILABLE');
+ assert.equal((await call(cmd('pace-other','personal-pace-read',d),b.token())).code,403);assert.equal((await call(cmd('pace-forge','personal-pace-read',{...d,actual:100}))).code,422);
 });
 await check('canonical financial adjustment preserves original claim and exact history',async()=>{
  sql("insert into naxa360_ref.source_event(tenant_id,source_system,source_event_id,product_id,event_type,schema_version,subject_id,occurred_at,received_at,evidence_ref,amount_minor,currency,original_event_id) values('A','billing','business-r2','P','sale.reversed',1,'customer2','2026-12-04','2026-12-05','synthetic-refund',2000,'XAF','s2'); insert into naxa360_ref.projection_coverage values('A','P','XAF','2026-11-01','2026-12-01','2026-12-05','2026-12-06','business-adjusted')");

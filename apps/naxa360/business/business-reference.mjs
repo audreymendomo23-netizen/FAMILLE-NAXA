@@ -1,6 +1,7 @@
 // Trusted signed API and disposable PostgreSQL adapter; no client-selected SQL login or facts.
 import {connect,readPublishedPolicies,createReferenceRepository} from '../api/postgres-reference.mjs';
 import {createCalculationHandler} from '../api/service.mjs';
+import {resolvePolicy} from '../domain/domain.mjs';
 import {readCascadeReference} from '../bi/cascade-postgres-reference.mjs';
 import {runWorkflowReference} from '../crm/workflow-worker-reference.mjs';
 import {attachmentActions,executeAttachment} from './document-attachment-reference.mjs';
@@ -49,7 +50,26 @@ export function createBusinessCascadePort({roleFor}){
  return async(ctx,q)=>{const role=await roleFor(ctx,q);if(typeof role!=='string'||!/^n360_team_[a-z0-9_]+$/.test(role))return {status:'FORBIDDEN'};
  return readCascadeReference({role,tenantId:ctx.tenantId,rootId:q.rootId,productId:q.productId,asOf:q.asOf,now:ctx.now});};
 }
-export function createBusinessRepository({role,projectionRoleFor,customerContext,preview,activateWorkflow,attachmentKey,attachmentTtlSeconds,cascade,portalBilling}){
+export function createBusinessPacePort({roleFor}){
+ if(typeof roleFor!=='function')throw Error('INVALID_REPOSITORY');
+ return async(ctx,q)=>{
+  if(q.subjectId!==ctx.actorId)return {status:'FORBIDDEN'};
+  const role=await roleFor(ctx,q);if(typeof role!=='string'||!/^n360_demo_[a-z0-9_]+$/.test(role))return {status:'FORBIDDEN'};
+  const db=connect(role),scope={assignmentId:q.subjectId,productId:q.productId};
+  try{await db.query("set statement_timeout='10s'");await db.query('begin isolation level repeatable read read only');
+   const finish=async r=>{await db.query('commit');return r};
+   const grants=await db.json("select to_json(count(distinct scope)=2) from naxa360_ref.subject_grant where tenant_id="+lit(ctx.tenantId)+" and db_login=current_user and subject_id="+lit(q.subjectId)+" and policy_type='target' and capability='preview' and scope in ("+lit(JSON.stringify(scope))+"::jsonb,"+lit(JSON.stringify({productId:q.productId}))+"::jsonb)");
+   if(!grants)return await finish({status:'FORBIDDEN'});
+   const policies=await readPublishedPolicies(db,{tenantId:ctx.tenantId,type:'target',asOf:q.asOf});
+   const matching=policies.filter(p=>Object.keys(p.scope).length===2&&p.scope.assignmentId===q.subjectId&&p.scope.productId===q.productId);
+   const resolved=resolvePolicy(matching,{tenantId:ctx.tenantId,type:'target',scope,asOf:q.asOf});
+   if(resolved.status!=='RESOLVED'||resolved.policy.payload.direction!=='higher'||resolved.policy.validFrom>q.periodStart||(resolved.policy.validTo!==null&&resolved.policy.validTo<q.calendarEnd))return await finish({status:'CONFIGURATION_REQUIRED'});
+   const fact=await db.json("select naxa360_ref.project_sales("+[ctx.tenantId,q.productId,q.subjectId,q.currency].map(lit).concat([q.periodStart,q.periodEnd,q.asOf,q.knownAt].map(ts)).join(',')+")");
+   return await finish(fact.status==='OK'?{status:'OK',policy:resolved.policy,fact}:{status:'DATA_UNAVAILABLE'});
+  }finally{db.close()}
+ };
+}
+export function createBusinessRepository({role,projectionRoleFor,customerContext,preview,activateWorkflow,attachmentKey,attachmentTtlSeconds,cascade,portalBilling,pace}){
  if(!/^n360_business_[a-z0-9_]+$/.test(role)||typeof projectionRoleFor!=='function')throw Error('INVALID_REPOSITORY');
  return {async execute({tenantId,workspaceId,actorId,now,command,portal=false}){
   const db=connect(role),where='tenant_id='+lit(tenantId)+' and workspace_id='+lit(workspaceId);
@@ -81,7 +101,7 @@ export function createBusinessRepository({role,projectionRoleFor,customerContext
      return await p.json("select naxa360_ref.project_sales("+[q.tenantId,q.productId,q.commercialId,q.currency].map(lit).concat([q.periodStart,q.periodEnd,q.asOf,q.knownAt].map(ts)).join(',')+")");
     }finally{p.close()}
    };
-   const out=command?await applyBusinessCommand(row.state,ctx,command,{project,customerContext,preview,activateWorkflow,cascade,attachmentManifest:async(_ctx,doc)=>db.json("select coalesce(jsonb_agg(jsonb_build_object('attachmentId',attachment_id,'filename',filename,'digest',digest,'size',octet_length(content)) order by attachment_id),'[]'::jsonb) from naxa360_ref.business_attachment where "+where+" and document_id="+lit(doc.id)+" and document_version="+doc.version)}):{changed:false,result:{status:'OK',...businessView(row.state,ctx)}};
+   const out=command?await applyBusinessCommand(row.state,ctx,command,{project,customerContext,preview,activateWorkflow,cascade,pace,attachmentManifest:async(_ctx,doc)=>db.json("select coalesce(jsonb_agg(jsonb_build_object('attachmentId',attachment_id,'filename',filename,'digest',digest,'size',octet_length(content)) order by attachment_id),'[]'::jsonb) from naxa360_ref.business_attachment where "+where+" and document_id="+lit(doc.id)+" and document_version="+doc.version)}):{changed:false,result:{status:'OK',...businessView(row.state,ctx)}};
    if(out.changed&&command.action==='commission-estimate'){
     const item=out.state.commissions.find(x=>x.id===out.result.id),e=item.estimate;
     const inserted=await db.json("with claim as (insert into naxa360_ref.business_commission_claim(tenant_id,workspace_id,commission_id,commercial_id,product_id,currency,period) values("+[tenantId,workspaceId,item.id,item.commercialId,item.productId,e.currency].map(lit).concat("tstzrange("+ts(e.periodStart)+","+ts(e.periodEnd)+",'[)')").join(',')+") on conflict do nothing returning 1) select to_json(count(*)=1) from claim");
