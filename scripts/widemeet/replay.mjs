@@ -195,6 +195,7 @@ try{
  assert.equal(await wmOnline(hs.access_token,g.id,true),undefined);
  pass("PASS V2 Edge presence opt-in, hidden heartbeat, server filter and tenant isolation");
  // V2-02.2: signaling lifecycle only; no media transport or device capture.
+ {
  const callH=hs.access_token,callG=gs.access_token,callO=os.access_token;
  const directCall={call_id:randomUUID(),peer_id:g.id,kind:"video"},callId={call_id:directCall.call_id};
  assert.equal((await centerReq(callH,"call-request",{...directCall,peer_id:o.id})).status,403);
@@ -231,6 +232,7 @@ try{
  assert.equal((await centerOk(callH,"call-list",{})).items.length,4);
  assert.ok((await json(base+"/rest/v1/wm_direct_calls",undefined,anon,anon,"GET")).status>=400);
  pass("PASS V2 direct call signaling: scoped request, accept, decline, cancel, end, expiration and history; no media");
+ }
  await centerOk(hs.access_token,"send",privateData);await centerOk(hs.access_token,"send",privateData);
  assert.equal((await centerReq(hs.access_token,"send",{...privateData,body:"changed"})).status,403);
  assert.equal((await centerReq(hs.access_token,"send",{...privateData,peer_id:o.id})).status,403);
