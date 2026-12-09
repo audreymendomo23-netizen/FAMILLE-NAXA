@@ -56,7 +56,7 @@ export function staffReviewCommand(s,ctx,a,d,p){
  if(a==='staff-review-resubmit'){
   need(exact(d,['id','policyId','version','expectedRevision','values','evidenceRef'])&&row.status==='returned','INVALID_TRANSITION');
   const input=reviewInput(s,ctx,{...d,periodStart:row.periodStart,periodEnd:row.periodEnd},p);
-  row.history.push({decision:'resubmit',at:ctx.now,actorId:ctx.actorId,previous:{values:row.values,evidenceRef:row.evidenceRef,scoreBps:row.scoreBps,completedAppointmentCount:row.completedAppointmentCount,sourceEvidence:row.sourceEvidence??null}});delete row.sourceEvidence;Object.assign(row,input,{status:'submitted'});
+  row.history.push({decision:'resubmit',at:ctx.now,actorId:ctx.actorId,previous:{values:row.values,evidenceRef:row.evidenceRef,scoreBps:row.scoreBps,completedAppointmentCount:row.completedAppointmentCount,sourceEvidence:row.sourceEvidence??null}});delete row.sourceEvidence;delete row.certification;Object.assign(row,input,{status:'submitted'});
  }else{
   need(exact(d,['id','policyId','version','expectedRevision','decision','reason'])&&txt(d.reason,500));
   if(a==='staff-review-dispute'){need(row.status==='accepted'&&d.decision==='dispute','INVALID_TRANSITION');row.status='disputed'}

@@ -551,6 +551,24 @@ await check('atomic score policy refuses independent fallback and retains canoni
  assert.equal((await run('score-source-read',d,ctx,{atomicScore:async()=>({status:'FORBIDDEN'})})).status,'FORBIDDEN');
 });
 
+await check('independent atomic score certification is required before accepting a configured scorecard',async()=>{
+ await publish('cert-score','staff-review',{mode:'score',subjectId:'a',subjectProfile:'commercial',reviewerId:'b',reviewerProfile:'supervisor',weights:{results:10000},metrics:null,maxPeriodDays:7});
+ await publish('cert-binding','staff-evidence-binding',{reviewPolicyId:'cert-score',reviewVersion:1,sourcePolicyId:'atomic-score',sourceVersion:1,mode:'score',required:true,certificationMode:'atomic-review-required'});
+ const roster=[{actorId:'a',profile:'commercial'},{actorId:'b',profile:'supervisor'}],author={...ctx,accessMode:'scoped',eligibleLearners:roster,capabilities:['commercial']},reviewer={...author,actorId:'b',capabilities:['supervisor']};
+ const d={id:'cert-scorecard',policyId:'cert-score',version:1,periodStart:'2026-09-01T00:00:00.000Z',periodEnd:'2026-09-02T00:00:00.000Z',values:{results:8000},evidenceRef:'declared'};
+ await run('staff-review-submit',d,author);
+ const atomicScore=async(c,q)=>({status:'OK',tenantId:c.tenantId,actorId:c.actorId,asOf:q.asOf,consistency:'SERIALIZABLE_SINGLE_TRANSACTION',rows:[{metricId:'a',response:{code:200,body:{status:'PREVIEW',policyId:'target',policyVersion:1,calculation:{status:'OK',achievementBps:'6000',met:false,remaining:4}}},factIds:['coverage:synthetic','event:synthetic']}]});
+ const base={id:d.id,policyId:d.policyId,version:1};
+ await run('staff-review-attach-source',{...base,expectedRevision:1,bindingId:'cert-binding',bindingVersion:1},author,{atomicScore});
+ const accept={...base,expectedRevision:2,decision:'accept',reason:'Reviewed'};
+ await assert.rejects(()=>run('staff-review-decide',accept,reviewer),/DATA_UNAVAILABLE/);
+ const cert={...base,expectedRevision:2,sourceScoreBps:'7500',reason:'Compared historical source facts'};
+ await assert.rejects(()=>run('staff-review-certify',cert,author),/FORBIDDEN/);
+ await assert.rejects(()=>run('staff-review-certify',{...cert,sourceScoreBps:'8000'},reviewer),/DATA_UNAVAILABLE/);
+ assert.equal((await run('staff-review-certify',cert,reviewer)).status,'CERTIFIED_REFERENCE');
+ await run('staff-review-decide',{...accept,expectedRevision:3},reviewer);
+ const row=businessView(s,reviewer).staffReviews.find(x=>x.id===d.id);assert.equal(row.status,'accepted');assert.equal(row.certification.sourceScoreBps,'7500');assert.equal(row.certification.items[0].factIds.length,2);
+});
 await check('organization cohort candidate generated from live roster and independently approved without grants',async()=>{
  const roster=[{actorId:'a',profile:'commercial'},{actorId:'b',profile:'supervisor'}],author={...ctx,accessMode:'scoped',eligibleLearners:roster},approver={...other,accessMode:'scoped',eligibleLearners:roster};
  const d={id:'cohort-candidate',policyId:'org-projection',version:1,periodStart:'2026-12-01T00:00:00.000Z',periodEnd:now,asOf:now,knownAt:now,currency:'XAF',metric:'net_count'};
