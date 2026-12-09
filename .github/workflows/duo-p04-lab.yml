@@ -9,6 +9,7 @@ on:
       - 'apps/web/naxa-hotel/server/room-qr-lab.mjs'
       - 'apps/web/naxa-hotel/server/booking-p04-lab.mjs'
       - 'apps/web/naxa-hotel/server/identity-vault-p04-lab.mjs'
+      - 'apps/web/naxa-hotel/server/folio-p04-lab.mjs'
       - 'apps/web/campus237/src/community-appeal.mjs'
       - 'apps/web/campus237/src/bus-parent-tracking.mjs'
       - 'apps/web/campus237/server/pickup-code-p04-lab.mjs'
