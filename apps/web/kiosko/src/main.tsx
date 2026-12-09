@@ -11,6 +11,7 @@ import {objectivePeriod} from "./recovered/planning";
 import {calculerEcartCaisse} from "./recovered/cash-calculations";
 import {supportDraft} from "./recovered/central-support-request.mjs";
 import {referralCodeFromHash} from "./recovered/referral-link.mjs";
+import {ConnectedEntry} from "./connected-workspace";
 import "./kiosko.css";
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
 document.documentElement.dataset.app="kiosko";
@@ -48,4 +49,4 @@ function App(){
  {tab===16&&<><label>Formule<select value={plan} onChange={e=>setPlan(e.target.value)}>{["ESSENTIEL","PLUS","RESEAU","ENTREPRISE"].map(p=><option key={p}>{p}</option>)}</select></label><label>Durée<select value={months} onChange={e=>setMonths(Number(e.target.value))}><option value={1}>Mensuelle</option><option value={12}>Annuelle</option></select></label><p>Devis : {fcfa(quote(plan,months))}. Aucun paiement ni activation.</p></>}
  <p role="status">{msg}</p></section><p>Données fictives en mémoire, perdues au rechargement. Ne pas saisir de données réelles.</p></main>
 }
-createRoot(document.getElementById("root")!).render(<React.StrictMode><App/></React.StrictMode>);
+createRoot(document.getElementById("root")!).render(<React.StrictMode>{import.meta.env.VITE_KIOSKO_MODE==="connected"?<ConnectedEntry/>:<App/>}</React.StrictMode>);
