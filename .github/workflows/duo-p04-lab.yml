@@ -1,0 +1,26 @@
+name: DUO — P04 targeted business qualification
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/duo-p04-lab.yml'
+      - 'packages/core-web/test/operations/duo-p04-lab.test.mjs'
+      - 'apps/web/naxa-hotel/server/room-qr-lab.mjs'
+      - 'apps/web/naxa-hotel/src/event-quote.mjs'
+      - 'apps/web/campus237/src/visit-reschedule.mjs'
+      - 'apps/web/campus237/src/canteen-menu-publication.mjs'
+permissions:
+  contents: read
+jobs:
+  p04:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test packages/core-web/test/operations/duo-p04-lab.test.mjs
