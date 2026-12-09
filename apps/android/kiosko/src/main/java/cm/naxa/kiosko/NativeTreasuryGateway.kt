@@ -16,7 +16,7 @@ class NativeTreasuryGateway(origin:String,private val publishableKey:String,priv
   endpoint=URL(u,"/rest/v1/rpc/kiosko_gateway")
  }
  private suspend fun call(op:String,args:JSONObject,actor:String?):JSONObject{
-  require(op in setOf("workspace_context","read_treasury","post_manual","workspace_records","service_reminder_center","mark_service_contacted","support_snapshot","service_financial_summary","billing_snapshot","billing_history","billing_claim_snapshot","declare_billing_claim","acknowledge_billing_match")||op in NativeBusinessWritePolicy.fields)
+  require(op in setOf("workspace_context","read_treasury","post_manual","close_with_reason","workspace_records","service_reminder_center","mark_service_contacted","support_snapshot","service_financial_summary","billing_snapshot","billing_history","billing_claim_snapshot","declare_billing_claim","acknowledge_billing_match")||op in NativeBusinessWritePolicy.fields)
   val access=token();require(access.length>=20&&access.none{it.isWhitespace()})
   val body=JSONObject().put("p_operation",op).put("p_args",args).put("p_actor",actor?:JSONObject.NULL).toString().toByteArray(Charsets.UTF_8)
   return withContext(Dispatchers.IO){
@@ -98,9 +98,11 @@ class NativeTreasuryGateway(origin:String,private val publishableKey:String,priv
  }
  suspend fun post(s:TreasuryScope,c:TreasuryCommand):TreasuryReceipt{
   check(TreasuryContract.valid(s,c))
-  val j=call("post_manual",args(s).put("p_event",c.eventId).put("p_kind",c.kind).put("p_network",c.network?:JSONObject.NULL).put("p_amount",c.amount).put("p_version",c.version),s.userId)
+  val p=args(s).put("p_event",c.eventId).put("p_amount",c.amount).put("p_version",c.version)
+  val op=if(c.varianceReason!=null){p.put("p_reason",c.varianceReason);"close_with_reason"}else{p.put("p_kind",c.kind).put("p_network",c.network?:JSONObject.NULL);"post_manual"}
+  val j=call(op,p,s.userId)
   check(j.has("network")&&j.get("shift_open") is Boolean)
-  val r=TreasuryReceipt(j.getString("org_id"),j.getString("app_id"),j.getString("site_id"),j.getString("actor"),j.getString("event_id"),j.getString("kind"),if(j.isNull("network"))null else j.getString("network"),exact(j,"amount"),exact(j,"expected_version"),exact(j,"result_version"),j.getString("status"),exact(j,"cash_after"),exact(j,"om_after"),exact(j,"mtn_after"),j.getBoolean("shift_open"),nullableExact(j,"counted"),nullableExact(j,"variance"))
+  val r=TreasuryReceipt(j.getString("org_id"),j.getString("app_id"),j.getString("site_id"),j.getString("actor"),j.getString("event_id"),j.getString("kind"),if(j.isNull("network"))null else j.getString("network"),exact(j,"amount"),exact(j,"expected_version"),exact(j,"result_version"),j.getString("status"),exact(j,"cash_after"),exact(j,"om_after"),exact(j,"mtn_after"),j.getBoolean("shift_open"),nullableExact(j,"counted"),nullableExact(j,"variance"),if(j.isNull("variance_reason"))null else j.getString("variance_reason"))
   check(TreasuryContract.accepts(s,c,r)){"RECEIPT_MISMATCH"};return r
  }
 }
