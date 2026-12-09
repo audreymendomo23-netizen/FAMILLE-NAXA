@@ -1,6 +1,7 @@
 import React,{useContext,useEffect,useRef,useState} from "react";
 import {SecurityScope} from "./SessionWorkspace";
 import {request,reviewRpc,type Resource} from "./security-api";
+import {matchesServiceOutcome} from "./module-workflows.mjs";
 const enabled=(import.meta.env as ImportMetaEnv&{VITE_SECURITY_TRUST_ENABLED?:string}).VITE_SECURITY_TRUST_ENABLED==="true";
 const modes:Record<string,string>={"B1.12":"members","B1.13":"members","B6.16":"members","B1.17":"billing","B1.20":"billing","B1.22":"billing","B6.22":"evidence","B6.26":"snapshot","B6.27":"snapshot","B6.28":"integration","B6.29":"integration"};
 export function TrustWorkspace({screen}:{screen:string}){
@@ -15,7 +16,7 @@ export function TrustWorkspace({screen}:{screen:string}){
  if(op==="evidence_store"){if(!file||file.size<1||file.size>262144)throw Error();const bytes=new Uint8Array(await file.arrayBuffer());const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),v=>v.toString(16).padStart(2,"0")).join("");let raw="";for(const b of bytes)raw+=String.fromCharCode(b);detail={reference:reference.trim(),digest:hash,base64:btoa(raw)}}
  if(g!==gen.current)return;
  const sig=JSON.stringify([op,id,detail]),event=pending.current?.sig===sig?pending.current.id:crypto.randomUUID();pending.current={sig,id:event};
- const v=await reviewRpc(session,"sec_service_action",{...scope,p_event:event,p_operation:op,p_target:id,p_detail:detail});if(!v||v.event_id!==event||v.organization_id!==site.organization_id||v.site_id!==site.id||v.actor_id!==session.userId||v.operation!==op||(op==="evidence_store"&&(v.target_id!==event||v.state!=="stored"||v.digest!==detail.digest)))throw Error();
+ const v=await reviewRpc(session,"sec_service_action",{...scope,p_event:event,p_operation:op,p_target:id,p_detail:detail});if(!v||v.event_id!==event||v.organization_id!==site.organization_id||v.site_id!==site.id||v.actor_id!==session.userId||v.operation!==op||!matchesServiceOutcome(op,id,event,detail,v))throw Error();
  if(g===gen.current){pending.current=null;setRows([]);setTarget("");setFile(null);setMessage("Opération enregistrée : "+String(v.state)+" — actualisez le service.")}
  }catch{if(g===gen.current)setMessage("Opération refusée ou non confirmée ; conserver la saisie pour réessayer.")}finally{if(g===gen.current){lock.current=false;setBusy(false)}}}
  async function download(id:string){if(!session||lock.current)return;lock.current=true;setBusy(true);const g=gen.current;try{const d=await reviewRpc(session,"sec_evidence_download",{...scope,p_id:id});if(!d||d.id!==id||typeof d.base64!=="string"||d.base64.length>350000)throw Error();const bytes=Uint8Array.from(atob(d.base64),v=>v.charCodeAt(0));const digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),v=>v.toString(16).padStart(2,"0")).join("");if(digest!==d.digest||g!==gen.current)throw Error();const url=URL.createObjectURL(new Blob([bytes],{type:"application/octet-stream"}));const a=document.createElement("a");a.href=url;a.download="security-evidence.bin";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);setMessage("Fichier téléchargé et empreinte vérifiée.")}catch{if(g===gen.current)setMessage("Téléchargement refusé ou intégrité non vérifiée.")}finally{if(g===gen.current){lock.current=false;setBusy(false)}}}

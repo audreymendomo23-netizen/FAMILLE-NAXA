@@ -7,3 +7,5 @@ export function csv(rows:unknown[][]):string;
 export function matchesReceipt(row:Record<string,unknown>,body:Record<string,unknown>):boolean;
 export function evidenceHash(bytes:ArrayBuffer):Promise<string>;
 export function isTemporaryQrCode(value:unknown):value is string;
+
+export function matchesServiceOutcome(op:string,target:string|null,event:string,detail:Record<string,unknown>,v:Record<string,unknown>):boolean;

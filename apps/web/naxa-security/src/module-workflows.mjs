@@ -424,3 +424,17 @@ export function matchesReceipt(row,body){return !!row&&row.request_id===body.req
 export async function evidenceHash(bytes){if(!(bytes instanceof ArrayBuffer)||bytes.byteLength>20*1024*1024)throw Error("INVALID_FILE");const hash=await crypto.subtle.digest("SHA-256",bytes);return Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,"0")).join("")}
 
 export function isTemporaryQrCode(value){return typeof value==="string"&&value.length===101&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}\.[a-f0-9]{64}$/.test(value)}
+
+// Service actions are confirmed only by the exact domain outcome, never by a generic acknowledgement.
+export function matchesServiceOutcome(op,target,event,detail,v){
+ if(!v||!detail)return false;
+ switch(op){
+ case "site_member":return typeof detail.enabled==="boolean"&&v.target_id===target&&v.state===(detail.enabled?"assigned":"revoked");
+ case "integration_revoke":return v.target_id===target&&v.device_id===detail.device_id&&v.state==="revoked";
+ case "subscription":return v.target_id===target&&v.state==="allocated"&&v.plan===detail.plan&&Number.isFinite(Date.parse(v.starts_at))&&Date.parse(v.ends_at)>Date.parse(v.starts_at);
+ case "evidence_store":return v.target_id===event&&v.state==="stored"&&v.digest===detail.digest;
+ case "snapshot_create":return v.target_id===event&&v.state==="saved"&&typeof v.digest==="string"&&/^[a-f0-9]{64}$/.test(v.digest);
+ case "snapshot_restore":return v.target_id===target&&v.state==="preferences_restored"&&typeof v.digest==="string"&&/^[a-f0-9]{64}$/.test(v.digest);
+ default:return false;
+ }
+}

@@ -5,3 +5,5 @@ export function eventScope(e:PreferenceEvent,s:Scope):boolean;
 export function eventBody(e:PreferenceEvent):Record<string,unknown>;
 export function validPreferenceReceipt(e:PreferenceEvent,r:Record<string,unknown>):boolean;
 export function samePending(a:PreferenceEvent,b:PreferenceEvent):boolean;
+
+export function validPendingPreference(e:PreferenceEvent,s:Scope):boolean;
