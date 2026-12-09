@@ -6,6 +6,8 @@ import {mountMarket} from './market-ui.mjs';
 import {farmTwin} from './twin.mjs';
 import {applyOperations} from './operations.mjs';
 import {mountOperations,mountLab} from './operations-ui.mjs';
+import {applySectors} from './sectors.mjs';
+import {mountSectors} from './sectors-ui.mjs';
 let agriculture=initial();
 const main=document.querySelector('main'), status=document.querySelector('#status'), dialog=document.querySelector('#task-dialog'), input=document.querySelector('#task-title');
 let tasks=[],db,screen=route(location.hash),detail=null;const scrolls=new Map();let busy=false;
@@ -24,13 +26,13 @@ function render(){
  else if(screen==='farm'||screen==='market'){
  main.replaceChildren();
  const commit=async command=>{if(!db||busy)return;busy=true;status.textContent='Enregistrement local en cours…';try{
- const reducer=/^(input|plan)\./.test(command.kind)?applyOperations:/^(offer|order)\./.test(command.kind)?applyMarket:applyFarm;
+ const reducer=/^(herd|pond|fish|group|member|pledge|job|application|learning)\./.test(command.kind)?applySectors:/^(input|plan)\./.test(command.kind)?applyOperations:/^(offer|order)\./.test(command.kind)?applyMarket:applyFarm;
  const result=reducer(agriculture,command);
  if(!result.ok){status.textContent='Action refusée : '+result.reason;return}
  await write(result.state,'agriculture',agriculture);agriculture=result.state;render();network();
  }catch(e){if(e?.message==='LOCAL_VERSION_CONFLICT'){const saved=await read('agriculture');if(saved?.schema===1)agriculture=saved;render();status.textContent='Modification concurrente : données rechargées, réessayez.'}else status.textContent='Échec de l’enregistrement local.'}finally{busy=false}};
  (screen==='market'?mountMarket:mountFarm)(main,agriculture,commit,!!db);
- if(screen==='farm')mountOperations(main,agriculture,commit,!!db);
+ if(screen==='farm'){mountOperations(main,agriculture,commit,!!db);mountSectors(main,agriculture,commit,!!db);}
  }
  else if(screen==='assistant'){main.replaceChildren();const h=document.createElement('h1');h.textContent='Farm Twin';main.append(h);const p=document.createElement('p');p.textContent='Synthèse locale calculée, pas un diagnostic ni une IA générative.';main.append(p);for(const farm of agriculture.farms){const t=farmTwin(agriculture,farm.id),card=document.createElement('section');card.className='panel';for(const [tag,value] of [['h2',farm.name],['p','Parcelles : '+t.plots+' · Cycles actifs : '+t.activeCycles],['p','Récoltes non affectées : '+t.unallocatedHarvestG+' g'],['p','Valeur déclarée livrée : '+t.deliveredValueXaf+' FCFA — revenu non vérifié'],['p','Prochaine action proposée : '+t.advice.next],['p','Prévisions, diagnostic et paiements vérifiés indisponibles']]){const x=document.createElement(tag);x.textContent=value;card.append(x)}main.append(card)}if(!agriculture.farms.length){const x=document.createElement('p');x.textContent='Créez d’abord une exploitation.';main.append(x)}mountLab(main)}
  else{const info={farm:['Exploitation','Parcelles, cultures et cycles à construire.','Nouvelle tâche'],market:['Marché','Offres et commandes non connectées.','Catalogue'],assistant:['Assistant','Aucun moteur IA actif.','Aide']};const [title,body,action]=info[screen];main.innerHTML='<p class="eyebrow">KULTIVA</p><h1 id="module-title"></h1><section class="panel"><p id="module-body"></p><button id="module-action"></button></section>';main.querySelector('#module-title').textContent=title;main.querySelector('#module-body').textContent=body;const b=main.querySelector('#module-action');b.textContent=action;b.disabled=screen==='farm'&&!db;b.onclick=screen==='farm'?()=>dialog.showModal():()=>openDetail(action);}
