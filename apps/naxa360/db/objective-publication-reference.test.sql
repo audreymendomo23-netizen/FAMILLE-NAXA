@@ -56,3 +56,53 @@ do $$begin
  if not exists(select 1 from naxa360_ref.objective_journal where tenant_id='OBJ' and action='publish' and revision=2 and actor='n360_obj_approver') then raise exception 'AUDIT_MISSING'; end if;
 end$$;
 select 'NAXA360_OBJECTIVE_PUBLICATION_REFERENCE_PASS';
+
+-- B4.5: actual generic SQL identities must not bypass the managed command,
+-- including after close, or by choosing a different policy identifier.
+create role n360_obj_generic_author login;
+create role n360_obj_generic_approver login;
+grant n360_author to n360_obj_generic_author;
+grant n360_approver to n360_obj_generic_approver;
+insert into naxa360_ref.membership values
+ ('OBJ','n360_obj_generic_author','read'),('OBJ','n360_obj_generic_author','author'),
+ ('OBJ','n360_obj_generic_approver','read'),('OBJ','n360_obj_generic_approver','approve');
+-- Trusted fixture creates drafts that predate managed publication / bypass attempts.
+insert into naxa360_ref.policy_version(tenant_id,policy_id,version,policy_type,scope,priority,effective,payload,authored_by) values
+ ('OBJ','old-draft',1,'target','{"productId":"P"}',300,'[2026-11-01,2026-12-02)','{"target":99,"direction":"higher"}','n360_obj_generic_author'),
+ ('OBJ','objective:forged',1,'target','{"productId":"other"}',301,'[2026-11-01,2026-12-02)','{"target":99,"direction":"higher"}','n360_obj_generic_author');
+set session authorization n360_obj_generic_author;
+do $$begin
+ begin
+  insert into naxa360_ref.policy_version(tenant_id,policy_id,version,policy_type,scope,priority,effective,payload) values
+   ('OBJ','objective:attempt',1,'target','{"productId":"other"}',302,'[2026-11-01,2026-12-02)','{"target":1,"direction":"higher"}');
+  raise exception 'unexpected success'; exception when insufficient_privilege then null; end;
+ begin
+  insert into naxa360_ref.policy_version(tenant_id,policy_id,version,policy_type,scope,priority,effective,payload) values
+   ('OBJ','generic-overlap',1,'target','{"productId":"P"}',303,'[2026-11-01,2026-12-02)','{"target":99,"direction":"higher"}');
+  raise exception 'unexpected success'; exception when insufficient_privilege then null; end;
+ begin
+  insert into naxa360_ref.policy_version(tenant_id,policy_id,version,policy_type,scope,priority,effective,payload) values
+   ('OBJ','generic-broad',1,'target','{}',304,'[2026-11-01,2026-12-02)','{"target":99,"direction":"higher"}');
+  raise exception 'unexpected success'; exception when insufficient_privilege then null; end;
+end$$;
+-- Non-overlapping product and non-target policy remain writable.
+insert into naxa360_ref.policy_version(tenant_id,policy_id,version,policy_type,scope,priority,effective,payload) values
+ ('OBJ','other-product',1,'target','{"productId":"other"}',305,'[2026-11-01,2026-12-02)','{"target":1,"direction":"higher"}'),
+ ('OBJ','later-target',1,'target','{"productId":"P"}',306,'[2026-12-04,2026-12-05)','{"target":1,"direction":"higher"}'),
+ ('OBJ','generic-commission',1,'commission','{"productId":"P"}',307,'[2026-11-01,2026-12-02)','{"rateBps":100,"currency":"XAF","rounding":"down"}');
+reset session authorization;
+set session authorization n360_obj_generic_approver;
+do $$begin
+ begin insert into naxa360_ref.publication(tenant_id,policy_id,version) values('OBJ','old-draft',1);
+ raise exception 'unexpected success'; exception when insufficient_privilege then null; end;
+ begin insert into naxa360_ref.publication(tenant_id,policy_id,version) values('OBJ','objective:forged',1);
+ raise exception 'unexpected success'; exception when insufficient_privilege then null; end;
+end$$;
+insert into naxa360_ref.publication(tenant_id,policy_id,version) values
+ ('OBJ','other-product',1),('OBJ','later-target',1),('OBJ','generic-commission',1);
+reset session authorization;
+do $$begin
+ if exists(select 1 from naxa360_ref.publication where tenant_id='OBJ' and policy_id in ('old-draft','objective:forged')) then raise exception 'BYPASS_PUBLICATION'; end if;
+ if (select count(*) from naxa360_ref.publication where tenant_id='OBJ' and policy_id in ('other-product','later-target','generic-commission'))<>3 then raise exception 'UNRELATED_POLICY_REGRESSION'; end if;
+end$$;
+select 'NAXA360_OBJECTIVE_GENERIC_GUARD_PASS';

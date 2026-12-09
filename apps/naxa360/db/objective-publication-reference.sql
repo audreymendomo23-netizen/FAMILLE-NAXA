@@ -123,4 +123,36 @@ end $$;
 revoke all on naxa360_ref.objective_period,naxa360_ref.objective_authority,naxa360_ref.objective_revision,naxa360_ref.objective_delegation,naxa360_ref.objective_journal from public,n360_objective_operator;
 revoke execute on function naxa360_ref.objective_allowed(text,text,text,timestamptz,text),naxa360_ref.objective_validate(text,text,text,timestamptz,jsonb),naxa360_ref.objective_command(text,text,text,timestamptz,text,integer,jsonb) from public;
 grant execute on function naxa360_ref.objective_command(text,text,text,timestamptz,text,integer,jsonb) to n360_objective_operator;
+
+-- B4.5: reserve the managed objective namespace and refuse generic target writes
+-- overlapping managed product periods. Broad (no product) targets also overlap.
+-- The command's trusted owner bypasses RLS; ordinary authors/approvers do not.
+create function naxa360_ref.objective_generic_target_allowed(t text,k text,s jsonb,e tstzrange)
+returns boolean language sql stable security definer set search_path=pg_catalog as $
+ select case
+ when not exists(select 1 from naxa360_ref.membership m where m.tenant_id=t and m.db_login=session_user and m.capability in ('author','approve')) then false
+ when k<>'target' then true
+ else not exists(
+  select 1 from naxa360_ref.objective_period p
+  join naxa360_ref.team_cohort c on (p.tenant_id,p.root_id,p.product_id,p.as_of)=(c.tenant_id,c.root_id,c.product_id,c.as_of)
+  where p.tenant_id=t
+   and (s->>'productId' is null or s->>'productId'=p.product_id)
+   and e && tstzrange(c.period_start,p.as_of+interval '1 microsecond','[)')
+ ) end
+$;
+revoke execute on function naxa360_ref.objective_generic_target_allowed(text,text,jsonb,tstzrange) from public;
+grant execute on function naxa360_ref.objective_generic_target_allowed(text,text,jsonb,tstzrange) to n360_author,n360_approver;
+create policy objective_generic_version_guard on naxa360_ref.policy_version
+ as restrictive for insert to n360_author with check(
+  policy_id not like 'objective:%' and naxa360_ref.objective_generic_target_allowed(tenant_id,policy_type,scope,effective)
+ );
+create policy objective_generic_publication_guard on naxa360_ref.publication
+ as restrictive for insert to n360_approver with check(
+  policy_id not like 'objective:%' and exists(
+   select 1 from naxa360_ref.policy_version v
+   where (v.tenant_id,v.policy_id,v.version)=(publication.tenant_id,publication.policy_id,publication.version)
+    and naxa360_ref.objective_generic_target_allowed(v.tenant_id,v.policy_type,v.scope,v.effective)
+  )
+ );
+
 commit;
