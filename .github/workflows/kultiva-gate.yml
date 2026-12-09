@@ -45,5 +45,21 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.13'
-      - run: sdkmanager "platforms;android-36" "build-tools;35.0.0"
+      - name: Resolve Android SDK and install compile platform
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          manager="$sdk/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$manager" ]; then
+            manager="$(find "$sdk/cmdline-tools" -type f -name sdkmanager -print -quit)"
+          fi
+          test -x "$manager"
+          echo "SDK root: $sdk ; manager: $manager"
+          set +o pipefail
+          yes | "$manager" --sdk_root="$sdk" --licenses > /tmp/kultiva-sdk-licenses.log
+          set -o pipefail
+          "$manager" --sdk_root="$sdk" "platforms;android-36" "build-tools;35.0.0" "build-tools;36.0.0"
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$sdk" >> "$GITHUB_ENV"
       - run: gradle --no-daemon -p apps/android/kultiva testDebugUnitTest assembleDebug

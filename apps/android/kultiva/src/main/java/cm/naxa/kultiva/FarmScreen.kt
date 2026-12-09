@@ -1,6 +1,8 @@
 package cm.naxa.kultiva
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -29,7 +31,7 @@ private fun uid()=UUID.randomUUID().toString()
     val plot=state.plots.find{it.id==plotId&&it.farmId==farmId}
     val cycle=state.cycles.find{it.id==cycleId&&it.farmId==farmId&&it.end==null}
     if(form.isNotEmpty())AlertDialog(onDismissRequest={form=""},title={Text(when(form){"farm"->"Nouvelle exploitation";"plot"->"Nouvelle parcelle";"cycle"->"Nouveau cycle";"close"->"Clôturer le cycle";else->"Journal agricole"})},
-        text={Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
+        text={Column(Modifier.heightIn(max=420.dp).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)){
             if(form!="close")OutlinedTextField(text,{text=it.take(120)},label={Text(if(form=="cycle")"Culture" else if(form=="event")"Note" else "Nom")})
             if(form=="farm")listOf("individual" to "Individuelle","family" to "Familiale","employer" to "Employeur","multisite" to "Multisite","cooperative" to "Coopérative","industry" to "Agro-industrie","institution" to "Institution").forEach{(key,name)->Row{RadioButton(structure==key,{structure=key});Text(name,Modifier.padding(top=12.dp))}}
             if(form=="plot"||form=="event"&&eventType!="observation")OutlinedTextField(secondary,{secondary=it.take(16)},label={Text(if(form=="plot")"Surface (m²)" else if(eventType=="expense")"Montant (FCFA)" else "Quantité (g)")})

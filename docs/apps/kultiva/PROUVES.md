@@ -14,3 +14,12 @@ Source relue : commit 8abe3d90ce46c962c3d66515c1c457e5485536f2.
 | Web navigateur, IndexedDB, SW hors ligne, accessibilité | NON EXECUTE |
 | Production, RLS, IA, données terrain | NON EXECUTE / HORS PASSE |
 Les contrôles directs V8 ne remplacent pas npm test, CI ni les recettes natives ou navigateur. Le commit suivant ajoute des corrections statiques à qualifier. Aucun bulk global déclaré vert.
+## Qualification correctifs
+| Source | Preuve | Résultat |
+|---|---|---|
+| 2d374cf7 | 9 tests agricoles, 3 tâches, 1 contraste, 3 parsings V8 sur code relu | 16/16 PASS |
+| 2d374cf7 | https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48247886814 | Web PASS, Android FAIL avant compilation |
+| 06a049fe | https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48248234843 | Web PASS : npm test, syntaxe et navigateur offline |
+| 06a049fe | job 148111962312 | Android FAIL: sdkmanager introuvable, exit 127 |
+| correctif suivant | SDK par chemin explicite, licences, SDK36, test unitaire et build inchangés | nouvelle CI à contrôler |
+Le scénario navigateur démontre le stockage réel IndexedDB et une récolte saisie hors ligne puis relue après reload. Les 100 opérations V8 sont une sérialisation simulée, pas une recette 72h. Le stockage Android reste de démonstration (SharedPreferences), pas Room/WorkManager. Aucune intégration serveur/RLS testée. Aucun statut de recette finale attribué à l'ensemble du bulk.

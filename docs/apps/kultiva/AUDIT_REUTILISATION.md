@@ -13,3 +13,8 @@ Source FAMILLE-NAXA : c850d202bbf1d963a2c247adcb8a1302ecb26e71. Pas de copie de 
 | packages/design-system/src/contrast.js (b63af4c1) | Reprendre fonction de contraste isolée pour qualification |
 | packages/core-android/build.gradle.kts (766ad50b) | Adapter après compatibilité AGP/Kotlin et minSdk; ne pas relever les autres apps |
 NAXA/JOBLY : audit documentaire antérieur, code source métier non encore intégralement audité. B01 jaune.
+
+## NAXA et JOBLY — vérification de code supplémentaire
+- NAXA: supabase/migration_202_inventory_lock_stock_movements.sql (b586233b), tests/202_inventory_lock_stock_movements.sql (7eed3ae5). Adapter le verrou et les privilèges; modèle pharmacie non réutilisable directement. Le test est structurel, il ne démontre pas la concurrence réelle.
+- JOBLY: lib/careerOs.ts (19a8b47e), lib/careerBrain.ts (d8b117f1), app/api/career-os/route.ts (87ae3ff8). Adapter la projection sur une source canonique, modules indisponibles explicites et proposition sans action autonome. Ne pas importer les entitlements, schémas ou client admin. Farm Brain n'est pas implémenté dans cette passe.
+Le périmètre intégral de récupération B01 reste à inventorier module par module. Aucun donneur modifié.
