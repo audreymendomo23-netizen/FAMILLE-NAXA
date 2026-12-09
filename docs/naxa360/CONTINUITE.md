@@ -487,3 +487,7 @@ Contrôle direct 48313426562 : 10/10 jobs success, cycle client précédent qual
 
 ### 09/12/2026 — contre-audit et extension verticale studios
 Candidat initial 8abe328f515d0e28fdcb85c3ca5008662724e08a, campagne 48314505685 in_progress/null au relevé. Correction : les suggestions de santé enrichie utilisent le score enrichi et non le score de base ; le dashboard sans port preview retourne l'indisponibilité explicite. Ajout scénario HTTP signé/PostgreSQL marketing (publication indépendante, segmentation, accord distinct, audience, préparation persistante, rejeu, retrait, refus d'accès). Six nouveaux scénarios composites au total. Aucun envoi, activation IAM, autre produit ou production. Qualification exacte du nouveau SHA requise.
+
+
+### 09/12/2026 — preuve de livraison studios élargis
+Candidat corrigé 55ea21d3f0abd7194010dba7ab4b5da888323055 ; campagne 48314648455 queued/null au relevé, preuve https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48314648455. Continuité et registre relus au candidat corrigé. Qualification non acquise ; B0/B3/B6/B7/B9 partiels. Prochaine priorité : activation organisationnelle sous IAM, connecteurs sources vérifiés et extension des assistants avec évaluation ; aucune autre application ni production.
