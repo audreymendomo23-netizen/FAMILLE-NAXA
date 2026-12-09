@@ -144,17 +144,18 @@ class MainActivity:ComponentActivity(){
  var session by remember{mutableStateOf<NativeSession?>(null)}
  LaunchedEffect(lockGeneration,session?.member,session?.org){themeJob?.cancel();themeJob=null}
  var assistantOpen by remember(session?.org,session?.member,session?.device,lockGeneration){mutableStateOf(false)}
- var rootNavigation by remember(session?.org,session?.member,session?.device,lockGeneration){mutableStateOf(LivingRootNavigation())}
+ val roleNav=session?.let{it.role in setOf("owner","tenant")&&!it.mustChange&&unlocked==localScope(it)&&it.expiresAt>System.currentTimeMillis()&&(it.role=="owner"||(it.discoveryCompleted&&it.tourCompleted))}==true
+ var rootNavigation by remember(session?.org,session?.member,session?.device,session?.role,roleNav,lockGeneration){mutableStateOf(LivingRootNavigation())}
  val selectedNav=rootNavigation.selected
  var dashboardPhoto by remember(session?.org,session?.member,session?.device,lockGeneration){mutableStateOf<Pair<androidx.compose.ui.graphics.ImageBitmap,String>?>(null)}
  val previousNav=rootNavigation.previous
  var backProgress by remember(session?.org,session?.member,session?.device,lockGeneration){mutableFloatStateOf(0f)}
  var backDirection by remember{mutableIntStateOf(1)}
- val roleNav=session?.let{it.role in setOf("owner","tenant")&&!it.mustChange&&unlocked==localScope(it)&&it.expiresAt>System.currentTimeMillis()&&(it.role=="owner"||(it.discoveryCompleted&&it.tourCompleted))}==true
  val drawerState=key(roleNav,lockGeneration){rememberDrawerState(DrawerValue.Closed)}
  var notificationEpoch by remember(session?.org,session?.member,session?.device,lockGeneration){mutableIntStateOf(0)}
  val secondaryRequest=rootNavigation.request
- val directStack=remember(session?.org,session?.member,session?.device,lockGeneration){mutableStateListOf<LivingDirectDestination>()}
+ val directStack=rootNavigation.directStack
+ val directRevision=rootNavigation.revision
  val activeDirect=directStack.lastOrNull()
  var busy by remember{mutableStateOf(true)}
  var message by remember{mutableStateOf("")}
@@ -233,11 +234,35 @@ class MainActivity:ComponentActivity(){
  }
  val entryScroll=key(roleNav,selectedNav,lockGeneration){rememberScrollState()}
  val focusManager=LocalFocusManager.current
- fun navigateLiving(target:Int,shortcut:String?=null){directStack.clear();dashboardPhoto=null;focusManager.clearFocus(force=true);rootNavigation=rootNavigation.navigate(target,shortcut)}
- fun completeLivingBack(expectedRevision:Long){if(directStack.isNotEmpty()||rootNavigation.revision!=expectedRevision)return;focusManager.clearFocus(force=true);rootNavigation=rootNavigation.back(expectedRevision)}
- fun openDirect(destination:LivingDirectDestination){if(!roleNav||session?.role?.let{destination.allowed(it)}!=true)return;focusManager.clearFocus(force=true);dashboardPhoto=null;rootNavigation=rootNavigation.clearRequest();if(directStack.lastOrNull()!=destination){if(destination in directStack){while(directStack.last()!=destination)directStack.removeAt(directStack.lastIndex)}else directStack.add(destination)}}
- fun closeDirect(){focusManager.clearFocus(force=true);if(directStack.isNotEmpty())directStack.removeAt(directStack.lastIndex)}
- BackHandler(enabled=roleNav&&activeDirect!=null&&!drawerState.isOpen&&!assistantOpen){closeDirect()}
+ // Recheck current authorization at each route boundary; UI visibility alone is not authority.
+ fun canNavigate():Boolean=session?.let{it.role in setOf("owner","tenant")&&!it.mustChange&&unlocked==localScope(it)&&it.expiresAt>System.currentTimeMillis()&&(it.role=="owner"||(it.discoveryCompleted&&it.tourCompleted))}==true
+ fun navigateLiving(target:Int,shortcut:String?=null){
+  if(!canNavigate())return
+  if(shortcut!=null&&session?.role?.let{LivingShortcut.allowed(shortcut,target,it)}!=true)return
+  val next=rootNavigation.navigate(target,shortcut)
+  if(next==rootNavigation)return
+  dashboardPhoto=null;backProgress=0f;focusManager.clearFocus(force=true);rootNavigation=next
+ }
+ fun completeLivingBack(expectedRevision:Long){
+  if(!canNavigate())return
+  val next=rootNavigation.back(expectedRevision)
+  if(next==rootNavigation)return
+  focusManager.clearFocus(force=true);backProgress=0f;rootNavigation=next
+ }
+ fun openDirect(destination:LivingDirectDestination){
+  if(!canNavigate())return
+  val role=session?.role?:return
+  val next=rootNavigation.openDirect(destination,role)
+  if(next==rootNavigation)return
+  focusManager.clearFocus(force=true);dashboardPhoto=null;backProgress=0f;rootNavigation=next
+ }
+ fun closeDirect(expectedRevision:Long){
+  if(!canNavigate())return
+  val next=rootNavigation.closeDirect(expectedRevision)
+  if(next==rootNavigation)return
+  focusManager.clearFocus(force=true);backProgress=0f;rootNavigation=next
+ }
+ BackHandler(enabled=roleNav&&activeDirect!=null&&!drawerState.isOpen&&!assistantOpen){closeDirect(directRevision)}
  LaunchedEffect(roleNav,lockGeneration){drawerState.snapTo(DrawerValue.Closed)}
  PredictiveBackHandler(enabled=roleNav&&activeDirect==null&&selectedNav!=0&&!drawerState.isOpen&&!assistantOpen){events->
   val revisionAtStart=rootNavigation.revision
@@ -376,7 +401,7 @@ class MainActivity:ComponentActivity(){
      if(roleNav&&selectedNav==0&&!drawerState.isOpen&&!assistantOpen)dashboardPhoto=bitmap to description
     }
     if(owner)LoyableModule{OwnerRentPhoto(propertyState.data.value,locale,propertyState.busy.value)} else LoyableModule{TenantDossierSummary(tenantState,locale)}
-    LoyableModule{LivingQuickActions(owner,locale,active=selectedNav==0&&activeDirect==null,onNavigate={route,id->if(rootNavigation.selected==0&&directStack.isEmpty())navigateLiving(route,id)})}
+    LoyableModule{LivingQuickActions(owner,locale,active=selectedNav==0&&activeDirect==null,onNavigate={route,id->if(rootNavigation.selected==0&&rootNavigation.directStack.isEmpty())navigateLiving(route,id)})}
     
    }
   }
@@ -449,7 +474,7 @@ class MainActivity:ComponentActivity(){
  }
  if(roleNav&&s!=null&&activeDirect!=null){
   Box(Modifier.fillMaxSize()){
-   LivingDirectHost(directStack,locale,{closeDirect()}){destination->
+   LivingDirectHost(directStack,locale,{closeDirect(directRevision)}){destination->
     if(destination.allowed(s.role)){
      when(destination){
       LivingDirectDestination.SUBSCRIPTION->BillingPanel(api,s,legacyLocale,referralFocus)
