@@ -20,7 +20,7 @@ jobs:
       matrix:
         include:
           - bulk: B01 Identity & scope
-            files: bulk-contracts.test.mjs treasury-contract.test.mjs treasury-outbox.test.mjs identity-central.test.mjs session-broker.test.mjs identity-integration.test.mjs
+            files: bulk-contracts.test.mjs treasury-contract.test.mjs treasury-outbox.test.mjs identity-central.test.mjs session-broker.test.mjs identity-integration.test.mjs identity-client.test.mjs
           - bulk: B02 Finance & treasury
             files: manual-domain.test.mjs cash-float-preview.test.mjs
           - bulk: B03 Commerce & inventory

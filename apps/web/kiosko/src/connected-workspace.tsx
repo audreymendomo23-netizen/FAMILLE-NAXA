@@ -1,6 +1,8 @@
-import React,{useEffect,useRef,useState} from "react";
+import React,{useCallback,useEffect,useRef,useState} from "react";
 import {createRpcTransport,readWorkspaceContext} from "./rpc-transport.mjs";
 import {treasuryCommand} from "./treasury-contract.mjs";
+import {IdentityScreen} from "./identity-screen";
+import {createIdentityClient} from "./identity-client.mjs";
 import {ConnectedBusiness} from "./connected-business";
 import {readOrganizationSubscription} from "./central-contract.mjs";
 import {createWorkspaceBridge} from "./workspace-bridge.mjs";
@@ -65,6 +67,8 @@ function ScopedWorkspace({context,chosen,invoke,changeSite}:any){
  <p>Les parcours non raccordés restent indisponibles. Aucun basculement automatique vers les données fictives.</p></>;
 }
 export function ConnectedEntry(){
- const [config]=useState(()=>{try{return {invoke:configuredTransport(import.meta.env.VITE_KIOSKO_RPC_ORIGIN,import.meta.env.VITE_KIOSKO_PUBLISHABLE_KEY,import.meta.env.VITE_KIOSKO_SESSION_PATH)}}catch{return null}});
- return config?<ConnectedWorkspace invoke={config.invoke}/>:<main className="k-shell"><h1>KIOSKO</h1><p role="alert">Espace connecté non configuré. Aucun accès métier disponible.</p></main>;
+ const [connected,setConnected]=useState(false);
+ const onConnected=useCallback(()=>setConnected(true),[]);
+ const [config]=useState(()=>{try{const sessionPath=import.meta.env.VITE_KIOSKO_SESSION_PATH||"/api/session";return {invoke:configuredTransport(import.meta.env.VITE_KIOSKO_RPC_ORIGIN,import.meta.env.VITE_KIOSKO_PUBLISHABLE_KEY,sessionPath),client:createIdentityClient({endpoint:import.meta.env.VITE_KIOSKO_IDENTITY_ENDPOINT,sessionPath,origin:location.origin})}}catch{return null}});
+ return config?(connected?<ConnectedWorkspace invoke={config.invoke}/>:<IdentityScreen client={config.client} onConnected={onConnected}/>):<main className="k-shell"><h1>KIOSKO</h1><p role="alert">Espace connecté non configuré. Aucun accès métier disponible.</p></main>;
 }
