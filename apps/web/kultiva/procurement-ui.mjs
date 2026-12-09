@@ -7,6 +7,7 @@ export function mountProcurement(root,s,commit,enabled){
  const purchase=el('select');purchase.setAttribute('aria-label','Achat approuvé');box.append(purchase);
  const item=el('select');item.setAttribute('aria-label','Intrant réceptionné');box.append(item);
  const date=field('Date de réception','date'),supplier=field('Fournisseur'),ref=field('Référence de réception'),amount=field('Montant réel FCFA','number'),debit=field('Compte de stock'),credit=field('Compte fournisseur');
+ const lotCode=field('Numéro de lot fournisseur'),expiry=field('Péremption du lot','date');
  const receiptQty=field('Quantité reçue (g)','number');receiptQty.min='1';receiptQty.step='1';
  const b=el('button','Réceptionner et journaliser');b.type='button';box.append(b);
  const list=el('div');box.append(list);
@@ -15,7 +16,7 @@ export function mountProcurement(root,s,commit,enabled){
   const p=(s.launchDossiers??[]).find(x=>x.farmId===r.farmId&&x.id===r.purchaseId&&x.domain==='purchase'),x=(s.inputs??[]).find(x=>x.farmId===r.farmId&&x.id===r.inputId);
   if(!p||!x)continue;
   const rows=(s.procurementAllocations??[]).filter(y=>y.farmId===r.farmId&&y.receiptId===r.id),allocated=rows.reduce((n,y)=>n+y.quantityG,0);
-  list.append(el('p','Réception '+r.reference+' · '+allocated+'/'+r.quantityG+' g distribués · stock actuel '+x.quantity+' g'));
+  list.append(el('p','Réception '+r.reference+' · '+allocated+'/'+r.quantityG+' g distribués · stock actuel '+x.quantity+' g'+(r.lotId?' · lot tracé':' · stock non tracé')));
   for(const y of rows)list.append(el('p',y.date+' · '+y.quantityG+' g · '+y.reference));
   for(const m of (s.members??[]).filter(m=>m.farmId===r.farmId&&m.groupId===p.fields.f0&&m.status==='active')){
    const action=el('button','Distribuer à '+m.alias);action.type='button';action.disabled=!enabled||allocated>=r.quantityG||x.quantity<=0;
@@ -23,5 +24,5 @@ export function mountProcurement(root,s,commit,enabled){
   }
  } };
  const render=()=>{purchase.replaceChildren();item.replaceChildren();list.replaceChildren();for(const p of procurementSources(s,farm.value)){const progress=procurementProgress(s,p);const o=el('option',p.fields.f1+' · restant '+progress.remainingG+' g · budget restant '+progress.remainingXaf+' FCFA');o.value=p.id;purchase.append(o)}for(const x of (s.inputs??[]).filter(x=>x.farmId===farm.value&&x.unit==='g')){const o=el('option',x.name+' · '+x.sku);o.value=x.id;item.append(o)}b.disabled=!enabled||!purchase.value||!item.value;for(const r of (s.procurementReceipts??[]).filter(x=>x.farmId===farm.value))list.append(el('p',r.date+' · '+r.reference+' · '+r.quantityG+' g · '+r.amountXaf+' FCFA · dette déclarée, paiement non vérifié'));renderAllocations();};
- farm.onchange=render;b.onclick=()=>{const x=(s.inputs??[]).find(x=>x.id===item.value&&x.farmId===farm.value);if(!x)return;commit({id:crypto.randomUUID(),entityId:crypto.randomUUID(),kind:'procurement.receive',farmId:farm.value,expectedVersion:0,payload:{purchaseId:purchase.value,inputId:x.id,inputVersion:x.version,date:date.value,supplier:supplier.value,reference:ref.value,quantityG:Number(receiptQty.value),amountXaf:Number(amount.value),debit:debit.value.trim().toUpperCase(),credit:credit.value.trim().toUpperCase()}})};render();root.append(box);
+ farm.onchange=render;b.onclick=()=>{const x=(s.inputs??[]).find(x=>x.id===item.value&&x.farmId===farm.value);if(!x)return;commit({id:crypto.randomUUID(),entityId:crypto.randomUUID(),kind:'procurement.receive',farmId:farm.value,expectedVersion:0,payload:{purchaseId:purchase.value,inputId:x.id,inputVersion:x.version,date:date.value,supplier:supplier.value,reference:ref.value,quantityG:Number(receiptQty.value),lotCode:lotCode.value,expiry:expiry.value,amountXaf:Number(amount.value),debit:debit.value.trim().toUpperCase(),credit:credit.value.trim().toUpperCase()}})};render();root.append(box);
 }

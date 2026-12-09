@@ -104,6 +104,16 @@
           "file": "NativePartialProcurementTest.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
+        },
+        {
+          "file": "cl02_tracked_procurement.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeTrackedProcurementTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
         }
       ],
       "gates": {
@@ -693,6 +703,16 @@
           "file": "NativePartialProcurementTest.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
+        },
+        {
+          "file": "cl02_tracked_procurement.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeTrackedProcurementTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
         }
       ],
       "gates": {
@@ -736,6 +756,16 @@
         },
         {
           "file": "NativePartialProcurementTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "cl02_tracked_procurement.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeTrackedProcurementTest.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
         }
@@ -830,6 +860,16 @@
         },
         {
           "file": "NativePartialProcurementTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "cl02_tracked_procurement.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeTrackedProcurementTest.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
         }
@@ -1432,5 +1472,19 @@
         "G6": "review_applicability"
       }
     }
-  ]
+  ],
+  "lastClosureReview": {
+    "date": "2026-12-09",
+    "baseSha": "0aad3d98e2d93027b05958bd2630821ee6e8e23a",
+    "verdict": "OPEN",
+    "verifiedIndividualRequirements": 0,
+    "inventory": 76,
+    "candidateEvidenceRequirements": 24,
+    "latestGeneralRun": 48348936894,
+    "latestGeneralStatus": "pending",
+    "olderRun": 48342979415,
+    "olderInitialJobsPassed": 5,
+    "olderInstrumentedStatus": "in_progress",
+    "reason": "No exact cumulative SHA execution proof or complete individual G1-G3/local security evidence. Do not infer failed functional tests from canceled pending campaigns."
+  }
 }
