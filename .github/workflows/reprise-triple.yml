@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/reprise-triple.yml'
       - 'packages/duo-android/**'
+      - 'packages/core-web/src/operations/duo-*.mjs'
+      - 'packages/core-web/test/operations/duo-*.test.mjs'
       - 'packages/core-web/src/inventory/duo-stock-import.mjs'
       - 'packages/core-web/test/duo-stock-import.test.mjs'
       - 'packages/core-web/src/billing/duo-receipt.mjs'
