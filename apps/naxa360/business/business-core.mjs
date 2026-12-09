@@ -215,7 +215,7 @@ export async function applyBusinessCommand(state,ctx,command,ports={}){
  if(a==='crm-export')return {state,result:exportPortfolio(state,ctx,d),changed:false};
  if(a==='policy-preview')return {state,result:configurationPreview(state,ctx,d,validateConfig),changed:false};
  if(a==='field-source-read'){const p=published(state,'field-source-report',d.policyId,d.version);return {state,result:await fieldEvidence(ctx,d,p,ports.collectEvidence),changed:false};}
- if(a==='score-source-read'){const p=published(state,'score-source-preview',d.policyId,d.version),k=published(state,'kpi',p.value.kpiId,p.value.kpiVersion);return {state,result:await scoreEvidence(ctx,d,p,k,typeof ports.preview==='function'?q=>ports.preview(ctx,q):null,ports.atomicScore),changed:false};}
+ if(a==='score-source-read'){const p=published(state,'score-source-preview',d.policyId,d.version),k=published(state,'kpi',p.value.kpiId,p.value.kpiVersion);return {state,result:await scoreEvidence(ctx,d,p,k,typeof ports.preview==='function'?q=>ports.preview(ctx,q):null,ports.atomicScore,state),changed:false};}
  if(a==='formula-simulate')return {state,result:simulateFormula(state,ctx,d),changed:false};
  if(a==='pipeline-forecast'){const p=published(state,'opportunity-enrichment',d.policyId,d.version);return {state,result:await pipelineForecast(state,ctx,d,p,ports.opportunity),changed:false};}
  let opportunityPolicy,nativeOpportunity;

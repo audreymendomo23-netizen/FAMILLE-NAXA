@@ -573,6 +573,17 @@ await check('atomic score policy refuses independent fallback and retains canoni
  assert.equal((await run('score-source-read',d,ctx,{atomicScore:async()=>({status:'FORBIDDEN'})})).status,'FORBIDDEN');
 });
 
+await check('score source uses governed normalization formula and blocks obsolete formula versions',async()=>{
+ const input=id=>({op:'input',id}),constant=value=>({op:'constant',value});
+ const value={inputs:[{id:'achievement',unit:'bps'},{id:'threshold',unit:'scalar'}],outputUnit:'bps',rounding:'half_up',expression:{op:'div',left:{op:'mul',left:input('achievement'),right:constant('10000')},right:input('threshold')}};
+ await publish('score-normalize','formula-studio',value);
+ await publish('formula-score','score-source-preview',{kpiId:'layout-kpi',kpiVersion:1,criteria:[{metricId:'a',weightBps:10000,fullScoreAtBps:8000,normalizationFormula:{id:'score-normalize',version:1}}]});
+ const q={policyId:'formula-score',version:1,asOf:now},ports={preview:async()=>({code:200,body:{status:'PREVIEW',policyId:'target',policyVersion:1,calculation:{status:'OK',achievementBps:'6000',met:false,remaining:4}}})};
+ const a=await run('score-source-read',q,ctx,ports);assert.equal(a.scoreBps,'7500');assert.deepEqual(a.items[0].normalizationFormula,{id:'score-normalize',version:1});
+ await run('policy-save',{id:'score-normalize',kind:'formula-studio',version:2,value:{...value,rounding:'toward_zero'}});
+ await run('policy-publish',{id:'score-normalize',version:2},other);
+ assert.equal((await run('score-source-read',q,ctx,ports)).reason,'SCORE_FORMULA_UNAVAILABLE');
+});
 await check('independent atomic score certification is required before accepting a configured scorecard',async()=>{
  await publish('cert-score','staff-review',{mode:'score',subjectId:'a',subjectProfile:'commercial',reviewerId:'b',reviewerProfile:'supervisor',weights:{results:10000},metrics:null,maxPeriodDays:7});
  await publish('cert-binding','staff-evidence-binding',{reviewPolicyId:'cert-score',reviewVersion:1,sourcePolicyId:'atomic-score',sourceVersion:1,mode:'score',required:true,certificationMode:'atomic-review-required'});

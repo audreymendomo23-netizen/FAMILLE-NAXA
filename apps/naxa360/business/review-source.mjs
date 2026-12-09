@@ -9,6 +9,14 @@ export function validateReviewSource(kind,v){
  need(kind==='staff-evidence-binding'&&exact(v,['reviewPolicyId','reviewVersion','sourcePolicyId','sourceVersion','mode','required',...(Object.hasOwn(v,'certificationMode')?['certificationMode']:[])])&&(!Object.hasOwn(v,'certificationMode')||v.certificationMode==='atomic-review-required'&&v.mode==='score'&&v.required===true)&&id(v.reviewPolicyId)&&ver(v.reviewVersion)&&id(v.sourcePolicyId)&&ver(v.sourceVersion)&&['field','score'].includes(v.mode)&&typeof v.required==='boolean');
 }
 function current(s,kind,id,version){const p=s.policies.find(x=>x.kind===kind&&x.id===id&&x.version===version&&x.status==='published');need(p,'CONFIGURATION_REQUIRED');need(!s.policies.some(x=>x.kind===kind&&x.id===id&&x.status==='published'&&x.version>version),'STALE_REVISION');return p}
+function checkScoreFormulas(s,src,observation){
+ if(src.kind!=='score-source-preview')return;
+ for(const criterion of src.value.criteria){const ref=criterion.normalizationFormula;if(!ref)continue;
+  current(s,'formula-studio',ref.id,ref.version);
+  const item=observation?.items?.find(x=>x.metricId===criterion.metricId);
+  need(item?.normalizationFormula?.id===ref.id&&item.normalizationFormula.version===ref.version,'DATA_UNAVAILABLE');
+ }
+}
 function bindings(s,p){
  const rows=s.policies.filter(x=>x.kind==='staff-evidence-binding'&&x.status==='published'&&!s.policies.some(y=>y.kind===x.kind&&y.id===x.id&&y.status==='published'&&y.version>x.version)&&x.value.reviewPolicyId===p.id&&x.value.reviewVersion===p.version);
  need(rows.length<=1,'CONFIGURATION_REQUIRED');return rows[0]??null;
@@ -32,7 +40,7 @@ export async function attachReviewSource(s,ctx,d,p,ports){
  if(row.mode==='field')observation=await fieldEvidence(ctx,{policyId:src.id,version:src.version,periodStart:row.periodStart,periodEnd:row.periodEnd},src,ports.collectEvidence);
  else {
   const k=current(s,'kpi',src.value.kpiId,src.value.kpiVersion);
-  observation=await scoreEvidence(ctx,{policyId:src.id,version:src.version,asOf:row.periodEnd},src,k,typeof ports.preview==='function'?q=>ports.preview(ctx,q):null,ports.atomicScore);
+  observation=await scoreEvidence(ctx,{policyId:src.id,version:src.version,asOf:row.periodEnd},src,k,typeof ports.preview==='function'?q=>ports.preview(ctx,q):null,ports.atomicScore,s);
  }
  need(observation.status==='OK',observation.status==='FORBIDDEN'?'FORBIDDEN':'DATA_UNAVAILABLE');
  row.sourceEvidence={bindingId:b.id,bindingVersion:b.version,sourcePolicyId:src.id,sourcePolicyVersion:src.version,observedAt:ctx.now,observation:structuredClone(observation),classification:'HISTORICAL_SOURCE_OBSERVATION'};
@@ -45,6 +53,7 @@ export function requireReviewSource(s,p,d){
  const row=(s.staffReviews??[]).find(x=>x.id===d.id&&x.policyId===p.id&&x.version===p.version),e=row?.sourceEvidence;
  need(b.value.mode===p.value.mode&&e&&e.bindingId===b.id&&e.bindingVersion===b.version&&e.sourcePolicyId===b.value.sourcePolicyId&&e.sourcePolicyVersion===b.value.sourceVersion,'DATA_UNAVAILABLE');
  const src=current(s,p.value.mode==='field'?'field-source-report':'score-source-preview',b.value.sourcePolicyId,b.value.sourceVersion);
+ checkScoreFormulas(s,src,e.observation);
  if(b.value.certificationMode==='atomic-review-required'){const cert=row.certification;need(src.value.consistency==='atomic-required'&&(cert?.reviewRevision===row.revision||row.status==='accepted'&&cert?.reviewRevision===d.expectedRevision&&row.revision===d.expectedRevision+1)&&cert.bindingId===b.id&&cert.bindingVersion===b.version&&cert.sourceScoreBps===e.observation.scoreBps&&cert.observedAt===e.observedAt&&cert.reviewerId===p.value.reviewerId,'DATA_UNAVAILABLE');current(s,'kpi',src.value.kpiId,src.value.kpiVersion);}
 }
 
@@ -56,7 +65,7 @@ export function certifyReviewSource(s,ctx,d,p){
  const b=bindings(s,p),e=row.sourceEvidence;
  need(b?.value.certificationMode==='atomic-review-required'&&p.value.mode==='score'&&e?.bindingId===b.id&&e.bindingVersion===b.version&&e.sourcePolicyId===b.value.sourcePolicyId&&e.sourcePolicyVersion===b.value.sourceVersion,'CONFIGURATION_REQUIRED');
  const src=current(s,'score-source-preview',b.value.sourcePolicyId,b.value.sourceVersion);current(s,'kpi',src.value.kpiId,src.value.kpiVersion);
- const observation=e.observation;need(src.value.consistency==='atomic-required'&&observation?.consistency==='SERIALIZABLE_SINGLE_TRANSACTION'&&observation.scoreBps===d.sourceScoreBps&&Array.isArray(observation.items)&&observation.items.length>0&&observation.items.every(x=>Array.isArray(x.factIds)&&x.factIds.length>0),'DATA_UNAVAILABLE');
+ const observation=e.observation;checkScoreFormulas(s,src,observation);need(src.value.consistency==='atomic-required'&&observation?.consistency==='SERIALIZABLE_SINGLE_TRANSACTION'&&observation.scoreBps===d.sourceScoreBps&&Array.isArray(observation.items)&&observation.items.length>0&&observation.items.every(x=>Array.isArray(x.factIds)&&x.factIds.length>0),'DATA_UNAVAILABLE');
  row.revision++;row.certification={classification:'INDEPENDENT_REVIEW_OF_ATOMIC_OBSERVATION_NOT_HR_DECISION',reviewerId:ctx.actorId,certifiedAt:ctx.now,reviewRevision:row.revision,bindingId:b.id,bindingVersion:b.version,sourcePolicyId:src.id,sourcePolicyVersion:src.version,sourceScoreBps:d.sourceScoreBps,observedAt:e.observedAt,reason:d.reason,items:structuredClone(observation.items)};
  row.history.push({decision:'certify-source',at:ctx.now,actorId:ctx.actorId,certification:structuredClone(row.certification)});return {status:'CERTIFIED_REFERENCE',id:row.id,revision:row.revision,classification:row.certification.classification};
 }
