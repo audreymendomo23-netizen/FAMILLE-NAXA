@@ -71,3 +71,6 @@ Preuves 48248799629 8/8 SUCCESS ; 48248799807 SUCCESS ; SQL 48248902401 FAILURE 
 
 ## 09/12/2026 — Chantier commerce / stock transactionnel
 Draft 0003 : catalogue et fournisseurs par site, SKU unique normalisé, réception et vente avec version/ID stables, verrou site puis produit, prix de vente serveur, refus survente/dépassement, journal et agrégats déclaratifs séparés de la trésorerie Mobile Money. Réutilisation des invariants BOOTIK stock et ZIPPLE caisse sans importer les RPC donneurs ; tests SQL intégrés au workflow local. Choix : réception simple avec coût d'achat déclaré ; aucune marge COGS, règlement, commande d'achat complète ou activation réelle avant qualification. Les interfaces, offline et Auth de production restent à raccorder. SMS inchangés. Baseline 13d6e5bccdabf4cdae6f475a6089110102dc9bb8.
+
+### Nouvelle contre-recette
+48250668238 FAILURE, job 148119969145 : syntaxe près de reset, point-virgule manquant après le délimiteur de fin. Reconstruction intégrale du bloc de révocation avec END; puis délimiteur et point-virgule sur ligne dédiée. Aucun retrait d'assertion. Le workflow inclut maintenant 0002 float/commission et 0003 commerce ; les tests métier nouveaux restent non attestés jusqu'à exécution complète.
