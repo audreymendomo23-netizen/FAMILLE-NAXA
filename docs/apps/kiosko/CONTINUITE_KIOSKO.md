@@ -263,3 +263,6 @@ Lease serveur capture 8 h (candidat), brouillon Web AES-GCM/IndexedDB sans écri
 
 ### Rappels CRM et consultation native
 Centre de pilotage Web : calcul automatique des échéances au montage/retour au premier plan et toutes les 60 secondes en présence d'un écran ouvert, contrôle du reçu site/acteur, marquage relancé, erreurs sans faux résultat. Aucun push en arrière-plan ni envoi aux clients. Android : sections services, comptes/échéances, règlements, historique pointage dans lecture native ; écriture service et rappel natif à qualifier séparément. Aucun SMS ni production.
+
+### Portage natif services
+Android Compose : création service, liaison compte client/échéance, déclaration de règlement avec référence facultative, canal, date réelle et version issue du compte, validation stricte des reçus sans confirmation fournisseur, journal durable Room/Keystore existant. Historique pointage repris. Revue service, commission et relances natives encore distinctes. Tests JVM supplémentaires ajoutés, recette appareil et paiement réel non attestés.
