@@ -127,6 +127,7 @@ export const referencePhotos=[
 ];
 export const normalizeName=s=>String(s??'').normalize('NFD').replace(/\p{M}+/gu,'').trim().toLowerCase();
 export const menuPhoto=name=>referencePhotos.find(x=>x.aliases.some(a=>normalizeName(a)===normalizeName(name)))??null;
-export const menuFamilies=['Porc','Poulet','Poisson','Brochettes','Omelettes'];
+export const grillFamilies=['Porc','Poulet','Poisson','Brochettes','Omelettes'];
+export const menuFamilies=[...grillFamilies,'Accompagnements'];
 export function classicRows(items,publicMenu=false){return (Array.isArray(items)?items:[]).filter(x=>x&&typeof x.id==='string'&&typeof x.name==='string'&&menuFamilies.includes(x.family)&&Number.isSafeInteger(x.price)&&x.price>0&&x.active!==false).map(x=>({id:x.id,name:x.name,family:x.family,price:x.price,available:publicMenu?x.available===true:Number.isSafeInteger(x.remaining)&&x.remaining>0}));}
 export function publicMenuLink(qr,origin){if(typeof qr!=='string'||!/^[A-Za-z0-9_-]{32,128}$/.test(qr))return null;try{const u=new URL(origin);if(u.protocol!=='https:'&&!(u.protocol==='http:'&&['localhost','127.0.0.1'].includes(u.hostname)))return null;return u.origin+'/#connect='+qr}catch{return null}}
