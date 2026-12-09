@@ -194,6 +194,8 @@ jobs:
       - run: node apps/naxa360/collect/collect-vertical.test.mjs
       - run: psql -v ON_ERROR_STOP=1 -f apps/naxa360/db/session-directory-reference.sql -f apps/naxa360/db/session-directory-fixture.sql
       - run: node apps/naxa360/collect/signed-collect-reference.test.mjs
+      - run: psql -v ON_ERROR_STOP=1 -f apps/naxa360/db/form-studio-reference.sql
+      - run: node apps/naxa360/collect/form-studio-reference.test.mjs
   collect-browser:
     runs-on: ubuntu-24.04
     services:

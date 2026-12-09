@@ -1,6 +1,7 @@
 // Adapted SyncEnvelope / queue semantics: app isolated, tenant + actor + device scoped.
 // Server-only disposable reference. Never accept a client-selected database login.
 import {createHash} from 'node:crypto';
+import {validateFields} from './form-schema.mjs';
 import {connect} from '../api/postgres-reference.mjs';
 const lit=v=>"convert_from(decode('"+Buffer.from(String(v),'utf8').toString('hex')+"','hex'),'UTF8')";
 const j=v=>lit(JSON.stringify(v))+'::jsonb';
@@ -11,25 +12,6 @@ const obj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v)&&Object.getPrototy
 const exact=(v,k)=>obj(v)&&Object.keys(v).length===k.length&&k.every(x=>Object.hasOwn(v,x));
 const positive=v=>Number.isSafeInteger(v)&&v>0;
 const canonical=v=>JSON.stringify(v,(_,x)=>obj(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,x[k]])):x);
-function validateFields(fields,payload){
- if(!Array.isArray(fields)||!fields.length||!obj(payload))throw Error('INVALID_FORM');
- const seen=new Set();
- for(const f of fields){
-  if(!obj(f)||!id(f.id)||seen.has(f.id)||typeof f.required!=='boolean'||!['text','integer','choice','boolean'].includes(f.type))throw Error('INVALID_FORM');
-  seen.add(f.id);
-  if(f.type==='text'&&(!exact(f,['id','type','required','maxLength'])||!positive(f.maxLength)))throw Error('INVALID_FORM');
-  if(f.type==='integer'&&(!exact(f,['id','type','required','min','max'])||!Number.isSafeInteger(f.min)||!Number.isSafeInteger(f.max)||f.min>f.max))throw Error('INVALID_FORM');
-  if(f.type==='choice'&&(!exact(f,['id','type','required','choices'])||!Array.isArray(f.choices)||!f.choices.length||!f.choices.every(id)||new Set(f.choices).size!==f.choices.length))throw Error('INVALID_FORM');
-  if(f.type==='boolean'&&!exact(f,['id','type','required']))throw Error('INVALID_FORM');
-  if(!Object.hasOwn(payload,f.id)){if(f.required)return false;continue;}
-  const v=payload[f.id];
-  if(f.type==='text'&&(typeof v!=='string'||v.trim()===''||v.length>f.maxLength))return false;
-  if(f.type==='integer'&&(!Number.isSafeInteger(v)||v<f.min||v>f.max))return false;
-  if(f.type==='choice'&&!f.choices.includes(v))return false;
-  if(f.type==='boolean'&&typeof v!=='boolean')return false;
- }
- return Object.keys(payload).every(k=>seen.has(k));
-}
 export async function ingestCollectReference({role,principal,event,asOf}){
  const invalid={status:'REJECTED',reason:'INVALID_EVENT',...(id(event?.eventId)?{eventId:event.eventId}:{})};
  if(!/^n360_collect_[a-z0-9_]+$/.test(role)||!exact(principal,['tenantId','actorId','deviceId'])||!Object.values(principal).every(id)||!date(asOf))throw Error('INVALID_SERVER_CONTEXT');
