@@ -132,3 +132,7 @@ Date : 09/12/2026. Base comparative 203f78b38e4a5d672db58a3d6dd8b6d4ee3a0207; r�
 5. Web et Android : conserver composants et parcours existants, brancher un domaine à la fois, pas de confirmation fictive.
 6. Intégrations : contrats propriétaires vérifiés, aucune propagation anticipée.
 7. Qualification : exécuter tous tests Node, intégration réelle PostgreSQL, négatifs tenant/session, navigateur, instrumentation Android. Pas de vert global sans preuve.
+
+
+### Industrialisation — raccordement aux moteurs acquis (09/12/2026)
+Quatre handlers serveur candidats raccordés aux moteurs existants (linge, nettoyage/inspection chambre, cycle cours simple, retour bibliothèque), sans duplication. Adaptateur commun vérifie intention préchargée et verrouillée, acteur/appareil/application/organisation/site/agrégat/version/type; mapping schoolId=siteId à valider avec registre réel. Les opérations à effet multi-agrégat (check-in/out, blocage chambre, remplacement complexe) restent désactivées dans ce premier raccordement. 6/6 tests isolés de l'adaptateur avec moteur simulé; 7 tests Node d'intégration aux vrais moteurs écrits, non exécutés ici. Pas d'API exposée, pas d'implémentation DB de loadVerifiedIntent/commitTransition, aucun accès production. Pas de modification UI/Android dans cette passe. Maintenir les acquis existants et qualifier le chemin réel avant élargissement.
