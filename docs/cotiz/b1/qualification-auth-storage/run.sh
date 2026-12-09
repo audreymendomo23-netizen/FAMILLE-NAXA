@@ -21,6 +21,11 @@ p=Path('supabase/config.toml');s=p.read_text()
 pat=r'(?m)^\[auth\.mfa\.totp\]\s*\n(?:(?!^\[)[^\n]*\n)*'
 assert len(list(re.finditer(pat,s)))==1
 s=re.sub(pat,'[auth.mfa.totp]\nenroll_enabled = true\nverify_enabled = true\n\n',s)
+# CLI 2.75 uses [inbucket]. This recipe does not exercise SMTP; disable the unused listener explicitly.
+mail=r'(?m)(^\[inbucket\][ \t]*\n(?:(?!^\[)[^\n]*\n)*?^enabled[ \t]*=[ \t]*)true\b'
+s,n=re.subn(mail,r'\g<1>false',s)
+assert n==1 or tomllib.loads(s).get('inbucket',{}).get('enabled') is False
+assert tomllib.loads(s)['inbucket']['enabled'] is False
 assert tomllib.loads(s)['auth']['mfa']['totp']['verify_enabled']
 p.write_text(s)
 PY
