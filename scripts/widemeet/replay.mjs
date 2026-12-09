@@ -1251,13 +1251,51 @@ try{
  await hp.getByRole("navigation").getByRole("button",{name:"Chat",exact:true}).click();
  await hp.getByRole("button",{name:"Messages privés",exact:true}).click();
  const wmVisibilityControl=hp.getByLabel("Afficher mon statut En ligne",{exact:true});
- await wmVisibilityControl.waitFor();assert.equal(await wmVisibilityControl.isChecked(),false);
- await wmVisibilityControl.check();await hp.waitForFunction(()=>[...document.querySelectorAll("label")].some(l=>l.textContent.includes("Afficher mon statut En ligne")&&l.querySelector("input")?.checked&&!l.querySelector("input")?.disabled));
- await wmVisibilityControl.uncheck();await hp.waitForFunction(()=>[...document.querySelectorAll("label")].some(l=>l.textContent.includes("Afficher mon statut En ligne")&&!l.querySelector("input")?.checked&&!l.querySelector("input")?.disabled));
- const wmOnly=hp.getByLabel("En ligne uniquement",{exact:true});await wmOnly.check();
- await hp.waitForFunction(()=>[...document.querySelectorAll("label")].some(l=>l.textContent.includes("En ligne uniquement")&&l.querySelector("input")?.checked&&!l.querySelector("input")?.disabled));
- assert.equal(await hp.locator(`button[data-member-id="${g.id}"]`).count(),0);
- await wmOnly.uncheck();
+ // This is a server-confirmed controlled input, not an optimistic local checkbox.
+ // Click once and assert the actual response, then the settled UI and independent account read.
+ const wmSettled=(label,checked)=>hp.waitForFunction(({label,checked})=>[...document.querySelectorAll("label")].some(l=>l.textContent.trim()===label&&l.querySelector("input")?.checked===checked&&!l.querySelector("input")?.disabled),{label,checked},{timeout:20000});
+ const wmResponse=(action,key,value)=>hp.waitForResponse(r=>{
+  const req=r.request();if(req.method()!=="POST"||!req.url().endsWith("/widemeet-auth/identity"))return false;
+  const p=req.postDataJSON();return p?.action===action&&p?.data?.[key]===value;
+ },{timeout:20000});
+ async function wmChangeVisibility(visible){
+  await wmSettled("Afficher mon statut En ligne",!visible);
+  const [response]=await Promise.all([wmResponse("center-presence-save","visible",visible),wmVisibilityControl.click()]);
+  assert.equal(response.status(),200);assert.equal((await response.json()).visible,visible);
+  await wmSettled("Afficher mon statut En ligne",visible);
+  assert.equal(await wmVisibilityControl.isChecked(),visible);
+  assert.equal((await centerOk(independentHost.access_token,"presence",{})).visible,visible);
+  assert.equal((await wmOnline(gs.access_token,h.id)).online,visible);
+ }
+ await wmChangeVisibility(true);
+ await wmChangeVisibility(false);
+ const wmOnly=hp.getByLabel("En ligne uniquement",{exact:true});
+ const wmGuest=hp.locator(`button[data-member-id="${g.id}"]`);
+ async function wmChangeFilter(onlineOnly){
+  await wmSettled("En ligne uniquement",!onlineOnly);
+  const [response]=await Promise.all([wmResponse("center-contacts","online_only",onlineOnly),wmOnly.click()]);
+  assert.equal(response.status(),200);
+  const result=await response.json();
+  await wmSettled("En ligne uniquement",onlineOnly);
+  assert.equal(await wmOnly.isChecked(),onlineOnly);
+  return result.items;
+ }
+ // Prove the filter both includes an explicitly visible colleague and excludes that same
+ // colleague after opt-out, without changing the underlying permission or spoofing a response.
+ assert.equal((await centerOk(gs.access_token,"presence-save",{visible:true})).visible,true);
+ try{
+  const shown=await wmChangeFilter(true);
+  assert.ok(shown.some(x=>x.member_id===g.id&&x.online===true));
+  await wmGuest.waitFor({state:"visible"});
+ }finally{assert.equal((await centerOk(gs.access_token,"presence-save",{visible:false})).visible,false)}
+ const [hiddenResponse]=await Promise.all([wmResponse("center-contacts","online_only",true),hp.getByRole("button",{name:"Actualiser les contacts",exact:true}).click()]);
+ assert.equal(hiddenResponse.status(),200);
+ assert.equal((await hiddenResponse.json()).items.some(x=>x.member_id===g.id),false);
+ await wmSettled("En ligne uniquement",true);
+ await wmGuest.waitFor({state:"detached"});
+ const all=await wmChangeFilter(false);
+ assert.ok(all.some(x=>x.member_id===g.id&&x.online===false));
+ await wmGuest.waitFor({state:"visible"});
  pass("PASS V2 Chromium presence privacy and online contact filter");
  await hp.getByLabel("Rechercher un contact",{exact:true}).fill("staff");await hp.getByRole("button",{name:"Rechercher",exact:true}).click();const staffContact=hp.locator(`button[data-member-id="${g.id}"]`);await staffContact.waitFor();assert.match(await staffContact.innerText(),/^Replay staff(?: · \d+ non lus)?$/);await staffContact.click();
  await hp.getByRole("heading",{name:"Replay staff",exact:true}).getByRole("button").click();
