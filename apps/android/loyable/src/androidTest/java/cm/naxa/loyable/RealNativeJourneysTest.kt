@@ -633,6 +633,19 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
    maintenance.pending.value="synthetic event"
    assertEquals("",TenantMaintenanceDraft().title.value)
    assertEquals("",TenantMaintenanceDraft().pending.value)
+   val b5Property=B5RootMemory()
+   val b5Services=B5RootMemory()
+   val listing=b5Property.page("listings")
+   listing.values.value=mapOf("title" to "synthetic draft")
+   listing.pendingId.value="synthetic event"
+   listing.actionOp.value="n5_listing_create"
+   b5Property.selected.value="listings"
+   assertSame(listing,b5Property.page("listings"))
+   assertTrue(b5Property.page("market").values.value.isEmpty())
+   assertTrue(b5Services.page("listings").values.value.isEmpty())
+   assertEquals("",b5Services.page("listings").pendingId.value)
+   assertNull(B5RootMemory().page("listings").actionOp.value)
+   assertEquals("",B5RootMemory().selected.value)
    assertEquals(listOf(0,7,8),livingAdvancedTabs(false,LivingSections.propertyAdvanced))
    assertEquals(listOf(1,3,4,6),livingAdvancedTabs(false,LivingSections.financeAdvanced))
   }
