@@ -4565,7 +4565,7 @@
   ],
   "lastClosureReview": {
     "date": "2026-12-09",
-    "baseSha": "7c0ab3ec433b1fca55ae1babe3e4aec04c04b821",
+    "baseSha": "fcf28830b5a90d29c3d942f90ff17ee82e162725",
     "verdict": "OPEN",
     "inventory": 76,
     "candidateEvidenceRequirements": 76,
@@ -4578,7 +4578,7 @@
     "priorAndroidFailure": "Maven HTTP 429 dependency resolution",
     "priorInstrumentedRun": 48342979415,
     "priorInstrumentedStatus": "in_progress",
-    "latestRun": 48400057252,
+    "latestRun": 48401181755,
     "latestStatus": "in_progress",
     "qualificationRule": "Candidate association is not coverage of every subcriterion; verify exact revision, role, UI, replay and scope before green.",
     "correctedWebRun": 48352823334,
@@ -4589,10 +4589,10 @@
     "latestWebPassed": 183,
     "latestWebTotal": 183,
     "latestWebFailure": "cl02_exchange.test.mjs:9 reads optional orders before first market command; use marketState projection; keep no-mutation and atomicity assertions",
-    "latestAndroidStatus": "in_progress",
-    "latestAndroidJob": 148487135603,
+    "latestAndroidStatus": "success",
+    "latestAndroidJob": 148651015783,
     "latestInstrumentedStatus": "in_progress",
-    "latestInstrumentedJob": 148495706383,
+    "latestInstrumentedJob": 148653284231,
     "latestQualifiedAppSha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
     "latestWebBrowserScripts": 13,
     "bothPlatformTestCandidates": 76,
@@ -4600,7 +4600,7 @@
     "reviewedContractRequirements": 76,
     "priorQualifiedRun": 48396207326,
     "gatePolicy": "No promotion from collective success or document review; require exact SHA and all applicable individual gates.",
-    "latestWebJob": 148646968786,
+    "latestWebJob": 148651015642,
     "priorParityRun": 48398393442,
     "priorParityGeneralJobs": "5/5 success",
     "priorParityAndroidJob": 148641041406,
@@ -4608,8 +4608,8 @@
     "priorCancelledRun": 48399252982,
     "priorCancelledAndroidStatus": "cancelled",
     "crossCuttingQualification": {
-      "G2": "Web 100 synthetic offline operations passed; new Room test 100 persistent operations and four reopen checkpoints added; real 72h not demonstrated.",
-      "G3": "Web shell 360/768/1200 and keyboard passed previously; new 200% text reflow proxy and native large font navigation/profile scroll added, not yet qualified; TalkBack/device and full translation remain open."
+      "G2": "100 synthetic Web operations and backup/recovery passed. Android 100 persistent commands test compiled into instrumentation APK; runtime result pending. Actual 72h not proved.",
+      "G3": "Web 200% root text scaling proxy passed at 360/768/1200 and all 4 tabs; Android build passed, new accessibility-tree navigation test at system font scale 2.0 added, not executed. TalkBack, full business translation, actual device and full forms remain open."
     }
   }
 }
