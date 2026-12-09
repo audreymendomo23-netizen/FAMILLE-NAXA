@@ -23,4 +23,5 @@ await check('excess lifetime rejected',async()=>assert.equal(await verify(token(
 await check('client claims cannot select tenant or role',async()=>{const p=await verify(token({tenantId:'B',role:'admin',deviceId:'wrong'}));assert.equal(p.tenantId,'A');assert.equal(p.deviceId,'phone');assert.equal(p.role,undefined)});
 await check('revoked session rejected',async()=>{active=false;assert.equal(await verify(token()),null)});
 await check('invalid token rejected',async()=>assert.equal(await verify('invalid'),null));
+await check('expiry during directory lookup fails closed',async()=>{let time=now;const delayed=createIdentityVerifier({issuer:claims.iss,audience:claims.aud,keys:{k1:publicKey.export({type:'spki',format:'pem'})},resolveSession:async q=>{time=now+61;return {...q,active:true,tenantId:'A',deviceId:'phone'}},clock:()=>time*1000,maxAgeSeconds:120,clockSkewSeconds:0});assert.equal(await delayed(token()),null)});
 console.log('NAXA360_IDENTITY_PASS '+n);

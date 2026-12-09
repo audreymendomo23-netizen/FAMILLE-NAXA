@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {createCollectTransport} from './collect-transport.mjs';
+const event={eventId:'event-1'},getToken=async()=> 'synthetic-token';
+const send=(code,body)=>createCollectTransport({tenantId:'A',getToken,fetcher:async()=>new Response(JSON.stringify(body),{status:code})})(event);
+assert.equal((await send(201,{status:'ACKNOWLEDGED',eventId:'event-1'})).status,'ACKNOWLEDGED');
+assert.equal((await send(409,{status:'CONFLICT',eventId:'event-1'})).status,'CONFLICT');
+assert.equal((await send(422,{status:'REJECTED',eventId:'event-1'})).status,'REJECTED');
+await assert.rejects(()=>send(403,{status:'REJECTED',reason:'FORBIDDEN'}),/TRANSPORT_UNCONFIRMED/);
+await assert.rejects(()=>send(409,{status:'CONFLICT',eventId:'other'}),/TRANSPORT_UNCONFIRMED/);
+await assert.rejects(()=>send(422,{status:'REJECTED',eventId:'other'}),/TRANSPORT_UNCONFIRMED/);
+await assert.rejects(()=>send(401,{status:'UNAUTHENTICATED'}),/TRANSPORT_UNCONFIRMED/);
+console.log('NAXA360_COLLECT_TRANSPORT_PASS 7');

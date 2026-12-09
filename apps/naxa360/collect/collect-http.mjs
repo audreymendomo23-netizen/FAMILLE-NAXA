@@ -21,6 +21,7 @@ export function createCollectHandler({authenticate,roleFor,clock=()=>new Date(),
    let total=0;const chunks=[];
    while(true){const part=await reader.read();if(part.done)break;total+=part.value.byteLength;if(total>65536){await reader.cancel();return json(413,{status:'PAYLOAD_TOO_LARGE'});}chunks.push(part.value);}
    let event;try{const bytes=new Uint8Array(total);let pos=0;for(const c of chunks){bytes.set(c,pos);pos+=c.length;}event=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));}catch{return json(400,{status:'INVALID_REQUEST'});}
+   if(!id(event?.eventId))return json(400,{status:'INVALID_REQUEST'});
    const now=clock();if(!(now instanceof Date)||!Number.isFinite(now.getTime()))throw Error('INVALID_CLOCK');
    // Never take role, identity or server time from request body.
    const p={tenantId:principal.tenantId,actorId:principal.actorId,deviceId:principal.deviceId};

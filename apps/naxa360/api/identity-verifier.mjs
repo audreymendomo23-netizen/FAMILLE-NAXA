@@ -16,6 +16,8 @@ export function createIdentityVerifier({issuer,audience,keys,resolveSession,cloc
   if(!Number.isSafeInteger(now)||!plain(p)||p.iss!==issuer||!(p.aud===audience||Array.isArray(p.aud)&&p.aud.every(x=>typeof x==='string')&&p.aud.includes(audience))||!id(p.sub)||!id(p.sid)||![p.iat,p.exp].every(Number.isSafeInteger)||p.exp<=p.iat||p.exp-p.iat>maxAgeSeconds||p.iat>now+clockSkewSeconds||p.exp<=now-clockSkewSeconds||now-p.iat>maxAgeSeconds+clockSkewSeconds||(p.nbf!==undefined&&(!Number.isSafeInteger(p.nbf)||p.nbf>now+clockSkewSeconds||p.nbf>=p.exp)))return null;
   // Current session, tenant and device are resolved by server-owned data, never token role claims.
   const session=await resolveSession({subject:p.sub,sessionId:p.sid});
+  const after=Math.floor(clock()/1000);
+  if(!Number.isSafeInteger(after)||after<now||p.exp<=after-clockSkewSeconds||after-p.iat>maxAgeSeconds+clockSkewSeconds)return null;
   if(!session||session.active!==true||session.subject!==p.sub||session.sessionId!==p.sid||!id(session.tenantId)||!id(session.deviceId))return null;
   return {subject:p.sub,actorId:p.sub,tenantId:session.tenantId,deviceId:session.deviceId,sessionId:p.sid};
  }catch{return null;}};
