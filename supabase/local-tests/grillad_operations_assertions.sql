@@ -27,6 +27,15 @@ select set_config('request.jwt.claims','{"session_id":"c1000000-0000-0000-0000-0
 do $test$ declare o uuid:=current_setting('grillad.test.org')::uuid;s uuid:=current_setting('grillad.test.site')::uuid;i uuid:=gen_random_uuid();e uuid:=gen_random_uuid();l jsonb;v jsonb;d date:=(now() at time zone 'Africa/Douala')::date;
 begin
  if jsonb_array_length(public.grillad_workspace())<>1 then raise exception 'workspace after payment';end if;
+ v:=public.grillad_employee_delegation_authority(o,s);
+ if v->>'role' is distinct from 'owner' or v->>'actor' is distinct from auth.uid()::text or v->>'org' is distinct from o::text or v->>'plan' is distinct from 'grillad_premium_month' or v->'sites' is distinct from jsonb_build_array(s::text) then raise exception 'delegation authority';end if;
+ if public.grillad_organization_preference(o,s,null,null) is distinct from '{"mode":null,"revision":0}'::jsonb then raise exception 'initial preference';end if;
+ v:=public.grillad_organization_preference(o,s,'team',0);
+ if v is distinct from '{"mode":"team","revision":1}'::jsonb or public.grillad_organization_preference(o,s,'team',0) is distinct from v or public.grillad_organization_preference(o,s,null,null) is distinct from v then raise exception 'preference write/replay';end if;
+ begin perform public.grillad_organization_preference(o,s,'solo',0);raise exception 'stale preference accepted';exception when serialization_failure then null;end;
+ if public.grillad_organization_preference(o,s,'multisite',1) is distinct from '{"mode":"multisite","revision":2}'::jsonb then raise exception 'premium preference';end if;
+ begin perform public.grillad_employee_delegation_authority(o,gen_random_uuid());raise exception 'foreign delegation scope';exception when insufficient_privilege then null;end;
+ begin perform public.grillad_organization_preference(o,gen_random_uuid(),null,null);raise exception 'foreign preference scope';exception when insufficient_privilege then null;end;
  if (public.grillad_menu_design_read(o,s)->>'revision')::int<>0 then raise exception 'menu initial revision';end if;
  v:=public.grillad_menu_design_write(o,s,0,'{"title":"Carte test","accent":"#C2410C","photos":true,"logo":null,"cover":null}',true);
  if (v->>'revision')::int<>1 or (v->>'published_revision')::int<>1 then raise exception 'menu publish';end if;
