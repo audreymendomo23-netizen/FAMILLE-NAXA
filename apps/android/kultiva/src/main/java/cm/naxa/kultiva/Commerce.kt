@@ -4,7 +4,7 @@ import kotlinx.serialization.Serializable
 import java.math.BigInteger
 
 @Serializable data class OfferRecord(val id:String,val farmId:String,val lotId:String,val title:String,val quantityG:Long,val priceXafPerKg:Long,val state:String="open",val version:Int=1)
-@Serializable data class OrderRecord(val id:String,val farmId:String,val offerId:String,val lotId:String,val buyerAlias:String,val quantityG:Long,val totalXaf:Long,val state:String="reserved",val paymentState:String="unverified",val version:Int=1,val deliveryReference:String?=null,val deliveredG:Long?=null,val deliveredXaf:Long?=null,val deliveryParts:List<NativeDeliveryPart> = emptyList())
+@Serializable data class OrderRecord(val id:String,val farmId:String,val offerId:String,val lotId:String,val buyerAlias:String,val quantityG:Long,val totalXaf:Long,val state:String="reserved",val paymentState:String="unverified",val version:Int=1,val deliveryReference:String?=null,val deliveredG:Long?=null,val deliveredXaf:Long?=null,val deliveryParts:List<NativeDeliveryPart> = emptyList(),val remainderCancelReference:String?=null)
 @Serializable data class NativeDeliveryPart(val quantityG:Long,val amountXaf:Long,val reference:String)
 data class FarmTwinSnapshot(val plots:Int,val activeCycles:Int,val unallocatedHarvestG:String,val reservedOrders:Int,val deliveredOrders:Int,val deliveredValueXaf:String,val next:String)
 object Commerce {
@@ -26,7 +26,7 @@ object Commerce {
     fun availableLot(s:FarmState,farmId:String,lotId:String):Long? {
         val h=s.events.find{it.id==lotId&&it.farmId==farmId&&it.type=="harvest"&&it.unit=="g"}?:return null
         val quantity=h.quantity?:return null
-        val free=BigInteger.valueOf(quantity)-sum(s.offers.filter{it.farmId==farmId&&it.lotId==lotId&&it.state=="open"}.map{it.quantityG})-sum(s.orders.filter{it.farmId==farmId&&it.lotId==lotId&&s.offers.any{o->o.id==it.offerId&&o.farmId==farmId&&o.state=="closed"}}.map{deliveredG(it)})
+        val free=BigInteger.valueOf(quantity)-sum(s.offers.filter{it.farmId==farmId&&it.lotId==lotId&&it.state=="open"}.map{it.quantityG})-sum(s.orders.filter{it.farmId==farmId&&it.lotId==lotId&&s.offers.any{o->o.id==it.offerId&&o.farmId==farmId&&o.state=="closed"}}.map{deliveredG(it)})-sum(s.nativeBatches.filter{it.farmId==farmId&&it.lotId==lotId}.map{it.inputG})
         return if(free.signum()>=0)free.toLong() else null
     }
     fun availableOffer(s:FarmState,o:OfferRecord):Long? {
@@ -77,7 +77,7 @@ object Commerce {
             }
             "order.cancelRemainder"->{
                 if(order==null||order.state!="partial"||order.version!=c.expectedVersion||!label(c.reference)||deliveredG(order)<=0||deliveredG(order)>=order.quantityG)return no("INVALID_REMAINDER")
-                orders=orders.map{if(it.id==order.id)it.copy(state="remainder_cancelled",version=it.version+1)else it}
+                orders=orders.map{if(it.id==order.id)it.copy(state="remainder_cancelled",version=it.version+1,remainderCancelReference=c.reference.trim())else it}
                 offers=offers.map{if(it.id==order.offerId&&it.farmId==c.farmId)it.copy(version=it.version+1)else it}
             }
             "order.cancel","order.deliver"->{

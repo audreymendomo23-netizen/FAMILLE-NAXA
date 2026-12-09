@@ -1,0 +1,30 @@
+package cm.naxa.kultiva
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.unit.dp
+import java.util.UUID
+private fun factoryId()=UUID.randomUUID().toString()
+@Composable fun NativeFactoryPanel(s:FarmState,farmId:String,enabled:Boolean,submit:(FarmCommand)->Unit){
+ var product by rememberSaveable{mutableStateOf("")};var input by rememberSaveable{mutableStateOf("")};var output by rememberSaveable{mutableStateOf("")};var reference by rememberSaveable{mutableStateOf("")}
+ var date by rememberSaveable{mutableStateOf(java.text.SimpleDateFormat("yyyy-MM-dd",java.util.Locale.US).format(java.util.Date()))}
+ var temp by rememberSaveable{mutableStateOf("")}
+ Column(verticalArrangement=Arrangement.spacedBy(4.dp)){
+  Text("Transformation et chaîne du froid",style=MaterialTheme.typography.titleLarge);Text("Contrôles déclaratifs locaux, sans certification sanitaire.")
+  OutlinedTextField(product,{product=it.take(120)},label={Text("Produit transformé")})
+  OutlinedTextField(input,{input=it.take(16)},label={Text("Entrée (g)")})
+  OutlinedTextField(output,{output=it.take(16)},label={Text("Sortie (g)")})
+  OutlinedTextField(reference,{reference=it.take(120)},label={Text("Référence du contrôle")})
+  OutlinedTextField(date,{date=it.take(10)},label={Text("Date AAAA-MM-JJ")})
+  OutlinedTextField(temp,{temp=it.take(6)},label={Text("Température (dixièmes °C)")})
+  s.events.filter{it.farmId==farmId&&it.type=="harvest"&&(Commerce.availableLot(s,farmId,it.id)?:0)>0}.forEach{h->Text(h.note+" · "+Commerce.availableLot(s,farmId,h.id)+" g disponibles");Button(enabled=enabled,onClick={submit(FarmCommand(factoryId(),"factory.batch.create",farmId,factoryId(),name=product,lotId=h.id,date=date,reference=reference,studioValue=input.toLongOrNull()?:-1L,studioSecond=output.toLongOrNull()?:-1L))}){Text("Transformer ce lot")}}
+  s.nativeBatches.filter{it.farmId==farmId}.forEach{b->
+   Text(b.product+" · "+b.outputG+" g · pertes "+(b.inputG-b.outputG)+" g · "+b.quality)
+   if(b.quality=="held")listOf("released_declared" to "Déclarer la libération","rejected" to "Rejeter").forEach{(v,l)->OutlinedButton(enabled=enabled,onClick={submit(FarmCommand(factoryId(),"factory.batch.review",farmId,b.id,date=date,type=v,reference=reference,expectedVersion=b.version))}){Text(l)}}
+   if(b.quality=="released_declared")OutlinedButton(enabled=enabled,onClick={submit(FarmCommand(factoryId(),"factory.batch.hold",farmId,b.id,date=date,reference=reference,expectedVersion=b.version))}){Text("Remettre en quarantaine")}
+   Button(enabled=enabled,onClick={submit(FarmCommand(factoryId(),"factory.cold.record",farmId,factoryId(),plotId=b.id,date=date,reference=reference,studioValue=temp.toLongOrNull()?:Long.MIN_VALUE))}){Text("Consigner la température")}
+   s.nativeCold.filter{it.farmId==farmId&&it.batchId==b.id}.forEach{Text(it.date+" · "+it.temperatureDeciC/10.0+" °C · conformité non évaluée")}
+  }
+ }
+}

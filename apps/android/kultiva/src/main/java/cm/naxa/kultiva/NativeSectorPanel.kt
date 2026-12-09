@@ -35,6 +35,7 @@ private fun sectorId()=UUID.randomUUID().toString()
  s.nativeFish.filter{it.farmId==farmId}.forEach{f->Text(f.species+" · "+f.count+" poissons · "+(f.end?:"Actif"));if(f.end==null){Button(enabled=enabled,onClick={submit(FarmCommand(sectorId(),"sector.fish.event",farmId,f.id,date=date,type=fishType,reference=reference,studioValue=q,expectedVersion=f.version))}){Text("Consigner événement piscicole")};if(f.count==0L)Button(enabled=enabled,onClick={submit(FarmCommand(sectorId(),"sector.fish.close",farmId,f.id,date=date,expectedVersion=f.version))}){Text("Clôturer le cycle")}}}
  s.nativeSectorEvents.filter{it.farmId==farmId}.takeLast(10).forEach{Text(it.date+" · "+it.type+" · "+it.quantity+" · "+it.note)}
  NativeOrganizationPanel(s,farmId,enabled,submit)
+ NativeFactoryPanel(s,farmId,enabled,submit)
  Text("Finance déclarative",style=MaterialTheme.typography.titleMedium)
  listOf("expense" to "Dépense","income" to "Recette","budget" to "Budget","receivable" to "Créance","payable" to "Dette").forEach{(v,l)->OutlinedButton(onClick={financeType=v}){Text((if(financeType==v)"✓ " else "")+l)}}
  Button(enabled=enabled,onClick={submit(FarmCommand(sectorId(),"sector.finance.record",farmId,sectorId(),date=date,type=financeType,reference=reference,studioValue=q))}){Text("Enregistrer déclaration financière")}

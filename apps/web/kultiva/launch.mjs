@@ -1985,3 +1985,10 @@ export function financePeriod(s,farmId,start,end){
  const convert=x=>Object.fromEntries(keys.map(k=>[k,x[k].toString()]));
  return {start,end,declared:convert(declared),locked:convert(locked),balanceDeclared:(declared.income-declared.expense).toString(),budgetRemaining:(declared.budget-declared.expense).toString(),entries:rows.length,lockedEntries:rows.filter(x=>x.decision==='locked_declaration').length,verified:false,posted:false};
 }
+
+export function commercialReconciliation(s,farmId){
+ if(!s.farms.some(x=>x.id===farmId))return null;
+ const orders=(s.orders??[]).filter(x=>x.farmId===farmId);
+ const journal=dossiers(s).filter(x=>x.farmId===farmId&&x.domain==='payment'&&x.status!=='cancelled');
+ return {orders:orders.map(o=>{const delivered=o.deliveredXaf??(o.state==='delivered'?o.totalXaf:0);const intents=journal.filter(x=>x.fields.f0===o.id);return {orderId:o.id,deliveredXaf:String(delivered),intentionCount:intents.length,duplicateIntent:intents.length>1,declaredPaymentXaf:intents.reduce((n,x)=>n+BigInt(x.fields.f1),0n).toString(),verifiedPayment:false};}),verified:false,posted:false};
+}
