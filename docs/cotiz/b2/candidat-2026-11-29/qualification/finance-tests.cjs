@@ -1,6 +1,10 @@
  let b2cycle,b2ob,b2decl,b2group,b2controller,b2member,b2memberId,b2controllerId;
  await check('B2_01_SCOPE_CYCLE_PARTS_FROZEN',async()=>{
- const a=await reg('108'),b=await reg('109');b2member=a.access_token;b2controller=b.access_token;b2memberId=jwt(b2member).sub;b2controllerId=jwt(b2controller).sub;
+ // B1 owns suffixes 101–108; B2 must never reuse an existing fixture identity.
+ const reservedB2Phones=['+237000000208','+237000000209'];
+ const collision=await db.query('select count(*)::int as n from public.cz_b1_profiles where phone=any($1::text[])',[reservedB2Phones]);
+ assert.equal(collision.rows[0].n,0,'B2 fixture identities must be unused before registration');
+ const a=await reg('208'),b=await reg('209');b2member=a.access_token;b2controller=b.access_token;b2memberId=jwt(b2member).sub;b2controllerId=jwt(b2controller).sub;
  await db.query('update public.cz_b1_profiles set verified=true,phone_verified=true where id=any($1::uuid[])',[[b2memberId,b2controllerId]]);
  b2group=(await ok('group_draft',{...dossier,name:'B2 Fixture',capacity_max:4,capacity_target:3},uiToken)).id;
  await ok('group_submit',{group_id:b2group},uiToken);await db.query("update public.cz_b1_agents set role='groups' where id=$1",[agId]);
@@ -250,7 +254,7 @@
  await check('B2_21_BROWSER_GROUPED_ALLOCATION_AND_PRIVATE_REMINDER',async()=>{
  const ctx=await browser.newContext({ignoreHTTPSErrors:true,viewport:{width:390,height:844},acceptDownloads:true});try{
  const p=await ctx.newPage();await p.goto('http://127.0.0.1:4173/');
- await p.locator('input[name=phone]').first().fill('+237000000108');await p.locator('input[name=password]').fill(fixturePassword);
+ await p.locator('input[name=phone]').first().fill('+237000000208');await p.locator('input[name=password]').fill(fixturePassword);
  const auth=p.waitForResponse(r=>r.url().includes(':4443/')&&r.request().method()==='POST'&&r.request().postDataJSON().action==='login');
  await p.getByRole('button',{name:'Continuer',exact:true}).click();const login=await auth;assert.equal(login.status(),200);const tok=(await login.json()).access_token;
  await p.getByRole('button',{name:'Cotisations et cycles',exact:true}).click();
@@ -499,7 +503,7 @@
  const mobileCtx=await browser.newContext({ignoreHTTPSErrors:true,viewport:{width:390,height:844}});
  try{
   const p=await mobileCtx.newPage();await p.goto('http://127.0.0.1:4173/');
-  await p.locator('input[name=phone]').first().fill('+237000000108');await p.locator('input[name=password]').fill(fixturePassword);
+  await p.locator('input[name=phone]').first().fill('+237000000208');await p.locator('input[name=password]').fill(fixturePassword);
   const auth=p.waitForResponse(r=>r.url().includes(':4443/')&&r.request().method()==='POST'&&r.request().postDataJSON().action==='login');
   await p.getByRole('button',{name:'Continuer',exact:true}).click();assert.equal((await auth).status(),200);
   await p.getByRole('button',{name:'Cotisations et cycles',exact:true}).click();
@@ -755,10 +759,10 @@
   await section.getByLabel('Date de réunion').fill('2026-11-30');await section.getByLabel('Décision verbale / motif').fill('Tirage physique adopté en réunion');await section.getByRole('checkbox').check();await section.getByRole('button',{name:'Enregistrer pour validation',exact:true}).click();await section.getByText(/À valider/).waitFor();
   assert.equal(await section.getByRole('button',{name:'Confirmer le résultat adopté en réunion et publier',exact:true}).count(),0);
  }finally{await owner.x.close()}
- const controller=await drawPage('109');try{
+ const controller=await drawPage('209');try{
   await controller.d.getByRole('button',{name:'Confirmer le résultat adopté en réunion et publier',exact:true}).click();await controller.d.getByText(/Officiel — validé en réunion/).waitFor();
  }finally{await controller.x.close()}
- const member=await drawPage('108');try{
+ const member=await drawPage('208');try{
   await member.d.getByText(/Officiel — validé en réunion/).waitFor();
   const downloadPromise=member.p.waitForEvent('download');await member.d.getByRole('button',{name:'Télécharger le PV',exact:true}).click();const download=await downloadPromise;assert.match(download.suggestedFilename(),/^COTIZ-DRAW-.*\.pdf$/);const saved=await download.path();assert.equal(fs.readFileSync(saved).subarray(0,4).toString(),'%PDF');
   await member.d.getByLabel('Contestation').fill('Recours de réunion depuis un nouveau navigateur');await member.d.getByRole('button',{name:'Signaler une erreur',exact:true}).click();await member.d.getByText(/Recours de réunion depuis un nouveau navigateur/).waitFor();
@@ -924,14 +928,14 @@
  // The draft is an article containing both action/state text and its discard button.
  const pendingGrouped=()=>p.getByTestId('cotiz-draft-b2_declare_grouped').filter({has:p.getByText('Cotisation groupée — En attente de synchronisation',{exact:true})}).filter({has:p.getByRole('button',{name:'Abandonner',exact:true})});
  const logout=async()=>{await p.getByRole('button',{name:'Déconnexion',exact:true}).click();await p.getByRole('heading',{name:'Connexion',exact:true}).waitFor()};
- await login('108');await finance();
+ await login('208');await finance();
  const form=p.locator('form').filter({has:p.getByRole('button',{name:'Enregistrer',exact:true})});
  assert.equal(await form.getByLabel('Mode de paiement',{exact:true}).count(),1,'payment method accessible name');assert.equal(await form.getByLabel('Référence du paiement',{exact:true}).count(),1,'payment reference accessible name');console.log('COTIZ_B2_55_ACCESSIBLE_NAMES_PASS');
  await form.locator('input[name="allocation:'+obs[0].id+'"]').fill('20');await form.locator('input[name="allocation:'+obs[1].id+'"]').fill('30');await form.locator('select[name=method]').selectOption('bank');await form.locator('input[name=reference]').fill('FIXTURE-OFFLINE-055');
  await ctx.setOffline(true);await form.getByRole('button',{name:'Enregistrer',exact:true}).click();await p.getByText(/Brouillon enregistré, non confirmé/).waitFor();
  const rows=await p.evaluate(()=>new Promise((resolve,reject)=>{const q=indexedDB.open('cotiz-b1-outbox-v2',1);q.onsuccess=()=>{const d=q.result,req=d.transaction('events').objectStore('events').getAll();req.onsuccess=()=>{resolve(req.result.map(x=>({id:x.id,action:x.action,state:x.state,format:x.format,cipherBytes:x.cipher.byteLength,ivBytes:x.iv.byteLength,plaintext:JSON.stringify(x).includes('FIXTURE-OFFLINE-055'),hasPayload:'payload' in x})));d.close()};req.onerror=()=>reject(req.error)};q.onerror=()=>reject(q.error)}));
  assert.equal(rows.length,1);assert.equal(rows[0].action,'b2_declare_grouped');assert.equal(rows[0].format,3);assert.equal(rows[0].ivBytes,12);assert(rows[0].cipherBytes>0);assert.equal(rows[0].plaintext,false);assert.equal(rows[0].hasPayload,false);assert.equal((await ok('b2_snapshot',g,b2member)).payment_batches.length,0);
- console.log('COTIZ_B2_55_ENCRYPTED_LOCAL_ROW_PASS');await ctx.setOffline(false);await logout();await login('109');await draftPage();assert.equal(await pendingGrouped().count(),0);await p.getByRole('button',{name:'Synchroniser',exact:true}).click();await p.getByText(/0 brouillons synchronisés/).waitFor();assert.equal((await ok('b2_snapshot',g,b2member)).payment_batches.length,0);console.log('COTIZ_B2_55_FOREIGN_ACCOUNT_NO_SYNC_PASS');await logout();await login('108');await draftPage();await pendingGrouped().waitFor();assert.equal(await pendingGrouped().count(),1);console.log('COTIZ_B2_55_OWNER_ROW_VISIBLE_PASS');
+ console.log('COTIZ_B2_55_ENCRYPTED_LOCAL_ROW_PASS');await ctx.setOffline(false);await logout();await login('209');await draftPage();assert.equal(await pendingGrouped().count(),0);await p.getByRole('button',{name:'Synchroniser',exact:true}).click();await p.getByText(/0 brouillons synchronisés/).waitFor();assert.equal((await ok('b2_snapshot',g,b2member)).payment_batches.length,0);console.log('COTIZ_B2_55_FOREIGN_ACCOUNT_NO_SYNC_PASS');await logout();await login('208');await draftPage();await pendingGrouped().waitFor();assert.equal(await pendingGrouped().count(),1);console.log('COTIZ_B2_55_OWNER_ROW_VISIBLE_PASS');
  let firstId,secondId,firstStatus,firstAck,interceptError;const routePattern=/^https:\/\/127\.0\.0\.1:4443\/gateway$/;let drop=true;
  const handler=async route=>{const req=route.request();let body;try{body=req.postDataJSON()}catch{}if(req.method()!=='POST'||body?.action!=='b2_declare_grouped'){await route.continue();return}if(!drop){secondId=body.request_id;await route.continue();return}drop=false;firstId=body.request_id;try{const headers=await req.allHeaders();const auth=headers.authorization||'';assert.match(auth,/^Bearer /);const response=await gateway(body.action,body.payload,auth.slice(7),body.request_id);firstStatus=response.status;firstAck=response.data?.state;}catch(e){interceptError=String(e?.message||e)}finally{await route.abort('connectionreset')}};
  await p.route(routePattern,handler);
