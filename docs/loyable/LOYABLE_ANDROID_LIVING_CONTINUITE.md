@@ -11,7 +11,7 @@
 - Les passes 2 et 3 du BULK 1, et les BULK 2 et 3, sont GELÉS jusqu'à clôture documentée de P1. Conserver leur périmètre prévu sans anticiper leur implémentation.
 - Rôle de clôture : Principal Android Navigation & Independent Release Assurance Architect. Tout compte rendu doit indiquer SHA, run, résultat réel, causes démontrées, hypothèses distinctes, preuves manquantes et statut de clôture. En cas de runner actif, signaler le blocage, ne pas inventer de résultat ou promettre une exécution différée.
 
-**Statut au relevé : P1 NON CLÔTURÉE.** Run 48212651210 : build vert, native 9/10 ; correctif de sélecteur de recette 371f8ec5 poussé, qualification exacte requise. Aucun GO ni promotion.
+**Statut au relevé : P1 NON CLÔTURÉE.** Dernière recette fonctionnelle 9/10 ; run 48215123649 bloqué à la compilation instrumentée (import getOrNull), correctif 73631122 poussé. Aucun GO ni promotion.
 
 ## POLITIQUE ANDROID — CANAL STABLE — LOYABLE
 
@@ -324,3 +324,7 @@ Run 48212651210 du SHA e54f0bf1 : native-real-auth in_progress/non terminal; and
 
 ### P1 — correction du dernier sélecteur ambigu, 09/12/2026
 Run 48212651210, candidat e54f0bf1 : android SUCCESS, native-real-auth FAILURE (147992489814), 9/10 parcours, 0 saut ; locataire réussi, seul livingOwnerDashboardCapture échoue après les assertions géométriques, clic tactile, sélection réelle de Patrimoine et saisie du brouillon. Logs : le libellé « Native dashboard site » correspond à deux RadioButton, property-choice-<site> et tenant-site-<site>, même site dans deux modules distincts ; performScrollTo échoue avant sélection, cause du dernier échec établie dans le sélecteur de recette, pas preuve d'un défaut du domaine. Artefact 16242413517 disponible mais non inspecté. Correction test-only 371f8ec5b3f226787610636efc9516a75ff4d622 : matcher texte exact + préfixe property-choice- + action enabled, unicité explicite, visibilité, clic puis assertion Selected=true ; conserver validation bouton création, brouillon, retours, contrôles géométriques, droits et toutes les autres assertions. Pas de changement applicatif, aucune désactivation d'assertion ni publication. Nouvelle campagne : [{"id":48215123649,"name":"LOYABLE Android — Navigation 3 isolated qualification","status":"in_progress","conclusion":null}]. P1 reste ouverte jusqu'à succès des dix parcours, compilation et inspection des 24 PNG et autres preuves exactes ; P2 et autres bulks gelés.
+
+
+### P1 — correction de compilation instrumentée, 09/12/2026
+Run 48215123649 (371f8ec5) : android SUCCESS, native-real-auth FAILURE (148000862561). Cause exacte : compileDebugAndroidTestKotlin, RealNativeJourneysTest.kt L483:17 Unresolved reference 'getOrNull'. Le nouvel oracle ne s'est pas exécuté ; aucun résultat fonctionnel nouveau, aucune capture, échec upload conséquent. Dernier résultat fonctionnel confirmé reste 9/10 (48212651210). Correction minimale 736311229fb66186b08e677d6eeba12c664253ee : import androidx.compose.ui.semantics.getOrNull, sans changer le matcher, ni les assertions, ni l'application. Nouvelle campagne [{"id":48218102696,"name":"LOYABLE Android — Navigation 3 isolated qualification","status":"queued","conclusion":null}]. P1 non clôturée, P2/P3 et autres bulks gelés. Vérifier compilation instrumentée, dix tests, 24 PNG et inspection des preuves exactes. Aucune publication.
