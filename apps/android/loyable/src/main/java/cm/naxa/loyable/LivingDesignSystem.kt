@@ -148,3 +148,24 @@ internal enum class LivingPanelState { LOADING, EMPTY, ERROR, OFFLINE }
   HorizontalDivider(color=c.outlineVariant)
  }
 }
+
+// Read-only presentation of already computed domain values. Preserve the full textual
+// value for existing accessibility and acceptance oracles. No conversion or calculation.
+@Composable internal fun LivingReadoutGroup(lines:List<String>,modifier:Modifier=Modifier){
+ val scale=LocalDensity.current.fontScale
+ BoxWithConstraints(modifier.fillMaxWidth()){
+  val columns=livingMetricColumns(maxWidth.value,scale).coerceAtMost(2)
+  Column(verticalArrangement=Arrangement.spacedBy(LivingSpace.sm)){
+   lines.chunked(columns).forEach{group->
+    Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(LivingSpace.sm)){
+     group.forEach{line->
+      LivingRecord(Modifier.weight(1f)){
+       Text(line,style=MaterialTheme.typography.bodyLarge,color=MaterialTheme.colorScheme.onSurface)
+      }
+     }
+     repeat(columns-group.size){Spacer(Modifier.weight(1f))}
+    }
+   }
+  }
+ }
+}
