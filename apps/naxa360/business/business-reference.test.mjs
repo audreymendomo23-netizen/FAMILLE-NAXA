@@ -155,5 +155,25 @@ await check('renewal request uses scoped billing observation and never confirms 
  const after=await call(null,a.token(),path);assert.equal(after.requests.find(x=>x.id==='renewal-1').status,'closed');assert.equal(after.billing.subscription.validUntil,d.expectedValidUntil);
  sql("update naxa360_ref.business_portal_access set active=false where tenant_id='A' and workspace_id='W' and actor_id='alice'");assert.equal((await call(request,a.token(),path)).code,403);
 });
+await check('signed CRM catalogue and tasks persist with scoped transfer and replay isolation',async()=>{
+ const workspace='CRM-ACTIVITY',path=url.replace('/W','/'+workspace);
+ sql("insert into naxa360_ref.business_workspace(tenant_id,workspace_id,access_mode,state) values('A','"+workspace+"','scoped',"+lit(JSON.stringify(emptyBusinessState()))+"::jsonb); insert into naxa360_ref.business_access values ('A','"+workspace+"','alice','crm'),('A','"+workspace+"','alice','config-author'),('A','"+workspace+"','bob','config-approve'),('A','"+workspace+"','bob','crm'),('A','"+workspace+"','bob','portfolio-admin')");
+ const callA=c=>call(c,a.token(),path),callB=c=>call(c,b.token(),path);
+ assert.equal((await callA(cmd('create-crm','party-create',{id:'client',kind:'person',name:'Synthetic client',sourceRef:null}))).status,'CREATED');
+ const catalogue={segments:[{id:'s',label:'Segment'}],taskKinds:[{id:'visit',label:'Visit'}],priorities:[{id:'p',label:'Priority'}]};
+ assert.equal((await callA(cmd('cat','policy-save',{id:'cat',kind:'crm-catalogue',version:1,value:catalogue}))).status,'DRAFT');
+ assert.equal((await callB(cmd('pub-cat','policy-publish',{id:'cat',version:1}))).status,'PUBLISHED');
+ const segment=cmd('segment','segment-set',{partyId:'client',policyId:'cat',version:1,segmentId:'s',expectedRevision:0,reason:'Review'});
+ assert.equal((await callA(segment)).status,'UPDATED');
+ const task=cmd('task','task-create',{id:'task',partyId:'client',policyId:'cat',version:1,kindId:'visit',priorityId:'p',title:'Visit client',dueAt:'2026-12-07T00:00:00.000Z'});
+ assert.equal((await callA(task)).status,'CREATED');assert.equal((await callA(task)).replayed,true);
+ assert.equal((await callA(null)).crmTasks.length,1);assert.equal((await callA(null)).segments.length,1);
+ assert.equal((await callB(null)).crmTasks.length,0);
+ assert.equal((await callB(cmd('move','portfolio-transfer',{partyId:'client',expectedRevision:1,actorId:'bob',reason:'Transfer'}))).status,'UPDATED');
+ assert.equal((await callA(task)).code,403);assert.equal((await callA(segment)).code,403);assert.equal((await callA(null)).crmTasks.length,0);
+ assert.equal((await callB(null)).crmTasks.length,1);assert.equal((await callB(null)).segments.length,1);
+ assert.equal((await callB(cmd('done','task-update',{id:'task',partyId:'client',expectedRevision:1,decision:'complete',dueAt:null,reason:'Done'}))).status,'UPDATED');
+ assert.equal((await callB(null)).crmTasks[0].status,'completed');
+});
 await check('revoked workspace access blocks replay',async()=>{sql("delete from naxa360_ref.business_access where tenant_id='A' and actor_id='alice'");assert.equal((await call(party)).code,403)});
 console.log('NAXA360_BUSINESS_POSTGRES_PASS '+n);
