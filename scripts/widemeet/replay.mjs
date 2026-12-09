@@ -183,7 +183,8 @@ try{
  await wmAgePresence(wmPresenceSecond.device_id);assert.equal((await wmOnline(hs.access_token,g.id)).online,false);
  assert.equal((await centerOk(wmPresenceSecond.access_token,"presence-beat",{})).visible,true);
  assert.equal((await wmOnline(hs.access_token,g.id)).online,true);
- assert.equal((await request(auth+"/logout",{},wmPresenceSecond.access_token)).status,200);
+ assert.equal((await request(auth+"/logout",{},wmPresenceSecond.access_token)).status,204);
+ assert.equal((await centerReq(wmPresenceSecond.access_token,"presence-beat",{})).status,403);
  assert.equal((await wmOnline(hs.access_token,g.id)).online,false);
  assert.equal((await centerOk(gs.access_token,"presence-beat",{})).visible,true);
  assert.equal((await wmOnline(hs.access_token,g.id)).online,true);
@@ -1192,8 +1193,20 @@ try{
   assert.equal(await movie.count(),0);
   console.log("PASS V2 Chromium private professional video upload and actual playback");
 
-  await hf.getByRole("button",{name:"Annonces",exact:true}).click();
+  // A delayed announcement list must never expose the old news publication form.
+  const announcementRoute="**/widemeet-auth/identity";let announcementEntered=false;let releaseAnnouncement;
+  const announcementGate=new Promise(resolve=>{releaseAnnouncement=resolve});
+  await hp.route(announcementRoute,async route=>{const payload=route.request().postDataJSON();if(payload?.action==="center-company-list"&&payload?.data?.kind==="announcement"&&!announcementEntered){announcementEntered=true;await announcementGate;}await route.continue()});
+  try{
+   await hf.getByRole("button",{name:"Annonces",exact:true}).click();
+   for(let i=0;i<100&&!announcementEntered;i++)await wait(50);
+   assert.equal(announcementEntered,true);
+   assert.equal(await hf.getByLabel("Votre annonce").count(),0);
+   assert.equal(await hf.getByLabel("Votre actualité").count(),0);
+   assert.equal(await hf.getByRole("button",{name:"Publier",exact:true}).count(),0);
+  }finally{releaseAnnouncement();await hp.unroute(announcementRoute)}
   await hf.getByLabel("Votre annonce").fill("Annonce réelle Chromium");
+  assert.equal(await hf.getByLabel("Votre annonce").inputValue(),"Annonce réelle Chromium");
   await hf.getByRole("button",{name:"Publier",exact:true}).click();
   await hf.getByText("Annonce réelle Chromium",{exact:true}).waitFor();
   await gf.getByRole("button",{name:"Actualiser",exact:true}).click();
