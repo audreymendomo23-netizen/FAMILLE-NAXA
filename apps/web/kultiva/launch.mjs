@@ -1,5 +1,7 @@
 // Initial structured, local-only business dossiers. No fake publication, payment, qualification or remote access.
 export const launchDomains=[
+  {"key":"staff","title":"Collaborateurs — registre local","tab":"farm","ids":[],"fields":[{"key":"f0","label":"Alias du collaborateur","type":"text"},{"key":"f1","label":"Fonction locale","type":"choice","values":["supervisor","field_worker","stock","finance","logistics","technician"]},{"key":"f2","label":"Date d’entrée","type":"date"},{"key":"f3","label":"Consentement","type":"yes"}]},
+  {"key":"staffWork","title":"Affectations des collaborateurs","tab":"farm","ids":[],"fields":[{"key":"f0","label":"Collaborateur","type":"staff"},{"key":"f1","label":"Activité","type":"text"},{"key":"f2","label":"Date d’affectation","type":"date"},{"key":"f3","label":"Durée prévue (minutes)","type":"positive"},{"key":"f4","label":"Référence","type":"text"}]},
   {
     "key": "land",
     "title": "Foncier et sites",
@@ -1908,6 +1910,8 @@ export function applyLaunch(s,c){
  if(c.kind==='launch.create'){
   if(c.expectedVersion!==0||rows.some(x=>x.id===c.entityId)||!p.fields||Object.keys(p.fields).length!==d.fields.length||!d.fields.every(f=>validateField(s,c.farmId,f,p.fields[f.key])))return reject('INVALID_FIELDS');
   const v=p.fields;
+  if(d.key==='staff'&&rows.some(x=>x.farmId===c.farmId&&x.domain==='staff'&&x.status!=='cancelled'&&x.fields.f0.toLowerCase()===v.f0.trim().toLowerCase()))return reject('DUPLICATE_STAFF');
+  if(d.key==='staffWork'){const m=candidates(s,c.farmId,'staff').find(x=>x.id===v.f0);if(!m||m.status!=='reviewed_local'||m.staffStatus==='suspended'||v.f2<m.fields.f2||m.staffStatusDate&&v.f2<m.staffStatusDate||v.f3>1440||rows.some(x=>x.farmId===c.farmId&&x.domain==='staffWork'&&x.status!=='cancelled'&&x.fields.f4.toLowerCase()===v.f4.trim().toLowerCase()))return reject('INVALID_STAFF_ASSIGNMENT');}
   if(d.key==='animalProduct'&&(v.f1==='eggs'?v.f3!=='piece':v.f3!=='ml'))return reject('UNIT_MISMATCH');
   if(d.key==='soil'&&v.f3>1400||d.key==='remote'&&(v.f3>100||Math.abs(v.f5)>1000)||d.key==='vote'&&v.f3>v.f2||d.key==='forecast'&&(v.f1==='yield'&&v.f5!=='g'||v.f1==='price'&&v.f5!=='XAF_per_kg'||v.f1==='demand'&&v.f5!=='g_demand'||v.f2>v.f3||v.f3>v.f4)||d.key==='sensor'&&(v.f2==='temperature'&&v.f4!=='deciC'||v.f2==='moisture'&&(v.f4!=='percent'||v.f3<0||v.f3>100)||v.f2==='water'&&(v.f4!=='ml'||v.f3<0)))return reject('INVALID_RANGE');
   if(d.key==='quote'){const demand=candidates(s,c.farmId,'demand').find(x=>x.id===v.f0);if(v.f1>demand.fields.f1||BigInt(v.f1)*BigInt(v.f2)%1000n!==0n||BigInt(v.f1)*BigInt(v.f2)/1000n>BigInt(Number.MAX_SAFE_INTEGER))return reject('INVALID_QUOTE')}
@@ -1946,11 +1950,19 @@ export function applyLaunch(s,c){
    decision='completed_local';details={paid:false,remoteConfirmed:false};
   }else if(d.key==='landSearch'&&p.action==='shortlist_land'){
    decision='shortlisted_local';details={titleVerified:false,acquired:false};
+  }else if(d.key==='staffWork'&&p.action==='complete_staff_work'){
+   const member=scoped('staff').find(y=>y.id===v.f0);if(!member||member.status!=='reviewed_local'||member.staffStatus==='suspended'||p.date<v.f2)return reject('INVALID_STAFF_COMPLETION');
+   decision='completed_local';details={payrollPosted:false,remoteConfirmed:false};
   }else if(d.key==='journal'&&p.action==='lock_journal'){
    if(p.date<v.f0)return reject('INVALID_DATE');
    decision='locked_declaration';details={posted:false,verified:false};
   }else return reject('UNSUPPORTED_DECISION');
   next=rows.map(y=>y.id===x.id?{...y,decision,decisionDetails:details,decisionDate:p.date,decisionReference:p.reference.trim(),version:y.version+1}:y);
+ }else if(c.kind==='launch.staffStatus'){
+  const x=rows.find(y=>y.id===c.entityId&&y.farmId===c.farmId&&y.domain==='staff');
+  if(d.key!=='staff'||!x||x.version!==c.expectedVersion||x.status!=='reviewed_local'||!['active','suspended'].includes(p.to)||(x.staffStatus??'active')===p.to||!day(p.date)||p.date<x.fields.f2||x.staffStatusDate&&p.date<x.staffStatusDate||!label(p.reference)||p.confirm!==true)return reject('INVALID_STAFF_STATUS');
+  if(p.to==='suspended'&&rows.some(y=>y.farmId===c.farmId&&y.domain==='staffWork'&&y.fields.f0===x.id&&y.status!=='cancelled'&&!y.decision&&y.fields.f2>=p.date))return reject('ACTIVE_ASSIGNMENT');
+  next=rows.map(y=>y.id===x.id?{...y,staffStatus:p.to,staffStatusDate:p.date,staffStatusReference:p.reference.trim(),version:y.version+1}:y);
  }else if(c.kind==='launch.transportStep'){
   const x=rows.find(y=>y.id===c.entityId&&y.farmId===c.farmId&&y.domain==='transport');
   if(d.key!=='transport'||!x||x.version!==c.expectedVersion||x.status!=='reviewed_local'||!day(p.date)||p.date<x.fields.f2||!label(p.reference)||p.confirm!==true)return reject('INVALID_TRANSPORT_STEP');
