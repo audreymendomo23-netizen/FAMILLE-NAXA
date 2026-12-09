@@ -28,7 +28,8 @@ export function applyFarm(state,command){
   const cycle=state.cycles.find(x=>x.id===command.entityId&&x.farmId===command.farmId);
   if(!cycle||cycle.status!=='active')return fail('INVALID_CYCLE');
   if(cycle.version!==command.expectedVersion)return fail('VERSION_CONFLICT');
-  if(!date(p.end)||p.end<cycle.start||state.events.some(e=>e.cycleId===cycle.id&&e.date>p.end))return fail('INVALID_DATE');
+  if((state.plans??[]).some(x=>x.cycleId===cycle.id&&x.status==='planned'))return fail('OPEN_PLANS');
+  if(!date(p.end)||p.end<cycle.start||state.events.some(e=>e.cycleId===cycle.id&&e.date>p.end)||(state.movements??[]).some(e=>e.cycleId===cycle.id&&e.date>p.end)||(state.plans??[]).some(x=>x.cycleId===cycle.id&&x.closedDate&&x.closedDate>p.end))return fail('INVALID_DATE');
   collection='cycles';record={...cycle,status:'closed',end:p.end,version:cycle.version+1};break;}
  case 'event.record':{
   const cycle=state.cycles.find(x=>x.id===p.cycleId&&x.farmId===command.farmId);
