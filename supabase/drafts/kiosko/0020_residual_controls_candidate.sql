@@ -149,6 +149,36 @@ begin
 end $body$;
 revoke all on function kiosko_private.grant_site_delegation(uuid,uuid,uuid,uuid,uuid,timestamptz),kiosko_private.revoke_site_delegation(uuid,uuid,uuid,uuid),kiosko_private.issue_capture_lease(uuid,uuid,uuid),kiosko_private.check_capture_lease(uuid,uuid,uuid,uuid),kiosko_private.use_points(uuid,uuid,uuid,uuid,uuid,bigint),kiosko_private.close_support_ticket(uuid,uuid,uuid,uuid),kiosko_private.request_remote_consent(uuid,uuid,uuid,uuid,uuid,boolean),kiosko_private.declare_billing_claim(uuid,uuid,uuid,uuid,text,text,bigint),kiosko_private.billing_claim_snapshot(uuid,uuid) from public,anon,authenticated;
 grant execute on function kiosko_private.grant_site_delegation(uuid,uuid,uuid,uuid,uuid,timestamptz),kiosko_private.revoke_site_delegation(uuid,uuid,uuid,uuid),kiosko_private.issue_capture_lease(uuid,uuid,uuid),kiosko_private.check_capture_lease(uuid,uuid,uuid,uuid),kiosko_private.use_points(uuid,uuid,uuid,uuid,uuid,bigint),kiosko_private.close_support_ticket(uuid,uuid,uuid,uuid),kiosko_private.request_remote_consent(uuid,uuid,uuid,uuid,uuid,boolean),kiosko_private.declare_billing_claim(uuid,uuid,uuid,uuid,text,text,bigint),kiosko_private.billing_claim_snapshot(uuid,uuid) to authenticated;
+
+-- Record a canonical match once for the KIOSKO claim, never activate or extend a central subscription.
+create table kiosko_private.billing_match_receipts(
+ org_id uuid not null,app_id uuid not null,event_id uuid not null,intent_id uuid not null,claim_id uuid not null,
+ actor uuid not null references auth.users(id),created_at timestamptz not null default clock_timestamp(),
+ primary key(org_id,app_id,event_id),unique(intent_id),unique(org_id,app_id,claim_id),
+ foreign key(org_id,app_id,claim_id) references kiosko_private.billing_claims(org_id,app_id,event_id),
+ foreign key(intent_id) references famille_core.payment_intents(id));
+alter table kiosko_private.billing_match_receipts enable row level security;
+revoke all on kiosko_private.billing_match_receipts from public,anon,authenticated;
+create function kiosko_private.acknowledge_billing_match(p_org uuid,p_app uuid,p_id uuid,p_claim uuid) returns jsonb
+language plpgsql security definer set search_path=pg_catalog as $body$
+declare c kiosko_private.billing_claims%rowtype;r kiosko_private.billing_match_receipts%rowtype;
+begin
+ perform kiosko_private.billing_snapshot(p_org,p_app);
+ if p_id is null or p_claim is null then raise exception 'invalid_claim' using errcode='22023';end if;
+ select * into c from kiosko_private.billing_claims where org_id=p_org and app_id=p_app and event_id=p_claim;
+ if not found then raise exception 'scope_denied' using errcode='42501';end if;
+ perform 1 from famille_core.payment_intents i join famille_core.subscriptions s on s.id=i.subscription_id where i.id=c.intent_id and s.organization_id=p_org and s.app_id=p_app and i.status='matched' and i.expected_amount_fcfa=c.amount for update of i;
+ if not found then raise exception 'canonical_match_required' using errcode='40001';end if;
+ perform kiosko_private.billing_snapshot(p_org,p_app);
+ if (select count(*) from famille_core.payment_matches m where m.payment_intent_id=c.intent_id and m.status='confirmed')<>1 or not exists(select 1 from famille_core.payment_matches m where m.payment_intent_id=c.intent_id and m.provider=c.provider and m.transaction_reference=c.reference and m.amount_fcfa=c.amount and m.status='confirmed' and m.verified_at is not null and m.verified_by is not null) then raise exception 'canonical_match_required' using errcode='40001';end if;
+ insert into kiosko_private.billing_match_receipts(org_id,app_id,event_id,intent_id,claim_id,actor) values(p_org,p_app,p_id,c.intent_id,p_claim,auth.uid()) on conflict(org_id,app_id,event_id) do nothing;
+ select * into r from kiosko_private.billing_match_receipts where org_id=p_org and app_id=p_app and event_id=p_id;
+ if r.claim_id<>p_claim or r.intent_id<>c.intent_id or r.actor<>auth.uid() then raise exception 'event_conflict' using errcode='23505';end if;
+ return to_jsonb(r)||jsonb_build_object('status','canonical_match_acknowledged','subscription_activated',false,'central_payment_mutated',false);
+end $body$;
+revoke all on function kiosko_private.acknowledge_billing_match(uuid,uuid,uuid,uuid) from public,anon,authenticated;
+grant execute on function kiosko_private.acknowledge_billing_match(uuid,uuid,uuid,uuid) to authenticated;
+
 -- Atomic reauthentication and lease check. Offline capture never mutates local balances.
 create function kiosko_private.submit_capture_declaration(p_org uuid,p_app uuid,p_site uuid,p_lease uuid,p_id uuid,p_network text,p_kind text,p_amount bigint,p_reference text,p_observed bigint,p_occurred timestamptz) returns jsonb
 language plpgsql security definer set search_path=pg_catalog as $body$
