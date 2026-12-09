@@ -56,7 +56,7 @@ object Agriculture {
                 s.copy(cycles=s.cycles+CycleRecord(c.entityId,c.farmId,c.plotId,c.crop.trim(),c.date))}
             "cycle.close"->{val cycle=s.cycles.find{it.id==c.entityId&&it.farmId==c.farmId&&it.end==null}?:return reject("INVALID_CYCLE")
                 if(cycle.version!=c.expectedVersion)return reject("VERSION_CONFLICT")
-                if(!date(c.date)||c.date<cycle.start||(s.events.any{it.cycleId==cycle.id&&it.date>c.date}||s.nativeWater.any{it.cycleId==cycle.id&&it.farmId==cycle.farmId&&it.date>c.date}||s.nativeCare.any{it.cycleId==cycle.id&&it.farmId==cycle.farmId&&it.date>c.date}||s.nativeNurseries.any{it.farmId==cycle.farmId&&it.moves.any{m->m.cycleId==cycle.id&&m.date>c.date}}))return reject("INVALID_DATE")
+                if(!date(c.date)||c.date<cycle.start||(s.events.any{it.cycleId==cycle.id&&it.date>c.date}||s.nativeWater.any{it.cycleId==cycle.id&&it.farmId==cycle.farmId&&it.date>c.date}||s.nativeVarieties.any{it.cycleId==cycle.id&&it.farmId==cycle.farmId&&it.date>c.date}||s.nativeCare.any{it.cycleId==cycle.id&&it.farmId==cycle.farmId&&it.date>c.date}||s.nativeNurseries.any{it.farmId==cycle.farmId&&it.moves.any{m->m.cycleId==cycle.id&&m.date>c.date}}))return reject("INVALID_DATE")
                 s.copy(cycles=s.cycles.map{if(it.id==cycle.id)it.copy(end=c.date,version=cycle.version+1) else it})}
             "event.record"->{val cycle=s.cycles.find{it.id==c.cycleId&&it.farmId==c.farmId&&it.end==null}?:return reject("INVALID_EVENT")
                 if(s.events.any{it.id==c.entityId}||c.expectedVersion!=0||!date(c.date)||c.date<cycle.start||!label(c.name)||c.type !in setOf("observation","input","harvest","expense"))return reject("INVALID_EVENT")

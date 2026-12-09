@@ -5,7 +5,10 @@ test('tracked inventory enforces FEFO, expiry, scope and untracked stock boundar
  const add=c=>{const r=applyInputLots(s,c);assert.equal(r.ok,true,r.reason);s=r.state};
  add(cmd('inputlot.receive','a','a',{code:'A',expiry:'2026-12-05',supplier:'S'},1));add(cmd('inputlot.receive','b','b',{code:'B',expiry:'2026-12-10',supplier:'S'},2));
  assert.equal(untrackedQuantity(s,s.inputs[0]),5);
- assert.equal(applyOperations(s,{kind:'input.move',id:'bad',entityId:'i',farmId:'f',expectedVersion:3,payload:{type:'loss',quantity:6,date:'2026-12-02',reference:'bad'}}).ok,false);
+ const loss={kind:'input.move',id:'bad',entityId:'i',farmId:'f',expectedVersion:3,payload:{type:'loss',quantity:6,date:'2026-12-02',reference:'bad'}};
+ assert.equal(applyOperations(s,loss).reason,'TRACKED_LOT_REQUIRED');
+ assert.equal(applyOperations(s,{...loss,payload:{...loss.payload,quantity:26}}).reason,'INSUFFICIENT_STOCK');
+ assert.equal(s.inputs[0].quantity,25);
  assert.equal(applyInputLots(s,cmd('inputlot.issue','x','b',{cycleId:'c'},3)).ok,false);
  assert.equal(applyInputLots(s,cmd('inputlot.issue','y','a',{cycleId:'c',date:'2026-12-06'},3)).ok,false);
  add(cmd('inputlot.issue','z','a',{cycleId:'c'},3));assert.equal(s.inputs[0].quantity,15);assert.equal(s.inputLots[0].remaining,0);

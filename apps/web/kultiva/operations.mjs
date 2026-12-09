@@ -27,9 +27,9 @@ export function applyOperations(s,c){
   const cycle=p.type==='issue'?s.cycles.find(x=>x.id===p.cycleId&&x.farmId===c.farmId&&x.status==='active'):null;
   if(p.type==='issue'&&(!cycle||p.date<cycle.start))return no('INVALID_CYCLE');
   if(p.type==='receipt'&&!label(p.supplier))return no('SUPPLIER_REQUIRED');
-  if(p.type!=='receipt'&&p.quantity>untrackedQuantity(s,item))return no('TRACKED_LOT_REQUIRED');
   const next=item.quantity+(p.type==='receipt'?p.quantity:-p.quantity);
   if(!Number.isSafeInteger(next)||next<0)return no('INSUFFICIENT_STOCK');
+  if(p.type!=='receipt'&&p.quantity>untrackedQuantity(s,item))return no('TRACKED_LOT_REQUIRED');
   inputs=inputs.map(x=>x.id===item.id?{...x,quantity:next,version:x.version+1}:x);
   movements=[...movements,{id:c.id,farmId:c.farmId,inputId:item.id,type:p.type,quantity:p.quantity,unit:item.unit,date:p.date,reference:p.reference.trim(),cycleId:cycle?.id??null,supplier:p.type==='receipt'?p.supplier.trim():null}];break;}
  case 'plan.create':{
