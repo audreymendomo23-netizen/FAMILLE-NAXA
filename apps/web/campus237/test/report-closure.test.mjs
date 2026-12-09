@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {reportClosureCore,prepareReportClosure} from '../src/report-closure.mjs';
+const eq=assert.equal;const x={"student":{"schoolId":"s","id":"st","classId":"cl"},"period":{"schoolId":"s","id":"p","state":"council_review","version":1},"policy":{"schoolId":"s","status":"approved","version":"v","scale":20,"rounding":"half_up","decimals":2,"subjects":[{"id":"m","coefficient":1,"evaluations":[{"id":"e","maximum":20,"weight":1}]}]},"results":[{"schoolId":"s","studentId":"st","classId":"cl","periodId":"p","ruleVersion":"v","evaluationId":"e","subjectId":"m","status":"published","score":15}],"actor":{"schoolId":"s","id":"d","role":"director","delegationVerified":true},"council":{"schoolId":"s","studentId":"st","periodId":"p","ruleVersion":"v","status":"approved","ref":"cr"},"now":100};
+const mock=()=>({status:'provisional',coveragePercent:100,average:15,partial:false});
+test("council and director required",()=>(x=>eq(reportClosureCore(x,mock).status,'ready_for_official_publication'))(x));
+test("unpublished grade blocked",()=>(x=>eq(reportClosureCore({...x,results:[{...x.results[0],status:'validated'}]},mock).status,'review_required'))(x));
+test("partial coverage blocked",()=>(x=>eq(reportClosureCore(x,()=>({...mock(),coveragePercent:90})).reason,'INCOMPLETE_REPORT'))(x));
+test('real living report computes official candidate',()=>assert.equal(prepareReportClosure(x).report.average,15));
