@@ -29,5 +29,6 @@ export function createRpcTransport({origin,publishableKey,getAccessToken,fetcher
 export async function readWorkspaceContext(invoke){
  const r=await invoke('workspace_context',{});
  if(r?.app_code!=='kiosko'||!uuid.test(r.app_id)||!uuid.test(r.actor)||!Array.isArray(r.sites)||r.sites.some(s=>!uuid.test(s.org_id)||!uuid.test(s.site_id)||typeof s.name!=='string'||typeof s.read!=='boolean'||typeof s.write!=='boolean'||!s.read&&!s.write)||new Set(r.sites.map(s=>s.org_id+':'+s.site_id)).size!==r.sites.length)throw Error('INVALID_CONTEXT');
+ if(r.billing_orgs!==undefined&&(!Array.isArray(r.billing_orgs)||r.billing_orgs.some(x=>!uuid.test(x.org_id)||typeof x.name!=='string')||new Set(r.billing_orgs.map(x=>x.org_id)).size!==r.billing_orgs.length))throw Error('INVALID_CONTEXT');
  return r;
 }

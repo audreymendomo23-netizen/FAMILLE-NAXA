@@ -1,6 +1,8 @@
 import React,{useEffect,useRef,useState} from "react";
 import {createRpcTransport,readWorkspaceContext} from "./rpc-transport.mjs";
 import {treasuryCommand} from "./treasury-contract.mjs";
+import {ConnectedBusiness} from "./connected-business";
+import {readOrganizationSubscription} from "./central-contract.mjs";
 import {createWorkspaceBridge} from "./workspace-bridge.mjs";
 const fmt=(n:number|string)=>new Intl.NumberFormat("fr-CM").format(BigInt(n))+" FCFA";
 const month=()=>new Intl.DateTimeFormat("sv-SE",{timeZone:"Africa/Douala"}).format(new Date()).slice(0,7)+"-01";
@@ -19,13 +21,17 @@ export function ConnectedWorkspace({invoke}:{invoke:(op:string,args:Record<strin
  const chosen=ctx?.sites.find((x:any)=>x.site_id===site&&x.read);
  return <main className="k-shell"><header><strong>KIOSKO</strong><span>Espace connecté</span></header>
  {error&&<p role="alert">{error}</p>}{!ctx&&<button onClick={()=>R(x=>x+1)}>Vérifier la session</button>}
- {ctx&&!chosen&&<p>Aucun établissement opérationnel autorisé. Contactez votre administrateur.</p>}
+ {ctx&&!chosen&&<><p>Aucun établissement opérationnel autorisé. Contactez votre administrateur.</p><BillingOnly context={ctx} invoke={invoke}/></>}
  {chosen&&<ScopedWorkspace key={ctx.actor+":"+chosen.org_id+":"+site} context={ctx} chosen={chosen} invoke={invoke} changeSite={S}/>}
  </main>;
+}
+function BillingOnly({context,invoke}:any){
+ const [billing,L]=useState<any>(null),[status,M]=useState("");return <section className="k-panel"><h2>Abonnements</h2>{(context.billing_orgs??[]).map((o:any)=><button key={o.org_id} onClick={async()=>{L(null);M("");try{L(await readOrganizationSubscription({orgId:o.org_id,appId:context.app_id},invoke))}catch{M("Abonnement indisponible")}}}>{o.name}</button>)}{billing&&<><p>{billing.workspace_allowed?"Accès autorisé":"Accès métier suspendu"}</p>{billing.subscriptions.map((x:any)=><p key={x.id}>{x.plan_code} · {x.status} · {fmt(x.amount_xaf)}</p>)}</>}<p role="status">{status}</p></section>
 }
 function ScopedWorkspace({context,chosen,invoke,changeSite}:any){
  const [bridge]=useState(()=>createWorkspaceBridge({appCode:"kiosko",orgId:chosen.org_id,appId:context.app_id,siteId:chosen.site_id,userId:context.actor},invoke));
  const [data,D]=useState<any>(null),[amount,A]=useState(""),[network,N]=useState("OM"),[busy,B]=useState(false),[status,M]=useState(""),[billing,L]=useState<any>(null),[budget,G]=useState<any>(null);
+ const [businessLocked,setBusinessLocked]=useState(false);
  const pending=useRef<any>(null),lock=useRef(false),alive=useRef(true);
  useEffect(()=>{alive.current=true;return()=>{alive.current=false}},[]);
  async function run(fn:()=>Promise<void>){if(lock.current)return;lock.current=true;B(true);try{await fn()}catch{if(alive.current)M("Opération non confirmée. Réessayez sans changer la demande.")}finally{lock.current=false;if(alive.current)B(false)}}
@@ -44,7 +50,7 @@ function ScopedWorkspace({context,chosen,invoke,changeSite}:any){
    if(alive.current){D({...data,cash:r.cash_after,om:r.om_after,mtn:r.mtn_after,version:r.result_version,shift_open:r.shift_open});M("Opération déclarative enregistrée. Aucun paiement opérateur confirmé.");A("")}
   });
  }
- const locked=busy||!!pending.current;
+ const locked=busy||!!pending.current||businessLocked;
  return <><label>Établissement<select value={chosen.site_id} disabled={locked} onChange={e=>changeSite(e.target.value)}>{context.sites.filter((s:any)=>s.read).map((s:any)=><option key={s.site_id} value={s.site_id}>{s.name}</option>)}</select></label>
  <h1>Trésorerie</h1>{data&&<section className="k-grid">{[["Espèces",data.cash],["Orange Money",data.om],["MTN MoMo",data.mtn]].map(([label,n])=><article key={label}>{label}<h2>{fmt(n)}</h2></article>)}</section>}
  <section className="k-panel"><p>{data?data.shift_open?"Caisse ouverte":"Caisse fermée":"Solde non chargé"}</p>
@@ -55,7 +61,8 @@ function ScopedWorkspace({context,chosen,invoke,changeSite}:any){
  <p role="status">{status}</p></section>
  <section className="k-panel"><h2>Abonnement</h2><button disabled={locked} onClick={()=>run(async()=>L(await bridge.subscription()))}>Consulter l’abonnement</button>{billing&&<><p>{billing.workspace_allowed?"Accès autorisé":"Accès indisponible"}</p>{billing.subscriptions.map((x:any)=><p key={x.id}>{x.plan_code} · {x.status} · {fmt(x.amount_xaf)}</p>)}</>}
  <h2>Budget mensuel</h2><button disabled={locked} onClick={()=>run(async()=>G(await bridge.budget(month())))}>Consulter le budget</button>{budget&&<ul>{budget.lines.map((x:any)=><li key={x.category}>{x.category} : {x.budget_xaf===null?"Non défini":fmt(x.budget_xaf)} · Charges déclarées {fmt(x.declared_expense_xaf)}</li>)}</ul>}</section>
- <p>Les autres parcours connectés sont en qualification. Aucun basculement automatique vers les données fictives.</p></>;
+ <ConnectedBusiness scope={{appCode:"kiosko",orgId:chosen.org_id,appId:context.app_id,siteId:chosen.site_id,userId:context.actor}} invoke={invoke} canWrite={chosen.write} onLock={setBusinessLocked} externalLock={busy||!!pending.current}/>
+ <p>Les parcours non raccordés restent indisponibles. Aucun basculement automatique vers les données fictives.</p></>;
 }
 export function ConnectedEntry(){
  const [config]=useState(()=>{try{return {invoke:configuredTransport(import.meta.env.VITE_KIOSKO_RPC_ORIGIN,import.meta.env.VITE_KIOSKO_PUBLISHABLE_KEY,import.meta.env.VITE_KIOSKO_SESSION_PATH)}}catch{return null}});

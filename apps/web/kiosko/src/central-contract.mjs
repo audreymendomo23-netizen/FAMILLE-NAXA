@@ -4,7 +4,10 @@ import {supportDraft} from './recovered/central-support-request.mjs';
 const id=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 function scope(s){treasuryCommand(s,{eventId:s.userId,kind:'open',network:null,amount:0,version:0});return {p_org:s.orgId,p_app:s.appId,p_site:s.siteId}}
 export async function readSubscription(s,invoke){
- const {p_org,p_app}=scope(s);const r=await invoke('billing_snapshot',{p_org,p_app});
+ const {p_org,p_app}=scope(s);return readOrganizationSubscription({orgId:p_org,appId:p_app},invoke);
+}
+export async function readOrganizationSubscription(s,invoke){
+ const {orgId:p_org,appId:p_app}=s;if(!id.test(p_org)||!id.test(p_app))throw Error('INVALID_BILLING_SCOPE');const r=await invoke('billing_snapshot',{p_org,p_app});
  if(r?.org_id!==p_org||r.app_id!==p_app||r.source!=='famille_core'||typeof r.workspace_allowed!=='boolean'||!Array.isArray(r.subscriptions)||r.subscriptions.some(x=>!id.test(x.id)||!['pending','active','past_due','suspended','cancelled','expired'].includes(x.status)||typeof x.amount_xaf!=='string'||!/^\d+$/.test(x.amount_xaf)))throw Error('INVALID_BILLING_RECEIPT');
  return r;
 }

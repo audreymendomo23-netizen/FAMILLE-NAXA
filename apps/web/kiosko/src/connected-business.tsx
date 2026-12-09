@@ -1,0 +1,46 @@
+import React,{useEffect,useRef,useState} from "react";
+import {createBusinessBridge} from "./business-bridge.mjs";
+const defs:any={
+ products:{label:"Catalogue",id:"product_id",fields:[["sku","Référence"],["name","Article"],["price","Prix FCFA"],["stock","Stock"]],actions:[["create_product","Créer un article",["p_sku","p_name","p_price"]],["post_stock","Réceptionner",["p_product","p_supplier","p_qty","p_unit"]],["post_stock","Vendre",["p_product","p_qty"]]]},
+ suppliers:{label:"Fournisseurs",id:"supplier_id",fields:[["name","Fournisseur"]],actions:[["create_supplier","Créer un fournisseur",["p_name"]]]},
+ customers:{label:"Clients et crédits",id:"customer_id",fields:[["name","Client"],["outstanding","Solde dû"],["credit_limit","Plafond"]],actions:[["create_customer","Créer un client",["p_name","p_limit"]],["post_credit","Déclarer un crédit",["p_customer","p_amount","p_reference"]],["post_credit","Déclarer un remboursement",["p_customer","p_amount","p_reference"]]]},
+ staff:{label:"Personnel et présence",id:"staff_id",fields:[["name","Agent"],["present","Présent"]],actions:[["create_staff_profile","Créer un profil",["p_name"]],["post_attendance","Arrivée",["p_staff"]],["post_attendance","Départ",["p_staff"]]]},
+ planning:{label:"Planning",id:"shift_id",fields:[["starts_at","Début"],["ends_at","Fin"],["status","État"]],actions:[]},
+ pay:{label:"Rémunérations préparées",id:"event_id",fields:[["kind","Nature"],["amount","Montant"],["status","État"]],actions:[]},
+ loyalty:{label:"Fidélité",id:"rule_id",fields:[["threshold_xaf","Seuil"],["points_per_threshold","Points"],["terms_version","Règle"]],actions:[]},
+ expenses:{label:"Charges",id:"event_id",fields:[["reference","Référence"],["amount","Montant"],["category","Catégorie"]],actions:[["declare_expense","Déclarer une charge",["p_reference","p_amount","p_category"]]]},
+ commissions:{label:"Commissions",id:"event_id",fields:[["reference","Référence"],["amount","Montant"],["network","Réseau"]],actions:[["declare_commission","Déclarer une commission",["p_reference","p_amount","p_network"]]]},
+ transfers:{label:"Transferts de float",id:"transfer_id",fields:[["network","Réseau"],["amount","Montant"],["status","État"]],actions:[]},
+ journal:{label:"Journal des transactions",id:"event_id",fields:[["kind","Nature"],["network","Réseau"],["amount","Montant"],["status","État"]],actions:[]}
+};
+const labels:any={p_sku:"Référence article",p_name:"Nom",p_price:"Prix FCFA",p_limit:"Plafond FCFA",p_product:"Article",p_supplier:"Fournisseur",p_qty:"Quantité",p_unit:"Coût unitaire FCFA",p_customer:"Client",p_staff:"Agent",p_amount:"Montant FCFA",p_reference:"Référence",p_category:"Catégorie",p_network:"Réseau"};
+const nums=new Set(["p_price","p_limit","p_qty","p_unit","p_amount"]);
+export function ConnectedBusiness({scope,invoke,canWrite,onLock,externalLock}:any){
+ const [bridge]=useState(()=>createBusinessBridge(scope,invoke));const [tab,T]=useState("products"),[records,Q]=useState<any>(null),[suppliers,U]=useState<any[]>([]),[action,J]=useState(0),[input,I]=useState<any>({}),[busy,B]=useState(false),[status,M]=useState("");
+ const pending=useRef<any>(null),guard=useRef(false),alive=useRef(true);const def=defs[tab],chosen=def.actions[action];
+ useEffect(()=>{alive.current=true;return()=>{alive.current=false}},[]);
+ async function load(section:string){const r=await bridge.records(section);let s:any[]=[];if(section==="products"){s=(await bridge.records("suppliers")).rows}if(alive.current){Q(r);U(s)}}
+ async function run(fn:()=>Promise<void>){if(guard.current||externalLock)return;guard.current=true;B(true);onLock(true);try{await fn()}catch{if(alive.current)M(pending.current?"Réponse non confirmée. Reprendre la même demande.":"Accès ou données indisponibles.")}finally{guard.current=false;if(alive.current){B(false);onLock(!!pending.current)}}}
+ useEffect(()=>{Q(null);I({});J(0);M("");void run(()=>load(tab))},[tab]);
+ async function submit(){
+  await run(async()=>{
+   if(!canWrite||!records||!chosen)throw Error("ACCESS_DENIED");
+   if(!pending.current){
+    const [op,label,fields]=chosen;const p:any={};
+    for(const f of fields){const value=input[f];if(value===undefined||value==="")throw Error("REQUIRED");if(nums.has(f)){if(!/^\d+$/.test(value)||!Number.isSafeInteger(Number(value)))throw Error("INVALID_NUMBER");p[f]=Number(value)}else p[f]=String(value)}
+    const row=(field:string)=>records.rows.find((x:any)=>x[def.id]===p[field]);
+    if(op==="post_stock"){const x=row("p_product");if(!x)throw Error("NO_PRODUCT");p.p_kind=label==="Vendre"?"sale":"receive";p.p_version=x.version;if(p.p_kind==="sale"){p.p_supplier=null;p.p_unit=x.price}}
+    if(op==="post_credit"){const x=row("p_customer");if(!x)throw Error("NO_CUSTOMER");p.p_kind=label.includes("remboursement")?"repay":"credit";p.p_version=x.version}
+    if(op==="post_attendance"){const x=row("p_staff");if(!x)throw Error("NO_STAFF");p.p_kind=label==="Arrivée"?"in":"out";p.p_version=x.version}
+    pending.current=bridge.prepare(op,p,crypto.randomUUID());
+   }
+   await bridge.submit(pending.current);pending.current=null;I({});M("Enregistrement reçu. Aucun règlement externe confirmé.");await load(tab)
+  })
+ }
+ const locked=busy||!!pending.current||externalLock;
+ const options=(f:string)=>f==="p_supplier"?suppliers.map(x=>[x.supplier_id,x.name]):["p_product","p_customer","p_staff"].includes(f)?(records?.rows??[]).map((x:any)=>[x[def.id],x.name]):f==="p_category"?[["rent","Loyer"],["utilities","Services"],["staff","Personnel"],["transport","Transport"],["other","Autre"]]:f==="p_network"?[["OM","Orange Money"],["MTN","MTN MoMo"]]:null;
+ return <section className="k-panel"><h2>Gestion métier</h2><nav className="k-nav">{Object.entries(defs).map(([id,d]:any)=><button key={id} disabled={locked} aria-pressed={tab===id} onClick={()=>T(id)}>{d.label}</button>)}</nav><h3>{def.label}</h3><button disabled={locked} onClick={()=>run(()=>load(tab))}>Actualiser</button>
+ {records&&<><p>{records.truncated?"Liste limitée aux 100 premiers résultats.":"Liste chargée."}</p><div className="k-records">{records.rows.map((row:any)=><article key={row[def.id]}>{def.fields.map(([k,label]:any)=><p key={k}><strong>{label} : </strong>{row[k]===true?"Oui":row[k]===false?"Non":String(row[k]??"—")}</p>)}</article>)}</div></>}
+ {canWrite&&records&&chosen&&<><label>Action<select value={action} disabled={locked} onChange={e=>{J(Number(e.target.value));I({})}}>{def.actions.map((a:any,i:number)=><option key={i} value={i}>{a[1]}</option>)}</select></label>{chosen[2].map((f:string)=>{const choices=options(f);return <label key={f}>{labels[f]}{choices?<select disabled={locked} value={input[f]??""} onChange={e=>I({...input,[f]:e.target.value})}><option value="">Choisir</option>{choices.map(([v,label]:any)=><option key={v} value={v}>{label}</option>)}</select>:<input disabled={locked} inputMode={nums.has(f)?"numeric":"text"} value={input[f]??""} onChange={e=>I({...input,[f]:e.target.value})}/>}</label>})}<button disabled={locked} onClick={submit}>{chosen[1]}</button>{pending.current&&<button disabled={busy||externalLock} onClick={submit}>Reprendre la même demande</button>}</>}
+ <p role="status">{status}</p></section>
+}
