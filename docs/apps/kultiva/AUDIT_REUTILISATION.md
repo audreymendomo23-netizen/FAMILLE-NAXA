@@ -26,3 +26,8 @@ Le périmètre intégral de récupération B01 reste à inventorier module par m
 - packages/core-web/src/billing/duo-journal.mjs (1f75dd90) : principes d'écriture exacte et source confirmée, pas de comptabilisation fictive.
 - packages/core-web/src/billing/duo-receipt.mjs (4b85cc60), duo-stock-import.mjs (534d397d) : revue provenance LOYABLE/ZIPPLE/BOOTIK; reçu vérifié et import CSV restent à adapter. 
 - JOBLY Career OS (19a8b47e) : adaptation effective projection Farm Twin sur journal canonique, aucune écriture en lecture ni action externe.
+
+## Passe intrants, planification et stockage
+- packages/core-web/src/inventory/duo-stock-movement.mjs (7704cc82) : garde version, quantité entière, référence, absence de stock négatif adaptée dans operations.mjs.
+- packages/core-web/src/operations/duo-maintenance.mjs (ec7fa2e0) : transitions et preuve/motif adaptés à la planification, sans réutiliser les rôles hôtel/campus.
+- apps/android/campus237/build.gradle.kts (db3f0380), apps/android/naxa-hotel/build.gradle.kts (06692b8e) : Room + kapt ; adaptation versions isolées de KULTIVA. DUO ScopedOutboxDb (4863bde4) : DAO scope et CAS adaptés au snapshot du carnet local, aucun reçu réseau. Room candidat non connecté à l'UI.

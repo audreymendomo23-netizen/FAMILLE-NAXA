@@ -32,3 +32,12 @@ Le scénario navigateur démontre le stockage réel IndexedDB et une récolte sa
 | f7f0f692 | https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48249317799 | queued au dernier contrôle |
 | e11ac172 | https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48249623375 | pending au dernier contrôle; 6 JUnit commerce ajoutés non attestés |
 Les cas de marché prouvent règles locales d'allocation, réservation, annulation, exactitude XAF, rejeu et trace sans identité acheteur; Twin en lecture seule et reçu à scope strict. Pas de connexion réelle ni de confirmation de paiement. Les tests navigateur étendus sont écrits, pas encore attestés sur ces SHA. Le workflow précédent vert ne vaut pas recette de la nouvelle parité native.
+
+## Passe intrants / laboratoire
+| Source | Contrôle | Résultat |
+|---|---|---|
+| d60f834e | 42 tests unitaires JS + 5 parsings V8 sur code relu | 47/47 PASS |
+| f7f0f692 et e11ac172 | runs 48249317799 et 48249623375 : Android | SUCCESS |
+| f7f0f692 et e11ac172 | mêmes runs : Web navigateur | FAIL, état delivered absent après reload (job 148117722204) |
+| 7b5681d0 | attente état committed avant reload puis assertion maintenue, E2E stock et simulation | à qualifier; run(s) [{"id":48250528821,"status":"pending","conclusion":null}] |
+| 7b5681d0 | Room candidate import / isolation / CAS / restauration | test instrumenté écrit, non exécuté |
