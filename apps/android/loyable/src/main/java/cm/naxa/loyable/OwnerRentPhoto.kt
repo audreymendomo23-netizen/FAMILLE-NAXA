@@ -48,7 +48,8 @@ internal fun allocatedOwnerRent(payments:List<JSONObject>,dueIds:Set<String>,mon
  val scope=when(locale){"en"->"All sites";"ar"->"جميع المواقع";"ff-CM"->"Nokkuuji fuu";else->"Tous les sites"}
  val status=when(locale){"en"->if(busy)"Loading…" else "Information unavailable";"ar"->if(busy)"جار التحميل…" else "المعلومات غير متاحة";"ff-CM"->if(busy)"Nana loowa…" else "Heɓotaako";else->if(busy)"Chargement…" else "Informations indisponibles"}
  if(busy&&data==null){LivingDashboardSkeleton();return}
- Column(Modifier.fillMaxWidth().animateContentSize(),verticalArrangement=Arrangement.spacedBy(10.dp)){
+ val motion=livingMotionEnabled()
+ Column(Modifier.fillMaxWidth().then(if(motion)Modifier.animateContentSize(animationSpec=livingMotionSpec(true,240)) else Modifier),verticalArrangement=Arrangement.spacedBy(10.dp)){
  Box(Modifier.fillMaxWidth().heightIn(min=136.dp).clip(RoundedCornerShape(24.dp)).background(heroColor)){
   Image(painterResource(R.drawable.loyable_owner_facade),contentDescription=null,modifier=Modifier.matchParentSize(),contentScale=ContentScale.Crop)
   Box(Modifier.matchParentSize().background(heroColor.copy(alpha=.94f)))
