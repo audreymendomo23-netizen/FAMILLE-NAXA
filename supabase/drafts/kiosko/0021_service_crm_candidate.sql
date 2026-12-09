@@ -101,11 +101,17 @@ begin
  return jsonb_build_object('org_id',p_org,'app_id',p_app,'site_id',p_site,'actor',auth.uid(),'delivery','in_app_on_refresh','rows',coalesce((select jsonb_agg(to_jsonb(q)) from (select r.event_id,r.due_on,r.contacted_at,a.event_id account_id,c.name customer_name,s.name service_name,s.provider,r.due_on-today days_remaining from kiosko_private.service_reminders r join kiosko_private.service_accounts a on (a.org_id,a.app_id,a.site_id,a.event_id)=(r.org_id,r.app_id,r.site_id,r.account_id) join kiosko_private.service_catalog s on (s.org_id,s.app_id,s.site_id,s.event_id)=(a.org_id,a.app_id,a.site_id,a.service_id) join kiosko_private.customers c on (c.org_id,c.app_id,c.site_id,c.customer_id)=(a.org_id,a.app_id,a.site_id,a.customer_id) where r.org_id=p_org and r.app_id=p_app and r.site_id=p_site and r.actor=auth.uid() and a.reminders and r.due_on=a.due_on order by r.due_on,r.event_id limit 100)q),'[]'::jsonb));
 end $body$;
 create function kiosko_private.mark_service_contacted(p_org uuid,p_app uuid,p_site uuid,p_id uuid) returns jsonb language plpgsql security definer set search_path=pg_catalog as $body$
-declare r kiosko_private.service_reminders%rowtype;
+declare r kiosko_private.service_reminders%rowtype;acct kiosko_private.service_accounts%rowtype;
 begin
  if not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
- update kiosko_private.service_reminders set contacted_at=coalesce(contacted_at,clock_timestamp()) where org_id=p_org and app_id=p_app and site_id=p_site and actor=auth.uid() and event_id=p_id returning * into r;
- if not found then raise exception 'scope_denied' using errcode='42501';end if;
+ -- Lock the account before marking contact, serializing against consent changes and renewals.
+ select a.* into acct from kiosko_private.service_accounts a
+ join kiosko_private.service_reminders rm on (rm.org_id,rm.app_id,rm.site_id,rm.account_id)=(a.org_id,a.app_id,a.site_id,a.event_id)
+ where rm.org_id=p_org and rm.app_id=p_app and rm.site_id=p_site and rm.actor=auth.uid() and rm.event_id=p_id for update of a;
+ if not found or not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
+ if not acct.reminders or acct.due_on is null then raise exception 'reminder_inactive' using errcode='40001';end if;
+ update kiosko_private.service_reminders set contacted_at=coalesce(contacted_at,clock_timestamp()) where org_id=p_org and app_id=p_app and site_id=p_site and actor=auth.uid() and event_id=p_id and account_id=acct.event_id and due_on=acct.due_on returning * into r;
+ if not found then raise exception 'reminder_inactive' using errcode='40001';end if;
  return to_jsonb(r);
 end $body$;
 revoke all on function kiosko_private.create_service(uuid,uuid,uuid,uuid,text,text,boolean,integer,integer),kiosko_private.link_service_customer(uuid,uuid,uuid,uuid,uuid,uuid,text,text,boolean),kiosko_private.declare_service_payment(uuid,uuid,uuid,uuid,uuid,bigint,text,text,date,text,bigint),kiosko_private.review_service_payment(uuid,uuid,uuid,uuid,text),kiosko_private.service_commission(uuid,uuid,uuid,uuid,bigint),kiosko_private.service_reminder_center(uuid,uuid,uuid),kiosko_private.mark_service_contacted(uuid,uuid,uuid,uuid) from public,anon,authenticated;
