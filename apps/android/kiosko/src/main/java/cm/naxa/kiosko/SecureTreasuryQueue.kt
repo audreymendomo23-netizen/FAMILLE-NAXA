@@ -29,7 +29,7 @@ object TreasuryEncryption {
  private fun aad(scope:String,event:String)="KIOSKO:treasury:v1:$scope:$event".toByteArray(Charsets.UTF_8)
  fun seal(s:TreasuryScope,scopeStamp:String,c:TreasuryCommand,key:SecretKey):SecureTreasuryRow{
   require(TreasuryContract.valid(s,c));val scope=scopeKey(s,scopeStamp)
-  val canonical=listOf(c.eventId,c.kind,c.network?:"",c.amount.toString(),c.version.toString()).joinToString("|")
+  val canonical=(listOf(c.eventId,c.kind,c.network?:"",c.amount.toString(),c.version.toString())+listOfNotNull(c.varianceReason)).joinToString("|")
   val cipher=Cipher.getInstance("AES/GCM/NoPadding");cipher.init(Cipher.ENCRYPT_MODE,key);cipher.updateAAD(aad(scope,c.eventId))
   return SecureTreasuryRow(scope,c.eventId,cipher.iv,cipher.doFinal(canonical.toByteArray(Charsets.UTF_8)))
  }
@@ -37,7 +37,7 @@ object TreasuryEncryption {
   val scope=scopeKey(s,scopeStamp);require(scope==row.scopeKey&&row.iv.size==12)
   val cipher=Cipher.getInstance("AES/GCM/NoPadding");cipher.init(Cipher.DECRYPT_MODE,key,GCMParameterSpec(128,row.iv));cipher.updateAAD(aad(scope,row.eventId))
   val v=cipher.doFinal(row.ciphertext).toString(Charsets.UTF_8).split("|")
-  require(v.size==5);val c=TreasuryCommand(v[0],v[1],v[2].ifEmpty{null},v[3].toLong(),v[4].toLong())
+  require(v.size==5||v.size==6);val c=TreasuryCommand(v[0],v[1],v[2].ifEmpty{null},v[3].toLong(),v[4].toLong(),v.getOrNull(5))
   require(c.eventId==row.eventId&&TreasuryContract.valid(s,c));return c
  }
 }
