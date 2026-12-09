@@ -75,7 +75,11 @@ begin
  begin perform kiosko_private.post_manual(o,a,s,'99000000-0000-0000-0000-000000000003','withdrawal','MTN',999999,2);raise exception 'expected insufficiency';exception when invalid_parameter_value then null;end;
  begin perform kiosko_private.post_manual(o,a,s,'99000000-0000-0000-0000-000000000004','withdrawal','MTN',10,1);raise exception 'expected stale version';exception when serialization_failure then null;end;
  r:=kiosko_private.read_treasury(o,a,s);if (r->>'version')::bigint<>2 or (r->>'cash')::bigint<>55000 then raise exception 'rollback invariant';end if;
- r:=kiosko_private.post_manual(o,a,s,'99000000-0000-0000-0000-000000000005','close',null,54900,2);
+ begin perform kiosko_private.post_manual(o,a,s,'99000000-0000-0000-0000-000000000005','close',null,54900,2);raise exception 'expected variance reason';exception when invalid_parameter_value then null;end;
+ begin perform kiosko_private.close_with_reason(o,a,s,'99000000-0000-0000-0000-000000000005',54900,2,'invalid');raise exception 'expected invalid reason';exception when invalid_parameter_value then null;end;
+ r:=kiosko_private.close_with_reason(o,a,s,'99000000-0000-0000-0000-000000000005',54900,2,'investigation_pending');
+ if r->>'variance_reason'<>'investigation_pending' or r is distinct from kiosko_private.close_with_reason(o,a,s,'99000000-0000-0000-0000-000000000005',54900,2,'investigation_pending') then raise exception 'reason replay invariant';end if;
+ begin perform kiosko_private.close_with_reason(o,a,s,'99000000-0000-0000-0000-000000000005',54900,2,'count_error');raise exception 'expected reason conflict';exception when unique_violation then null;end;
  if (r->>'variance')::bigint<>-100 or (r->>'cash_after')::bigint<>55000 then raise exception 'count invariant';end if;
  begin perform kiosko_private.read_treasury(o,a,'93000000-0000-0000-0000-000000000099');raise exception 'expected site denial';exception when insufficient_privilege then null;end;
  begin perform cash from kiosko_private.treasury;raise exception 'expected direct access denial';exception when insufficient_privilege then null;end;
