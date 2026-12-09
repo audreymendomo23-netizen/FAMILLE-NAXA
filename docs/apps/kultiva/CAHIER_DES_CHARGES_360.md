@@ -1,4 +1,4 @@
-# KULTIVA — Cahier des charges directeur 360° v0.2
+# KULTIVA — Cahier des charges directeur 360° v0.3
 Date : 2026-12-09. Branche dédiée : work/kultiva. Nom provisoire. Source : CDC 360 v0.1 (16 pages, 09/12/2026) et direction UX explicite du propriétaire. [V] validé par demande, [P] proposition à qualifier, [O] ouvert. Ce texte fixe les exigences, pas leur état de livraison.
 
 ## 1. Mandat [V]
@@ -48,3 +48,6 @@ Chaque ID : nominal, négatif, limite, rôle, preuve SHA ; G1 métier ; G2 offli
 
 ## 15. Références et décisions ouvertes
 https://developer.android.com/jetpack/androidx/releases/navigation3 ; https://developer.android.com/guide/navigation/navigation-3/recipes/material-listdetail ; https://www.deere.com/en-us/products-solutions/technology-solutions/precision-ag-technology/operations-center/ ; https://cropx.com/cropx-platform/ ; https://www.digitalgreen.org/farmerchat ; https://hellotractor.com/book-a-tractor ; https://dataspace.copernicus.eu/terms-and-conditions ; https://docs.isric.org/globaldata/soilgrids/ ; https://www.beac.int/systemes-paiement/instructions-circulaires-reglements/ ; https://www.prc.cm/fr/actualites/actes/lois/7588 ; docs/ARCHITECTURE_CIBLE.md ; docs/CONTINUITE.md ; JOBLY README Career OS. [O] marque, tarifs, filières pilotes (maïs, manioc, tomate, plantain proposés), corpus, modèles, contrats, licences/quota, preuve terrain, décision de raccordement réel, intégration Gradle racine et autorisation production.
+
+## 16. Extension demandée — Doctor, Library et Startup Coach
+Voir [EXTENSION_DOCTOR_ACADEMY_COACH.md](EXTENSION_DOCTOR_ACADEMY_COACH.md) : exigences BIO-05–10, COACH-01–12, ACA-03–12 et recettes; périmètre proposé pour validation du prochain mandat. Prioriser dès le pilote le parcours débutant, diagnostic assisté et catalogue documentaire, sans présumer des licences ni de la validation terrain. Objectif >1000 vidéos distinctes liées aux sources officielles, non encore collectées. Aucun code livré par cette extension documentaire.
