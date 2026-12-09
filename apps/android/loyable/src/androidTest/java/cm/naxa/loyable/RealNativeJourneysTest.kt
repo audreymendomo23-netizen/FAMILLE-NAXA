@@ -494,7 +494,16 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
    rule.waitForIdle()
    field.performScrollTo().assertIsDisplayed()
    assertEquals("Brouillon synthétique non enregistré",field.fetchSemanticsNode().config[SemanticsProperties.EditableText].text)
-   field.performTextReplacement("")
+   rule.onNodeWithTag("living-notifications").assertHasClickAction().performClick()
+   rule.waitForIdle()
+   rule.onNodeWithTag("living-direct-title-notifications").assertIsDisplayed()
+   rule.onNodeWithTag("living-direct-back").performClick()
+   rule.waitForIdle()
+   rule.onNodeWithTag("living-nav-1").assertIsSelected()
+   field.performScrollTo().assertIsDisplayed()
+   assertEquals("Brouillon synthétique non enregistré",field.fetchSemanticsNode().config[SemanticsProperties.EditableText].text)
+   rule.onNode(propertySite).performScrollTo().assertIsSelected()
+   field.performScrollTo().performTextReplacement("")
   }
   rule.onNodeWithTag("living-nav-0").performClick()
   rule.onNodeWithTag("living-hero-"+role).assertIsDisplayed()
@@ -598,6 +607,35 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
  }
  @Test fun photoDetailNativeWindow(){
   rule.setContent{MaterialTheme{Column(Modifier.verticalScroll(rememberScrollState())){LivingPhotoNavigator(androidx.compose.ui.graphics.ImageBitmap(64,64),"fixture","Photo de test","fr",true)}}}
+  // Verify explicit memory owners cannot alias or seed a new authorization scope.
+  rule.runOnIdle{
+   val property=PropertyWorkspaceDraft(0)
+   val finance=PropertyWorkspaceDraft(2)
+   property.label.value="synthetic property"
+   property.tab.intValue=1
+   property.retry.value="operation" to "synthetic event"
+   finance.amount.value="12500"
+   assertEquals("",finance.label.value)
+   assertEquals("",property.amount.value)
+   assertEquals(2,finance.tab.intValue)
+   assertNull(finance.retry.value)
+   val fresh=PropertyWorkspaceDraft(0)
+   assertEquals("",fresh.label.value)
+   assertEquals(0,fresh.tab.intValue)
+   assertNull(fresh.retry.value)
+   val advanced=PropertyAdvancedDraft(1)
+   advanced.note.value="synthetic note"
+   advanced.retry.value="operation" to "synthetic event"
+   assertEquals("",PropertyAdvancedDraft(1).note.value)
+   assertNull(PropertyAdvancedDraft(1).retry.value)
+   val maintenance=TenantMaintenanceDraft()
+   maintenance.title.value="synthetic report"
+   maintenance.pending.value="synthetic event"
+   assertEquals("",TenantMaintenanceDraft().title.value)
+   assertEquals("",TenantMaintenanceDraft().pending.value)
+   assertEquals(listOf(0,7,8),livingAdvancedTabs(false,LivingSections.propertyAdvanced))
+   assertEquals(listOf(1,3,4,6),livingAdvancedTabs(false,LivingSections.financeAdvanced))
+  }
   val preview=rule.onNodeWithTag("living-photo-fixture")
   preview.assertIsDisplayed().performTouchInput{click()}
   rule.onNodeWithTag("living-photo-detail").assertIsDisplayed()
