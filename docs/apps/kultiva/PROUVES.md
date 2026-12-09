@@ -69,3 +69,14 @@ Contrôle de masse entre marché et transformation, consentement et géométrie 
 | fa24030d | CI 48288708115 | en cours au checkpoint |
 | commit présent | test/studio_e2e.py | écrit, à qualifier |
 Aucune preuve de vision IA, guérison, télémétrie scientifique, accès expert réel, notification, catalogue massif, ou parité Android nouvelle. Tests logiciels distincts de validation scientifique.
+
+## Huit axes AGRICOLTE — 09/12/2026
+| SHA / campagne | Contrôle | Résultat |
+|---|---|---|
+| fa24030d / cdc6c8e5 | CI 48288708115 et 48288954100 | Web + Android SUCCESS (E2E Studio sur cdc6c8e5) |
+| 5b49164a | 12 tests Studio + 8 tests Advanced + 3 parsings V8 directs sur sources relues | 23/23 PASS |
+| a6b1f995 | CI 48292200164 | en cours |
+| 5b49164a | CI 48292391362 | en attente |
+| 5b49164a | 2 nouveaux tests natifs et migration Room raccordée | écrits, non prouvés par exécution à ce checkpoint |
+| présent commit | E2E avancé et parcours précédent | écrit, non exécuté |
+Aucun test de modèle photo, traitement réel, accès distant, notification, ou étude scientifique; aucune preuve de parité intégrale ou import 1500. 8 références éditoriales, dont 1 vidéo directe, liens uniquement.
