@@ -41,6 +41,18 @@ adb shell -T "run-as cm.naxa.grillad sh -c 'cat > files/grillad-recipe-accounts.
 adb shell wm size 720x1280
 adb shell wm density 320
 adb shell settings put system font_scale 1.0
+# Diagnostic only: cold process launches on the same isolated emulator. Not Macrobenchmark,
+# physical-device certification or a Baseline Profile. Keep only numeric launch evidence.
+mkdir -p "$RUNNER_TEMP/grillad-visual-reception"
+metrics="$RUNNER_TEMP/grillad-visual-reception/grillad-emulator-startup.txt"
+printf 'metric=am_start_TotalTime_ms\nenvironment=isolated_emulator_debug\n' > "$metrics"
+for sample in 1 2 3; do
+ adb shell am force-stop cm.naxa.grillad
+ launch="$(adb shell am start -W -n cm.naxa.grillad/.MainActivity | tr -d '\r')" || launch=""
+ ms="$(printf '%s\n' "$launch" | awk '/^TotalTime: [0-9]+$/{print $2; exit}')"
+ if [[ "$ms" =~ ^[0-9]+$ ]]; then printf 'sample_%s=%s\n' "$sample" "$ms" >> "$metrics"; else printf 'sample_%s=unavailable\n' "$sample" >> "$metrics"; fi
+done
+adb shell am force-stop cm.naxa.grillad
 adb logcat -c
 has_stage() {
  adb logcat -d -s GRILLAD_RECIPE_STAGE:I | awk -v marker="$1" '$NF == marker {seen=1} END {exit !seen}'
