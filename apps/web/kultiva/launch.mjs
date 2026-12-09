@@ -1922,6 +1922,7 @@ export function applyLaunch(s,c){
   next=[...rows,{id:c.entityId,farmId:c.farmId,domain:d.key,fields:Object.fromEntries(d.fields.map(f=>[f.key,typeof v[f.key]==='string'?v[f.key].trim():v[f.key]])),status:'draft_local',version:1,verified:false,externalEffect:false}];
  }else if(c.kind==='launch.transition'){
   const x=rows.find(x=>x.id===c.entityId&&x.farmId===c.farmId&&x.domain===d.key);
+  if(x?.domain==='vote'&&x.closedLocal)return reject('VOTE_CLOSED');
   if(x?.domain==='ballot'&&rows.some(v=>v.domain==='vote'&&v.id===x.fields.f0&&v.farmId===c.farmId&&v.closedLocal))return reject('VOTE_CLOSED');
   if(!x||x.version!==c.expectedVersion||!label(p.reference)||!['reviewed_local','cancelled'].includes(p.to)||x.status!=='draft_local')return reject('INVALID_TRANSITION');
   next=rows.map(y=>y.id===x.id?{...y,status:p.to,reference:p.reference.trim(),version:y.version+1}:y);

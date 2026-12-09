@@ -85,5 +85,5 @@ export function lotTrace(s,farmId,lotId){
  const cycle=s.cycles.find(x=>x.id===lot.cycleId&&x.farmId===farmId);
  const plot=cycle?s.plots.find(x=>x.id===cycle.plotId&&x.farmId===farmId):null;
  const {offers,orders}=marketState(s);
- return {lotId,harvestDate:harvest.date,crop:cycle?.crop??null,plot:plot?.name??null,harvestG:lot.harvestG,availableG:lot.availableG,offers:offers.filter(x=>x.farmId===farmId&&x.lotId===lotId).map(x=>({id:x.id,state:x.state})),deliveries:orders.filter(x=>x.farmId===farmId&&x.lotId===lotId&&x.state==='delivered').map(x=>({id:x.id,quantityG:x.quantityG,reference:x.deliveryReference})),held:lot.held,verification:'local_declaration'};
+ return {lotId,harvestDate:harvest.date,crop:cycle?.crop??null,plot:plot?.name??null,harvestG:lot.harvestG,availableG:lot.availableG,offers:offers.filter(x=>x.farmId===farmId&&x.lotId===lotId).map(x=>({id:x.id,state:x.state})),deliveries:orders.filter(x=>x.farmId===farmId&&x.lotId===lotId&&deliveredQuantity(x)>0).map(x=>({id:x.id,quantityG:deliveredQuantity(x),reference:x.deliveryReference})),held:lot.held,verification:'local_declaration'};
 }
