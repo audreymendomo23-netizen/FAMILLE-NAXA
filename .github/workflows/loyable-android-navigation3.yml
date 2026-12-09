@@ -57,6 +57,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.11.1'
+      - name: Preflight compile application and instrumented APK before fixture and emulator
+        run: bash docs/loyable/qualification/n1-auth/prepare-native-build.sh
       - uses: supabase/setup-cli@v3
         with:
           version: 2.75.0
@@ -182,7 +184,7 @@ jobs:
           trap 'rm -f "$log"' EXIT
           for attempt in 1 2 3; do
             set +e
-            gradle -p apps/android/loyable-navigation3 --no-daemon --stacktrace :loyable:testDebugUnitTest :loyable:assembleDebug 2>&1 | tee "$log"
+            gradle -p apps/android/loyable-navigation3 --no-daemon --stacktrace :loyable:testDebugUnitTest :loyable:assembleDebug :loyable:assembleDebugAndroidTest 2>&1 | tee "$log"
             status=${PIPESTATUS[0]}
             set -e
             if test "$status" -eq 0; then break; fi
