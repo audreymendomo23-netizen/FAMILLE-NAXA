@@ -35,4 +35,18 @@ select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000153'
 do $q$begin if (select count(*) from public.sec_incident_notes)<>0 then raise exception 'cross site notes';end if;
  begin perform public.sec_site_report('10000000-0000-0000-0000-000000000151','20000000-0000-0000-0000-000000000151',now()-interval '1 day',now());raise exception 'cross site report';exception when insufficient_privilege then null;end;
 end $q$;
+reset role;
+insert into public.sec_incidents(id,organization_id,site_id,subject,priority,state,reporter_id) values ('40000000-0000-0000-0000-000000000154','10000000-0000-0000-0000-000000000151','20000000-0000-0000-0000-000000000151','QA critical','P1','new','00000000-0000-0000-0000-000000000152');
+set local role authenticated;
+select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000152',true);
+do $q$begin
+ begin perform public.sec_case_action('10000000-0000-0000-0000-000000000151','20000000-0000-0000-0000-000000000151','40000000-0000-0000-0000-000000000154',gen_random_uuid(),'critical_ack','{"note":"QA forbidden"}');raise exception 'operator acknowledged critical';exception when insufficient_privilege then null;end;
+end $q$;
+select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000151',true);
+do $q$declare o uuid:='10000000-0000-0000-0000-000000000151';s uuid:='20000000-0000-0000-0000-000000000151';i uuid:='40000000-0000-0000-0000-000000000154';e uuid:=gen_random_uuid();d jsonb:='{"note":"QA administrative acknowledgement"}';v jsonb;begin
+ v:=public.sec_case_action(o,s,i,e,'critical_ack',d);
+ if v->>'acknowledged'<>'true' or v->>'alarm_suppressed'<>'false' or v->>'physical_action'<>'false' or v->>'state'<>'new' or v<>public.sec_case_action(o,s,i,e,'critical_ack',d) then raise exception 'critical receipt';end if;
+ if (select state from public.sec_incidents where id=i)<>'new' or not exists(select 1 from public.sec_incident_notes where id=e and kind='comment') then raise exception 'critical state changed';end if;
+ begin perform public.sec_case_action(o,s,i,gen_random_uuid(),'transition','{"note":"QA forbidden","next":"review"}');raise exception 'critical transition';exception when insufficient_privilege then null;end;
+end $q$;
 reset role;rollback;

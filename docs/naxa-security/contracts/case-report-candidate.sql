@@ -62,11 +62,14 @@ begin
   if p_detail-'note'-'evidence_id'<>'{}'::jsonb then raise exception 'invalid fields' using errcode='22023';end if;
   evidence:=(p_detail->>'evidence_id')::uuid;
   if not exists(select 1 from public.sec_evidence_files f where f.id=evidence and f.organization_id=p_org and f.site_id=p_site and f.owner_id=auth.uid()) then raise exception 'evidence denied' using errcode='42501';end if;
+ elsif p_op='critical_ack' then
+  if r not in ('owner','manager') or i.priority<>'P1' or p_detail-'note'<>'{}'::jsonb or i.state in ('closed','resolved') then raise exception 'critical acknowledgement denied' using errcode='42501';end if;
  elsif p_op='comment' then
   if p_detail-'note'<>'{}'::jsonb then raise exception 'invalid fields' using errcode='22023';end if;
  else raise exception 'unknown operation' using errcode='22023';end if;
- insert into public.sec_incident_notes(id,organization_id,site_id,incident_id,actor_id,kind,note,evidence_id,old_state,new_state) values(p_event,p_org,p_site,p_case,auth.uid(),p_op,msg,evidence,i.state,dest);
+ insert into public.sec_incident_notes(id,organization_id,site_id,incident_id,actor_id,kind,note,evidence_id,old_state,new_state) values(p_event,p_org,p_site,p_case,auth.uid(),case when p_op='critical_ack' then 'comment' else p_op end,msg,evidence,i.state,dest);
  out:=jsonb_build_object('event_id',p_event,'organization_id',p_org,'site_id',p_site,'actor_id',auth.uid(),'case_id',p_case,'operation',p_op,'state',dest);
+ if p_op='critical_ack' then out:=out||jsonb_build_object('acknowledged',true,'physical_action',false,'alarm_suppressed',false);end if;
  insert into public.sec_service_action_log(id,organization_id,site_id,actor_id,operation,target_id,detail_hash,receipt) values(p_event,p_org,p_site,auth.uid(),'case_'||p_op,p_case,h,out);
  return out;
 end $f$;

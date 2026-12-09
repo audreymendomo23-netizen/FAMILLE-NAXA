@@ -34,7 +34,7 @@ declare r text;old public.sec_erp_events%rowtype;h text;out jsonb;sh public.sec_
 begin
  r:=sec_private.field_role(p_org,p_site);
  if coalesce(r,'') not in ('owner','manager','operator') or p_event is null or p_op is null or jsonb_typeof(p_detail) is distinct from 'object' or octet_length(p_detail::text)>4096 then raise exception 'denied' using errcode='42501';end if;
- if p_op in ('shift_create','shift_cancel','shift_replace','maintenance_assign','maintenance_review') and r not in ('owner','manager') then raise exception 'manager required' using errcode='42501';end if;
+ if p_op in ('shift_create','shift_cancel','shift_replace','maintenance_assign','maintenance_review','maintenance_followup') and r not in ('owner','manager') then raise exception 'manager required' using errcode='42501';end if;
  h:=encode(sha256(convert_to(p_detail::text,'UTF8')),'hex');perform pg_advisory_xact_lock(hashtextextended(p_event::text,9));
  select * into old from public.sec_erp_events where id=p_event;
  if found then
@@ -70,6 +70,19 @@ begin
   elsif p_op='shift_cancel' and sh.state in ('planned','accepted') then next_state:='cancelled';
   else raise exception 'invalid shift transition' using errcode='22023';end if;
   update public.sec_shifts set state=next_state where id=sh.id;out:=jsonb_build_object('target_id',sh.id,'state',next_state,'attendance_certified',false);
+ elsif p_op='maintenance_followup' then
+  if p_detail-'technician_id'-'scheduled_at'-'reason'<>'{}'::jsonb or jsonb_typeof(p_detail->'reason') is distinct from 'string' or jsonb_typeof(p_detail->'technician_id') is distinct from 'string' or jsonb_typeof(p_detail->'scheduled_at') is distinct from 'string' then raise exception 'invalid followup' using errcode='22023';end if;
+  agent:=(p_detail->>'technician_id')::uuid;st:=(p_detail->>'scheduled_at')::timestamptz;diag:=trim(p_detail->>'reason');
+  select * into w from public.sec_work_orders where id=p_target and organization_id=p_org and site_id=p_site for update;
+  if not found then raise exception 'order denied' using errcode='42501';end if;
+  select * into m from public.sec_maintenance_details where order_id=w.id and organization_id=p_org and site_id=p_site for update;
+  if not found or w.state<>'completed' or m.reviewed_at is null or m.completed_at is null or st<=clock_timestamp() or st<=m.reviewed_at or length(diag) not between 1 and 500 or diag ~ '[[:cntrl:]]' then raise exception 'invalid followup' using errcode='22023';end if;
+  if exists(select 1 from public.sec_erp_events where organization_id=p_org and site_id=p_site and operation='maintenance_followup' and target_id=w.id) then raise exception 'followup already scheduled' using errcode='23505';end if;
+  if not exists(select 1 from public.sec_site_memberships sm join public.sec_memberships x using(organization_id,user_id) where sm.organization_id=p_org and sm.site_id=p_site and sm.user_id=agent and sm.active and x.active and x.role in ('owner','manager','operator')) then raise exception 'technician denied' using errcode='42501';end if;
+  insert into public.sec_work_orders(id,organization_id,site_id,subject,kind,reporter_id,request_id) values(p_event,p_org,p_site,w.subject,'preventive',auth.uid(),p_event);
+  insert into public.sec_maintenance_details(order_id,organization_id,site_id,device_id,technician_id,scheduled_at) values(p_event,p_org,p_site,m.device_id,agent,st);
+  update public.sec_work_orders set state='assigned' where id=p_event;
+  out:=jsonb_build_object('target_id',w.id,'followup_id',p_event,'state','assigned','device_id',m.device_id,'technician_id',agent,'scheduled_at',st,'reason',diag,'device_certified',false);
  elsif p_op in ('maintenance_assign','maintenance_start','maintenance_complete','maintenance_review') then
   select * into w from public.sec_work_orders where id=p_target and organization_id=p_org and site_id=p_site for update;
   if not found then raise exception 'order denied' using errcode='42501';end if;

@@ -29,7 +29,7 @@ internal fun securityReportCsv(v:JSONObject):String {
  val current=rows.firstOrNull{it.optString("id")==selected}
  fun runAction(op:String,detail:JSONObject){if(busy||selected.isBlank())return;val idTarget=selected;val sig=idTarget+op+detail.toString();if(pendingId.isBlank()||pendingSig!=sig){pendingId=UUID.randomUUID().toString();pendingSig=sig};val id=pendingId;busy=true;scope.launch{try{
   val body=JSONObject().put("p_case",idTarget).put("p_event",id).put("p_op",op).put("p_detail",detail);val v=SecurityNativeApi.action(s,site,if(cases)"sec_case_action" else "sec_support_action",body)
-  if(state.generation==generation){status="Action confirmée : "+v.optString("state")+" — actualisez.";rows=emptyList();notes=emptyList();pendingId="";note="";target="";evidence=""}
+  if(op=="critical_ack")check(v.opt("acknowledged")==true&&v.opt("physical_action")==false&&v.opt("alarm_suppressed")==false&&v.optString("state")==current?.optString("state"));if(state.generation==generation){status="Action confirmée : "+v.optString("state")+" — actualisez.";rows=emptyList();notes=emptyList();pendingId="";note="";target="";evidence=""}
  }catch(e:CancellationException){throw e}catch(_:Exception){if(state.generation==generation)status="Action refusée ou non confirmée."}finally{if(state.generation==generation)busy=false}}}
  Text(if(cases)"Dossiers incidents" else if(support)"Dossiers Livecare" else "Rapports serveur",style=MaterialTheme.typography.titleMedium)
  if(reports)listOf(1,7,30,90,365).forEach{d->FilterChip(selected=period==d,enabled=!busy,onClick={period=d;report=null},label={Text("$d jours")})}
@@ -47,6 +47,7 @@ internal fun securityReportCsv(v:JSONObject):String {
   if(cases){
    Button(enabled=!busy&&note.isNotBlank(),onClick={runAction("comment",JSONObject().put("note",note.trim()))}){Text("Ajouter une note")}
    OutlinedTextField(evidence,{evidence=it},label={Text("Identifiant de preuve personnelle")});Button(enabled=!busy&&evidence.isNotBlank()&&note.isNotBlank(),onClick={runAction("evidence",JSONObject().put("note",note.trim()).put("evidence_id",evidence.trim()))}){Text("Lier la preuve")}
+   if(current.optString("priority")=="P1"&&st !in setOf("closed","resolved"))Button(enabled=!busy&&note.isNotBlank(),onClick={runAction("critical_ack",JSONObject().put("note",note.trim()))}){Text("Accuser réception administrative P1")}
    val next=mapOf("new" to listOf("review"),"review" to listOf("confirmed"),"assigned" to listOf("in_progress"),"in_progress" to listOf("waiting_information","waiting_third_party","resolved"),"waiting_information" to listOf("in_progress"),"waiting_third_party" to listOf("in_progress"),"resolved" to listOf("closed"),"closed" to listOf("reopened"),"reopened" to listOf("review"))
    if(current.optString("priority")!="P1")next[st].orEmpty().forEach{n->Button(enabled=!busy&&note.isNotBlank(),onClick={runAction("transition",JSONObject().put("note",note.trim()).put("next",n))}){Text("Transition : "+n)}}
    if(st in setOf("confirmed","assigned","in_progress","waiting_information","waiting_third_party")){OutlinedTextField(target,{target=it},label={Text("Identifiant responsable")});Button(enabled=!busy&&target.isNotBlank()&&note.isNotBlank(),onClick={runAction("assignment",JSONObject().put("note",note.trim()).put("assignee_id",target.trim()))}){Text("Affecter")}}

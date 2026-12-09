@@ -55,6 +55,7 @@ do $q$declare o uuid:='10000000-0000-0000-0000-000000000441';s uuid:='20000000-0
  v:=public.sec_visitor_lifecycle(o,s,'vehicle_list');
  if v->'rows'->0->>'kind'<>'vehicle' or v->'rows'->0->>'state'<>'inside' or jsonb_array_length(v->'rows')<>1 then raise exception 'vehicle list';end if;
  begin perform public.sec_visitor_lifecycle(o,s,'history',reg);raise exception 'wrong kind';exception when insufficient_privilege then null;end;
+ v:=public.sec_visitor_lifecycle(o,s,'vehicle_history',reg);if v->>'can_cancel' is distinct from 'true' or v->'cancelled_at' is distinct from 'null'::jsonb then raise exception 'history cancellation eligibility';end if;
  v:=public.sec_visitor_lifecycle(o,s,'vehicle_cancel',reg,e,'QA vehicle cancel');
  if v->>'revoked_passes'<>'1' or v<>public.sec_visitor_lifecycle(o,s,'vehicle_cancel',reg,e,'QA vehicle cancel') then raise exception 'vehicle cancel';end if;
  if public.sec_visitor_lifecycle(o,s,'vehicle_list')->'rows'->0->>'state'<>'inside' then raise exception 'vehicle still inside';end if;

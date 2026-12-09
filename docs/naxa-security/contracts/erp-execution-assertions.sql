@@ -45,6 +45,14 @@ do $q$declare o uuid:='10000000-0000-0000-0000-000000000161';s uuid:='20000000-0
  if not exists(select 1 from public.sec_shifts where id=orig and agent_id=a and state='cancelled') or not exists(select 1 from public.sec_shifts where id=replacement and agent_id=b and state='planned') then raise exception 'replacement rows';end if;
  begin perform public.sec_erp_action(o,s,gen_random_uuid(),'shift_replace',orig,d);raise exception 'cancelled replacement';exception when invalid_parameter_value then null;end;
 end $q$;
+do $q$declare o uuid:='10000000-0000-0000-0000-000000000161';s uuid:='20000000-0000-0000-0000-000000000161';w uuid:='40000000-0000-0000-0000-000000000162';e uuid:=gen_random_uuid();d jsonb;v jsonb;begin
+ d:=jsonb_build_object('technician_id','00000000-0000-0000-0000-000000000162','scheduled_at',now()+interval '30 days','reason','QA next inspection');
+ v:=public.sec_erp_action(o,s,e,'maintenance_followup',w,d);
+ if v->>'followup_id'<>e::text or v->>'device_certified'<>'false' or v<>public.sec_erp_action(o,s,e,'maintenance_followup',w,d) then raise exception 'followup receipt';end if;
+ if not exists(select 1 from public.sec_work_orders where id=e and kind='preventive' and state='assigned') or not exists(select 1 from public.sec_maintenance_details where order_id=e and device_id='40000000-0000-0000-0000-000000000161' and cost_fcfa is null and completed_at is null) then raise exception 'followup record';end if;
+ begin perform public.sec_erp_action(o,s,gen_random_uuid(),'maintenance_followup',w,d);raise exception 'duplicate followup';exception when unique_violation then null;end;
+ begin perform public.sec_erp_action(o,s,gen_random_uuid(),'maintenance_followup',e,d);raise exception 'unreviewed followup';exception when invalid_parameter_value then null;end;
+end $q$;
 select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000163',true);
 do $q$begin if (select count(*) from public.sec_shifts)<>0 or (select count(*) from public.sec_maintenance_details)<>0 or (select count(*) from public.sec_erp_events)<>0 then raise exception 'cross site leak';end if;end $q$;
 reset role;rollback;

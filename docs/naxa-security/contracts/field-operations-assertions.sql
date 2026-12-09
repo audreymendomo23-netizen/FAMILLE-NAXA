@@ -39,9 +39,10 @@ do $q$declare p uuid;v uuid;q jsonb;begin
  if has_table_privilege(current_user,'public.sec_field_events','INSERT') or has_table_privilege(current_user,'public.sec_patrols','UPDATE') then raise exception 'direct mutation';end if;
 end $q$;
 select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000072',true);
-do $q$declare p uuid;v uuid;begin
+do $q$declare p uuid;v uuid;receipt jsonb;begin
  select id into p from public.sec_patrols where label='QA route';select id into v from public.sec_internal_safety where detail='QA internal report';
- perform public.sec_field_action('10000000-0000-0000-0000-000000000071','20000000-0000-0000-0000-000000000071','50000000-0000-0000-0000-000000000019','patrol_review',p,'{"reason":"manual declaration reviewed"}');
+ receipt:=public.sec_field_action('10000000-0000-0000-0000-000000000071','20000000-0000-0000-0000-000000000071','50000000-0000-0000-0000-000000000019','patrol_review',p,'{"reason":"manual declaration reviewed"}');
+ if receipt->>'checkpoints_expected'<>'2' or receipt->>'checkpoints_declared'<>'2' or receipt->>'reviewer_id'<>'00000000-0000-0000-0000-000000000072' or receipt->>'physical_presence_certified'<>'false' or receipt->>'review_kind'<>'administrative' then raise exception 'patrol review receipt';end if;
  perform public.sec_field_action('10000000-0000-0000-0000-000000000071','20000000-0000-0000-0000-000000000071','50000000-0000-0000-0000-000000000020','safety_ack',v,'{"reason":"QA receipt"}');
  perform public.sec_field_action('10000000-0000-0000-0000-000000000071','20000000-0000-0000-0000-000000000071','50000000-0000-0000-0000-000000000021','safety_close',v,'{"reason":"QA follow up"}');
  if (select state from public.sec_patrols where id=p)<>'reviewed' or (select count(*) from public.sec_patrol_checks where patrol_id=p)<>2 or (select count(*) from public.sec_passage_logs)<>2 then raise exception 'field state incorrect';end if;

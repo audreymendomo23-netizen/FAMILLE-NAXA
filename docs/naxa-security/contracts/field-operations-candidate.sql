@@ -144,7 +144,7 @@ begin
   elsif p_operation='patrol_cancel' and p.state in ('planned','running','submitted') then next_state:='cancelled';
   else raise exception 'invalid patrol transition' using errcode='22023';end if;
   update public.sec_patrols set state=next_state,started_at=case when p_operation='patrol_start' then now() else started_at end,submitted_at=case when p_operation='patrol_submit' then now() else submitted_at end,reviewed_at=case when p_operation='patrol_review' then now() else reviewed_at end,reviewed_by=case when p_operation='patrol_review' then auth.uid() else reviewed_by end where id=p.id;
-  receipt:=jsonb_build_object('target_id',p.id,'state',next_state,'manual_checkpoints_only',true,'late',p.ends_at is not null and now()>p.ends_at);
+  receipt:=jsonb_build_object('target_id',p.id,'state',next_state,'manual_checkpoints_only',true,'late',p.ends_at is not null and coalesce(p.submitted_at,now())>p.ends_at,'checkpoints_expected',cardinality(p.checkpoints),'checkpoints_declared',(select count(*) from public.sec_patrol_checks where patrol_id=p.id),'physical_presence_certified',false)||case when p_operation='patrol_review' then jsonb_build_object('reviewer_id',auth.uid(),'reviewed_at',now(),'submitted_at',p.submitted_at,'review_kind','administrative') else '{}'::jsonb end;
  elsif p_operation='passage' then
   if p_detail-'reason'-'direction'<>'{}'::jsonb then raise exception 'unknown field' using errcode='22023';end if;
   select * into reg from public.sec_service_register where id=p_target and organization_id=p_org and site_id=p_site and kind in ('visitor','vehicle') for update;
