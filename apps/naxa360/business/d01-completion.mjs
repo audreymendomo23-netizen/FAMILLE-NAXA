@@ -64,3 +64,15 @@ export function importConfiguration(s,ctx,d,validate){
  for(const x of d.bundle.policies){need(exact(x,['id','kind','sourceVersion','value'])&&id(x.id)&&portable.has(x.kind)&&uint(x.sourceVersion)&&x.sourceVersion>0&&!seen.has(x.id));seen.add(x.id);need(!s.policies.some(y=>y.id===x.id),'ALREADY_EXISTS');validate(x.kind,x.value);drafts.push({id:x.id,kind:x.kind,version:1,value:structuredClone(x.value),status:'draft',author:ctx.actorId,createdAt:ctx.now,importedSourceVersion:x.sourceVersion})}
  s.policies.push(...drafts);return {status:'DRAFT',count:drafts.length,classification:'INDEPENDENT_PUBLICATION_REQUIRED'};
 }
+
+export function checkImportedDependencies(s,p){
+ if(!Object.hasOwn(p,'importedSourceVersion'))return;
+ const v=p.value,refs=[];
+ if(p.kind==='quote-tax')refs.push(['product-catalogue',v.catalogueId,v.catalogueVersion]);
+ if(p.kind==='organization-assignments')refs.push(['organization-plan',v.planId,v.planVersion]);
+ if(['organization-matrix','capacity-allocation'].includes(p.kind))refs.push(['organization-assignments',v.assignmentsId,v.assignmentsVersion]);
+ for(const [kind,id,version] of refs){
+  const dep=s.policies.find(x=>x.kind===kind&&x.id===id&&x.version===version&&x.status==='published');
+  need(dep&&!s.policies.some(x=>x.kind===kind&&x.id===id&&x.version>version&&x.status==='published'),'CONFIGURATION_REQUIRED');
+ }
+}

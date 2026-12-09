@@ -39,7 +39,17 @@ export function marketingConsent(s,ctx,d){
  need((row?.revision??0)===d.expectedRevision,'STALE_REVISION');
  if(d.granted)need(!(s.portalConsentActions??[]).some(x=>x.partyId===d.partyId&&x.productId===d.productId),'FORBIDDEN');
  if(!row){row={partyId:d.partyId,productId:d.productId,revision:0,history:[]};rows.push(row)}
- row.granted=d.granted;row.revision++;row.history.push({granted:d.granted,evidenceRef:d.evidenceRef,at:ctx.now,actorId:ctx.actorId,revision:row.revision});return {status:'UPDATED',revision:row.revision};
+ row.granted=d.granted;row.revision++;row.history.push({granted:d.granted,evidenceRef:d.evidenceRef,at:ctx.now,actorId:ctx.actorId,revision:row.revision});
+ if(!d.granted){
+  for(const action of s.marketingActions??[]){
+   if(action.partyId!==d.partyId)continue;
+   const p=s.policies.find(x=>x.id===action.policyId&&x.version===action.version&&x.kind==='marketing-plan');if(p?.value.productId!==d.productId)continue;
+   const task=(s.crmTasks??[]).find(x=>x.id===action.taskId&&x.partyId===d.partyId&&x.status==='open');if(!task)continue;
+   need(uint(task.revision)&&task.revision<Number.MAX_SAFE_INTEGER,'STALE_REVISION');
+   task.status='cancelled';task.revision++;(task.history??=[]).push({before:{status:'open',dueAt:task.dueAt},status:'cancelled',dueAt:task.dueAt,revision:task.revision,at:ctx.now,actorId:ctx.actorId,reason:'MARKETING_CONSENT_WITHDRAWN',consentRevision:row.revision});
+  }
+ }
+ return {status:'UPDATED',revision:row.revision};
 }
 function marketingEligible(s,partyId,p,c){
  if((s.partyLinks??[]).some(x=>x.sourceId===partyId&&x.status==='active'))return false;

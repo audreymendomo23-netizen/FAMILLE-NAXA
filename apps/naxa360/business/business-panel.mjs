@@ -212,6 +212,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
   for(const p of state.availablePolicies.filter(x=>x.kind==='organization-matrix'))form('Consulter les affectations matricielles — '+p.id,[['asOf','Date UTC','datetime-local']],'organization-matrix-read',v=>({policyId:p.id,version:p.version,asOf:at(v.asOf)}));
   if(state.accessMode==='scoped')form('Exporter des configurations publiées',[['ids','Identifiants séparés par virgules']],'configuration-bundle-export',v=>({ids:v.ids.split(',').map(x=>x.trim())}));
   for(const p of state.availablePolicies.filter(x=>x.kind==='capacity-allocation'))for(const m of state.availablePolicies.filter(x=>x.kind==='organization-matrix'))form('Simuler les objectifs matriciels — '+p.id+' / '+m.id,[['total','Objectif total entier']],'matrix-capacity-simulate',v=>({policyId:p.id,version:p.version,matrixId:m.id,matrixVersion:m.version,total:v.total}));
+  for(const p of state.availablePolicies.filter(x=>x.kind==='capacity-allocation'))form('Préparer le plan du Studio des objectifs — '+p.id,[['total','Objectif total entier'],['priorityBase','Priorité initiale','number']],'capacity-objective-draft',v=>({policyId:p.id,version:p.version,total:v.total,priorityBase:numeric(v.priorityBase)}));
   for(const p of state.availablePolicies.filter(x=>x.kind==='capacity-allocation'))form('Simuler une allocation par capacité — '+p.id,[['total','Objectif total entier']],'capacity-simulate',v=>({policyId:p.id,version:p.version,total:v.total}));
   for(const p of state.availablePolicies.filter(x=>x.kind==='organization-assignments'))form('Consulter les affectations — '+p.id,[['asOf','Date UTC','datetime-local']],'organization-active-read',v=>({policyId:p.id,version:p.version,asOf:at(v.asOf)}));
   if(has('config-author')){
@@ -257,6 +258,10 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
   }
   if(has('config-approve'))form('Publier une configuration',[['policy','Brouillon','select',state.policies.filter(p=>p.status==='draft').map(p=>[p.id+'|'+p.version,p.id+' v'+p.version])]],'policy-publish',v=>{const [id,version]=v.policy.split('|');return {id,version:Number(version)}});
  }else if(active==='commission'){
+  if(state.accessMode==='scoped'&&has('finance-estimate'))form('Déclarer des coûts à examiner',[['commercialId','Commercial'],['productId','Produit'],['currency','Devise'],['periodStart','Début UTC','datetime-local'],['periodEnd','Fin UTC','datetime-local'],['costMinor','Coûts en unités mineures'],['evidenceRef','Référence de la preuve']],'cost-propose',v=>({...v,id:newId(),periodStart:at(v.periodStart),periodEnd:at(v.periodEnd)}));
+  list('Déclarations de coûts',state.costDeclarations??[],x=>x.commercialId+' · '+x.productId+' · '+x.costMinor+' '+x.currency+' · '+x.status);
+  if(has('finance-approve'))for(const x of (state.costDeclarations??[]).filter(x=>x.status==='pending'))form('Examiner les coûts — '+x.id,[['decision','Décision','select',[['approve','Approuver'],['reject','Refuser']]],['reason','Motif']],'cost-decide',v=>({...v,id:x.id,expectedRevision:x.revision}));
+  if(has('finance-estimate'))for(const x of (state.costDeclarations??[]).filter(x=>x.status==='approved'))form('Consulter la marge de référence — '+x.id,[['asOf','Date de référence UTC','datetime-local'],['knownAt','Date de connaissance UTC','datetime-local']],'margin-read',v=>({id:x.id,asOf:at(v.asOf),knownAt:at(v.knownAt)}));
   for(const p of state.availablePolicies.filter(x=>x.kind==='recurring-revenue'))form('Consulter MRR / ARR — '+p.id,[['asOf','Date de référence UTC','datetime-local']],'recurring-revenue-read',v=>({policyId:p.id,version:p.version,asOf:at(v.asOf)}));
   list('Journal des commissions',state.commissions,x=>x.commercialId+' · '+x.estimate.estimatedMinor+' '+x.estimate.currency+' · '+x.status+(x.pendingAdjustment?' · régularisation '+x.pendingAdjustment.deltaMinor:''));
   if(has('finance-estimate'))form('Estimer les commissions',[['policy','Barème publié','select',policies('commission')],['periodStart','Début UTC','datetime-local'],['periodEnd','Fin UTC','datetime-local'],['asOf','Date de référence UTC','datetime-local'],['knownAt','Date de connaissance UTC','datetime-local']],'commission-estimate',v=>({id:newId(),...selectPolicy(v.policy),periodStart:at(v.periodStart),periodEnd:at(v.periodEnd),asOf:at(v.asOf),knownAt:at(v.knownAt)}));
@@ -410,6 +415,11 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
   else if(command.action==='matrix-capacity-simulate'){for(const x of r.units)body.append(el('p',x.unitId+' · '+x.target));body.append(el('p','Total '+r.total+' — simulation, aucun objectif publié.'))}
   else body.append(el('p','ARR : '+r.arrMinor+' '+r.currency),el('p','MRR : '+r.mrrMinorFloor+' + '+r.mrrRemainderTwelfths+'/12 unité mineure'),el('p',r.subscriptionCount+' abonnements · source '+r.observedAt+' · hors facturation et encaissement.'));
   status.textContent='Lecture terminée.';return;
+ }
+ if(command.action==='capacity-objective-draft'||command.action==='margin-read'){
+  body.append(el('h3',command.action==='capacity-objective-draft'?'Plan candidat pour le Studio des objectifs':'Marge de référence'));
+  if(r.status==='OK'){body.append(el('pre',JSON.stringify(command.action==='capacity-objective-draft'?r.plan:r,null,2)));if(command.action==='capacity-objective-draft')body.append(el('p','Copier le plan dans le Studio des objectifs pour validation du périmètre, simulation et approbation.'))}
+  else body.append(el('p','Données indisponibles.'));status.textContent='Lecture terminée.';return;
  }
  if(command.action==='capacity-simulate'){
   body.append(el('h3','Simulation de capacité — '+r.total));

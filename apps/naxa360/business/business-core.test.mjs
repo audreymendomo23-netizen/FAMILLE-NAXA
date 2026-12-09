@@ -91,6 +91,9 @@ await check('capacity allocation accounts for absence and potential with exact t
  const q={policyId:'capacity',version:1,total:'10'},r=await run('capacity-simulate',q,capCtx);
  assert.deepEqual(r.rows.map(x=>x.target),['3','7']);assert.equal(r.rows.reduce((a,x)=>a+BigInt(x.target),0n),10n);
  assert.equal(r.classification,'CONFIGURED_CAPACITY_SIMULATION_NOT_PUBLISHED_TARGET');
+ const draft=await run('capacity-objective-draft',{...q,priorityBase:100},capCtx);
+ assert.deepEqual(draft.plan,[{kind:'unit',id:'cap-root',target:10,priority:100},{kind:'personal',id:'a',target:3,priority:101},{kind:'personal',id:'b',target:7,priority:102}]);
+ assert.equal(draft.classification,'CANONICAL_OBJECTIVE_DRAFT_CANDIDATE_NOT_PUBLISHED');
  await assert.rejects(()=>run('capacity-simulate',q,{...capCtx,eligibleLearners:[capCtx.eligibleLearners[0]]}),/CONFIGURATION_REQUIRED/);
  await assert.rejects(()=>run('capacity-simulate',q,{...capCtx,capabilities:['commercial']}),/FORBIDDEN/);
 });
@@ -235,7 +238,7 @@ await check('marketing audience enforces separate consent and current published 
  await assert.rejects(()=>run('marketing-stage-batch',{...batch,partyIds:[d.partyId,'org']},batchCtx),/FORBIDDEN/);await assert.rejects(()=>run('marketing-stage',{...d,id:'duplicate-marketing'}),/ALREADY_EXISTS/);
  await run('marketing-consent',{...c,granted:false,expectedRevision:1,evidenceRef:'withdraw-marketing'});
  const metrics={policyId:'marketing',version:1,from:start,until:'2026-12-06T01:00:00.000Z'},scoped={...ctx,now:metrics.until,accessMode:'scoped',objectGrants:[{partyId:d.partyId,capability:'crm'}]};
- const m=await run('marketing-metrics',metrics,scoped);assert.equal(m.staged,1);assert.equal(m.withdrawn,1);assert.equal((await run('marketing-metrics',metrics,{...scoped,actorId:'unrelated',objectGrants:[]})).staged,0);
+ const m=await run('marketing-metrics',metrics,scoped);assert.equal(m.staged,1);assert.equal(m.withdrawn,1);assert.equal(m.cancelled,1);assert.equal(m.open,0);assert.equal((await run('marketing-metrics',metrics,{...scoped,actorId:'unrelated',objectGrants:[]})).staged,0);
  assert.equal((await run('marketing-audience',q)).parties.length,0);await assert.rejects(()=>run('marketing-stage',d,ctx,{},'marketing-once'),/FORBIDDEN/);await assert.rejects(()=>run('marketing-stage-batch',batch,batchCtx,{},'batch-once'),/FORBIDDEN/);
 });
 await check('enriched health requires workflow scope and consented current feedback',async()=>{
@@ -416,6 +419,19 @@ await check('recurring revenue requires complete scoped source with exact annual
  await assert.rejects(()=>run('recurring-revenue-read',d,{...finance,capabilities:['crm']},{recurringRevenue:read}),/FORBIDDEN/);
 });
 
+await check('reviewed declared cost joins only matching scoped sales projection, no official accounting claim',async()=>{
+ const finance={...ctx,accessMode:'scoped',capabilities:['finance-estimate','finance-approve']},reviewer={...finance,actorId:'b'};
+ const d={id:'cost1',commercialId:'alice',productId:'P',currency:'XAF',periodStart:start,periodEnd:end,costMinor:'500',evidenceRef:'declared-cost-proof'};
+ await run('cost-propose',d,finance);
+ const decision={id:d.id,expectedRevision:1,decision:'approve',reason:'Reviewed declaration'};
+ await assert.rejects(()=>run('cost-decide',decision,finance),/SELF_APPROVAL/);
+ await run('cost-decide',decision,reviewer);
+ const q={id:d.id,asOf:now,knownAt:now},r=await run('margin-read',q,finance,{project});
+ assert.equal(r.marginMinor,'1500');assert.equal(r.marginBps,'7500');assert.equal(r.classification,'CONFIRMED_SALES_MINUS_REVIEWED_DECLARED_COST_NOT_ACCOUNTING_MARGIN');
+ assert.equal((await run('margin-read',q,finance,{project:async()=>({...await project(),tenantId:'other'})})).status,'DATA_UNAVAILABLE');
+ assert.equal((await run('margin-read',q,finance)).status,'DATA_UNAVAILABLE');
+ await assert.rejects(()=>run('cost-propose',{...d,id:'cost2'},finance),/ALREADY_EXISTS/);
+});
 await check('D01 configuration bundle roundtrip is atomic, draft-only and independently approved',async()=>{
  const admin={...ctx,accessMode:'scoped'},r=await run('configuration-bundle-export',{ids:['matrix','crm-cat']},admin);
  assert.equal(r.bundle.policies.length,2);const bundle=structuredClone(r.bundle);bundle.policies.forEach(x=>x.id='copy-'+x.id);
@@ -425,6 +441,10 @@ await check('D01 configuration bundle roundtrip is atomic, draft-only and indepe
  assert.equal((await run('configuration-bundle-import',{bundle},admin)).count,2);
  assert.equal(s.policies.find(x=>x.id==='copy-matrix').status,'draft');
  await assert.rejects(()=>run('policy-publish',{id:'copy-matrix',version:1},admin),/SELF_APPROVAL/);
+ const dangling=structuredClone(bundle);dangling.policies=[{...dangling.policies[0],id:'unresolved-matrix',value:{...dangling.policies[0].value,assignmentsId:'missing-assignment'}}];
+ await run('configuration-bundle-import',{bundle:dangling},admin);
+ await assert.rejects(()=>run('policy-publish',{id:'unresolved-matrix',version:1},{...admin,actorId:'b'}),/CONFIGURATION_REQUIRED/);
+ assert.equal((await run('policy-publish',{id:'copy-matrix',version:1},{...admin,actorId:'b'})).status,'PUBLISHED');
  await assert.rejects(()=>run('configuration-bundle-import',{bundle},admin),/ALREADY_EXISTS/);
 });
 
