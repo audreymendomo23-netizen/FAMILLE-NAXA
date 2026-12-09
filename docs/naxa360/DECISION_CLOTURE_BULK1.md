@@ -21,3 +21,9 @@ Décision de clôture contradictoire : base antérieure verte en laboratoire, no
 | Décision | NO GO clôture intégrale et production |
 
 Les sources et la matrice restent les références d'audit. Aucun statut V ajouté.
+
+
+### 09/12/2026 — Validation du décideur : clôture administrative avec réserves
+À 21 h 15 (Africa/Douala), le décideur a répondu « Validé » à la proposition de clôture administrative des travaux réalisés avec transfert explicite des réserves résiduelles. Cette décision clôt le cycle de reprise BULK 1 administrativement, pas la certification fonctionnelle exhaustive, ni l'autorisation commerciale ou de production. Elle ne modifie aucun statut d'exigence de la matrice.
+Qualification finale de la correction atomique [48380070527](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48380070527) : 10/10 SUCCESS ; consolidation documentaire [48380319793](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48380319793) : 10/10 SUCCESS au relevé. Avec les trois campagnes de passe 4, 50/50 jobs sur ces cinq campagnes si toutes terminées avec succès. Révision de référence c21f9971ffe9d8f0970546e285702cc6d3b88ed2, PR #8 fusionnable mais non fusionnée. 
+Transfert au chantier suivant, sans suppression ni déclassement : publication canonique des mutations et consolidation matricielle exhaustive ; raccordements authentiques IAM, abonnements/revenus, factures, coûts, commissions versées et attestations KYC ; campagnes, connecteurs, ROI, Smart Collect, calendriers et studios ; qualification atomique des 46 exigences et validation indépendante. 58 P / 2 O / 0 V sur 60 exigences globales, 46 affectées au BULK 1. Aucune fusion, migration hébergée ou déploiement autorisé par cette seule validation. NO GO production et certification intégrale tant que les réserves ne sont pas levées. Reprise suivante : utiliser le registre de transfert et les preuves CI de la révision exacte.
