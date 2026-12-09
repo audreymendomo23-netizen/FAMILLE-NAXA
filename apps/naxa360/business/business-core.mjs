@@ -1,7 +1,7 @@
 // Reference business aggregate. Trusted actor, time, facts and scope are injected server-side.
 // No external sending, file access, payroll, or payment mutation.
 import {validateProductReview,readProductReview} from './product-review-reference.mjs';
-import {validateTraining,coachingView,coachingCommand,checkCoachingReplay,reportCsv} from './pilotage-reference.mjs';
+import {validateTraining,coachingView,coachingCommand,checkCoachingReplay,reportCsv,coachingSummary,compareReports} from './pilotage-reference.mjs';
 import {validateAllocation,allocateCommission} from './commission-allocation.mjs';
 import {estimateTieredCommission} from '../domain/tiered-commission.mjs';
 import {planCustomer,reconcileJobs} from '../crm/customer-workflow.mjs';
@@ -67,8 +67,8 @@ export async function applyBusinessCommand(state,ctx,command,ports={}){
  validateContext(ctx);need(exact(command,['requestId','action','data'])&&id(command.requestId)&&id(command.action)&&command.data&&typeof command.data==='object'&&!Array.isArray(command.data));
  const d=command.data,a=command.action;
  const capability={
- 'portal-share':'documents','portal-unshare':'documents','portal-request-reply':'support','portal-request-close':'support','coaching-assign':'coaching-admin','coaching-submit':null,'coaching-approve':'coaching-admin','coaching-return':'coaching-admin','product-review':null,'report-export':null,'portfolio-transfer':'portfolio-admin','portfolio-share':'portfolio-admin','portfolio-revoke':'portfolio-admin','party-merge':'crm','party-restore':'crm','party-timeline':'crm','ticket-claim':'support','ticket-escalate':'support','document-decision':'documents','party-create':'crm','contact-create':'crm','party-note':'crm','ticket-create':'support','ticket-reply':'support','ticket-close':'support','document-draft':'documents','document-issue':'documents','policy-save':'config-author','policy-publish':'config-approve','commission-allocate':'finance-estimate','commission-adjust':'finance-estimate','commission-adjust-approve':'finance-approve','commission-estimate':'finance-estimate','commission-validate':'finance-approve','commission-contest':'finance-approve','workflow-simulate':'workflow','workflow-activate':'workflow','cockpit-read':null}[a];
- need(Object.hasOwn({'portal-share':1,'portal-unshare':1,'portal-request-reply':1,'portal-request-close':1,'coaching-assign':1,'coaching-submit':1,'coaching-approve':1,'coaching-return':1,'product-review':1,'report-export':1,'portfolio-transfer':1,'portfolio-share':1,'portfolio-revoke':1,'party-merge':1,'party-restore':1,'party-timeline':1,'ticket-claim':1,'ticket-escalate':1,'document-decision':1,'party-create':1,'contact-create':1,'party-note':1,'ticket-create':1,'ticket-reply':1,'ticket-close':1,'document-draft':1,'document-issue':1,'policy-save':1,'policy-publish':1,'commission-allocate':1,'commission-adjust':1,'commission-adjust-approve':1,'commission-estimate':1,'commission-validate':1,'commission-contest':1,'workflow-simulate':1,'workflow-activate':1,'cockpit-read':1},a));
+ 'portal-share':'documents','portal-unshare':'documents','portal-request-reply':'support','portal-request-close':'support','coaching-summary':null,'coaching-reschedule':'coaching-admin','coaching-cancel':'coaching-admin','report-compare':null,'coaching-assign':'coaching-admin','coaching-submit':null,'coaching-approve':'coaching-admin','coaching-return':'coaching-admin','product-review':null,'report-export':null,'portfolio-transfer':'portfolio-admin','portfolio-share':'portfolio-admin','portfolio-revoke':'portfolio-admin','party-merge':'crm','party-restore':'crm','party-timeline':'crm','ticket-claim':'support','ticket-escalate':'support','document-decision':'documents','party-create':'crm','contact-create':'crm','party-note':'crm','ticket-create':'support','ticket-reply':'support','ticket-close':'support','document-draft':'documents','document-issue':'documents','policy-save':'config-author','policy-publish':'config-approve','commission-allocate':'finance-estimate','commission-adjust':'finance-estimate','commission-adjust-approve':'finance-approve','commission-estimate':'finance-estimate','commission-validate':'finance-approve','commission-contest':'finance-approve','workflow-simulate':'workflow','workflow-activate':'workflow','cockpit-read':null}[a];
+ need(Object.hasOwn({'portal-share':1,'portal-unshare':1,'portal-request-reply':1,'portal-request-close':1,'coaching-summary':1,'coaching-reschedule':1,'coaching-cancel':1,'report-compare':1,'coaching-assign':1,'coaching-submit':1,'coaching-approve':1,'coaching-return':1,'product-review':1,'report-export':1,'portfolio-transfer':1,'portfolio-share':1,'portfolio-revoke':1,'party-merge':1,'party-restore':1,'party-timeline':1,'ticket-claim':1,'ticket-escalate':1,'document-decision':1,'party-create':1,'contact-create':1,'party-note':1,'ticket-create':1,'ticket-reply':1,'ticket-close':1,'document-draft':1,'document-issue':1,'policy-save':1,'policy-publish':1,'commission-allocate':1,'commission-adjust':1,'commission-adjust-approve':1,'commission-estimate':1,'commission-validate':1,'commission-contest':1,'workflow-simulate':1,'workflow-activate':1,'cockpit-read':1},a));
  if(capability)authorize(ctx,capability);
  if(ctx.accessMode!==undefined)need(['workspace','scoped'].includes(ctx.accessMode),'FORBIDDEN');
  checkObjectCommand(state,ctx,a,d,capability);checkPortalStaffAccess(state,ctx,a,d);
@@ -78,6 +78,16 @@ export async function applyBusinessCommand(state,ctx,command,ports={}){
   need(exact(d,['policyId','version','profile','asOf'])&&id(d.policyId)&&uint(d.version)&&profileRoles.includes(d.profile)&&iso(d.asOf)&&d.asOf<=ctx.now);authorize(ctx,d.profile);
   const p=published(state,'product-review',d.policyId,d.version);need(p.value.profile===d.profile,'FORBIDDEN');need(typeof ports.cascade==='function','DATA_UNAVAILABLE');
   return {state,result:await readProductReview({configuration:p.value,asOf:d.asOf,actorId:ctx.actorId,read:q=>ports.cascade(ctx,q)}),changed:false};
+ }
+ if(a==='coaching-summary'){
+  need(exact(d,[]));need(ctx.capabilities.some(x=>['coaching-admin','commercial','supervisor','manager','director'].includes(x)),'FORBIDDEN');
+  return {state,result:coachingSummary(state,ctx),changed:false};
+ }
+ if(a==='report-compare'){
+  need(exact(d,['policyId','version','profile','previousAsOf','asOf'])&&id(d.policyId)&&uint(d.version)&&profileRoles.includes(d.profile)&&iso(d.previousAsOf)&&iso(d.asOf)&&d.previousAsOf<d.asOf&&d.asOf<=ctx.now);
+  authorize(ctx,d.profile);const p=published(state,'kpi',d.policyId,d.version);need(p.value.profile===d.profile,'FORBIDDEN');need(typeof ports.preview==='function','DATA_UNAVAILABLE');
+  const previous=await loadCockpit({catalog:p.value.catalog,asOf:d.previousAsOf,preview:q=>ports.preview(ctx,q)}),current=await loadCockpit({catalog:p.value.catalog,asOf:d.asOf,preview:q=>ports.preview(ctx,q)});
+  return {state,result:compareReports(previous,current),changed:false};
  }
  if(a==='cockpit-read'||a==='report-export'){
   need(exact(d,['policyId','version','profile','asOf'])&&id(d.policyId)&&uint(d.version)&&profileRoles.includes(d.profile)&&iso(d.asOf)&&d.asOf<=ctx.now);authorize(ctx,d.profile);
@@ -90,7 +100,7 @@ export async function applyBusinessCommand(state,ctx,command,ports={}){
  switch(a){
  case 'portal-share':case 'portal-unshare':case 'portal-request-reply':case 'portal-request-close':{result=staffPortalCommand(s,ctx,a,d);break;}
  case 'coaching-assign':{const p=published(s,'training',d.policyId,d.version);result=coachingCommand(s,ctx,a,d,p);break;}
- case 'coaching-submit':case 'coaching-approve':case 'coaching-return':{result=coachingCommand(s,ctx,a,d);break;}
+ case 'coaching-reschedule':case 'coaching-cancel':case 'coaching-submit':case 'coaching-approve':case 'coaching-return':{result=coachingCommand(s,ctx,a,d);break;}
  case 'portfolio-transfer':case 'portfolio-share':case 'portfolio-revoke':{result=changePortfolio(s,ctx,d,a);break;}
  case 'party-merge':{result=mergeParties(s,ctx,d);break;}
  case 'party-restore':{result=restoreParty(s,ctx,d);break;}
