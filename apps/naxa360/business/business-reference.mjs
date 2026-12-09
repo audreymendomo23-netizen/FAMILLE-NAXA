@@ -145,9 +145,10 @@ export function createBusinessPacePort({roleFor}){
   }finally{db.close()}
  };
 }
-export function createBusinessRepository({role,projectionRoleFor,customerContext,preview,activateWorkflow,attachmentKey,attachmentTtlSeconds,cascade,portalBilling,pace,prospect,collectEvidence,opportunity,kycEvidence,atomicScore,myNaxaObservation,myNaxaSessionFor,recurringRevenue,commissionPayments,invoiceSource}){
+export function createBusinessRepository({role,projectionRoleFor,customerContext,preview,activateWorkflow,attachmentKey,attachmentTtlSeconds,cascade,portalBilling,pace,prospect,collectEvidence,opportunity,kycEvidence,atomicScore,myNaxaObservation,myNaxaSessionFor,recurringRevenue,commissionPayments,invoiceSource,referenceSourceObservations=false}){
  if(!/^n360_business_[a-z0-9_]+$/.test(role)||typeof projectionRoleFor!=='function')throw Error('INVALID_REPOSITORY');
  if(myNaxaObservation&&myNaxaSessionFor)throw Error('INVALID_REPOSITORY');
+ if(typeof referenceSourceObservations!=='boolean'||referenceSourceObservations&&[recurringRevenue,commissionPayments,invoiceSource,kycEvidence].some(x=>x!==undefined))throw Error('INVALID_REPOSITORY');
  return {async execute({tenantId,workspaceId,actorId,sessionId,now,command,portal=false}){
   const db=connect(role),where='tenant_id='+lit(tenantId)+' and workspace_id='+lit(workspaceId);
   try{
@@ -202,7 +203,12 @@ export function createBusinessRepository({role,projectionRoleFor,customerContext
      return upstream;
     }
    }):myNaxaObservation;
-   const out=command?await applyBusinessCommand(row.state,ctx,command,{project,provisionCohort,customerContext,preview,activateWorkflow,cascade,pace,prospect,collectEvidence,opportunity,kycEvidence,atomicScore,recurringRevenue,commissionPayments,invoiceSource,myNaxaObservation:observationPort,attachmentManifest:async(_ctx,doc)=>db.json("select coalesce(jsonb_agg(jsonb_build_object('attachmentId',attachment_id,'filename',filename,'digest',digest,'size',octet_length(content)) order by attachment_id),'[]'::jsonb) from naxa360_ref.business_attachment where "+where+" and document_id="+lit(doc.id)+" and document_version="+doc.version)}):{changed:false,result:{status:'OK',...businessView(row.state,ctx)}};
+   // Opt-in disposable reference adapter, never a fallback for a configured native source.
+   const sourcePort=(kind,injected)=>referenceSourceObservations?async(context,q)=>{
+    if(context.tenantId!==tenantId||context.workspaceId!==workspaceId||context.actorId!==actorId||row.access_mode!=='scoped')return forbidden();
+    return await db.json("select coalesce((select payload from naxa360_ref.business_source_observation where "+where+" and actor_id="+lit(actorId)+" and source_kind="+lit(kind)+" and query="+lit(JSON.stringify(q))+"::jsonb and revoked_at is null and valid_from<="+ts(now)+" and valid_until>"+ts(now)+"),jsonb_build_object('status','DATA_UNAVAILABLE'))");
+   }:injected;
+   const out=command?await applyBusinessCommand(row.state,ctx,command,{project,provisionCohort,customerContext,preview,activateWorkflow,cascade,pace,prospect,collectEvidence,opportunity,kycEvidence:sourcePort('kyc',kycEvidence),atomicScore,recurringRevenue:sourcePort('recurring',recurringRevenue),commissionPayments:sourcePort('commission',commissionPayments),invoiceSource:sourcePort('invoice',invoiceSource),myNaxaObservation:observationPort,attachmentManifest:async(_ctx,doc)=>db.json("select coalesce(jsonb_agg(jsonb_build_object('attachmentId',attachment_id,'filename',filename,'digest',digest,'size',octet_length(content)) order by attachment_id),'[]'::jsonb) from naxa360_ref.business_attachment where "+where+" and document_id="+lit(doc.id)+" and document_version="+doc.version)}):{changed:false,result:{status:'OK',...businessView(row.state,ctx)}};
    if(out.changed&&command.action==='commission-estimate'){
     const item=out.state.commissions.find(x=>x.id===out.result.id),e=item.estimate;
     const inserted=await db.json("with claim as (insert into naxa360_ref.business_commission_claim(tenant_id,workspace_id,commission_id,commercial_id,product_id,currency,period) values("+[tenantId,workspaceId,item.id,item.commercialId,item.productId,e.currency].map(lit).concat("tstzrange("+ts(e.periodStart)+","+ts(e.periodEnd)+",'[)')").join(',')+") on conflict do nothing returning 1) select to_json(count(*)=1) from claim");
