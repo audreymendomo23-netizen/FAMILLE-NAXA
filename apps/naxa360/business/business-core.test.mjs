@@ -82,6 +82,19 @@ await check('territory routing uses only eligible actors and existing versioned 
  assert.equal(businessView(s,{...admin,actorId:'b',capabilities:['crm']}).territoryRouting.length,1);
 });
 
+await check('capacity allocation accounts for absence and potential with exact total and stable roster',async()=>{
+ const capCtx={...ctx,accessMode:'scoped',eligibleLearners:[{actorId:'a',profile:'commercial'},{actorId:'b',profile:'commercial'}]};
+ await publish('cap-plan','organization-plan',{nodes:[{id:'cap-root',parentId:null,label:'Root'}],delegations:[]});
+ await publish('cap-roster','organization-assignments',{planId:'cap-plan',planVersion:1,assignments:['a','b'].map(actorId=>({id:'cap-'+actorId,actorId,profile:'commercial',unitId:'cap-root',start:'2026-11-01T00:00:00.000Z',end:null}))});
+ const v={assignmentsId:'cap-roster',assignmentsVersion:1,rootId:'cap-root',productId:'P',periodStart:'2026-12-01T00:00:00.000Z',periodEnd:'2027-01-01T00:00:00.000Z',members:[{actorId:'a',plannedMinutes:100,absenceMinutes:50,potentialBps:10000},{actorId:'b',plannedMinutes:100,absenceMinutes:0,potentialBps:10000}]};
+ await publish('capacity','capacity-allocation',v);
+ const q={policyId:'capacity',version:1,total:'10'},r=await run('capacity-simulate',q,capCtx);
+ assert.deepEqual(r.rows.map(x=>x.target),['3','7']);assert.equal(r.rows.reduce((a,x)=>a+BigInt(x.target),0n),10n);
+ assert.equal(r.classification,'CONFIGURED_CAPACITY_SIMULATION_NOT_PUBLISHED_TARGET');
+ await assert.rejects(()=>run('capacity-simulate',q,{...capCtx,eligibleLearners:[capCtx.eligibleLearners[0]]}),/CONFIGURATION_REQUIRED/);
+ await assert.rejects(()=>run('capacity-simulate',q,{...capCtx,capabilities:['commercial']}),/FORBIDDEN/);
+});
+
 await check('round robin capacity and declared prospect response SLA use current owner and revision',async()=>{
  const admin={...ctx,accessMode:'scoped',capabilities:[...ctx.capabilities,'portfolio-admin'],eligibleOwners:['a','b','c']};
  await publish('round-robin','territory-routing',{territories:[{id:'north',label:'North',owners:['b','c','a']}],strategy:'round-robin',responseMinutes:60,maxPortfolio:10000});

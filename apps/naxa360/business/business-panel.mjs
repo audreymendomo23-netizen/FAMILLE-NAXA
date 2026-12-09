@@ -207,6 +207,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
   }
   for(const p of state.policies.filter(x=>x.kind==='formula-studio'))form('Simuler la formule — '+p.id+' v'+p.version,[['values','Valeurs JSON (entiers sous forme de chaînes)']],'formula-simulate',v=>({id:p.id,version:p.version,values:JSON.parse(v.values)}));
   for(const p of state.policies.filter(x=>x.status==='draft'))form('Prévisualiser les changements — '+p.id,[],'policy-preview',()=>({id:p.id,version:p.version}));
+  for(const p of state.availablePolicies.filter(x=>x.kind==='capacity-allocation'))form('Simuler une allocation par capacité — '+p.id,[['total','Objectif total entier']],'capacity-simulate',v=>({policyId:p.id,version:p.version,total:v.total}));
   for(const p of state.availablePolicies.filter(x=>x.kind==='organization-assignments'))form('Consulter les affectations — '+p.id,[['asOf','Date UTC','datetime-local']],'organization-active-read',v=>({policyId:p.id,version:p.version,asOf:at(v.asOf)}));
   if(has('config-author')){
    const base=[['id','Identifiant de la règle'],['version','Version','number']];
@@ -228,6 +229,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
    form('Catalogue de sites et relations',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'relationship-catalogue',version:numeric(v.version),value:JSON.parse(v.configuration)}));
    for(const [kind,label] of [['field-source-report','Rapport Smart Collect'],['score-source-preview','Score de performance source']])form(label,[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind,version:numeric(v.version),value:JSON.parse(v.configuration)}));
    form('Liaison preuve et évaluation',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'staff-evidence-binding',version:numeric(v.version),value:JSON.parse(v.configuration)}));
+   form('Capacités, absences et potentiel',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'capacity-allocation',version:numeric(v.version),value:JSON.parse(v.configuration)}));
    form('Détection de doublons',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'duplicate-detection',version:numeric(v.version),value:JSON.parse(v.configuration)}));
    form('Observation My NAXA',[...base,['source','Source','select',['portfolio','kyc']],['productId','Produit'],['maxAgeMinutes','Ancienneté maximale (minutes)','number']],'policy-save',v=>({id:v.id,kind:'my-naxa-observation',version:numeric(v.version),value:{source:v.source,productId:v.productId,maxAgeMinutes:numeric(v.maxAgeMinutes)}}));
    form('Formule de calcul déclarative',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'formula-studio',version:numeric(v.version),value:JSON.parse(v.configuration)}));
@@ -386,6 +388,11 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
   for(const n of r.nodes??[])body.append(el('p',n.label+' · '+(n.parentId??'Racine')));
   for(const d of r.delegations??[])body.append(el('p',d.fromActor+' → '+d.toActor+' · '+d.unitId));
   status.textContent='Plan uniquement.';return;
+ }
+ if(command.action==='capacity-simulate'){
+  body.append(el('h3','Simulation de capacité — '+r.total));
+  for(const x of r.rows??[])body.append(el('p',x.actorId+' · '+x.availableMinutes+' min disponibles · potentiel '+x.potentialBps+' / 10000 · objectif '+x.target));
+  status.textContent='Simulation terminée ; aucun objectif publié.';return;
  }
  if(command.action==='duplicate-candidates'){
   body.append(el('h3','Doublons potentiels — examen manuel'));
