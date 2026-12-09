@@ -5,7 +5,7 @@ import {parentAccess} from '../src/parent-access.mjs';
 const id=x=>typeof x==='string'&&/^[A-Za-z0-9_.:-]{1,128}$/.test(x);
 const deny=reason=>({status:'rejected',reason});
 // Lab uses verified staff and authoritative replacement session evidence from host.
-export function openRecoveryP04Lab({filename,resolveReplacement=()=>null,failBeforeTask=false}={}){
+export function openRecoveryP04Lab({filename,resolveReplacement=()=>null,resolveDelivery=()=>null,failBeforeTask=false}={}){
  const db=new DatabaseSync(filename);db.exec('PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS lessons(school TEXT NOT NULL,id TEXT NOT NULL,version INTEGER NOT NULL,body TEXT NOT NULL,PRIMARY KEY(school,id)); CREATE TABLE IF NOT EXISTS recoveries(school TEXT NOT NULL,lesson TEXT NOT NULL,version INTEGER NOT NULL,body TEXT NOT NULL,PRIMARY KEY(school,lesson)); CREATE TABLE IF NOT EXISTS completed(school TEXT NOT NULL,replacement TEXT NOT NULL,lesson TEXT NOT NULL,PRIMARY KEY(school,replacement)); CREATE TABLE IF NOT EXISTS audit(school TEXT NOT NULL,event TEXT NOT NULL,lesson TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(school,event))');
  const atomic=fn=>{db.exec('BEGIN IMMEDIATE');try{const r=fn();db.exec(r.status==='committed'?'COMMIT':'ROLLBACK');return r}catch(e){db.exec('ROLLBACK');throw e}};
  const read=(table,school,ref)=>{const column=table==='lessons'?'id':'lesson',r=db.prepare('SELECT body,version FROM '+table+' WHERE school=? AND '+column+'=?').get(school,ref);if(!r)return null;const v=JSON.parse(r.body);if(v.version!==r.version)throw Error('VERSION');return v};
@@ -18,14 +18,17 @@ export function openRecoveryP04Lab({filename,resolveReplacement=()=>null,failBef
    if(!scope(schoolId,actor,event)||!id(lessonId))return deny('SCOPE');
    return atomic(()=>{if(seen(schoolId,event.id))return deny('REPLAY');const lesson=read('lessons',schoolId,lessonId);if(!lesson||lesson.version>=Number.MAX_SAFE_INTEGER)return deny('LESSON');
     const r=teacherSession({lesson,actor,event});if(r.status!=='ready_for_server_transaction')return r;
-    const next={...lesson,state:r.to,version:lesson.version+1,updatedAt:r.at,replacementId:r.replacementId,plannedStart:r.newStart??lesson.plannedStart};
+    let missed=r.to==='not_delivered'?lesson.durationMinutes:0;
+    if(event.action==='finish'){const delivery=resolveDelivery(schoolId,lessonId);if(!delivery||delivery.verified!==true||delivery.schoolId!==schoolId||delivery.lessonId!==lessonId||!Number.isSafeInteger(delivery.deliveredMinutes)||delivery.deliveredMinutes<0||delivery.deliveredMinutes>lesson.durationMinutes)return deny('DELIVERY_EVIDENCE');missed=lesson.durationMinutes-delivery.deliveredMinutes;}
+    const state=event.action==='finish'&&missed>0?(missed===lesson.durationMinutes?'not_delivered':'partially_delivered'):r.to;
+    const next={...lesson,state,version:lesson.version+1,updatedAt:r.at,replacementId:r.replacementId,plannedStart:r.newStart??lesson.plannedStart};
     db.prepare('UPDATE lessons SET version=?,body=? WHERE school=? AND id=? AND version=?').run(next.version,JSON.stringify(next),schoolId,lessonId,lesson.version);
-    if(r.to==='not_delivered'){
+    if(missed>0){
      if(failBeforeTask)throw Error('INJECTED_TASK_FAILURE');
-     const recovery={id:'recovery:'+lessonId,lessonId,schoolId,version:0,state:'open',minutesRecovered:0,completedLessonIds:[],missingMinutes:lesson.durationMinutes,createdAt:event.at};
+     const recovery={id:'recovery:'+lessonId,lessonId,schoolId,version:0,state:'open',minutesRecovered:0,completedLessonIds:[],missingMinutes:missed,createdAt:event.at};
      db.prepare('INSERT INTO recoveries VALUES(?,?,?,?)').run(schoolId,lessonId,0,JSON.stringify(recovery));
     }
-    log(schoolId,event,lesson,actor,r.to);return {status:'committed',state:next.state,version:next.version,recoveryCreated:r.to==='not_delivered'};
+    log(schoolId,event,lesson,actor,state);return {status:'committed',state:next.state,version:next.version,recoveryCreated:missed>0};
    });
   },
   recover({schoolId,lessonId,actor,event}={}){

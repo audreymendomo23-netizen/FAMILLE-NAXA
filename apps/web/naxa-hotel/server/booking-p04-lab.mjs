@@ -1,15 +1,36 @@
 import {DatabaseSync} from 'node:sqlite';
 import {createHash} from 'node:crypto';
 import {localBookingDecision} from '../src/booking-policy.mjs';
+import {prepareGroupBooking} from '../src/group-booking.mjs';
 import {quoteStay} from '../src/stay-pricing.mjs';
 const id=x=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(x);
 const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const denied=reason=>({status:'rejected',reason});
 // Synthetic isolated lab only. The actor, room and rates must be resolved server-side.
 export function openBookingP04Lab({filename}={}){
- const db=new DatabaseSync(filename);db.exec('PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS bookings(org TEXT NOT NULL,site TEXT NOT NULL,id TEXT NOT NULL,room TEXT NOT NULL,arrival TEXT NOT NULL,departure TEXT NOT NULL,state TEXT NOT NULL,body TEXT NOT NULL,digest TEXT NOT NULL,PRIMARY KEY(org,site,id)); CREATE TABLE IF NOT EXISTS nights(org TEXT NOT NULL,site TEXT NOT NULL,room TEXT NOT NULL,day TEXT NOT NULL,booking TEXT NOT NULL,PRIMARY KEY(org,site,room,day)); CREATE TABLE IF NOT EXISTS room_blocks(org TEXT NOT NULL,site TEXT NOT NULL,room TEXT NOT NULL,id TEXT NOT NULL,arrival TEXT NOT NULL,departure TEXT NOT NULL,PRIMARY KEY(org,site,id)); CREATE TABLE IF NOT EXISTS alerts(org TEXT NOT NULL,site TEXT NOT NULL,id TEXT NOT NULL,kind TEXT NOT NULL,PRIMARY KEY(org,site,id))');
+ const db=new DatabaseSync(filename);db.exec('PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS group_bookings(org TEXT NOT NULL,site TEXT NOT NULL,id TEXT NOT NULL,digest TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(org,site,id)); CREATE TABLE IF NOT EXISTS bookings(org TEXT NOT NULL,site TEXT NOT NULL,id TEXT NOT NULL,room TEXT NOT NULL,arrival TEXT NOT NULL,departure TEXT NOT NULL,state TEXT NOT NULL,body TEXT NOT NULL,digest TEXT NOT NULL,PRIMARY KEY(org,site,id)); CREATE TABLE IF NOT EXISTS nights(org TEXT NOT NULL,site TEXT NOT NULL,room TEXT NOT NULL,day TEXT NOT NULL,booking TEXT NOT NULL,PRIMARY KEY(org,site,room,day)); CREATE TABLE IF NOT EXISTS room_blocks(org TEXT NOT NULL,site TEXT NOT NULL,room TEXT NOT NULL,id TEXT NOT NULL,arrival TEXT NOT NULL,departure TEXT NOT NULL,PRIMARY KEY(org,site,id)); CREATE TABLE IF NOT EXISTS alerts(org TEXT NOT NULL,site TEXT NOT NULL,id TEXT NOT NULL,kind TEXT NOT NULL,PRIMARY KEY(org,site,id))');
  const atomic=fn=>{db.exec('BEGIN IMMEDIATE');try{const r=fn();db.exec('COMMIT');return r}catch(e){db.exec('ROLLBACK');throw e}};
  return {
+  confirmGroup({group,actor,rooms,requests,rates,contract}={}){
+   if(!group||![group.id,group.organizationId,group.siteId,actor?.id].every(id)||actor.verified!==true||actor.role!=='manager'||actor.organizationId!==group.organizationId||actor.siteId!==group.siteId||!Array.isArray(rooms)||!Array.isArray(requests)||!requests.length||requests.some(r=>!id(r?.bookingId)||!id(r.roomId))||new Set(requests.map(r=>r.bookingId)).size!==requests.length||!Array.isArray(rates)||!contract||contract.verified!==true||contract.groupId!==group.id||contract.organizationId!==group.organizationId||contract.siteId!==group.siteId||contract.customerRef!==group.customerRef||!id(contract.ref))return denied('SCOPE_OR_CONTRACT');
+   const k=[group.organizationId,group.siteId],digest=hash([group,requests,contract.ref,contract.baseTotal]);
+   return atomic(()=>{
+    const prior=db.prepare('SELECT digest,body FROM group_bookings WHERE org=? AND site=? AND id=?').get(...k,group.id);
+    if(prior)return prior.digest===digest?{...JSON.parse(prior.body),replayed:true}:denied('REFERENCE_COLLISION');
+    const allowedRooms=new Set(rooms.map(r=>r?.id));
+    const reservations=db.prepare("SELECT room AS roomId,arrival,departure,state AS status FROM bookings WHERE org=? AND site=? AND state='confirmed'").all(...k).concat(db.prepare("SELECT room AS roomId,arrival,departure,'blocked' AS status FROM room_blocks WHERE org=? AND site=?").all(...k)).filter(r=>allowedRooms.has(r.roomId)).map(r=>({...r,organizationId:group.organizationId,siteId:group.siteId}));
+    const result=prepareGroupBooking({group,actor,rooms,requests,reservations,rules:rates,online:true});
+    if(result.status!=='ready_for_atomic_server_transaction')return result;
+    if(result.baseTotal!==contract.baseTotal)return denied('CONTRACT_AMOUNT');
+    if(requests.some(r=>db.prepare('SELECT id FROM bookings WHERE org=? AND site=? AND id=?').get(...k,r.bookingId)))return denied('BOOKING_REFERENCE_COLLISION');
+    for(let i=0;i<result.allocations.length;i++){const a=result.allocations[i],ref=requests[i].bookingId,q=quoteStay(a,rates);if(q.status!=='base_quote'||q.baseTotal!==a.baseTotal)throw Error('QUOTE_CHANGED');
+     const body={status:'committed',bookingId:ref,groupId:group.id,confirmed:true,baseTotal:a.baseTotal,taxesIncluded:false};
+     for(const n of q.lines)db.prepare('INSERT INTO nights VALUES(?,?,?,?,?)').run(...k,a.roomId,n.date,ref);
+     db.prepare('INSERT INTO bookings VALUES(?,?,?,?,?,?,?,?,?)').run(...k,ref,a.roomId,a.arrival,a.departure,'confirmed',JSON.stringify(body),hash([group.id,ref,a]));
+    }
+    const body={status:'committed',groupId:group.id,confirmed:true,baseTotal:result.baseTotal,bookingIds:requests.map(r=>r.bookingId),taxesIncluded:false};db.prepare('INSERT INTO group_bookings VALUES(?,?,?,?,?)').run(...k,group.id,digest,JSON.stringify(body));return body;
+   });
+  },
   blockRoom({room,actor,block}={}){
    if(!room||![room.id,room.organizationId,room.siteId,actor?.id,block?.id].every(id)||actor.verified!==true||actor.role!=='manager'||actor.organizationId!==room.organizationId||actor.siteId!==room.siteId||block.roomId!==room.id||localBookingDecision(block,[],true)!=='server_confirmation_required')return denied('SCOPE_OR_PERIOD');
    return atomic(()=>{const k=[room.organizationId,room.siteId],rows=db.prepare("SELECT room AS roomId,arrival,departure,state AS status FROM bookings WHERE org=? AND site=? AND room=? AND state='confirmed'").all(...k,room.id);
