@@ -145,3 +145,15 @@ Correction du bouton de récupération hors portée (BillingOnly), verrouillage 
 
 ### Recette traversante supplémentaire
 Scénario PostgreSQL réel via HTTP : réponse perdue après commit, journal chiffré conservé dans store mémoire simulant redémarrage du contrôleur, restauration même événement, refus événement étranger, rejeu sans deuxième mouvement ; export PDF/XLSX depuis journal serveur et signatures de fichiers. Tests JVM NativeRecoveryPolicy exigés CI. Aucune preuve IndexedDB/Room sur appareil réel ; aucun SMS ou production.
+
+## 09/12/2026 — Passe élargie intégration multiplateforme
+Rôle : Principal ERP Integration & Multiplatform Architecture Engineer (revue multidisciplinaire du code, pas de validation externe). Acquis 48308681510 8/8 SUCCESS. Quatre évolutions engagées sans dépendance séquentielle : (1) onze espaces métier Android en lecture, champs et portée explicitement limités, host authentifié existant ; (2) export Web PDF/XLSX du journal serveur (100 lignes max, statut déclaré, pas de certification comptable), moteurs BOOTIK repris ; (3) journal de reprise durable caisse Web IndexedDB/AES-GCM et Android Room/Keystore, stockage avant envoi, autorisation serveur en ligne, version avant création, un slot par portée, identité événement exacte et rafraîchissement des soldes après reçu ; (4) retour d'erreur explicite et conservation sans écrasement des demandes refusées/incertaines, navigation native gardée. Commits 692a9804, 78052997, 0e197397, f20dddc2. Tests Node WebCrypto/store mémoire, JVM politiques et chiffrement, HTTP/PG scénario de réponse perdue après commit et export réel, résultats ci-dessous. Les journaux locaux ne permettent pas la résolution définitive d'un refus sans rapprochement; pas d'annulation serveur automatique, pas de reprise automatique. Pas de lease offline, pas de persistance navigateur/appareil attestée, pas d'écriture native hors caisse, pas de clé hors appareil ni de résistance XSS promise. Hébergement/Auth central et fournisseur Android non intégrés réellement. Les autres écritures Web gardent leur retry mémoire. Aucun SMS, versement, migration ni publication. Famille 48310433840 FAILURE et 48310688042 CANCELLED, pas de verdict global.
+- Campagne 48310433795: 1/1 jobs terminés SUCCESS.
+- Campagne 48310433647: 8/8 jobs terminés SUCCESS.
+- Campagne 48310687837: 1/1 jobs terminés SUCCESS.
+- Campagne 48310687885: 8/8 jobs terminés SUCCESS.
+- Campagne 48310935427: 1/1 jobs terminés SUCCESS.
+- Campagne 48310935687: 6/8 jobs terminés SUCCESS; autres B08 Android native build and unit tests 148327591541 in_progress , B03 Commerce & inventory 148327592363 in_progress success.
+- Campagne 48311038427: 1/1 jobs terminés SUCCESS.
+- Campagne 48311038679: 7/8 jobs terminés SUCCESS; autres B08 Android native build and unit tests 148327958063 in_progress .
+Verdict : incréments enregistrés, B24/B25/M18 restent PARTIELS jusqu'aux preuves manquantes. Pas de taux métier global inventé.
