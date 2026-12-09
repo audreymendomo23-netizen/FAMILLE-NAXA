@@ -72,7 +72,7 @@ internal suspend fun readOwnProfile(api:LoyableAuth,s:NativeSession):String?=wit
  val photo=state.photo
  val image=remember(photo){runCatching{profileImage(photo)}.getOrNull()}
  val title=when(locale){"en"->"My profile";"ar"->"ملفي الشخصي";"ff-CM"->"Heftinirde am";else->"Mon profil"}
- IconButton(onClick=onOpen,modifier=Modifier.size(44.dp).testTag("living-profile-avatar").semantics{contentDescription=title}){
+ IconButton(onClick=onOpen,modifier=Modifier.size(48.dp).testTag("living-profile-avatar").semantics{contentDescription=title}){
   if(image!=null)Image(image.asImageBitmap(),title,Modifier.size(36.dp).clip(CircleShape),contentScale=ContentScale.Crop)
   else Surface(Modifier.size(36.dp),shape=CircleShape,color=MaterialTheme.colorScheme.secondaryContainer){Box(contentAlignment=androidx.compose.ui.Alignment.Center){Text("●",color=MaterialTheme.colorScheme.onSecondaryContainer)}}
  }
