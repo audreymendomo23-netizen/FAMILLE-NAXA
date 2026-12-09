@@ -24,6 +24,22 @@ begin
  if p_operation is distinct from 'workspace_context' and auth.uid() is distinct from p_actor then raise exception 'scope_denied' using errcode='42501';end if;
  if p_args is null or jsonb_typeof(p_args)<>'object' or octet_length(p_args::text)>16384 then raise exception 'invalid_args' using errcode='22023';end if;
  case p_operation
+ when 'attach_service_draft_evidence' then
+  if (select count(*) from jsonb_object_keys(p_args))<>6 or not p_args ?& array['p_org','p_app','p_site','p_id','p_draft','p_reference'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if jsonb_typeof(p_args->'p_org') <> 'string' or jsonb_typeof(p_args->'p_app') <> 'string' or jsonb_typeof(p_args->'p_site') <> 'string' or jsonb_typeof(p_args->'p_id') <> 'string' or jsonb_typeof(p_args->'p_draft') <> 'string' or jsonb_typeof(p_args->'p_reference') <> 'string' then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.attach_service_draft_evidence((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_id')::uuid,(p_args->>'p_draft')::uuid,(p_args->>'p_reference')::text);
+ when 'service_financial_summary' then
+  if (select count(*) from jsonb_object_keys(p_args))<>3 or not p_args ?& array['p_org','p_app','p_site'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if jsonb_typeof(p_args->'p_org') <> 'string' or jsonb_typeof(p_args->'p_app') <> 'string' or jsonb_typeof(p_args->'p_site') <> 'string' then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.service_financial_summary((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid);
+ when 'revoke_staff_link' then
+  if (select count(*) from jsonb_object_keys(p_args))<>5 or not p_args ?& array['p_org','p_app','p_site','p_id','p_link'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if jsonb_typeof(p_args->'p_org') <> 'string' or jsonb_typeof(p_args->'p_app') <> 'string' or jsonb_typeof(p_args->'p_site') <> 'string' or jsonb_typeof(p_args->'p_id') <> 'string' or jsonb_typeof(p_args->'p_link') <> 'string' then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.revoke_staff_link((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_id')::uuid,(p_args->>'p_link')::uuid);
+ when 'revoke_remote_consent' then
+  if (select count(*) from jsonb_object_keys(p_args))<>4 or not p_args ?& array['p_org','p_app','p_site','p_id'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if jsonb_typeof(p_args->'p_org') <> 'string' or jsonb_typeof(p_args->'p_app') <> 'string' or jsonb_typeof(p_args->'p_site') <> 'string' or jsonb_typeof(p_args->'p_id') <> 'string' then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.revoke_remote_consent((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_id')::uuid);
  when 'workspace_context' then
   if p_args<>'{}'::jsonb then raise exception 'invalid_args' using errcode='22023';end if;return kiosko_private.workspace_context();
  when 'post_manual' then
