@@ -1,14 +1,18 @@
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {emptyBusinessState} from './business-core.mjs';
-import {createBusinessRepository,createBusinessHandler} from './business-reference.mjs';
+import {createBusinessRepository,createBusinessHandler,createBusinessCustomerPort,createBusinessPreviewPort} from './business-reference.mjs';
 import {signedFixture} from '../api/signed-session-fixture.mjs';
 const sql=q=>execFileSync('psql',['-X','-q','-A','-t','-v','ON_ERROR_STOP=1','-c',q],{encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
 const lit=x=>"'"+String(x).replaceAll("'","''")+"'";
 sql("create role n360_business_ci login password 'disposable-ci-only'; grant n360_business_service to n360_business_ci; insert into naxa360_ref.business_service_tenant values('A','n360_business_ci'); insert into naxa360_ref.business_workspace(tenant_id,workspace_id,state) values ('A','W',"+lit(JSON.stringify(emptyBusinessState()))+"::jsonb),('A','OTHER',"+lit(JSON.stringify(emptyBusinessState()))+"::jsonb),('B','W',"+lit(JSON.stringify(emptyBusinessState()))+"::jsonb)");
 sql("insert into naxa360_ref.business_access values ('A','W','alice','crm'),('A','W','alice','config-author'),('A','W','alice','finance-estimate'),('A','W','bob','config-approve'),('A','W','bob','finance-approve'); insert into naxa360_ref.identity_session values ('bob','s-business','A','phone',true,'2027-01-01'); update naxa360_ref.identity_session set active=true where subject_id='alice' and session_id='s-a'");
 const now=()=>new Date('2026-12-06T00:00:00.000Z'),a=signedFixture({subject:'alice',sessionId:'s-a',clock:now}),b=signedFixture({subject:'bob',sessionId:'s-business',clock:now});
-const repository=createBusinessRepository({role:'n360_business_ci',projectionRoleFor:async(ctx,q)=>ctx.actorId==='alice'&&q.commercialId==='alice'&&q.productId==='P'?'n360_project_a':null});
+sql("create role n360_work_business login password 'disposable-ci-only'; grant n360_workflow to n360_work_business; insert into naxa360_ref.membership values('A','n360_work_business','read'); insert into naxa360_ref.business_access values ('A','W','alice','workflow'),('A','W','alice','commercial')");
+const customer={tenantId:'A',customerId:'org',productId:'P',ownerId:'alice',supervisorId:null,sourceAsOf:'2026-12-06T00:00:00.000Z',relationship:{referenceId:'activity',at:'2026-10-01T00:00:00.000Z'},billing:null,consent:{email:false},paused:false,closed:false};
+sql("insert into naxa360_ref.workflow_context(tenant_id,customer_id,product_id,customer,policies,rules,max_source_age_days,max_attempts,retry_delay_seconds) values('A','org','P',"+lit(JSON.stringify(customer))+"::jsonb,'[]','[]',1,2,60)");
+sql("insert into naxa360_ref.policy_version(tenant_id,policy_id,version,policy_type,scope,priority,effective,payload,authored_by) values('A','business-life',1,'lifecycle','{\"productId\":\"P\"}',50,'[2026-01-01,2027-01-01)','{\"dormantAfter\":30,\"inactiveAfter\":90,\"unit\":\"elapsed_days\",\"reference\":\"last_significant_activity\"}','fixture_author'); insert into naxa360_ref.publication(tenant_id,policy_id,version) values('A','business-life',1)");
+const repository=createBusinessRepository({role:'n360_business_ci',projectionRoleFor:async(ctx,q)=>ctx.actorId==='alice'&&q.commercialId==='alice'&&q.productId==='P'?'n360_project_a':null,customerContext:createBusinessCustomerPort({roleFor:async(ctx,q)=>ctx.actorId==='alice'&&q.partyId==='org'&&q.productId==='P'?'n360_work_business':null}),preview:createBusinessPreviewPort({roleFor:async(ctx)=>ctx.actorId==='alice'?'n360_demo_a':null})});
 const h=createBusinessHandler({authenticate:async jwt=>await a.authenticate(jwt)??await b.authenticate(jwt),repository,clock:now});
 const url='https://reference.test/v1/tenants/A/business/W';
 const call=async(command=null,jwt=a.token(),path=url)=>{const r=await h(new Request(path,{method:command?'POST':'GET',headers:{authorization:'Bearer '+jwt,'content-type':'application/json'},...(command?{body:JSON.stringify(command)}:{})}));return {code:r.status,...await r.json()}};
@@ -29,5 +33,20 @@ await check('cross workspace duplicate period rejected',async()=>{
 });
 await check('finance decision recorded and no payment',async()=>{assert.equal((await call(cmd('validate','commission-validate',{id:'commission-1',reason:'Reviewed'}),b.token())).status,'VALIDATED');const state=await call(null,b.token());assert.equal(state.commissions[0].status,'validated');assert.equal(state.commissions[0].history.length,1)});
 await check('direct untrusted login no table access',()=>assert.throws(()=>execFileSync('psql',['-X','-q','-A','-t','-v','ON_ERROR_STOP=1','-c','select * from naxa360_ref.business_workspace'],{env:{...process.env,PGUSER:'n360_project_a'},stdio:['ignore','pipe','pipe']}),/permission denied/));
+await check('workflow uses existing PostgreSQL context and published lifecycle policy',async()=>{
+ const value={productId:'P',validFrom:'2026-01-01T00:00:00.000Z',validTo:null,maxSourceAgeDays:1,rules:[{ruleId:'owner',state:'dormant',delayDays:0,channel:'internal',recipient:'owner'},{ruleId:'email',state:'dormant',delayDays:0,channel:'email',recipient:'customer'}]};
+ assert.equal((await call(cmd('workflow-draft','policy-save',{id:'workflow',kind:'workflow',version:1,value}))).status,'DRAFT');
+ assert.equal((await call(cmd('workflow-publish','policy-publish',{id:'workflow',version:1}),b.token())).status,'PUBLISHED');
+ const r=await call(cmd('workflow-sim','workflow-simulate',{id:'sim',partyId:'org',policyId:'workflow',version:1,asOf:'2026-12-06T00:00:00.000Z'}));
+ assert.equal(r.status,'SIMULATED');assert.equal(r.plan.jobs.length,1);assert.equal(r.plan.jobs[0].channel,'internal');
+ assert.equal(sql('select count(*) from naxa360_ref.workflow_outbox'),'0');
+});
+await check('cockpit reuses existing signed-scope calculation and canonical projection',async()=>{
+ const value={profile:'commercial',catalog:[{id:'sales',label:'Ventes',type:'target',subjectId:'alice',scope:{productId:'P'}}]};
+ assert.equal((await call(cmd('kpi-draft','policy-save',{id:'kpi',kind:'kpi',version:1,value}))).status,'DRAFT');
+ assert.equal((await call(cmd('kpi-publish','policy-publish',{id:'kpi',version:1}),b.token())).status,'PUBLISHED');
+ const r=await call(cmd('cockpit','cockpit-read',{policyId:'kpi',version:1,profile:'commercial',asOf:'2026-12-03T00:00:00.000Z'}));assert.equal(r.rows[0].value.achievementBps,'5000');
+ assert.equal((await call(cmd('wrong-profile','cockpit-read',{policyId:'kpi',version:1,profile:'director',asOf:'2026-12-03T00:00:00.000Z'}))).code,403);
+});
 await check('revoked workspace access blocks replay',async()=>{sql("delete from naxa360_ref.business_access where tenant_id='A' and actor_id='alice'");assert.equal((await call(party)).code,403)});
 console.log('NAXA360_BUSINESS_POSTGRES_PASS '+n);

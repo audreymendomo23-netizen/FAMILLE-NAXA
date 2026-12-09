@@ -1,11 +1,38 @@
 // Trusted signed API and disposable PostgreSQL adapter; no client-selected SQL login or facts.
-import {connect} from '../api/postgres-reference.mjs';
+import {connect,readPublishedPolicies,createReferenceRepository} from '../api/postgres-reference.mjs';
+import {createCalculationHandler} from '../api/service.mjs';
 import {applyBusinessCommand,businessView} from './business-core.mjs';
 const id=v=>typeof v==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(v);
 const lit=v=>"convert_from(decode('"+Buffer.from(String(v),'utf8').toString('hex')+"','hex'),'UTF8')";
 const ts=v=>lit(v)+'::timestamptz';
 const json=(code,body)=>new Response(JSON.stringify(body),{status:code,headers:{'content-type':'application/json','cache-control':'no-store'}});
 const forbidden=()=>({status:'FORBIDDEN'});
+// Explicit read adapters to existing canonical services. The mapping functions are trusted server ports.
+export function createBusinessCustomerPort({roleFor}){
+ if(typeof roleFor!=='function')throw Error('INVALID_REPOSITORY');
+ return async (ctx,q)=>{
+  const role=await roleFor(ctx,q);if(typeof role!=='string'||!/^n360_work_[a-z0-9_]+$/.test(role))throw Error('FORBIDDEN');
+  const db=connect(role),where='tenant_id='+lit(ctx.tenantId)+' and customer_id='+lit(q.partyId)+' and product_id='+lit(q.productId);
+  try{await db.query("set statement_timeout='10s'");await db.query('begin isolation level repeatable read read only');
+   const customer=await db.json("select coalesce((select customer from naxa360_ref.workflow_context where "+where+"),'null'::jsonb)");
+   if(!customer){await db.query('commit');return null}
+   const policies=await readPublishedPolicies(db,{tenantId:ctx.tenantId,type:'lifecycle',asOf:q.asOf});
+   const rows=await db.json("select coalesce(jsonb_agg(to_jsonb(o) order by job_key),'[]'::jsonb) from naxa360_ref.workflow_outbox o where "+where);
+   await db.query('commit');return {customer,policies,existing:rows.map(r=>({...r.job,status:['dead','uncertain'].includes(r.status)?'delivered':r.status}))};
+  }finally{db.close()}
+ };
+}
+export function createBusinessPreviewPort({roleFor}){
+ if(typeof roleFor!=='function')throw Error('INVALID_REPOSITORY');
+ return async(ctx,q)=>{
+  const role=await roleFor(ctx,q);if(typeof role!=='string'||!/^n360_demo_[a-z0-9_]+$/.test(role))return {code:403};
+  // Already authenticated at the outer handler; this private closure never accepts a browser token.
+  const repository=createReferenceRepository({roles:{[ctx.actorId]:role},projectedFacts:true});
+  const handler=createCalculationHandler({authenticate:async t=>t==='internal-reference'?{subject:ctx.actorId,tenantId:ctx.tenantId}:null,repository,clock:()=>new Date(ctx.now)});
+  const response=await handler(new Request('https://reference.test/v1/tenants/'+encodeURIComponent(ctx.tenantId)+'/calculations/preview',{method:'POST',headers:{authorization:'Bearer internal-reference','content-type':'application/json'},body:JSON.stringify(q)}));
+  return {code:response.status,body:await response.json()};
+ };
+}
 export function createBusinessRepository({role,projectionRoleFor,customerContext,preview}){
  if(!/^n360_business_[a-z0-9_]+$/.test(role)||typeof projectionRoleFor!=='function')throw Error('INVALID_REPOSITORY');
  return {async execute({tenantId,workspaceId,actorId,now,command}){
