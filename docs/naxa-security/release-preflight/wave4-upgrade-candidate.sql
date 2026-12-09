@@ -5,6 +5,7 @@ SET LOCAL statement_timeout='120s';
 SELECT pg_advisory_xact_lock(hashtext('naxa-security-wave4-upgrade'));
 DO $guard$
 BEGIN
+ IF to_regprocedure('public.sec_presence_period(uuid,uuid,timestamptz,timestamptz)') IS NOT NULL THEN RAISE EXCEPTION 'SECURITY upgrade baseline mismatch: presence period already exists'; END IF;
  IF NOT EXISTS (SELECT 1 FROM pg_proc p JOIN pg_language l ON l.oid=p.prolang WHERE p.oid=to_regprocedure('sec_private.erp_action(uuid,uuid,uuid,text,uuid,jsonb)') AND l.lanname='plpgsql' AND p.prosecdef=true AND p.proconfig=ARRAY['search_path=pg_catalog'] AND p.prosrc=$old_sec_private_erp_action$
 declare r text;old public.sec_erp_events%rowtype;h text;out jsonb;sh public.sec_shifts%rowtype;w public.sec_work_orders%rowtype;m public.sec_maintenance_details%rowtype;agent uuid;dev uuid;st timestamptz;en timestamptz;label_value text;diag text;amount bigint;next_state text;
 begin
@@ -885,4 +886,32 @@ begin
  'geofences_created',sum((x->>'geofences_created')::bigint),'personal_evidence',sum((x->>'personal_evidence')::bigint),'personal_media_grants',sum((x->>'personal_media_grants')::bigint)) into totals from jsonb_array_elements(reports) q(x);
  return jsonb_build_object('organization_id',p_org,'start',p_start,'end',p_end,'generated_at',now(),'authorized_site_count',sites_count,'totals',totals,'sites',reports);
 end $r$;
+create function public.sec_presence_period(p_org uuid,p_site uuid,p_start timestamptz,p_end timestamptz) returns jsonb language plpgsql stable security invoker set search_path=pg_catalog as $period$
+declare r text; n bigint; agents jsonb;
+begin
+ r:=sec_private.field_role(p_org,p_site);
+ if coalesce(r,'') not in ('owner','manager') then raise exception 'period report denied' using errcode='42501';end if;
+ if p_start is null or p_end is null or not isfinite(p_start) or not isfinite(p_end) or p_end<=p_start or p_end-p_start>interval '31 days' or p_end>now()+interval '5 minutes' then raise exception 'invalid period' using errcode='22023';end if;
+ select count(*) into n from public.sec_shifts where organization_id=p_org and site_id=p_site and starts_at>=p_start and starts_at<p_end;
+ if n>5000 then raise exception 'period too large; shorten the period' using errcode='54000';end if;
+ with evaluated as materialized(
+  select s.agent_id,s.state,extract(epoch from s.ends_at-s.starts_at)::bigint as planned,public.sec_presence_report(p_org,p_site,s.id) as v
+  from public.sec_shifts s where s.organization_id=p_org and s.site_id=p_site and s.starts_at>=p_start and s.starts_at<p_end
+ ), grouped as(
+  select agent_id,count(*) as shifts_total,count(*) filter(where state='cancelled') as cancelled,
+  count(*) filter(where v->>'attendance_status'='reviewed_complete') as reviewed_complete,
+  count(*) filter(where v->>'attendance_status'='absence_reviewed') as absence_reviewed,
+  count(*) filter(where v->>'attendance_status' in ('scheduled','in_progress_unconfirmed')) as scheduled_or_current,
+  count(*) filter(where v->>'attendance_status' not in ('reviewed_complete','absence_reviewed','cancelled','scheduled','in_progress_unconfirmed')) as unresolved,
+  coalesce(sum(planned) filter(where state<>'cancelled'),0) as scheduled_seconds,
+  sum((v->>'worked_seconds')::bigint) filter(where v->>'attendance_status'='reviewed_complete') as reviewed_worked_seconds,
+  sum((v->>'pause_seconds')::bigint) filter(where v->>'attendance_status'='reviewed_complete') as reviewed_pause_seconds,
+  sum((v->>'late_seconds')::bigint) filter(where v->>'attendance_status'='reviewed_complete') as reviewed_late_seconds,
+  sum((v->>'early_departure_seconds')::bigint) filter(where v->>'attendance_status'='reviewed_complete') as reviewed_early_departure_seconds
+  from evaluated group by agent_id
+ ) select coalesce(jsonb_agg(to_jsonb(g) order by agent_id),'[]'::jsonb) into agents from grouped g;
+ return jsonb_build_object('organization_id',p_org,'site_id',p_site,'actor_id',auth.uid(),'start',p_start,'end',p_end,'generated_at',now(),'shift_count',n,'agents',agents,'period_basis','shift_start','physical_presence_certified',false,'payroll_instruction',false,'overtime_calculated',false);
+end $period$;
+revoke all on function public.sec_presence_period(uuid,uuid,timestamptz,timestamptz) from public,anon,authenticated;
+grant execute on function public.sec_presence_period(uuid,uuid,timestamptz,timestamptz) to authenticated;
 COMMIT;
