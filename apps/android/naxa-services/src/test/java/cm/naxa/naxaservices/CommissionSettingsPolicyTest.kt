@@ -17,6 +17,13 @@ class CommissionSettingsPolicyTest {
   assertEquals(250L,p.getLong("p_fixed"));assertTrue(p.isNull("p_rate"))
   for(k in listOf("p_site","p_member","p_service","p_activity","p_until"))assertTrue(p.isNull(k))
  }
+ @Test fun absentCatalogEntryDoesNotMisrepresentScopeAsGlobal(){
+  assertEquals("Tous",nsCommissionScopeLabel(null,null,"Tous","Indisponible"))
+  assertEquals("Tous",nsCommissionScopeLabel("",null,"Tous","Indisponible"))
+  assertEquals("Site A",nsCommissionScopeLabel(scope,"Site A","Tous","Indisponible"))
+  assertEquals("Indisponible",nsCommissionScopeLabel(scope,null,"Tous","Indisponible"))
+  assertEquals("Indisponible",nsCommissionScopeLabel(scope," ","Tous","Indisponible"))
+ }
  @Test fun rejectInvalidAndUnapproved(){
   val bad=listOf(valid.copy(approved=false),valid.copy(amount=""),valid.copy(amount="100.01"),valid.copy(amount="1.001"),valid.copy(method="fixed_xaf",amount="0"),valid.copy(from="2026-02-30"),valid.copy(until="2026-11-28"),valid.copy(site="bad"),valid.copy(version="0"),valid.copy(activity=true),valid.copy(reference="x"))
   for(d in bad)assertTrue(d.toString(),runCatching{nsCommissionPolicyPayload(d,org,null,id)}.isFailure)
