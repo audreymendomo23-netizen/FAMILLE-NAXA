@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {leaveWorkflow} from '../src/operations/duo-leave.mjs';
+const eq=assert.equal;
+const request={"appId":"naxa-hotel","organizationId":"o","siteId":"s","id":"r","employeeId":"employee","version":1,"from":"2026-12-10","until":"2026-12-12","state":"submitted","entitlementVerified":true},l={"employee":{"appId":"naxa-hotel","organizationId":"o","siteId":"s","id":"employee","userId":"u","active":true},"request":{"appId":"naxa-hotel","organizationId":"o","siteId":"s","id":"r","employeeId":"employee","version":1,"from":"2026-12-10","until":"2026-12-12","state":"submitted","entitlementVerified":true},"actor":{"appId":"naxa-hotel","organizationId":"o","siteId":"s","id":"manager","role":"hr_manager"},"event":{"id":"a","expectedVersion":1,"at":100,"action":"approve"},"existing":[]};
+test("approved leave ready for transaction",()=>eq(leaveWorkflow(l).to,'approved'));
+test("self approval denied",()=>eq(leaveWorkflow({...l,actor:{...l.actor,id:'u'}}).reason,'TRANSITION_DENIED'));
+test("overlap blocks approval",()=>eq(leaveWorkflow({...l,existing:[{...request,id:'old',state:'approved'}]}).reason,'OVERLAP'));
+test("unverified leave entitlement and foreign site rejected",()=>{eq(leaveWorkflow({...l,request:{...request,entitlementVerified:false}}).reason,'ENTITLEMENT_REQUIRED');eq(leaveWorkflow({...l,actor:{...l.actor,siteId:'x'}}).reason,'INVALID_SCOPE')});

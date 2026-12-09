@@ -1,0 +1,10 @@
+// CDC §§38.2–5. Procès-verbal versionné, résolutions, destinataires autorisés. Aucun vote ou signature juridique prétendu.
+export function apeMinutes({meeting,mandate,actor,minutes,previous}={}){
+ const id=x=>typeof x==='string'&&x.trim()===x&&x.length>0;
+ const no=reason=>({status:'rejected',reason});
+ if(!meeting||!id(meeting.id)||!id(meeting.schoolId)||!id(meeting.apeId)||meeting.state!=='completed'||!mandate||mandate.active!==true||mandate.schoolId!==meeting.schoolId||mandate.apeId!==meeting.apeId||!actor||!id(actor.id)||mandate.actorId!==actor.id||!['ape_secretary','ape_president'].includes(mandate.role)||!minutes||!id(minutes.id)||minutes.meetingId!==meeting.id||minutes.schoolId!==meeting.schoolId||minutes.apeId!==meeting.apeId||!id(minutes.documentRef)||!Array.isArray(minutes.resolutions)||!Array.isArray(minutes.audienceIds)||!minutes.audienceIds.every(id)||!Array.isArray(meeting.authorizedAudienceIds)||minutes.audienceIds.some(x=>!meeting.authorizedAudienceIds.includes(x))||!Number.isSafeInteger(minutes.version)||minutes.version<1)return no('INVALID_SCOPE');
+ const seen=new Set();
+ for(const r of minutes.resolutions){if(!r||!id(r.id)||seen.has(r.id)||!id(r.ownerRef)||!id(r.decisionRef)||!Number.isSafeInteger(r.dueAt)||r.dueAt<0)return no('INVALID_RESOLUTION');seen.add(r.id)}
+ if(previous){if(previous.meetingId!==meeting.id||previous.apeId!==meeting.apeId||previous.schoolId!==meeting.schoolId||previous.status!=='approved'||minutes.version!==previous.version+1||!id(minutes.reasonRef)||minutes.id===previous.id)return no('INVALID_REVISION')}else if(minutes.version!==1)return no('INVALID_REVISION');
+ return {status:'ready_for_approval',schoolId:meeting.schoolId,apeId:meeting.apeId,meetingId:meeting.id,minutesId:minutes.id,version:minutes.version,documentRef:minutes.documentRef,actorId:actor.id,previousId:previous?.id??null,audienceIds:[...new Set(minutes.audienceIds)],resolutions:minutes.resolutions.map(r=>({id:r.id,ownerRef:r.ownerRef,decisionRef:r.decisionRef,dueAt:r.dueAt}))};
+}
