@@ -1,0 +1,11 @@
+// §9.3–4: normalized scan batch review, no OCR or imaging engine.
+export function scanReview({batch,copy,actor,review,policy}={}){
+ const id=x=>typeof x==='string'&&x.trim()===x&&x.length>0,fail=reason=>({status:'review_required',reason});
+ if(!batch||!['id','schoolId','evaluationId','teacherId'].every(k=>id(batch[k]))||!Number.isFinite(batch.maximum)||batch.maximum<=0||!copy||!id(copy.id)||copy.batchId!==batch.id||copy.schoolId!==batch.schoolId||copy.evaluationId!==batch.evaluationId||!id(copy.studentId)||copy.identityVerified!==true||!Number.isInteger(copy.expectedPages)||copy.expectedPages<1||!Array.isArray(copy.pages)||copy.pages.length!==copy.expectedPages||!actor||actor.id!==batch.teacherId||actor.schoolId!==batch.schoolId||actor.role!=='teacher'||!review||review.copyId!==copy.id||review.humanVerified!==true||!id(review.ref)||!policy||policy.schoolId!==batch.schoolId||policy.status!=='approved'||!Number.isFinite(policy.minimumConfidence)||policy.minimumConfidence<0||policy.minimumConfidence>1)return fail('IDENTITY_OR_REVIEW_REQUIRED');
+ const pageIds=new Set(),numbers=new Set();for(const p of copy.pages){if(!p||!id(p.assetRef)||pageIds.has(p.assetRef)||!Number.isInteger(p.number)||p.number<1||p.number>copy.expectedPages||numbers.has(p.number)||p.readable!==true)return fail('PAGE_REVIEW_REQUIRED');pageIds.add(p.assetRef);numbers.add(p.number)}
+ if(review.action==='reject')return {status:'rejected_by_teacher',copyId:copy.id,reviewRef:review.ref};
+ if(!['accept','correct'].includes(review.action)||!Number.isFinite(review.score)||review.score<0||review.score>batch.maximum)return fail('SCORE_REVIEW_REQUIRED');
+ if(review.action==='accept'&&(!Number.isFinite(copy.extractedScore)||copy.extractedScore!==review.score||!Number.isFinite(copy.confidence)||copy.confidence<policy.minimumConfidence||copy.confidence>1))return fail('EXTRACTION_REVIEW_REQUIRED');
+ if(review.action==='correct'&&!id(review.reasonRef))return fail('CORRECTION_REASON_REQUIRED');
+ return {status:'ready_for_validated_grade_transaction',copyId:copy.id,evaluationId:batch.evaluationId,studentId:copy.studentId,score:review.score,maximum:batch.maximum,teacherId:actor.id,reviewRef:review.ref,publication:false};
+}

@@ -1,0 +1,6 @@
+// §8.2: approved programme objectives, homework and plan not actual delivery.
+export function learningPlan({lesson,actor,programme,plan}={}){
+ const id=x=>typeof x==='string'&&x.trim()===x&&x.length>0,fail=reason=>({status:'rejected',reason});
+ if(!lesson||!['id','schoolId','classId','subjectId','teacherId'].every(k=>id(lesson[k]))||!actor||actor.id!==lesson.teacherId||actor.schoolId!==lesson.schoolId||actor.role!=='teacher'||!programme||programme.schoolId!==lesson.schoolId||programme.subjectId!==lesson.subjectId||programme.status!=='approved'||!id(programme.version)||!Array.isArray(programme.objectiveIds)||!plan||!id(plan.id)||plan.lessonId!==lesson.id||!id(plan.themeRef)||!Array.isArray(plan.objectiveIds)||!plan.objectiveIds.length||new Set(plan.objectiveIds).size!==plan.objectiveIds.length||!plan.objectiveIds.every(x=>programme.objectiveIds.includes(x))||!Array.isArray(plan.homeworkRefs)||!plan.homeworkRefs.every(id))return fail('INVALID_PLAN');
+ return {status:'ready_for_server_transaction',planId:plan.id,lessonId:lesson.id,schoolId:lesson.schoolId,classId:lesson.classId,programmeVersion:programme.version,objectiveIds:[...plan.objectiveIds],homeworkRefs:[...plan.homeworkRefs],deliveryConfirmed:false};
+}
