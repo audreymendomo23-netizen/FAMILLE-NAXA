@@ -350,7 +350,7 @@ await check('signed My NAXA observation resolves persistent binding and current 
 });
 await check('persistent source observations are scope bound, read only and fail closed after revocation',async()=>{
  const workspace='SOURCE-REF',path=url.replace('/W','/'+workspace),at='2026-12-06T00:00:00.000Z',from='2026-11-01T00:00:00.000Z',until='2026-12-01T00:00:00.000Z';
- sql("insert into naxa360_ref.business_workspace(tenant_id,workspace_id,access_mode,state) values('A','"+workspace+"','scoped',"+lit(JSON.stringify(emptyBusinessState()))+"::jsonb); insert into naxa360_ref.business_access values ('A','"+workspace+"','alice','crm'),('A','"+workspace+"','alice','documents'),('A','"+workspace+"','alice','config-author'),('A','"+workspace+"','alice','kyc-submit'),('A','"+workspace+"','bob','config-approve'),('A','"+workspace+"','bob','kyc-review')");
+ sql("insert into naxa360_ref.business_workspace(tenant_id,workspace_id,access_mode,state) values('A','"+workspace+"','scoped',"+lit(JSON.stringify(emptyBusinessState()))+"::jsonb); insert into naxa360_ref.business_access values ('A','"+workspace+"','alice','crm'),('A','"+workspace+"','alice','documents'),('A','"+workspace+"','alice','config-author'),('A','"+workspace+"','alice','kyc-submit'),('A','"+workspace+"','bob','config-approve'),('A','"+workspace+"','bob','kyc-review'),('A','"+workspace+"','alice','finance-estimate')");
  const repo=createBusinessRepository({role:'n360_business_ci',projectionRoleFor:async()=>null,referenceSourceObservations:true});
  const handler=createBusinessHandler({authenticate:async jwt=>await a.authenticate(jwt)??await b.authenticate(jwt),repository:repo,clock:now});
  const ca=async(command,jwt=a.token())=>{const r=await handler(new Request(path,{method:'POST',headers:{authorization:'Bearer '+jwt,'content-type':'application/json'},body:JSON.stringify(command)}));return {code:r.status,...await r.json()}};
@@ -365,6 +365,11 @@ await check('persistent source observations are scope bound, read only and fail 
  assert.equal((await ca(read)).totalMinor,'119');
  assert.equal((await ca(read,b.token())).code,403);
  assert.throws(()=>sql("set role n360_business_ci; update naxa360_ref.business_source_observation set revoked_at=now()"));
+ await publish('recurring','recurring-revenue',{productId:'P',currency:'XAF',maxAgeMinutes:60});
+ const recurringQuery={productId:'P',currency:'XAF',asOf:at},recurringCommand=cmd('recurring-read','recurring-revenue-read',{policyId:'recurring',version:1,asOf:at});
+ assert.equal((await ca(recurringCommand)).status,'DATA_UNAVAILABLE');
+ seed('alice','recurring',recurringQuery,{status:'OK',tenantId:'A',workspaceId:workspace,actorId:'alice',...recurringQuery,observedAt:at,coverageId:'fixture-recurring',complete:true,consistency:'REPEATABLE_READ',subscriptions:[{subscriptionId:'sub-one',revision:1,status:'ACTIVE_RECURRING',recurringNetMinor:'100',intervalMonths:1,effectiveFrom:from,effectiveUntil:null},{subscriptionId:'sub-two',revision:2,status:'ACTIVE_RECURRING',recurringNetMinor:'1200',intervalMonths:12,effectiveFrom:from,effectiveUntil:null}]});
+ const rr=await ca(recurringCommand);assert.equal(rr.arrMinor,'2400');assert.equal(rr.mrrMinorFloor,'200');assert.equal((await ca(recurringCommand,b.token())).code,403);
  await publish('kyc','kyc-checklist',{productId:'P',requiredEvidence:[{id:'identity',label:'Identity'}],validDays:30,verificationMode:'source-required'});
  assert.equal((await ca(cmd('submit','kyc-submit',{id:'case',partyId:'client',policyId:'kyc',version:1,evidence:[{kindId:'identity',referenceId:'fixture-ref'}]}))).status,'CREATED');
  const k={partyId:'client',productId:'P',caseId:'case',kindId:'identity',referenceId:'fixture-ref'};
@@ -375,7 +380,7 @@ await check('persistent source observations are scope bound, read only and fail 
  const recheck=cmd('recheck','kyc-source-recheck',{id:'case',partyId:'client',policyId:'kyc',version:1});
  assert.equal((await ca(recheck,b.token())).status,'OK');
  sql("update naxa360_ref.business_source_observation set revoked_at='2026-12-06' where tenant_id='A' and workspace_id='"+workspace+"'");
- assert.equal((await ca(read)).status,'DATA_UNAVAILABLE');assert.equal((await ca(recheck,b.token())).status,'DATA_UNAVAILABLE');
+ assert.equal((await ca(read)).status,'DATA_UNAVAILABLE');assert.equal((await ca(recurringCommand)).status,'DATA_UNAVAILABLE');assert.equal((await ca(recheck,b.token())).status,'DATA_UNAVAILABLE');
 });
 await check('atomic segment projection uses canonical PostgreSQL coverage and denies partial or mixed role batches',async()=>{
  const lo='2026-11-01T00:00:00.000Z',mid='2026-11-15T00:00:00.000Z',hi='2026-12-01T00:00:00.000Z',cut='2026-12-03T00:00:00.000Z',known='2026-12-05T00:00:00.000Z';

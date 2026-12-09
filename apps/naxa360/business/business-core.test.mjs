@@ -66,7 +66,7 @@ await check('declared omnichannel history is configured, scoped, filtered and pa
  await publish('interaction-cat','interaction-catalogue',{channels:[{id:'phone',label:'Phone'},{id:'email',label:'Email'}],outcomes:[{id:'contacted',label:'Contacted'}]});
  const crm={...ctx,accessMode:'scoped',objectGrants:[{partyId:'org',capability:'crm'}]},d={id:'interaction-one',partyId:'org',policyId:'interaction-cat',version:1,channelId:'phone',outcomeId:'contacted',direction:'outbound',occurredAt:start,evidenceRef:'call-1',summary:'Declared call'};
  await run('interaction-record',d,crm);await run('interaction-record',{...d,id:'interaction-two',channelId:'email',evidenceRef:'email-1'},crm);
- const q={partyId:'org',channelId:'phone',from:start,until:now,afterId:null,limit:1},r=await run('interaction-timeline',q,crm);assert.equal(r.items.length,1);assert.equal(r.items[0].channelId,'phone');assert.equal(r.items[0].classification,'DECLARED_INTERACTION_NOT_PROVIDER_DELIVERY');
+ const q={partyId:'org',channelId:'phone',from:start,until:now,afterId:null,limit:1},r=await run('interaction-timeline',q,crm);assert.equal(r.items.length,1);assert.equal(r.items[0].channelId,'phone');assert.equal(r.items[0].classification,'DECLARED_INTERACTION_NOT_PROVIDER_DELIVERY');const timeline=await run('party-timeline',{partyId:'org'},crm);const interactions=timeline.crmEvents.filter(x=>x.type==='interaction');assert.equal(interactions.length,2);assert.ok(interactions.every(x=>x.classification==='DECLARED_INTERACTION_NOT_PROVIDER_DELIVERY'&&!Object.hasOwn(x,'evidenceRef')));
  await assert.rejects(()=>run('interaction-record',{...d,id:'interaction-duplicate'},crm),/ALREADY_EXISTS/);
  await assert.rejects(()=>run('interaction-timeline',q,{...crm,objectGrants:[]}),/FORBIDDEN/);
 });

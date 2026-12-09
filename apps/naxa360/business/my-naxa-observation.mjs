@@ -36,7 +36,7 @@ export function createMyNaxaObservationPort({bindingFor,sessionFor}){
    if(!binding)return unavailable();
    if(!exact(binding,['tenantId','workspaceId','actorId','partyId','productId','source','appId','nativeRecordId','nativeActorId'])||binding.tenantId!==ctx.tenantId||binding.workspaceId!==ctx.workspaceId||binding.actorId!==ctx.actorId||Object.entries(q).some(([k,v])=>binding[k]!==v)||!uuid(binding.appId)||!id(binding.nativeRecordId)||!uuid(binding.nativeActorId)||(q.source==='kyc'&&!uuid(binding.nativeRecordId)))return {status:'FORBIDDEN'};
    const session=await sessionFor(ctx);
-   if(!session||session.nativeActorId!==binding.nativeActorId||session.actorId!==ctx.actorId||session.tenantId!==ctx.tenantId||typeof session.invoke!=='function')return {status:'FORBIDDEN'};
+   if(!session||session.nativeActorId!==binding.nativeActorId||session.actorId!==ctx.actorId||session.tenantId!==ctx.tenantId||session.workspaceId!==ctx.workspaceId||typeof session.invoke!=='function')return {status:'FORBIDDEN'};
    const result=await session.invoke(q.source==='portfolio'?'naxa_control_crm_portfolio':'naxa_control_kyc_list',{});
    if(result?.error)return result.error.code==='42501'?{status:'FORBIDDEN'}:unavailable();
    if(!Array.isArray(result?.data)||result.data.length>200)return unavailable();
