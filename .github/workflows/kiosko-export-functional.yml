@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'docs/apps/kiosko/RECETTES_FONCTIONNELLES.json'
       - 'apps/web/kiosko/src/connected-report.mjs'
       - 'apps/web/kiosko/test/export-functional-fixture.mjs'
       - '.github/workflows/kiosko-export-functional.yml'

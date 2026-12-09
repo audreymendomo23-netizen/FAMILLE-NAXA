@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'docs/apps/kiosko/RECETTES_FONCTIONNELLES.json'
       - '.github/workflows/kiosko-native-instrumented.yml'
       - 'apps/android/kiosko/**'
 permissions:

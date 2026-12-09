@@ -2,7 +2,7 @@
 
 Source : CDC 2.0 §13 et §4.1 F, baseline 029d885e1a91905a50bc2625b5e1979cd543ea15. 45 critères obligatoires et 18 complémentaires. L = preuve locale antérieure, P = partiel, N = non attesté, S = suspendu, R = relancé. Aucun L ne garantit production. Les critères détaillés des modules restent à décomposer si nécessaire.
 
-| ID | Critère | Module | État au lancement | Preuve / reste |
+| ID | Critère | Module | État courant | Preuve / reste |
 |---|---|---|---|---|
 | RF-01 | Un même SMS reçu deux fois ne génère qu'une seule transaction. | M03 | S | SMS suspendu |
 | RF-02 | Un SMS reçu hors connexion est traité localement et synchronisé sans doublon. | M03 | S | SMS suspendu |
@@ -11,14 +11,14 @@ Source : CDC 2.0 §13 et §4.1 F, baseline 029d885e1a91905a50bc2625b5e1979cd543e
 | RF-05 | Un SMS partagé deux fois ne crée qu'une opération. | M03 | S | SMS suspendu |
 | RF-06 | Un SMS partagé n'active jamais un abonnement. | M17 | S | SMS suspendu |
 | RF-07 | Une opération incohérente est marquée « à vérifier ». | M03 | P | balance-reconciliation.test : revue locale, file persistante restante |
-| RF-08 | Une transaction corrigée conserve l'opération initiale et ajoute une écriture compensatoire. | M03 | N | Écriture compensatoire non construite |
+| RF-08 | Une transaction corrigée conserve l'opération initiale et ajoute une écriture compensatoire. | M03 | P | 48320498199 / 148361388277 PASS RF08 : compensation dépôt/retrait, second acteur, conservation initiale et rejeu ; autres familles et interface restantes |
 | RF-09 | Un identifiant opérateur déjà utilisé ne peut pas être rapproché une seconde fois. | M03 | P | reconcileExtractedEvents déduplique, référence opérateur persistante restante |
 | RF-10 | Les opérations reçues dans le désordre ne créent pas de fausse rupture de solde. | M03 | P | Tri local testé, intégration serveur restante |
 | RF-11 | Les soldes espèces et floats sont tenus dans des livres distincts. | M04 | L | manual treasury + gateway : espèces/OM/MTN séparés |
 | RF-12 | Une clôture compare le théorique et le réel et trace le motif de tout écart. | M04 | P | Écart réel/théorique attesté, motif non enregistré |
 | RF-13 | Un employé ne peut pas supprimer librement une opération financière. | M04 | L | Refus accès tables et opérations hors allowlist |
 | RF-14 | Une vente d'article décrémente le stock du bon site. | M05 | L | commerce + gateway : vente et stock site |
-| RF-15 | Une réception partielle d'achat ne crédite que la quantité réellement reçue. | M06 | N | Réception partielle liée à commande non construite |
+| RF-15 | Une réception partielle d'achat ne crédite que la quantité réellement reçue. | M06 | L | 48320498199 / 148361388277 PASS RF15 : réception 4/10 puis 6/10, stock exact, rejeu, refus dépassement ; UI et achat multi-lignes distincts |
 | RF-16 | Une dépense est rattachée au site et à une catégorie. | M09 | L | crm staff finance + gateway : charge catégorie/site |
 | RF-17 | La marge d'une prestation et d'un produit est calculée à partir des coûts disponibles. | M09 | P | Marge FIFO produit, prestation restant |
 | RF-18 | Les transferts intersites sont confirmés par l'expéditeur et le destinataire. | M10 | P | Deux acteurs et versions, identité expéditeur/destinataire et transit restant |
@@ -44,8 +44,8 @@ Source : CDC 2.0 §13 et §4.1 F, baseline 029d885e1a91905a50bc2625b5e1979cd543e
 | RF-38 | Un abonnement n'est activé qu'après rapprochement confirmé. | M17 | P | Lecture rapprochement et expiration, activation réelle non raccordée |
 | RF-39 | Un paiement ambigu est soumis à validation manuelle. | M17 | N | Validation paiement ambigu non raccordée |
 | RF-40 | Un paiement déjà utilisé ne peut pas activer un second abonnement. | M17 | N | Unicité de consommation paiement réelle non attestée |
-| RF-41 | Les exports PDF et Excel portent le nom du site et la date. | M18 | R | Correctif nom et date, nouvelle recette lancée |
-| RF-42 | Les droits d'export sont contrôlés. | M18 | R | Rejet mauvais acteur/site et droit de lecture, nouvelle recette lancée |
+| RF-41 | Les exports PDF et Excel portent le nom du site et la date. | M18 | L | 48319276492 independent PDF/XLSX; prior scope and read-right tests 48318822883 |
+| RF-42 | Les droits d'export sont contrôlés. | M18 | L | 48319276492 independent PDF/XLSX; prior scope and read-right tests 48318822883 |
 | RF-43 | Une version APK inférieure à la version minimale est bloquée après information et procédure de mise à jour. | M01 | N | Version APK minimale non raccordée |
 | RF-44 | Une APK dont la signature n'est pas reconnue ne peut pas synchroniser et déclenche une alerte. | M01 | N | Signature APK vérifiée serveur/alerte non raccordée |
 | RF-45 | Les contrats et consentements requis sont disponibles avant les fonctions qui les nécessitent. | M07 | P | Consentements fidélité/support, contrats complets manquants |
@@ -65,7 +65,7 @@ Source : CDC 2.0 §13 et §4.1 F, baseline 029d885e1a91905a50bc2625b5e1979cd543e
 | REUSE-14 | Parrainage idempotent après paiement réel, aucun auto-parrainage, règles KIOSKO sans reprise de barème voisin | M15 | P | Registre et éligibilité lecture, récompense réelle absente |
 | REUSE-15 | IA avec motif et données insuffisantes signalées ; refus de modifier solde, droits ou paiement sans action humaine | M16 | P | Signaux locaux, intégration assistant restante |
 | REUSE-16 | Facturation quatre prix, cycle 1/12 uniquement, rejet 3/6, preuve de paiement canonique et activation après contrôle ; tests concurrence et replay | M17 | P | Prix/cycles testés, activation paiement réelle restante |
-| REUSE-17 | Exports PDF/Excel réellement générés et ouverts, métadonnées, total rapprochement, accès comptable limité | M18 | R | Nom/date et contrôle accès relancés, ouverture indépendante et totaux complets restants |
+| REUSE-17 | Exports PDF/Excel réellement générés et ouverts, métadonnées, total rapprochement, accès comptable limité | M18 | P | Independent open SUCCESS 48319276492; total reconciliation and detailed accounting rights incomplete |
 | REUSE-18 | Parité Android natif/Web/PWA, aucun texte technique ou donnée de démo exposé en parcours commercial, aucune régression donneur/backend partagé | M01 | P | Web et Android build, parité et appareil réel non attestés |
 
 ## Matrice d'exécution
@@ -100,3 +100,6 @@ Référentiel CDC §13 (45 critères) et §4.1 F (18), total 63, 18 modules ; ex
 - 48319276665: 0/1 jobs SUCCESS; KIOSKO Room and Keystore API 35 148357041816 in_progress .
 - 48319276549: 3/4 jobs SUCCESS; Prompt 0.1 — build Android natif + Web/PWA 148357116213 in_progress .
 Verdict : toutes les campagnes existantes exécutables lancées ; tests locaux par module verts ; fermeture de l'ensemble des exigences fonctionnelles NON ATTEINTE. Ne pas faire passer un scénario incomplet ou non exécutable en succès.
+
+## 09/12/2026 — Recette fonctionnelle de fermeture, contrôle complémentaire
+Recensement 63 critères (45 RF, 18 REUSE), 55 actifs, état {"S":8,"P":32,"L":13,"N":10}. 48319276446 18/18 et 48319276473 8/8 SUCCESS. 5c1de462 : RF08 compensation append-only dépôt/retrait par second acteur (P pour autres familles/interface), RF15 réception partielle d'une ligne achat (L local). SQL 48320498199 / 148361388277 SUCCESS, log PASS RF08 et PASS RF15 ; concurrence générique également SUCCESS, pas de test concurrent spécifique à ces deux opérations. Modules 48320498094 SUCCESS. Ajout d'une porte de clôture du registre qui échoue explicitement si P/N/R existent (audit documentaire, pas exécution métier) ; 18 jobs indépendants restent fail-fast false. Relance de toutes les campagnes via registre, y compris émulateur et ouverture indépendante des documents. Les 10 N exigent construction/intégration ; ne pas les déclarer exécutés. Aucune preuve hébergée, aucun SMS ni production. Fermeture intégrale NON ATTEINTE.

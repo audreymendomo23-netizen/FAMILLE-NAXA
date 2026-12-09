@@ -2,7 +2,7 @@
   "baseline": "029d885e1a91905a50bc2625b5e1979cd543ea15",
   "scope": "KIOSKO 2.0 section 13 + section 4.1 F, hors SMS",
   "statusLegend": {
-    "L": "preuve locale antérieure, non production",
+    "L": "critère attesté localement, non production",
     "P": "partiel",
     "N": "non attesté/non construit",
     "S": "suspendu SMS",
@@ -269,9 +269,9 @@
     {
       "id": "RF-08",
       "criterion": "Une transaction corrigée conserve l'opération initiale et ajoute une écriture compensatoire.",
-      "status": "R",
+      "status": "P",
       "module": "M03",
-      "evidence": "0018 candidate, HTTP PostgreSQL positive and negative assertions added; awaiting CI; UI and hosted not proven"
+      "evidence": "48320498199 / 148361388277 PASS RF08 : compensation dépôt/retrait, second acteur, conservation initiale et rejeu ; autres familles et interface restantes"
     },
     {
       "id": "RF-09",
@@ -318,9 +318,9 @@
     {
       "id": "RF-15",
       "criterion": "Une réception partielle d'achat ne crédite que la quantité réellement reçue.",
-      "status": "R",
+      "status": "L",
       "module": "M06",
-      "evidence": "0018 candidate, HTTP PostgreSQL positive and negative assertions added; awaiting CI; UI and hosted not proven"
+      "evidence": "48320498199 / 148361388277 PASS RF15 : réception 4/10 puis 6/10, stock exact, rejeu, refus dépassement ; UI et achat multi-lignes distincts"
     },
     {
       "id": "RF-16",
@@ -658,5 +658,11 @@
       "module": "M01",
       "evidence": "Web et Android build, parité et appareil réel non attestés"
     }
-  ]
+  ],
+  "latestEvidence": {
+    "sql": 48320498199,
+    "sqlJob": 148361388277,
+    "modules": 48320498094,
+    "previousInstrumented": 48319276665
+  }
 }

@@ -10,6 +10,17 @@ on:
 permissions:
   contents: read
 jobs:
+  closure-register:
+    name: Functional closure register (not a runtime test)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node apps/web/kiosko/test/functional-closure-gate.mjs
   functional:
     name: ${{ matrix.module }}
     runs-on: ubuntu-24.04
