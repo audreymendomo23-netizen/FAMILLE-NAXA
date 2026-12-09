@@ -11,7 +11,10 @@ root = Path(__file__).resolve().parents[2]
 manifest = json.loads((root / 'apps/android/grillad/src/main/assets/licenses/grillad-menu-photo-credits.json').read_text())
 out = root / 'artifacts/grillad-cutout-candidates'
 out.mkdir(parents=True, exist_ok=True)
-session = new_session('u2net')
+# Retry only the unaccepted sources; accepted cutouts are never reprocessed.
+manifest = [ref for ref in manifest if not ref.get('cutout')]
+assert {ref['id'] for ref in manifest} == {'grilled-pork', 'chicken-skewers', 'omelette'}
+session = new_session('isnet-general-use')
 records = []
 sheet = Image.new('RGB', (780, 260 * ((len(manifest) + 2) // 3)), '#ffffff')
 draw = ImageDraw.Draw(sheet)
@@ -29,7 +32,7 @@ for i, ref in enumerate(manifest):
     # Exclude empty/opaque candidates; semantic and edge quality still require human review.
     valid = transparent >= .02 and opaque >= .02
     record = dict(ref, source_sha256=ref['sha256'], transparent_fraction=transparent, opaque_fraction=opaque,
-                  status='artistic_review_required' if valid else 'rejected_alpha',
+                  status='artistic_review_required' if valid else 'rejected_alpha', model='isnet-general-use',
                   modifications=ref['modifications']+'; automatic background removal / détourage automatique')
     if valid:
         bbox = alpha.point(lambda p: 255 if p >= 20 else 0).getbbox()
@@ -48,4 +51,4 @@ for i, ref in enumerate(manifest):
     records.append(record)
 sheet.save(out / 'contact-sheet.jpg')
 (out / 'review.json').write_text(json.dumps(records, ensure_ascii=False, indent=2))
-print('GRILLAD_CUTOUT_CANDIDATES', sum('candidate' in x for x in records), '/', len(records))
+print('GRILLAD_RESIDUAL_CUTOUT_CANDIDATES', sum('candidate' in x for x in records), '/', len(records))
