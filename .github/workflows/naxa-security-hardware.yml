@@ -19,7 +19,8 @@ jobs:
     timeout-minutes: 75
     strategy:
       fail-fast: false
-      max-parallel: 2
+      # Avoid simultaneous cold Maven resolution for both emulator jobs.
+      max-parallel: 1
       matrix:
         api: [26, 35]
     steps:
@@ -37,8 +38,23 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
+          cache-read-only: false
       - name: Prebuild app and instrumented APK before starting emulator
-        run: gradle --no-daemon --max-workers=2 :naxa-security:assembleDebug :naxa-security:assembleDebugAndroidTest
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p security-hardware-results
+          for attempt in 1 2 3; do
+            log="security-hardware-results/gradle-prebuild-attempt-${attempt}.log"
+            if gradle --no-daemon --max-workers=2 :naxa-security:assembleDebug :naxa-security:assembleDebugAndroidTest 2>&1 | tee "$log"; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 3 ] || ! grep -Eq 'status code 429|HTTP[^[:alnum:]]+429|429 Too Many Requests' "$log"; then
+              exit 1
+            fi
+            sleep "$((attempt * 60))"
+          done
+          exit 1
       - name: Install emulator host audio runtime
         run: |
           sudo apt-get update
