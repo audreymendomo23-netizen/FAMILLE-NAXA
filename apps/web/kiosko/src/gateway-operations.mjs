@@ -1,5 +1,9 @@
 // Generated from exact 0001–0008 candidate signatures; not an authorization boundary.
 export const operations=Object.freeze({
+"attach_service_draft_evidence":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_id":"uuid","p_draft":"uuid","p_reference":"text"},
+"service_financial_summary":{"p_org":"uuid","p_app":"uuid","p_site":"uuid"},
+"revoke_staff_link":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_id":"uuid","p_link":"uuid"},
+"revoke_remote_consent":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_id":"uuid"},
 "link_staff_member":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_id":"uuid","p_staff":"uuid","p_member":"uuid"},
 "post_self_attendance":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_id":"uuid","p_staff":"uuid","p_kind":"text","p_version":"bigint"},
 "set_service_reminders":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_id":"uuid","p_account":"uuid","p_enabled":"boolean"},
