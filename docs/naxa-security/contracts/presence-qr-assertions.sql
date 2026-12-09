@@ -25,4 +25,10 @@ do $q$declare v jsonb;begin
  v:=public.sec_attendance_pointer('10000000-0000-0000-0000-000000000411','20000000-0000-0000-0000-000000000411');
  if v->>'physical_presence_certified'<>'false' or v->>'can_manage'<>'false' or jsonb_array_length(v->'team')<>0 then raise exception 'pointer scope';end if;
 end $q$;
+do $q$declare o uuid:='10000000-0000-0000-0000-000000000411';s uuid:='20000000-0000-0000-0000-000000000411';sh uuid:='40000000-0000-0000-0000-000000000411';v jsonb;d jsonb:=jsonb_build_object('lat',4,'lon',9,'accuracy_m',10,'observed_at',now(),'source','browser','mock_reported',null);begin
+ v:=public.sec_attendance_pointer(o,s);
+ if v->>'phase'<>'on_duty' or v->'allowed_actions' is distinct from '["pause_start","departure"]'::jsonb then raise exception 'pointer reviewed phase';end if;
+ begin perform public.sec_attendance_record(o,s,sh,gen_random_uuid(),'arrival',d);raise exception 'duplicate arrival accepted';exception when invalid_parameter_value then null;end;
+ begin perform public.sec_attendance_record(o,s,sh,gen_random_uuid(),'pause_end',d);raise exception 'out of sequence accepted';exception when invalid_parameter_value then null;end;
+end $q$;
 reset role;rollback;

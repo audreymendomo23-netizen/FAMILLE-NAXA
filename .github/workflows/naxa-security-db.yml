@@ -47,6 +47,7 @@ jobs:
           VITE_SECURITY_MODULE_REQUESTS_ENABLED: 'true'
           VITE_SECURITY_TRUST_ENABLED: 'true'
           VITE_SECURITY_FIELD_ENABLED: 'true'
+          VITE_SECURITY_ATTENDANCE_ENABLED: 'true'
       - run: npm install --no-save --ignore-scripts playwright@1.65.1
       - run: npx playwright install --with-deps chromium
       - run: |

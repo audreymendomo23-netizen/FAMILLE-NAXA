@@ -1,5 +1,7 @@
 -- Disposable CI restoration only: reconstruct historical function bodies.
 BEGIN;
+DROP FUNCTION public.sec_attendance_record(uuid,uuid,uuid,uuid,text,jsonb);
+DROP FUNCTION sec_private.attendance_record(uuid,uuid,uuid,uuid,text,jsonb);
 DROP FUNCTION public.sec_contract_assignments(uuid,uuid,uuid);
 DROP FUNCTION public.sec_attendance_pointer(uuid,uuid);
 DROP FUNCTION public.sec_presence_overtime(uuid,uuid,text,uuid,uuid,jsonb);

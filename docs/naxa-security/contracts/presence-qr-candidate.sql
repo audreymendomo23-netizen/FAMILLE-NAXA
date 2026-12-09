@@ -86,4 +86,33 @@ begin
 end $ptr$;
 revoke all on function public.sec_attendance_pointer(uuid,uuid) from public,anon,authenticated;
 grant execute on function public.sec_attendance_pointer(uuid,uuid) to authenticated;
+-- State-guided clocking, reuses the attendance draft journal. Never physical certification.
+create function sec_private.attendance_record(p_org uuid,p_site uuid,p_shift uuid,p_event uuid,p_action text,p_detail jsonb) returns jsonb language plpgsql security definer set search_path=pg_catalog as $ar$
+declare sh public.sec_shifts%rowtype; old public.sec_attendance_drafts%rowtype; snap jsonb; obs timestamptz; lat double precision; lon double precision; accuracy double precision; src text; mock boolean;
+begin
+ if coalesce(sec_private.field_role(p_org,p_site),'') not in ('owner','manager','operator') or p_shift is null or p_event is null or p_action is null or p_action not in ('arrival','pause_start','pause_end','departure') then raise exception 'record denied' using errcode='42501';end if;
+ if jsonb_typeof(p_detail) is distinct from 'object' or p_detail-'lat'-'lon'-'accuracy_m'-'observed_at'-'source'-'mock_reported'<>'{}'::jsonb or octet_length(p_detail::text)>2048 or jsonb_typeof(p_detail->'lat') is distinct from 'number' or jsonb_typeof(p_detail->'lon') is distinct from 'number' or jsonb_typeof(p_detail->'accuracy_m') is distinct from 'number' or jsonb_typeof(p_detail->'observed_at') is distinct from 'string' or jsonb_typeof(p_detail->'source') is distinct from 'string' then raise exception 'invalid evidence' using errcode='22023';end if;
+ lat:=(p_detail->>'lat')::double precision;lon:=(p_detail->>'lon')::double precision;accuracy:=(p_detail->>'accuracy_m')::double precision;obs:=(p_detail->>'observed_at')::timestamptz;src:=p_detail->>'source';mock:=(p_detail->>'mock_reported')::boolean;
+ if not isfinite(obs) or lat not between -90 and 90 or lon not between -180 and 180 or accuracy<=0 or accuracy>100 or not coalesce((src='browser' and mock is null) or (src='android' and mock is false),false) then raise exception 'invalid position' using errcode='22023';end if;
+ select * into sh from public.sec_shifts where id=p_shift and organization_id=p_org and site_id=p_site and agent_id=auth.uid() for update;
+ if not found then raise exception 'shift denied' using errcode='42501';end if;
+ perform pg_advisory_xact_lock(hashtextextended(p_org::text||auth.uid()::text,10));
+ perform pg_advisory_xact_lock(hashtextextended(p_event::text,422));
+ select * into old from public.sec_attendance_drafts where request_id=p_event;
+ if found then
+  if old.organization_id<>p_org or old.site_id<>p_site or old.reporter_id<>auth.uid() or old.action<>p_action or old.lat<>lat or old.lon<>lon or old.accuracy_m<>accuracy or old.observed_at<>obs or old.source<>src or old.mock_reported is distinct from mock or old.qr_challenge_id is not null or obs not between sh.starts_at and sh.ends_at then raise exception 'event conflict' using errcode='23505';end if;
+ else
+  if sh.state<>'accepted' or now() not between sh.starts_at and sh.ends_at or obs not between greatest(sh.starts_at,now()-interval '120 seconds') and now() then raise exception 'shift or evidence unavailable' using errcode='22023';end if;
+  snap:=public.sec_attendance_pointer(p_org,p_site);
+  if snap->>'shift_id' is distinct from p_shift::text or not ((snap->'allowed_actions')?p_action) or exists(select 1 from public.sec_attendance_drafts d where d.organization_id=p_org and d.site_id=p_site and d.reporter_id=auth.uid() and d.observed_at between sh.starts_at and sh.ends_at and d.observed_at>=obs and d.state<>'rejected') or exists(select 1 from public.sec_presence_exceptions x where x.organization_id=p_org and x.site_id=p_site and x.shift_id=sh.id and x.state<>'rejected' and (x.kind='absence' or x.observed_at>=obs)) then raise exception 'sequence denied' using errcode='22023';end if;
+  insert into public.sec_attendance_drafts(organization_id,site_id,reporter_id,request_id,action,lat,lon,accuracy_m,observed_at,source,mock_reported) values(p_org,p_site,auth.uid(),p_event,p_action,lat,lon,accuracy,obs,src,mock) returning * into old;
+  insert into public.sec_access_audit(organization_id,site_id,actor_id,operation,object_id) values(p_org,p_site,auth.uid(),'attendance_pointer_record',old.id);
+ end if;
+ return jsonb_build_object('organization_id',p_org,'site_id',p_site,'actor_id',auth.uid(),'shift_id',p_shift,'event_id',p_event,'action',p_action,'draft_id',old.id,'state',old.state,'physical_presence_certified',false);
+end $ar$;
+revoke all on function sec_private.attendance_record(uuid,uuid,uuid,uuid,text,jsonb) from public,anon,authenticated;
+grant execute on function sec_private.attendance_record(uuid,uuid,uuid,uuid,text,jsonb) to authenticated;
+create function public.sec_attendance_record(p_org uuid,p_site uuid,p_shift uuid,p_event uuid,p_action text,p_detail jsonb) returns jsonb language sql security invoker set search_path=pg_catalog as $ar_rpc$select sec_private.attendance_record(p_org,p_site,p_shift,p_event,p_action,p_detail)$ar_rpc$;
+revoke all on function public.sec_attendance_record(uuid,uuid,uuid,uuid,text,jsonb) from public,anon,authenticated;
+grant execute on function public.sec_attendance_record(uuid,uuid,uuid,uuid,text,jsonb) to authenticated;
 commit;
