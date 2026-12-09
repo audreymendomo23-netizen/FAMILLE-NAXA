@@ -94,6 +94,16 @@
           "file": "NativeResidualsTest.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
+        },
+        {
+          "file": "cl02_partial_procurement.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativePartialProcurementTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
         }
       ],
       "gates": {
@@ -673,6 +683,16 @@
           "file": "NativeDistributionValueTest.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
+        },
+        {
+          "file": "cl02_partial_procurement.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativePartialProcurementTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
         }
       ],
       "gates": {
@@ -706,6 +726,16 @@
         },
         {
           "file": "NativeDistributionValueTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "cl02_partial_procurement.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativePartialProcurementTest.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
         }
@@ -790,6 +820,16 @@
         },
         {
           "file": "NativeDistributionValueTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "cl02_partial_procurement.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativePartialProcurementTest.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
         }

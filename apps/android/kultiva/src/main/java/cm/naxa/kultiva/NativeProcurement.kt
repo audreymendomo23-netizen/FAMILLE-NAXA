@@ -3,8 +3,12 @@ import kotlinx.serialization.Serializable
 @Serializable data class NativeInputItem(val id:String,val farmId:String,val name:String,val sku:String,val unit:String,val quantity:Long=0,val version:Int=1)
 @Serializable data class NativeInputMove(val id:String,val farmId:String,val inputId:String,val type:String,val quantity:Long,val date:String,val reference:String,val supplier:String?=null,val cycleId:String?=null)
 @Serializable data class NativePurchase(val id:String,val farmId:String,val groupId:String,val voteId:String,val product:String,val quantityG:Long,val budgetXaf:Long,val date:String,val reference:String,val received:Boolean=false,val receiptId:String?=null,val amountXaf:Long?=null,val receiptDate:String?=null)
-@Serializable data class NativePurchaseAllocation(val id:String,val farmId:String,val purchaseId:String,val memberId:String,val inputId:String,val quantityG:Long,val date:String,val reference:String)
+@Serializable data class NativePurchaseReceipt(val id:String,val farmId:String,val purchaseId:String,val inputId:String,val quantityG:Long,val amountXaf:Long,val date:String,val reference:String,val supplier:String)
+@Serializable data class NativePurchaseAllocation(val id:String,val farmId:String,val purchaseId:String,val memberId:String,val inputId:String,val quantityG:Long,val date:String,val reference:String,val receiptId:String?=null)
 object NativeProcurement {
+ fun receipts(s:FarmState,p:NativePurchase):List<NativePurchaseReceipt> = s.nativePurchaseReceipts.filter{it.farmId==p.farmId&&it.purchaseId==p.id}
+ fun remainingG(s:FarmState,p:NativePurchase)=if(p.received)0L else p.quantityG-receipts(s,p).sumOf{it.quantityG}
+ fun remainingXaf(s:FarmState,p:NativePurchase)=p.budgetXaf-(p.amountXaf?:0)
  fun receivedInput(s:FarmState,p:NativePurchase):NativeInputItem?{
   val cmd=s.outbox.find{it.kind=="procurement.receive"&&it.farmId==p.farmId&&it.entityId==p.receiptId&&it.plotId==p.id}?:return null
   return s.nativeInputs.find{it.farmId==p.farmId&&it.id==cmd.lotId&&it.unit=="g"}
@@ -33,17 +37,24 @@ object NativeProcurement {
    "procurement.receive"->{
     val p=s.nativePurchases.find{it.id==c.plotId&&it.farmId==c.farmId&&!it.received}?:return no()
     val x=s.nativeInputs.find{it.id==c.lotId&&it.farmId==c.farmId&&it.unit=="g"}?:return no()
-    if(c.expectedVersion!=x.version||x.version==Int.MAX_VALUE||!x.name.equals(p.product,ignoreCase=true)||c.date<p.date||c.studioValue !in 1..p.budgetXaf||!label(c.buyerAlias)||x.quantity>MAX-p.quantityG)return no()
+    val rows=receipts(s,p);val q=c.quantity?:p.quantityG;val remaining=remainingG(s,p);val budget=remainingXaf(s,p)
+    if(c.expectedVersion!=x.version||x.version==Int.MAX_VALUE||!x.name.equals(p.product,ignoreCase=true)||c.date<p.date||q !in 1..remaining||c.studioValue !in 1..budget||q<remaining&&c.studioValue==budget||!label(c.buyerAlias)||x.quantity>MAX-q||rows.any{it.inputId!=x.id||it.date>c.date}||s.nativePurchaseReceipts.any{it.id==c.entityId})return no()
     val posted=NativeLedger.apply(s,c.copy(kind="ledger.post",expectedVersion=0))
     val booked=posted.state?:return no()
-    booked.copy(nativeInputs=s.nativeInputs.map{if(it.id==x.id)it.copy(quantity=x.quantity+p.quantityG,version=x.version+1)else it},nativeInputMoves=s.nativeInputMoves+NativeInputMove(c.id,c.farmId,x.id,"receipt",p.quantityG,c.date,c.reference.trim(),c.buyerAlias.trim()),nativePurchases=s.nativePurchases.map{if(it.id==p.id)it.copy(received=true,receiptId=c.entityId,amountXaf=c.studioValue,receiptDate=c.date)else it},outbox=s.outbox)}
+    // The original full-receipt command has no quantity and retains the old projection.
+    val newReceipts=if(c.quantity==null&&rows.isEmpty())s.nativePurchaseReceipts else s.nativePurchaseReceipts+NativePurchaseReceipt(c.entityId,c.farmId,p.id,x.id,q,c.studioValue,c.date,c.reference.trim(),c.buyerAlias.trim())
+    booked.copy(nativeInputs=s.nativeInputs.map{if(it.id==x.id)it.copy(quantity=x.quantity+q,version=x.version+1)else it},nativeInputMoves=s.nativeInputMoves+NativeInputMove(c.id,c.farmId,x.id,"receipt",q,c.date,c.reference.trim(),c.buyerAlias.trim()),nativePurchases=s.nativePurchases.map{if(it.id==p.id)it.copy(received=q==remaining,receiptId=c.entityId,amountXaf=(p.amountXaf?:0)+c.studioValue,receiptDate=c.date)else it},nativePurchaseReceipts=newReceipts,outbox=s.outbox)}
    "procurement.allocate"->{
-    val p=s.nativePurchases.find{it.id==c.plotId&&it.farmId==c.farmId&&it.received}?:return no()
+    val p=s.nativePurchases.find{it.id==c.plotId&&it.farmId==c.farmId}?:return no()
     val m=s.nativeMembers.find{it.id==c.buyerAlias&&it.farmId==c.farmId&&it.groupId==p.groupId&&it.active}?:return no()
-    val x=receivedInput(s,p)?:return no()
-    val allocated=s.nativeAllocations.filter{it.farmId==c.farmId&&it.purchaseId==p.id}.sumOf{it.quantityG}
-    if(p.receiptDate==null||c.date<p.receiptDate||m.statusDate?.let{c.date<it}==true||c.expectedVersion!=x.version||x.version==Int.MAX_VALUE||c.studioValue !in 1..NativeInputLots.untracked(s,x)||c.studioValue>p.quantityG-allocated||s.nativeAllocations.any{it.id==c.entityId||it.farmId==c.farmId&&it.reference.equals(c.reference.trim(),ignoreCase=true)})return no()
-    s.copy(nativeInputs=s.nativeInputs.map{if(it.id==x.id&&it.farmId==c.farmId)it.copy(quantity=x.quantity-c.studioValue,version=x.version+1)else it},nativeInputMoves=s.nativeInputMoves+NativeInputMove(c.id,c.farmId,x.id,"distribution",c.studioValue,c.date,c.reference.trim()),nativeAllocations=s.nativeAllocations+NativePurchaseAllocation(c.entityId,c.farmId,p.id,m.id,x.id,c.studioValue,c.date,c.reference.trim()))}
+    val rows=receipts(s,p)
+    val receipt=if(rows.isNotEmpty())rows.find{it.id==c.lotId}?:return no() else null
+    if(receipt==null&&(!p.received||c.lotId.isNotEmpty()))return no()
+    val x=if(receipt!=null)s.nativeInputs.find{it.id==receipt.inputId&&it.farmId==c.farmId&&it.unit=="g"}?:return no() else receivedInput(s,p)?:return no()
+    val allocated=s.nativeAllocations.filter{it.farmId==c.farmId&&it.purchaseId==p.id&&it.receiptId==receipt?.id}.sumOf{it.quantityG}
+    val available=(receipt?.quantityG?:p.quantityG)-allocated;val receivedDate=receipt?.date?:p.receiptDate?:return no()
+    if(c.date<receivedDate||m.statusDate?.let{c.date<it}==true||c.expectedVersion!=x.version||x.version==Int.MAX_VALUE||c.studioValue !in 1..NativeInputLots.untracked(s,x)||c.studioValue>available||s.nativeAllocations.any{it.id==c.entityId||it.farmId==c.farmId&&it.reference.equals(c.reference.trim(),ignoreCase=true)})return no()
+    s.copy(nativeInputs=s.nativeInputs.map{if(it.id==x.id&&it.farmId==c.farmId)it.copy(quantity=x.quantity-c.studioValue,version=x.version+1)else it},nativeInputMoves=s.nativeInputMoves+NativeInputMove(c.id,c.farmId,x.id,"distribution",c.studioValue,c.date,c.reference.trim()),nativeAllocations=s.nativeAllocations+NativePurchaseAllocation(c.entityId,c.farmId,p.id,m.id,x.id,c.studioValue,c.date,c.reference.trim(),receipt?.id))}
    else->return no()
   }
   return FarmResult(next.copy(outbox=s.outbox+c))

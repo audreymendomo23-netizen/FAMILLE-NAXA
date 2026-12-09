@@ -9,16 +9,20 @@ data class LocalDistributionSource(val allocationId:String,val date:String,val r
 object NativeLedger {
  fun distributionSources(s:FarmState,farmId:String):List<LocalDistributionSource>{
   val result=mutableListOf<LocalDistributionSource>()
-  for(p in s.nativePurchases.filter{it.farmId==farmId&&it.received}){
-   val amount=p.amountXaf?:continue
-   if(amount<=0||p.quantityG<=0)continue
-   val total=BigInteger.valueOf(amount);val qty=BigInteger.valueOf(p.quantityG);var prior=BigInteger.ZERO
-   for(a in s.nativeAllocations.filter{it.farmId==farmId&&it.purchaseId==p.id}){
+  fun calculate(p:NativePurchase,receiptId:String?,amount:Long,quantity:Long){
+   if(amount<=0||quantity<=0)return
+   val total=BigInteger.valueOf(amount);val qty=BigInteger.valueOf(quantity);var prior=BigInteger.ZERO
+   for(a in s.nativeAllocations.filter{it.farmId==farmId&&it.purchaseId==p.id&&it.receiptId==receiptId}){
     val next=prior+BigInteger.valueOf(a.quantityG)
     if(a.quantityG<=0||next>qty)break
     val cost=(next*total/qty-prior*total/qty).longValueExact();prior=next
     result.add(LocalDistributionSource(a.id,a.date,a.reference,cost,s.ledgerEntries.any{it.farmId==farmId&&it.sourceAllocationId==a.id}))
    }
+  }
+  for(p in s.nativePurchases.filter{it.farmId==farmId}){
+   val receipts=NativeProcurement.receipts(s,p)
+   if(receipts.isEmpty()&&p.received)calculate(p,null,p.amountXaf?:0,p.quantityG)
+   else receipts.forEach{r->calculate(p,r.id,r.amountXaf,r.quantityG)}
   }
   return result
  }
