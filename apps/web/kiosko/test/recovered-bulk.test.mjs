@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {summarizeSites} from '../src/recovered/multisite-summary.mjs';
+import {referralCodeFromHash,referralLink} from '../src/recovered/referral-link.mjs';
+import {activitySeries} from '../src/recovered/activity-series.mjs';
+import {supportDraft} from '../src/recovered/central-support-request.mjs';
+import {packagePrice} from '../src/recovered/billing-core.mjs';
+test('missing site never appears as zero sales',()=>{const r=summarizeSites([{site:'A',result:null}],['A'],'all',1);assert.equal(r.complete,false);assert.equal(r.revenue,null);assert.throws(()=>summarizeSites([],['A'],'all',1))});
+test('referral strips query and preserves opaque code',()=>{const c='a'.repeat(32);const u=new URL(referralLink('https://example.invalid/?demo=x',c));assert.equal(u.search,'');assert.equal(referralCodeFromHash(u.hash),c.toUpperCase())});
+test('provisional report excluded',()=>assert.deepEqual(activitySeries([{service_day:'2026-12-09',version:1,data:{provisional:true,ca:5}}]),[]));
+test('support requires consent and remains draft',()=>{assert.throws(()=>supportDraft({subject:'A',description:'B',category:'technical',consent:false}));assert.equal(supportDraft({subject:'A',description:'B',category:'technical',consent:true},()=> 'demo').ticket,null)});
+test('shared annual price',()=>assert.equal(packagePrice(2500,12),25000));
