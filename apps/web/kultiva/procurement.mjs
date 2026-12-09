@@ -8,9 +8,22 @@ export function procurementSources(s,farmId){
  return (s.launchDossiers??[]).filter(x=>x.farmId===farmId&&x.domain==='purchase'&&x.status==='reviewed_local'&&x.decision==='approved_local'&&!(s.procurementReceipts??[]).some(r=>r.farmId===farmId&&r.purchaseId===x.id));
 }
 export function applyProcurement(s,c){
- if(s?.schema!==1||![c?.id,c?.entityId,c?.farmId].every(id)||c.expectedVersion!==0||c.kind!=='procurement.receive')return no('INVALID_PROCUREMENT_COMMAND');
+ if(s?.schema!==1||![c?.id,c?.entityId,c?.farmId].every(id)||c.expectedVersion!==0||!['procurement.receive','procurement.allocate'].includes(c.kind))return no('INVALID_PROCUREMENT_COMMAND');
  const prior=s.outbox.find(x=>x.id===c.id);if(prior)return JSON.stringify(stable(prior.command))===JSON.stringify(stable(c))?{ok:true,state:s,duplicate:true}:no('EVENT_ID_COLLISION');
  const p=c.payload??{},receipts=s.procurementReceipts??[];
+ if(c.kind==='procurement.allocate'){
+  const receipt=receipts.find(x=>x.id===p.receiptId&&x.farmId===c.farmId);
+  const purchase=receipt&&(s.launchDossiers??[]).find(x=>x.id===receipt.purchaseId&&x.farmId===c.farmId&&x.domain==='purchase');
+  const member=purchase&&(s.members??[]).find(x=>x.id===p.memberId&&x.farmId===c.farmId&&x.groupId===purchase.fields.f0&&x.status==='active');
+  const item=receipt&&(s.inputs??[]).find(x=>x.id===receipt.inputId&&x.farmId===c.farmId&&x.unit==='g');
+  const rows=s.procurementAllocations??[];
+  const allocated=rows.filter(x=>x.farmId===c.farmId&&x.receiptId===p.receiptId).reduce((n,x)=>n+BigInt(x.quantityG),0n);
+  const dateOk=typeof p.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(p.date)&&Number.isFinite(Date.parse(p.date))&&new Date(p.date).toISOString().slice(0,10)===p.date;
+  if(!receipt||!purchase||!member||!item||!dateOk||p.date<receipt.date||member.statusDate&&p.date<member.statusDate||item.version!==p.inputVersion||!Number.isSafeInteger(item.version+1)||!Number.isSafeInteger(p.quantityG)||p.quantityG<=0||p.quantityG>item.quantity||allocated+BigInt(p.quantityG)>BigInt(receipt.quantityG)||!text(p.reference)||rows.some(x=>x.id===c.entityId||x.farmId===c.farmId&&x.reference.toUpperCase()===p.reference.trim().toUpperCase()))return no('INVALID_ALLOCATION');
+  const row={id:c.entityId,farmId:c.farmId,receiptId:receipt.id,memberId:member.id,inputId:item.id,date:p.date,quantityG:p.quantityG,reference:p.reference.trim(),paymentState:'unverified'};
+  const movement={id:c.id,farmId:c.farmId,inputId:item.id,type:'distribution',quantity:p.quantityG,unit:'g',date:p.date,reference:row.reference,cycleId:null,supplier:null,receiptId:receipt.id,memberId:member.id};
+  return {ok:true,state:{...s,inputs:s.inputs.map(x=>x.id===item.id&&x.farmId===c.farmId?{...x,quantity:x.quantity-p.quantityG,version:x.version+1}:x),movements:[...(s.movements??[]),movement],procurementAllocations:[...rows,row],outbox:[...s.outbox,{id:c.id,command:JSON.parse(JSON.stringify(c)),state:'local_only'}]}};
+ }
  const purchase=procurementSources(s,c.farmId).find(x=>x.id===p.purchaseId);
  const item=(s.inputs??[]).find(x=>x.id===p.inputId&&x.farmId===c.farmId);
  if(!purchase||!item||item.unit!=='g'||item.name.trim().toUpperCase()!==purchase.fields.f1.trim().toUpperCase()||receipts.some(r=>r.id===c.entityId)||!text(p.supplier)||!text(p.reference)||!Number.isSafeInteger(p.amountXaf)||p.amountXaf<1||p.amountXaf>purchase.fields.f3||typeof p.date!=='string'||p.date<purchase.fields.f4||p.date<(purchase.decisionDate??purchase.fields.f4))return no('INVALID_PURCHASE_RECEIPT');

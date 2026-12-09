@@ -3,7 +3,12 @@ import kotlinx.serialization.Serializable
 @Serializable data class NativeInputItem(val id:String,val farmId:String,val name:String,val sku:String,val unit:String,val quantity:Long=0,val version:Int=1)
 @Serializable data class NativeInputMove(val id:String,val farmId:String,val inputId:String,val type:String,val quantity:Long,val date:String,val reference:String,val supplier:String?=null,val cycleId:String?=null)
 @Serializable data class NativePurchase(val id:String,val farmId:String,val groupId:String,val voteId:String,val product:String,val quantityG:Long,val budgetXaf:Long,val date:String,val reference:String,val received:Boolean=false,val receiptId:String?=null,val amountXaf:Long?=null,val receiptDate:String?=null)
+@Serializable data class NativePurchaseAllocation(val id:String,val farmId:String,val purchaseId:String,val memberId:String,val inputId:String,val quantityG:Long,val date:String,val reference:String)
 object NativeProcurement {
+ fun receivedInput(s:FarmState,p:NativePurchase):NativeInputItem?{
+  val cmd=s.outbox.find{it.kind=="procurement.receive"&&it.farmId==p.farmId&&it.entityId==p.receiptId&&it.plotId==p.id}?:return null
+  return s.nativeInputs.find{it.farmId==p.farmId&&it.id==cmd.lotId&&it.unit=="g"}
+ }
  private const val MAX=9007199254740991L
  private fun label(x:String)=x.trim().length in 1..120
  fun apply(s:FarmState,c:FarmCommand):FarmResult{
@@ -31,6 +36,13 @@ object NativeProcurement {
     val posted=NativeLedger.apply(s,c.copy(kind="ledger.post",expectedVersion=0))
     val booked=posted.state?:return no()
     booked.copy(nativeInputs=s.nativeInputs.map{if(it.id==x.id)it.copy(quantity=x.quantity+p.quantityG,version=x.version+1)else it},nativeInputMoves=s.nativeInputMoves+NativeInputMove(c.id,c.farmId,x.id,"receipt",p.quantityG,c.date,c.reference.trim(),c.buyerAlias.trim()),nativePurchases=s.nativePurchases.map{if(it.id==p.id)it.copy(received=true,receiptId=c.entityId,amountXaf=c.studioValue,receiptDate=c.date)else it},outbox=s.outbox)}
+   "procurement.allocate"->{
+    val p=s.nativePurchases.find{it.id==c.plotId&&it.farmId==c.farmId&&it.received}?:return no()
+    val m=s.nativeMembers.find{it.id==c.buyerAlias&&it.farmId==c.farmId&&it.groupId==p.groupId&&it.active}?:return no()
+    val x=receivedInput(s,p)?:return no()
+    val allocated=s.nativeAllocations.filter{it.farmId==c.farmId&&it.purchaseId==p.id}.sumOf{it.quantityG}
+    if(p.receiptDate==null||c.date<p.receiptDate||m.statusDate?.let{c.date<it}==true||c.expectedVersion!=x.version||x.version==Int.MAX_VALUE||c.studioValue !in 1..x.quantity||c.studioValue>p.quantityG-allocated||s.nativeAllocations.any{it.id==c.entityId||it.farmId==c.farmId&&it.reference.equals(c.reference.trim(),ignoreCase=true)})return no()
+    s.copy(nativeInputs=s.nativeInputs.map{if(it.id==x.id&&it.farmId==c.farmId)it.copy(quantity=x.quantity-c.studioValue,version=x.version+1)else it},nativeInputMoves=s.nativeInputMoves+NativeInputMove(c.id,c.farmId,x.id,"distribution",c.studioValue,c.date,c.reference.trim()),nativeAllocations=s.nativeAllocations+NativePurchaseAllocation(c.entityId,c.farmId,p.id,m.id,x.id,c.studioValue,c.date,c.reference.trim()))}
    else->return no()
   }
   return FarmResult(next.copy(outbox=s.outbox+c))

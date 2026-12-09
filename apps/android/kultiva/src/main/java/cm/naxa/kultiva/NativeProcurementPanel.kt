@@ -24,6 +24,12 @@ import java.util.Locale
   s.nativePurchases.filter{it.farmId==farmId}.forEach{p->
    Text(p.product+" · "+p.quantityG+" g · plafond "+p.budgetXaf+" FCFA · "+(if(p.received)"Reçu, paiement non vérifié" else "À recevoir"))
    if(!p.received)s.nativeInputs.filter{it.farmId==farmId&&it.unit=="g"&&it.name.equals(p.product,ignoreCase=true)}.forEach{x->Button(enabled=enabled,onClick={submit(FarmCommand(id(),"procurement.receive",farmId,id(),plotId=p.id,lotId=x.id,date=date,reference=ref,buyerAlias=supplier,name=debit.trim().uppercase(Locale.ROOT),type=credit.trim().uppercase(Locale.ROOT),studioValue=amount.toLongOrNull()?:0,expectedVersion=x.version))}){Text("Réceptionner et journaliser "+x.sku)}}
+   if(p.received){
+    val x=NativeProcurement.receivedInput(s,p)
+    val allocated=s.nativeAllocations.filter{it.farmId==farmId&&it.purchaseId==p.id}.sumOf{it.quantityG}
+    Text("Distribué : "+allocated+"/"+p.quantityG+" g ; aucune écriture automatique de paiement.")
+    if(x!=null&&allocated<p.quantityG&&x.quantity>0)s.nativeMembers.filter{it.farmId==farmId&&it.groupId==p.groupId&&it.active}.forEach{m->OutlinedButton(enabled=enabled,onClick={submit(FarmCommand(id(),"procurement.allocate",farmId,id(),plotId=p.id,buyerAlias=m.id,date=date,reference=ref,studioValue=qty.toLongOrNull()?:0,expectedVersion=x.version))}){Text("Distribuer à "+m.alias)}}
+   }
   }
   s.nativeInputMoves.filter{it.farmId==farmId}.takeLast(20).forEach{m->Text(m.date+" · "+m.type+" · "+m.quantity+" · "+m.reference)}
  }
