@@ -94,6 +94,19 @@ returns table(start_ms bigint,end_ms bigint) language sql stable set search_path
 $b4$;
 revoke all on function public.wm_b4_window(text,integer,timestamptz) from public,anon,authenticated;
 grant execute on function public.wm_b4_window(text,integer,timestamptz) to service_role;
+-- Presence is opt-in per workspace membership; hidden and offline are indistinguishable.
+-- Only service_role can invoke this helper; no device identifiers or timestamps are projected.
+create function public.wm_contact_online(p_workspace uuid,p_account uuid) returns boolean
+language sql stable security invoker set search_path=pg_catalog,public as $wm$
+ select exists(select 1 from public.wm_memberships m
+ join public.wm_accounts ac on ac.id=m.account_id and ac.enabled and not ac.password_change_required
+ join public.wm_workspaces w on w.id=m.workspace_id and w.enabled
+ join public.wm_device_sessions d on d.account_id=m.account_id and d.workspace_id=m.workspace_id
+ where m.workspace_id=p_workspace and m.account_id=p_account and m.enabled and m.presence_visible
+ and d.revoked_at is null and d.expires_at>now() and d.presence_at>now()-interval '90 seconds')
+$wm$;
+revoke all on function public.wm_contact_online(uuid,uuid) from public,anon,authenticated;
+grant execute on function public.wm_contact_online(uuid,uuid) to service_role;
 create function public.wm_workspace_center(p_hash text,p_action text,p_data jsonb)
 returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $wm$
 declare a record; peer uuid; mid uuid; b text; q text; v jsonb; m public.wm_direct_messages%rowtype; days integer; scope_name text; cutoff bigint; upper_ms bigint; period_name text; page_size integer; before_row public.wm_direct_messages%rowtype; has_more boolean; reply_id uuid;
@@ -151,13 +164,32 @@ begin
    into v from scoped;
   return v;
  end if;
+ if p_action in ('center-presence','center-presence-save','center-presence-beat') then
+  if p_action='center-presence-save' then
+   if (p_data-'visible')<>'{}'::jsonb or jsonb_typeof(p_data->'visible') is distinct from 'boolean' then return null;end if;
+   update public.wm_memberships set presence_visible=(p_data->>'visible')::boolean where workspace_id=a.workspace_id and account_id=a.account_id and enabled;
+   if not found then return null;end if;
+   if not (p_data->>'visible')::boolean then
+    update public.wm_device_sessions set presence_at=null where workspace_id=a.workspace_id and account_id=a.account_id and presence_at is not null;
+   else
+    update public.wm_device_sessions set presence_at=clock_timestamp() where token_hash=p_hash and revoked_at is null and expires_at>clock_timestamp();
+   end if;
+  else
+   if p_data<>'{}'::jsonb then return null;end if;
+   if p_action='center-presence-beat' and exists(select 1 from public.wm_memberships where workspace_id=a.workspace_id and account_id=a.account_id and enabled and presence_visible) then
+    update public.wm_device_sessions set presence_at=clock_timestamp() where token_hash=p_hash and revoked_at is null and expires_at>clock_timestamp() and (presence_at is null or presence_at<clock_timestamp()-interval '15 seconds');
+   end if;
+  end if;
+  return (select jsonb_build_object('visible',presence_visible) from public.wm_memberships where workspace_id=a.workspace_id and account_id=a.account_id and enabled);
+ end if;
  if p_action='center-contacts' then
   q:=coalesce(p_data->>'query','');if length(q)>100 then return null;end if;
+  if p_data ? 'online_only' and jsonb_typeof(p_data->'online_only') is distinct from 'boolean' then return null;end if;
   select coalesce(jsonb_agg(to_jsonb(c) order by c.display_name,c.member_id),'[]'::jsonb) into v from (
-   select ac.id as member_id,ac.display_name,mb.job_title,
+   select ac.id as member_id,ac.display_name,mb.job_title,public.wm_contact_online(a.workspace_id,ac.id) as online,
     (select count(*) from public.wm_direct_messages dm where dm.workspace_id=a.workspace_id and dm.sender_id=ac.id and dm.recipient_id=a.account_id and dm.read_at is null and dm.withdrawn_at is null and not (case when dm.sender_id=a.account_id then dm.hidden_by_sender else dm.hidden_by_recipient end)) unread
    from public.wm_memberships mb join public.wm_accounts ac on ac.id=mb.account_id and ac.enabled and not ac.password_change_required
-   where mb.workspace_id=a.workspace_id and mb.enabled and ac.id<>a.account_id and (q='' or strpos(lower(ac.display_name),lower(q))>0 or strpos(lower(coalesce(mb.job_title,'')),lower(q))>0) order by ac.display_name,ac.id limit 200
+   where mb.workspace_id=a.workspace_id and mb.enabled and ac.id<>a.account_id and (not coalesce((p_data->>'online_only')::boolean,false) or public.wm_contact_online(a.workspace_id,ac.id)) and (q='' or strpos(lower(ac.display_name),lower(q))>0 or strpos(lower(coalesce(mb.job_title,'')),lower(q))>0) order by ac.display_name,ac.id limit 200
   ) c;
   return jsonb_build_object('items',v);
  end if;
