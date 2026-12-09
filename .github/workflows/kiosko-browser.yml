@@ -28,6 +28,8 @@ jobs:
           set -euo pipefail
           npm run dev --workspace @famille/kiosko-web -- --host 127.0.0.1 --port 4173 --strictPort > /tmp/kiosko-vite.log 2>&1 &
           trap 'kill $! || true; cat /tmp/kiosko-vite.log' EXIT
-          for i in $(seq 1 40); do if curl -fsS http://127.0.0.1:4173/test/browser-fixture.html >/dev/null; then break; fi; sleep 1; done
+          ready=0
+          for i in $(seq 1 40); do if curl -fsS http://127.0.0.1:4173/test/browser-fixture.html >/dev/null; then ready=1; break; fi; sleep 1; done
+          test "$ready" -eq 1 || { echo "KIOSKO browser fixture unavailable"; exit 1; }
           cp apps/web/kiosko/test/browser-qualification.mjs /tmp/kiosko-browser/qualification.mjs
           node /tmp/kiosko-browser/qualification.mjs
