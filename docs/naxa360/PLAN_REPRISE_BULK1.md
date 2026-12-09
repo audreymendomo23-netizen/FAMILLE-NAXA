@@ -1,0 +1,76 @@
+# NAXA 360 — Mandat de reprise BULK 1
+
+Mandat autorisé le 09/12/2026. Base 6aaf9c11. Révision de construction 61408416. Les 46 exigences touchant le BULK 1 sont affectées sans doublon, non certifiées intégralement. Statuts P = partiellement couvert ; la validation individuelle exige preuve positive, négative, intégration, source lorsque requise, revue indépendante. 
+
+## LOT 1 — Performance et organisation
+
+| Exigence | Socle existant | Critère restant issu de la matrice | État |
+|---|---|---|---|
+| ORG-01 | Plan arbre, délégations CRM ; candidat affectations temporelles et lien examen | Affectations qualifiées (48326197683), concordance cascade qualifiée (48330887536) ; candidat génération/approbation de cohorte ; provisionnement source/IAM, matriciel et 2/10 niveaux | P |
+| ORG-02 | Cockpit personnel, agenda et portefeuille | Itinéraires, rapports terrain et auto-évaluation | P |
+| ORG-03 | Cockpit superviseur, coaching et alertes | Validation rapports terrain, absences, distribution et comparaison complète | P |
+| ORG-04 | Cascade et cockpit responsable | Arbitrage capacité, rentabilité et supervision réelle | P |
+| ORG-05 | Enveloppes, publication et cockpit directeur | Drill-down jusqu'à événement source, stratégie et délégations générales | P |
+| PERF-01 | KPI configurés, politique et aperçu | Catalogue complet unités, sens, formule, sources, fréquence et KPI moyens | P |
+| PERF-02 | Enveloppes, simulation, approbation et publication | Accusé réception, toutes périodes et dimensions, révision/clôture intégrales | P |
+| PERF-03 | Cascade additive et allocation proportionnelle | Capacité, potentiel, absences et mutation à mi-période | P |
+| PERF-04 | Rythme, restant et ratios sur projection | Cohortes conversion, provenance native et confiance | P |
+| PERF-05 | Calcul pondéré, coaching ; scorecard déclarée et contestation qualifiées en référence (48325795517) | Scorecard déclarée qualifiée ; candidat aperçu KPI source ; observation source persistante qualifiée en référence (48329283559) ; observation atomique avec provenance qualifiée en référence (48339703441), certification indépendante, entretiens et plans d'amélioration complets | P |
+| PERF-06 | Cockpits et rapports | Douze vues, filtres sauvegardés, cartes et drill-down | P |
+| PERF-07 | Scénarios linéaires et alertes acquittables | Pipeline pondéré, saisonnalité, backtests et incertitude | P |
+
+## LOT 2 — Finance et revenus
+
+| Exigence | Socle existant | Critère restant issu de la matrice | État |
+|---|---|---|---|
+| PERF-08 | Politiques objectifs et commission sans barème universel | Réconciliation barème NAXA et faits natifs avant usage paie | P |
+| CRM-05 | Catalogue, devis versionné, documents et suggestions ; remise avec approbation qualifiée en référence (48325795517) | Qualification candidat, remise universelle, échéancier candidat non facturant, devis fiscal configuré qualifié en référence (48330122660) ; facturation officielle, signature et éligibilité | P |
+| REV-01 | Projection vente et corrections | Prévu/facturé/encaissé distincts, MRR/ARR, marge, FX, taxes | P |
+| REV-02 | Paliers, allocation, régularisation et contestation | Payé et rapprochement réel, règles supervision et récurrence exhaustives | P |
+
+## LOT 3 — CRM et automatisation
+
+| Exigence | Socle existant | Critère restant issu de la matrice | État |
+|---|---|---|---|
+| ORG-07 | Portail client, partage et demande renouvellement | Factures source, enquête ; retrait marketing et demandes de droits qualifiés en référence (48328193252), traitement effectif à qualifier | P |
+| CRM-01 | Fiches, contacts, fusion réversible, partage | Sites et relations qualifiés en référence (48327419286) ; détection doublons et préférences complètes | P |
+| CRM-02 | Prospect natif, pipeline, scoring et territoire | Enrichissement opportunité native qualifié en référence (48329604507) ; round-robin, SLA prospect ; agrégat portefeuille enrichi qualifié (48339220752), couverture globale restante | P |
+| CRM-03 | Chaîne de référence LOYABLE et onboarding | Cycle B2B crédit, autres modèles, activation et réactivation natives | P |
+| CRM-04 | Timeline contacts, notes, tâches et qualifications | Historique omnicanal, multi-sites/produits, facturation et filtres | P |
+| CRM-06 | Audience consentie et tâches marketing | Import/export portefeuille CSV qualifié (48327419286) ; campagnes autonomes, leads web, funnel, ROI et activités CSV | P |
+| FIELD-01 | Formulaires versionnés, règles et XLSX partiel | Répétitions, médias, signature, QR, calculs, XLSForm et Kobo | P |
+| FIELD-03 | Agenda et collecte GPS ponctuelle | Tournées, zones, preuves photo et rapport journalier | P |
+| FIELD-04 | Mapping collecte vers prospect/opportunité ; rapport déclaré et examen qualifiés en référence (48325795517) | Rapport déclaré qualifié ; candidat lecture des déclarations acceptées Smart Collect ; liaison persistante et exigence à l'examen qualifiées en référence (48329283559) ; mapping ticket/activité et export | P |
+| AUTO-01 | Outbox, planificateur et retry de référence | Événements génériques, branches, règles calendaires et worker exploité | P |
+| AUTO-02 | Relances cycle client et tâches | Déclencheurs de tous objets, séquences, fréquence et arrêt transversal | P |
+| AUTO-03 | États actif/dormant/inactif et santé | Réactivation confirmée, mois calendaires, autres états et faits réels | P |
+| AUTO-04 | Planification dormant et inactif | Pré-alertes, SLA réactivation, canaux autorisés et source de confirmation | P |
+| AUTO-06 | Alertes de performance, SLA et escalade manuelle | Autres déclencheurs KYC/sync/CRM et notification réelle | P |
+| AUTO-07 | Onboarding, satisfaction, santé trois facteurs | Usage, paiements, support, NPS, cohortes et réactivation | P |
+| SUP-01 | Tickets, SLA, FAQ et réouverture | Pièces, enquête ticket, files avancées et WIDEMEET | P |
+
+## LOT 4 — Gouvernance et configuration
+
+| Exigence | Socle existant | Critère restant issu de la matrice | État |
+|---|---|---|---|
+| CONFIG-01 | Politiques versionnées et catalogues | Inventorier chaque constante adaptable et prouver changement sans redéploiement | P |
+| CONFIG-02 | Validation typée et publication indépendante | Catalogue transversal avec unités, dépendances, date effet, propriétaire et retrait | P |
+| CONFIG-03 | Résolution de politique et contrôles de périmètre | Priorités de toutes dimensions et chevauchements pour tous studios | P |
+| CONFIG-04 | Simulation/publication des objectifs ; candidat restauration en brouillon | Restauration en brouillon qualifiée (48326197683), aperçu de différences qualifié en référence (48327419286) ; candidat simulation formule déclarative ; simulation/rollback complet et audit de chaque type | P |
+| CONFIG-05 | Projection et objectifs publiés | Snapshot canonique de tous KPI, périodes closes et ajustements | P |
+| CONFIG-06 | Calculs déterministes, ratios et commissions | AST borné avec unités et simulation qualifiés (48339220752) ; raccord effectif aux moteurs | P |
+| CONFIG-07 | Calendriers SLA, rythme et relances | Fuseaux, congés, mois calendaires, fréquence et règles stop complètes | P |
+| CONFIG-08 | Import XLSX Form Studio et politiques | Profils secteur, import/export configuration transversal et réversibilité | P |
+| CONFIG-09 | Tests de calcul, rôles et version | Matrice complète deux tenants, calendrier, rollback et non-duplication | P |
+| ORG-06 | RBAC, droits objets et KYC séparé | Rôles complémentaires, ABAC organisation et matrice négative complète | P |
+| SUP-02 | Devis, KYC déclaré, PDF privé, coaching, revue conservation | Stockage hébergé, modèles, suppression gouvernée, factures et canaux | P |
+| ARCH-02 | Schémas de référence et agrégat métier | Entités restantes, contraintes, index et migrations de production | P |
+| ARCH-06 | Registre de récupération et réemploi attesté par livraisons | Audit branches actives, licences, compatibilité et preuves de réutilisation | P |
+| SEC-02 | Consentements, revue de rétention et minimisation | Candidat demandes de droits et retrait marketing ; examen indépendant du traitement déclaré qualifié en référence (48330331312) ; traitement externe effectif, suppression, politique légale et résidence | P |
+
+## Porte de clôture
+- Pour chaque ID, subdiviser le CDC en critères atomiques et conserver les résultats, révisions, preuves CI et limites de l'environnement.
+- Qualifier les raccordements natifs sans fabriquer de données, d'attestations ou de factures.
+- Vérifier la régression, l'isolation des tenants, les droits courants et les périodes verrouillées.
+- Validation indépendante avant V ; aucun changement de statut par le présent plan.
+- Réconcilier PR/main et vérifier les tests de la révision exacte avant fusion.
