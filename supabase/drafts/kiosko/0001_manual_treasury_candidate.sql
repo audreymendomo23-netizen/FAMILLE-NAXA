@@ -39,7 +39,7 @@ revoke all on all tables in schema kiosko_private from public,anon,authenticated
 create function kiosko_private.authorized(p_org uuid,p_app uuid,p_site uuid,p_write boolean)
 returns boolean language sql stable security definer set search_path=pg_catalog
 as $$
- select coalesce(auth.uid() is not null and famille_core.current_app_id()=p_app
+ select coalesce(auth.uid() is not null and coalesce(auth.jwt()->'app_metadata'->>'must_change_password','false')<>'true' and famille_core.current_app_id()=p_app
   and exists(select 1 from auth.sessions sess where sess.user_id=auth.uid() and sess.id::text=auth.jwt()->>'session_id')
   and exists(select 1 from famille_core.applications a where a.id=p_app and a.code='kiosko' and a.status='active')
   and exists(select 1 from famille_core.organizations o where o.id=p_org and o.status='active')

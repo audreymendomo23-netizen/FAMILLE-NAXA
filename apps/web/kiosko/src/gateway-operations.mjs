@@ -1,0 +1,210 @@
+// Generated from exact 0001–0008 candidate signatures; not an authorization boundary.
+export const operations=Object.freeze({
+  "post_manual": {
+    "p_org": "uuid",
+    "p_app": "uuid",
+    "p_site": "uuid",
+    "p_event": "uuid",
+    "p_kind": "text",
+    "p_network": "text",
+    "p_amount": "bigint",
+    "p_version": "bigint"
+  },
+  "read_treasury": {
+    "p_org": "uuid",
+    "p_app": "uuid",
+    "p_site": "uuid"
+  },
+  "request_float": {
+    "p_org": "uuid",
+    "p_app": "uuid",
+    "p_source": "uuid",
+    "p_target": "uuid",
+    "p_id": "uuid",
+    "p_network": "text",
+    "p_amount": "bigint"
+  },
+  "execute_float": {
+    "p_org": "uuid",
+    "p_app": "uuid",
+    "p_id": "uuid",
+    "p_source_version": "bigint",
+    "p_target_version": "bigint"
+  },
+  "declare_commission": {
+    "p_org": "uuid",
+    "p_app": "uuid",
+    "p_site": "uuid",
+    "p_id": "uuid",
+    "p_network": "text",
+    "p_amount": "bigint",
+    "p_reference": "text"
+  },
+  "create_product": {
+    "p_org": "uuid",
+    "p_app": "uuid",
+    "p_site": "uuid",
+    "p_id": "uuid",
+    "p_sku": "text",
+    "p_name": "text",
+    "p_price": "bigint"
+  },
+  "create_supplier": {
+    "p_org": "uuid",
+    "p_app": "uuid",
+    "p_site": "uuid",
+    "p_id": "uuid",
+    "p_name": "text"
+  },
+  "post_stock": {
+    "p_org": "uuid",
+    "p_app": "uuid",
+    "p_site": "uuid",
+    "p_event": "uuid",
+    "p_product": "uuid",
+    "p_kind": "text",
+    "p_supplier": "uuid",
+    "p_qty": "bigint",
+    "p_unit": "bigint",
+    "p_version": "bigint"
+  },
+  "commercial_summary": {
+    "p_org": "uuid",
+    "p_app": "uuid",
+    "p_site": "uuid"
+  },
+  "create_customer": {
+    "p_org": "uuid",
+    "p_app": "uuid",
+    "p_site": "uuid",
+    "p_id": "uuid",
+    "p_name": "text",
+    "p_limit": "bigint"
+  },
+  "post_credit": {
+    "p_org": "uuid",
+    "p_app": "uuid",
+    "p_site": "uuid",
+    "p_id": "uuid",
+    "p_customer": "uuid",
+    "p_kind": "text",
+    "p_amount": "bigint",
+    "p_reference": "text",
+    "p_version": "bigint"
+  },
+  "create_staff_profile": {
+    "p_org": "uuid",
+    "p_app": "uuid",
+    "p_site": "uuid",
+    "p_id": "uuid",
+    "p_name": "text"
+  },
+  "post_attendance": {
+    "p_org": "uuid",
+    "p_app": "uuid",
+    "p_site": "uuid",
+    "p_id": "uuid",
+    "p_staff": "uuid",
+    "p_kind": "text",
+    "p_version": "bigint"
+  },
+  "declare_expense": {
+    "p_org": "uuid",
+    "p_app": "uuid",
+    "p_site": "uuid",
+    "p_id": "uuid",
+    "p_amount": "bigint",
+    "p_reference": "text",
+    "p_category": "text"
+  },
+  "management_summary": {
+    "p_org": "uuid",
+    "p_app": "uuid",
+    "p_site": "uuid"
+  },
+  "publish_shift": {
+    "p_org": "uuid",
+    "p_app": "uuid",
+    "p_site": "uuid",
+    "p_id": "uuid",
+    "p_staff": "uuid",
+    "p_start": "timestamptz",
+    "p_end": "timestamptz",
+    "p_break": "integer"
+  },
+  "cancel_shift": {
+    "p_org": "uuid",
+    "p_app": "uuid",
+    "p_site": "uuid",
+    "p_id": "uuid",
+    "p_reason": "text"
+  },
+  "prepare_pay": {
+    "p_org": "uuid",
+    "p_app": "uuid",
+    "p_site": "uuid",
+    "p_id": "uuid",
+    "p_staff": "uuid",
+    "p_kind": "text",
+    "p_amount": "bigint",
+    "p_ref": "text"
+  },
+  "approve_pay": {
+    "p_org": "uuid",
+    "p_app": "uuid",
+    "p_site": "uuid",
+    "p_id": "uuid"
+  },
+  "define_loyalty": {
+    "p_org": "uuid",
+    "p_app": "uuid",
+    "p_site": "uuid",
+    "p_id": "uuid",
+    "p_threshold": "bigint",
+    "p_points": "integer",
+    "p_expiry": "integer",
+    "p_terms": "text"
+  },
+  "record_loyalty_consent": {
+    "p_org": "uuid",
+    "p_app": "uuid",
+    "p_site": "uuid",
+    "p_id": "uuid",
+    "p_customer": "uuid",
+    "p_rule": "uuid",
+    "p_consent": "boolean"
+  },
+  "commercial_margin": {
+    "p_org": "uuid",
+    "p_app": "uuid",
+    "p_site": "uuid",
+    "p_from": "date",
+    "p_to": "date"
+  },
+  "create_budget": {
+    "p_org": "uuid",
+    "p_app": "uuid",
+    "p_site": "uuid",
+    "p_id": "uuid",
+    "p_month": "date",
+    "p_category": "text",
+    "p_amount": "bigint"
+  },
+  "budget_report": {
+    "p_org": "uuid",
+    "p_app": "uuid",
+    "p_site": "uuid",
+    "p_month": "date"
+  },
+  "group_summary": {
+    "p_org": "uuid",
+    "p_app": "uuid",
+    "p_from": "date",
+    "p_to": "date"
+  },
+  "billing_snapshot": {
+    "p_org": "uuid",
+    "p_app": "uuid"
+  }
+});
+export const nullableFields=Object.freeze(['post_manual:p_network','post_stock:p_supplier']);

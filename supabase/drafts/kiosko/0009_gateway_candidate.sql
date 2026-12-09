@@ -1,0 +1,138 @@
+-- Local candidate; public SECURITY INVOKER wrapper only. Private tables remain unexposed.
+begin;
+create function kiosko_private.workspace_context() returns jsonb
+language plpgsql stable security definer set search_path=pg_catalog as $body$
+declare a uuid:=famille_core.current_app_id(); u uuid:=auth.uid();
+begin
+ if u is null or a is null or not exists(select 1 from auth.sessions s where s.user_id=u and s.id::text=auth.jwt()->>'session_id')
+ or not exists(select 1 from famille_core.applications x where x.id=a and x.code='kiosko' and x.status='active')
+ or not exists(select 1 from famille_core.identities i where i.user_id=u and i.status='active')
+ or not exists(select 1 from famille_core.client_app_access c where c.user_id=u and c.app_id=a and c.status='granted') then raise exception 'scope_denied' using errcode='42501';end if;
+ if auth.jwt()->'app_metadata'->>'must_change_password'='true' then raise exception 'setup_required' using errcode='42501';end if;
+ return jsonb_build_object('app_code','kiosko','app_id',a,'actor',u,'sites',coalesce((
+ select jsonb_agg(jsonb_build_object('org_id',t.org_id,'site_id',t.site_id,'name',l.name,'read',kiosko_private.authorized(t.org_id,a,t.site_id,false),'write',kiosko_private.authorized(t.org_id,a,t.site_id,true)) order by l.name,t.site_id)
+ from kiosko_private.treasury t join famille_core.locations l on l.id=t.site_id and l.organization_id=t.org_id
+ where t.app_id=a and (kiosko_private.authorized(t.org_id,a,t.site_id,false) or kiosko_private.authorized(t.org_id,a,t.site_id,true))), '[]'::jsonb));
+end;
+$body$;
+revoke all on function kiosko_private.workspace_context() from public,anon,authenticated;
+grant execute on function kiosko_private.workspace_context() to authenticated;
+create function public.kiosko_gateway(p_operation text,p_args jsonb) returns jsonb
+language plpgsql security invoker set search_path=pg_catalog as $body$
+begin
+ if auth.uid() is null or auth.jwt()->'app_metadata'->>'must_change_password'='true' then raise exception 'scope_denied' using errcode='42501';end if;
+ if p_args is null or jsonb_typeof(p_args)<>'object' or octet_length(p_args::text)>16384 then raise exception 'invalid_args' using errcode='22023';end if;
+ case p_operation
+ when 'workspace_context' then
+  if p_args<>'{}'::jsonb then raise exception 'invalid_args' using errcode='22023';end if;return kiosko_private.workspace_context();
+ when 'post_manual' then
+  if (select count(*) from jsonb_object_keys(p_args))<>8 or not p_args ?& array['p_org','p_app','p_site','p_event','p_kind','p_network','p_amount','p_version'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if (jsonb_typeof(p_args->'p_org') <> 'string') or (jsonb_typeof(p_args->'p_app') <> 'string') or (jsonb_typeof(p_args->'p_site') <> 'string') or (jsonb_typeof(p_args->'p_event') <> 'string') or (jsonb_typeof(p_args->'p_kind') <> 'string') or (jsonb_typeof(p_args->'p_network') <> 'string' and jsonb_typeof(p_args->'p_network') <> 'null') or (jsonb_typeof(p_args->'p_amount') <> 'number') or (jsonb_typeof(p_args->'p_version') <> 'number') then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.post_manual((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_event')::uuid,(p_args->>'p_kind')::text,(p_args->>'p_network')::text,(p_args->>'p_amount')::bigint,(p_args->>'p_version')::bigint);
+ when 'read_treasury' then
+  if (select count(*) from jsonb_object_keys(p_args))<>3 or not p_args ?& array['p_org','p_app','p_site'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if (jsonb_typeof(p_args->'p_org') <> 'string') or (jsonb_typeof(p_args->'p_app') <> 'string') or (jsonb_typeof(p_args->'p_site') <> 'string') then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.read_treasury((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid);
+ when 'request_float' then
+  if (select count(*) from jsonb_object_keys(p_args))<>7 or not p_args ?& array['p_org','p_app','p_source','p_target','p_id','p_network','p_amount'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if (jsonb_typeof(p_args->'p_org') <> 'string') or (jsonb_typeof(p_args->'p_app') <> 'string') or (jsonb_typeof(p_args->'p_source') <> 'string') or (jsonb_typeof(p_args->'p_target') <> 'string') or (jsonb_typeof(p_args->'p_id') <> 'string') or (jsonb_typeof(p_args->'p_network') <> 'string') or (jsonb_typeof(p_args->'p_amount') <> 'number') then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.request_float((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_source')::uuid,(p_args->>'p_target')::uuid,(p_args->>'p_id')::uuid,(p_args->>'p_network')::text,(p_args->>'p_amount')::bigint);
+ when 'execute_float' then
+  if (select count(*) from jsonb_object_keys(p_args))<>5 or not p_args ?& array['p_org','p_app','p_id','p_source_version','p_target_version'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if (jsonb_typeof(p_args->'p_org') <> 'string') or (jsonb_typeof(p_args->'p_app') <> 'string') or (jsonb_typeof(p_args->'p_id') <> 'string') or (jsonb_typeof(p_args->'p_source_version') <> 'number') or (jsonb_typeof(p_args->'p_target_version') <> 'number') then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.execute_float((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_id')::uuid,(p_args->>'p_source_version')::bigint,(p_args->>'p_target_version')::bigint);
+ when 'declare_commission' then
+  if (select count(*) from jsonb_object_keys(p_args))<>7 or not p_args ?& array['p_org','p_app','p_site','p_id','p_network','p_amount','p_reference'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if (jsonb_typeof(p_args->'p_org') <> 'string') or (jsonb_typeof(p_args->'p_app') <> 'string') or (jsonb_typeof(p_args->'p_site') <> 'string') or (jsonb_typeof(p_args->'p_id') <> 'string') or (jsonb_typeof(p_args->'p_network') <> 'string') or (jsonb_typeof(p_args->'p_amount') <> 'number') or (jsonb_typeof(p_args->'p_reference') <> 'string') then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.declare_commission((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_id')::uuid,(p_args->>'p_network')::text,(p_args->>'p_amount')::bigint,(p_args->>'p_reference')::text);
+ when 'create_product' then
+  if (select count(*) from jsonb_object_keys(p_args))<>7 or not p_args ?& array['p_org','p_app','p_site','p_id','p_sku','p_name','p_price'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if (jsonb_typeof(p_args->'p_org') <> 'string') or (jsonb_typeof(p_args->'p_app') <> 'string') or (jsonb_typeof(p_args->'p_site') <> 'string') or (jsonb_typeof(p_args->'p_id') <> 'string') or (jsonb_typeof(p_args->'p_sku') <> 'string') or (jsonb_typeof(p_args->'p_name') <> 'string') or (jsonb_typeof(p_args->'p_price') <> 'number') then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.create_product((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_id')::uuid,(p_args->>'p_sku')::text,(p_args->>'p_name')::text,(p_args->>'p_price')::bigint);
+ when 'create_supplier' then
+  if (select count(*) from jsonb_object_keys(p_args))<>5 or not p_args ?& array['p_org','p_app','p_site','p_id','p_name'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if (jsonb_typeof(p_args->'p_org') <> 'string') or (jsonb_typeof(p_args->'p_app') <> 'string') or (jsonb_typeof(p_args->'p_site') <> 'string') or (jsonb_typeof(p_args->'p_id') <> 'string') or (jsonb_typeof(p_args->'p_name') <> 'string') then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.create_supplier((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_id')::uuid,(p_args->>'p_name')::text);
+ when 'post_stock' then
+  if (select count(*) from jsonb_object_keys(p_args))<>10 or not p_args ?& array['p_org','p_app','p_site','p_event','p_product','p_kind','p_supplier','p_qty','p_unit','p_version'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if (jsonb_typeof(p_args->'p_org') <> 'string') or (jsonb_typeof(p_args->'p_app') <> 'string') or (jsonb_typeof(p_args->'p_site') <> 'string') or (jsonb_typeof(p_args->'p_event') <> 'string') or (jsonb_typeof(p_args->'p_product') <> 'string') or (jsonb_typeof(p_args->'p_kind') <> 'string') or (jsonb_typeof(p_args->'p_supplier') <> 'string' and jsonb_typeof(p_args->'p_supplier') <> 'null') or (jsonb_typeof(p_args->'p_qty') <> 'number') or (jsonb_typeof(p_args->'p_unit') <> 'number') or (jsonb_typeof(p_args->'p_version') <> 'number') then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.post_stock((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_event')::uuid,(p_args->>'p_product')::uuid,(p_args->>'p_kind')::text,(p_args->>'p_supplier')::uuid,(p_args->>'p_qty')::bigint,(p_args->>'p_unit')::bigint,(p_args->>'p_version')::bigint);
+ when 'commercial_summary' then
+  if (select count(*) from jsonb_object_keys(p_args))<>3 or not p_args ?& array['p_org','p_app','p_site'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if (jsonb_typeof(p_args->'p_org') <> 'string') or (jsonb_typeof(p_args->'p_app') <> 'string') or (jsonb_typeof(p_args->'p_site') <> 'string') then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.commercial_summary((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid);
+ when 'create_customer' then
+  if (select count(*) from jsonb_object_keys(p_args))<>6 or not p_args ?& array['p_org','p_app','p_site','p_id','p_name','p_limit'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if (jsonb_typeof(p_args->'p_org') <> 'string') or (jsonb_typeof(p_args->'p_app') <> 'string') or (jsonb_typeof(p_args->'p_site') <> 'string') or (jsonb_typeof(p_args->'p_id') <> 'string') or (jsonb_typeof(p_args->'p_name') <> 'string') or (jsonb_typeof(p_args->'p_limit') <> 'number') then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.create_customer((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_id')::uuid,(p_args->>'p_name')::text,(p_args->>'p_limit')::bigint);
+ when 'post_credit' then
+  if (select count(*) from jsonb_object_keys(p_args))<>9 or not p_args ?& array['p_org','p_app','p_site','p_id','p_customer','p_kind','p_amount','p_reference','p_version'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if (jsonb_typeof(p_args->'p_org') <> 'string') or (jsonb_typeof(p_args->'p_app') <> 'string') or (jsonb_typeof(p_args->'p_site') <> 'string') or (jsonb_typeof(p_args->'p_id') <> 'string') or (jsonb_typeof(p_args->'p_customer') <> 'string') or (jsonb_typeof(p_args->'p_kind') <> 'string') or (jsonb_typeof(p_args->'p_amount') <> 'number') or (jsonb_typeof(p_args->'p_reference') <> 'string') or (jsonb_typeof(p_args->'p_version') <> 'number') then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.post_credit((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_id')::uuid,(p_args->>'p_customer')::uuid,(p_args->>'p_kind')::text,(p_args->>'p_amount')::bigint,(p_args->>'p_reference')::text,(p_args->>'p_version')::bigint);
+ when 'create_staff_profile' then
+  if (select count(*) from jsonb_object_keys(p_args))<>5 or not p_args ?& array['p_org','p_app','p_site','p_id','p_name'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if (jsonb_typeof(p_args->'p_org') <> 'string') or (jsonb_typeof(p_args->'p_app') <> 'string') or (jsonb_typeof(p_args->'p_site') <> 'string') or (jsonb_typeof(p_args->'p_id') <> 'string') or (jsonb_typeof(p_args->'p_name') <> 'string') then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.create_staff_profile((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_id')::uuid,(p_args->>'p_name')::text);
+ when 'post_attendance' then
+  if (select count(*) from jsonb_object_keys(p_args))<>7 or not p_args ?& array['p_org','p_app','p_site','p_id','p_staff','p_kind','p_version'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if (jsonb_typeof(p_args->'p_org') <> 'string') or (jsonb_typeof(p_args->'p_app') <> 'string') or (jsonb_typeof(p_args->'p_site') <> 'string') or (jsonb_typeof(p_args->'p_id') <> 'string') or (jsonb_typeof(p_args->'p_staff') <> 'string') or (jsonb_typeof(p_args->'p_kind') <> 'string') or (jsonb_typeof(p_args->'p_version') <> 'number') then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.post_attendance((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_id')::uuid,(p_args->>'p_staff')::uuid,(p_args->>'p_kind')::text,(p_args->>'p_version')::bigint);
+ when 'declare_expense' then
+  if (select count(*) from jsonb_object_keys(p_args))<>7 or not p_args ?& array['p_org','p_app','p_site','p_id','p_amount','p_reference','p_category'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if (jsonb_typeof(p_args->'p_org') <> 'string') or (jsonb_typeof(p_args->'p_app') <> 'string') or (jsonb_typeof(p_args->'p_site') <> 'string') or (jsonb_typeof(p_args->'p_id') <> 'string') or (jsonb_typeof(p_args->'p_amount') <> 'number') or (jsonb_typeof(p_args->'p_reference') <> 'string') or (jsonb_typeof(p_args->'p_category') <> 'string') then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.declare_expense((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_id')::uuid,(p_args->>'p_amount')::bigint,(p_args->>'p_reference')::text,(p_args->>'p_category')::text);
+ when 'management_summary' then
+  if (select count(*) from jsonb_object_keys(p_args))<>3 or not p_args ?& array['p_org','p_app','p_site'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if (jsonb_typeof(p_args->'p_org') <> 'string') or (jsonb_typeof(p_args->'p_app') <> 'string') or (jsonb_typeof(p_args->'p_site') <> 'string') then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.management_summary((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid);
+ when 'publish_shift' then
+  if (select count(*) from jsonb_object_keys(p_args))<>8 or not p_args ?& array['p_org','p_app','p_site','p_id','p_staff','p_start','p_end','p_break'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if (jsonb_typeof(p_args->'p_org') <> 'string') or (jsonb_typeof(p_args->'p_app') <> 'string') or (jsonb_typeof(p_args->'p_site') <> 'string') or (jsonb_typeof(p_args->'p_id') <> 'string') or (jsonb_typeof(p_args->'p_staff') <> 'string') or (jsonb_typeof(p_args->'p_start') <> 'string') or (jsonb_typeof(p_args->'p_end') <> 'string') or (jsonb_typeof(p_args->'p_break') <> 'number') then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.publish_shift((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_id')::uuid,(p_args->>'p_staff')::uuid,(p_args->>'p_start')::timestamptz,(p_args->>'p_end')::timestamptz,(p_args->>'p_break')::integer);
+ when 'cancel_shift' then
+  if (select count(*) from jsonb_object_keys(p_args))<>5 or not p_args ?& array['p_org','p_app','p_site','p_id','p_reason'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if (jsonb_typeof(p_args->'p_org') <> 'string') or (jsonb_typeof(p_args->'p_app') <> 'string') or (jsonb_typeof(p_args->'p_site') <> 'string') or (jsonb_typeof(p_args->'p_id') <> 'string') or (jsonb_typeof(p_args->'p_reason') <> 'string') then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.cancel_shift((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_id')::uuid,(p_args->>'p_reason')::text);
+ when 'prepare_pay' then
+  if (select count(*) from jsonb_object_keys(p_args))<>8 or not p_args ?& array['p_org','p_app','p_site','p_id','p_staff','p_kind','p_amount','p_ref'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if (jsonb_typeof(p_args->'p_org') <> 'string') or (jsonb_typeof(p_args->'p_app') <> 'string') or (jsonb_typeof(p_args->'p_site') <> 'string') or (jsonb_typeof(p_args->'p_id') <> 'string') or (jsonb_typeof(p_args->'p_staff') <> 'string') or (jsonb_typeof(p_args->'p_kind') <> 'string') or (jsonb_typeof(p_args->'p_amount') <> 'number') or (jsonb_typeof(p_args->'p_ref') <> 'string') then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.prepare_pay((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_id')::uuid,(p_args->>'p_staff')::uuid,(p_args->>'p_kind')::text,(p_args->>'p_amount')::bigint,(p_args->>'p_ref')::text);
+ when 'approve_pay' then
+  if (select count(*) from jsonb_object_keys(p_args))<>4 or not p_args ?& array['p_org','p_app','p_site','p_id'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if (jsonb_typeof(p_args->'p_org') <> 'string') or (jsonb_typeof(p_args->'p_app') <> 'string') or (jsonb_typeof(p_args->'p_site') <> 'string') or (jsonb_typeof(p_args->'p_id') <> 'string') then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.approve_pay((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_id')::uuid);
+ when 'define_loyalty' then
+  if (select count(*) from jsonb_object_keys(p_args))<>8 or not p_args ?& array['p_org','p_app','p_site','p_id','p_threshold','p_points','p_expiry','p_terms'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if (jsonb_typeof(p_args->'p_org') <> 'string') or (jsonb_typeof(p_args->'p_app') <> 'string') or (jsonb_typeof(p_args->'p_site') <> 'string') or (jsonb_typeof(p_args->'p_id') <> 'string') or (jsonb_typeof(p_args->'p_threshold') <> 'number') or (jsonb_typeof(p_args->'p_points') <> 'number') or (jsonb_typeof(p_args->'p_expiry') <> 'number') or (jsonb_typeof(p_args->'p_terms') <> 'string') then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.define_loyalty((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_id')::uuid,(p_args->>'p_threshold')::bigint,(p_args->>'p_points')::integer,(p_args->>'p_expiry')::integer,(p_args->>'p_terms')::text);
+ when 'record_loyalty_consent' then
+  if (select count(*) from jsonb_object_keys(p_args))<>7 or not p_args ?& array['p_org','p_app','p_site','p_id','p_customer','p_rule','p_consent'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if (jsonb_typeof(p_args->'p_org') <> 'string') or (jsonb_typeof(p_args->'p_app') <> 'string') or (jsonb_typeof(p_args->'p_site') <> 'string') or (jsonb_typeof(p_args->'p_id') <> 'string') or (jsonb_typeof(p_args->'p_customer') <> 'string') or (jsonb_typeof(p_args->'p_rule') <> 'string') or (jsonb_typeof(p_args->'p_consent') <> 'boolean') then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.record_loyalty_consent((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_id')::uuid,(p_args->>'p_customer')::uuid,(p_args->>'p_rule')::uuid,(p_args->>'p_consent')::boolean);
+ when 'commercial_margin' then
+  if (select count(*) from jsonb_object_keys(p_args))<>5 or not p_args ?& array['p_org','p_app','p_site','p_from','p_to'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if (jsonb_typeof(p_args->'p_org') <> 'string') or (jsonb_typeof(p_args->'p_app') <> 'string') or (jsonb_typeof(p_args->'p_site') <> 'string') or (jsonb_typeof(p_args->'p_from') <> 'string') or (jsonb_typeof(p_args->'p_to') <> 'string') then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.commercial_margin((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_from')::date,(p_args->>'p_to')::date);
+ when 'create_budget' then
+  if (select count(*) from jsonb_object_keys(p_args))<>7 or not p_args ?& array['p_org','p_app','p_site','p_id','p_month','p_category','p_amount'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if (jsonb_typeof(p_args->'p_org') <> 'string') or (jsonb_typeof(p_args->'p_app') <> 'string') or (jsonb_typeof(p_args->'p_site') <> 'string') or (jsonb_typeof(p_args->'p_id') <> 'string') or (jsonb_typeof(p_args->'p_month') <> 'string') or (jsonb_typeof(p_args->'p_category') <> 'string') or (jsonb_typeof(p_args->'p_amount') <> 'number') then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.create_budget((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_id')::uuid,(p_args->>'p_month')::date,(p_args->>'p_category')::text,(p_args->>'p_amount')::bigint);
+ when 'budget_report' then
+  if (select count(*) from jsonb_object_keys(p_args))<>4 or not p_args ?& array['p_org','p_app','p_site','p_month'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if (jsonb_typeof(p_args->'p_org') <> 'string') or (jsonb_typeof(p_args->'p_app') <> 'string') or (jsonb_typeof(p_args->'p_site') <> 'string') or (jsonb_typeof(p_args->'p_month') <> 'string') then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.budget_report((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_month')::date);
+ when 'group_summary' then
+  if (select count(*) from jsonb_object_keys(p_args))<>4 or not p_args ?& array['p_org','p_app','p_from','p_to'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if (jsonb_typeof(p_args->'p_org') <> 'string') or (jsonb_typeof(p_args->'p_app') <> 'string') or (jsonb_typeof(p_args->'p_from') <> 'string') or (jsonb_typeof(p_args->'p_to') <> 'string') then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.group_summary((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_from')::date,(p_args->>'p_to')::date);
+ when 'billing_snapshot' then
+  if (select count(*) from jsonb_object_keys(p_args))<>2 or not p_args ?& array['p_org','p_app'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if (jsonb_typeof(p_args->'p_org') <> 'string') or (jsonb_typeof(p_args->'p_app') <> 'string') then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.billing_snapshot((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid);
+ else raise exception 'unknown_operation' using errcode='22023';
+ end case;
+end;
+$body$;
+revoke all on function public.kiosko_gateway(text,jsonb) from public,anon,authenticated;
+grant execute on function public.kiosko_gateway(text,jsonb) to authenticated;
+commit;

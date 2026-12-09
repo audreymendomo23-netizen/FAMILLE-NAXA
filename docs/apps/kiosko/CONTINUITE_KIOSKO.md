@@ -106,3 +106,6 @@ B17 SQL 48293997024 SUCCESS. B18/B19 campagne 48294157953 en cours au contrôle.
 
 ## Checkpoint B17–B22 — 09/12/2026
 48293997024 SQL B17 SUCCESS ; 48294157953 SQL B18 SUCCESS ; 48294157999 Web B18/B19 SUCCESS. 48294158148 matrice en cours au contrôle. 3a583965e34816886438fd90f4373af1e6c70bc5 : Web 48294368473 en cours ; preuve native nouvelle non attestée. Contre-audit : budget_report expose org/app/site, workspace bridge vérifie ces champs en plus de la période ; test de rejet site étranger ajouté. Dernier correctif déclenche une nouvelle recette, aucune conclusion encore. B17–B22 restent partiels ; pas de gateway réel, UI branchée, instrumentations Android ou validation métier intégrale. SMS différés, production inchangée.
+
+## 09/12/2026 — War room B23–B28 / passerelle
+48294480979 Web SUCCESS, 48294481262 SQL SUCCESS, 48294481046 8/8 SUCCESS. Cause : interfaces démo, moteurs privés non routés. Draft 0009 : wrapper public SECURITY INVOKER, allowlist 26 opérations + contexte serveur, types/clefs stricts, aucun SQL dynamique, grants authenticated seulement ; contrôles internes session/scope préservés ; blocage claim setup dans autorisation et billing. Aucun service_role, aucune exposition tables, pas de migration. Intégration Identity V2 centrale non attestée. Recette à compléter. SMS exclus.

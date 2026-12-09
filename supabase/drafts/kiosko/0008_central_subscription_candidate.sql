@@ -3,7 +3,7 @@ begin;
 create function kiosko_private.billing_snapshot(p_org uuid,p_app uuid) returns jsonb
 language plpgsql stable security definer set search_path=pg_catalog as $body$
 begin
- if auth.uid() is null or famille_core.current_app_id() is distinct from p_app
+ if auth.uid() is null or auth.jwt()->'app_metadata'->>'must_change_password'='true' or famille_core.current_app_id() is distinct from p_app
  or not exists(select 1 from auth.sessions s where s.user_id=auth.uid() and s.id::text=auth.jwt()->>'session_id')
  or not exists(select 1 from famille_core.identities i where i.user_id=auth.uid() and i.status='active')
  or not exists(select 1 from famille_core.client_app_access c where c.user_id=auth.uid() and c.app_id=p_app and c.status='granted')
