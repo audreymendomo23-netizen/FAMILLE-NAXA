@@ -1,0 +1,11 @@
+// Verified transport and authorized zone required; no raw media or personal details.
+export function securityIntake({event,grant,zone,policy,priorRefs,now}={}){
+ const id=x=>typeof x==='string'&&x.trim()===x&&x.length>0,fail=reason=>({status:'quarantined',reason});
+ const allowed=['fall','smoke','fire','intrusion','physical_incident'];
+ if(!event||!['naxa-hotel','campus237'].includes(event.targetApp)||event.sourceApp!=='naxa-security'||!['id','organizationId','siteId','zoneId','cameraId'].every(k=>id(event[k]))||!allowed.includes(event.type)||!Number.isFinite(event.confidence)||event.confidence<0||event.confidence>1||!Number.isSafeInteger(event.occurredAt)||event.occurredAt<0||!Number.isSafeInteger(now)||now<event.occurredAt||!Array.isArray(priorRefs)||priorRefs.includes(event.id))return fail('INVALID_EVENT_OR_REPLAY');
+ if(!grant||grant.sourceApp!=='naxa-security'||grant.targetApp!==event.targetApp||grant.organizationId!==event.organizationId||grant.siteId!==event.siteId||grant.status!=='active'||grant.transportSignatureVerified!==true||!id(grant.id)||!Number.isSafeInteger(grant.expiresAt)||now>=grant.expiresAt)return fail('INTEGRATION_GRANT_REQUIRED');
+ if(!zone||zone.id!==event.zoneId||zone.organizationId!==event.organizationId||zone.siteId!==event.siteId||zone.targetApp!==event.targetApp||zone.videoAuthorized!==true||zone.privateZone!==false||!Array.isArray(zone.cameraIds)||!zone.cameraIds.includes(event.cameraId))return fail('ZONE_NOT_AUTHORIZED');
+ if(!policy||policy.organizationId!==event.organizationId||policy.siteId!==event.siteId||policy.targetApp!==event.targetApp||policy.status!=='approved'||!id(policy.version)||!Number.isFinite(policy.minConfidence)||policy.minConfidence<0||policy.minConfidence>1||!Number.isSafeInteger(policy.maxAgeMs)||policy.maxAgeMs<0||now-event.occurredAt>policy.maxAgeMs)return fail('POLICY_OR_FRESHNESS');
+ if(event.confidence<policy.minConfidence)return fail('BELOW_REVIEW_THRESHOLD');
+ return {status:'ready_for_human_review_queue',sourceRef:event.id,appId:event.targetApp,organizationId:event.organizationId,siteId:event.siteId,zoneId:event.zoneId,cameraId:event.cameraId,eventType:event.type,confidence:event.confidence,occurredAt:event.occurredAt,policyVersion:policy.version,automaticNotification:false,automaticSanction:false,biometricIdentification:false};
+}
