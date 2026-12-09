@@ -478,7 +478,14 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
    rule.onNodeWithTag("living-route-heading-1",useUnmergedTree=true).performScrollTo().assertIsDisplayed()
    val field=rule.onNode(propertyField,useUnmergedTree=true)
    field.performScrollTo().assertIsDisplayed().performTextReplacement("Brouillon synthétique non enregistré")
-   rule.onNodeWithText("Native dashboard site").performScrollTo().performClick()
+   // Both the property and tenant modules expose this label; identify the property selector.
+   val propertySite=hasText("Native dashboard site",substring=false) and SemanticsMatcher("Property site choice"){node->
+    node.config.getOrNull(SemanticsProperties.TestTag)?.startsWith("property-choice-")==true
+   } and hasClickAction() and isEnabled()
+   rule.onAllNodes(propertySite).assertCountEquals(1)
+   rule.onNode(propertySite).performScrollTo().assertIsDisplayed().performClick()
+   rule.waitForIdle()
+   rule.onNode(propertySite).assertIsSelected()
    rule.onNodeWithTag("property-create-unit",useUnmergedTree=true).performScrollTo().assertIsDisplayed().assertIsEnabled()
    rule.onNodeWithTag("living-nav-2").performClick()
    rule.waitForIdle()
