@@ -34,4 +34,20 @@ await check('PDF export has valid cross references, only authorized rows and lit
  const entries=pdf.slice(start).split('\n');const count=Number(entries[1].split(' ')[1]);for(let i=1;i<count;i++){const offset=Number(entries[i+2].slice(0,10));assert.ok(pdf.slice(offset).startsWith(i+' 0 obj\n'))}
  await assert.rejects(()=>run('report-pdf',d,{...learner,capabilities:[]},{preview}),/FORBIDDEN/);
 });
+
+await check('scheduled reports are versioned, slot-bound and reauthorize each download',async()=>{
+ const anchor='2026-12-10T08:00:00.000Z',value={profile:'commercial',catalog:[{id:'one',label:'Allowed indicator',type:'target',subjectId:'learner',scope:{productId:'P'}},{id:'two',label:'Hidden indicator',type:'target',subjectId:'stranger',scope:{productId:'P'}}],schedule:{anchor,intervalDays:7,format:'pdf'}};
+ await assert.rejects(()=>run('policy-save',{id:'bad-schedule',kind:'kpi',version:1,value:{...value,schedule:{...value.schedule,intervalDays:0}}}),/INVALID_INPUT/);
+ await publish('scheduled','kpi',value);
+ const query={policyId:'scheduled',version:1,profile:'commercial',asOf:anchor},late={...learner,now:'2026-12-17T08:00:00.000Z'};
+ await assert.rejects(()=>run('report-scheduled',query,learner,{preview}),/INVALID_INPUT/);
+ await assert.rejects(()=>run('report-scheduled',{...query,asOf:'2026-12-11T08:00:00.000Z'},late,{preview}),/INVALID_REPORT_SLOT/);
+ await assert.rejects(()=>run('report-scheduled',query,{...late,capabilities:[]},{preview}),/FORBIDDEN/);
+ const r=await run('report-scheduled',query,late,{preview});assert.equal(r.delivery,'SELF_SERVICE');assert.equal(r.scheduledAt,anchor);assert.equal(r.rowCount,1);assert.equal(r.excludedCount,1);assert.equal(Buffer.from(r.base64,'base64').toString('ascii').includes('Hidden indicator'),false);
+ const restricted=await run('report-scheduled',query,late,{preview:async()=>({code:403})});assert.equal(restricted.rowCount,0);
+ await run('policy-save',{id:'scheduled',kind:'kpi',version:2,value:{...value,schedule:{...value.schedule,format:'csv'}}});await run('policy-publish',{id:'scheduled',version:2},approver);
+ await assert.rejects(()=>run('report-scheduled',query,late,{preview}),/STALE_REVISION/);
+ const csv=await run('report-scheduled',{...query,version:2,asOf:late.now},late,{preview});assert.equal(csv.delivery,'SELF_SERVICE');assert.equal(csv.csv.includes('Hidden indicator'),false);
+});
+
 console.log('NAXA360_PILOTAGE_PASS '+n);
