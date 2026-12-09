@@ -5,6 +5,7 @@ export function openNightReportP04Lab({filename,resolveContext}={}){
  if(typeof resolveContext!=='function')throw Error('RESOLVER_REQUIRED');
  const db=new DatabaseSync(filename);db.exec('PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS closures(org TEXT NOT NULL,site TEXT NOT NULL,date TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(org,site,date)); CREATE TABLE IF NOT EXISTS reports(org TEXT NOT NULL,site TEXT NOT NULL,date TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(org,site,date))');
  const deny=reason=>({status:'rejected',reason});
+ const readReport=({organizationId,siteId,businessDate,actor}={})=>{if(actor?.verified!==true||actor.organizationId!==organizationId||!Array.isArray(actor.siteIds)||!actor.siteIds.includes(siteId)||!['manager','group_director','owner'].includes(actor.role))return deny('SCOPE');const r=db.prepare('SELECT body FROM reports WHERE org=? AND site=? AND date=?').get(organizationId,siteId,businessDate);return r?{status:'available',report:JSON.parse(r.body)}:{status:'unavailable'}};
  return {
  closeNight({organizationId,siteId,businessDate,actor,expectedVersion}={}){
   if(actor?.verified!==true||actor.organizationId!==organizationId||actor.siteId!==siteId)return deny('SCOPE');
@@ -15,7 +16,14 @@ export function openNightReportP04Lab({filename,resolveContext}={}){
    db.prepare('INSERT INTO closures VALUES(?,?,?,?)').run(...k,JSON.stringify(r));db.prepare('INSERT INTO reports VALUES(?,?,?,?)').run(...k,JSON.stringify(report));db.exec('COMMIT');return {status:'committed',reportPrepared:true,deliveryConfirmed:false};
   }catch(e){db.exec('ROLLBACK');throw e}
  },
- report({organizationId,siteId,businessDate,actor}={}){if(actor?.verified!==true||actor.organizationId!==organizationId||!Array.isArray(actor.siteIds)||!actor.siteIds.includes(siteId)||!['manager','group_director','owner'].includes(actor.role))return deny('SCOPE');const r=db.prepare('SELECT body FROM reports WHERE org=? AND site=? AND date=?').get(organizationId,siteId,businessDate);return r?{status:'available',report:JSON.parse(r.body)}:{status:'unavailable'}},
+ report:readReport,
+ exportCsv(input){
+  const r=readReport(input);if(r.status!=='available')return r;
+  const x=r.report,keys=['arrivals','departures','sellableRooms','occupiedRooms','priorityCleaning','openFaults','unpaidXaf'];
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(x.date)||!keys.every(k=>Number.isSafeInteger(x.metrics[k])&&x.metrics[k]>=0))return deny('REPORT_INTEGRITY');
+  const rows=[['date','metric','value'],...keys.map(k=>[x.date,k,String(x.metrics[k])]),[x.date,'occupancyPercent',x.occupancyPercent===null?'':String(x.occupancyPercent)]];
+  return {status:'available',contentType:'text/csv; charset=utf-8',filename:'rapport-'+x.date+'.csv',bytes:Buffer.from(rows.map(r=>r.join(',')).join('\r\n')+'\r\n','utf8'),containsGuestDetails:false};
+ },
  close(){db.close()}
  }
 }
