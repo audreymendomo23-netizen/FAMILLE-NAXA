@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {teacherSession} from '../src/teacher-session.mjs';
+const eq=assert.equal;
+const lesson={"id":"l","schoolId":"s","classId":"c","subjectId":"m","teacherId":"t","version":1,"updatedAt":1,"state":"absence_confirmed"},actor={"id":"d","schoolId":"s","role":"director"},event={"id":"e","expectedVersion":1,"at":2,"action":"replace","replacementId":"t2","assignmentVerified":true},t={"lesson":{"id":"l","schoolId":"s","classId":"c","subjectId":"m","teacherId":"t","version":1,"updatedAt":1,"state":"absence_confirmed"},"actor":{"id":"d","schoolId":"s","role":"director"},"event":{"id":"e","expectedVersion":1,"at":2,"action":"replace","replacementId":"t2","assignmentVerified":true}};
+test("confirmed absence can be replaced by authorized director",()=>eq(teacherSession(t).to,'replaced'));
+test("unverified replacement or cross-school denied",()=>{eq(teacherSession({...t,event:{...event,assignmentVerified:false}}).reason,'REPLACEMENT_NOT_VERIFIED');eq(teacherSession({...t,actor:{...actor,schoolId:'x'}}).reason,'SCOPE_OR_VERSION')});
+test("actual start needs confirmation",()=>{const start={...t,event:{...event,action:'start'}};eq(teacherSession(start).reason,'TRANSITION_DENIED');eq(teacherSession({...start,lesson:{...lesson,state:'replaced',replacementId:'t2'}}).to,'in_progress')});
+test("private absence data not returned",()=>eq(Object.hasOwn(teacherSession({...t,event:{...event,medicalReason:'private'}}),'medicalReason'),false));

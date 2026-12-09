@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {initialLogin,validateSetup,validActivationCode,ACTIVATION} from '../src/auth/duo-identity-v2.mjs';
+test('approved prefixes and collisions',()=>{assert.equal(initialLogin('campus237','Émana'), 'CP-EMANA');assert.equal(initialLogin('naxa-hotel','Émana',2),'NH-EMANA2')});
+test('first setup exactly three fields and fixed prefix',()=>{const f={identifier:'CP-EMANA',password:'abcdefgh',confirmation:'abcdefgh'};assert.equal(validateSetup('campus237',f).ok,true);assert.equal(validateSetup('naxa-hotel',f).ok,false);assert.equal(validateSetup('campus237',{...f,oldPassword:'x'}).ok,false)});
+test('six digits with leading zero, time limits',()=>{assert.equal(validActivationCode('012345'),true);assert.equal(validActivationCode('12345'),false);assert.equal(ACTIVATION.codeTtlSeconds,600);assert.equal(ACTIVATION.sessionTtlSeconds,300)});

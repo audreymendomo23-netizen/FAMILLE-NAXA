@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {purchaseOrder} from '../src/inventory/duo-purchase-order.mjs';
+const eq=assert.equal;
+const order={"id":"po","appId":"campus237","organizationId":"o","siteId":"s","supplierId":"sup","version":2,"state":"submitted","lines":[{"itemId":"a","quantityMilli":2000,"priceXaf":500}]},p={"order":{"id":"po","appId":"campus237","organizationId":"o","siteId":"s","supplierId":"sup","version":2,"state":"submitted","lines":[{"itemId":"a","quantityMilli":2000,"priceXaf":500}]},"actor":{"id":"m","appId":"campus237","organizationId":"o","siteId":"s","role":"manager"},"action":"approve","expectedVersion":2,"reference":"ref"};
+test("manager approves exact total",()=>{eq(purchaseOrder(p).to,'approved');eq(purchaseOrder(p).totalXaf,1000)});
+test("buyer and cross-app cannot approve",()=>{eq(purchaseOrder({...p,actor:{...p.actor,role:'buyer'}}).reason,'TRANSITION_DENIED');eq(purchaseOrder({...p,actor:{...p.actor,appId:'naxa-hotel'}}).reason,'INVALID_CONTEXT')});
+test("duplicate item and fractional XAF rejected",()=>{eq(purchaseOrder({...p,order:{...order,lines:[...order.lines,order.lines[0]]}}).reason,'INVALID_LINE');eq(purchaseOrder({...p,order:{...order,lines:[{itemId:'a',quantityMilli:1,priceXaf:1}]}}).reason,'ROUNDING_RULE_REQUIRED')});
+test("hotel uses same scoped purchase contract",()=>eq(purchaseOrder({...p,order:{...order,appId:'naxa-hotel'},actor:{...p.actor,appId:'naxa-hotel'}}).status,'ready_for_server_transaction'));
