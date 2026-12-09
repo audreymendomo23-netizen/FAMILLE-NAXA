@@ -1,0 +1,43 @@
+name: DUO — PostgreSQL transaction qualification (isolated)
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'supabase/drafts/duo_postgres_transaction_candidate.sql'
+      - 'supabase/local-tests/duo_postgres_transaction_assertions.sql'
+      - '.github/workflows/duo-postgres-qualification.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  isolated-postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: duo_ci
+          POSTGRES_PASSWORD: disposable_ci_fixture
+          POSTGRES_DB: duo_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U duo_ci -d duo_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: 5432
+      PGUSER: duo_ci
+      PGDATABASE: duo_ci
+      PGPASSWORD: disposable_ci_fixture
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check ephemeral database
+        run: psql -X -v ON_ERROR_STOP=1 -c "select current_database(),current_user,version()"
+      - name: Apply only isolated candidate
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/drafts/duo_postgres_transaction_candidate.sql
+      - name: Assert transaction invariants and default deny
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/local-tests/duo_postgres_transaction_assertions.sql

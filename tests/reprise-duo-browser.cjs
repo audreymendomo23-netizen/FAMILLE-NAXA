@@ -1,4 +1,4 @@
-const {chromium}=require('playwright');const assert=require('node:assert/strict');
+const {chromium}=require('playwright');const assert=require('node:assert/strict');const {qualify}=require('./duo-indexeddb-browser.cjs');const fs=require('node:fs');const path=require('node:path');
 const app=process.argv[2];const base=process.env.DEMO_URL;
 (async()=>{const browser=await chromium.launch({headless:true});try{for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
  const page=await browser.newPage({viewport});const errors=[];page.on('pageerror',e=>errors.push(String(e)));await page.goto(base);const loc=id=>page.getByTestId(id);const attr=async(id,key,value)=>{await loc(id).waitFor();assert.equal(await loc(id).getAttribute(key),value);};
@@ -29,5 +29,9 @@ const app=process.argv[2];const base=process.env.DEMO_URL;
  }else throw Error('unknown app');
  await page.getByLabel('Language / Langue').selectOption('en');assert.equal(await page.locator('html').getAttribute('lang'),'en');
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'horizontal overflow');
- assert.deepEqual(errors,[]);console.log(app,viewport.width,'PASS');await page.close();
+ assert.deepEqual(errors,[]);console.log(app,viewport.width,'PASS');
+ // Serve the actual checked-out queue module on the same ephemeral test origin.
+ const moduleUrl=new URL('/packages/core-web/src/operations/duo-offline-queue.mjs',base).href;
+ await page.route(moduleUrl,route=>route.fulfill({status:200,contentType:'text/javascript',body:fs.readFileSync(path.join(__dirname,'../packages/core-web/src/operations/duo-offline-queue.mjs'),'utf8')}));
+ const checks=await qualify(page,base,app);assert.equal(checks.length,12);console.log(app,viewport.width,'IndexedDB',checks.length+'/12 PASS',checks.join('; '));assert.deepEqual(errors,[]);await page.close();
  }}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
