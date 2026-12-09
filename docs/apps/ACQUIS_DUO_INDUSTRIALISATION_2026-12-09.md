@@ -1,0 +1,134 @@
+# Acquis vérifiés dans Git — NAXA HOTEL / CAMPUS237
+Date : 09/12/2026. Base comparative 203f78b38e4a5d672db58a3d6dd8b6d4ee3a0207; révision inspectée 6de0347279ab288e8374bf2192746877b2798d30. Diff Git : 22 commits (inclut les autres chantiers), inventaire filtré aux deux apps et core-web. Ne constitue ni dénominateur CDC ni inventaire exhaustif de tous les fichiers historiques.
+
+## Inventaire des fichiers ajoutés/modifiés depuis la base
+### campus (24)
+- `apps/web/campus237/src/academic-radar.mjs`
+- `apps/web/campus237/src/admission-visit.mjs`
+- `apps/web/campus237/src/ape-minutes.mjs`
+- `apps/web/campus237/src/boarding-assignment.mjs`
+- `apps/web/campus237/src/boarding-exit.mjs`
+- `apps/web/campus237/src/community-moderation.mjs`
+- `apps/web/campus237/src/connect-projection.mjs`
+- `apps/web/campus237/src/enrolment-transition.mjs`
+- `apps/web/campus237/src/evaluation-publication.mjs`
+- `apps/web/campus237/src/gate-event.mjs`
+- `apps/web/campus237/src/knowledge-access.mjs`
+- `apps/web/campus237/src/licence-pricing.mjs`
+- `apps/web/campus237/src/living-report.mjs`
+- `apps/web/campus237/src/opportunity-application.mjs`
+- `apps/web/campus237/src/opportunity-publication.mjs`
+- `apps/web/campus237/src/parent-access.mjs`
+- `apps/web/campus237/src/portfolio-append.mjs`
+- `apps/web/campus237/src/school-finder.mjs`
+- `apps/web/campus237/src/school-intelligence.mjs`
+- `apps/web/campus237/src/school-service.mjs`
+- `apps/web/campus237/src/school-transfer.mjs`
+- `apps/web/campus237/src/summons-workflow.mjs`
+- `apps/web/campus237/src/teacher-session.mjs`
+- `apps/web/campus237/src/transport-scan.mjs`
+
+### hotel (17)
+- `apps/web/naxa-hotel/src/booking-policy.mjs`
+- `apps/web/naxa-hotel/src/channel-reconciliation.mjs`
+- `apps/web/naxa-hotel/src/customer-history.mjs`
+- `apps/web/naxa-hotel/src/daily-metrics.mjs`
+- `apps/web/naxa-hotel/src/event-reservation.mjs`
+- `apps/web/naxa-hotel/src/folio-balance.mjs`
+- `apps/web/naxa-hotel/src/folio-policy.mjs`
+- `apps/web/naxa-hotel/src/group-booking.mjs`
+- `apps/web/naxa-hotel/src/guest-portal.mjs`
+- `apps/web/naxa-hotel/src/inter-site-transfer.mjs`
+- `apps/web/naxa-hotel/src/key-custody.mjs`
+- `apps/web/naxa-hotel/src/licence-pricing.mjs`
+- `apps/web/naxa-hotel/src/linen-transfer.mjs`
+- `apps/web/naxa-hotel/src/loyalty-credit.mjs`
+- `apps/web/naxa-hotel/src/night-audit.mjs`
+- `apps/web/naxa-hotel/src/occupancy-forecast.mjs`
+- `apps/web/naxa-hotel/src/room-operations.mjs`
+
+### shared (11)
+- `packages/core-web/src/auth/duo-identity-base.mjs`
+- `packages/core-web/src/auth/duo-identity-v2.mjs`
+- `packages/core-web/src/billing/duo-journal.mjs`
+- `packages/core-web/src/billing/duo-payroll-preview.mjs`
+- `packages/core-web/src/inventory/duo-purchase-order.mjs`
+- `packages/core-web/src/inventory/duo-stock-movement.mjs`
+- `packages/core-web/src/operations/duo-booking-policy.mjs`
+- `packages/core-web/src/operations/duo-consolidation.mjs`
+- `packages/core-web/src/operations/duo-leave.mjs`
+- `packages/core-web/src/operations/duo-maintenance.mjs`
+- `packages/core-web/src/operations/duo-shift.mjs`
+
+### tests (49)
+- `apps/web/campus237/test/academic-radar.test.mjs`
+- `apps/web/campus237/test/admission-visit.test.mjs`
+- `apps/web/campus237/test/ape-minutes.test.mjs`
+- `apps/web/campus237/test/boarding-assignment.test.mjs`
+- `apps/web/campus237/test/boarding-exit.test.mjs`
+- `apps/web/campus237/test/community-moderation.test.mjs`
+- `apps/web/campus237/test/connect-projection.test.mjs`
+- `apps/web/campus237/test/enrolment-transition.test.mjs`
+- `apps/web/campus237/test/evaluation-publication.test.mjs`
+- `apps/web/campus237/test/gate-event.test.mjs`
+- `apps/web/campus237/test/knowledge-access.test.mjs`
+- `apps/web/campus237/test/licence-pricing.test.mjs`
+- `apps/web/campus237/test/living-report.test.mjs`
+- `apps/web/campus237/test/opportunity-application.test.mjs`
+- `apps/web/campus237/test/opportunity-publication.test.mjs`
+- `apps/web/campus237/test/parent-access.test.mjs`
+- `apps/web/campus237/test/portfolio-append.test.mjs`
+- `apps/web/campus237/test/school-finder.test.mjs`
+- `apps/web/campus237/test/school-intelligence.test.mjs`
+- `apps/web/campus237/test/school-service.test.mjs`
+- `apps/web/campus237/test/school-transfer.test.mjs`
+- `apps/web/campus237/test/summons-workflow.test.mjs`
+- `apps/web/campus237/test/teacher-session.test.mjs`
+- `apps/web/campus237/test/transport-scan.test.mjs`
+- `apps/web/naxa-hotel/test/channel-reconciliation.test.mjs`
+- `apps/web/naxa-hotel/test/customer-history.test.mjs`
+- `apps/web/naxa-hotel/test/daily-metrics.test.mjs`
+- `apps/web/naxa-hotel/test/event-reservation.test.mjs`
+- `apps/web/naxa-hotel/test/folio-balance.test.mjs`
+- `apps/web/naxa-hotel/test/folio-policy.test.mjs`
+- `apps/web/naxa-hotel/test/group-booking.test.mjs`
+- `apps/web/naxa-hotel/test/guest-portal.test.mjs`
+- `apps/web/naxa-hotel/test/inter-site-transfer.test.mjs`
+- `apps/web/naxa-hotel/test/key-custody.test.mjs`
+- `apps/web/naxa-hotel/test/licence-pricing.test.mjs`
+- `apps/web/naxa-hotel/test/linen-transfer.test.mjs`
+- `apps/web/naxa-hotel/test/loyalty-credit.test.mjs`
+- `apps/web/naxa-hotel/test/night-audit.test.mjs`
+- `apps/web/naxa-hotel/test/occupancy-forecast.test.mjs`
+- `apps/web/naxa-hotel/test/room-operations.test.mjs`
+- `packages/core-web/test/duo-consolidation.test.mjs`
+- `packages/core-web/test/duo-identity-v2.test.mjs`
+- `packages/core-web/test/duo-journal.test.mjs`
+- `packages/core-web/test/duo-leave.test.mjs`
+- `packages/core-web/test/duo-maintenance.test.mjs`
+- `packages/core-web/test/duo-payroll-preview.test.mjs`
+- `packages/core-web/test/duo-purchase-order.test.mjs`
+- `packages/core-web/test/duo-shift.test.mjs`
+- `packages/core-web/test/duo-stock-movement.test.mjs`
+
+### ui (6)
+- `apps/web/campus237/src/CampusOperationsPreview.tsx`
+- `apps/web/campus237/src/main.tsx`
+- `apps/web/naxa-hotel/src/HotelOperationsPreview.tsx`
+- `apps/web/naxa-hotel/src/main.tsx`
+- `packages/core-web/src/billing/DuoReceiptPreview.tsx`
+- `packages/core-web/src/inventory/DuoStockPreview.tsx`
+
+## Acquis à préserver
+- Réemploi direct My NAXA Identity V2 (candidat), parser stock BOOTIK, reçus LOYABLE/ZIPPLE adaptés, moteur booking partagé Hôtel/Internat, stock/transfer, parent-access/convocations. Adaptation comptabilité historique NAXA (pas un import intégral).
+- 162 cas JS isolés cumulés des cinq dernières interventions selon traces de continuité, pas 162 tests Node/E2E; certaines dépendances étaient doublées. Les premiers tests antérieurs et cas Identity V2 ne sont pas inclus dans ce cumul. Pas de pourcentage CDC.
+- Ancien socle de recettes CI rapporté dans les continuités : preuve attachée à sa révision; ne pas extrapoler à HEAD. Les interfaces sont des démonstrateurs, non production.
+
+## Industrialisation: portes de validation
+1. Persistance : brouillon privé registre commandes/versions; aucune migration exécutée. Conserver exclusion PostgreSQL hôtel existante. Modèle par domaine et clés de périmètre requis.
+2. API : enveloppe stricte et orchestrateur injecté, contrôle session à nouveau dans transaction, idempotence et verrouillage; pas d'adaptateur réel ni endpoint. Ne jamais accepter rôle/preuve booléenne du client. Handler doit charger et vérifier l'intention serveur et appliquer le moteur métier.
+3. IAM : contrat session/permissions/app/site/device; Identity V2 et RLS réels restent à raccorder.
+4. Offline : rapprochement ACK des métadonnées, conflits conservés; IndexedDB/Room, payload chiffré autorisé par domaine, synchronisation réelle à réaliser.
+5. Web et Android : conserver composants et parcours existants, brancher un domaine à la fois, pas de confirmation fictive.
+6. Intégrations : contrats propriétaires vérifiés, aucune propagation anticipée.
+7. Qualification : exécuter tous tests Node, intégration réelle PostgreSQL, négatifs tenant/session, navigateur, instrumentation Android. Pas de vert global sans preuve.
