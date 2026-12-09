@@ -185,6 +185,14 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
    form('Enregistrer une décision sur devis',[['doc','Devis émis','select',state.documents.filter(d=>d.kind==='quote'&&d.status==='issued'&&d.issuedDigest).map(d=>[d.id+'|'+d.version,d.title])],['decision','Décision','select',[['accepted','Accepté'],['declined','Refusé']]],['evidenceRef','Référence de la preuve']],'document-decision',v=>{const [id,version]=v.doc.split('|');return {id,version:Number(version),decision:v.decision,evidenceRef:v.evidenceRef}});
  }else if(active==='config'){
   list('Configurations',state.policies,p=>p.id+' · '+p.kind+' · v'+p.version+' · '+p.status);
+  if(state.accessMode==='scoped'){
+   for(const p of state.policies.filter(x=>x.kind==='organization-projection'&&x.status==='published'&&!state.policies.some(y=>y.id===x.id&&y.kind===x.kind&&y.status==='published'&&y.version>x.version)))if(has('config-author'))form('Préparer la cohorte — '+p.id,[['periodStart','Début UTC','datetime-local'],['periodEnd','Fin UTC','datetime-local'],['asOf','Date de projection UTC','datetime-local'],['knownAt','Date de connaissance UTC','datetime-local'],['currency','Devise'],['metric','Indicateur','select',[['net_count','Ventes nettes'],['net_minor','Montant net']]]],'organization-cohort-propose',v=>({id:newId(),policyId:p.id,version:p.version,periodStart:at(v.periodStart),periodEnd:at(v.periodEnd),asOf:at(v.asOf),knownAt:at(v.knownAt),currency:v.currency,metric:v.metric}));
+   for(const x of state.organizationCohortProposals??[]){
+    body.append(el('h3','Cohorte '+x.candidate.rootId+' · '+x.status),el('p',x.candidate.assignments.length+' commerciaux · '+x.candidate.nodes.length+' unités · non provisionnée'));
+    if(x.status==='pending'&&has('config-approve'))form('Examiner la cohorte — '+x.id,[['decision','Décision','select',[['approve','Approuver'],['reject','Rejeter']]],['reason','Motif']],'organization-cohort-decide',v=>({id:x.id,policyId:x.policyId,version:x.version,expectedRevision:x.revision,...v}));
+    if(x.status==='approved'){const field=el('textarea');field.readOnly=true;field.rows=5;field.value=JSON.stringify(x.candidate,null,2);body.append(field)}
+   }
+  }
   for(const p of state.policies.filter(x=>x.kind==='formula-studio'))form('Simuler la formule — '+p.id+' v'+p.version,[['values','Valeurs JSON (entiers sous forme de chaînes)']],'formula-simulate',v=>({id:p.id,version:p.version,values:JSON.parse(v.values)}));
   for(const p of state.policies.filter(x=>x.status==='draft'))form('Prévisualiser les changements — '+p.id,[],'policy-preview',()=>({id:p.id,version:p.version}));
   for(const p of state.availablePolicies.filter(x=>x.kind==='organization-assignments'))form('Consulter les affectations — '+p.id,[['asOf','Date UTC','datetime-local']],'organization-active-read',v=>({policyId:p.id,version:p.version,asOf:at(v.asOf)}));

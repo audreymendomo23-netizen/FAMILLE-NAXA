@@ -534,4 +534,20 @@ await check('atomic score policy refuses independent fallback and retains canoni
  assert.equal((await run('score-source-read',d,ctx,{atomicScore:async(c,q)=>({...await atomicScore(c,q),actorId:'wrong'})})).status,'DATA_UNAVAILABLE');
  assert.equal((await run('score-source-read',d,ctx,{atomicScore:async()=>({status:'FORBIDDEN'})})).status,'FORBIDDEN');
 });
+
+await check('organization cohort candidate generated from live roster and independently approved without grants',async()=>{
+ const roster=[{actorId:'a',profile:'commercial'},{actorId:'b',profile:'supervisor'}],author={...ctx,accessMode:'scoped',eligibleLearners:roster},approver={...other,accessMode:'scoped',eligibleLearners:roster};
+ const d={id:'cohort-candidate',policyId:'org-projection',version:1,periodStart:'2026-12-01T00:00:00.000Z',periodEnd:now,asOf:now,knownAt:now,currency:'XAF',metric:'net_count'};
+ await assert.rejects(()=>run('organization-cohort-propose',d,ctx),/FORBIDDEN/);
+ await assert.rejects(()=>run('organization-cohort-propose',d,{...author,eligibleLearners:[roster[1]]}),/CONFIGURATION_REQUIRED/);
+ await run('organization-cohort-propose',d,author);
+ const proposal=businessView(s,author).organizationCohortProposals[0];assert.deepEqual(proposal.candidate.assignments,[{tenantId:'A',commercialId:'a',unitId:'unit'}]);assert.equal(proposal.candidate.nodes.length,2);
+ const r={id:d.id,policyId:d.policyId,version:1,expectedRevision:1,decision:'approve',reason:'Reviewed'};
+ await assert.rejects(()=>run('organization-cohort-decide',r,author),/SELF_APPROVAL/);
+ await assert.rejects(()=>run('organization-cohort-decide',r,{...approver,eligibleLearners:[roster[1]]}),/CONFIGURATION_REQUIRED/);
+ await run('organization-cohort-decide',r,approver);
+ assert.equal(businessView(s,approver).organizationCohortProposals[0].status,'approved');
+ assert.equal(businessView(s,{...author,capabilities:['commercial']}).organizationCohortProposals.length,0);
+ assert.equal(s.organizationCohortProposals[0].classification,'COHORT_CANDIDATE_NOT_PROVISIONED');
+});
 console.log('NAXA360_BUSINESS_CORE_PASS '+n);

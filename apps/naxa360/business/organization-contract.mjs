@@ -79,3 +79,36 @@ export async function organizationProjection(s,ctx,d,p,read){
  const root=r.rows.find(x=>x.kind==='unit'&&x.id===v.rootId);need(root&&typeof root.actual==='string'&&typeof root.target==='string','DATA_UNAVAILABLE');
  return {status:'OK',classification:'AUTHORIZED_COHORT_MATCH_NO_IAM_GRANT',rootId:v.rootId,productId:v.productId,asOf:d.asOf,knownAt:r.knownAt,cohortVersion:r.cohortVersion??null,assignmentVersion:a.version,units:[...expected.keys()].filter(x=>x.startsWith('unit:')).length,commercials:members.length,actual:root.actual,target:root.target,currency:r.currency,metric:r.metric,coverageId:root.coverageId};
 }
+
+// Build a team_cohort-compatible candidate from governed assignments, never create database grants.
+// The administrator must provision the approved candidate in the canonical source separately.
+function cohortCandidate(s,ctx,d,p){
+ need(ctx.accessMode==='scoped','FORBIDDEN');
+ need(exact(d,['id','policyId','version','periodStart','periodEnd','asOf','knownAt','currency','metric'])&&id(d.id)&&[d.periodStart,d.periodEnd,d.asOf,d.knownAt].every(iso)&&d.periodStart<d.periodEnd&&d.periodEnd<=d.asOf&&d.asOf<=d.knownAt&&d.knownAt<=ctx.now&&/^[A-Z]{3}$/.test(d.currency)&&['net_count','net_minor'].includes(d.metric));
+ const v=p.value,a=s.policies.find(x=>x.id===v.assignmentsId&&x.version===v.assignmentsVersion&&x.kind==='organization-assignments'&&x.status==='published');
+ need(a&&!s.policies.some(x=>x.id===a.id&&x.kind===a.kind&&x.status==='published'&&x.version>a.version),'CONFIGURATION_REQUIRED');
+ const at=organizationAt(s,ctx,a,d.asOf);
+ need(at.nodes.has(v.rootId)&&at.assignments.some(x=>x.profile===v.profile&&x.unitId===v.rootId),'CONFIGURATION_REQUIRED');
+ const desc=x=>{let n=at.nodes.get(x);while(n){if(n.id===v.rootId)return true;n=at.nodes.get(n.parentId)}return false};
+ const nodes=[...at.nodes.values()].filter(x=>desc(x.id)).map(x=>({tenantId:ctx.tenantId,id:x.id,parentId:x.id===v.rootId?null:x.parentId})).sort((x,y)=>x.id.localeCompare(y.id));
+ const members=a.value.assignments.filter(x=>x.profile==='commercial'&&desc(x.unitId)&&x.start<d.periodEnd&&(x.end===null||d.periodStart<x.end));
+ need(members.length>0&&members.every(x=>x.start<=d.periodStart&&(x.end===null||x.end>d.asOf)&&at.assignments.some(y=>y.id===x.id)),'CONFIGURATION_REQUIRED');
+ const assignments=members.map(x=>({tenantId:ctx.tenantId,commercialId:x.actorId,unitId:x.unitId})).sort((x,y)=>x.commercialId.localeCompare(y.commercialId));
+ need(new Set(assignments.map(x=>x.commercialId)).size===assignments.length,'CONFIGURATION_REQUIRED');
+ return {tenantId:ctx.tenantId,rootId:v.rootId,productId:v.productId,asOf:d.asOf,currency:d.currency,periodStart:d.periodStart,periodEnd:d.periodEnd,knownAt:d.knownAt,metric:d.metric,nodes,assignments,planId:a.value.planId,planVersion:a.value.planVersion,assignmentsId:a.id,assignmentsVersion:a.version};
+}
+export function cohortProposalView(s,ctx){
+ return ctx.accessMode==='scoped'&&ctx.capabilities.some(x=>['config-author','config-approve'].includes(x))?(s.organizationCohortProposals??[]):[];
+}
+export function cohortProposalCommand(s,ctx,a,d,p){
+ need(ctx.accessMode==='scoped','FORBIDDEN');const rows=s.organizationCohortProposals??=[];
+ if(a==='organization-cohort-propose'){
+  const candidate=cohortCandidate(s,ctx,d,p);
+  need(!rows.some(x=>x.id===d.id||x.status!=='rejected'&&x.candidate.rootId===candidate.rootId&&x.candidate.productId===candidate.productId&&x.candidate.asOf===candidate.asOf),'ALREADY_EXISTS');
+  rows.push({id:d.id,policyId:p.id,version:p.version,input:structuredClone(d),candidate,status:'pending',revision:1,author:ctx.actorId,createdAt:ctx.now,classification:'COHORT_CANDIDATE_NOT_PROVISIONED'});return {status:'CREATED',id:d.id,revision:1};
+ }
+ need(exact(d,['id','policyId','version','expectedRevision','decision','reason'])&&id(d.id)&&ver(d.expectedRevision)&&['approve','reject'].includes(d.decision)&&typeof d.reason==='string'&&d.reason.trim()&&d.reason.length<=500);
+ const row=rows.find(x=>x.id===d.id);need(row,'NOT_FOUND');need(row.author!==ctx.actorId,'SELF_APPROVAL');need(row.policyId===p.id&&row.version===p.version&&row.revision===d.expectedRevision,'STALE_REVISION');need(row.status==='pending','INVALID_TRANSITION');
+ if(d.decision==='approve')need(JSON.stringify(cohortCandidate(s,ctx,row.input,p))===JSON.stringify(row.candidate),'STALE_REVISION');
+ row.status=d.decision==='approve'?'approved':'rejected';row.revision++;row.reviewedBy=ctx.actorId;row.reviewedAt=ctx.now;row.reason=d.reason;return {status:'UPDATED',id:row.id,revision:row.revision,classification:row.classification};
+}
