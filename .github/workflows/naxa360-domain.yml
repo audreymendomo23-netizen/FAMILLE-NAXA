@@ -2,7 +2,7 @@ name: NAXA 360 - qualification domaine
 on:
   push:
     branches: [main, work/naxa360-report-schedule-20261209]
-    paths: ['apps/naxa360/**', '.github/workflows/naxa360-domain.yml']
+    paths: ['apps/naxa360/**', '.github/workflows/naxa360-domain.yml', 'docs/naxa360/MATRICE_CLOTURE_BULK1.md', 'docs/naxa360/B0_2_DONNEES_CONFIG_CALCULS.md', 'docs/cahiers-des-charges/NAXA_360_V1_0.md']
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,6 +22,7 @@ jobs:
       - run: node --experimental-strip-types apps/naxa360/bi/review-signals.test.mjs
       - run: node apps/naxa360/crm/pipeline-reference.test.mjs
       - run: node apps/naxa360/qualification/release-gate.test.mjs
+      - run: node apps/naxa360/qualification/bulk1-traceability.test.mjs
       - run: node apps/naxa360/collect/collect-transport.test.mjs
       - run: node apps/naxa360/bi/working-pace.test.mjs
       - run: node apps/naxa360/domain/tiered-commission.test.mjs

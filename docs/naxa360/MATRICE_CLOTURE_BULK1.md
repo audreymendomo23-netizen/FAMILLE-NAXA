@@ -1,0 +1,136 @@
+# NAXA 360 — Matrice de couverture BULK 1 et dépendances transversales
+Date 09/12/2026. Mandat directeur : Principal Enterprise Requirements & Functional Qualification Architect.
+Baseline : CDC V1.0 + CONFIG-01..09 du contrat B0.2. Révision de référence contrôlée : 4794d826bac7983aa69c0fc71717fbbd4396706a. Campagne [48322582228](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48322582228) : 10/10 jobs success, dont domain 148368855993 (marqueur NAXA360_BUSINESS_CORE_PASS 43 et les sept scénarios A/B métier PASS). La preuve CI porte sur les suites de référence exécutées, pas sur l'intégralité de chaque exigence ni sur la production. La révision documentaire 41f3386b2211cde50b0507deba2165af2c032556 n'est pas le SHA métier du run.
+## Règles
+P = acquis partiels en référence, pas de conformité intégrale. O = lacune majeure sans preuve suffisante identifiée. V = vérifié intégralement uniquement sur preuve atomique et acceptation explicite (aucun V ici). Les jobs cités sont des pistes de preuve pour l'acquis partiel, pas des assertions exhaustives. Les quatre BULK directeurs : 1 métier/configuration, 2 raccordements/automatisation, 3 IA/UX, 4 qualification/sécurité/livraison. Un même ID peut traverser plusieurs BULK ; aucun transfert ne supprime le besoin métier. Les paragraphes composites sont inventoriés au niveau de leur identifiant, pas décomposés en toutes leurs assertions atomiques. Une ligne par ID ne vaut pas recette exhaustive.
+## Couverture des identifiants
+60/60 identifiants inventoriés sans doublon ; 58 P, 2 O, 0 V. 46 identifiants touchent directement le BULK 1, parfois avec dépendances. Aucune clôture globale.
+| ID | Statut | BULK directeur | Jobs de référence | Acquis | Reste et critère de sortie |
+|---|---|---|---|---|---|
+| CONFIG-01 | P | 1 | domain | Politiques versionnées et catalogues | Inventorier chaque constante adaptable et prouver changement sans redéploiement |
+| CONFIG-02 | P | 1 | domain | Validation typée et publication indépendante | Catalogue transversal avec unités, dépendances, date effet, propriétaire et retrait |
+| CONFIG-03 | P | 1 | domain,api-postgres-reference | Résolution de politique et contrôles de périmètre | Priorités de toutes dimensions et chevauchements pour tous studios |
+| CONFIG-04 | P | 1 | provenance-reference | Simulation et publication des objectifs | Rollback prospectif, simulation et audit de chaque type de politique |
+| CONFIG-05 | P | 1,2 | provenance-reference,sales-vertical | Projection et objectifs publiés | Snapshot canonique de tous KPI, périodes closes et ajustements |
+| CONFIG-06 | P | 1 | domain | Calculs déterministes, ratios et commissions | AST déclaratif générique borné et validations dimensionnelles |
+| CONFIG-07 | P | 1,2 | domain,workflow-reference | Calendriers SLA, rythme et relances | Fuseaux, congés, mois calendaires, fréquence et règles stop complètes |
+| CONFIG-08 | P | 1 | collect-browser | Import XLSX Form Studio et politiques | Profils secteur, import/export configuration transversal et réversibilité |
+| CONFIG-09 | P | 1,4 | domain,api-postgres-reference | Tests de calcul, rôles et version | Matrice complète deux tenants, calendrier, rollback et non-duplication |
+| ORG-01 | P | 1 | domain,provenance-reference | Plan arbre, délégations CRM limitées | Organigramme actif, affectations historiques, matriciel et 2/10 niveaux |
+| ORG-02 | P | 1,2 | domain,crm-reference | Cockpit personnel, agenda et portefeuille | Itinéraires, rapports terrain et auto-évaluation |
+| ORG-03 | P | 1 | domain,provenance-reference | Cockpit superviseur, coaching et alertes | Validation rapports terrain, absences, distribution et comparaison complète |
+| ORG-04 | P | 1,2 | provenance-reference | Cascade et cockpit responsable | Arbitrage capacité, rentabilité et supervision réelle |
+| ORG-05 | P | 1,2 | provenance-reference | Enveloppes, publication et cockpit directeur | Drill-down jusqu'à événement source, stratégie et délégations générales |
+| ORG-06 | P | 1,4 | api-postgres-reference,provenance-reference | RBAC, droits objets et KYC séparé | Rôles complémentaires, ABAC organisation et matrice négative complète |
+| ORG-07 | P | 1,2 | provenance-reference | Portail client, partage et demande renouvellement | Factures source, enquête, préférences et droits de correction |
+| PERF-01 | P | 1,2 | domain,provenance-reference | KPI configurés, politique et aperçu | Catalogue complet unités, sens, formule, sources, fréquence et KPI moyens |
+| PERF-02 | P | 1 | provenance-reference | Enveloppes, simulation, approbation et publication | Accusé réception, toutes périodes et dimensions, révision/clôture intégrales |
+| PERF-03 | P | 1 | provenance-reference | Cascade additive et allocation proportionnelle | Capacité, potentiel, absences et mutation à mi-période |
+| PERF-04 | P | 1,2 | domain,sales-vertical | Rythme, restant et ratios sur projection | Cohortes conversion, provenance native et confiance |
+| PERF-05 | P | 1 | domain | Calcul pondéré générique et coaching | Scorecard salarié versionnée, auto-évaluation, entretien et contestation |
+| PERF-06 | P | 1,3 | provenance-reference | Cockpits et rapports | Douze vues, filtres sauvegardés, cartes et drill-down |
+| PERF-07 | P | 1,3 | domain | Scénarios linéaires et alertes acquittables | Pipeline pondéré, saisonnalité, backtests et incertitude |
+| PERF-08 | P | 1,2 | domain,sales-vertical | Politiques objectifs et commission sans barème universel | Réconciliation barème NAXA et faits natifs avant usage paie |
+| CRM-01 | P | 1 | domain,provenance-reference | Fiches, contacts, fusion réversible, partage | Sites, relations, détection doublons et préférences complètes |
+| CRM-02 | P | 1,2 | crm-reference,domain | Prospect natif, pipeline, scoring et territoire | Round-robin, SLA prospect, dates, probabilités et attributs opportunité |
+| CRM-03 | P | 1,2 | sales-vertical,domain | Chaîne de référence LOYABLE et onboarding | Cycle B2B crédit, autres modèles, activation et réactivation natives |
+| CRM-04 | P | 1,2 | domain,provenance-reference | Timeline contacts, notes, tâches et qualifications | Historique omnicanal, multi-sites/produits, facturation et filtres |
+| CRM-05 | P | 1,2 | domain,provenance-reference | Catalogue, devis versionné, documents et suggestions | Remises approuvées, récurrence, taxes, signature et éligibilité |
+| CRM-06 | P | 1,2 | domain,provenance-reference | Audience consentie et tâches marketing | Campagnes autonomes, leads web, funnel, ROI, import/export CSV |
+| FIELD-01 | P | 1,3 | collect-reference,collect-browser | Formulaires versionnés, règles et XLSX partiel | Répétitions, médias, signature, QR, calculs, XLSForm et Kobo |
+| FIELD-02 | P | 3,4 | collect-reference,collect-browser | File chiffrée Web et idempotence | Android natif, pièces reprises, conflits, pertes réseau réelles |
+| FIELD-03 | P | 1,3 | domain,collect-browser | Agenda et collecte GPS ponctuelle | Tournées, zones, preuves photo et rapport journalier |
+| FIELD-04 | P | 1,2 | crm-reference,collect-reference | Mapping collecte vers prospect/opportunité | Mapping ticket/activité, validation hiérarchique, correction, export |
+| AUTO-01 | P | 1,2 | workflow-reference | Outbox, planificateur et retry de référence | Événements génériques, branches, règles calendaires et worker exploité |
+| AUTO-02 | P | 1,2 | workflow-reference,domain | Relances cycle client et tâches | Déclencheurs de tous objets, séquences, fréquence et arrêt transversal |
+| AUTO-03 | P | 1,2 | domain,workflow-reference | États actif/dormant/inactif et santé | Réactivation confirmée, mois calendaires, autres états et faits réels |
+| AUTO-04 | P | 1,2 | workflow-reference | Planification dormant et inactif | Pré-alertes, SLA réactivation, canaux autorisés et source de confirmation |
+| AUTO-05 | P | 2 | workflow-reference | Outbox et simulation fournisseur | Fournisseurs réels, préférences multicanales, quotas, quiet hours, webhooks |
+| AUTO-06 | P | 1,2 | domain | Alertes de performance, SLA et escalade manuelle | Autres déclencheurs KYC/sync/CRM et notification réelle |
+| AUTO-07 | P | 1,2 | domain,provenance-reference | Onboarding, satisfaction, santé trois facteurs | Usage, paiements, support, NPS, cohortes et réactivation |
+| AUTO-08 | P | 2,4 | workflow-reference | Idempotence, retry, annulation et consentement | Matrice complète fournisseurs, rollback et métriques de livraison |
+| REV-01 | P | 1,2 | sales-vertical,provenance-reference | Projection vente et corrections | Prévu/facturé/encaissé distincts, MRR/ARR, marge, FX, taxes |
+| REV-02 | P | 1,2 | domain,provenance-reference | Paliers, allocation, régularisation et contestation | Payé et rapprochement réel, règles supervision et récurrence exhaustives |
+| SUP-01 | P | 1,2 | domain,provenance-reference | Tickets, SLA, FAQ et réouverture | Pièces, enquête ticket, files avancées et WIDEMEET |
+| SUP-02 | P | 1,2 | domain,provenance-reference | Devis, KYC déclaré, PDF privé, coaching, revue conservation | Stockage hébergé, modèles, suppression gouvernée, factures et canaux |
+| IA-01 | P | 3 | domain | Deux aides déterministes sur huit | Huit assistants complets, provenance et évaluation |
+| IA-02 | P | 3 | domain | Scénarios et règles explicables | Modèle sécurisé, redaction, quotas, feedback et évaluations |
+| IA-03 | O | 3,4 | — | Aucune campagne de mesure IA complète identifiée | Baselines, backtests, précision, coûts et seuils |
+| ARCH-01 | P | 2,3,4 | api-postgres-reference | Modules et API de référence | Architecture hébergée, Android, isolation opérationnelle |
+| ARCH-02 | P | 1,2 | postgres-reference,provenance-reference | Schémas de référence et agrégat métier | Entités restantes, contraintes, index et migrations de production |
+| ARCH-03 | P | 2 | api-reference,workflow-reference | API signées et idempotence | Contrats complets, webhooks, compensation et fraîcheur native |
+| ARCH-04 | P | 2 | sales-vertical | Séparation source/CRM et replay LOYABLE | Identité commune et mandat My NAXA, sources natives |
+| ARCH-05 | P | 2 | sales-vertical | Replay LOYABLE et diagnostic prospect | Contrat et preuve hébergée pour chaque connecteur |
+| ARCH-06 | P | 1,2,3 | — | Registre de récupération et réemploi attesté par livraisons | Audit branches actives, licences, compatibilité et preuves de réutilisation |
+| SEC-01 | P | 2,4 | api-postgres-reference,provenance-reference | RLS, sessions signées, grants et pièces privées | Identité hébergée, MFA risque, rotation, ACL et tests de sécurité |
+| SEC-02 | P | 1,4 | domain,provenance-reference | Consentements, revue de rétention et minimisation | Droits données, suppression, politique légale, résidence et privacy |
+| UX-01 | P | 3 | collect-browser,crm-reference | Panneaux Web et parcours navigateur | Navigation 24 modules, FR/EN/AR RTL, WCAG, mobile et identité |
+| NFR-01 | O | 4 | — | Aucun benchmark hébergé probant identifié | Charge p95, RPO/RTO, restauration, quotas, observabilité |
+| NFR-02 | P | 4 | domain,collect-browser,provenance-reference | CI de référence 10 jobs | Android réel, charge, sécurité, langues, rollback et smoke hébergé |
+## Catalogue des modules (24/24 inventoriés, tous incomplets)
+| N° | Module | Exigences liées | Reste principal |
+|---|---|---|---|
+| 01 | Executive Cockpit | PERF-04,06,ORG-05 | Vues et sources complètes |
+| 02 | Sales Performance | PERF-01..08 | Scorecards et couverture KPI |
+| 03 | Field Force | FIELD-03,04,ORG-02,03 | Rapports, tournées, validation |
+| 04 | Smart Collect | FIELD-01..04 | Types avancés et média |
+| 05 | Prospect Intelligence | CRM-02 | Attributs, SLA, round-robin |
+| 06 | Customer 360 | CRM-01,04 | Relations, timeline complète |
+| 07 | Sales Pipeline | CRM-02,03 | Attributs et cycles B2B |
+| 08 | Territory Management | ORG-01,CRM-02,FIELD-03 | Affectations et cartographie |
+| 09 | Revenue Management | REV-01 | MRR, ARR, marge, FX |
+| 10 | Commission Engine | REV-02 | Rapprochement et règles restantes |
+| 11 | Customer Success | AUTO-07 | Adoption et NPS |
+| 12 | Retention Intelligence | AUTO-03,04,07 | Réactivation confirmée |
+| 13 | Marketing Automation | CRM-06,AUTO-01,05 | Campagnes et ROI |
+| 14 | Customer Support | SUP-01 | Enquête et pièces |
+| 15 | Omnichannel | AUTO-05,SUP-01 | Canaux réels |
+| 16 | Product Intelligence | REV-01,AUTO-07,PERF-06 | Conversion, marge et objections |
+| 17 | Workflow Studio | AUTO-01..08 | Déclencheurs génériques |
+| 18 | KYC & Compliance | ORG-06,SEC-02,SUP-02 | Pièces vérifiées et conformité |
+| 19 | Document Center | SUP-02,CRM-05 | Modèles et cycle de conservation |
+| 20 | Training & Coaching | PERF-05,SUP-02 | Parcours et évaluation complète |
+| 21 | Business Intelligence | PERF-01,04,06,07 | Agrégats et vues |
+| 22 | AI Copilot | IA-01..03 | Huit assistants et évaluations |
+| 23 | Integration Hub | ARCH-03..06 | Connecteurs réels |
+| 24 | Administration & Governance | CONFIG-01..09,ORG-01,06,SEC-01,02 | Paramètres et droits exhaustifs |
+## Catalogue des studios (10/10 inventoriés, tous incomplets)
+| Studio | Exigences liées | Reste principal |
+|---|---|---|
+| Performance | PERF-01..08 | Catalogue KPI complet, scorecards et simulation |
+| Organization | ORG-01,06 | Arbre actif, postes et historique |
+| Dashboard | PERF-06,UX-01 | Éditeur graphique et drill-down |
+| Form | FIELD-01..04 | Types complexes, médias et XLSForm |
+| Commission | REV-02 | Barèmes et rapprochement |
+| Workflow | AUTO-01..08 | Générique, événementiel et fournisseurs |
+| Report | PERF-06,SUP-02 | Filtres, métriques, diffusion |
+| Territory | CRM-02,FIELD-03 | Cartographie et optimisation |
+| AI | IA-01..03 | Configuration des assistants, sécurité, métriques |
+| Integration | ARCH-03..06 | Mappings, autorisations, connecteurs |
+## Assistants (8/8 inventoriés)
+| Assistant | Acquis | Reste |
+|---|---|---|
+| Sales Coach | Aucun assistant complet prouvé | Assistant spécialisé, provenance, évaluation et sécurité |
+| Field Intelligence | Aucun assistant complet prouvé | Assistant spécialisé, provenance, évaluation et sécurité |
+| Customer Intelligence | Aide déterministe de référence | Assistant spécialisé, provenance, évaluation et sécurité |
+| Retention Agent | Aide déterministe de référence | Assistant spécialisé, provenance, évaluation et sécurité |
+| Revenue Analyst | Aucun assistant complet prouvé | Assistant spécialisé, provenance, évaluation et sécurité |
+| Compliance Agent | Aucun assistant complet prouvé | Assistant spécialisé, provenance, évaluation et sécurité |
+| Support Copilot | Aucun assistant complet prouvé | Assistant spécialisé, provenance, évaluation et sécurité |
+| Executive Intelligence | Aucun assistant complet prouvé | Assistant spécialisé, provenance, évaluation et sécurité |
+## Obligations non numérotées
+- Vision : sept piliers, douze axes, tenant SaaS autonome, FR/EN/AR RTL et multidevise — à prouver via modules, UX et configuration.
+- Section 12 : onboarding tenant, essais, offres, droits/quotas, facturation, upgrade/downgrade, export/réversibilité, fermeture, documentation et formation : BULK 1 (fonctionnel), 2 (raccordement), 4 (commercialisation). Tarifs et SLA non validés, aucun GO.
+- Section 13 : les douze portes B0..B11 de la baseline restent requises, pas de changement de périmètre. Pas de déploiement, migration, APK, message réel ou opération financière sans mandat.
+- Section 14 : arbitrages barèmes, identité, fournisseurs/budgets, tarifs/SLA, charte, réglementation à maintenir ouverts.
+## Plan de levée du BULK 1
+1. ORG-01/03 et FIELD-03/04 : organisation active et validation des rapports terrain ; réutiliser Smart Collect, agenda, droits scoped, cascade, et audit des rapports My NAXA. Tester changement de manager, révocation et refus auto-approbation.
+2. PERF-05 : scorecards commerciales, auto-évaluation, validation indépendante, contestation et plan d'amélioration ; consommer le calcul pondéré et coaching, aucun effet RH automatique.
+3. CRM-05/REV-01/02 : catalogue et remises approuvées, contrat récurrent, prévisions de revenu ; distinguer déclaration, facturation et encaissement canonique.
+4. CONFIG-01..09, PERF-01/02/06, FIELD-01 : compléter les paramètres, types et simulations des studios ; inventaire atomique des exigences et preuves positives/négatives.
+5. CRM-01/02/04/06, SUP-01/02, ORG-07 : compléter relations, pipeline, timeline, imports/exports, consentements, portail, support et documents. KYC : vérification de pièces et séparation activation à raccorder sans données sensibles dans dépôt.
+6. Décomposer chaque ligne composite en critères atomiques et prouver chacun au SHA exact. Toute dépendance BULK 2/3/4 non satisfaite reste explicite, pas de bascule V ni de clôture artificielle.
+## Références de preuve
+Workflow .github/workflows/naxa360-domain.yml : jobs domain (business-core, domain, portefeuille et extension, pilotage et produit), provenance-reference (business-reference, navigateur, projection et cascade), crm-reference (pipeline/prospect signés et navigateur), collect-reference et collect-browser (Smart Collect, Form Studio), workflow-reference (worker, publication, activation et scheduler), sales-vertical (replay LOYABLE et vente), postgres-reference, api-reference, api-postgres-reference. Les jobs ci-dessus sont vérifiés au run indiqué. Registre transversal et continuité conservent les preuves antérieures.
+## Décision
+Matrice de couverture au niveau des IDs constituée. BULK 1 NON CLÔTURÉ, NO GO commercial maintenu. Aucun autre produit, aucun déploiement.
