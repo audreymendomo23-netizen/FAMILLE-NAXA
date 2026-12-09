@@ -5,6 +5,7 @@ import {IdentityScreen} from "./identity-screen";
 import {createIdentityClient} from "./identity-client.mjs";
 import {exportConnectedJournal} from "./connected-report.mjs";
 import {createDurableTreasury,recoveryMessage} from "./durable-treasury.mjs";
+import {OfflineCapturePanel} from "./offline-capture-panel";
 import {OperationsPanel} from "./operations-panel";
 import {ConnectedBusiness} from "./connected-business";
 import {readOrganizationSubscription} from "./central-contract.mjs";
@@ -70,6 +71,7 @@ function ScopedWorkspace({context,chosen,invoke,changeSite}:any){
  <section className="k-panel"><h2>Abonnement</h2><button disabled={locked} onClick={()=>run(async()=>L(await bridge.subscription()))}>Consulter l’abonnement</button>{billing&&<><p>{billing.workspace_allowed?"Accès autorisé":"Accès indisponible"}</p>{billing.subscriptions.map((x:any)=><p key={x.id}>{x.plan_code} · {x.status} · {fmt(x.amount_xaf)}</p>)}</>}
  <h2>Budget mensuel</h2><button disabled={locked} onClick={()=>run(async()=>G(await bridge.budget(month())))}>Consulter le budget</button>{budget&&<ul>{budget.lines.map((x:any)=><li key={x.category}>{x.category} : {x.budget_xaf===null?"Non défini":fmt(x.budget_xaf)} · Charges déclarées {fmt(x.declared_expense_xaf)}</li>)}</ul>}</section>
  <section className="k-panel"><h2>Export du journal déclaratif</h2>{["pdf","xlsx"].map(f=><button key={f} disabled={locked} onClick={()=>run(async()=>{await exportConnectedJournal({appCode:"kiosko",orgId:chosen.org_id,appId:context.app_id,siteId:chosen.site_id,userId:context.actor},invoke,f);M("Export du journal effectué.")})}>{f.toUpperCase()}</button>)}<p>100 premiers enregistrements au maximum. Aucun paiement opérateur confirmé.</p></section>
+ {chosen.write&&<OfflineCapturePanel scope={{appCode:"kiosko",orgId:chosen.org_id,appId:context.app_id,siteId:chosen.site_id,userId:context.actor}} invoke={invoke} disabled={locked} onSynced={load}/>}
  <OperationsPanel scope={{appCode:"kiosko",orgId:chosen.org_id,appId:context.app_id,siteId:chosen.site_id,userId:context.actor}} invoke={invoke} disabled={locked}/>
  <ConnectedBusiness scope={{appCode:"kiosko",orgId:chosen.org_id,appId:context.app_id,siteId:chosen.site_id,userId:context.actor}} invoke={invoke} canWrite={chosen.write} sites={context.sites} onTransfer={load} onLock={setBusinessLocked} externalLock={busy||!!pending.current||!ready}/>
  <p>Les parcours non raccordés restent indisponibles. Aucun basculement automatique vers les données fictives.</p></>;

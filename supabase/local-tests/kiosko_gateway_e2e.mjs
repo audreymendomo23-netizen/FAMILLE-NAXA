@@ -152,9 +152,22 @@ try{
  const grant={...p,p_id:uid(160),p_member:member,p_expires:new Date(Date.now()+3600000).toISOString()};
  const delegated=await invoke('grant_site_delegation',grant);assert.equal(delegated.role,'manager');assert.deepEqual(await invoke('grant_site_delegation',grant),delegated);
  assert.equal(query("select count(*) from famille_core.audit_events where correlation_id='"+uid(160)+"'"),'1');await assert.rejects(invoke('grant_site_delegation',{...grant,p_id:uid(161),p_expires:'2020-01-01T00:00:00Z'}));
+ // Test the actual canonical authorization, not merely the expiry field.
+ const reviewerId='91000000-0000-0000-0000-000000000002';
+ query("update famille_core.role_assignments set status='suspended' where membership_id='"+member+"' and role_code='owner'");
+ assert.equal((await review('read_treasury',p)).site_id,site);
+ await assert.rejects(review('configure_declarations',{...cfg,p_id:uid(180)}));
+ query("update famille_core.role_assignments set starts_at=now()-interval '2 hours',expires_at=now()-interval '1 hour' where id='"+uid(160)+"'");
+ await assert.rejects(review('read_treasury',p));
  const revoked=await invoke('revoke_site_delegation',{...p,p_id:uid(160)});assert.equal(revoked.status,'revoked');assert.deepEqual(await invoke('revoke_site_delegation',{...p,p_id:uid(160)}),revoked);
- assert.equal(query("select count(*) from famille_core.audit_events where correlation_id='"+uid(160)+"'"),'2');
+ assert.equal(query("select count(*) from famille_core.audit_events where correlation_id='"+uid(160)+"'"),'2');await assert.rejects(review('read_treasury',p));
+ query("update famille_core.role_assignments set status='active' where membership_id='"+member+"' and role_code='owner'");
+ console.log('PASS RF23 RF24 actual permission expiry/revocation and audited role change');
  const lease=await invoke('issue_capture_lease',p);assert.equal(lease.permission,'capture_only');assert.deepEqual(await invoke('check_capture_lease',{...p,p_lease:lease.lease_id}),lease);await assert.rejects(review('check_capture_lease',{...p,p_lease:lease.lease_id}));
+ const capBefore=await bridge.treasury(),cap={...p,p_lease:lease.lease_id,p_id:uid(181),p_network:'OM',p_kind:'deposit',p_amount:10,p_reference:'',p_observed:capBefore.om-10,p_occurred:new Date().toISOString()};
+ assert.equal((await invoke('submit_capture_declaration',cap)).reason,'missing_reference');assert.deepEqual(await bridge.treasury(),capBefore);
+ await assert.rejects(review('submit_capture_declaration',cap));await assert.rejects(invoke('submit_capture_declaration',{...cap,p_id:uid(182),p_occurred:'2020-01-01T00:00:00Z'}));
+ console.log('PASS capture-only lease reauthorization and draft replay without balance mutation');
  const used=await invoke('use_points',{...p,p_id:uid(162),p_award:uid(125),p_points:2});assert.equal(used.cash_value_xaf,'0');assert.deepEqual(await invoke('use_points',{...p,p_id:uid(162),p_award:uid(125),p_points:2}),used);await assert.rejects(invoke('use_points',{...p,p_id:uid(163),p_award:uid(125),p_points:5}));
  const consent=await invoke('request_remote_consent',{...p,p_id:uid(164),p_ticket:uid(120),p_consent:true});assert.equal(consent.finance_access,false);assert.equal(consent.audio_enabled,false);assert.equal(consent.transport_available,false);await assert.rejects(review('request_remote_consent',{...p,p_id:uid(165),p_ticket:uid(120),p_consent:true}));
  await assert.rejects(invoke('close_support_ticket',{...p,p_id:uid(120)}));query("update famille_core.support_tickets set status='resolved' where id='"+uid(120)+"'");const closed=await invoke('close_support_ticket',{...p,p_id:uid(120)});assert.equal(closed.status,'closed');assert.deepEqual(await invoke('close_support_ticket',{...p,p_id:uid(120)}),closed);
@@ -162,6 +175,13 @@ try{
  const claim={p_org:org,p_app:app,p_id:uid(167),p_intent:uid(166),p_provider:'OM',p_reference:'SYNTH-CLAIM-167',p_amount:1000};const pendingClaim=await invoke('declare_billing_claim',claim);assert.equal(pendingClaim.status,'pending_manual_review');assert.equal(pendingClaim.amount_matches,false);assert.equal(pendingClaim.subscription_activated,false);assert.deepEqual(await invoke('declare_billing_claim',claim),pendingClaim);await assert.rejects(invoke('declare_billing_claim',{...claim,p_id:uid(168)}));
  assert.equal((await invoke('billing_claim_snapshot',{p_org:org,p_app:app})).rows[0].status,'pending_manual_review');
  console.log('PASS residual B C D E F: audited delegation, scoped capture lease, point use, support consent and closure, ambiguous claim with no activation');
+ // Independent synthetic business: one active member, one site, real role and subscription.
+ const soloOrg=uid(190),soloSite=uid(191),soloMember=uid(192),soloRole=uid(193),soloSub=uid(194),plan=query("select plan_id from famille_core.subscriptions where id='"+sub+"'");
+ query("insert into famille_core.organizations(id,legal_name,organization_type,created_by,status) values('"+soloOrg+"','Synthetic solo','retail','"+user+"','active');insert into famille_core.organization_apps(organization_id,app_id,status) values('"+soloOrg+"','"+app+"','active');insert into famille_core.locations(id,organization_id,code,name) values('"+soloSite+"','"+soloOrg+"','SOLO','Synthetic solo');insert into famille_core.memberships(id,user_id,organization_id,app_id,status) values('"+soloMember+"','"+user+"','"+soloOrg+"','"+app+"','active');insert into famille_core.role_assignments(id,membership_id,app_id,organization_id,role_code,status) values('"+soloRole+"','"+soloMember+"','"+app+"','"+soloOrg+"','owner','active');insert into famille_core.subscriptions(id,organization_id,app_id,plan_id,status,starts_at,ends_at) values('"+soloSub+"','"+soloOrg+"','"+app+"','"+plan+"','active',now()-interval '1 day',now()+interval '1 day');insert into kiosko_private.treasury(org_id,app_id,site_id,cash,om,mtn,shift_open) values('"+soloOrg+"','"+app+"','"+soloSite+"',5000,5000,5000,true)");
+ const sp={p_org:soloOrg,p_app:app,p_site:soloSite};await invoke('configure_declarations',{...sp,p_id:uid(195),p_mode:'solo',p_above:0,p_om_bps:100,p_mtn_bps:100});
+ const sc={...sp,p_id:uid(196),p_network:'OM',p_kind:'deposit',p_amount:100,p_reference:'SYNTH-SOLO-196',p_observed:4900,p_occurred:new Date().toISOString()};const sr=await invoke('declare_operation',sc);assert.equal(sr.status,'recorded_internal');assert.equal(sr.reviewer,user);assert.equal(sr.commission_estimate,1);assert.equal((await invoke('read_treasury',sp)).om,4900);assert.deepEqual(await invoke('declare_operation',sc),sr);
+ query("update famille_core.subscriptions set status='expired' where id='"+soloSub+"'");
+ console.log('PASS approved independent direct mode with one authorized member and site');
  assert.equal(context.billing_orgs[0].org_id,org);
  query("update famille_core.subscriptions set status='expired' where organization_id='"+org+"' and app_id='"+app+"'");
  const expired=await readWorkspaceContext(invoke);assert.equal(expired.sites.length,0);assert.equal(expired.billing_orgs[0].org_id,org);assert.equal((await bridge.subscription()).workspace_allowed,false);

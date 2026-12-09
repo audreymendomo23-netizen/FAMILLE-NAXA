@@ -262,6 +262,10 @@ begin
   if (select count(*) from jsonb_object_keys(p_args))<>2 or not p_args ?& array['p_org','p_app'] then raise exception 'invalid_args' using errcode='22023';end if;
   if jsonb_typeof(p_args->'p_org')<>'string' or jsonb_typeof(p_args->'p_app')<>'string' then raise exception 'invalid_arg_type' using errcode='22023';end if;
   return kiosko_private.billing_claim_snapshot((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid);
+ when 'submit_capture_declaration' then
+  if (select count(*) from jsonb_object_keys(p_args))<>11 or not p_args ?& array['p_org','p_app','p_site','p_lease','p_id','p_network','p_kind','p_amount','p_reference','p_observed','p_occurred'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if jsonb_typeof(p_args->'p_org')<>'string' or jsonb_typeof(p_args->'p_app')<>'string' or jsonb_typeof(p_args->'p_site')<>'string' or jsonb_typeof(p_args->'p_lease')<>'string' or jsonb_typeof(p_args->'p_id')<>'string' or jsonb_typeof(p_args->'p_network')<>'string' or jsonb_typeof(p_args->'p_kind')<>'string' or jsonb_typeof(p_args->'p_amount')<>'number' or jsonb_typeof(p_args->'p_reference')<>'string' or jsonb_typeof(p_args->'p_observed')<>'number' or jsonb_typeof(p_args->'p_occurred')<>'string' then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.submit_capture_declaration((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_lease')::uuid,(p_args->>'p_id')::uuid,(p_args->>'p_network')::text,(p_args->>'p_kind')::text,(p_args->>'p_amount')::bigint,(p_args->>'p_reference')::text,(p_args->>'p_observed')::bigint,(p_args->>'p_occurred')::timestamptz);
  else raise exception 'unknown_operation' using errcode='22023';
  end case;
 end;

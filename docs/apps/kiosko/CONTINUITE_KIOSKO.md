@@ -254,3 +254,6 @@ B: délégation manager limitée à site, échéance max 7 jours, retrait et aud
 
 ### Raccordement déclaratif multiplateforme
 Portage natif du formulaire de déclaration (9 natures, référence facultative, solde observé et date), contrat exact et stockage durable Room/Keystore existant, lecture registre. Pas de revue native ou de capture offline native attestée. Masquage ancien parcours cash/float Web et Android via indicateur serveur declarative_enabled, ouverture/clôture et rejeu préservés. Tests natifs et régression à qualifier. Aucun SMS/production.
+
+### Capture hors réseau, délégation réelle et mode indépendant
+Lease serveur capture 8 h (candidat), brouillon Web AES-GCM/IndexedDB sans écriture locale, un slot scope/acteur, horloge recul détectée dans session, restauration après reconnexion, RPC atomique contrôle lease + déclaration, pas de suppression sans reçu. Formulaire connecté garde capture pendant perte réseau ; pas de boot PWA offline, expiration/renouvellement et restauration nouvel appareil non résolus, pas de capture Android offline. Tests Node et HTTP/PG ajoutés. Tests synthétiques mode solo réel et permissions manager expirées/révoquées avec audit, à qualifier. Aucun SMS ni production.

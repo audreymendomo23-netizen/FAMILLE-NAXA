@@ -131,4 +131,16 @@ begin
 end $body$;
 revoke all on function kiosko_private.grant_site_delegation(uuid,uuid,uuid,uuid,uuid,timestamptz),kiosko_private.revoke_site_delegation(uuid,uuid,uuid,uuid),kiosko_private.issue_capture_lease(uuid,uuid,uuid),kiosko_private.check_capture_lease(uuid,uuid,uuid,uuid),kiosko_private.use_points(uuid,uuid,uuid,uuid,uuid,bigint),kiosko_private.close_support_ticket(uuid,uuid,uuid,uuid),kiosko_private.request_remote_consent(uuid,uuid,uuid,uuid,uuid,boolean),kiosko_private.declare_billing_claim(uuid,uuid,uuid,uuid,text,text,bigint),kiosko_private.billing_claim_snapshot(uuid,uuid) from public,anon,authenticated;
 grant execute on function kiosko_private.grant_site_delegation(uuid,uuid,uuid,uuid,uuid,timestamptz),kiosko_private.revoke_site_delegation(uuid,uuid,uuid,uuid),kiosko_private.issue_capture_lease(uuid,uuid,uuid),kiosko_private.check_capture_lease(uuid,uuid,uuid,uuid),kiosko_private.use_points(uuid,uuid,uuid,uuid,uuid,bigint),kiosko_private.close_support_ticket(uuid,uuid,uuid,uuid),kiosko_private.request_remote_consent(uuid,uuid,uuid,uuid,uuid,boolean),kiosko_private.declare_billing_claim(uuid,uuid,uuid,uuid,text,text,bigint),kiosko_private.billing_claim_snapshot(uuid,uuid) to authenticated;
+-- Atomic reauthentication and lease check. Offline capture never mutates local balances.
+create function kiosko_private.submit_capture_declaration(p_org uuid,p_app uuid,p_site uuid,p_lease uuid,p_id uuid,p_network text,p_kind text,p_amount bigint,p_reference text,p_observed bigint,p_occurred timestamptz) returns jsonb
+language plpgsql security definer set search_path=pg_catalog as $body$
+declare l jsonb;
+begin
+ perform 1 from kiosko_private.treasury where org_id=p_org and app_id=p_app and site_id=p_site for update;
+ l:=kiosko_private.check_capture_lease(p_org,p_app,p_site,p_lease);
+ if p_occurred is null or p_occurred<(l->>'issued_at')::timestamptz or p_occurred>(l->>'expires_at')::timestamptz then raise exception 'capture_outside_lease' using errcode='22023';end if;
+ return kiosko_private.declare_operation(p_org,p_app,p_site,p_id,p_network,p_kind,p_amount,p_reference,p_observed,p_occurred);
+end $body$;
+revoke all on function kiosko_private.submit_capture_declaration(uuid,uuid,uuid,uuid,uuid,text,text,bigint,text,bigint,timestamptz) from public,anon,authenticated;
+grant execute on function kiosko_private.submit_capture_declaration(uuid,uuid,uuid,uuid,uuid,text,text,bigint,text,bigint,timestamptz) to authenticated;
 commit;
