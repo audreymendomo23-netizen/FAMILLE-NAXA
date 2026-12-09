@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {emptyBusinessState,applyBusinessCommand} from './business-core.mjs';
+import {allocateCommission} from './commission-allocation.mjs';
+const ctx={tenantId:'A',workspaceId:'W',actorId:'a',now:'2026-12-09T10:00:00.000Z',capabilities:['finance-estimate','finance-approve','config-author','config-approve']},b={...ctx,actorId:'b'},c={...ctx,actorId:'c'};
+const start='2026-11-01T00:00:00.000Z',end='2026-12-01T00:00:00.000Z',asOf='2026-12-03T00:00:00.000Z',knownAt='2026-12-05T00:00:00.000Z';
+const config={commercialId:'alice',productId:'P',currency:'XAF',rounding:'half_up',bands:[{upToMinor:null,rateBps:1000}],minimumNetCount:'1',bonusMinor:'0',bonusNetCount:'1',capMinor:null,validFrom:start,validTo:null};
+const allocation={commercialId:'alice',productId:'P',currency:'XAF',periodStart:'2026-11-01',periodEnd:'2026-12-01',fixedMinor:'100000',eligibleIntervals:[{start:'2026-11-16',end:'2026-12-01'}],rounding:'half_up',shares:[{beneficiaryId:'alice',weightBps:3333},{beneficiaryId:'bob',weightBps:6667}]};
+let s=emptyBusinessState(),i=0,n=0;
+const run=async(action,data,actor=ctx,ports={})=>{const x=await applyBusinessCommand(s,actor,{action,data,requestId:'r'+(++i)},ports);s=x.state;return x.result};
+const publish=async(id,kind,value)=>{await run('policy-save',{id,kind,version:1,value});await run('policy-publish',{id,version:1},b)};
+const project=async(_ctx,q)=>({status:'OK',tenantId:'A',commercialId:'alice',productId:'P',currency:'XAF',coverageId:q.knownAt===knownAt?'first':'second',netMinor:q.knownAt===knownAt?'1010':'0',netCount:q.knownAt===knownAt?'1':'0',eventRefs:q.knownAt===knownAt?[['billing','s','sale.confirmed']]:[['billing','s','sale.confirmed'],['billing','r','sale.reversed']]});
+async function check(name,f){await f();n++;console.log('PASS',name)}
+await publish('tier','commission',config);await publish('split','commission-allocation',allocation);
+await run('commission-estimate',{id:'entry',policyId:'tier',version:1,periodStart:start,periodEnd:end,asOf,knownAt},ctx,{project});
+await check('allocation preserves exact pool and prorates fixed separately',async()=>{const r=await run('commission-allocate',{id:'entry',policyId:'split',version:1});assert.equal(r.allocation.fixedProratedMinor,'50000');assert.deepEqual(r.allocation.beneficiaries.map(x=>x.amountMinor),['34','67']);assert.equal(r.allocation.commissionPoolMinor,'101');assert.equal(r.allocation.requiresApproval,true)});
+await check('duplicate allocation refused',()=>assert.rejects(()=>run('commission-allocate',{id:'entry',policyId:'split',version:1}),/ALREADY_ALLOCATED/));
+await check('weight imbalance and overlapping intervals refused',async()=>{await assert.rejects(()=>run('policy-save',{id:'bad',kind:'commission-allocation',version:1,value:{...allocation,shares:[{beneficiaryId:'a',weightBps:1}]}}),/INVALID_ALLOCATION_CONFIGURATION/);await assert.rejects(()=>run('policy-save',{id:'bad',kind:'commission-allocation',version:1,value:{...allocation,eligibleIntervals:[{start:'2026-11-01',end:'2026-11-20'},{start:'2026-11-19',end:'2026-12-01'}]}}),/INVALID_ALLOCATION_CONFIGURATION/)});
+await check('allocation cannot cross currency or time period',()=>assert.throws(()=>allocateCommission({commercialId:'alice',productId:'P',estimate:s.commissions[0].estimate,configuration:{...allocation,currency:'EUR'}}),/ALLOCATION_SCOPE_MISMATCH/));
+await run('commission-validate',{id:'entry',reason:'Reviewed'},b);
+const adjustment={id:'entry',adjustmentId:'adjust',asOf:'2026-12-06T00:00:00.000Z',knownAt:'2026-12-07T00:00:00.000Z',reason:'Canonical reversal'};
+await check('adjustment is based on new canonical coverage not client money',async()=>{await assert.rejects(()=>run('commission-adjust',{...adjustment,knownAt},ctx,{project}),/STALE_REVISION/);const r=await run('commission-adjust',adjustment,ctx,{project});assert.equal(r.deltaMinor,'-101');assert.equal(s.commissions[0].estimate.estimatedMinor,'101');assert.equal(s.commissions.length,1)});
+await check('approval separated and audit retained',async()=>{const d={id:'entry',adjustmentId:'adjust',decision:'approve',reason:'Verified reversal'};await assert.rejects(()=>run('commission-adjust-approve',d,ctx),/SELF_APPROVAL/);await run('commission-adjust-approve',d,c);const item=s.commissions[0];assert.equal(item.estimate.estimatedMinor,'0');assert.equal(item.adjustments[0].previous.estimatedMinor,'101');assert.equal(item.allocations[0].status,'superseded');assert.equal(item.status,'validated');assert.equal(s.commissions.length,1)});
+await check('historical allocation remains and new preview uses adjusted amount',async()=>{const r=await run('commission-allocate',{id:'entry',policyId:'split',version:1});assert.equal(r.allocation.commissionPoolMinor,'0');assert.equal(s.commissions[0].allocations.length,2)});
+console.log('NAXA360_COMMISSION_ALLOCATION_PASS '+n);

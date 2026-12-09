@@ -30,12 +30,14 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
  function render(){if(!state||locked)return;body.replaceChildren();nav.replaceChildren();const visible=modules().filter(x=>x[2]);if(!visible.some(x=>x[0]===active))active=visible[0]?.[0]??null;
  for(const [key,label] of visible){const b=el('button',label);b.type='button';b.setAttribute('aria-pressed',String(active===key));b.onclick=()=>{active=key;render()};nav.append(b)}
  if(active==='customer'){
-  list('Clients et organisations',state.parties,p=>p.name+' · '+p.kind);list('Contacts',state.contacts,p=>p.name+' · '+p.partyId);
+  list('Clients et organisations',state.parties,p=>p.name+' · '+p.kind);
+  if(state.accessMode==='scoped')list('Portefeuilles',state.portfolio,p=>p.partyId+' · '+(p.ownerId??'Sans propriétaire')+' · v'+p.revision);list('Contacts',state.contacts,p=>p.name+' · '+p.partyId);
   form('Ajouter un client',[['kind','Type','select',[['person','Personne'],['organization','Organisation']]],['name','Nom'],['sourceOptional','Référence source (facultatif)']],'party-create',v=>({id:newId(),kind:v.kind,name:v.name,sourceRef:v.sourceOptional||null}));
   form('Ajouter un contact',[['partyId','Client','select',opt(activeParties())],['name','Nom'],['emailOptional','Email (facultatif)','email'],['phoneOptional','Téléphone international (facultatif)']],'contact-create',v=>({id:newId(),partyId:v.partyId,name:v.name,email:v.emailOptional||null,phone:v.phoneOptional||null}));
   form('Ajouter une note',[['partyId','Client','select',opt(activeParties())],['note','Note']],'party-note',v=>v);
    form('Regrouper deux fiches',[['sourceId','Fiche doublon','select',opt(activeParties())],['targetId','Fiche principale','select',opt(activeParties())],['reason','Motif']],'party-merge',v=>({id:newId(),...v}));
   form('Rétablir une fiche',[['id','Regroupement','select',(state.partyLinks??[]).filter(x=>x.status==='active').map(x=>[x.id,x.sourceId+' → '+x.targetId])],['reason','Motif']],'party-restore',v=>v);
+  if(state.accessMode==='scoped'&&has('portfolio-admin'))for(const [action,label] of [['portfolio-transfer','Transférer un portefeuille'],['portfolio-share','Partager une fiche'],['portfolio-revoke','Révoquer un partage']])form(label,[['partyId','Client','select',opt(activeParties())],['actorId','Commercial','select',state.eligibleOwners],['reason','Motif']],action,v=>({...v,expectedRevision:state.portfolio.find(p=>p.partyId===v.partyId)?.revision??0}));
   form('Consulter la fiche 360',[['partyId','Client','select',opt(activeParties())]],'party-timeline',v=>v);
  }else if(active==='support'){
   list('Tickets',state.tickets,t=>t.subject+' · '+t.status+' · échéance '+t.resolutionDueAt+' · SLA '+(t.sla?.resolution??'')+' · '+(t.assigneeId??'Non attribué'));
@@ -61,8 +63,13 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
   }
   if(has('config-approve'))form('Publier une configuration',[['policy','Brouillon','select',state.policies.filter(p=>p.status==='draft').map(p=>[p.id+'|'+p.version,p.id+' v'+p.version])]],'policy-publish',v=>{const [id,version]=v.policy.split('|');return {id,version:Number(version)}});
  }else if(active==='commission'){
-  list('Journal des commissions',state.commissions,x=>x.commercialId+' · '+x.estimate.estimatedMinor+' '+x.estimate.currency+' · '+x.status);
+  list('Journal des commissions',state.commissions,x=>x.commercialId+' · '+x.estimate.estimatedMinor+' '+x.estimate.currency+' · '+x.status+(x.pendingAdjustment?' · régularisation '+x.pendingAdjustment.deltaMinor:''));
   if(has('finance-estimate'))form('Estimer les commissions',[['policy','Barème publié','select',policies('commission')],['periodStart','Début UTC','datetime-local'],['periodEnd','Fin UTC','datetime-local'],['asOf','Date de référence UTC','datetime-local'],['knownAt','Date de connaissance UTC','datetime-local']],'commission-estimate',v=>({id:newId(),...selectPolicy(v.policy),periodStart:at(v.periodStart),periodEnd:at(v.periodEnd),asOf:at(v.asOf),knownAt:at(v.knownAt)}));
+  if(has('finance-estimate')){
+   form('Répartir une commission',[['id','Commission','select',opt(state.commissions.filter(x=>['estimated','validated'].includes(x.status)),'id','commercialId')],['policy','Règle publiée','select',policies('commission-allocation')]],'commission-allocate',v=>({id:v.id,...selectPolicy(v.policy)}));
+   form('Proposer une régularisation',[['id','Commission','select',opt(state.commissions.filter(x=>['validated','contested'].includes(x.status)&&!x.pendingAdjustment),'id','commercialId')],['asOf','Date de référence UTC','datetime-local'],['knownAt','Date de connaissance UTC','datetime-local'],['reason','Motif']],'commission-adjust',v=>({id:v.id,adjustmentId:newId(),asOf:at(v.asOf),knownAt:at(v.knownAt),reason:v.reason}));
+  }
+  if(has('finance-approve'))form('Décider une régularisation',[['id','Commission','select',opt(state.commissions.filter(x=>x.pendingAdjustment),'id','commercialId')],['decision','Décision','select',[['approve','Approuver'],['reject','Refuser']]],['reason','Motif']],'commission-adjust-approve',v=>({...v,adjustmentId:state.commissions.find(x=>x.id===v.id).pendingAdjustment.id}));
   if(has('finance-approve'))for(const [action,label] of [['commission-validate','Valider une commission'],['commission-contest','Contester une commission']])form(label,[['id','Commission','select',opt(state.commissions.filter(x=>action==='commission-validate'?x.status==='estimated':['estimated','validated'].includes(x.status)),'id','commercialId')],['reason','Motif'] ],action,v=>v);
  }else if(active==='workflow'){
   list('Simulations',state.workflowRuns,x=>x.partyId+' · '+(x.status==='STAGED'?'File préparée : '+x.staged.status:x.plan.status+' · '+x.plan.jobs.length+' relance(s) simulée(s)'));
