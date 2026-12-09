@@ -115,6 +115,20 @@ class B2CommunicationInstrumentedTest {
   compose.onNodeWithText("Confirmer",substring=false).performClick()
   compose.waitUntil(10000){deleted.get()&&compose.onAllNodesWithText("Fixture message",substring=false).fetchSemanticsNodes().isEmpty()}
  }
+ @Test fun companyAnnouncementWaitsForItsOwnPermissions(){
+  val s=session();val gateway=AuthGateway(context,"https://127.0.0.1/widemeet-auth");val pid=UUID.randomUUID().toString();val entered=AtomicBoolean(false);val release=AtomicBoolean(false);val published=AtomicBoolean(false)
+  fun post()=JSONObject().put("id",pid).put("author_id",member).put("display_name","Fixture author").put("created_at","2026-11-28T12:00:00Z").put("body",if(published.get())"Fixture announcement" else "Fixture news").put("comment_count",0)
+  val transport:suspend(String,JSONObject)->JSONObject={action,d->when(action){
+   "list"->{if(d.getString("kind")=="announcement"){entered.set(true);while(!release.get())delay(50);if(published.get())rows(post()).put("can_publish",true)else rows().put("can_publish",true)}else rows(post()).put("can_publish",true)}
+   "publish"->{assertEquals("announcement",d.getString("kind"));assertEquals("Fixture announcement",d.getString("body"));assertFalse(d.has("poll_options"));published.set(true);JSONObject().put("created",true)}
+   else->throw IllegalArgumentException(action)
+  }}
+  compose.setContent{MaterialTheme{Column(Modifier.verticalScroll(rememberScrollState())){CompanyFeed(false,gateway,s,transport=transport)}}}
+  awaitText("Fixture news");compose.onNodeWithText("Annonces",substring=false).performScrollTo().performClick()
+  try{compose.waitUntil(10000){entered.get()};compose.onNodeWithText("Votre annonce",substring=false).assertDoesNotExist();compose.onNodeWithText("Fixture news",substring=false).assertDoesNotExist()}finally{release.set(true)}
+  awaitText("Votre annonce");compose.onNodeWithText("Votre annonce").performScrollTo().performTextInput("Fixture announcement");compose.onNodeWithText("Publier",substring=false).performScrollTo().performClick()
+  compose.waitUntil(10000){published.get()};awaitText("Fixture announcement")
+ }
  @Test fun companyCommentRetryKeepsCommittedIdentity(){
   val s=session();val gateway=AuthGateway(context,"https://127.0.0.1/widemeet-auth");val pid=UUID.randomUUID().toString();val attempts=java.util.concurrent.CopyOnWriteArrayList<String>();val committed=AtomicBoolean(false)
   fun post()=JSONObject().put("id",pid).put("author_id",peer).put("display_name","Fixture author").put("created_at","2026-11-28T12:00:00Z").put("body","Fixture post").put("comment_count",if(committed.get())1 else 0)
