@@ -16,6 +16,8 @@ on:
       - 'apps/web/campus237/server/grades-p04-lab.mjs'
       - 'apps/web/campus237/server/community-p04-lab.mjs'
       - 'apps/web/campus237/server/recovery-p04-lab.mjs'
+      - 'apps/web/campus237/server/portfolio-p04-lab.mjs'
+      - 'apps/web/campus237/server/gate-transport-p04-lab.mjs'
       - 'apps/web/naxa-hotel/server/identity-vault-p04-lab.mjs'
       - 'apps/web/naxa-hotel/server/folio-p04-lab.mjs'
       - 'apps/web/naxa-hotel/server/loyalty-p04-lab.mjs'
