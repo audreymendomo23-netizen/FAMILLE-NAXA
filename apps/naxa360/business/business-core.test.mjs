@@ -215,7 +215,7 @@ await check('organization plan rejects cycles and grants no authority',async()=>
 await check('dashboard layout orders authorized canonical KPI results without denied labels',async()=>{
  const catalog=[{id:'a',label:'Visible',type:'target',subjectId:'a',scope:{productId:'P'}},{id:'b',label:'Secret',type:'target',subjectId:'b',scope:{productId:'P'}}];await publish('layout-kpi','kpi',{profile:'commercial',catalog});
  await publish('layout','dashboard-layout',{profile:'commercial',kpi:{id:'layout-kpi',version:1},sections:[{id:'main',label:'Main',metricIds:['b','a']}]});
- const result=await run('dashboard-layout-read',{policyId:'layout',version:1,asOf:now},ctx,{preview:async q=>q.subjectId==='b'?{code:403}:{code:200,body:{status:'PREVIEW',policyId:'target',policyVersion:1,calculation:{status:'OK',achievementBps:'5000',met:false,remaining:5}}}});
+ const result=await run('dashboard-layout-read',{policyId:'layout',version:1,asOf:now},ctx,{preview:async (_ctx,q)=>q.subjectId==='b'?{code:403}:{code:200,body:{status:'PREVIEW',policyId:'target',policyVersion:1,calculation:{status:'OK',achievementBps:'5000',met:false,remaining:5}}}});
  assert.equal(result.excludedCount,1);assert.equal(result.sections[0].rows[0].id,'a');assert.equal(JSON.stringify(result).includes('Secret'),false);
 });
 await check('integration diagnostic rechecks native read and rule briefs respect CRM scope',async()=>{
@@ -224,5 +224,43 @@ await check('integration diagnostic rechecks native read and rule briefs respect
  await assert.rejects(()=>run('integration-prospect-check',q,ctx,{prospect:async()=>({...source,sourceEventId:'other'})}),/FORBIDDEN/);
  const brief={partyId:'org',assistant:'Customer Intelligence'};assert.equal((await run('decision-brief',brief)).classification,'DETERMINISTIC_RULES_NOT_AI_MODEL');
  await assert.rejects(()=>run('decision-brief',brief,{...ctx,accessMode:'scoped',objectGrants:[]}),/FORBIDDEN/);
+});
+
+await check('KYC evidence checklist requires scoped independent review and expiry',async()=>{
+ await publish('kyc','kyc-checklist',{productId:'P',requiredEvidence:[{id:'identity',label:'Identity reference'}],validDays:30});
+ const c={...ctx,accessMode:'scoped',capabilities:['kyc-submit','kyc-review'],objectGrants:[{partyId:'org',capability:'kyc-submit'},{partyId:'org',capability:'kyc-review'}]};
+ const d={id:'kyc-case',partyId:'org',policyId:'kyc',version:1,evidence:[{kindId:'identity',referenceId:'synthetic-proof'}]};
+ await assert.rejects(()=>run('kyc-submit',d,{...c,accessMode:'workspace'}),/FORBIDDEN/);
+ await assert.rejects(()=>run('kyc-submit',{...d,evidence:[]},c),/INVALID_INPUT/);
+ await run('kyc-submit',d,c,{},'kyc-once');
+ const review={id:d.id,partyId:d.partyId,policyId:d.policyId,version:1,expectedRevision:1,decision:'approve',reason:'Reviewed'};
+ await assert.rejects(()=>run('kyc-review',review,c),/SELF_APPROVAL/);
+ const reviewer={...c,actorId:'b',capabilities:['kyc-review'],objectGrants:[{partyId:'org',capability:'kyc-review'}]};
+ await run('kyc-review',review,reviewer);
+ assert.equal(businessView(s,ctx).kycCases.length,0);assert.equal(businessView(s,{...reviewer,objectGrants:[]}).kycCases.length,0);
+ assert.equal(businessView(s,{...reviewer,now:'2027-01-06T00:00:00.000Z'}).kycCases[0].effectiveStatus,'expired');
+ await assert.rejects(()=>run('kyc-submit',d,{...c,objectGrants:[]},{},'kyc-once'),/FORBIDDEN/);
+});
+await check('catalogue quote uses published prices not client prices and preserves provenance',async()=>{
+ await publish('products','product-catalogue',{currency:'XAF',items:[{id:'service',label:'Service',unitMinor:'1250',active:true},{id:'retired',label:'Retired',unitMinor:'1',active:false}]});
+ const d={id:'catalogue-quote',partyId:'org',policyId:'products',version:1,title:'Proposal',items:[{itemId:'service',quantity:3}]};
+ await assert.rejects(()=>run('catalogue-quote',{...d,items:[{itemId:'service',quantity:3,unitMinor:'1'}]}),/INVALID_INPUT/);
+ await assert.rejects(()=>run('catalogue-quote',{...d,items:[{itemId:'retired',quantity:1}]}),/CONFIGURATION_REQUIRED/);
+ assert.equal((await run('catalogue-quote',d)).totalMinor,'3750');
+ assert.equal(s.documents.find(x=>x.id===d.id).catalogueRef.id,'products');
+});
+await check('published support knowledge is searchable only with support rights',async()=>{
+ await publish('faq','support-knowledge',{articles:[{id:'faq1',category:'general',title:'Renewal',body:'Review the authorized source.'}]});
+ const d={policyId:'faq',version:1,query:'renewal',category:null};
+ assert.equal((await run('knowledge-search',d)).articles.length,1);
+ await assert.rejects(()=>run('knowledge-search',d,{...ctx,capabilities:['crm']}),/FORBIDDEN/);
+});
+await check('ticket reopening preserves the original closed SLA cycle and starts new clocks',async()=>{
+ await publish('reopen-sla','sla',{category:'general',priority:'normal',responseMinutes:30,resolutionMinutes:60});
+ const d={id:'reopen-ticket',partyId:'org',subject:'Issue',category:'general',priority:'normal',policyId:'reopen-sla',version:1};
+ await run('ticket-create',d);await run('ticket-reply',{id:d.id,body:'Answer'});await run('ticket-close',{id:d.id,reason:'Resolved'});
+ const next={...ctx,now:'2026-12-07T00:00:00.000Z'},u={id:d.id,reason:'New evidence',policyId:d.policyId,version:1,expectedCycle:1};
+ await run('ticket-reopen',u,next);const t=s.tickets.find(x=>x.id===d.id);assert.equal(t.cycle,2);assert.equal(t.closedCycles[0].closedAt,now);assert.equal(t.responseDueAt,'2026-12-07T00:30:00.000Z');assert.equal(t.firstResponseAt,undefined);assert.equal(t.messages.length,1);
+ await assert.rejects(()=>run('ticket-reopen',u,next),/INVALID_TRANSITION/);
 });
 console.log('NAXA360_BUSINESS_CORE_PASS '+n);

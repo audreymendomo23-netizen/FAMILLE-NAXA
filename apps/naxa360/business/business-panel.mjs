@@ -14,7 +14,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
  let state=null,locked=false,busy=false,active=null,pending=null;const reportUrls=new Set();const clearReports=()=>{for(const u of reportUrls)URL.revokeObjectURL(u);reportUrls.clear()};
  const has=(...caps)=>caps.some(c=>state?.capabilities.includes(c));
  const modules=()=>[
- ['customer','Customer 360',has('crm')],['support','Assistance et SLA',has('support')],['documents','Devis et contrats',has('documents')],
+ ['customer','Customer 360',has('crm')],['kyc','Conformité et KYC',state?.accessMode==='scoped'&&has('kyc-submit','kyc-review')],['support','Assistance et SLA',has('support')],['documents','Devis et contrats',has('documents')],
  ['config','Studios de configuration',has('config-author','config-approve')],['commission','Commissions',has('finance-estimate','finance-approve')],
  ['workflow','Relances et simulation',has('workflow')],['coaching','Formation et coaching',has('coaching-admin','commercial','supervisor','manager','director')],['cockpit','Cockpits commerciaux',has('commercial','supervisor','manager','director')]];
  function list(title,rows,format){body.append(el('h3',title));if(!rows.length)body.append(el('p','Aucun élément.'));for(const r of rows)body.append(el('p',format(r)))}
@@ -95,7 +95,18 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
   form('Rétablir une fiche',[['id','Regroupement','select',(state.partyLinks??[]).filter(x=>x.status==='active').map(x=>[x.id,x.sourceId+' → '+x.targetId])],['reason','Motif']],'party-restore',v=>v);
   if(state.accessMode==='scoped'&&has('portfolio-admin'))for(const [action,label] of [['portfolio-transfer','Transférer un portefeuille'],['portfolio-share','Partager une fiche'],['portfolio-revoke','Révoquer un partage']])form(label,[['partyId','Client','select',opt(activeParties())],['actorId','Commercial','select',state.eligibleOwners],['reason','Motif']],action,v=>({...v,expectedRevision:state.portfolio.find(p=>p.partyId===v.partyId)?.revision??0}));
   form('Consulter la fiche 360',[['partyId','Client','select',opt(activeParties())]],'party-timeline',v=>v);
+ }else if(active==='kyc'){
+  list('Dossiers de conformité',state.kycCases??[],x=>x.partyId+' · '+x.productId+' · '+x.effectiveStatus);
+  if(has('kyc-submit'))for(const p of state.availablePolicies.filter(x=>x.kind==='kyc-checklist')){
+   form('Soumettre le dossier — '+p.id,[['partyId','Client','select',opt(activeParties())],...p.catalogue.requiredEvidence.map(x=>['e:'+x.id,x.label+' — référence'])],'kyc-submit',v=>({id:newId(),partyId:v.partyId,policyId:p.id,version:p.version,evidence:p.catalogue.requiredEvidence.map(x=>({kindId:x.id,referenceId:v['e:'+x.id]}))}));
+  }
+  if(has('kyc-review'))for(const x of (state.kycCases??[]).filter(x=>x.status==='pending')){
+   list('Références du dossier — '+x.id,x.evidence,e=>e.kindId+' · '+e.referenceId);
+   form('Examiner — '+x.id,[['decision','Décision','select',[['approve','Approuver'],['reject','Rejeter'],['return','À compléter']]],['reason','Motif']],'kyc-review',v=>({id:x.id,partyId:x.partyId,policyId:x.policyId,version:x.version,expectedRevision:x.revision,...v}));
+  }
  }else if(active==='support'){
+  for(const p of state.availablePolicies.filter(x=>x.kind==='support-knowledge'))form('Rechercher dans la base — '+p.id,[['queryOptional','Recherche']],'knowledge-search',v=>({policyId:p.id,version:p.version,query:v.queryOptional,category:null}));
+  for(const t of state.tickets.filter(x=>x.status==='closed'))form('Réouvrir — '+t.subject,[['policy','SLA publié','select',policies('sla')],['reason','Motif']],'ticket-reopen',v=>({id:t.id,...selectPolicy(v.policy),expectedCycle:t.cycle??1,reason:v.reason}));
   list('Tickets',state.tickets,t=>t.subject+' · '+t.status+' · échéance '+t.resolutionDueAt+' · SLA '+(t.sla?.resolution??'')+' · '+(t.assigneeId??'Non attribué'));
   form('Ouvrir un ticket',[['partyId','Client','select',opt(activeParties())],['subject','Objet'],['category','Catégorie'],['priority','Priorité'],['policy','SLA publié','select',policies('sla')]],'ticket-create',v=>({id:newId(),partyId:v.partyId,subject:v.subject,category:v.category,priority:v.priority,...selectPolicy(v.policy)}));
   const open=opt(state.tickets.filter(t=>t.status==='open'),'id','subject');
@@ -106,6 +117,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
   form('Répondre',[['id','Ticket','select',open],['body','Réponse']],'ticket-reply',v=>v);
   form('Clôturer',[['id','Ticket','select',open],['reason','Motif']],'ticket-close',v=>v);
  }else if(active==='documents'){
+  for(const p of state.availablePolicies.filter(x=>x.kind==='product-catalogue'))form('Devis depuis catalogue — '+p.id,[['partyId','Client','select',opt(activeParties())],['title','Titre'],['itemId','Prestation','select',p.catalogue.items.filter(x=>x.active).map(x=>[x.id,x.label+' · '+x.unitMinor+' '+p.catalogue.currency])],['quantity','Quantité','number']],'catalogue-quote',v=>({id:newId(),partyId:v.partyId,policyId:p.id,version:p.version,title:v.title,items:[{itemId:v.itemId,quantity:numeric(v.quantity)}]}));
   list('Documents',state.documents,d=>d.title+' · v'+d.version+' · '+d.totalMinor+' '+d.currency+' · '+d.status);
   form('Créer un devis ou contrat',[['partyId','Client','select',opt(activeParties())],['kind','Type','select',[['quote','Devis'],['contract','Contrat']]],['title','Titre'],['currency','Devise'],['label','Prestation'],['quantity','Quantité','number'],['unitMinor','Prix unitaire (unités mineures)']],'document-draft',v=>({id:newId(),partyId:v.partyId,kind:v.kind,version:1,title:v.title,currency:v.currency,lines:[{label:v.label,quantity:numeric(v.quantity),unitMinor:v.unitMinor}]}));
   for(const [action,label] of [['portal-share','Partager avec le client'],['portal-unshare','Retirer du portail']])form(label,[['doc','Document émis','select',state.documents.filter(d=>['issued','accepted','declined'].includes(d.status)).map(d=>[d.id+'|'+d.version,d.title])]],action,v=>{const [id,version]=v.doc.split('|');return {id,version:Number(version)}});
@@ -133,6 +145,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
    form('Règle de relance',[...base,['productId','Produit'],['validFrom','Début UTC','datetime-local'],['validToOptional','Fin UTC (facultatif)','datetime-local'],['maxSourceAgeDays','Fraîcheur maximale (jours)','number'],['state','État','select',['dormant','inactive']],['delayDays','Délai (jours)','number'],['channel','Canal','select',['internal','email','sms','whatsapp']],['recipient','Destinataire','select',['owner','supervisor','customer']]],'policy-save',v=>({id:v.id,kind:'workflow',version:numeric(v.version),value:{productId:v.productId,validFrom:at(v.validFrom),validTo:v.validToOptional?at(v.validToOptional):null,maxSourceAgeDays:numeric(v.maxSourceAgeDays),rules:[{ruleId:newId(),state:v.state,delayDays:numeric(v.delayDays),channel:v.channel,recipient:v.recipient}]}}));
    form('Catalogue KPI',[...base,['profile','Profil','select',['commercial','supervisor','manager','director']],['label','Indicateur'],['type','Mesure','select',['target','commission','score','lifecycle']],['subjectId','Périmètre'],['productId','Produit']],'policy-save',v=>({id:v.id,kind:'kpi',version:numeric(v.version),value:{profile:v.profile,catalog:[{id:newId(),label:v.label,type:v.type,subjectId:v.subjectId,scope:{productId:v.productId}}]}}));
    form('Catalogue CRM',[...base,['segments','Segments JSON (id, label)'],['taskKinds','Types de tâches JSON (id, label)'],['priorities','Priorités JSON (id, label)']],'policy-save',v=>({id:v.id,kind:'crm-catalogue',version:numeric(v.version),value:{segments:JSON.parse(v.segments),taskKinds:JSON.parse(v.taskKinds),priorities:JSON.parse(v.priorities)}}));
+   for(const [kind,label] of [['kyc-checklist','Configuration KYC'],['product-catalogue','Catalogue produits/services'],['support-knowledge','Base de connaissances support']])form(label,[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind,version:numeric(v.version),value:JSON.parse(v.configuration)}));
    form('Règles de qualification',[...base,['weights','Pondérations JSON (10000 au total)'],['bands','Seuils JSON (minBps, segmentId)']],'policy-save',v=>({id:v.id,kind:'crm-qualification',version:numeric(v.version),value:{weights:JSON.parse(v.weights),bands:JSON.parse(v.bands)}}));
    form('Territory Studio',[...base,['territories','Territoires JSON (id, label, owners)']],'policy-save',v=>({id:v.id,kind:'territory-routing',version:numeric(v.version),value:{territories:JSON.parse(v.territories)}}));
    form('Configuration satisfaction et fidélisation',[...base,['productId','Produit'],['scaleMax','Note maximale','number'],['satisfiedAt','Seuil satisfait','number'],['riskAtOrBelow','Seuil de risque inclusif','number'],['maxAgeDays','Fraîcheur maximale (jours)','number'],['catalogueId','Catalogue CRM'],['catalogueVersion','Version catalogue','number'],['kindId','Type de tâche'],['priorityId','Priorité'],['delayDays','Délai du suivi (jours)','number']],'policy-save',v=>({id:v.id,kind:'satisfaction',version:numeric(v.version),value:{productId:v.productId,scaleMax:numeric(v.scaleMax),satisfiedAt:numeric(v.satisfiedAt),riskAtOrBelow:numeric(v.riskAtOrBelow),maxAgeDays:numeric(v.maxAgeDays),followUp:{catalogueId:v.catalogueId,catalogueVersion:numeric(v.catalogueVersion),kindId:v.kindId,priorityId:v.priorityId,delayDays:numeric(v.delayDays)}}}));
@@ -198,6 +211,11 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
  async function submit(command){if(locked||busy)return;pending=command;busy=true;refresh.disabled=true;retry.hidden=true;try{const r=await request(command);if(locked)return;
  if(r.code>=500){status.textContent='Réponse non confirmée. Réessayez la même demande.';retry.hidden=false;return}
  pending=null;if(r.code!==200){if(r.code===401||r.code===403){clearReports();state=null;nav.replaceChildren();body.replaceChildren();}status.textContent=errors[r.status]??'Action refusée.';return}
+ if(command.action==='knowledge-search'){
+  body.append(el('h3','Base de connaissances'));
+  for(const x of r.articles??[])body.append(el('h4',x.title),el('p',x.body));
+  status.textContent='Recherche terminée.';return;
+ }
  if(command.action==='marketing-audience'){
   body.append(el('h3','Audience interne autorisée'));
   for(const x of r.parties??[]){body.append(el('p',x.name+(x.staged?' · Suivi préparé':'')));if(!x.staged)form('Préparer le suivi — '+x.name,[],'marketing-stage',()=>({id:newId(),partyId:x.id,policyId:command.data.policyId,version:command.data.version}));}

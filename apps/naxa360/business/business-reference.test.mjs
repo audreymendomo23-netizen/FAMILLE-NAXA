@@ -230,5 +230,20 @@ await check('signed marketing audience and staging respect distinct consent afte
  assert.equal((await call(cmd('marketing-opt-out','marketing-consent',{...consent,granted:false,expectedRevision:1,evidenceRef:'marketing-withdrawal'}))).status,'UPDATED');
  assert.equal((await call(task)).code,403);assert.equal((await call(cmd('audience-3','marketing-audience',q))).parties.length,0);
 });
+await check('signed scoped KYC requires independent review and current object grant',async()=>{
+ const workspace='KYC-REF',path=url.replace('/W','/'+workspace);
+ sql("insert into naxa360_ref.business_workspace(tenant_id,workspace_id,access_mode,state) values('A','"+workspace+"','scoped',"+lit(JSON.stringify(emptyBusinessState()))+"::jsonb); insert into naxa360_ref.business_access values ('A','"+workspace+"','alice','crm'),('A','"+workspace+"','alice','config-author'),('A','"+workspace+"','alice','kyc-submit'),('A','"+workspace+"','alice','kyc-review'),('A','"+workspace+"','bob','config-approve'),('A','"+workspace+"','bob','kyc-review')");
+ const ca=c=>call(c,a.token(),path),cb=c=>call(c,b.token(),path);
+ assert.equal((await ca(cmd('party-kyc','party-create',{id:'client',kind:'person',name:'Synthetic client',sourceRef:null}))).status,'CREATED');
+ sql("insert into naxa360_ref.business_object_grant values('A','"+workspace+"','alice','client','kyc-submit'),('A','"+workspace+"','alice','client','kyc-review'),('A','"+workspace+"','bob','client','kyc-review')");
+ const value={productId:'P',requiredEvidence:[{id:'identity',label:'Identity reference'}],validDays:30};
+ assert.equal((await ca(cmd('kyc-rule','policy-save',{id:'kyc',kind:'kyc-checklist',version:1,value}))).status,'DRAFT');assert.equal((await cb(cmd('kyc-rule-pub','policy-publish',{id:'kyc',version:1}))).status,'PUBLISHED');
+ const d={id:'case',partyId:'client',policyId:'kyc',version:1,evidence:[{kindId:'identity',referenceId:'synthetic-proof'}]};
+ const submit=cmd('kyc-submit','kyc-submit',d);assert.equal((await ca(submit)).status,'CREATED');
+ const review=cmd('kyc-review','kyc-review',{id:d.id,partyId:d.partyId,policyId:d.policyId,version:1,expectedRevision:1,decision:'approve',reason:'Reviewed'});
+ assert.equal((await ca(review)).code,403);assert.equal((await cb(review)).status,'UPDATED');assert.equal((await cb(null)).kycCases[0].effectiveStatus,'approved');
+ sql("delete from naxa360_ref.business_object_grant where tenant_id='A' and workspace_id='"+workspace+"' and actor_id='bob' and capability='kyc-review'");
+ assert.equal((await cb(null)).kycCases.length,0);assert.equal((await cb(review)).code,403);
+});
 await check('revoked workspace access blocks replay',async()=>{sql("delete from naxa360_ref.business_access where tenant_id='A' and actor_id='alice'");assert.equal((await call(party)).code,403)});
 console.log('NAXA360_BUSINESS_POSTGRES_PASS '+n);
