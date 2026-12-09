@@ -394,6 +394,25 @@ await check('D01 matrix reporting uses primary roster and conserves weight witho
  await assert.rejects(()=>run('organization-matrix-read',d,{...admin,eligibleLearners:[]}),/CONFIGURATION_REQUIRED/);
  await assert.rejects(()=>run('policy-save',{id:'bad-matrix',kind:'organization-matrix',version:1,value:{...value,links:[...value.links,{...value.links[0],id:'overlap'}]}}),/INVALID_INPUT/);
 });
+await check('matrix capacity preserves exact totals across direct units and blocks missing coverage',async()=>{
+ const admin={...ctx,accessMode:'scoped',eligibleLearners:[{actorId:'a',profile:'commercial'}]};
+ await publish('matrix-cap','capacity-allocation',{assignmentsId:'matrix-assignment',assignmentsVersion:1,rootId:'matrix-root',productId:'P',periodStart:start,periodEnd:end,members:[{actorId:'a',plannedMinutes:100,absenceMinutes:0,potentialBps:10000}]});
+ const d={policyId:'matrix-cap',version:1,matrixId:'matrix',matrixVersion:1,total:'11'};
+ const r=await run('matrix-capacity-simulate',d,admin);assert.deepEqual(r.units.map(x=>x.target),['8','3']);assert.equal(r.total,'11');
+ await assert.rejects(()=>run('matrix-capacity-simulate',d,{...admin,eligibleLearners:[]}),/CONFIGURATION_REQUIRED/);
+});
+await check('recurring revenue requires complete scoped source with exact annual normalization',async()=>{
+ await publish('rr-revenue','recurring-revenue',{productId:'P',currency:'XAF',maxAgeMinutes:60});
+ const finance={...ctx,accessMode:'scoped',capabilities:['finance-estimate']},d={policyId:'rr-revenue',version:1,asOf:now};
+ const rows=[{subscriptionId:'monthly',revision:1,status:'ACTIVE_RECURRING',recurringNetMinor:'100',intervalMonths:1,effectiveFrom:start,effectiveUntil:null},{subscriptionId:'annual',revision:1,status:'ACTIVE_RECURRING',recurringNetMinor:'1001',intervalMonths:12,effectiveFrom:start,effectiveUntil:null}];
+ const snapshot={status:'OK',tenantId:'A',workspaceId:'W',actorId:'a',productId:'P',currency:'XAF',asOf:now,observedAt:now,coverageId:'coverage',complete:true,consistency:'REPEATABLE_READ',subscriptions:rows};
+ const read=async()=>snapshot;
+ const r=await run('recurring-revenue-read',d,finance,{recurringRevenue:read});assert.equal(r.arrMinor,'2201');assert.equal(r.mrrMinorFloor,'183');assert.equal(r.mrrRemainderTwelfths,5);
+ for(const patch of [{complete:false},{tenantId:'B'},{subscriptions:[rows[0],rows[0]]},{subscriptions:[{...rows[0],intervalMonths:5}]}])assert.equal((await run('recurring-revenue-read',d,finance,{recurringRevenue:async()=>({...snapshot,...patch})})).status,'DATA_UNAVAILABLE');
+ assert.equal((await run('recurring-revenue-read',d,finance)).status,'DATA_UNAVAILABLE');
+ await assert.rejects(()=>run('recurring-revenue-read',d,{...finance,capabilities:['crm']},{recurringRevenue:read}),/FORBIDDEN/);
+});
+
 await check('D01 configuration bundle roundtrip is atomic, draft-only and independently approved',async()=>{
  const admin={...ctx,accessMode:'scoped'},r=await run('configuration-bundle-export',{ids:['matrix','crm-cat']},admin);
  assert.equal(r.bundle.policies.length,2);const bundle=structuredClone(r.bundle);bundle.policies.forEach(x=>x.id='copy-'+x.id);

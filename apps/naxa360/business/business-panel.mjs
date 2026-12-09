@@ -211,6 +211,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
   for(const p of state.policies.filter(x=>x.status==='draft'))form('Prévisualiser les changements — '+p.id,[],'policy-preview',()=>({id:p.id,version:p.version}));
   for(const p of state.availablePolicies.filter(x=>x.kind==='organization-matrix'))form('Consulter les affectations matricielles — '+p.id,[['asOf','Date UTC','datetime-local']],'organization-matrix-read',v=>({policyId:p.id,version:p.version,asOf:at(v.asOf)}));
   if(state.accessMode==='scoped')form('Exporter des configurations publiées',[['ids','Identifiants séparés par virgules']],'configuration-bundle-export',v=>({ids:v.ids.split(',').map(x=>x.trim())}));
+  for(const p of state.availablePolicies.filter(x=>x.kind==='capacity-allocation'))for(const m of state.availablePolicies.filter(x=>x.kind==='organization-matrix'))form('Simuler les objectifs matriciels — '+p.id+' / '+m.id,[['total','Objectif total entier']],'matrix-capacity-simulate',v=>({policyId:p.id,version:p.version,matrixId:m.id,matrixVersion:m.version,total:v.total}));
   for(const p of state.availablePolicies.filter(x=>x.kind==='capacity-allocation'))form('Simuler une allocation par capacité — '+p.id,[['total','Objectif total entier']],'capacity-simulate',v=>({policyId:p.id,version:p.version,total:v.total}));
   for(const p of state.availablePolicies.filter(x=>x.kind==='organization-assignments'))form('Consulter les affectations — '+p.id,[['asOf','Date UTC','datetime-local']],'organization-active-read',v=>({policyId:p.id,version:p.version,asOf:at(v.asOf)}));
   if(has('config-author')){
@@ -233,6 +234,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
    form('Catalogue de sites et relations',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'relationship-catalogue',version:numeric(v.version),value:JSON.parse(v.configuration)}));
    for(const [kind,label] of [['field-source-report','Rapport Smart Collect'],['score-source-preview','Score de performance source']])form(label,[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind,version:numeric(v.version),value:JSON.parse(v.configuration)}));
    form('Liaison preuve et évaluation',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'staff-evidence-binding',version:numeric(v.version),value:JSON.parse(v.configuration)}));
+   form('Revenus récurrents — règle source',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'recurring-revenue',version:numeric(v.version),value:JSON.parse(v.configuration)}));
    form('Organisation matricielle',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'organization-matrix',version:numeric(v.version),value:JSON.parse(v.configuration)}));
    if(state.accessMode==='scoped')form('Importer un lot en brouillon',[['bundle','Lot JSON']],'configuration-bundle-import',v=>({bundle:JSON.parse(v.bundle)}));
    form('Capacités, absences et potentiel',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'capacity-allocation',version:numeric(v.version),value:JSON.parse(v.configuration)}));
@@ -255,6 +257,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
   }
   if(has('config-approve'))form('Publier une configuration',[['policy','Brouillon','select',state.policies.filter(p=>p.status==='draft').map(p=>[p.id+'|'+p.version,p.id+' v'+p.version])]],'policy-publish',v=>{const [id,version]=v.policy.split('|');return {id,version:Number(version)}});
  }else if(active==='commission'){
+  for(const p of state.availablePolicies.filter(x=>x.kind==='recurring-revenue'))form('Consulter MRR / ARR — '+p.id,[['asOf','Date de référence UTC','datetime-local']],'recurring-revenue-read',v=>({policyId:p.id,version:p.version,asOf:at(v.asOf)}));
   list('Journal des commissions',state.commissions,x=>x.commercialId+' · '+x.estimate.estimatedMinor+' '+x.estimate.currency+' · '+x.status+(x.pendingAdjustment?' · régularisation '+x.pendingAdjustment.deltaMinor:''));
   if(has('finance-estimate'))form('Estimer les commissions',[['policy','Barème publié','select',policies('commission')],['periodStart','Début UTC','datetime-local'],['periodEnd','Fin UTC','datetime-local'],['asOf','Date de référence UTC','datetime-local'],['knownAt','Date de connaissance UTC','datetime-local']],'commission-estimate',v=>({id:newId(),...selectPolicy(v.policy),periodStart:at(v.periodStart),periodEnd:at(v.periodEnd),asOf:at(v.asOf),knownAt:at(v.knownAt)}));
   if(has('finance-estimate')){
@@ -398,6 +401,13 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
  if(['organization-matrix-read','contract-revenue-read','marketing-metrics','configuration-bundle-export'].includes(command.action)){
   body.append(el('h3',{'organization-matrix-read':'Organisation matricielle','contract-revenue-read':'Échéances contractuelles prévisionnelles','marketing-metrics':'Activités marketing internes','configuration-bundle-export':'Lot de configuration'}[command.action]));
   if(r.status==='OK')body.append(el('pre',JSON.stringify(r.bundle??r,null,2)));else body.append(el('p','Données indisponibles.'));
+  status.textContent='Lecture terminée.';return;
+ }
+ if(command.action==='matrix-capacity-simulate'||command.action==='recurring-revenue-read'){
+  body.append(el('h3',command.action==='matrix-capacity-simulate'?'Simulation matricielle':'Revenus récurrents'));
+  if(r.status!=='OK')body.append(el('p','Données indisponibles ou non autorisées.'));
+  else if(command.action==='matrix-capacity-simulate'){for(const x of r.units)body.append(el('p',x.unitId+' · '+x.target));body.append(el('p','Total '+r.total+' — simulation, aucun objectif publié.'))}
+  else body.append(el('p','ARR : '+r.arrMinor+' '+r.currency),el('p','MRR : '+r.mrrMinorFloor+' + '+r.mrrRemainderTwelfths+'/12 unité mineure'),el('p',r.subscriptionCount+' abonnements · source '+r.observedAt+' · hors facturation et encaissement.'));
   status.textContent='Lecture terminée.';return;
  }
  if(command.action==='capacity-simulate'){
