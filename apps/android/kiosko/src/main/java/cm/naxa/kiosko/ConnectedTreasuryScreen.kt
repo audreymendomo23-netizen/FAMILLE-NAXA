@@ -50,8 +50,9 @@ import java.util.UUID
   if(canWrite&&snapshot!=null){
    Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){listOf("OM","MTN").forEach{n->FilterChip(selected=network==n,enabled=!busy&&pending==null,onClick={network=n},label={Text(n)})}}
    OutlinedTextField(value=amount,onValueChange={amount=it},enabled=!busy&&pending==null,label={Text("Montant FCFA")},modifier=Modifier.fillMaxWidth())
+   if(snapshot?.declarativeEnabled==true)Text("Utilisez les déclarations opérateurs dans Gestion métier.")
    val ops=if(snapshot?.open==true)listOf("deposit" to "Dépôt","withdrawal" to "Retrait","supply" to "Approvisionnement","close" to "Clôturer (montant compté)")else listOf("open" to "Ouvrir")
-   ops.forEach{(k,l)->Button(enabled=!busy&&pending==null,onClick={submit(k)},modifier=Modifier.fillMaxWidth()){Text(l)}}
+   ops.filter{snapshot?.declarativeEnabled!=true||it.first in listOf("open","close")}.forEach{(k,l)->Button(enabled=!busy&&pending==null,onClick={submit(k)},modifier=Modifier.fillMaxWidth()){Text(l)}}
    if(pending!=null)Button(enabled=!busy,onClick={submit(null)}){Text("Reprendre la même demande")}
   }
   if(!ready&&!busy)Button(onClick={busy=true;coroutine.launch{try{load();pending=recovery.restore();ready=true;status=if(pending!=null)"Demande précédente à confirmer" else ""}catch(e:Exception){status="Récupération indisponible"}finally{busy=false}}}){Text("Réessayer la récupération sécurisée")}

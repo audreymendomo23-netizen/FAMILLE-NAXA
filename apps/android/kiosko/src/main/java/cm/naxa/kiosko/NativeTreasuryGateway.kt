@@ -44,7 +44,7 @@ class NativeTreasuryGateway(origin:String,private val publishableKey:String,priv
   val j=call("read_treasury",args(s),s.userId)
   check(j.getString("org_id")==s.orgId&&j.getString("app_id")==s.appId&&j.getString("site_id")==s.siteId)
   check(j.get("shift_open") is Boolean)
-  return NativeTreasurySnapshot(exact(j,"cash"),exact(j,"om"),exact(j,"mtn"),exact(j,"version"),j.getBoolean("shift_open"))
+  return NativeTreasurySnapshot(exact(j,"cash"),exact(j,"om"),exact(j,"mtn"),exact(j,"version"),j.getBoolean("shift_open"),j.optBoolean("declarative_enabled",false))
  }
  suspend fun records(s:TreasuryScope,section:String,limit:Int=100):NativeBusinessRecords{
   require(section in NativeBusinessPolicy.sections&&limit in 1..100&&TreasuryContract.valid(s,TreasuryCommand(s.userId,"open",null,0,0)))
@@ -59,7 +59,7 @@ class NativeTreasuryGateway(origin:String,private val publishableKey:String,priv
   check(TreasuryContract.valid(s,TreasuryCommand(s.userId,"open",null,0,0)))
   val checked=NativeBusinessWritePolicy.prepare(c.op,c.id,c.fields.mapValues{it.value.toString()});check(checked==c)
   val p=args(s).put("p_id",c.id);c.fields.forEach{(k,v)->p.put(k,v)}
-  val j=call(c.op,p,s.userId);val r=j.keys().asSequence().associateWith{j.get(it)}
+  val j=call(c.op,p,s.userId);val r=j.keys().asSequence().associateWith{if(j.isNull(it))null else j.get(it)}
   check(NativeBusinessWritePolicy.accepts(s,c,r)){"RECEIPT_MISMATCH"}
  }
  suspend fun post(s:TreasuryScope,c:TreasuryCommand):TreasuryReceipt{
@@ -70,4 +70,4 @@ class NativeTreasuryGateway(origin:String,private val publishableKey:String,priv
   check(TreasuryContract.accepts(s,c,r)){"RECEIPT_MISMATCH"};return r
  }
 }
-data class NativeTreasurySnapshot(val cash:Long,val om:Long,val mtn:Long,val version:Long,val open:Boolean)
+data class NativeTreasurySnapshot(val cash:Long,val om:Long,val mtn:Long,val version:Long,val open:Boolean,val declarativeEnabled:Boolean=false)

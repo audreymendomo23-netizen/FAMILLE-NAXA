@@ -115,7 +115,7 @@ begin
  if not kiosko_private.authorized(p_org,p_app,p_site,false) then raise exception 'scope_denied' using errcode='42501'; end if;
  select * into t from kiosko_private.treasury where org_id=p_org and app_id=p_app and site_id=p_site;
  if not found then raise exception 'treasury_not_configured' using errcode='P0002';end if;
- return to_jsonb(t);
+ return to_jsonb(t)||jsonb_build_object('declarative_enabled',exists(select 1 from kiosko_private.declaration_policies where org_id=p_org and app_id=p_app and site_id=p_site));
 end $$;
 revoke all on function kiosko_private.read_treasury(uuid,uuid,uuid) from public,anon,authenticated;
 grant execute on function kiosko_private.read_treasury(uuid,uuid,uuid) to authenticated;

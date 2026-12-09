@@ -52,7 +52,7 @@ export function ConnectedBusiness({scope,invoke,canWrite,onLock,externalLock,sit
     else req=bridge.prepare(op,p,input.p_existing||crypto.randomUUID());
     pending.current=await recovery.current.stage(req);
    }
-   const executed=["execute_float","review_declaration","declare_operation"].includes(pending.current.request.op);const rawSection=operationSections[pending.current.request.op]||tab;const section=rawSection==="budget"?"operations":rawSection;await recovery.current.send(pending.current.localId);pending.current=null;if(executed)await onTransfer();I({});M("Enregistrement reçu. Aucun règlement externe confirmé.");await load(section)
+   const executed=["execute_float","review_declaration","declare_operation","configure_declarations"].includes(pending.current.request.op);const rawSection=operationSections[pending.current.request.op]||tab;const section=rawSection==="budget"?"operations":rawSection;await recovery.current.send(pending.current.localId);pending.current=null;if(executed)await onTransfer();I({});M("Enregistrement reçu. Aucun règlement externe confirmé.");await load(section)
   })
  }
  const locked=busy||!!pending.current||externalLock||!ready;
