@@ -25,6 +25,7 @@ create table public.wm_memberships (
  enabled boolean not null default true,
  job_title text check(job_title is null or length(btrim(job_title)) between 1 and 120),
  agency_name text check(agency_name is null or length(btrim(agency_name)) between 1 and 80),
+ presence_visible boolean not null default false,
  primary key(account_id,workspace_id)
 );
 create unique index wm_one_owner_per_workspace on public.wm_memberships(workspace_id) where role in ('owner','promoteur') and enabled;
@@ -41,6 +42,7 @@ create table public.wm_device_sessions (
  expires_at timestamptz not null,
  revoked_at timestamptz,
  created_at timestamptz not null default now(),
+ presence_at timestamptz,
  foreign key(account_id,workspace_id) references public.wm_memberships(account_id,workspace_id),
  check(expires_at>created_at)
 );
