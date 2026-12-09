@@ -183,4 +183,46 @@ await check('onboarding and health use published checklist and consented feedbac
  await run('satisfaction-consent',{...consentData,granted:false,expectedRevision:3,evidenceRef:'withdraw-again'});
  assert.equal((await run('health-read',read)).status,'DATA_UNAVAILABLE');
 });
+
+await check('marketing audience enforces separate consent and current published segments',async()=>{
+ const v={productId:'P',catalogue:{id:'segment-catalogue',version:1},segmentIds:['high'],kindId:'visit',priorityId:'p',title:'Review offer',delayDays:1};
+ await publish('marketing','marketing-plan',v);const q={policyId:'marketing',version:1,afterId:null},d={id:'marketing-task',partyId:'native-party',policyId:'marketing',version:1};
+ assert.equal((await run('marketing-audience',q)).parties.length,0);
+ const c={partyId:d.partyId,productId:'P',granted:true,expectedRevision:0,evidenceRef:'marketing-consent'};
+ await run('marketing-consent',c);assert.equal((await run('marketing-audience',q)).parties[0].id,d.partyId);
+ assert.equal((await run('marketing-audience',q,{...ctx,accessMode:'scoped',objectGrants:[]})).parties.length,0);
+ await run('marketing-stage',d,ctx,{},'marketing-once');await assert.rejects(()=>run('marketing-stage',{...d,id:'duplicate-marketing'}),/ALREADY_EXISTS/);
+ await run('marketing-consent',{...c,granted:false,expectedRevision:1,evidenceRef:'withdraw-marketing'});
+ assert.equal((await run('marketing-audience',q)).parties.length,0);await assert.rejects(()=>run('marketing-stage',d,ctx,{},'marketing-once'),/FORBIDDEN/);
+});
+await check('enriched health requires workflow scope and consented current feedback',async()=>{
+ const c={...consentData,expectedRevision:4,evidenceRef:'consent-again'};await run('satisfaction-consent',c);
+ await run('satisfaction-record',{...feedback,id:'health-fb',score:8,evidenceRef:'health-response'});
+ const v={lifecycle:{id:'lifecycle',version:1},weights:{base:5000,lifecycle:5000},stateScoresBps:{active:10000,dormant:5000,inactive:0},maxSourceAgeDays:5,riskAtOrBelowBps:3000,healthyAtBps:7000};await publish('health-enriched','health-enriched',v);
+ const q={partyId:'org',policyId:'health-enriched',version:1};
+ const native=await customerContext();const ports={customerContext:async()=>native};
+ const result=await run('health-enriched-read',q,ctx,ports);assert.equal(result.status,'OK');assert.equal(result.scoreBps,7000);assert.equal(result.references.lifecycleState,'dormant');
+ assert.equal((await run('health-enriched-read',q,ctx,{customerContext:async()=>({...native,customer:{...native.customer,sourceAsOf:'2026-11-01T00:00:00.000Z'}})})).status,'DATA_UNAVAILABLE');
+ await assert.rejects(()=>run('health-enriched-read',q,{...ctx,capabilities:['crm']},ports),/FORBIDDEN/);
+});
+await check('organization plan rejects cycles and grants no authority',async()=>{
+ const value={nodes:[{id:'root',parentId:null,label:'Root'},{id:'unit',parentId:'root',label:'Unit'}],delegations:[{id:'d',unitId:'unit',fromActor:'a',toActor:'b',validFrom:'2026-12-01T00:00:00.000Z',validTo:'2026-12-07T00:00:00.000Z'}]};
+ await assert.rejects(()=>run('policy-save',{id:'bad-org',kind:'organization-plan',version:1,value:{...value,nodes:[...value.nodes,{id:'loop',parentId:'loop',label:'Loop'}]}}),/INVALID_INPUT/);
+ await publish('org-plan','organization-plan',value);const q={policyId:'org-plan',version:1,asOf:now};
+ assert.equal((await run('organization-plan-preview',q)).classification,'PLAN_ONLY_NO_IAM_GRANT');assert.equal((await run('organization-plan-preview',q)).delegations.length,1);
+ await assert.rejects(()=>run('organization-plan-preview',q,{...ctx,capabilities:['crm']}),/FORBIDDEN/);
+});
+await check('dashboard layout orders authorized canonical KPI results without denied labels',async()=>{
+ const catalog=[{id:'a',label:'Visible',type:'target',subjectId:'a',scope:{productId:'P'}},{id:'b',label:'Secret',type:'target',subjectId:'b',scope:{productId:'P'}}];await publish('layout-kpi','kpi',{profile:'commercial',catalog});
+ await publish('layout','dashboard-layout',{profile:'commercial',kpi:{id:'layout-kpi',version:1},sections:[{id:'main',label:'Main',metricIds:['b','a']}]});
+ const result=await run('dashboard-layout-read',{policyId:'layout',version:1,asOf:now},ctx,{preview:async q=>q.subjectId==='b'?{code:403}:{code:200,body:{status:'PREVIEW',policyId:'target',policyVersion:1,calculation:{status:'OK',achievementBps:'5000',met:false,remaining:5}}}});
+ assert.equal(result.excludedCount,1);assert.equal(result.sections[0].rows[0].id,'a');assert.equal(JSON.stringify(result).includes('Secret'),false);
+});
+await check('integration diagnostic rechecks native read and rule briefs respect CRM scope',async()=>{
+ const q={partyId:'native-party'},source={status:'OK',tenantId:'A',ownerId:'a',id:'native-1',productId:'P',label:'Native prospect',sourceEventId:'event-1'};
+ assert.equal((await run('integration-prospect-check',q,ctx,{prospect:async()=>source})).classification,'REFERENCE_SOURCE_READ');
+ await assert.rejects(()=>run('integration-prospect-check',q,ctx,{prospect:async()=>({...source,sourceEventId:'other'})}),/FORBIDDEN/);
+ const brief={partyId:'org',assistant:'Customer Intelligence'};assert.equal((await run('decision-brief',brief)).classification,'DETERMINISTIC_RULES_NOT_AI_MODEL');
+ await assert.rejects(()=>run('decision-brief',brief,{...ctx,accessMode:'scoped',objectGrants:[]}),/FORBIDDEN/);
+});
 console.log('NAXA360_BUSINESS_CORE_PASS '+n);

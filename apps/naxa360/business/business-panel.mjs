@@ -37,6 +37,15 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
   form('Ajouter une note',[['partyId','Client','select',opt(activeParties())],['note','Note']],'party-note',v=>v);
   list('Segmentation du portefeuille',state.segments??[],x=>x.partyId+' · '+x.policyId+' · '+(x.segmentId??'Non classé')+' · v'+x.revision);
   list('Qualifications déclarées',state.qualifications??[],x=>x.partyId+' · '+x.scoreBps+' / 10000 · Segment suggéré : '+x.recommendedSegmentId+' · '+x.evidenceRef);
+  list('Accords marketing déclarés',state.marketingConsents??[],x=>x.partyId+' · '+x.productId+' · '+(x.granted?'Accord':'Retrait'));
+  for(const p of state.availablePolicies.filter(x=>x.kind==='marketing-plan')){
+   const productId=p.catalogue.productId;
+   form('Accord marketing — '+p.id,[['partyId','Client','select',opt(activeParties())],['granted','Décision','select',[['yes','Accord'],['no','Retrait']]],['evidenceRef','Référence déclarée']],'marketing-consent',v=>({partyId:v.partyId,productId,granted:v.granted==='yes',expectedRevision:(state.marketingConsents??[]).find(x=>x.partyId===v.partyId&&x.productId===productId)?.revision??0,evidenceRef:v.evidenceRef}));
+   form('Audience interne — '+p.id,[],'marketing-audience',()=>({policyId:p.id,version:p.version,afterId:null}));
+  }
+  if(has('workflow'))for(const p of state.availablePolicies.filter(x=>x.kind==='health-enriched'))form('Santé enrichie — '+p.id,[['partyId','Client','select',opt(activeParties())]],'health-enriched-read',v=>({partyId:v.partyId,policyId:p.id,version:p.version}));
+  form('Vérifier la source prospect',[['partyId','Client','select',opt(activeParties())]],'integration-prospect-check',v=>v);
+  form('Aide à la décision — règles internes',[['partyId','Client','select',opt(activeParties())],['assistant','Assistant','select',['Customer Intelligence','Retention Agent']]],'decision-brief',v=>v);
   form('Importer un prospect Smart Collect',[['prospectId','Identifiant prospect source']],'prospect-import',v=>({id:newId(),prospectId:v.prospectId}));
   for(const p of state.availablePolicies.filter(x=>x.kind==='crm-qualification')){
    form('Qualifier un prospect source — '+p.id,[['partyId','Fiche CRM','select',opt(activeParties())],['prospectId','Identifiant prospect source'],...Object.keys(p.catalogue.weights).map(k=>['criterion:'+k,k+' (0–10000)','number']),['evidenceRef','Référence déclarée']],'qualification-native',v=>({id:newId(),partyId:v.partyId,prospectId:v.prospectId,policyId:p.id,version:p.version,scoresBps:Object.fromEntries(Object.keys(p.catalogue.weights).map(k=>[k,numeric(v['criterion:'+k])])),evidenceRef:v.evidenceRef}));
@@ -128,6 +137,8 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
    form('Territory Studio',[...base,['territories','Territoires JSON (id, label, owners)']],'policy-save',v=>({id:v.id,kind:'territory-routing',version:numeric(v.version),value:{territories:JSON.parse(v.territories)}}));
    form('Configuration satisfaction et fidélisation',[...base,['productId','Produit'],['scaleMax','Note maximale','number'],['satisfiedAt','Seuil satisfait','number'],['riskAtOrBelow','Seuil de risque inclusif','number'],['maxAgeDays','Fraîcheur maximale (jours)','number'],['catalogueId','Catalogue CRM'],['catalogueVersion','Version catalogue','number'],['kindId','Type de tâche'],['priorityId','Priorité'],['delayDays','Délai du suivi (jours)','number']],'policy-save',v=>({id:v.id,kind:'satisfaction',version:numeric(v.version),value:{productId:v.productId,scaleMax:numeric(v.scaleMax),satisfiedAt:numeric(v.satisfiedAt),riskAtOrBelow:numeric(v.riskAtOrBelow),maxAgeDays:numeric(v.maxAgeDays),followUp:{catalogueId:v.catalogueId,catalogueVersion:numeric(v.catalogueVersion),kindId:v.kindId,priorityId:v.priorityId,delayDays:numeric(v.delayDays)}}}));
    form('Parcours client et santé',[...base,['productId','Produit'],['steps','Étapes JSON (id, label, delayDays)'],['satisfactionPolicyId','Règle satisfaction'],['satisfactionVersion','Version satisfaction','number'],['onboarding','Poids onboarding (bps)','number'],['satisfaction','Poids satisfaction (bps)','number'],['risk','Seuil risque (bps)','number'],['healthy','Seuil santé (bps)','number'],['offers','Suggestions JSON (productId, minHealthBps, reason)']],'policy-save',v=>({id:v.id,kind:'customer-lifecycle',version:numeric(v.version),value:{productId:v.productId,steps:JSON.parse(v.steps),satisfactionPolicyId:v.satisfactionPolicyId,satisfactionVersion:numeric(v.satisfactionVersion),weights:{onboarding:numeric(v.onboarding),satisfaction:numeric(v.satisfaction)},riskAtOrBelowBps:numeric(v.risk),healthyAtBps:numeric(v.healthy),offers:JSON.parse(v.offers)}}));
+   for(const [kind,label] of [['marketing-plan','Plan marketing interne'],['health-enriched','Santé enrichie'],['organization-plan','Organization Studio — plan'],['dashboard-layout','Dashboard Studio']])form(label,[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind,version:numeric(v.version),value:JSON.parse(v.configuration)}));
+   for(const p of state.availablePolicies.filter(x=>x.kind==='organization-plan'))form('Prévisualiser le plan organisation — '+p.id,[['asOf','Date UTC','datetime-local']],'organization-plan-preview',v=>({policyId:p.id,version:p.version,asOf:at(v.asOf)}));
    form('Alertes et scénarios de performance',[...base,['paceKind','Source','select',['personal-pace','collective-pace']],['pacePolicyId','Calendrier publié'],['paceVersion','Version calendrier','number'],['steps','Chaîne JSON (actorId, profile, delayHours)'],['low','Hypothèse basse (bps)','number'],['central','Hypothèse centrale (bps)','number'],['high','Hypothèse haute (bps)','number']],'policy-save',v=>({id:v.id,kind:'performance-actions',version:numeric(v.version),value:{paceKind:v.paceKind,pacePolicyId:v.pacePolicyId,paceVersion:numeric(v.paceVersion),steps:JSON.parse(v.steps),scenarioBps:{low:numeric(v.low),central:numeric(v.central),high:numeric(v.high)}}}));
    form('Catalogue KPI planifié',[...base,['profile','Profil','select',['commercial','supervisor','manager','director']],['label','Indicateur'],['type','Mesure','select',['target','commission','score','lifecycle']],['subjectId','Périmètre'],['productId','Produit'],['anchor','Première échéance UTC','datetime-local'],['intervalDays','Intervalle (jours)','number'],['format','Format','select',['pdf','csv']]],'policy-save',v=>({id:v.id,kind:'kpi',version:numeric(v.version),value:{profile:v.profile,catalog:[{id:newId(),label:v.label,type:v.type,subjectId:v.subjectId,scope:{productId:v.productId}}],schedule:{anchor:at(v.anchor),intervalDays:numeric(v.intervalDays),format:v.format}}}));
   }
@@ -161,6 +172,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
    if(steps.length)form(label,[['step','Étape','select',steps],['evidence','Preuve ou commentaire']],action,v=>{const [id,stepId]=v.step.split('|');return {id,stepId,evidence:v.evidence}});
   }
  }else if(active==='cockpit'){
+  for(const p of state.availablePolicies.filter(x=>x.kind==='dashboard-layout'))form('Tableau configuré — '+p.id,[['asOf','Date UTC','datetime-local']],'dashboard-layout-read',v=>({policyId:p.id,version:p.version,asOf:at(v.asOf)}));
   for(const p of state.availablePolicies.filter(x=>x.kind==='performance-actions')){
    const base={policyId:p.id,version:p.version};
    form('Mes alertes — '+p.id+' v'+p.version,[],'performance-alert-list',()=>({...base,afterId:null}));
@@ -186,6 +198,30 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
  async function submit(command){if(locked||busy)return;pending=command;busy=true;refresh.disabled=true;retry.hidden=true;try{const r=await request(command);if(locked)return;
  if(r.code>=500){status.textContent='Réponse non confirmée. Réessayez la même demande.';retry.hidden=false;return}
  pending=null;if(r.code!==200){if(r.code===401||r.code===403){clearReports();state=null;nav.replaceChildren();body.replaceChildren();}status.textContent=errors[r.status]??'Action refusée.';return}
+ if(command.action==='marketing-audience'){
+  body.append(el('h3','Audience interne autorisée'));
+  for(const x of r.parties??[]){body.append(el('p',x.name+(x.staged?' · Suivi préparé':'')));if(!x.staged)form('Préparer le suivi — '+x.name,[],'marketing-stage',()=>({id:newId(),partyId:x.id,policyId:command.data.policyId,version:command.data.version}));}
+  if(r.nextAfterId)form('Suite de l’audience',[],'marketing-audience',()=>({...command.data,afterId:r.nextAfterId}));
+  status.textContent='Aucune communication envoyée.';return;
+ }
+ if(command.action==='dashboard-layout-read'){
+  for(const section of r.sections??[]){body.append(el('h3',section.label));for(const m of section.rows)body.append(el('p',m.label+' · '+describeMetric(m)))}
+  status.textContent='Tableau configuré selon vos droits.';return;
+ }
+ if(command.action==='organization-plan-preview'){
+  body.append(el('h3','Plan organisationnel — sans attribution de droits'));
+  for(const n of r.nodes??[])body.append(el('p',n.label+' · '+(n.parentId??'Racine')));
+  for(const d of r.delegations??[])body.append(el('p',d.fromActor+' → '+d.toActor+' · '+d.unitId));
+  status.textContent='Plan uniquement.';return;
+ }
+ if(command.action==='health-enriched-read'||command.action==='integration-prospect-check'||command.action==='decision-brief'){
+  body.append(el('h3',command.action==='health-enriched-read'?'Santé enrichie':command.action==='integration-prospect-check'?'Source prospect':'Aide à la décision (règles)'));
+  if(r.status!=='OK')body.append(el('p','Données indisponibles.'));
+  else if(command.action==='health-enriched-read')body.append(el('p',r.scoreBps+' / 10000 · '+r.signal+' · '+r.references.lifecycleState));
+  else if(command.action==='integration-prospect-check')body.append(el('p',r.prospectId+' · '+r.sourceEventId+' · '+r.checkedAt));
+  else for(const x of r.items??[])body.append(el('p',x.action+' · '+x.references.join(', ')));
+  status.textContent='Lecture terminée.';return;
+ }
  if(command.action==='health-read'){
   body.append(el('h3','Santé client'));
   if(r.status==='OK'){body.append(el('p',r.scoreBps+' / 10000 · '+r.signal),el('p','Intégration : '+r.components.onboardingBps+' · Satisfaction : '+r.components.satisfactionBps));for(const x of r.suggestions)body.append(el('p',x.productId+' · '+x.reason+' — éligibilité achat à vérifier'));}
