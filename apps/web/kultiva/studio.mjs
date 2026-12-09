@@ -103,7 +103,7 @@ export function applyStudio(s,c){
  add('careEvents',{caseId:x.id,date:p.date,severity:p.severity,note:p.note.trim(),type:p.type,verification:'declared'});break;}
  case 'case.close':{
  const x=get('cases');if(!match(x)||x.status!=='open'||!label(p.reference)||!['improved_declared','referred','stopped'].includes(p.outcome)||!n.careEvents.some(y=>y.caseId===x.id&&y.farmId===c.farmId&&y.type==='followup'))return fail('FOLLOWUP_REQUIRED');
- patch('cases',x,{status:'closed',outcome:p.outcome,reference:p.reference.trim(),verifiedCure:false});break;}
+ patch('cases',x,{status:'closed',outcome:p.outcome,reference:p.reference.trim(),verifiedCure:false});n.grants=n.grants.map(g=>g.caseId===x.id&&g.farmId===x.farmId&&g.status==='draft_local'?{...g,status:'revoked',remoteAccess:false,version:g.version+1}:g);break;}
  case 'expert.create':
  if(!fresh('experts')||!label(p.name)||!specialties.includes(p.specialty)||!coordinate(p.lat,p.lon)||!label(p.contactAlias))return fail('INVALID_EXPERT');
  add('experts',{name:p.name.trim(),specialty:p.specialty,lat:p.lat,lon:p.lon,contactAlias:p.contactAlias.trim(),verified:false,mode:'fixture_only'});break;

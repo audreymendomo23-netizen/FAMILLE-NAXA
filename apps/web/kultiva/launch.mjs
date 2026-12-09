@@ -1917,7 +1917,7 @@ export function applyLaunch(s,c){
   if(d.key==='harvestGrade'){const lot=candidates(s,c.farmId,'harvest').find(x=>x.id===v.f0);if(v.f2>lot.quantity||v.f3>v.f2)return reject('INVALID_GRADE')}
   if(d.key==='animalCare'&&v.f4<v.f3||d.key==='pondWater'&&v.f2>1400||d.key==='assessment'&&v.f1>100)return reject('INVALID_RANGE');
   if(d.key==='partialDelivery'){const order=candidates(s,c.farmId,'order').find(x=>x.id===v.f0);if(order.state==='cancelled'||v.f1>order.quantityG)return reject('ORDER_MISMATCH')}
-  if(d.key==='ballot'){const vote=candidates(s,c.farmId,'vote').find(x=>x.id===v.f0),member=candidates(s,c.farmId,'member').find(x=>x.id===v.f1);if(vote.closedLocal===true||v.f3<vote.fields.f4||member.groupId!==vote.fields.f0||member.status!=='active'||rows.some(x=>x.domain==='ballot'&&x.farmId===c.farmId&&x.fields.f0===v.f0&&x.fields.f1===v.f1&&x.status!=='cancelled'))return reject('INVALID_BALLOT')}
+  if(d.key==='ballot'){const vote=candidates(s,c.farmId,'vote').find(x=>x.id===v.f0),member=candidates(s,c.farmId,'member').find(x=>x.id===v.f1);if(vote.closedLocal===true||rows.filter(x=>x.domain==='ballot'&&x.farmId===c.farmId&&x.fields.f0===v.f0&&x.status!=='cancelled').length>=vote.fields.f2||v.f3<vote.fields.f4||member.groupId!==vote.fields.f0||member.status!=='active'||rows.some(x=>x.domain==='ballot'&&x.farmId===c.farmId&&x.fields.f0===v.f0&&x.fields.f1===v.f1&&x.status!=='cancelled'))return reject('INVALID_BALLOT')}
   if(d.key==='traceLabel'&&rows.some(x=>x.domain==='traceLabel'&&x.farmId===c.farmId&&x.fields.f1===v.f1&&x.status!=='cancelled'))return reject('DUPLICATE_LABEL');
   next=[...rows,{id:c.entityId,farmId:c.farmId,domain:d.key,fields:Object.fromEntries(d.fields.map(f=>[f.key,typeof v[f.key]==='string'?v[f.key].trim():v[f.key]])),status:'draft_local',version:1,verified:false,externalEffect:false}];
  }else if(c.kind==='launch.transition'){
@@ -1926,6 +1926,31 @@ export function applyLaunch(s,c){
   if(x?.domain==='ballot'&&rows.some(v=>v.domain==='vote'&&v.id===x.fields.f0&&v.farmId===c.farmId&&v.closedLocal))return reject('VOTE_CLOSED');
   if(!x||x.version!==c.expectedVersion||!label(p.reference)||!['reviewed_local','cancelled'].includes(p.to)||x.status!=='draft_local')return reject('INVALID_TRANSITION');
   next=rows.map(y=>y.id===x.id?{...y,status:p.to,reference:p.reference.trim(),version:y.version+1}:y);
+ }else if(c.kind==='launch.decide'){
+  const x=rows.find(x=>x.id===c.entityId&&x.farmId===c.farmId&&x.domain===d.key);
+  if(!x||x.version!==c.expectedVersion||x.status!=='reviewed_local'||x.decision||!label(p.reference)||!day(p.date)||p.confirm!==true)return reject('INVALID_DECISION');
+  const v=x.fields,scoped=(k)=>rows.filter(y=>y.domain===k&&y.farmId===c.farmId&&y.status!=='cancelled');
+  let decision,details={};
+  if(d.key==='quote'&&p.action==='accept_quote'){
+   const demand=scoped('demand').find(y=>y.id===v.f0),used=scoped('quote').filter(y=>y.fields.f0===v.f0&&y.decision==='accepted_local').reduce((a,y)=>a+BigInt(y.fields.f1),0n);
+   if(!demand||demand.status!=='reviewed_local'||p.date>v.f3||p.date>demand.fields.f2||used+BigInt(v.f1)>BigInt(demand.fields.f1))return reject('DEMAND_OR_VALIDITY');
+   decision='accepted_local';details={totalXaf:(BigInt(v.f1)*BigInt(v.f2)/1000n).toString(),contractCreated:false};
+  }else if(d.key==='purchase'&&p.action==='approve_purchase'){
+   if(!candidates(s,c.farmId,'group').some(g=>g.id===v.f0)||p.date<v.f4)return reject('INVALID_PURCHASE');
+   decision='approved_local';details={stockReceived:false,paid:false};
+  }else if(d.key==='community'&&p.action==='hide_publication'){
+   if(!scoped('report').some(r=>r.fields.f0===x.id&&r.status==='reviewed_local'&&r.fields.f2<=p.date))return reject('REPORT_REVIEW_REQUIRED');
+   decision='hidden_local';details={publishedExternally:false};
+  }else if(d.key==='service'&&p.action==='complete_service'){
+   if(!scoped('intervention').some(r=>r.fields.f0===x.id&&r.status==='reviewed_local'&&r.fields.f1<=p.date))return reject('INTERVENTION_REVIEW_REQUIRED');
+   decision='completed_local';details={paid:false,remoteConfirmed:false};
+  }else if(d.key==='landSearch'&&p.action==='shortlist_land'){
+   decision='shortlisted_local';details={titleVerified:false,acquired:false};
+  }else if(d.key==='journal'&&p.action==='lock_journal'){
+   if(p.date<v.f0)return reject('INVALID_DATE');
+   decision='locked_declaration';details={posted:false,verified:false};
+  }else return reject('UNSUPPORTED_DECISION');
+  next=rows.map(y=>y.id===x.id?{...y,decision,decisionDetails:details,decisionDate:p.date,decisionReference:p.reference.trim(),version:y.version+1}:y);
  }else if(c.kind==='launch.closeVote'){
   const x=rows.find(x=>x.id===c.entityId&&x.farmId===c.farmId&&x.domain==='vote');
   if(!x||d.key!=='vote'||x.version!==c.expectedVersion||x.status!=='reviewed_local'||x.closedLocal||!day(p.date)||p.date<x.fields.f4||!label(p.reference))return reject('INVALID_VOTE_CLOSE');
