@@ -123,7 +123,10 @@ internal enum class LivingPanelState { LOADING, EMPTY, ERROR, OFFLINE }
 @Composable internal fun LivingStatePanel(state:LivingPanelState,title:String,detail:String,modifier:Modifier=Modifier,actionLabel:String?=null,onAction:(()->Unit)?=null,actionEnabled:Boolean=true){
  val c=MaterialTheme.colorScheme
  Column(modifier.fillMaxWidth().padding(vertical=LivingSpace.lg),verticalArrangement=Arrangement.spacedBy(LivingSpace.sm)){
-  if(state==LivingPanelState.LOADING)LinearProgressIndicator(Modifier.fillMaxWidth())
+  if(state==LivingPanelState.LOADING){
+   if(android.animation.ValueAnimator.areAnimatorsEnabled())LinearProgressIndicator(Modifier.fillMaxWidth())
+   else LivingSkeletonBlock(Modifier.fillMaxWidth().height(4.dp).clearAndSetSemantics{progressBarRangeInfo=ProgressBarRangeInfo.Indeterminate})
+  }
   Text(title,style=MaterialTheme.typography.titleMedium,color=if(state==LivingPanelState.ERROR)c.error else c.onSurface)
   Text(detail,style=MaterialTheme.typography.bodyMedium,color=c.onSurfaceVariant)
   if(actionLabel!=null&&onAction!=null)OutlinedButton(onClick=onAction,enabled=actionEnabled,modifier=Modifier.heightIn(min=LivingSpace.touch)){Text(actionLabel)}
