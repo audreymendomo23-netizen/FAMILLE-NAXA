@@ -1,0 +1,25 @@
+# KIOSKO — reprise hors SMS
+09/12/2026. Décision fondateur : exclure réception, lecture, permissions, parsing et corpus SMS, y compris canal admin historique, sans bloquer les autres fonctionnalités. Acquis conservés. Saisie manuelle et rapprochements déclaratifs restent en périmètre.
+
+| Module | Incrément prototype | Reste |
+|---|---|---|
+| M01 | Deux sites fictifs | Identity V2, droits, configuration |
+| M02 | OM/MTN | wallets multiples, barèmes, seuils |
+| M03 | Journal manuel, rejet doublon | import, C2C, correction, idempotence serveur |
+| M04 | Shift, caisse, float, écarts | livres durables, clôture, rapprochement |
+| M05 | Article, vente | panier, services, retours |
+| M06 | Fournisseur, réception, stock | achats, inventaire, import |
+| M07 | Créances déclaratives | CRM, fidélité, comptabilité |
+| M08 | Agent, pointage | planning, droits, paie |
+| M09 | CA hors principal, marge | comptabilité, audit |
+| M10 | Demande float | double validation, transit, livraison |
+| M11 | Deux sites, agrégat | multi-organisation, délégation |
+| M12 | Alerte locale | préférences, livraison |
+| M13 | FAQ, brouillon ticket | support central |
+| M14 | Indisponibilité explicite | connecteur canonique SECURITY |
+| M15 | Référence en attente | programme et récompense |
+| M16 | Alerte explicable | IA/BI qualifiées |
+| M17 | Devis 1/12 mois | My NAXA, entitlements |
+| M18 | Journal écran | export PDF/CSV/XLSX |
+
+Tous partiels ou à construire. Prototype Web en mémoire, sans authentification, persistance, RLS, parité Android ni connecteurs réels. Sources : CDC §4.1, cash-float-preview (réutilisé), billing-core (invariant 10 mensualités), assistant (décision humaine), duo-stock-import/receipt (invariants étudiés). Donneurs BOOTIK/GRILLAD domain.mjs indisponibles sur main (404), recherche branches/dépôts nécessaire. Pas de portage déclaré sans preuve. Prochaine passe : backend transactionnel, droits, Android et offline sécurisé, sans SMS.
