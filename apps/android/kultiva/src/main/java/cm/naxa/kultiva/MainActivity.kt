@@ -111,10 +111,10 @@ class MainActivity : ComponentActivity() {
                         NavDisplay(backStack = stack, onBack = { if (stack.size > 1) stack.removeAt(stack.lastIndex) },
                             entryDecorators = listOf(rememberSaveableStateHolderNavEntryDecorator()),
                             entryProvider = entryProvider {
-                                entry<Today> { Dashboard(tasks, { showTask = true }, open, { id -> tasks = tasks.map { if (it.id == id) it.copy(completed = !it.completed) else it }; store.save(tasks) }) }
+                                entry<Today> { Dashboard(tasks, { showTask = true }, { target -> when(target) { "Observer" -> selected=1; "Vendre" -> selected=2; else -> open(target) } }, { id -> tasks = tasks.map { if (it.id == id) it.copy(completed = !it.completed) else it }; store.save(tasks) }) }
                                 entry<Farm> { FarmScreen(farmState, farmEnabled, applyFarm) }
-                                entry<Market> { Module("Marché", "Offres et commandes non connectées.", { open("Catalogue — à construire") }) }
-                                entry<Assistant> { Module("Assistant", "Aucun moteur IA actif. Conseils non disponibles.", { open("Aide") }) }
+                                entry<Market> { MarketScreen(farmState, farmEnabled, applyFarm) }
+                                entry<Assistant> { FarmTwinScreen(farmState) }
                                 entry<Detail> { key ->
                                     if (key.section == "Profil") {
                                         Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {

@@ -9,8 +9,8 @@ import java.util.TimeZone
 @Serializable data class PlotRecord(val id:String,val farmId:String,val name:String,val areaM2:Long)
 @Serializable data class CycleRecord(val id:String,val farmId:String,val plotId:String,val crop:String,val start:String,val end:String?=null,val version:Int=1)
 @Serializable data class FarmEvent(val id:String,val farmId:String,val cycleId:String,val type:String,val date:String,val note:String,val quantity:Long?=null,val unit:String?=null)
-@Serializable data class FarmCommand(val id:String,val kind:String,val farmId:String,val entityId:String,val name:String="",val structure:String="",val areaM2:Long=0,val plotId:String="",val crop:String="",val cycleId:String="",val date:String="",val type:String="",val quantity:Long?=null,val unit:String?=null,val expectedVersion:Int=0)
-@Serializable data class FarmState(val schema:Int=1,val farms:List<FarmRecord> = emptyList(),val plots:List<PlotRecord> = emptyList(),val cycles:List<CycleRecord> = emptyList(),val events:List<FarmEvent> = emptyList(),val outbox:List<FarmCommand> = emptyList())
+@Serializable data class FarmCommand(val id:String,val kind:String,val farmId:String,val entityId:String,val name:String="",val structure:String="",val areaM2:Long=0,val plotId:String="",val crop:String="",val cycleId:String="",val date:String="",val type:String="",val quantity:Long?=null,val unit:String?=null,val expectedVersion:Int=0,val lotId:String="",val offerId:String="",val buyerAlias:String="",val priceXafPerKg:Long=0,val reference:String="")
+@Serializable data class FarmState(val schema:Int=1,val farms:List<FarmRecord> = emptyList(),val plots:List<PlotRecord> = emptyList(),val cycles:List<CycleRecord> = emptyList(),val events:List<FarmEvent> = emptyList(),val outbox:List<FarmCommand> = emptyList(),val offers:List<OfferRecord> = emptyList(),val orders:List<OrderRecord> = emptyList())
 data class FarmResult(val state:FarmState?,val reason:String?=null,val duplicate:Boolean=false)
 object Agriculture {
     private val idPattern=Regex("[a-zA-Z0-9_-]{1,100}")
@@ -25,6 +25,7 @@ object Agriculture {
     fun apply(s:FarmState,c:FarmCommand):FarmResult{
         if(s.schema!=1||!listOf(c.id,c.farmId,c.entityId).all{idPattern.matches(it)}||c.expectedVersion<0)return reject("INVALID_COMMAND")
         s.outbox.find{it.id==c.id}?.let{return if(it==c)FarmResult(s,duplicate=true) else reject("EVENT_ID_COLLISION")}
+        if(c.kind.startsWith("offer.")||c.kind.startsWith("order."))return Commerce.apply(s,c)
         val farm=s.farms.find{it.id==c.farmId}
         val n=when(c.kind){
             "farm.create"->{if(farm!=null||c.entityId!=c.farmId||c.expectedVersion!=0||!label(c.name)||c.structure !in structures)return reject("INVALID_FARM")

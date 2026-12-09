@@ -1,0 +1,74 @@
+package cm.naxa.kultiva
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import java.util.UUID
+
+private fun commerceId()=UUID.randomUUID().toString()
+@Composable fun MarketScreen(s:FarmState,enabled:Boolean,commit:(FarmCommand)->String?){
+    var action by rememberSaveable{mutableStateOf("")}
+    var selection by rememberSaveable{mutableStateOf("")}
+    var label by rememberSaveable{mutableStateOf("")}
+    var quantity by rememberSaveable{mutableStateOf("")}
+    var price by rememberSaveable{mutableStateOf("")}
+    var error by rememberSaveable{mutableStateOf<String?>(null)}
+    fun start(kind:String,id:String){action=kind;selection=id;label="";quantity="";price="";error=null}
+    if(action.isNotEmpty()) AlertDialog(onDismissRequest={action=""},title={Text(when(action){"offer.create"->"Préparer une offre";"order.reserve"->"Réserver une commande locale";"order.deliver"->"Déclarer une livraison";"offer.cancel"->"Annuler l'offre";else->"Annuler la réservation"})},text={
+        Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
+            if(action in setOf("offer.create","order.reserve","order.deliver"))OutlinedTextField(label,{label=it.take(120)},label={Text(when(action){"offer.create"->"Produit";"order.reserve"->"Alias fictif de l'acheteur";else->"Référence fictive"})})
+            if(action in setOf("offer.create","order.reserve"))OutlinedTextField(quantity,{quantity=it.take(16)},label={Text("Quantité (g)")})
+            if(action=="offer.create")OutlinedTextField(price,{price=it.take(16)},label={Text("Prix FCFA/kg")})
+            error?.let{Text(it,color=MaterialTheme.colorScheme.error)}
+        }
+    },confirmButton={TextButton(enabled=enabled,onClick={
+        val c=when(action){
+            "offer.create"->s.events.find{it.id==selection&&it.type=="harvest"}?.let{FarmCommand(commerceId(),action,it.farmId,commerceId(),name=label,quantity=quantity.toLongOrNull(),lotId=it.id,priceXafPerKg=price.toLongOrNull()?:0)}
+            "order.reserve"->s.offers.find{it.id==selection}?.let{FarmCommand(commerceId(),action,it.farmId,commerceId(),quantity=quantity.toLongOrNull(),expectedVersion=it.version,offerId=it.id,buyerAlias=label)}
+            "offer.cancel"->s.offers.find{it.id==selection}?.let{FarmCommand(commerceId(),action,it.farmId,it.id,expectedVersion=it.version)}
+            else->s.orders.find{it.id==selection}?.let{FarmCommand(commerceId(),action,it.farmId,it.id,expectedVersion=it.version,reference=label)}
+        }
+        error=if(c==null)"Élément indisponible" else commit(c)
+        if(error==null)action=""
+    }){Text("Enregistrer")}},dismissButton={TextButton(onClick={action=""}){Text("Retour")}})
+    LazyColumn(state=rememberLazyListState(),contentPadding=PaddingValues(16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
+        item{Text("Marché agricole",style=MaterialTheme.typography.headlineMedium);Text("Carnet local fictif. Aucun paiement confirmé ni publication externe.")}
+        item{Text("Lots disponibles",style=MaterialTheme.typography.titleLarge)}
+        items(s.events.filter{it.type=="harvest"&&(Commerce.availableLot(s,it.farmId,it.id)?:0)>0},key={"lot-"+it.id}){h->
+            Card{Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
+                Text((s.cycles.find{it.id==h.cycleId&&it.farmId==h.farmId}?.crop?:"Culture")+" · "+h.date)
+                Text("Origine déclarée · "+Commerce.availableLot(s,h.farmId,h.id)+" g disponibles")
+                Button(enabled=enabled,onClick={start("offer.create",h.id)}){Text("Préparer une offre")}
+            }}
+        }
+        item{Text("Mes offres",style=MaterialTheme.typography.titleLarge)}
+        items(s.offers,key={"offer-"+it.id}){o->Card{Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
+            Text(o.title,style=MaterialTheme.typography.titleMedium);Text(o.state+" · "+Commerce.availableOffer(s,o)+" g libres · "+o.priceXafPerKg+" FCFA/kg")
+            if(o.state=="open"&&(Commerce.availableOffer(s,o)?:0)>0)Button(enabled=enabled,onClick={start("order.reserve",o.id)}){Text("Réserver")}
+            if(o.state=="open"&&s.orders.none{it.offerId==o.id&&it.state!="cancelled"})OutlinedButton(enabled=enabled,onClick={start("offer.cancel",o.id)}){Text("Annuler l'offre")}
+        }}}
+        item{Text("Commandes locales",style=MaterialTheme.typography.titleLarge)}
+        items(s.orders,key={"order-"+it.id}){o->Card{Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
+            Text(o.state+" · "+o.quantityG+" g · "+o.totalXaf+" FCFA");Text("Paiement non vérifié");o.deliveryReference?.let{Text("Référence déclarée : "+it)}
+            if(o.state=="reserved"){Button(enabled=enabled,onClick={start("order.deliver",o.id)}){Text("Déclarer une livraison")};OutlinedButton(enabled=enabled,onClick={start("order.cancel",o.id)}){Text("Annuler la réservation")}}
+        }}}
+    }
+}
+@Composable fun FarmTwinScreen(s:FarmState){
+    LazyColumn(state=rememberLazyListState(),contentPadding=PaddingValues(16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
+        item{Text("Farm Twin",style=MaterialTheme.typography.headlineMedium);Text("Synthèse locale calculée, pas un diagnostic ni une IA générative.")}
+        items(s.farms,key={it.id}){farm->val t=Commerce.twin(s,farm.id);if(t!=null)Card{Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
+            Text(farm.name,style=MaterialTheme.typography.titleLarge);Text("Parcelles : "+t.plots+" · Cycles actifs : "+t.activeCycles)
+            Text("Récoltes non affectées : "+t.unallocatedHarvestG+" g")
+            Text("Valeur déclarée livrée : "+t.deliveredValueXaf+" FCFA — revenu non vérifié")
+            Text("Prochaine action proposée : "+t.next);Text("Prévisions, diagnostic et paiements vérifiés indisponibles")
+        }}}
+        if(s.farms.isEmpty())item{Text("Créez d'abord une exploitation.")}
+    }
+}
