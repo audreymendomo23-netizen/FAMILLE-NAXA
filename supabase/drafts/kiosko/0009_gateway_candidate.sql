@@ -17,10 +17,11 @@ end;
 $body$;
 revoke all on function kiosko_private.workspace_context() from public,anon,authenticated;
 grant execute on function kiosko_private.workspace_context() to authenticated;
-create function public.kiosko_gateway(p_operation text,p_args jsonb) returns jsonb
+create function public.kiosko_gateway(p_operation text,p_args jsonb,p_actor uuid) returns jsonb
 language plpgsql security invoker set search_path=pg_catalog as $body$
 begin
  if auth.uid() is null or auth.jwt()->'app_metadata'->>'must_change_password'='true' then raise exception 'scope_denied' using errcode='42501';end if;
+ if p_operation is distinct from 'workspace_context' and auth.uid() is distinct from p_actor then raise exception 'scope_denied' using errcode='42501';end if;
  if p_args is null or jsonb_typeof(p_args)<>'object' or octet_length(p_args::text)>16384 then raise exception 'invalid_args' using errcode='22023';end if;
  case p_operation
  when 'workspace_context' then
@@ -133,6 +134,6 @@ begin
  end case;
 end;
 $body$;
-revoke all on function public.kiosko_gateway(text,jsonb) from public,anon,authenticated;
-grant execute on function public.kiosko_gateway(text,jsonb) to authenticated;
+revoke all on function public.kiosko_gateway(text,jsonb,uuid) from public,anon,authenticated;
+grant execute on function public.kiosko_gateway(text,jsonb,uuid) to authenticated;
 commit;

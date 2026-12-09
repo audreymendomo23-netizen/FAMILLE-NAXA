@@ -15,13 +15,14 @@ function publishable(key){if(typeof key!=='string')return false;if(/^sb_publisha
 export function createRpcTransport({origin,publishableKey,getAccessToken,fetcher=fetch,allowLoopback=false}){
  const u=new URL(origin),local=allowLoopback&&u.protocol==='http:'&&u.hostname==='127.0.0.1';
  if((u.protocol!=='https:'&&!local)||u.username||u.password||u.pathname!=='/'||u.search||u.hash||!publishable(publishableKey)||typeof getAccessToken!=='function')throw Error('INVALID_GATEWAY_CONFIG');
+ let actor=null;
  const endpoint=new URL('/rest/v1/rpc/kiosko_gateway',u).href;
  return async(operation,args)=>{
-  validateArgs(operation,args);const token=await getAccessToken();if(typeof token!=='string'||token.length<20||/\s/.test(token))throw Error('AUTH_REQUIRED');
+  validateArgs(operation,args);if(operation!=='workspace_context'&&!actor)throw Error('AUTH_REQUIRED');const token=await getAccessToken();if(typeof token!=='string'||token.length<20||/\s/.test(token))throw Error('AUTH_REQUIRED');
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
-  try{const r=await fetcher(endpoint,{method:'POST',redirect:'error',credentials:'omit',cache:'no-store',signal:controller.signal,headers:{apikey:publishableKey,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({p_operation:operation,p_args:args})});
+  try{const r=await fetcher(endpoint,{method:'POST',redirect:'error',credentials:'omit',cache:'no-store',signal:controller.signal,headers:{apikey:publishableKey,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({p_operation:operation,p_args:args,p_actor:actor})});
    if(!r.ok){const e=await r.json().catch(()=>({}));throw Error(typeof e?.code==='string'&&/^[0-9A-Z]{5}$/.test(e.code)?e.code:'GATEWAY_ERROR')}
-   const value=await r.json();if(!value||typeof value!=='object'||Array.isArray(value))throw Error('INVALID_RECEIPT');return value;
+   const value=await r.json();if(!value||typeof value!=='object'||Array.isArray(value))throw Error('INVALID_RECEIPT');if(operation==='workspace_context'){if(!uuid.test(value.actor)||value.app_code!=='kiosko')throw Error('INVALID_CONTEXT');if(actor&&actor!==value.actor)throw Error('SESSION_CHANGED');actor=value.actor}return value;
   }finally{clearTimeout(timer)}
  };
 }

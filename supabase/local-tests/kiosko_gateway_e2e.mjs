@@ -10,15 +10,15 @@ const app=query("select id from famille_core.applications where code='kiosko'"),
 const user='91000000-0000-0000-0000-000000000001',org='92000000-0000-0000-0000-000000000001',site='93000000-0000-0000-0000-000000000001',session='97000000-0000-0000-0000-000000000001';
 const uid=n=>'99000000-0000-0000-0000-'+String(n).padStart(12,'0');
 const lit=v=>"convert_from(decode('"+Buffer.from(v).toString('hex')+"','hex'),'UTF8')";
-function call(op,args,mode='owner'){
+function call(op,args,mode='owner',expected=op==='workspace_context'?null:user){
  const claims={session_id:mode==='revoked'?uid(999):session,app_metadata:{active_app_id:mode==='foreign'?foreign:app,...(mode==='setup'?{must_change_password:true}:{})}};
- return JSON.parse(query("set role "+(mode==='anon'?'anon':'authenticated')+";set request.jwt.claim.sub='"+user+"';set request.jwt.claims='"+JSON.stringify(claims)+"';select public.kiosko_gateway("+lit(op)+","+lit(JSON.stringify(args))+"::jsonb);"));
+ return JSON.parse(query("set role "+(mode==='anon'?'anon':'authenticated')+";set request.jwt.claim.sub='"+user+"';set request.jwt.claims='"+JSON.stringify(claims)+"';select public.kiosko_gateway("+lit(op)+","+lit(JSON.stringify(args))+"::jsonb,"+(expected===null?"null":lit(expected)+"::uuid")+");"));
 }
 const server=createServer(async(req,res)=>{
  try{if(req.method!=='POST'||req.url!=='/rest/v1/rpc/kiosko_gateway'||req.headers.apikey!=='sb_publishable_local_fixture')throw Error('INVALID_TEST_REQUEST');
  const mode={'Bearer synthetic-owner-session-token':'owner','Bearer synthetic-setup-session-token':'setup','Bearer synthetic-foreign-session-token':'foreign','Bearer synthetic-revoked-session-token':'revoked'}[req.headers.authorization];if(!mode)throw Error('scope_denied');
  let body='';for await(const chunk of req){body+=chunk;if(body.length>20000)throw Error('TOO_LARGE')};const x=JSON.parse(body);
- const r=call(x.p_operation,x.p_args,mode);res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify(r))
+ const r=call(x.p_operation,x.p_args,mode,x.p_actor);res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify(r))
  }catch(e){res.writeHead(403,{'Content-Type':'application/json'});res.end(JSON.stringify({code:/scope_denied|setup_required|permission denied/.test(e.message)?'42501':'22023'}))}
 });
 await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
@@ -50,5 +50,6 @@ try{
  assert.throws(()=>call('authorized',p),/unknown_operation/);assert.throws(()=>call('read_treasury',{...p,extra:true}),/invalid_args/);
  assert.throws(()=>call('read_treasury',{...p,p_site:uid(999)}),/scope_denied/);assert.throws(()=>call('workspace_context',{},'anon'),/permission denied/);
  assert.throws(()=>call('read_treasury',p,'setup'),/scope_denied/);
+ assert.throws(()=>call('read_treasury',p,'owner',uid(999)),/scope_denied/);
  console.log('PASS HTTP / PostgreSQL: scope, treasury replay, billing, budget, commerce, credit, staff, finance and authorization negatives');
 }finally{await new Promise(ok=>server.close(ok))}

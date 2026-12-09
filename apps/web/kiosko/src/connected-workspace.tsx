@@ -1,5 +1,6 @@
 import React,{useEffect,useRef,useState} from "react";
 import {createRpcTransport,readWorkspaceContext} from "./rpc-transport.mjs";
+import {treasuryCommand} from "./treasury-contract.mjs";
 import {createWorkspaceBridge} from "./workspace-bridge.mjs";
 const fmt=(n:number|string)=>new Intl.NumberFormat("fr-CM").format(BigInt(n))+" FCFA";
 const month=()=>new Intl.DateTimeFormat("sv-SE",{timeZone:"Africa/Douala"}).format(new Date()).slice(0,7)+"-01";
@@ -36,7 +37,8 @@ function ScopedWorkspace({context,chosen,invoke,changeSite}:any){
    const n=kind==="open"?0:/^\d+$/.test(amount)?Number(amount):NaN;
    if(!pending.current){
     if(!kind||!Number.isSafeInteger(n)||n<0)throw Error("INVALID_AMOUNT");
-    pending.current={eventId:crypto.randomUUID(),kind,network:["open","close"].includes(kind)?null:network,amount:n,version:data.version};
+    const candidate={eventId:crypto.randomUUID(),kind,network:["open","close"].includes(kind)?null:network,amount:n,version:data.version};
+    treasuryCommand({appCode:"kiosko",orgId:chosen.org_id,appId:context.app_id,siteId:chosen.site_id,userId:context.actor},candidate);pending.current=candidate;
    }
    const r=await bridge.post(pending.current);pending.current=null;
    if(alive.current){D({...data,cash:r.cash_after,om:r.om_after,mtn:r.mtn_after,version:r.result_version,shift_open:r.shift_open});M("Opération déclarative enregistrée. Aucun paiement opérateur confirmé.");A("")}
