@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {emptyBusinessState} from './business-core.mjs';
-import {createBusinessRepository,createBusinessHandler,createBusinessCustomerPort,createBusinessPreviewPort} from './business-reference.mjs';
+import {createBusinessRepository,createBusinessHandler,createBusinessCustomerPort,createBusinessPreviewPort,createBusinessActivationPort} from './business-reference.mjs';
 import {signedFixture} from '../api/signed-session-fixture.mjs';
 const sql=q=>execFileSync('psql',['-X','-q','-A','-t','-v','ON_ERROR_STOP=1','-c',q],{encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
 const lit=x=>"'"+String(x).replaceAll("'","''")+"'";
@@ -12,7 +12,8 @@ sql("create role n360_work_business login password 'disposable-ci-only'; grant n
 const customer={tenantId:'A',customerId:'org',productId:'P',ownerId:'alice',supervisorId:null,sourceAsOf:'2026-12-06T00:00:00.000Z',relationship:{referenceId:'activity',at:'2026-10-01T00:00:00.000Z'},billing:null,consent:{email:false},paused:false,closed:false};
 sql("insert into naxa360_ref.workflow_context(tenant_id,customer_id,product_id,customer,policies,rules,max_source_age_days,max_attempts,retry_delay_seconds) values('A','org','P',"+lit(JSON.stringify(customer))+"::jsonb,'[]','[]',1,2,60)");
 sql("insert into naxa360_ref.policy_version(tenant_id,policy_id,version,policy_type,scope,priority,effective,payload,authored_by) values('A','business-life',1,'lifecycle','{\"productId\":\"P\"}',50,'[2026-01-01,2027-01-01)','{\"dormantAfter\":30,\"inactiveAfter\":90,\"unit\":\"elapsed_days\",\"reference\":\"last_significant_activity\"}','fixture_author'); insert into naxa360_ref.publication(tenant_id,policy_id,version) values('A','business-life',1)");
-const repository=createBusinessRepository({role:'n360_business_ci',projectionRoleFor:async(ctx,q)=>ctx.actorId==='alice'&&q.commercialId==='alice'&&q.productId==='P'?'n360_project_a':null,customerContext:createBusinessCustomerPort({roleFor:async(ctx,q)=>ctx.actorId==='alice'&&q.partyId==='org'&&q.productId==='P'?'n360_work_business':null}),preview:createBusinessPreviewPort({roleFor:async(ctx)=>ctx.actorId==='alice'?'n360_demo_a':null})});
+sql("create role n360_work_config_business login password 'disposable-ci-only'; grant n360_workflow_config to n360_work_config_business; insert into naxa360_ref.membership values('A','n360_work_config_business','read')");
+const repository=createBusinessRepository({role:'n360_business_ci',activateWorkflow:createBusinessActivationPort({roleFor:async(ctx,q)=>ctx.actorId==='alice'&&q.partyId==='org'&&q.productId==='P'?'n360_work_config_business':null}),projectionRoleFor:async(ctx,q)=>ctx.actorId==='alice'&&q.commercialId==='alice'&&q.productId==='P'?'n360_project_a':null,customerContext:createBusinessCustomerPort({roleFor:async(ctx,q)=>ctx.actorId==='alice'&&q.partyId==='org'&&q.productId==='P'?'n360_work_business':null}),preview:createBusinessPreviewPort({roleFor:async(ctx)=>ctx.actorId==='alice'?'n360_demo_a':null})});
 const h=createBusinessHandler({authenticate:async jwt=>await a.authenticate(jwt)??await b.authenticate(jwt),repository,clock:now});
 const url='https://reference.test/v1/tenants/A/business/W';
 const call=async(command=null,jwt=a.token(),path=url)=>{const r=await h(new Request(path,{method:command?'POST':'GET',headers:{authorization:'Bearer '+jwt,'content-type':'application/json'},...(command?{body:JSON.stringify(command)}:{})}));return {code:r.status,...await r.json()}};
@@ -40,6 +41,14 @@ await check('workflow uses existing PostgreSQL context and published lifecycle p
  const r=await call(cmd('workflow-sim','workflow-simulate',{id:'sim',partyId:'org',policyId:'workflow',version:1,asOf:'2026-12-06T00:00:00.000Z'}));
  assert.equal(r.status,'SIMULATED');assert.equal(r.plan.jobs.length,1);assert.equal(r.plan.jobs[0].channel,'internal');
  assert.equal(sql('select count(*) from naxa360_ref.workflow_outbox'),'0');
+});
+await check('published workflow activation persists one eligible job and replay does not duplicate',async()=>{
+ const d=cmd('activation','workflow-activate',{id:'activation',partyId:'org',policyId:'workflow',version:1});
+ const first=await call(d);assert.equal(first.status,'STAGED');assert.equal(first.reconciliation.mutations,1);
+ assert.equal((await call(d)).replayed,true);
+ assert.equal(sql("select count(*) from naxa360_ref.workflow_outbox where customer_id='org' and status='pending' and job->>'channel'='internal'"),'1');
+ assert.equal(sql("select count(*) from naxa360_ref.workflow_attempt"),'0');
+ assert.equal(sql("select workspace_id from naxa360_ref.workflow_activation where customer_id='org'"),'W');
 });
 await check('cockpit reuses existing signed-scope calculation and canonical projection',async()=>{
  const value={profile:'commercial',catalog:[{id:'sales',label:'Ventes',type:'target',subjectId:'alice',scope:{productId:'P'}}]};

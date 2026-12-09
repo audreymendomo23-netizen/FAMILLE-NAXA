@@ -159,6 +159,7 @@ jobs:
       - run: psql -v ON_ERROR_STOP=1 -f apps/naxa360/db/reference.sql -f apps/naxa360/db/workflow-reference.sql
       - run: node apps/naxa360/crm/workflow-worker-reference.test.mjs
       - run: node apps/naxa360/crm/workflow-published-reference.test.mjs
+      - run: node apps/naxa360/crm/workflow-activation-reference.test.mjs
   collect-reference:
     runs-on: ubuntu-latest
     services:

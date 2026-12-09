@@ -1,6 +1,7 @@
 // Trusted signed API and disposable PostgreSQL adapter; no client-selected SQL login or facts.
 import {connect,readPublishedPolicies,createReferenceRepository} from '../api/postgres-reference.mjs';
 import {createCalculationHandler} from '../api/service.mjs';
+import {runWorkflowReference} from '../crm/workflow-worker-reference.mjs';
 import {applyBusinessCommand,businessView} from './business-core.mjs';
 const id=v=>typeof v==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(v);
 const lit=v=>"convert_from(decode('"+Buffer.from(String(v),'utf8').toString('hex')+"','hex'),'UTF8')";
@@ -33,7 +34,14 @@ export function createBusinessPreviewPort({roleFor}){
   return {code:response.status,body:await response.json()};
  };
 }
-export function createBusinessRepository({role,projectionRoleFor,customerContext,preview}){
+export function createBusinessActivationPort({roleFor}){
+ if(typeof roleFor!=='function')throw Error('INVALID_REPOSITORY');
+ return async(ctx,q)=>{
+  const role=await roleFor(ctx,q);if(typeof role!=='string'||!/^n360_work_config_[a-z0-9_]+$/.test(role))throw Error('FORBIDDEN');
+  return runWorkflowReference({role,tenantId:ctx.tenantId,customerId:q.partyId,productId:q.productId,asOf:ctx.now,publishedPolicies:true,activation:{workspaceId:ctx.workspaceId,policyId:q.policyId,version:q.version,actorId:ctx.actorId,rules:q.rules,maxSourceAgeDays:q.maxSourceAgeDays}});
+ };
+}
+export function createBusinessRepository({role,projectionRoleFor,customerContext,preview,activateWorkflow}){
  if(!/^n360_business_[a-z0-9_]+$/.test(role)||typeof projectionRoleFor!=='function')throw Error('INVALID_REPOSITORY');
  return {async execute({tenantId,workspaceId,actorId,now,command}){
   const db=connect(role),where='tenant_id='+lit(tenantId)+' and workspace_id='+lit(workspaceId);
@@ -51,7 +59,7 @@ export function createBusinessRepository({role,projectionRoleFor,customerContext
      return await p.json("select naxa360_ref.project_sales("+[q.tenantId,q.productId,q.commercialId,q.currency].map(lit).concat([q.periodStart,q.periodEnd,q.asOf,q.knownAt].map(ts)).join(',')+")");
     }finally{p.close()}
    };
-   const out=command?await applyBusinessCommand(row.state,ctx,command,{project,customerContext,preview}):{changed:false,result:{status:'OK',...businessView(row.state,ctx)}};
+   const out=command?await applyBusinessCommand(row.state,ctx,command,{project,customerContext,preview,activateWorkflow}):{changed:false,result:{status:'OK',...businessView(row.state,ctx)}};
    if(out.changed&&command.action==='commission-estimate'){
     const item=out.state.commissions.find(x=>x.id===out.result.id),e=item.estimate;
     const inserted=await db.json("with claim as (insert into naxa360_ref.business_commission_claim(tenant_id,workspace_id,commission_id,commercial_id,product_id,currency,period) values("+[tenantId,workspaceId,item.id,item.commercialId,item.productId,e.currency].map(lit).concat("tstzrange("+ts(e.periodStart)+","+ts(e.periodEnd)+",'[)')").join(',')+") on conflict do nothing returning 1) select to_json(count(*)=1) from claim");
@@ -84,7 +92,7 @@ export function createBusinessHandler({authenticate,repository,clock=()=>new Dat
   return json(r.status==='FORBIDDEN'?403:200,r);
  }catch(e){
   const status=e.message;
-  const code=['FORBIDDEN','SELF_APPROVAL'].includes(status)?403:['NOT_FOUND'].includes(status)?404:['STALE_REVISION','ALREADY_EXISTS','ALREADY_PUBLISHED','ALREADY_ISSUED','IDEMPOTENCY_CONFLICT','DUPLICATE_SOURCE','PERIOD_ALREADY_ESTIMATED','TICKET_CLOSED','INVALID_TRANSITION','PUBLICATION_CONFLICT','PARTY_MERGED','MERGE_CHAIN','MERGE_KIND_MISMATCH','ALREADY_ASSIGNED','ALREADY_ESCALATED','SLA_NOT_BREACHED'].includes(status)?409:['CONFIGURATION_REQUIRED','DATA_UNAVAILABLE','INVALID_INPUT','INVALID_CONFIGURATION','INVALID_COMMISSION_CONFIGURATION','INVALID_COMMISSION_BANDS','INVALID_CALENDAR','CALENDAR_COVERAGE_REQUIRED'].includes(status)?422:503;
+  const code=['FORBIDDEN','SELF_APPROVAL'].includes(status)?403:['NOT_FOUND'].includes(status)?404:['STALE_REVISION','ALREADY_EXISTS','ALREADY_PUBLISHED','ALREADY_ISSUED','IDEMPOTENCY_CONFLICT','DUPLICATE_SOURCE','PERIOD_ALREADY_ESTIMATED','TICKET_CLOSED','INVALID_TRANSITION','PUBLICATION_CONFLICT','PARTY_MERGED','MERGE_CHAIN','MERGE_KIND_MISMATCH','ALREADY_ASSIGNED','ALREADY_ESCALATED','SLA_NOT_BREACHED','WORKFLOW_BINDING_CONFLICT'].includes(status)?409:['CONFIGURATION_REQUIRED','DATA_UNAVAILABLE','INVALID_INPUT','INVALID_CONFIGURATION','INVALID_COMMISSION_CONFIGURATION','INVALID_COMMISSION_BANDS','INVALID_CALENDAR','CALENDAR_COVERAGE_REQUIRED'].includes(status)?422:503;
   return json(code,{status:code===503?'SERVICE_UNAVAILABLE':status});
  }};
 }

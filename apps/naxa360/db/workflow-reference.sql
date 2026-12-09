@@ -54,4 +54,22 @@ end $$;
 create trigger workflow_terminal_guard before update on naxa360_ref.workflow_outbox for each row execute function naxa360_ref.workflow_terminal_guard();
 revoke execute on function naxa360_ref.workflow_terminal_guard() from public;
 revoke all on naxa360_ref.workflow_context,naxa360_ref.workflow_outbox,naxa360_ref.workflow_attempt from public;
+-- Separate activation authority. Ordinary workers retain read-only configuration.
+create role n360_workflow_config nologin;
+grant n360_workflow to n360_workflow_config;
+grant update(rules,max_source_age_days) on naxa360_ref.workflow_context to n360_workflow_config;
+create table naxa360_ref.workflow_activation(
+ tenant_id text not null,customer_id text not null,product_id text not null,
+ workspace_id text not null,policy_id text not null,policy_version bigint not null check(policy_version>0),
+ activated_by text not null,activated_at timestamptz not null,
+ primary key(tenant_id,customer_id,product_id),
+ foreign key(tenant_id,customer_id,product_id) references naxa360_ref.workflow_context
+);
+alter table naxa360_ref.workflow_activation enable row level security;
+create policy activation_read on naxa360_ref.workflow_activation for select to n360_workflow using(naxa360_ref.can_access(tenant_id,'read'));
+create policy activation_insert on naxa360_ref.workflow_activation for insert to n360_workflow_config with check(naxa360_ref.can_access(tenant_id,'read'));
+create policy activation_update on naxa360_ref.workflow_activation for update to n360_workflow_config using(naxa360_ref.can_access(tenant_id,'read')) with check(naxa360_ref.can_access(tenant_id,'read'));
+grant select on naxa360_ref.workflow_activation to n360_workflow;
+grant insert,update(policy_version,activated_by,activated_at) on naxa360_ref.workflow_activation to n360_workflow_config;
+revoke all on naxa360_ref.workflow_activation from public;
 commit;
