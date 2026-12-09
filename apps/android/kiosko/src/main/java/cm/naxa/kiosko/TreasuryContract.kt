@@ -15,7 +15,7 @@ object TreasuryContract{
  }
  fun accepts(s:TreasuryScope,c:TreasuryCommand,r:TreasuryReceipt):Boolean{
   if(!valid(s,c)||r.orgId!=s.orgId||r.appId!=s.appId||r.siteId!=s.siteId||r.actor!=s.userId||r.eventId!=c.eventId||r.kind!=c.kind||r.network!=c.network||r.amount!=c.amount||r.expectedVersion!=c.version||r.resultVersion!=c.version+1||r.status!="recorded_unverified"||listOf(r.cash,r.om,r.mtn).any{it !in 0L..MAX})return false
-  if(r.varianceReason!=c.varianceReason||c.varianceReason!=null&&r.variance==0L)return false
+  if(r.varianceReason!=c.varianceReason||c.kind=="close"&&((r.variance==0L)!=(c.varianceReason==null)))return false
   return if(c.kind=="close")!r.open&&r.counted==c.amount&&r.variance==c.amount-r.cash else r.open&&r.counted==null&&r.variance==null
  }
 }
