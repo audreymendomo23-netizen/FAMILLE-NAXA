@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {verifySupabaseClaims} from '../../src/operations/duo-postgres-http.mjs';
+const claim={"iss":"https://synthetic.example/auth/v1","aud":"authenticated","role":"authenticated","is_anonymous":false,"sub":"00000000-0000-4000-8000-000000000001","session_id":"00000000-0000-4000-8000-000000000002","exp":200},base={"issuer":"https://synthetic.example/auth/v1","token":"synthetic","now":1000};
+const client=(claims,error=null)=>({auth:{getClaims:async()=>({data:{claims},error})}});
+test("verified token bound to identity",async()=>assert.ok(await (async()=> (await verifySupabaseClaims({...base,client:client(claim)}))?.sub===claim.sub)()));
+test("invalid signature response denied",async()=>assert.ok(await (async()=>await verifySupabaseClaims({...base,client:client(claim,new Error('invalid'))})===null)()));
+test("foreign issuer denied",async()=>assert.ok(await (async()=>await verifySupabaseClaims({...base,client:client({...claim,iss:'https://other.example'})})===null)()));
+test("service role denied",async()=>assert.ok(await (async()=>await verifySupabaseClaims({...base,client:client({...claim,role:'service_role'})})===null)()));
+test("anonymous denied",async()=>assert.ok(await (async()=>await verifySupabaseClaims({...base,client:client({...claim,is_anonymous:true})})===null)()));
+test("expired denied",async()=>assert.ok(await (async()=>await verifySupabaseClaims({...base,now:200000,client:client(claim)})===null)()));
+test("missing session denied",async()=>assert.ok(await (async()=>await verifySupabaseClaims({...base,client:client({...claim,session_id:null})})===null)()));
