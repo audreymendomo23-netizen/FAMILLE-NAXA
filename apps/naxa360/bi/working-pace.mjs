@@ -6,10 +6,10 @@ const iso=v=>typeof v==='string'&&Number.isFinite(Date.parse(v))&&new Date(v).to
 const id=v=>typeof v==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(v);
 const uint=v=>Number.isSafeInteger(v)&&v>=0;
 const ratio=(n,d)=>d===0n?null:{numerator:n.toString(),denominator:d.toString()};
-export function calculateWorkingPace({tenantId,subjectId,policy,calendar,fact,asOf,localDay}){
+export function calculateWorkingPace({tenantId,subjectId,policy,calendar,fact,asOf,localDay,subjectKind='personal'}){
  if(!id(tenantId)||!id(subjectId)||!iso(asOf)||!day(localDay))throw Error('INVALID_PACE_CONTEXT');
  if(!policy||!calendar)return {status:'CONFIGURATION_REQUIRED'};
- if(policy.tenantId!==tenantId||policy.type!=='target'||policy.status!=='published'||policy.scope?.assignmentId!==subjectId||policy.payload?.direction!=='higher')throw Error('INVALID_PACE_POLICY');
+ if(policy.tenantId!==tenantId||policy.type!=='target'||policy.status!=='published'||!['personal','unit'].includes(subjectKind)||policy.scope?.[subjectKind==='unit'?'unitId':'assignmentId']!==subjectId||policy.payload?.direction!=='higher')throw Error('INVALID_PACE_POLICY');
  if(calendar.tenantId!==tenantId||calendar.status!=='published'||!id(calendar.id)||!uint(calendar.version)||calendar.version<1||!day(calendar.start)||!day(calendar.end)||calendar.start>=calendar.end||localDay<calendar.start||localDay>calendar.end||!Array.isArray(calendar.days)||calendar.days.length>3660)throw Error('INVALID_CALENDAR');
  const span=(Date.parse(calendar.end)-Date.parse(calendar.start))/86400000;
  if(span!==calendar.days.length)throw Error('INCOMPLETE_CALENDAR');

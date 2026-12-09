@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
+import {readCollectivePace} from '../business/collective-pace-reference.mjs';
 import {simulateAllocation,evaluateCascade} from './objective-cascade.mjs';
 import {createCascadeHandler} from './cascade-postgres-reference.mjs';
 import {signedFixture} from '../api/signed-session-fixture.mjs';
@@ -37,4 +38,18 @@ await check('nonadditive direction refused',async()=>assert.equal((await evaluat
 await check('duplicate assignment fails closed',async()=>assert.rejects(()=>evaluateCascade({...common,assignments:[...common.assignments,common.assignments[0]]}),/INVALID_ASSIGNMENT/));
 await check('no payroll or snapshot mutation',()=>assert.equal(sql('select count(*) from naxa360_ref.calculation_snapshot'),'0'));
 await check('revoked session denied',async()=>{sql("update naxa360_ref.identity_session set active=false where session_id='s-a'");assert.equal((await run()).code,401);sql("update naxa360_ref.identity_session set active=true where session_id='s-a'")});
+await check('collective pace reads one authorized attested partial cohort with stable horizon',async()=>{
+ const at='2026-12-01T00:00:00.000Z',start='2026-11-01',end='2026-12-31',days=Array.from({length:60},(_,i)=>({date:new Date(Date.parse(start)+86400000*i).toISOString().slice(0,10),working:true}));
+ const context={tenantId:'A',actorId:'alice',now:clock().toISOString(),capabilities:['director']};
+ const config={profile:'director',rootId:'director',productId:'P',metric:'net_count',currency:'XAF',start,end,days,alertBelowBps:10000};
+ // The previously qualified cohort uses period_end 1 Dec, but knowledge on 5 Dec.
+ // Provision a second explicit as-of cohort with the matching "before" coverage.
+ sql("insert into naxa360_ref.team_cohort select tenant_id,root_id,product_id,'2026-12-01',version,nodes,assignments,currency,period_start,period_end,'2026-12-01',metric from naxa360_ref.team_cohort where tenant_id='A' and root_id='director' and product_id='P' and as_of='2026-12-03' on conflict do nothing");
+ const args={ctx:context,configuration:config,calendarId:'collective',calendarVersion:1,asOf:at,knownAt:at,read:async({rootId,asOf})=>run({root:rootId,at:asOf})};
+ const r=await readCollectivePace(args);assert.equal(r.status,'OK');assert.equal(r.actual,'3');assert.equal(r.target,'4');assert.equal(r.coverageId,'before');assert.deepEqual(r.linearForecast,{numerator:'180',denominator:'30'});assert.equal(r.confidence,'NOT_ESTIMATED');assert.equal(Object.hasOwn(r,'rows'),false);
+ assert.equal((await readCollectivePace({...args,knownAt:'2026-12-02T00:00:00.000Z'})).reason,'COHORT_MISMATCH');
+ await assert.rejects(()=>readCollectivePace({...args,ctx:{...context,capabilities:['commercial']}}),/FORBIDDEN/);
+ assert.equal((await readCollectivePace({...args,read:async q=>{const v=await args.read(q);v.rows[0].calculation.policy.validTo='2026-12-02T00:00:00.000Z';return v}})).reason,'HORIZON_NOT_COVERED');
+ sql("delete from naxa360_ref.subject_grant where db_login='n360_team_a' and subject_id='bob' and scope ? 'assignmentId'");try{assert.equal((await readCollectivePace(args)).status,'FORBIDDEN')}finally{sql("insert into naxa360_ref.subject_grant values('A','n360_team_a','bob','{\"assignmentId\":\"bob\",\"productId\":\"P\"}','target','preview')")}
+});
 console.log('NAXA360_OBJECTIVE_CASCADE_PASS '+n);
