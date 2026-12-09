@@ -236,7 +236,10 @@ class MainActivity:ComponentActivity(){
    finally{ownProfile.busy=false}
   }
  }
- val entryScroll=key(roleNav,selectedNav,lockGeneration){rememberScrollState()}
+ // Keep root positions in volatile authorized-session memory; never persist business navigation state.
+ val rootScrolls=remember(navigationScope,roleNav,lockGeneration){LivingRootDestination.values().associateWith{androidx.compose.foundation.ScrollState(0)}}
+ val fallbackScroll=key(roleNav,lockGeneration){rememberScrollState()}
+ val entryScroll=if(roleNav)rootScrolls.getValue(rootNavigation.root) else fallbackScroll
  val focusManager=LocalFocusManager.current
  // Recheck current authorization at each route boundary; UI visibility alone is not authority.
  fun navigateLiving(target:Int,shortcut:String?=null){
@@ -272,7 +275,8 @@ class MainActivity:ComponentActivity(){
   try{events.collect{event->if(rootNavigation.revision==revisionAtStart){backProgress=event.progress.coerceIn(0f,1f);backDirection=if(event.swipeEdge==0)1 else -1}};completeLivingBack(revisionAtStart)}
   finally{backProgress=0f}
  }
- LaunchedEffect(roleNav,selectedNav){if(roleNav)entryScroll.scrollTo(0)}
+ // Explicit root entry starts at the top; back and direct overlay dismissal keep the origin position.
+ LaunchedEffect(roleNav,rootNavigation.scrollResetSerial){if(roleNav)entryScroll.scrollTo(0)}
  LaunchedEffect(roleNav,landlordFocus,referralFocus){if(roleNav){if(session?.role=="tenant"&&landlordFocus!=null)navigateLiving(1) else if(session?.role=="owner"&&referralFocus.isNotBlank())openDirect(LivingDirectDestination.SUBSCRIPTION)}}
  // Material You has priority on supported Android versions; brand palette is a compatibility fallback only.
  val colors=if(android.os.Build.VERSION.SDK_INT>=31){if(dark)dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)}else if(dark)LoyableDark else LoyableLight
