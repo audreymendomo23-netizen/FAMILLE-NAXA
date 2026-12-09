@@ -1,0 +1,26 @@
+name: KIOSKO — qualification ciblée
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/web/kiosko/**'
+      - '.github/workflows/kiosko-reprise.yml'
+permissions:
+  contents: read
+jobs:
+  web:
+    name: KIOSKO Web — moteurs et compilation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test apps/web/kiosko/test/*.test.mjs
+      - run: npm install --workspace @famille/kiosko-web --include-workspace-root=false --ignore-scripts
+      - run: npm run build --workspace @famille/kiosko-web
+      - run: test -f apps/web/kiosko/dist/index.html
