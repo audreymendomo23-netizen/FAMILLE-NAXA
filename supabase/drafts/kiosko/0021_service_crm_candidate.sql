@@ -138,4 +138,47 @@ end $body$;
 revoke all on function kiosko_private.set_service_reminders(uuid,uuid,uuid,uuid,uuid,boolean) from public,anon,authenticated;
 grant execute on function kiosko_private.set_service_reminders(uuid,uuid,uuid,uuid,uuid,boolean) to authenticated;
 
+
+-- A: append-only reference evidence for a draft. It is not a payment or an approval.
+create table kiosko_private.service_draft_evidence(
+ org_id uuid not null, app_id uuid not null, site_id uuid not null, event_id uuid not null,
+ draft_id uuid not null, provider text not null, reference text not null check(reference~'^[A-Z0-9][A-Z0-9_-]{9,63} and reference!~'^[0-9]+),
+ actor uuid not null references auth.users(id), created_at timestamptz not null default clock_timestamp(),
+ primary key(org_id,app_id,event_id),unique(org_id,app_id,draft_id),unique(org_id,app_id,provider,reference),
+ foreign key(org_id,app_id,draft_id) references kiosko_private.service_payments(org_id,app_id,event_id));
+alter table kiosko_private.service_draft_evidence enable row level security;
+revoke all on kiosko_private.service_draft_evidence from public,anon,authenticated;
+create function kiosko_private.attach_service_draft_evidence(p_org uuid,p_app uuid,p_site uuid,p_id uuid,p_draft uuid,p_reference text) returns jsonb
+language plpgsql security definer set search_path=pg_catalog as $body$
+declare d kiosko_private.service_payments%rowtype;r kiosko_private.service_draft_evidence%rowtype;ref text:=upper(trim(p_reference));
+begin
+ if not kiosko_private.authorized(p_org,p_app,p_site,true) then raise exception 'scope_denied' using errcode='42501';end if;
+ if p_id is null or p_draft is null or ref is null or ref!~'^[A-Z0-9][A-Z0-9_-]{9,63} or ref~'^[0-9]+ then raise exception 'invalid_reference' using errcode='22023';end if;
+ select * into d from kiosko_private.service_payments where org_id=p_org and app_id=p_app and site_id=p_site and event_id=p_draft for update;
+ if not found or not kiosko_private.authorized(p_org,p_app,p_site,true) or (d.actor<>auth.uid() and not kiosko_private.owner_scope(p_org,p_app,p_site)) then raise exception 'scope_denied' using errcode='42501';end if;
+ select * into r from kiosko_private.service_draft_evidence where org_id=p_org and app_id=p_app and event_id=p_id;
+ if found then
+  if r.site_id<>p_site or r.draft_id<>p_draft or r.reference<>ref or r.actor<>auth.uid() then raise exception 'event_conflict' using errcode='23505';end if;
+ else
+  if d.status<>'needs_review' or d.reason<>'missing_reference' or d.reference is not null then raise exception 'not_missing_reference_draft' using errcode='22023';end if;
+  if exists(select 1 from kiosko_private.service_payments where org_id=p_org and app_id=p_app and provider=d.provider and reference=ref) then raise exception 'reference_used' using errcode='23505';end if;
+  insert into kiosko_private.service_draft_evidence(org_id,app_id,site_id,event_id,draft_id,provider,reference,actor) values(p_org,p_app,p_site,p_id,p_draft,d.provider,ref,auth.uid()) returning * into r;
+ end if;
+ return to_jsonb(r)||jsonb_build_object('status','evidence_pending_review','provider_verified',false,'treasury_changed',false);
+end $body$;
+-- B: separate actual declared service commissions from estimates; no profit certification.
+create function kiosko_private.service_financial_summary(p_org uuid,p_app uuid,p_site uuid) returns jsonb
+language plpgsql stable security definer set search_path=pg_catalog as $body$
+begin
+ if not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
+ return jsonb_build_object('org_id',p_org,'app_id',p_app,'site_id',p_site,
+ 'estimated_xaf',(select coalesce(sum(commission_estimate),0)::text from kiosko_private.service_payments where org_id=p_org and app_id=p_app and site_id=p_site and status='recorded_internal'),
+ 'declared_actual_xaf',(select coalesce(sum(commission_actual),0)::text from kiosko_private.service_payments where org_id=p_org and app_id=p_app and site_id=p_site and status='recorded_internal'),
+ 'missing_actual_count',(select count(*) from kiosko_private.service_payments where org_id=p_org and app_id=p_app and site_id=p_site and status='recorded_internal' and commission_actual is null),
+ 'pending_review_count',(select count(*) from kiosko_private.service_payments where org_id=p_org and app_id=p_app and site_id=p_site and status='needs_review'),
+ 'profit_xaf',null,'provider_settlement_verified',false);
+end $body$;
+revoke all on function kiosko_private.attach_service_draft_evidence(uuid,uuid,uuid,uuid,uuid,text),kiosko_private.service_financial_summary(uuid,uuid,uuid) from public,anon,authenticated;
+grant execute on function kiosko_private.attach_service_draft_evidence(uuid,uuid,uuid,uuid,uuid,text),kiosko_private.service_financial_summary(uuid,uuid,uuid) to authenticated;
+
 commit;
