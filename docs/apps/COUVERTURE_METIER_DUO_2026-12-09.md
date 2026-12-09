@@ -9,7 +9,7 @@ Révision antérieure vérifiée f83d753752182eb4c4e5579daa0b86a43aef1d9c. CDC H
 | 4 Distribution | A calendrier normalisé, projection, suggestion tarifaire | codec iCal date-only construit; synchronisation réseau/horaires/récurrences, demande publique candidate; publication catalogue et validation réelle du tarif |
 | 5 CRM | A historique, points, avis/plaintes/préférences, parrainage conditionnel | échange de points et tirage promotionnel candidats; campagnes, arbitrages et activation réelle |
 | 6 Housekeeping | A linge, nettoyage, objets trouvés, affectation quotidienne | productivité et réalisation réelle |
-| 7 Restauration | A folio ZIPPLE; N room service | registre petit-déjeuner par chambre construit; catalogue/menus et API ZIPPLE |
+| 7 Restauration | A folio ZIPPLE; N room service | registre petit-déjeuner par chambre construit; catalogue/menus et adaptateur ZIPPLE réel; orchestration folio avec outbox candidate |
 | 8 Prestations | A portail 4 entrées, demande partenaire | API NAXA SERVICES et confirmation réelle |
 | 9 Économat | A stock/import/achats/transfert, lots/péremption, inventaire, réception partielle, règlement dette | rapprochement facture/commande/réception construit; écritures réelles |
 | 10 Maintenance | A intervention et maintenance préventive candidates | planification effective et coût consolidé |
@@ -40,10 +40,10 @@ Révision antérieure vérifiée f83d753752182eb4c4e5579daa0b86a43aef1d9c. CDC H
 | 18 Opportunities | A publication/candidature, calcul affiliation conditionnel | arbitrage et activation affiliation, catalogue et paiement réel |
 | 19/40/41 Transferts, livret, Finder | A moteurs | signature, transfert réel, retour dossier, visites/replanification |
 | 20 Administration | A journal/RH/achats, mouvements grand livre, budget, règlements fournisseur | cycle contrats, balance, amortissement et clôture candidats; fiscalité, paie légale, signatures et approbations réelles |
-| 21–22 IA/BI | A radar et intelligence | agenda Premium et résumé factuel candidats; IA assistée, contenus, audio et exports |
+| 21–22 IA/BI | A radar et intelligence | agenda Premium et résumé factuel candidats; assistant factuel et recommandations Knowledge candidats; LLM, génération de contenu, audio et exports |
 | 23–24 Économie | A licence et Premium | moteur de partage net et frais datés construit; conventions 80/20, ventilation, taux réels et reversements à arbitrer |
-| 30 Connect | A projection 4 catégories | cycle de certification candidat; API, mapping complet et retrait effectif |
-| 38–39 APE/convocation | A PV, convocation, contribution, cycle réunion et contrôle accès | visioconférence réelle, vote juridiquement validé, rappels |
+| 30 Connect | A projection 4 catégories | cycle de certification candidat; révocation candidate; API, mapping complet et retrait effectif |
+| 38–39 APE/convocation | A PV, convocation, contribution, cycle réunion et contrôle accès | accès WIDEMEET candidat; visioconférence réelle, vote juridiquement validé, rappels |
 | 47 Addenda | A bulletin, radar, transport, prix | couverture exhaustive, actualisation, services Premium |
 
 ## Portes communes
@@ -96,3 +96,7 @@ Commun : cycle Livechat avec affectation agent, participants, pièces contrôlé
 
 ### BULK métier — comptabilité, immobilisations, contrats RH et prévision (09/12/2026)
 Commun : balance avec ouverture/fermeture exacte et reprise ledgerSummary; clôture candidate avec rapprochements et approbateur indépendant; amortissement linéaire sur périodes complètes et politique professionnelle approuvée (prorata/autres méthodes restent ouverts); cycle contrat RH avec modèle validé juridiquement, signatures et départ. Hôtel : prévision indicative par occupation historique pondérée jour de semaine, plancher réservations confirmées, absence de résultat si historique insuffisant; pas IA causale ni tarif automatique. 15/15 cas JS isolés, dont 3 balance sur double; 16 tests Node ajoutés, intégration réelle non exécutée ici. Pas de bilan officiel, publication fiscale, signature réelle ni clôture persistée. Aucun arbitrage présumé. Acquis conservés, aucune migration ni déploiement ni relance CI manuelle.
+
+
+### BULK métier — assistant familial, révision et interconnexions (09/12/2026)
+Campus : assistant factuel à cinq intentions (solde, devoirs, emploi du temps, notes, rendez-vous) avec contrôle parentAccess double (Premium et catégorie), citations et fraîcheur; plan de révision sur objectifs validés enseignants et Knowledge autorisé, pas de génération LLM/audio. Connect : révocation candidate avec contrôle autorité et rétention, blocage ingestion/token à exécuter. WIDEMEET : préparation d'accès salle d'attente à partir meetingAccess + convention fournisseur; aucun token ni média réellement émis. Hôtel : orchestration ZIPPLE folio via prepareFolioCharge, lecture d'autorisation serveur et appendChargeAndOutbox atomique exigés, replay contrôlé; adaptateur réel absent. 15/15 cas JS isolés (12 avec doubles de droits, moteur ou repo), 19 tests Node ajoutés non exécutés, dont quatre avec règles réelles importées. Cumul intervention 30/30 contrôles isolés, 35 tests Node ajoutés. Pas de déploiement/migration, activation commerciale ni relance CI manuelle. Les fonctions restent candidates; LLM, audio, DB réelle, fournisseurs, transport, interfaces et recettes manquent. Aucun arbitrage présumé; acquis préservés.

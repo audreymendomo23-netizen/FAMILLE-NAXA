@@ -1,0 +1,6 @@
+// §30: scoped revocation candidate, retention review.
+export function connectRevocation({connector,grant,actor,event,now}={}){
+ const id=x=>typeof x==='string'&&x.trim()===x&&x.length>0,fail=reason=>({status:'review_required',reason});
+ if(!connector||!['id','schoolId','providerId'].every(k=>id(connector[k]))||!grant||!id(grant.id)||grant.connectorId!==connector.id||grant.schoolId!==connector.schoolId||grant.providerId!==connector.providerId||grant.status!=='active'||!Number.isSafeInteger(grant.version)||grant.version<0||!actor||!id(actor.id)||actor.schoolId!==connector.schoolId||!['connect_certifier','director'].includes(actor.role)||actor.authorityVerified!==true||!event||!id(event.id)||event.expectedVersion!==grant.version||!['contract_ended','security_incident','school_withdrawal','mapping_incompatible'].includes(event.reason)||!id(event.evidenceRef)||!Number.isSafeInteger(now)||now<0)return fail('REVOCATION_SCOPE');
+ return {status:'ready_for_atomic_revocation',grantId:grant.id,connectorId:connector.id,eventId:event.id,expectedVersion:grant.version,revokedAt:now,denyNewIngestion:true,disableNewTokens:true,priorRecords:'retain_under_approved_retention_review',externalRevocationConfirmed:false};
+}
