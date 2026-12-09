@@ -20,7 +20,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
  function list(title,rows,format){body.append(el('h3',title));if(!rows.length)body.append(el('p','Aucun élément.'));for(const r of rows)body.append(el('p',format(r)))}
  function form(title,fields,action,build){const f=el('form');f.append(el('h3',title));const inputs={};
  for(const field of fields){const [key,label,type='text',options]=field;const wrap=el('label',label),n=el(type==='select'?'select':'input');if(type==='select'){for(const v of options){const opt=el('option',Array.isArray(v)?v[1]:v);opt.value=Array.isArray(v)?v[0]:v;n.append(opt)}}else n.type=type;n.required=!key.endsWith('Optional');wrap.append(n);f.append(wrap);inputs[key]=n}
- const b=el('button',title);b.type='submit';f.append(b);f.addEventListener('submit',e=>{e.preventDefault();if(busy||pending)return;try{const data=build(Object.fromEntries(Object.entries(inputs).map(([k,v])=>[k,v.value])));void submit({requestId:newId(),action,data})}catch{status.textContent='Vérifiez les champs.'}});body.append(f)}
+ const b=el('button',title);b.type='submit';f.append(b);f.addEventListener('submit',e=>{e.preventDefault();if(busy||pending||locked)return;try{const data=build(Object.fromEntries(Object.entries(inputs).map(([k,v])=>[k,v.value])));void submit({requestId:newId(),action,data})}catch{status.textContent='Vérifiez les champs.'}});body.append(f)}
  const activeParties=()=>state.parties.filter(p=>!(state.partyLinks??[]).some(x=>x.sourceId===p.id&&x.status==='active'));
  const opt=(items,key='id',label='name')=>items.map(x=>[x[key],x[label]??x[key]]);
  const policies=kind=>state.availablePolicies.filter(x=>x.kind===kind).map(p=>[p.id+'|'+p.version,p.id+' v'+p.version]);
@@ -28,7 +28,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
  const numeric=x=>{const n=Number(x);if(!Number.isSafeInteger(n)||n<0)throw Error('INVALID_NUMBER');return n};
  const at=x=>new Date(x+'Z').toISOString();
  function render(){if(!state||locked)return;clearReports();body.replaceChildren();nav.replaceChildren();const visible=modules().filter(x=>x[2]);if(!visible.some(x=>x[0]===active))active=visible[0]?.[0]??null;
- for(const [key,label] of visible){const b=el('button',label);b.type='button';b.setAttribute('aria-pressed',String(active===key));b.onclick=()=>{active=key;render()};nav.append(b)}
+ for(const [key,label] of visible){const b=el('button',label);b.type='button';b.setAttribute('aria-pressed',String(active===key));b.onclick=()=>{if(busy||pending||locked)return;active=key;render()};nav.append(b)}
  if(active==='customer'){
   list('Clients et organisations',state.parties,p=>p.name+' · '+p.kind);
   if(state.accessMode==='scoped')list('Portefeuilles',state.portfolio,p=>p.partyId+' · '+(p.ownerId??'Sans propriétaire')+' · v'+p.revision);list('Contacts',state.contacts,p=>p.name+' · '+p.partyId);
@@ -111,7 +111,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
   form('Charger le cockpit',[['policy','Catalogue publié','select',state.availablePolicies.filter(p=>p.kind==='kpi').map(p=>[p.id+'|'+p.version+'|'+p.profile,p.id+' · '+p.profile])],['asOf','Date de référence UTC','datetime-local']],'cockpit-read',v=>{const [policyId,version,profile]=v.policy.split('|');return {policyId,version:Number(version),profile,asOf:at(v.asOf)}});
  }
  }
- async function reload(){if(locked||busy||pending)return;busy=true;refresh.disabled=true;try{const r=await request(null);if(locked)return;if(r.code!==200||r.status!=='OK'){clearReports();state=null;nav.replaceChildren();body.replaceChildren();status.textContent=errors[r.status]??'Service indisponible.';return}state=r;render();status.textContent='Espace actualisé.'}catch{if(!locked){clearReports();state=null;nav.replaceChildren();body.replaceChildren();status.textContent='Service indisponible.'}}finally{busy=false;if(!locked)refresh.disabled=false}}
+ async function reload(){if(locked||busy||pending)return;clearReports();busy=true;refresh.disabled=true;try{const r=await request(null);if(locked)return;if(r.code!==200||r.status!=='OK'){clearReports();state=null;nav.replaceChildren();body.replaceChildren();status.textContent=errors[r.status]??'Service indisponible.';return}state=r;render();status.textContent='Espace actualisé.'}catch{if(!locked){clearReports();state=null;nav.replaceChildren();body.replaceChildren();status.textContent='Service indisponible.'}}finally{busy=false;if(!locked)refresh.disabled=false}}
  async function submit(command){if(locked||busy)return;pending=command;busy=true;refresh.disabled=true;retry.hidden=true;try{const r=await request(command);if(locked)return;
  if(r.code>=500){status.textContent='Réponse non confirmée. Réessayez la même demande.';retry.hidden=false;return}
  pending=null;if(r.code!==200){if(r.code===401||r.code===403){clearReports();state=null;nav.replaceChildren();body.replaceChildren();}status.textContent=errors[r.status]??'Action refusée.';return}
