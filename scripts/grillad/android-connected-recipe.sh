@@ -96,6 +96,13 @@ has_stage MENU_PDF_QR_PASS
 has_stage AUTH_ROTATION_PASS
 has_stage AUTH_LARGE_FONT_PASS
 has_stage WORKSPACE_ADAPTIVE_PASS
+has_stage WORKSPACE_SEMANTICS_PASS
+# The connected recipe runs only against the isolated disposable stack.
+for name in grillad-workspace-seller-portrait.png grillad-workspace-manager-landscape.png grillad-workspace-owner-large-font.png; do
+ destination="$RUNNER_TEMP/grillad-visual-reception/$name"
+ adb exec-out run-as cm.naxa.grillad cat "files/$name" > "$destination"
+ test -s "$destination"
+done
 has_stage REGISTERED_DEVICE_REUSE_PASS
 for name in grillad-auth-landscape.png grillad-auth-portrait.png grillad-auth-large-font.png; do
  test -s "$RUNNER_TEMP/grillad-visual-reception/$name"
