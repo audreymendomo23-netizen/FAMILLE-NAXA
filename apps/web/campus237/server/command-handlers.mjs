@@ -3,8 +3,9 @@ import {teacherSession} from '../src/teacher-session.mjs';
 import {schoolService} from '../src/school-service.mjs';
 export function teacherHandler({current,command,actor,role,data},teacherSession){
  const lesson=current.data;
- if(!lesson||lesson.id!==current.id||lesson.version!==current.version||lesson.schoolId!==command.siteId||!['confirm','start','finish','report_absence','confirm_absence'].includes(data.action))return {status:'rejected',reason:'TEACHER_ACTION_NOT_ENABLED'};
- return teacherSession({lesson,actor:{id:actor.userId,role,schoolId:command.siteId},event:{id:command.commandId,expectedVersion:command.expectedVersion,action:data.action,at:data.serverAt}});
+ if(!lesson||lesson.id!==current.id||lesson.version!==current.version||lesson.schoolId!==command.siteId||!['confirm','start','finish','report_absence','confirm_absence','replace','reschedule','cancel'].includes(data.action))return {status:'rejected',reason:'TEACHER_ACTION_NOT_ENABLED'};
+ if(data.action==='reschedule'&&data.slotVerified!==true)return {status:'rejected',reason:'SLOT_NOT_VERIFIED'};
+ return teacherSession({lesson,actor:{id:actor.userId,role,schoolId:command.siteId},event:{id:command.commandId,expectedVersion:command.expectedVersion,action:data.action,at:data.serverAt,replacementId:data.replacementId,assignmentVerified:data.assignmentVerified,newStart:data.newStart,reasonReference:data.reasonReference}});
 }
 export function libraryHandler({current,command,actor,role,data},schoolService){
  const resource=current.data,student=data.verifiedStudent;

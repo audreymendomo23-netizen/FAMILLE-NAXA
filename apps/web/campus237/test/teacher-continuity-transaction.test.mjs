@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {campusCommandHandlers} from '../server/command-handlers.mjs';import {projectDuoTransition} from '../../../../packages/core-web/src/operations/duo-project-transition.mjs';
+const eq=assert.equal;
+const c={"appId":"campus237","organizationId":"o","siteId":"s","commandId":"c","aggregateId":"l","action":"teacher.transition","expectedVersion":1};
+const current={"organizationId":"o","siteId":"s","appId":"campus237","id":"l","kind":"lesson","version":1,"data":{"id":"l","schoolId":"s","classId":"cl","subjectId":"sub","teacherId":"original","version":1,"state":"absence_confirmed","updatedAt":1}};
+const run=async data=>campusCommandHandlers[c.action]({current,command:c,actor:{userId:'u',deviceId:'d'},tx:{loadVerifiedIntent:async()=>({...c,status:'verified',actorId:'u',deviceId:'d',role:'director',data:{serverAt:2,...data}})}});
+test("replacement persists assigned teacher",async()=>eq(projectDuoTransition(current,c,await run({action:'replace',replacementId:'new',assignmentVerified:true}),2).data.replacementId,'new'));
+test("unverified replacement rejected",async()=>eq((await run({action:'replace',replacementId:'new'})).reason,'REPLACEMENT_NOT_VERIFIED'));
+test("rescheduling persists proposed new start",async()=>eq(projectDuoTransition(current,c,await run({action:'reschedule',slotVerified:true,newStart:100}),2).data.rescheduledStart,100));
+test("unverified slot rejected",async()=>eq((await run({action:'reschedule',newStart:100})).reason,'SLOT_NOT_VERIFIED'));
+test("cancellation reason preserved",async()=>eq(projectDuoTransition(current,c,await run({action:'cancel',reasonReference:'reason'}),2).data.cancellationReasonRef,'reason'));

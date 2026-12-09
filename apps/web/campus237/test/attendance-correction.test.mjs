@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {attendanceCorrection} from '../src/attendance-correction.mjs';import {classAttendance as attendance} from '../src/class-attendance.mjs';
+const eq=assert.equal;
+const a={"record":{"id":"r","schoolId":"s","lessonId":"l","studentId":"st","actorId":"u","status":"published","state":"absent","at":100,"version":1},"lesson":{"id":"l","schoolId":"s","classId":"cl","teacherId":"u"},"student":{"id":"st","schoolId":"s","classId":"cl"},"actor":{"id":"u","schoolId":"s","role":"teacher"},"request":{"id":"q","recordId":"r","expectedVersion":1,"state":"present","reasonRef":"ref","at":200},"review":{"status":"approved","schoolId":"s","recordId":"r","requestId":"q","expectedVersion":1,"state":"present","reasonRef":"ref","approverId":"v","authorityVerified":true,"ref":"approval"}};
+const ax={"lesson":{"id":"l","schoolId":"s","classId":"cl","teacherId":"old","replacementId":"new","state":"in_progress"},"student":{"id":"st","schoolId":"s","classId":"cl","active":true},"actor":{"id":"new","schoolId":"s","role":"teacher"},"event":{"id":"e","state":"present","source":"class_register","at":100},"prior":[]};
+test("approved correction preserves original",()=>eq(attendanceCorrection(a).preserveOriginal,true));
+test("self approval denied",()=>eq(attendanceCorrection({...a,review:{...a.review,approverId:'u'}}).reason,'INDEPENDENT_REVIEW_REQUIRED'));
+test("stale correction denied",()=>eq(attendanceCorrection({...a,request:{...a.request,expectedVersion:0}}).reason,'INVALID_CORRECTION'));
+test("different approved reason denied",()=>eq(attendanceCorrection({...a,review:{...a.review,reasonRef:'other'}}).reason,'INDEPENDENT_REVIEW_REQUIRED'));
+test("replacement teacher attendance",()=>eq(attendance(ax).status,'ready_for_server_transaction'));
+test("original teacher denied after replacement",()=>eq(attendance({...ax,actor:{...ax.actor,id:'old'}}).status,'rejected'));
