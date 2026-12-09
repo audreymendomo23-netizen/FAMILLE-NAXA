@@ -38,3 +38,19 @@ export async function recoverCanonicalReceipt(base,token,s,eventId,fetcher=globa
  if(r?.siteId!==s.siteId||r.organizationId!==s.organizationId||r.eventId!==eventId||!rev(r.revision)||r.revision<1||r.state!=='acknowledged'||r.paymentVerified!==false||r.externalDeliveryVerified!==false)throw Error('INVALID_RECEIPT');
  return r;
 }
+
+export async function readSiteSession(base,token,s,fetcher=globalThis.fetch){
+ scope(s);const r=await request(base,token,'/v1/session',{siteId:s.siteId},fetcher);
+ if(r?.siteId!==s.siteId||r.organizationId!==s.organizationId||!uuid(r.actorId)||!['administrator','finance','field','logistics','viewer'].includes(r.role)||!Number.isSafeInteger(r.roleVersion)||r.roleVersion<1||r.active!==true)throw Error('INVALID_SESSION');
+ return r;
+}
+export async function readSiteRoles(base,token,s,fetcher=globalThis.fetch){
+ scope(s);const r=await request(base,token,'/v1/roles',{siteId:s.siteId},fetcher);
+ if(r?.siteId!==s.siteId||r.organizationId!==s.organizationId||!Array.isArray(r.members)||r.members.length>10000)throw Error('INVALID_DIRECTORY');
+ const seen=new Set();for(const m of r.members){if(!uuid(m.actorId)||seen.has(m.actorId)||![null,'administrator','finance','field','logistics','viewer'].includes(m.role)||typeof m.active!=='boolean'||!Number.isSafeInteger(m.version)||m.version<0||m.role===null&&(m.active||m.version!==0)||m.role!==null&&m.version===0)throw Error('INVALID_DIRECTORY');seen.add(m.actorId)}return r;
+}
+export async function changeSiteRole(base,token,s,change,fetcher=globalThis.fetch){
+ scope(s);if(!uuid(change?.targetId)||!['finance','field','logistics','viewer'].includes(change.role)||typeof change.active!=='boolean'||!Number.isSafeInteger(change.expectedVersion)||change.expectedVersion<0||change.expectedVersion>=2147483647)throw Error('INVALID_ROLE');
+ const r=await request(base,token,'/v1/roles/change',{siteId:s.siteId,targetId:change.targetId,role:change.role,active:change.active,expectedVersion:change.expectedVersion},fetcher);
+ if(r?.siteId!==s.siteId||r.organizationId!==s.organizationId||r.actorId!==change.targetId||r.role!==change.role||r.active!==change.active||r.version!==change.expectedVersion+1)throw Error('INVALID_ROLE_RECEIPT');return r;
+}

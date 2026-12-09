@@ -129,6 +129,11 @@ jobs:
           set -euo pipefail
           cat apps/kultiva/backend-candidate/canonical.sql | docker exec -i ${{ job.services.postgres.id }} psql -U postgres -d postgres -v ON_ERROR_STOP=1
           python3 apps/kultiva/backend-candidate/canonical_http_test.py ${{ job.services.postgres.id }}
+      - name: Asymmetric identity and scoped role administration
+        run: |
+          set -euo pipefail
+          cat apps/kultiva/backend-candidate/identity-session.sql | docker exec -i ${{ job.services.postgres.id }} psql -U postgres -d postgres -v ON_ERROR_STOP=1
+          python3 apps/kultiva/backend-candidate/identity_http_test.py ${{ job.services.postgres.id }}
       - name: Vision evaluation metrics fixture
         run: python3 apps/kultiva/backend-candidate/vision_eval_test.py
 

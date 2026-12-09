@@ -12,14 +12,18 @@ def jsonarg(v):
     # Only base64 alphabet enters SQL literal. All names are static.
     enc=base64.b64encode(json.dumps(v,ensure_ascii=False,separators=(",",":")).encode()).decode()
     return "convert_from(decode('"+enc+"','base64'),'UTF8')::jsonb"
-def make_canonical_server(container,secret):
+def make_canonical_server(container,secret,identity_config=None):
+    def identity(header):
+        if identity_config is None: return authenticate(secret,header)
+        result=subprocess.run(['node',str(ROOT/'identity-verify.mjs'),'--stdin'],input=json.dumps({'header':header,'config':identity_config}),text=True,capture_output=True,timeout=5,check=True)
+        claims=json.loads(result.stdout);return uuid(claims['actorId']),uuid(claims['organizationId'])
     class Handler(BaseHTTPRequestHandler):
         def log_message(self,*args): pass
         def send(self,code,obj):
             raw=json.dumps(obj,separators=(",",":")).encode()
             self.send_response(code);self.send_header("Content-Type","application/json");self.send_header("Cache-Control","no-store");self.send_header("Content-Length",str(len(raw)));self.end_headers();self.wfile.write(raw)
         def do_POST(self):
-            try: actor,org=authenticate(secret,self.headers.get("Authorization",""))
+            try: actor,org=identity(self.headers.get("Authorization",""))
             except Exception: return self.send(401,{"error":"unauthorized"})
             try:
                 n=int(self.headers.get("Content-Length","0"))
@@ -27,8 +31,16 @@ def make_canonical_server(container,secret):
                 p=json.loads(self.rfile.read(n))
                 site=uuid(p["siteId"])
                 args=",".join(literal(x)+"::uuid" for x in (site,org,actor))
-                if self.path not in ("/v1/canonical/read","/v1/canonical/push","/v1/canonical/field","/v1/canonical/receipt"): return self.send(404,{"error":"unknown route"})
+                if self.path not in ("/v1/canonical/read","/v1/canonical/push","/v1/canonical/field","/v1/canonical/receipt","/v1/session","/v1/roles","/v1/roles/change"): return self.send(404,{"error":"unknown route"})
 
+                if self.path in ("/v1/session","/v1/roles"):
+                    if set(p)!={"siteId"}: raise ValueError("shape")
+                    fn="site_session" if self.path=="/v1/session" else "site_role_directory"
+                    return self.send(200,trusted_db(container,"select agricolte_candidate."+fn+"("+args+");"))
+                if self.path=="/v1/roles/change":
+                    if set(p)!={"siteId","targetId","role","active","expectedVersion"} or p["role"] not in ("finance","field","logistics","viewer") or type(p["active"]) is not bool or type(p["expectedVersion"]) is not int or not 0<=p["expectedVersion"]<2147483647: raise ValueError("role shape")
+                    target=literal(uuid(p["targetId"]))+"::uuid"
+                    return self.send(200,trusted_db(container,"select agricolte_candidate.site_role_change("+args+","+target+","+literal(p["role"])+","+str(p["active"]).lower()+","+str(p["expectedVersion"])+");"))
                 if self.path=="/v1/canonical/read":
                     if set(p)!={"siteId"}: raise ValueError("shape")
                     return self.send(200,trusted_db(container,"select agricolte_candidate.canonical_read("+args+");"))
