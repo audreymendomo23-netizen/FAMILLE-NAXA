@@ -25,6 +25,7 @@ import java.util.UUID
  val scope=rememberCoroutineScope()
  fun t(fr:String,en:String,ar:String)=when(locale){"en"->en;"ar"->ar;else->fr}
  var photos by remember{mutableStateOf<List<Bitmap>>(emptyList())}
+ var photosFinished by remember{mutableStateOf(false)}
  var message by remember{mutableStateOf("")}
  var opened by remember{mutableStateOf(false)}
  var busy by remember{mutableStateOf(false)}
@@ -38,11 +39,16 @@ import java.util.UUID
  fun wa(number:String,body:String)=Uri.parse("https://wa.me/"+number.filter{it in '0'..'9'}+"?text="+Uri.encode(body))
  LaunchedEffect(id){
   photos=withContext(Dispatchers.IO){try{val rows=api.marketPublicPhoto(id).getJSONArray("rows");(0 until minOf(rows.length(),6)).mapNotNull{i->try{val p=api.marketPublicPhoto(id,rows.getJSONObject(i).getString("id"));if(p.optString("mime") !in setOf("image/jpeg","image/png"))null else{val bytes=Base64.decode(p.getString("content"),Base64.DEFAULT);val opts=BitmapFactory.Options().apply{inSampleSize=2};BitmapFactory.decodeByteArray(bytes,0,bytes.size,opts)}}catch(e:CancellationException){throw e}catch(_:Exception){null}}}catch(e:CancellationException){throw e}catch(_:Exception){emptyList()}}
+  photosFinished=true
  }
  Column(Modifier.fillMaxWidth().padding(8.dp)){
   TextButton(onClick=onClose){Text(t("Retour aux annonces","Back to listings","العودة إلى الإعلانات"))}
   Text(d.optString("title"),style=MaterialTheme.typography.titleLarge)
-  photos.forEach{Image(it.asImageBitmap(),contentDescription=t("Photo du logement","Property photo","صورة المسكن"),modifier=Modifier.fillMaxWidth().heightIn(max=220.dp))}
+  if(!photosFinished)LivingSkeletonBlock(Modifier.fillMaxWidth().aspectRatio(16f/10f))
+  else if(photos.isEmpty())Text(t("Photos indisponibles","Photos unavailable","الصور غير متاحة"),style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
+  photos.forEachIndexed{index,bitmap->key(index){
+   LivingDetailReveal{Image(bitmap.asImageBitmap(),contentDescription=t("Photo du logement","Property photo","صورة المسكن")+" "+(index+1),modifier=Modifier.fillMaxWidth().heightIn(max=220.dp),contentScale=androidx.compose.ui.layout.ContentScale.Fit)}
+  }}
   Text(d.optString("rent")+" FCFA / "+t("mois","month","شهر"));Text(d.optString("city")+" · "+d.optString("neighborhood"))
   if(valOf("caution").isNotEmpty())Text(t("Caution","Deposit","التأمين")+" : "+valOf("caution")+" FCFA")
   if(valOf("advance_months").isNotEmpty())Text(t("Mois d’avance","Advance months","أشهر الدفع المسبق")+" : "+valOf("advance_months"))
