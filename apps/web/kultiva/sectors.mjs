@@ -41,7 +41,7 @@ export function applySectors(s,c){
  case 'fish.event':{
   const f=get('fishCycles');if(!match(f))return no('SCOPE_OR_VERSION');
   if(f.status!=='active'||!date(p.date)||p.date<f.start||n.fishEvents.some(x=>x.farmId===c.farmId&&x.cycleId===f.id&&x.date>p.date)||!label(p.note)||!['mortality','harvest','feed','weight','water_observation'].includes(p.type)||!pos(p.quantity))return no('INVALID_FISH_EVENT');
-  if(p.type==='water_observation'&&p.quantity!==1||['feed','weight','water_observation'].includes(p.type)&&f.count===0)return no('INVALID_FISH_EVENT');
+  if(p.type==='water_observation'&&p.quantity!==1||f.count===0)return no('INVALID_FISH_EVENT');
   const delta=['mortality','harvest'].includes(p.type)?-p.quantity:0;
   const next=f.count+delta;if(!Number.isSafeInteger(next)||next<0)return no('INSUFFICIENT_FISH');
   patch('fishCycles',f,{count:next});

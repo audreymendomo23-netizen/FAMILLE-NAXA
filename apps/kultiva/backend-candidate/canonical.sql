@@ -19,6 +19,39 @@ returns boolean language sql stable set search_path=pg_catalog as $c$
  select exists(select 1 from agricolte_candidate.site_roles r join agricolte_candidate.memberships m on m.organization_id=r.organization_id and m.user_id=r.user_id
  where r.site_id=p_site and r.organization_id=p_org and r.user_id=p_actor and r.active and m.active and r.role='administrator')
 $c$;
+-- Scoped field agent may only write these six livestock/aquaculture commands.
+create function agricolte_candidate.canonical_write_allowed(p_site uuid,p_org uuid,p_actor uuid,p_kind text)
+returns boolean language sql stable set search_path=pg_catalog as $c$
+ select exists(select 1 from agricolte_candidate.site_roles r join agricolte_candidate.memberships m on m.organization_id=r.organization_id and m.user_id=r.user_id
+ where r.site_id=p_site and r.organization_id=p_org and r.user_id=p_actor and r.active and m.active
+ and (r.role='administrator' or r.role='field' and p_kind in ('herd.create','herd.event','pond.create','fish.create','fish.event','fish.close')))
+$c$;
+create function agricolte_candidate.canonical_for_write(p_site uuid,p_org uuid,p_actor uuid,p_kind text)
+returns jsonb language plpgsql set search_path=pg_catalog as $c$
+declare v agricolte_candidate.canonical_sites%rowtype;
+begin
+ if not agricolte_candidate.canonical_write_allowed(p_site,p_org,p_actor,p_kind) then raise exception 'denied' using errcode='42501';end if;
+ select * into v from agricolte_candidate.canonical_sites where site_id=p_site and organization_id=p_org;
+ if not found then raise exception 'denied' using errcode='42501';end if;
+ return jsonb_build_object('siteId',p_site,'organizationId',p_org,'revision',v.revision,'snapshot',v.snapshot);
+end $c$;
+create function agricolte_candidate.canonical_field_view(p_site uuid,p_org uuid,p_actor uuid)
+returns jsonb language plpgsql set search_path=pg_catalog as $c$
+declare v agricolte_candidate.canonical_sites%rowtype;
+begin
+ if not agricolte_candidate.canonical_write_allowed(p_site,p_org,p_actor,'herd.event') then raise exception 'denied' using errcode='42501';end if;
+ select * into v from agricolte_candidate.canonical_sites where site_id=p_site and organization_id=p_org;
+ if not found then raise exception 'denied' using errcode='42501';end if;
+ return jsonb_build_object('siteId',p_site,'organizationId',p_org,'revision',v.revision,'herds',coalesce(v.snapshot->'herds','[]'),'animalEvents',coalesce(v.snapshot->'animalEvents','[]'),'ponds',coalesce(v.snapshot->'ponds','[]'),'fishCycles',coalesce(v.snapshot->'fishCycles','[]'),'fishEvents',coalesce(v.snapshot->'fishEvents','[]'));
+end $c$;
+create function agricolte_candidate.canonical_receipt(p_site uuid,p_org uuid,p_actor uuid,p_event uuid)
+returns jsonb language plpgsql set search_path=pg_catalog as $c$
+declare e agricolte_candidate.canonical_events%rowtype;
+begin
+ select * into e from agricolte_candidate.canonical_events where event_id=p_event and site_id=p_site and actor=p_actor;
+ if not found or not agricolte_candidate.canonical_write_allowed(p_site,p_org,p_actor,e.command->>'kind') then raise exception 'denied' using errcode='42501';end if;
+ return e.receipt;
+end $c$;
 create function agricolte_candidate.canonical_read(p_site uuid,p_org uuid,p_actor uuid)
 returns jsonb language plpgsql set search_path=pg_catalog as $c$
 declare v agricolte_candidate.canonical_sites%rowtype;
@@ -34,7 +67,7 @@ declare v agricolte_candidate.canonical_sites%rowtype; e agricolte_candidate.can
 begin
  -- Same lock as site role changes, then snapshot lock. Recheck authorization after acquiring lock.
  perform 1 from agricolte_candidate.sites where id=p_site and organization_id=p_org for update;
- if not found or not agricolte_candidate.canonical_admin(p_site,p_org,p_actor) then raise exception 'denied' using errcode='42501';end if;
+ if not found or not agricolte_candidate.canonical_write_allowed(p_site,p_org,p_actor,p_command->>'kind') then raise exception 'denied' using errcode='42501';end if;
  select * into v from agricolte_candidate.canonical_sites where site_id=p_site and organization_id=p_org for update;
  if not found or jsonb_typeof(p_command) is distinct from 'object' or p_command->>'farmId' is distinct from p_site::text or p_revision is null or p_revision<0 then raise exception 'invalid command' using errcode='22023';end if;
  eid=(p_command->>'id')::uuid;
@@ -51,4 +84,5 @@ begin
  return r;
 end $c$;
 revoke all on function agricolte_candidate.canonical_admin(uuid,uuid,uuid),agricolte_candidate.canonical_read(uuid,uuid,uuid),agricolte_candidate.canonical_commit(uuid,uuid,uuid,integer,jsonb,jsonb) from public,anon,authenticated;
+revoke all on function agricolte_candidate.canonical_write_allowed(uuid,uuid,uuid,text),agricolte_candidate.canonical_for_write(uuid,uuid,uuid,text),agricolte_candidate.canonical_field_view(uuid,uuid,uuid),agricolte_candidate.canonical_receipt(uuid,uuid,uuid,uuid) from public,anon,authenticated;
 commit;

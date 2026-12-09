@@ -25,6 +25,12 @@ const rules={
  'plan.complete':[applyOperations,['date','reference']], 'plan.cancel':[applyOperations,['date','reference']],
  'batch.create':[applySupply,['lotId','product','date','inputG','outputG','reference']],
  'batch.review':[applySupply,['decision','reference']], 'batch.hold':[applySupply,['date','reference']],
+ 'herd.create':[applySectors,['name','species','count','date']],
+ 'herd.event':[applySectors,['date','type','quantity','note']],
+ 'pond.create':[applySectors,['name','areaM2']],
+ 'fish.create':[applySectors,['pondId','species','count','date']],
+ 'fish.event':[applySectors,['date','type','quantity','note']],
+ 'fish.close':[applySectors,['date']],
  'group.create':[applySectors,['name','capacity']], 'member.add':[applySectors,['groupId','alias','reference']],
  'member.suspend':[applySectors,['date','reference']], 'member.restore':[applySectors,['date','reference']],
  'pledge.create':[applySectors,['memberId','amountXaf','purpose','due']], 'pledge.cancel':[applySectors,['date','reference']],
@@ -41,7 +47,7 @@ export function canonicalApply(state,siteId,c){
  if(Object.keys(c.payload).some(k=>!keys.includes(k)))return {ok:false,reason:'INVALID_PAYLOAD'};
  if(c.kind.startsWith('launch.')&&c.payload.domain!=='recall')return {ok:false,reason:'UNSUPPORTED_DOMAIN'};
  // Enforce UUID references in the interoperable protocol.
- for(const k of ['plotId','cycleId','lotId','offerId','groupId','memberId'])if(c.payload[k]!=null&&c.payload[k]!==''&&!uuid(c.payload[k]))return {ok:false,reason:'INVALID_REFERENCE'};
+ for(const k of ['plotId','cycleId','lotId','offerId','groupId','memberId','pondId'])if(c.payload[k]!=null&&c.payload[k]!==''&&!uuid(c.payload[k]))return {ok:false,reason:'INVALID_REFERENCE'};
  if(JSON.stringify(c).length>4096)return {ok:false,reason:'COMMAND_TOO_LARGE'};
  const prior=state.outbox.find(x=>x.id===c.id);
  if(prior)return same(prior.command,c)?{ok:true,state,duplicate:true}:{ok:false,reason:'EVENT_ID_COLLISION'};

@@ -27,13 +27,22 @@ def make_canonical_server(container,secret):
                 p=json.loads(self.rfile.read(n))
                 site=uuid(p["siteId"])
                 args=",".join(literal(x)+"::uuid" for x in (site,org,actor))
-                if self.path not in ("/v1/canonical/read","/v1/canonical/push"): return self.send(404,{"error":"unknown route"})
-                before=trusted_db(container,"select agricolte_candidate.canonical_read("+args+");")
+                if self.path not in ("/v1/canonical/read","/v1/canonical/push","/v1/canonical/field","/v1/canonical/receipt"): return self.send(404,{"error":"unknown route"})
+
                 if self.path=="/v1/canonical/read":
                     if set(p)!={"siteId"}: raise ValueError("shape")
-                    return self.send(200,before)
+                    return self.send(200,trusted_db(container,"select agricolte_candidate.canonical_read("+args+");"))
+                if self.path=="/v1/canonical/field":
+                    if set(p)!={"siteId"}: raise ValueError("shape")
+                    return self.send(200,trusted_db(container,"select agricolte_candidate.canonical_field_view("+args+");"))
+                if self.path=="/v1/canonical/receipt":
+                    if set(p)!={"siteId","eventId"}: raise ValueError("shape")
+                    return self.send(200,trusted_db(container,"select agricolte_candidate.canonical_receipt("+args+","+literal(uuid(p["eventId"]))+"::uuid);"))
                 if set(p)!={"siteId","revision","command"} or type(p["revision"]) is not int or not 0<=p["revision"]<=1000 or not isinstance(p["command"],dict): raise ValueError("shape")
                 command=p["command"]
+                kind=command.get("kind")
+                if not isinstance(kind,str) or not re.fullmatch(r"[a-z]+\.[a-zA-Z]+",kind): raise ValueError("kind")
+                before=trusted_db(container,"select agricolte_candidate.canonical_for_write("+args+","+literal(kind)+");")
                 result=subprocess.run(["node",str(ROOT/"canonical_apply.mjs")],input=json.dumps({"state":before["snapshot"],"siteId":site,"command":command}),text=True,capture_output=True,timeout=10,check=True)
                 applied=json.loads(result.stdout)
                 if not applied["ok"]: return self.send(409,{"error":applied["reason"]})

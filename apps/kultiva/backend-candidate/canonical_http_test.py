@@ -67,5 +67,39 @@ try:
     assert after["revision"]==prior+1 and len([o for o in after["snapshot"]["offers"] if o["state"]=="open"])==1
     print("AGRICOLTE canonical concurrent stock allocation CAS PASS")
     subprocess.run(["node",str(Path(__file__).parent/"canonical_web_client.mjs"),base,token(secret,admin,org),site,org,uid(),uid()],check=True,timeout=40)
+    # Previously revoked field agent re-enabled for this test only.
+    field="20000000-0000-4000-8000-000000000012"
+    def assign(active,version):
+        return trusted_db(container,"select set_config('request.jwt.claim.sub',"+literal(admin)+",false);select to_json(agricolte_candidate.assign_site_role("+literal(site)+"::uuid,"+literal(field)+"::uuid,'field',"+str(active).lower()+","+str(version)+"));")
+    assert assign(True,2)==3
+    view=call("/v1/canonical/field",{},actor=field)
+    assert "snapshot" not in view and "orders" not in view and "outbox" not in view
+    rev=view["revision"]
+    def field_push(c,status=200):
+        global rev
+        r=call("/v1/canonical/push",{"revision":rev,"command":c},actor=field,status=status)
+        if status==200: rev=r["revision"]
+        return r
+    herd,pond,fish=uid(),uid(),uid()
+    h=cmd("herd.create",herd,{"name":"Bovins","species":"Bovin","count":10,"date":"2026-12-01"})
+    ack=field_push(h)
+    assert ack==call("/v1/canonical/receipt",{"eventId":h["id"]},actor=field)
+    call("/v1/canonical/receipt",{"eventId":h["id"]},actor=admin,status=403)
+    field_push(cmd("herd.event",herd,{"type":"death","quantity":11,"date":"2026-12-02","note":"R"},1),409)
+    field_push(cmd("herd.event",herd,{"type":"death","quantity":2,"date":"2026-12-02","note":"R"},1))
+    field_push(cmd("pond.create",pond,{"name":"P","areaM2":30}))
+    field_push(cmd("fish.create",fish,{"pondId":pond,"species":"Tilapia","count":100,"date":"2026-12-01"}))
+    field_push(cmd("fish.close",fish,{"date":"2026-12-02"},1),409)
+    field_push(cmd("fish.event",fish,{"type":"harvest","quantity":100,"date":"2026-12-02","note":"R"},1))
+    field_push(cmd("fish.close",fish,{"date":"2026-12-03"},2))
+    field_push(cmd("plot.create",uid(),{"name":"Denied","areaM2":100}),403)
+    call("/v1/canonical/read",{},actor=field,status=403)
+    view=call("/v1/canonical/field",{},actor=field)
+    assert view["herds"][0]["count"]==8 and view["fishCycles"][0]["status"]=="closed"
+    assert assign(False,3)==4
+    call("/v1/canonical/field",{},actor=field,status=403)
+    call("/v1/canonical/receipt",{"eventId":h["id"]},actor=field,status=403)
+    field_push(h,403)
+    print("AGRICOLTE canonical livestock aquaculture field scope and receipt revocation PASS")
     print("AGRICOLTE canonical production, stock, order, transformation and cooperative HTTP PASS")
 finally:server.shutdown();server.server_close()

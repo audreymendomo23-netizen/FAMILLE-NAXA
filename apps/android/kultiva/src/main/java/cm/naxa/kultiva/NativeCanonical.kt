@@ -33,6 +33,11 @@ object NativeCanonical {
    "offer.close","order.deliver","order.cancelRemainder"->buildJsonObject{put("reference",c.reference)}
    "order.reserve"->buildJsonObject{put("offerId",c.offerId);put("buyerAlias",c.buyerAlias);put("quantityG",c.quantity?:-1)}
    "order.partial"->buildJsonObject{put("quantityG",c.quantity?:-1);put("reference",c.reference)}
+   "sector.herd.create"->{kind="herd.create";buildJsonObject{put("name",c.name);put("species",c.crop);put("count",c.studioValue);put("date",c.date)}}
+   "sector.herd.event","sector.fish.event"->{kind=c.kind.removePrefix("sector.");buildJsonObject{put("date",c.date);put("type",c.type);put("quantity",c.studioValue);put("note",c.reference)}}
+   "sector.pond.create"->{kind="pond.create";buildJsonObject{put("name",c.name);put("areaM2",c.areaM2)}}
+   "sector.fish.create"->{kind="fish.create";buildJsonObject{put("pondId",c.plotId);put("species",c.crop);put("count",c.studioValue);put("date",c.date)}}
+   "sector.fish.close"->{kind="fish.close";buildJsonObject{put("date",c.date)}}
    "org.group.create"->{kind="group.create";buildJsonObject{put("name",c.name);put("capacity",c.studioValue)}}
    "org.member.add"->{kind="member.add";buildJsonObject{put("groupId",c.plotId);put("alias",c.name);put("reference",c.reference)}}
    "org.member.suspend","org.member.restore"->{kind=c.kind.removePrefix("org.");buildJsonObject{put("date",c.date);put("reference",c.reference)}}
