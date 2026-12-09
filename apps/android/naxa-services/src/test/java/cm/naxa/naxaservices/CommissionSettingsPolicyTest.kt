@@ -24,6 +24,14 @@ class CommissionSettingsPolicyTest {
   assertEquals("Indisponible",nsCommissionScopeLabel(scope,null,"Tous","Indisponible"))
   assertEquals("Indisponible",nsCommissionScopeLabel(scope," ","Tous","Indisponible"))
  }
+ @Test fun unavailableScopesCannotBePublished(){
+  val selected=valid.copy(site=scope,member=id,service=org)
+  assertTrue(nsCommissionDraftScopesAvailable(selected,setOf(scope),setOf(id),setOf(org)))
+  assertFalse(nsCommissionDraftScopesAvailable(selected,emptySet(),setOf(id),setOf(org)))
+  assertFalse(nsCommissionDraftScopesAvailable(selected,setOf(scope),emptySet(),setOf(org)))
+  assertFalse(nsCommissionDraftScopesAvailable(selected,setOf(scope),setOf(id),emptySet()))
+  assertTrue(nsCommissionDraftScopesAvailable(valid,emptySet(),emptySet(),emptySet()))
+ }
  @Test fun rejectInvalidAndUnapproved(){
   val bad=listOf(valid.copy(approved=false),valid.copy(amount=""),valid.copy(amount="100.01"),valid.copy(amount="1.001"),valid.copy(method="fixed_xaf",amount="0"),valid.copy(from="2026-02-30"),valid.copy(until="2026-11-28"),valid.copy(site="bad"),valid.copy(version="0"),valid.copy(activity=true),valid.copy(reference="x"))
   for(d in bad)assertTrue(d.toString(),runCatching{nsCommissionPolicyPayload(d,org,null,id)}.isFailure)
