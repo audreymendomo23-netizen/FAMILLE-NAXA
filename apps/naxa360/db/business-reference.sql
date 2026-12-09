@@ -67,4 +67,10 @@ create policy attachment_read on naxa360_ref.business_attachment for select to n
 create policy attachment_insert on naxa360_ref.business_attachment for insert to n360_business_service with check(exists(select 1 from naxa360_ref.business_service_tenant t where t.tenant_id=business_attachment.tenant_id and t.db_login=current_user));
 grant select,insert on naxa360_ref.business_attachment to n360_business_service;
 revoke all on naxa360_ref.business_attachment from public;
+-- Client access is provisioned independently of internal business capabilities.
+create table naxa360_ref.business_portal_access(tenant_id text not null,workspace_id text not null,actor_id text not null,party_id text not null,active boolean not null default true,primary key(tenant_id,workspace_id,actor_id),foreign key(tenant_id,workspace_id) references naxa360_ref.business_workspace);
+alter table naxa360_ref.business_portal_access enable row level security;
+create policy portal_read on naxa360_ref.business_portal_access for select to n360_business_service using(exists(select 1 from naxa360_ref.business_service_tenant t where t.tenant_id=business_portal_access.tenant_id and t.db_login=current_user));
+grant select on naxa360_ref.business_portal_access to n360_business_service;
+revoke all on naxa360_ref.business_portal_access from public;
 commit;

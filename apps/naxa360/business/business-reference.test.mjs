@@ -106,5 +106,20 @@ await check('private document bytes and short-lived actor-bound access',async()=
  sql("delete from naxa360_ref.business_access where tenant_id='A' and workspace_id='W' and actor_id='alice' and capability='documents'");
  assert.equal((await call(read)).code,403);
 });
+await check('client portal explicitly shared issued documents and separate support replies',async()=>{
+ sql("insert into naxa360_ref.business_portal_access values('A','W','alice','org',true); insert into naxa360_ref.business_access values('A','W','bob','support')");
+ const path=url.replace('/business/','/portal/');
+ const before=await call(null,a.token(),path);assert.equal(before.documents.length,0);assert.equal(Object.hasOwn(before,'commissions'),false);assert.equal(Object.hasOwn(before,'contacts'),false);
+ assert.equal((await call(cmd('share','portal-share',{id:'private-doc',version:1}),b.token())).status,'SHARED');
+ const view=await call(null,a.token(),path);assert.equal(view.documents.length,1);assert.equal(view.documents[0].id,'private-doc');assert.equal(Object.hasOwn(view.documents[0],'issuedBy'),false);
+ const stored=(await call(null,b.token())).documents.find(x=>x.id==='private-doc');assert.equal(stored.digestVersion,2);assert.equal(stored.attachmentManifest.length,1);assert.equal(stored.attachmentManifest[0].attachmentId,'file1');
+ assert.equal((await call(cmd('forged','party-note',{partyId:'org',note:'x'}),a.token(),path)).code,422);
+ const request=cmd('client-request','portal-request',{subject:'Help',body:'Question'});
+ assert.equal((await call(request,a.token(),path)).status,'CREATED');assert.equal((await call(request,a.token(),path)).replayed,true);
+ assert.equal((await call(cmd('staff-reply','portal-request-reply',{partyId:'org',id:'client-request',body:'Answer'}),b.token())).status,'RECORDED');
+ const after=await call(null,a.token(),path);assert.deepEqual(after.requests[0].replies,[{body:'Answer',at:'2026-12-06T00:00:00.000Z'}]);
+ assert.equal((await call(cmd('unshare','portal-unshare',{id:'private-doc',version:1}),b.token())).status,'UNSHARED');assert.equal((await call(null,a.token(),path)).documents.length,0);
+ sql("update naxa360_ref.business_portal_access set active=false where actor_id='alice'");assert.equal((await call(request,a.token(),path)).code,403);
+});
 await check('revoked workspace access blocks replay',async()=>{sql("delete from naxa360_ref.business_access where tenant_id='A' and actor_id='alice'");assert.equal((await call(party)).code,403)});
 console.log('NAXA360_BUSINESS_POSTGRES_PASS '+n);

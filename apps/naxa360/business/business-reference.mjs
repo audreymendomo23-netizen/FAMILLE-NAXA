@@ -4,6 +4,7 @@ import {createCalculationHandler} from '../api/service.mjs';
 import {readCascadeReference} from '../bi/cascade-postgres-reference.mjs';
 import {runWorkflowReference} from '../crm/workflow-worker-reference.mjs';
 import {attachmentActions,executeAttachment} from './document-attachment-reference.mjs';
+import {applyPortalCommand} from './customer-portal.mjs';
 import {applyBusinessCommand,businessView} from './business-core.mjs';
 const id=v=>typeof v==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(v);
 const lit=v=>"convert_from(decode('"+Buffer.from(String(v),'utf8').toString('hex')+"','hex'),'UTF8')";
@@ -50,11 +51,19 @@ export function createBusinessCascadePort({roleFor}){
 }
 export function createBusinessRepository({role,projectionRoleFor,customerContext,preview,activateWorkflow,attachmentKey,attachmentTtlSeconds,cascade}){
  if(!/^n360_business_[a-z0-9_]+$/.test(role)||typeof projectionRoleFor!=='function')throw Error('INVALID_REPOSITORY');
- return {async execute({tenantId,workspaceId,actorId,now,command}){
+ return {async execute({tenantId,workspaceId,actorId,now,command,portal=false}){
   const db=connect(role),where='tenant_id='+lit(tenantId)+' and workspace_id='+lit(workspaceId);
   try{
    await db.query("set statement_timeout='15s'");await db.query("set lock_timeout='10s'");await db.query('begin');
    const caps=()=>db.json("select coalesce(jsonb_agg(capability order by capability),'[]'::jsonb) from naxa360_ref.business_access where "+where+" and actor_id="+lit(actorId));
+   if(portal){
+    const row=await db.json("select coalesce((select to_jsonb(w) from naxa360_ref.business_workspace w where "+where+" for update),'null'::jsonb)");
+    const grant=await db.json("select coalesce((select to_jsonb(g) from naxa360_ref.business_portal_access g where "+where+" and actor_id="+lit(actorId)+" and active),'null'::jsonb)");
+    if(!row||!grant){await db.query('rollback');return forbidden()}
+    const out=applyPortalCommand(row.state,{partyId:grant.party_id,actorId,now},command);
+    if(out.changed)await db.query('update naxa360_ref.business_workspace set state='+lit(JSON.stringify(out.state))+'::jsonb,revision=revision+1 where '+where);
+    await db.query('commit');return out.result;
+   }
    let capabilities=await caps();if(!capabilities.length){await db.query('rollback');return forbidden()}
    const row=await db.json("select coalesce((select to_jsonb(w) from naxa360_ref.business_workspace w where "+where+" for update),'null'::jsonb)");
    capabilities=await caps();if(!row||!capabilities.length){await db.query('rollback');return forbidden()}
@@ -70,7 +79,7 @@ export function createBusinessRepository({role,projectionRoleFor,customerContext
      return await p.json("select naxa360_ref.project_sales("+[q.tenantId,q.productId,q.commercialId,q.currency].map(lit).concat([q.periodStart,q.periodEnd,q.asOf,q.knownAt].map(ts)).join(',')+")");
     }finally{p.close()}
    };
-   const out=command?await applyBusinessCommand(row.state,ctx,command,{project,customerContext,preview,activateWorkflow,cascade}):{changed:false,result:{status:'OK',...businessView(row.state,ctx)}};
+   const out=command?await applyBusinessCommand(row.state,ctx,command,{project,customerContext,preview,activateWorkflow,cascade,attachmentManifest:async(_ctx,doc)=>db.json("select coalesce(jsonb_agg(jsonb_build_object('attachmentId',attachment_id,'filename',filename,'digest',digest,'size',octet_length(content)) order by attachment_id),'[]'::jsonb) from naxa360_ref.business_attachment where "+where+" and document_id="+lit(doc.id)+" and document_version="+doc.version)}):{changed:false,result:{status:'OK',...businessView(row.state,ctx)}};
    if(out.changed&&command.action==='commission-estimate'){
     const item=out.state.commissions.find(x=>x.id===out.result.id),e=item.estimate;
     const inserted=await db.json("with claim as (insert into naxa360_ref.business_commission_claim(tenant_id,workspace_id,commission_id,commercial_id,product_id,currency,period) values("+[tenantId,workspaceId,item.id,item.commercialId,item.productId,e.currency].map(lit).concat("tstzrange("+ts(e.periodStart)+","+ts(e.periodEnd)+",'[)')").join(',')+") on conflict do nothing returning 1) select to_json(count(*)=1) from claim");
@@ -84,13 +93,13 @@ export function createBusinessRepository({role,projectionRoleFor,customerContext
 export function createBusinessHandler({authenticate,repository,clock=()=>new Date()}){
  if(typeof authenticate!=='function'||typeof repository?.execute!=='function'||typeof clock!=='function')throw Error('INVALID_SERVER_PORTS');
  return async req=>{try{
-  const u=new URL(req.url),m=/^\/v1\/tenants\/([^/]+)\/business\/([^/]+)$/.exec(u.pathname);
-  if(!m||u.search||!m.slice(1).every(id))return json(404,{status:'NOT_FOUND'});
+  const u=new URL(req.url),m=/^\/v1\/tenants\/([^/]+)\/(business|portal)\/([^/]+)$/.exec(u.pathname);
+  if(!m||u.search||![m[1],m[3]].every(id))return json(404,{status:'NOT_FOUND'});
   if(!['GET','POST'].includes(req.method))return json(405,{status:'METHOD_NOT_ALLOWED'});
   const bearer=/^Bearer ([^\s,]+)$/.exec(req.headers.get('authorization')||'');
   const p=bearer&&bearer[1].length<=8192?await authenticate(bearer[1]):null;
   if(!p||!id(p.subject)||!id(p.tenantId))return json(401,{status:'UNAUTHENTICATED'});
-  const [,tenantId,workspaceId]=m;if(p.tenantId!==tenantId)return json(403,forbidden());
+  const [,tenantId,route,workspaceId]=m;if(p.tenantId!==tenantId)return json(403,forbidden());
   let command=null;
   if(req.method==='POST'){
    if((req.headers.get('content-type')||'').split(';')[0].trim().toLowerCase()!=='application/json')return json(415,{status:'UNSUPPORTED_MEDIA_TYPE'});
@@ -99,7 +108,7 @@ export function createBusinessHandler({authenticate,repository,clock=()=>new Dat
    try{command=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Buffer.concat(parts)))}catch{return json(400,{status:'INVALID_INPUT'})}
    if(!command||typeof command!=='object'||Array.isArray(command))return json(400,{status:'INVALID_INPUT'});
   }
-  const r=await repository.execute({tenantId,workspaceId,actorId:p.subject,now:clock().toISOString(),command});
+  const r=await repository.execute({tenantId,workspaceId,actorId:p.subject,now:clock().toISOString(),command,portal:route==='portal'});
   return json(r.status==='FORBIDDEN'?403:200,r);
  }catch(e){
   const status=e.message;

@@ -7,6 +7,7 @@ import {estimateTieredCommission} from '../domain/tiered-commission.mjs';
 import {planCustomer,reconcileJobs} from '../crm/customer-workflow.mjs';
 import {loadCockpit} from '../bi/cockpit-model.mjs';
 import {createHash} from 'node:crypto';
+import {staffPortalCommand,staffPortalView,checkPortalStaffAccess} from './customer-portal.mjs';
 import {partyAccess,changePortfolio,checkObjectCommand} from './portfolio-reference.mjs';
 import {activeParty,mergeParties,restoreParty,partyTimeline,validateCalendar,workingDeadline,slaStatus} from './business-extension.mjs';
 const id=x=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(x);
@@ -51,7 +52,7 @@ function due(now,minutes){return new Date(Date.parse(now)+minutes*60000).toISOSt
 export function businessView(state,ctx){validateContext(ctx);const caps=ctx.capabilities,has=(...x)=>x.some(c=>caps.includes(c));
  const allowed=(partyId,cap)=>has(cap)&&partyAccess(state,ctx,partyId,cap);
  const visible=p=>['crm','support','documents','workflow'].some(cap=>allowed(p.id,cap));
- return {accessMode:ctx.accessMode??'workspace',
+ return {...staffPortalView(state,ctx),accessMode:ctx.accessMode??'workspace',
  portfolio:has('crm')?(state.portfolio??[]).filter(p=>allowed(p.partyId,'crm')).map(p=>has('portfolio-admin')?p:{partyId:p.partyId,ownerId:p.ownerId,revision:p.revision}):[],
  eligibleOwners:has('portfolio-admin')?(ctx.eligibleOwners??[]):[],
  coachingPlans:coachingView(state,ctx),eligibleLearners:has('coaching-admin')?(ctx.eligibleLearners??[]):[],
@@ -66,11 +67,11 @@ export async function applyBusinessCommand(state,ctx,command,ports={}){
  validateContext(ctx);need(exact(command,['requestId','action','data'])&&id(command.requestId)&&id(command.action)&&command.data&&typeof command.data==='object'&&!Array.isArray(command.data));
  const d=command.data,a=command.action;
  const capability={
- 'coaching-assign':'coaching-admin','coaching-submit':null,'coaching-approve':'coaching-admin','coaching-return':'coaching-admin','product-review':null,'report-export':null,'portfolio-transfer':'portfolio-admin','portfolio-share':'portfolio-admin','portfolio-revoke':'portfolio-admin','party-merge':'crm','party-restore':'crm','party-timeline':'crm','ticket-claim':'support','ticket-escalate':'support','document-decision':'documents','party-create':'crm','contact-create':'crm','party-note':'crm','ticket-create':'support','ticket-reply':'support','ticket-close':'support','document-draft':'documents','document-issue':'documents','policy-save':'config-author','policy-publish':'config-approve','commission-allocate':'finance-estimate','commission-adjust':'finance-estimate','commission-adjust-approve':'finance-approve','commission-estimate':'finance-estimate','commission-validate':'finance-approve','commission-contest':'finance-approve','workflow-simulate':'workflow','workflow-activate':'workflow','cockpit-read':null}[a];
- need(Object.hasOwn({'coaching-assign':1,'coaching-submit':1,'coaching-approve':1,'coaching-return':1,'product-review':1,'report-export':1,'portfolio-transfer':1,'portfolio-share':1,'portfolio-revoke':1,'party-merge':1,'party-restore':1,'party-timeline':1,'ticket-claim':1,'ticket-escalate':1,'document-decision':1,'party-create':1,'contact-create':1,'party-note':1,'ticket-create':1,'ticket-reply':1,'ticket-close':1,'document-draft':1,'document-issue':1,'policy-save':1,'policy-publish':1,'commission-allocate':1,'commission-adjust':1,'commission-adjust-approve':1,'commission-estimate':1,'commission-validate':1,'commission-contest':1,'workflow-simulate':1,'workflow-activate':1,'cockpit-read':1},a));
+ 'portal-share':'documents','portal-unshare':'documents','portal-request-reply':'support','portal-request-close':'support','coaching-assign':'coaching-admin','coaching-submit':null,'coaching-approve':'coaching-admin','coaching-return':'coaching-admin','product-review':null,'report-export':null,'portfolio-transfer':'portfolio-admin','portfolio-share':'portfolio-admin','portfolio-revoke':'portfolio-admin','party-merge':'crm','party-restore':'crm','party-timeline':'crm','ticket-claim':'support','ticket-escalate':'support','document-decision':'documents','party-create':'crm','contact-create':'crm','party-note':'crm','ticket-create':'support','ticket-reply':'support','ticket-close':'support','document-draft':'documents','document-issue':'documents','policy-save':'config-author','policy-publish':'config-approve','commission-allocate':'finance-estimate','commission-adjust':'finance-estimate','commission-adjust-approve':'finance-approve','commission-estimate':'finance-estimate','commission-validate':'finance-approve','commission-contest':'finance-approve','workflow-simulate':'workflow','workflow-activate':'workflow','cockpit-read':null}[a];
+ need(Object.hasOwn({'portal-share':1,'portal-unshare':1,'portal-request-reply':1,'portal-request-close':1,'coaching-assign':1,'coaching-submit':1,'coaching-approve':1,'coaching-return':1,'product-review':1,'report-export':1,'portfolio-transfer':1,'portfolio-share':1,'portfolio-revoke':1,'party-merge':1,'party-restore':1,'party-timeline':1,'ticket-claim':1,'ticket-escalate':1,'document-decision':1,'party-create':1,'contact-create':1,'party-note':1,'ticket-create':1,'ticket-reply':1,'ticket-close':1,'document-draft':1,'document-issue':1,'policy-save':1,'policy-publish':1,'commission-allocate':1,'commission-adjust':1,'commission-adjust-approve':1,'commission-estimate':1,'commission-validate':1,'commission-contest':1,'workflow-simulate':1,'workflow-activate':1,'cockpit-read':1},a));
  if(capability)authorize(ctx,capability);
  if(ctx.accessMode!==undefined)need(['workspace','scoped'].includes(ctx.accessMode),'FORBIDDEN');
- checkObjectCommand(state,ctx,a,d,capability);
+ checkObjectCommand(state,ctx,a,d,capability);checkPortalStaffAccess(state,ctx,a,d);
  checkCoachingReplay(state,ctx,a,d);
  if(a==='party-timeline'){need(exact(d,['partyId'])&&id(d.partyId));const result=partyTimeline(state,d.partyId);const visible=x=>partyAccess(state,ctx,x,'crm');result.aliases=result.aliases.filter(x=>visible(x.id));result.contacts=result.contacts.filter(x=>visible(x.partyId));result.notes=result.notes.filter(x=>visible(x.partyId));return {state,result,changed:false};}
  if(a==='product-review'){
@@ -87,6 +88,7 @@ export async function applyBusinessCommand(state,ctx,command,ports={}){
  if(prior){need(prior.fingerprint===sig,'IDEMPOTENCY_CONFLICT');return {state,result:{...prior.result,replayed:true},changed:false}}
  const s=structuredClone(state);let result;
  switch(a){
+ case 'portal-share':case 'portal-unshare':case 'portal-request-reply':case 'portal-request-close':{result=staffPortalCommand(s,ctx,a,d);break;}
  case 'coaching-assign':{const p=published(s,'training',d.policyId,d.version);result=coachingCommand(s,ctx,a,d,p);break;}
  case 'coaching-submit':case 'coaching-approve':case 'coaching-return':{result=coachingCommand(s,ctx,a,d);break;}
  case 'portfolio-transfer':case 'portfolio-share':case 'portfolio-revoke':{result=changePortfolio(s,ctx,d,a);break;}
@@ -130,7 +132,7 @@ export async function applyBusinessCommand(state,ctx,command,ports={}){
   const related=s.documents.filter(x=>x.id===d.id);need(related.every(x=>x.partyId===d.partyId&&x.kind===d.kind)&&d.version===1+Math.max(0,...related.map(x=>x.version)),'STALE_REVISION');
   const totalMinor=quoteTotal(d.lines);s.documents.push({...d,totalMinor,status:'draft',createdAt:ctx.now,createdBy:ctx.actorId});result={status:'DRAFT',id:d.id,version:d.version,totalMinor};break;}
  case 'document-issue':{
-  need(exact(d,['id','version'])&&id(d.id)&&uint(d.version));const doc=s.documents.find(x=>x.id===d.id&&x.version===d.version);need(doc,'NOT_FOUND');need(doc.status==='draft','ALREADY_ISSUED');doc.status='issued';doc.issuedAt=ctx.now;doc.issuedBy=ctx.actorId;doc.issuedDigest=fingerprint([ctx.tenantId,ctx.workspaceId,doc.id,doc.version,doc.partyId,doc.kind,doc.title,doc.currency,doc.lines,doc.totalMinor,doc.issuedAt]);result={status:'ISSUED',id:d.id,version:d.version};break;}
+  need(exact(d,['id','version'])&&id(d.id)&&uint(d.version));const doc=s.documents.find(x=>x.id===d.id&&x.version===d.version);need(doc,'NOT_FOUND');need(doc.status==='draft','ALREADY_ISSUED');const manifest=typeof ports.attachmentManifest==='function'?await ports.attachmentManifest(ctx,doc):[];need(Array.isArray(manifest),'DATA_UNAVAILABLE');doc.attachmentManifest=manifest;doc.digestVersion=2;doc.status='issued';doc.issuedAt=ctx.now;doc.issuedBy=ctx.actorId;doc.issuedDigest=fingerprint([ctx.tenantId,ctx.workspaceId,doc.id,doc.version,doc.partyId,doc.kind,doc.title,doc.currency,doc.lines,doc.totalMinor,doc.issuedAt,manifest]);result={status:'ISSUED',id:d.id,version:d.version};break;}
  case 'document-decision':{
   need(exact(d,['id','version','decision','evidenceRef'])&&id(d.id)&&uint(d.version)&&['accepted','declined'].includes(d.decision)&&id(d.evidenceRef));
   const doc=s.documents.find(x=>x.id===d.id&&x.version===d.version);need(doc,'NOT_FOUND');need(doc.kind==='quote'&&doc.status==='issued'&&doc.issuedDigest,'INVALID_TRANSITION');
