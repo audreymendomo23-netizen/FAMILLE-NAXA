@@ -6,7 +6,7 @@ import {signObservation,verifyObservation,checkReceipt,deliver} from "./gateway-
 const eventName=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.json$/;
 export function createEdgeSpool({directory,binding,secret,transport,clock=Date.now,maxPending=1000}){
  if(!directory||typeof transport!=="function"||!Number.isInteger(maxPending)||maxPending<1||maxPending>10000)throw Error("INVALID_SPOOL");
- let chain=Promise.resolve();
+ let chain=Promise.resolve();const attempts=new Map();
  function exclusive(fn){const job=chain.then(fn);chain=job.catch(()=>{});return job}
  async function init(){await mkdir(directory,{recursive:true,mode:0o700});const s=await stat(directory);if(!s.isDirectory()||(s.mode&0o077)!==0)throw Error("UNSAFE_SPOOL_DIRECTORY")}
  async function names(){return (await readdir(directory)).filter(x=>eventName.test(x)).sort()}
@@ -30,14 +30,15 @@ export function createEdgeSpool({directory,binding,secret,transport,clock=Date.n
   const entries=await names();
   // Sort by observation timestamp (UUIDs are not temporal); invalid entries remain visible for operator review.
   const batch=[];for(const name of entries){try{const p=join(directory,name);const st=await stat(p);if(st.size>16384)throw Error("OVERSIZE");const env=JSON.parse(await readFile(p,"utf8"));if(env?.payload?.event_id?.toLowerCase()+".json"!==name)throw Error("FILE_MISMATCH");batch.push({name,env,t:Date.parse(env.payload.observed_at)})}catch{summary.invalid++}}
-  batch.sort((a,b)=>(a.t||0)-(b.t||0)||a.name.localeCompare(b.name));
+  const retained=new Set(entries);for(const name of attempts.keys())if(!retained.has(name))attempts.delete(name);
+  batch.sort((a,b)=>(attempts.get(a.name)||0)-(attempts.get(b.name)||0)||(a.t||0)-(b.t||0)||a.name.localeCompare(b.name));
   let attempted=0;
   for(const {name,env,t} of batch){
    const now=clock();if(!Number.isFinite(t)||t>now){summary.invalid++;continue}
    if(now-t>86400000){summary.expired++;continue} // retain for explicit supervised disposal; never silently delete.
-   try{const p=verifyObservation(env,binding,secret,now);if(attempted>=limit)continue;attempted++;let receipt;try{receipt=await transport(p,env)}catch{summary.pending++;continue}
+   try{const p=verifyObservation(env,binding,secret,now);if(attempted>=limit)continue;attempted++;attempts.set(name,(attempts.get(name)||0)+1);let receipt;try{receipt=await transport(p,env)}catch{summary.pending++;continue}
     if(!checkReceipt(p,receipt)){summary.pending++;continue}
-    await unlink(join(directory,name));await syncDirectory();summary.confirmed++;
+    await unlink(join(directory,name));await syncDirectory();attempts.delete(name);summary.confirmed++;
    }catch{summary.invalid++}
   }
   return {...summary,remaining:(await names()).length}

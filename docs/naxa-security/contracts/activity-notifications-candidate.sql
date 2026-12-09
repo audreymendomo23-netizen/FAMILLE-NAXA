@@ -129,4 +129,29 @@ grant execute on function sec_private.activity_channels(uuid,uuid) to authentica
 create function public.sec_activity_channels(p_org uuid,p_site uuid) returns jsonb language sql security invoker set search_path=pg_catalog as $r$select sec_private.activity_channels(p_org,p_site)$r$;
 revoke all on function public.sec_activity_channels(uuid,uuid) from public,anon;
 grant execute on function public.sec_activity_channels(uuid,uuid) to authenticated;
+-- Reuse existing consent-aware inbox. No provider delivery or sensitive reasons.
+create function sec_private.overtime_activity_notify() returns trigger language plpgsql security definer set search_path=pg_catalog as $notify$
+declare worker uuid; shift_id uuid; event_name text;
+begin
+ if new.operation not in ('overtime_submit','overtime_review') then return new;end if;
+ shift_id:=(new.receipt->>'shift_id')::uuid;
+ select s.agent_id into worker from public.sec_shifts s where s.id=shift_id and s.organization_id=new.organization_id and s.site_id=new.site_id;
+ if not found or worker is distinct from (new.receipt->>'worker_id')::uuid then raise exception 'overtime notification scope mismatch' using errcode='22023';end if;
+ if new.operation='overtime_submit' then
+  event_name:='overtime_pending_review';
+ elsif new.receipt->>'state' in ('approved','rejected') then
+  event_name:='overtime_'||(new.receipt->>'state');
+ else raise exception 'overtime notification state mismatch' using errcode='22023';end if;
+ insert into public.sec_activity_notifications(organization_id,site_id,user_id,source,source_id,event_type)
+ select new.organization_id,new.site_id,m.user_id,'shift',new.id,event_name
+ from public.sec_memberships m join public.sec_site_memberships sm using(organization_id,user_id)
+ join public.sec_sites s on s.id=sm.site_id and s.organization_id=sm.organization_id
+ join public.sec_organizations o on o.id=s.organization_id
+ where m.organization_id=new.organization_id and sm.site_id=new.site_id and m.active and sm.active and s.active and o.active
+ and ((new.operation='overtime_submit' and m.role in ('owner','manager') and m.user_id<>worker) or (new.operation='overtime_review' and m.user_id=worker and m.role in ('owner','manager','operator')))
+ on conflict do nothing;
+ return new;
+end $notify$;
+revoke all on function sec_private.overtime_activity_notify() from public,anon,authenticated;
+create trigger activity_overtime after insert on public.sec_erp_events for each row execute function sec_private.overtime_activity_notify();
 commit;

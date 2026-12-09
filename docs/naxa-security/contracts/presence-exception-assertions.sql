@@ -47,6 +47,13 @@ do $q$declare o uuid:='10000000-0000-0000-0000-000000000421';s uuid:='20000000-0
  v:=public.sec_presence_period(o,s,now()-interval '1 day',now());if v->>'approved_overtime_included'<>'true' or not exists(select 1 from jsonb_array_elements(v->'agents') a where a->>'agent_id'='00000000-0000-0000-0000-000000000422' and a->>'approved_overtime_claims'='1' and a->>'approved_overtime_seconds'='1800' and a->>'reviewed_worked_seconds'='18000' and a->>'pending_overtime_claims'='0') then raise exception 'approved overtime consolidation %',v;end if;
  begin perform public.sec_presence_overtime(o,s,'review',gen_random_uuid(),sh,d);raise exception 'second review';exception when unique_violation then null;end;
 end $q$;
+do $q$begin
+ if (select count(*) from public.sec_activity_notifications where source='shift' and event_type='overtime_pending_review')<>1 then raise exception 'manager overtime inbox missing or duplicate';end if;
+ if exists(select 1 from public.sec_activity_notifications where event_type='overtime_approved') then raise exception 'worker decision leaked to manager inbox';end if;
+end $q$;
 select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000422',true);
+do $q$begin if (select count(*) from public.sec_activity_notifications where source='shift' and event_type='overtime_approved')<>1 or exists(select 1 from public.sec_activity_notifications where event_type='overtime_pending_review') then raise exception 'worker inbox isolation';end if;end $q$;
 do $q$begin if public.sec_presence_overtime('10000000-0000-0000-0000-000000000421','20000000-0000-0000-0000-000000000421','list',null,'40000000-0000-0000-0000-000000000421')->'result'->0->>'decision'<>'approved' then raise exception 'worker decision missing';end if;end $q$;
+select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000423',true);
+do $q$begin if exists(select 1 from public.sec_activity_notifications where event_type like 'overtime_%') then raise exception 'unrelated worker notification leak';end if;end $q$;
 reset role;rollback;

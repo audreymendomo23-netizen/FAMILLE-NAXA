@@ -1,0 +1,19 @@
+name: NAXA SECURITY — strict closure decision
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  closure:
+    if: github.ref == 'refs/heads/work/naxa-security-completion-20261128'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Refuse global release decision if any closure remains open
+        run: node docs/naxa-security/contracts/closure-gate.mjs --release

@@ -1,5 +1,7 @@
 -- Disposable CI restoration only: reconstruct historical function bodies.
 BEGIN;
+DROP TRIGGER activity_overtime ON public.sec_erp_events;
+DROP FUNCTION sec_private.overtime_activity_notify();
 DROP FUNCTION public.sec_contract_budget(uuid,uuid,uuid);
 CREATE TEMP TABLE qa_pointer_audit AS SELECT * FROM public.sec_access_audit WHERE operation='attendance_pointer_record';
 DELETE FROM public.sec_access_audit WHERE operation='attendance_pointer_record';

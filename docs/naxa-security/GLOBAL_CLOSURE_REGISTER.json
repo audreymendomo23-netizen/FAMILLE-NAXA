@@ -1,5 +1,5 @@
 {
-  "revision": "a00e4f20029191e44de47c3cfd890f784d9e9770",
+  "revision": "69dc52250bb0df0bc6aca312519f7c3c18bc3b9a",
   "date": "2026-12-09",
   "modules": [
     {
@@ -632,5 +632,20 @@
       },
       "evidence": []
     }
-  ]
+  ],
+  "partial_verification": {
+    "revision": "69dc52250bb0df0bc6aca312519f7c3c18bc3b9a",
+    "run": 48346364595,
+    "job": 148455257462,
+    "scope": "synthetic isolated environment; no full module gate",
+    "passed": [
+      "contract assignment",
+      "contractual shift link",
+      "contractual budget and cost reservation",
+      "guided attendance pointer",
+      "overtime review",
+      "logical restore",
+      "guarded cumulative upgrade"
+    ]
+  }
 }
