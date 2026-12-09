@@ -38,3 +38,6 @@ Web minimisation 48251925534 SUCCESS ; matrice 48251925358 SUCCESS. Campagne fam
 
 ## B20–B22 — checkpoint
 Workspace bridge réutilise treasury-contract/central-contract ; Room dédiée et chiffrement natif reprennent le modèle treasury-outbox Web. Tests Web/JVM et matrice étendue. Aucun raccordement UI ou gateway actif ; test appareil et recette métier intégrale restent ouverts. B17 SQL 48293997024 SUCCESS.
+
+## Checkpoint B17–B22 — 09/12/2026
+48293997024 SQL B17 SUCCESS ; 48294157953 SQL B18 SUCCESS ; 48294157999 Web B18/B19 SUCCESS. 48294158148 matrice en cours au contrôle. 3a583965e34816886438fd90f4373af1e6c70bc5 : Web 48294368473 en cours ; preuve native nouvelle non attestée. Contre-audit : budget_report expose org/app/site, workspace bridge vérifie ces champs en plus de la période ; test de rejet site étranger ajouté. Dernier correctif déclenche une nouvelle recette, aucune conclusion encore. B17–B22 restent partiels ; pas de gateway réel, UI branchée, instrumentations Android ou validation métier intégrale. SMS différés, production inchangée.

@@ -29,7 +29,7 @@ begin
  lo:=p_month::timestamp at time zone 'Africa/Douala';hi:=(p_month+interval '1 month') at time zone 'Africa/Douala';
  return (with cats as (select unnest(array['rent','utilities','staff','transport','other']) category), actual as (
  select category,sum(amount) amount from kiosko_private.expenses where org_id=p_org and app_id=p_app and site_id=p_site and created_at>=lo and created_at<hi group by category)
- select jsonb_build_object('month',p_month,'basis','declared_unverified','lines',jsonb_agg(jsonb_build_object('category',c.category,'budget_xaf',b.amount::text,'declared_expense_xaf',coalesce(a.amount,0)::text,'remaining_xaf',(b.amount-coalesce(a.amount,0))::text) order by c.category))
+ select jsonb_build_object('org_id',p_org,'app_id',p_app,'site_id',p_site,'month',p_month,'basis','declared_unverified','lines',jsonb_agg(jsonb_build_object('category',c.category,'budget_xaf',b.amount::text,'declared_expense_xaf',coalesce(a.amount,0)::text,'remaining_xaf',(b.amount-coalesce(a.amount,0))::text) order by c.category))
  from cats c left join kiosko_private.budgets b on b.org_id=p_org and b.app_id=p_app and b.site_id=p_site and b.month_start=p_month and b.category=c.category left join actual a on a.category=c.category);
 end;
 $body$;

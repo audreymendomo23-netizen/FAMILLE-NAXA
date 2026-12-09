@@ -40,3 +40,6 @@ M09 budget et consolidation 0007 ; M17 lecture centralisée 0008 ; M07/M13/M14 c
 
 ## B20–B22 — checkpoint
 Contrats Web et stockage Android chiffré candidat, tests ciblés ; UI connectée, authentification réelle, lease/rotation clés et qualification Room appareil non attestées. B17 preuve locale réussie, intégrations centrales B18/B19 en qualification. Aucun SMS ni production. PARTIEL.
+
+## Checkpoint B17–B22 — 09/12/2026
+48293997024 SQL B17 SUCCESS ; 48294157953 SQL B18 SUCCESS ; 48294157999 Web B18/B19 SUCCESS. 48294158148 matrice en cours au contrôle. 3a583965e34816886438fd90f4373af1e6c70bc5 : Web 48294368473 en cours ; preuve native nouvelle non attestée. Contre-audit : budget_report expose org/app/site, workspace bridge vérifie ces champs en plus de la période ; test de rejet site étranger ajouté. Dernier correctif déclenche une nouvelle recette, aucune conclusion encore. B17–B22 restent partiels ; pas de gateway réel, UI branchée, instrumentations Android ou validation métier intégrale. SMS différés, production inchangée.
