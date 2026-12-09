@@ -7,22 +7,37 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+
+// Stable Material 3 tokens, shared by the existing modules and the isolated design laboratory.
+// No navigation, network, session, pricing or persistence logic belongs here.
+internal object LivingSpace {
+ val xs=4.dp
+ val sm=8.dp
+ val md=12.dp
+ val lg=16.dp
+ val xl=24.dp
+ val touch=48.dp
+}
 
 @Composable internal fun LivingSectionTitle(title:String,modifier:Modifier=Modifier,compact:Boolean=false){
  val c=MaterialTheme.colorScheme
- Surface(modifier.fillMaxWidth(),shape=MaterialTheme.shapes.large,color=c.surfaceContainerHigh){
-  Row(Modifier.padding(horizontal=14.dp,vertical=12.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(10.dp)){
+ Column(modifier.fillMaxWidth().semantics{heading()},verticalArrangement=Arrangement.spacedBy(LivingSpace.sm)){
+  Row(Modifier.fillMaxWidth().padding(vertical=LivingSpace.sm),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(LivingSpace.md)){
    Surface(Modifier.width(4.dp).height(26.dp),shape=MaterialTheme.shapes.small,color=c.primary){}
    Text(title,style=if(compact)MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge,color=c.onSurface,modifier=Modifier.weight(1f))
   }
+  HorizontalDivider(color=c.outlineVariant)
  }
 }
 @Composable internal fun LivingOfferCard(title:String,description:String,modifier:Modifier=Modifier,emphasized:Boolean=false){
  val c=MaterialTheme.colorScheme
- Surface(modifier,shape=MaterialTheme.shapes.extraLarge,color=if(emphasized)c.primaryContainer else c.surfaceContainerLow,border=BorderStroke(1.dp,if(emphasized)c.primary else c.outlineVariant)){
-  Column(Modifier.padding(14.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
+ Surface(modifier,shape=MaterialTheme.shapes.large,color=if(emphasized)c.primaryContainer else c.surfaceContainerLow,border=BorderStroke(1.dp,if(emphasized)c.primary else c.outlineVariant)){
+  Column(Modifier.padding(LivingSpace.lg),verticalArrangement=Arrangement.spacedBy(LivingSpace.sm)){
    Text(title,style=MaterialTheme.typography.titleMedium,color=if(emphasized)c.onPrimaryContainer else c.onSurface)
    Text(description,style=MaterialTheme.typography.bodyMedium,color=if(emphasized)c.onPrimaryContainer else c.onSurfaceVariant)
   }
@@ -31,7 +46,7 @@ import androidx.compose.ui.unit.dp
 @Composable internal fun LivingChoice(title:String,selected:Boolean,enabled:Boolean,onSelect:()->Unit,modifier:Modifier=Modifier){
  val c=MaterialTheme.colorScheme
  Surface(modifier.selectable(selected=selected,enabled=enabled,role=Role.RadioButton,onClick=onSelect),shape=MaterialTheme.shapes.large,color=if(selected)c.primaryContainer else c.surfaceContainerLow,border=BorderStroke(1.dp,if(selected)c.primary else c.outlineVariant)){
-  Row(Modifier.fillMaxWidth().heightIn(min=48.dp).padding(horizontal=10.dp,vertical=6.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(6.dp)){
+  Row(Modifier.fillMaxWidth().heightIn(min=LivingSpace.touch).padding(horizontal=LivingSpace.md,vertical=LivingSpace.sm),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(LivingSpace.sm)){
    RadioButton(selected=selected,onClick=null,enabled=enabled)
    Text(title,style=MaterialTheme.typography.labelLarge,color=if(selected)c.onPrimaryContainer else c.onSurface,modifier=Modifier.weight(1f))
   }
@@ -41,6 +56,60 @@ import androidx.compose.ui.unit.dp
 @Composable internal fun LivingRecord(modifier:Modifier=Modifier,content:@Composable ColumnScope.()->Unit){
  val c=MaterialTheme.colorScheme
  Surface(modifier.fillMaxWidth(),shape=MaterialTheme.shapes.large,color=c.surfaceContainerLow,border=BorderStroke(1.dp,c.outlineVariant)){
-  Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp),content=content)
+  Column(Modifier.padding(LivingSpace.lg),verticalArrangement=Arrangement.spacedBy(LivingSpace.sm),content=content)
+ }
+}
+
+// Values are supplied as already localized domain output. No invented currency, KPI or status.
+internal data class LivingMetric(val label:String,val value:String?,val detail:String?=null)
+
+@Composable internal fun LivingMetricGroup(metrics:List<LivingMetric>,unavailableLabel:String,modifier:Modifier=Modifier){
+ val c=MaterialTheme.colorScheme
+ val scale=LocalDensity.current.fontScale
+ BoxWithConstraints(modifier.fillMaxWidth()){
+  val columns=if(maxWidth>=640.dp&&scale<=1.25f)3 else if(maxWidth>=360.dp&&scale<=1.25f)2 else 1
+  Column(verticalArrangement=Arrangement.spacedBy(LivingSpace.md)){
+   metrics.chunked(columns).forEachIndexed{index,group->
+    if(index>0)HorizontalDivider(color=c.outlineVariant)
+    Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(LivingSpace.lg)){
+     group.forEach{metric->
+      Column(Modifier.weight(1f).padding(vertical=LivingSpace.sm),verticalArrangement=Arrangement.spacedBy(LivingSpace.xs)){
+       Text(metric.label,style=MaterialTheme.typography.labelLarge,color=c.onSurfaceVariant)
+       Text(metric.value?:unavailableLabel,style=MaterialTheme.typography.headlineSmall,color=c.onSurface)
+       metric.detail?.let{Text(it,style=MaterialTheme.typography.bodySmall,color=c.onSurfaceVariant)}
+      }
+     }
+     repeat(columns-group.size){Spacer(Modifier.weight(1f))}
+    }
+   }
+  }
+ }
+}
+
+internal enum class LivingPanelState { LOADING, EMPTY, ERROR, OFFLINE }
+
+@Composable internal fun LivingStatePanel(state:LivingPanelState,title:String,detail:String,modifier:Modifier=Modifier,actionLabel:String?=null,onAction:(()->Unit)?=null){
+ val c=MaterialTheme.colorScheme
+ Column(modifier.fillMaxWidth().padding(vertical=LivingSpace.lg),verticalArrangement=Arrangement.spacedBy(LivingSpace.sm)){
+  if(state==LivingPanelState.LOADING)LinearProgressIndicator(Modifier.fillMaxWidth())
+  Text(title,style=MaterialTheme.typography.titleMedium,color=if(state==LivingPanelState.ERROR)c.error else c.onSurface)
+  Text(detail,style=MaterialTheme.typography.bodyMedium,color=c.onSurfaceVariant)
+  if(actionLabel!=null&&onAction!=null)OutlinedButton(onClick=onAction,modifier=Modifier.heightIn(min=LivingSpace.touch)){Text(actionLabel)}
+ }
+}
+
+// Caller supplies the actual listing photograph (or its honest fallback) and authorized action.
+// The slot never treats an editorial image as an available property.
+@Composable internal fun LivingListingSummary(title:String,detail:String,priceLabel:String?,actionLabel:String,onOpen:()->Unit,modifier:Modifier=Modifier,photo:@Composable BoxScope.()->Unit){
+ val c=MaterialTheme.colorScheme
+ Column(modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(LivingSpace.sm)){
+  Surface(shape=MaterialTheme.shapes.large,color=c.surfaceContainerLow){
+   Box(Modifier.fillMaxWidth().aspectRatio(16f/10f),content=photo)
+  }
+  Text(title,style=MaterialTheme.typography.titleLarge,color=c.onSurface)
+  Text(detail,style=MaterialTheme.typography.bodyMedium,color=c.onSurfaceVariant)
+  priceLabel?.let{Text(it,style=MaterialTheme.typography.titleMedium,color=c.onSurface)}
+  Button(onClick=onOpen,modifier=Modifier.fillMaxWidth().heightIn(min=LivingSpace.touch)){Text(actionLabel)}
+  HorizontalDivider(color=c.outlineVariant)
  }
 }
