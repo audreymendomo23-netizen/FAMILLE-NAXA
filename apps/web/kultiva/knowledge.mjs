@@ -1,0 +1,30 @@
+// Editorial references only. No API aggregation, copying or licence assertion.
+export const references=[
+ {id:'fao-cassava',title:'Manioc : écoles pratiques d’agriculture',topic:'manioc',type:'guide',publisher:'FAO',url:'https://www.fao.org/agriculture/crops/publications/detail/en/item/276045/icode/3/?no_cache=1'},
+ {id:'fao-ffs',title:'Méthodologie des écoles pratiques',topic:'formation',type:'guide',publisher:'FAO',url:'https://www.fao.org/sustainable-food-value-chains/training-and-learning-center/details-materials/fr/c/276309/'},
+ {id:'fao-ipm',title:'Écoles pratiques et lutte intégrée',topic:'santé végétale',type:'portal',publisher:'FAO',url:'https://www.fao.org/pest-and-pesticide-management/pesticide-risk-reduction/ffs/en/'},
+ {id:'iita-cassava',title:'Identification des maladies et ravageurs du manioc',topic:'manioc',type:'guide',publisher:'IITA / CGIAR',url:'https://cgspace.cgiar.org/items/9193bc12-28d2-4ed6-928d-097a72bbf690'},
+ {id:'iita-nuru',title:'PlantVillage Nuru : outil de diagnostic',topic:'santé végétale',type:'portal',publisher:'IITA',url:'https://iita.org/digital-tool/plantvillage-nuru/'},
+ {id:'access-series',title:'Séries vidéo agricoles',topic:'formation',type:'portal',publisher:'Access Agriculture',url:'https://www.accessagriculture.org/video-series'},
+ {id:'fao-course',title:'Mise en œuvre des écoles pratiques',topic:'formation',type:'course',publisher:'FAO',url:'https://elearning.fao.org/course/view.php?id=776&lang=en'},
+ {id:'yt-JyiMD6Q0fU8',title:'Cultiver le manioc sur terrain en pente (anglais)',topic:'manioc',type:'video',publisher:'CIAT / Agro-Insight (description de la vidéo)',url:'https://www.youtube.com/watch?v=JyiMD6Q0fU8'}
+].map(x=>Object.freeze({...x,checkedOn:'2026-12-09',rights:'link_only',offlineAllowed:false,review:'source_identified_not_agronomic_validation'}));
+const nextSteps=[
+ ['Préciser vos objectifs et le temps disponible','Noter vos contraintes et compétences'],
+ ['Identifier les acheteurs et comparer les débouchés','Recueillir des prix datés, sans promesse de vente'],
+ ['Comparer location, achat et partenariat','Visiter et faire vérifier les documents par les autorités compétentes'],
+ ['Évaluer accès à l’eau et conditions du sol','Demander un avis technique si les mesures manquent'],
+ ['Comparer les filières compatibles','Retenir une hypothèse à tester'],
+ ['Lister dépenses, trésorerie et imprévus','Simuler sans engagement financier'],
+ ['Préparer approvisionnement et calendrier','Vérifier les ressources disponibles'],
+ ['Démarrer avec un protocole adapté','Consigner la date et les conditions'],
+ ['Observer, planifier et demander conseil','Consigner les anomalies'],
+ ['Préparer qualité, récolte et stockage','Enregistrer les quantités réelles'],
+ ['Comparer les offres et preuves de paiement','Ne pas confondre livraison et encaissement'],
+ ['Évaluer les résultats et préparer le cycle suivant','Comparer aux hypothèses initiales']
+];
+export function coachNext(project){
+ if(!project||!Number.isInteger(project.stage)||project.stage<0||project.stage>=nextSteps.length)return null;
+ return {stage:project.stage,actions:nextSteps[project.stage],requiresHumanDecision:true,landWarning:project.land==='none'&&project.stage<=2,budgetWarning:project.budgetXaf===0,mode:'deterministic_guidance',sources:references.filter(x=>x.topic==='formation').map(x=>x.id)};
+}
+export function searchReferences(q=''){const v=String(q).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');return references.filter(x=>(x.title+' '+x.topic+' '+x.publisher).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(v))}

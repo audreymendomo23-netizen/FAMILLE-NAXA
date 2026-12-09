@@ -1,4 +1,5 @@
 import {scenario} from './lab.mjs';
+import {physicalScenario,photoAdmission} from './advanced.mjs';
 // Experimental and care workflows share the local journal but never mutate production from a simulation.
 const id=x=>typeof x==='string'&&/^[a-zA-Z0-9_-]{1,100}$/.test(x);
 const label=x=>typeof x==='string'&&x.trim().length>0&&x.trim().length<=500;
@@ -9,7 +10,7 @@ const fail=reason=>({ok:false,reason});
 export const stages=['Orientation','Marché','Terrain et vérifications','Sol et eau','Choix de filière','Budget et financement','Préparation','Installation','Suivi','Récolte','Commercialisation','Bilan'];
 export const specialties=['phytopathologie','agronomie','sols','irrigation','élevage','aquaculture','agroéconomie'];
 export const categories=['culture','santé végétale','élevage','aquaculture','économie','climat','transformation','équipement'];
-export const studioState=s=>({experiments:s.experiments??[],trialRuns:s.trialRuns??[],cases:s.cases??[],careEvents:s.careEvents??[],experts:s.experts??[],grants:s.grants??[],consults:s.consults??[],coach:s.coach??[],resources:s.resources??[],study:s.study??[]});
+export const studioState=s=>({experiments:s.experiments??[],trialRuns:s.trialRuns??[],cases:s.cases??[],careEvents:s.careEvents??[],experts:s.experts??[],grants:s.grants??[],consults:s.consults??[],coach:s.coach??[],resources:s.resources??[],study:s.study??[],measurements:s.measurements??[],photoChecks:s.photoChecks??[],carePlans:s.carePlans??[]});
 const coordinate=(lat,lon)=>Number.isFinite(lat)&&Number.isFinite(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180;
 export function nearbyExperts(rows,{specialty,lat,lon,radiusKm=100}={}){
  if(!specialties.includes(specialty)||!coordinate(lat,lon)||!Number.isFinite(radiusKm)||radiusKm<=0||radiusKm>500)return [];
@@ -66,6 +67,13 @@ export function applyStudio(s,c){
  const e=get('experiments',p.experimentId);if(!fresh('trialRuns')||!e||e.status!=='running'||!['control','variant'].includes(p.arm)||!day(p.date))return fail('INVALID_RUN');
  let result;try{result=scenario(p.inputs)}catch{return fail('INVALID_SCENARIO')}
  add('trialRuns',{experimentId:e.id,arm:p.arm,date:p.date,inputs:{...p.inputs},result,mode:'simulation_only'});break;}
+ case 'experiment.pause':case 'experiment.resume':{
+ const e=get('experiments'),from=c.kind==='experiment.pause'?'running':'paused';if(!match(e)||e.status!==from||!label(p.reference))return fail('INVALID_TRANSITION');
+ patch('experiments',e,{status:from==='running'?'paused':'running',lastTransitionReference:p.reference.trim()});break;}
+ case 'experiment.measure':{
+ const e=get('experiments',p.experimentId);if(!fresh('measurements')||!e||e.status!=='running'||!['control','variant'].includes(p.arm)||!day(p.date)||!label(p.reference))return fail('INVALID_MEASUREMENT');
+ let result;try{result=physicalScenario(p.model,p.inputs)}catch{return fail('INVALID_MEASUREMENT')}
+ add('measurements',{experimentId:e.id,arm:p.arm,date:p.date,reference:p.reference.trim(),result,mode:'arithmetic_hypothesis'});break;}
  case 'experiment.close':{
  const e=get('experiments');if(!match(e)||e.status!=='running'||!label(p.conclusion)||!['control','variant'].every(arm=>n.trialRuns.some(r=>r.experimentId===e.id&&r.farmId===c.farmId&&r.arm===arm)))return fail('INCOMPLETE_TRIAL');
  patch('experiments',e,{status:'closed',conclusion:p.conclusion.trim()});break;}
@@ -73,6 +81,17 @@ export function applyStudio(s,c){
  const cycle=s.cycles.find(x=>x.id===p.cycleId&&x.farmId===c.farmId);
  if(!fresh('cases')||!cycle||!label(p.subject)||!day(p.date)||p.date<cycle.start||!label(p.symptoms)||!['self','expert'].includes(p.mode))return fail('INVALID_CASE');
  add('cases',{cycleId:cycle.id,subject:p.subject.trim(),symptoms:p.symptoms.trim(),date:p.date,mode:p.mode,status:'open',diagnosis:null});break;}
+ case 'case.photoCheck':{
+ const x=get('cases',p.caseId);if(!fresh('photoChecks')||!x||x.status!=='open'||!day(p.date)||p.date<x.date)return fail('INVALID_PHOTO_CHECK');
+ const metadata={mime:p.mime,bytes:p.bytes,width:p.width,height:p.height},result=photoAdmission(metadata);
+ if(result.status==='retake')return fail('INVALID_PHOTO_CHECK');
+ add('photoChecks',{caseId:x.id,date:p.date,metadata,result,photoStored:false});break;}
+ case 'care.plan':{
+ const x=get('cases',p.caseId);if(!fresh('carePlans')||!x||x.status!=='open'||!day(p.due)||p.due<x.date||!['observe','contact_expert','review_document'].includes(p.action)||!label(p.reference))return fail('INVALID_CARE_PLAN');
+ add('carePlans',{caseId:x.id,action:p.action,due:p.due,reference:p.reference.trim(),status:'planned',prescription:false});break;}
+ case 'care.complete':{
+ const x=get('carePlans'),parent=x&&get('cases',x.caseId);if(!match(x)||!parent||parent.status!=='open'||x.status!=='planned'||!day(p.date)||p.date<parent.date||!label(p.reference))return fail('INVALID_CARE_PLAN');
+ patch('carePlans',x,{status:'completed_declared',completedAt:p.date,completionReference:p.reference.trim()});break;}
  case 'care.record':{
  const x=get('cases',p.caseId);
  if(!fresh('careEvents')||!x||x.status!=='open'||!day(p.date)||p.date<x.date||!int(p.severity)||p.severity>5||!label(p.note)||!['observation','action_declared','followup'].includes(p.type))return fail('INVALID_CARE');
