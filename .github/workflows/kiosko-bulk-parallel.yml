@@ -22,7 +22,7 @@ jobs:
           - bulk: B01 Identity & scope
             files: bulk-contracts.test.mjs treasury-contract.test.mjs treasury-outbox.test.mjs identity-central.test.mjs session-broker.test.mjs identity-integration.test.mjs identity-client.test.mjs
           - bulk: B02 Finance & treasury
-            files: manual-domain.test.mjs cash-float-preview.test.mjs
+            files: manual-domain.test.mjs cash-float-preview.test.mjs durable-treasury.test.mjs
           - bulk: B03 Commerce & inventory
             files: manual-domain.test.mjs recovered.test.mjs business-bridge.test.mjs
           - bulk: B04 CRM & HR
@@ -32,7 +32,7 @@ jobs:
           - bulk: B06 Support, AI & subscriptions
             files: recovered-bulk.test.mjs bulk-contracts.test.mjs central-contract.test.mjs workspace-bridge.test.mjs
           - bulk: B07 Reports & web build
-            files: recovered.test.mjs
+            files: recovered.test.mjs connected-report.test.mjs
     steps:
       - uses: actions/checkout@v4
         with:
@@ -77,3 +77,4 @@ jobs:
           test -f apps/android/kiosko/build/test-results/testDebugUnitTest/TEST-cm.naxa.kiosko.ManualTreasuryTest.xml
           test -f apps/android/kiosko/build/test-results/testDebugUnitTest/TEST-cm.naxa.kiosko.TreasuryContractTest.xml
           test -f apps/android/kiosko/build/test-results/testDebugUnitTest/TEST-cm.naxa.kiosko.SecureTreasuryQueueTest.xml
+          test -f apps/android/kiosko/build/test-results/testDebugUnitTest/TEST-cm.naxa.kiosko.NativeBusinessPolicyTest.xml

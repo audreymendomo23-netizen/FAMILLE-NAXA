@@ -136,3 +136,6 @@ Commit 08ec1e17 : demande et validation float intersites raccordées, double act
 
 ## 09/12/2026 — Passe élargie, Android et rapports
 48308681510 8/8 SUCCESS vérifié. Portage 11 lectures métier Android vers workspace_records avec scope/limite et champs explicites, navigation Compose raccordée au host existant ; écritures natives hors caisse non livrées. Exports Web journal réel PDF/XLSX réutilisant moteurs BOOTIK, couverture limitée 100 et statut déclaratif, refus scope étranger. Tests ajoutés, qualification nouvelle non attestée. Aucun SMS ou production.
+
+## 09/12/2026 — Passe élargie, reprise durable et refus
+Journal Web avant envoi, stockage IndexedDB par portée/acteur, clé AES-GCM non exportable persistée, emplacement unique non écrasable, accès serveur vérifié avant restauration et envoi, suppression seulement après reçu exact. Réutilise sealDraft/openDraft existants. Refus version/droits/conflit conservent la demande et indiquent rapprochement ; aucun replay automatique, aucun déblocage arbitraire. UI caisse raccordée ; navigation native bloquée pendant demande incertaine. Tests WebCrypto et stockage mémoire, pas de preuve navigateur réel ni offline avec lease. Stockage clé et slot même origine, pas de protection contre XSS. Reprise durable Android et autres écritures Web restent ouvertes. Aucun SMS ou production.

@@ -11,10 +11,10 @@ import kotlinx.coroutines.launch
 import java.util.UUID
 
 // Host must supply scope from verified workspace context. No automatic demo fallback.
-@Composable fun ConnectedTreasuryScreen(scope:TreasuryScope,gateway:NativeTreasuryGateway,canWrite:Boolean){
- key(scope){ TreasuryContent(scope,gateway,canWrite) }
+@Composable fun ConnectedTreasuryScreen(scope:TreasuryScope,gateway:NativeTreasuryGateway,canWrite:Boolean,onBusiness:()->Unit={}){
+ key(scope){ TreasuryContent(scope,gateway,canWrite,onBusiness) }
 }
-@Composable private fun TreasuryContent(scope:TreasuryScope,gateway:NativeTreasuryGateway,canWrite:Boolean){
+@Composable private fun TreasuryContent(scope:TreasuryScope,gateway:NativeTreasuryGateway,canWrite:Boolean,onBusiness:()->Unit){
  var snapshot by remember{mutableStateOf<NativeTreasurySnapshot?>(null)}
  var pending by remember{mutableStateOf<TreasuryCommand?>(null)}
  var network by remember{mutableStateOf("OM")}
@@ -40,6 +40,7 @@ import java.util.UUID
  }
  Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
   Text("KIOSKO — Trésorerie",style=MaterialTheme.typography.headlineSmall)
+  Button(enabled=!busy&&pending==null,onClick=onBusiness){Text("Gestion métier")}
   snapshot?.let{s->Text("Espèces : ${s.cash} FCFA");Text("Orange Money : ${s.om} FCFA");Text("MTN MoMo : ${s.mtn} FCFA");Text(if(s.open)"Caisse ouverte" else "Caisse fermée")}
   Button(enabled=!busy&&pending==null,onClick={busy=true;coroutine.launch{try{load();status=""}catch(e:Exception){snapshot=null;status="Accès indisponible"}finally{busy=false}}}){Text("Actualiser")}
   if(canWrite&&snapshot!=null){

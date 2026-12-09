@@ -35,7 +35,7 @@ object NativeSitePolicy {
  }
  var business by remember{mutableStateOf(false)}
  val current=chosen
- if(current!=null) { if(business) ConnectedBusinessReadScreen(current.scope,gateway){business=false} else Column(Modifier.fillMaxSize()){Button(onClick={business=true}){Text("Gestion métier")};ConnectedTreasuryScreen(current.scope,gateway,current.canWrite)} }
+ if(current!=null) { if(business) ConnectedBusinessReadScreen(current.scope,gateway){business=false} else ConnectedTreasuryScreen(current.scope,gateway,current.canWrite,onBusiness={business=true}) }
  else Column(Modifier.fillMaxSize().padding(20.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
   Text("KIOSKO",style=MaterialTheme.typography.headlineMedium);Text(status)
   sites.forEach{s->Button(onClick={chosen=s},modifier=Modifier.fillMaxWidth()){Text(s.name)}}
