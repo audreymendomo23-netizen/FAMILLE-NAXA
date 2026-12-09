@@ -4,7 +4,7 @@ Révision antérieure vérifiée f83d753752182eb4c4e5579daa0b86a43aef1d9c. CDC H
 | Hôtel §17 domaine | Acquis / nouveau | Reste ouvert |
 |---|---|---|
 | 1 Organisation | A identité, consolidation, licence | profil de droits configurable candidat construit; administration et autorisation serveur réelles |
-| 2 PMS | A réservation, tarification, chambre, clé, réception, prolongation, changement, liste attente/no-show candidats | registre légal et adaptateur atomique séjour/chambre; orchestration avec folio et règles de chambre construite |
+| 2 PMS | A réservation, tarification, chambre, clé, réception, prolongation, changement, liste attente/no-show candidats | registre légal et adaptateur PostgreSQL séjour/chambre; banc SQLite atomique candidat, orchestration avec folio et règles de chambre construite |
 | 3 Commercial | A groupes, salles | devis événement complet, contrats, participants |
 | 4 Distribution | A calendrier normalisé, projection, suggestion tarifaire | codec iCal date-only construit; synchronisation réseau/horaires/récurrences, demande publique candidate; publication catalogue et validation réelle du tarif |
 | 5 CRM | A historique, points, avis/plaintes/préférences, parrainage conditionnel | échange de points et tirage promotionnel candidats; campagnes, arbitrages et activation réelle |
@@ -15,7 +15,7 @@ Révision antérieure vérifiée f83d753752182eb4c4e5579daa0b86a43aef1d9c. CDC H
 | 10 Maintenance | A intervention et maintenance préventive candidates | planification effective et coût consolidé |
 | 11 RH | A congé, planning, paie aperçu | pointage, passation et cycle contrats candidats; contrôle d'accès dossier RH candidat; stockage chiffré, paie légale, signature et persistance |
 | 12 Finance | A journal candidat, mouvements grand livre, résultat par département et contrôle budget | balance ouverture/fermeture, amortissement linéaire et clôture candidats; états financiers préparatoires construits; format officiel, fiscalité, prorata, persistance |
-| 13 Caisse | A folio, reçu, nuit | calcul devis/proforma/facture, avoir et entreprise construits; paiements, numérotation et émission réelle |
+| 13 Caisse | A folio, reçu, nuit | calcul devis/proforma/facture, avoir et entreprise construits; clôture caisse sur registre candidat; paiements, numérotation et émission réelle |
 | 14 Audit | A versions/commandes | banc SQLite synthétique avec journal persistant (4 tests directs), délégations et audit métier production |
 | 15 Sécurité | A clés, incidents partiels | coffre et cycle incident candidats; filtre d'entrée NAXA SECURITY construit; liaison et révocation réelles |
 | 16 Portail | A projection quatre entrées et résolution QR candidate | génération/stockage et accès public réel |
@@ -28,7 +28,7 @@ Révision antérieure vérifiée f83d753752182eb4c4e5579daa0b86a43aef1d9c. CDC H
 |---|---|---|
 | 2–4 Organisation/pédagogie | A droits candidats et consolidation | référentiels et profils de droits configurables candidats; calendriers, affectations et activation réelle |
 | 5–6 Enrol/identité | A parcours nominal, exceptions, réinscription, fratries | carte signée, parcours transfert final et transactions |
-| 7 Paiement | A allocation/reçu; N audit | intégrations opérateur, preuve OCR/SMS, corrections, reversement |
+| 7 Paiement | A allocation/reçu; N audit | orchestration de rapprochement et reçu candidate; intégrations opérateur, preuve OCR/SMS, corrections, reversement et persistance |
 | 8 Cours | A teacher session, capsule, plans/devoirs, étude surveillée, récupération cumulative | remplacement/report/annulation raccordés au handler; réaffectation calendrier et progression complète, capture vidéo réelle |
 | 9 Grading | A publication/radar/bulletin, correction, revue scan normalisé, clôture candidate | OCR réel, publication officielle et recalcul temps réel |
 | 10–11 Family/Gate | A droits et scan | vrais liens familles, badge signé, révocation, notifications |
@@ -38,7 +38,7 @@ Révision antérieure vérifiée f83d753752182eb4c4e5579daa0b86a43aef1d9c. CDC H
 | 16 Services | A cantine, bibliothèque, transport, internat, patrimoine, vente/retour boutique, réservation bibliothèque | repas/stock candidat et cycle incident commun; transactions et intégrations réelles |
 | 17 Knowledge | A droits, catalogue filtré | acquisition/licences, indexation et téléchargement réel autorisé |
 | 18 Opportunities | A publication/candidature, calcul affiliation conditionnel | arbitrage et activation affiliation, catalogue et paiement réel |
-| 19/40/41 Transferts, livret, Finder | A moteurs | signature, transfert réel, retour dossier, visites/replanification |
+| 19/40/41 Transferts, livret, Finder | A moteurs | révision dossier retourné candidate; signature, transfert réel, visites/replanification |
 | 20 Administration | A journal/RH/achats, mouvements grand livre, budget, règlements fournisseur | cycle contrats, balance, amortissement et clôture candidats; fiscalité, paie légale, signatures et approbations réelles |
 | 21–22 IA/BI | A radar et intelligence | agenda Premium et résumé factuel candidats; assistant factuel et recommandations Knowledge candidats; LLM, génération de contenu, audio et exports |
 | 23–24 Économie | A licence et Premium | moteur de partage net et frais datés construit; conventions 80/20, ventilation, taux réels et reversements à arbitrer |
@@ -140,3 +140,7 @@ Preuves vérifiées par journaux : 48300358634 jobs 148290705015/148290705440 In
 
 ### BULK finalisation métier — réception et continuité pédagogique (09/12/2026)
 Preuves de la passe précédente : 48312721153 5/5 qualification technique, 48312721157 PASS PostgreSQL deux connexions CAS (une victoire, un rejet stale), Android instrumenté 48312721202 non terminé lors du relevé. Campus : raccordement effectif du handler teacher.transition aux remplacements, reports (créneau vérifié) et annulations, projection persistable des informations; deux chaînes SQLite supplémentaires écrites; rescheduledStart est un report enregistré, pas un planning réaffecté ni une vérification de disponibilité réelle. Présences : enseignant remplaçant reconnu, titulaire initial exclu après remplacement, rectification append-only avec revue humaine distincte (garde-fou proposé). Hôtel : orchestration réception réemploie receptionDecision + folioBalance + room-operations, exige registre complet sans paiement en attente, crédit/caution à solder, clé retournée/révoquée/non émise et dette approuvée; verrouillage et mutation séjour/chambre/audit atomiques imposés au contrat du repository. Adaptateur concret du couple séjour/chambre absent, 6 tests avec double de transaction, pas de clôture réelle. 17/17 vérifications isolées sur fonctions effectives (6 réception + 5 pédagogique + 4 rectification + 2 présence), 19 tests Node écrits dont 2 SQLite non exécutés ici. Pas de migration ni déploiement, pas d'arbitrage présumé; acquise préservée. Reste accès réel aux interfaces, intent authoring et persistance des nouveaux parcours, contrôle disponibilité, notifications et preuves fournisseurs.
+
+
+### BULK M01–M04 — finalisation métier (09/12/2026)
+Preuves antérieures 48313674074 5/5 et 48313674035 succès navigateur, 48313674070 RLS/SQL OK mais validation globale échoue sur typages KIOSKO hors périmètre; 48312721202 Android instrumenté 0/2 timeout démarrage (exit124, KVM détecté). M01 : adaptateur SQLite synthétique réception séjour/chambre, verrou BEGIN IMMEDIATE, versions, commit/audit atomiques, réouverture et rollback injecté; 4 tests SQLite écrits non exécutés ici. M02 : clôture quotidienne calcule caisse à partir registre complet, mouvements confirmés et comptage vérifié, réutilise nightAudit; transaction réelle restante. M03 : retour de dossier conserve manifest et raison, révision exige nouveau manifest et consentement renouvelé; projection et transfert effectifs restants. M04 : orchestration règlement via paymentAudit + allocateSchoolPayment, rapprochement exact de la ligne de frais, refus du surplus (à arbitrer plutôt que réaffectation silencieuse), commit reçu/solde atomique exigé; adaptateur réel absent. 13/13 contrôles JS isolés (4 caisse, 4 transfert, 5 paiement dont repo simulé), 17 tests Node écrits incluant 4 SQLite; aucun résultat Node préjugé. Pas de migration ni mise en production. Les règles du questionnaire non validées restent ouvertes. Acquis conservés.
