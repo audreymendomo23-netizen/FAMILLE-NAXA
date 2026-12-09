@@ -7,6 +7,7 @@ import java.math.BigInteger
 @Serializable data class NativeCoach(val id:String,val goal:String,val budgetXaf:Long,val stage:Int=0,val version:Int=1,val evidence:List<String> = emptyList())
 @Serializable data class NativeWater(val id:String,val farmId:String,val cycleId:String,val date:String,val ml:Long,val reference:String)
 @Serializable data class NativeCare(val id:String,val farmId:String,val cycleId:String,val subject:String,val symptoms:String,val severity:Int,val date:String,val diagnosis:String?=null)
+@Serializable data class NativeQuizAttempt(val id:String,val topic:String,val answer:Int,val correct:Boolean,val date:String,val credential:Boolean=false)
 object NativeStudio{
     val stages=listOf("Orientation","Marché","Terrain et vérifications","Sol et eau","Choix de filière","Budget","Préparation","Installation","Suivi","Récolte","Commercialisation","Bilan")
     fun rateBp(seeds:Long,germinated:Long):Int?{
@@ -18,6 +19,11 @@ object NativeStudio{
         fun reject()=FarmResult(null,"INVALID_NATIVE_STUDIO")
         fun label(v:String)=v.trim().isNotEmpty()&&v.trim().length<=120
         val next=when(c.kind){
+            "native.quiz"->{
+                val correct=NativeAcademy.grade(c.name,c.studioValue)?:return reject()
+                if(c.farmId!="personal"||c.expectedVersion!=0||!Agriculture.date(c.date)||s.academyAttempts.any{it.id==c.entityId})return reject()
+                s.copy(academyAttempts=s.academyAttempts+NativeQuizAttempt(c.entityId,c.name,c.studioValue.toInt(),correct,c.date))
+            }
             "native.germination"->{
                 val rate=rateBp(c.studioValue,c.studioSecond)?:return reject()
                 if(c.expectedVersion!=0||!label(c.name)||s.farms.none{it.id==c.farmId}||s.nativeTrials.any{it.id==c.entityId})return reject()

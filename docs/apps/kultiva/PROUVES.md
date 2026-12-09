@@ -150,3 +150,5 @@ CI 48299639431 (b88b2a15) : SUCCESS confirmé, Web et Android. CI 48299892626 (f
 ## Passe 5
 - 48303425984 : SUCCESS confirmée pour 4437af55, Web/Android/PostgreSQL jetable.
 - 4/4 tests V8 nouveaux (quiz, journal, pertes pépinière, tendances bassin), syntaxe studio-ui et field-ui passée. Tests Node et SQL ajoutés, CI du nouveau SHA à qualifier. Aucune validation terrain, serveur hébergé ou appareil.
+
+- Passe 5 parité : 1/1 test V8 de reçus ordonnés et atomiques ; 2 JUnit et E2E offline quiz écrits, non attestés sur nouveau SHA. Android compatibilité de sérialisation à qualifier.

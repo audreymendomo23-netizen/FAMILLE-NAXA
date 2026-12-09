@@ -34,6 +34,8 @@ private fun sid()=UUID.randomUUID().toString()
         item{Text("AGRICOLTE — Assistant",style=MaterialTheme.typography.headlineMedium);Text("Carnet local, aucun diagnostic ni modèle biologique validé.");OutlinedButton(onClick=openTwin){Text("Ouvrir Farm Twin")};error?.let{Text(it,color=MaterialTheme.colorScheme.error)}}
         item{Text("Fiches pratiques AGRICOLTE",style=MaterialTheme.typography.titleLarge);Text("Guides de documentation hors connexion, non validés scientifiquement.")}
         items(NativeKnowledge.cards,key={"knowledge-"+it.topic}){c->Card{Column(Modifier.padding(12.dp)){Text(c.title);c.steps.forEach{Text(it)};Text("Sources externes (connexion requise)");c.sources.forEach{Text(it)}}}}
+        item{Text("Quiz de compréhension",style=MaterialTheme.typography.titleLarge);Text("Évaluation locale, sans diplôme.")}
+        items(NativeAcademy.questions,key={"quiz-"+it.topic}){q->Card{Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){Text(q.question);s.academyAttempts.lastOrNull{it.topic==q.topic}?.let{Text(if(it.correct)"Dernière réponse correcte." else "Dernière réponse à revoir.")};q.choices.forEachIndexed{i,v->OutlinedButton(enabled=enabled&&!busy,onClick={submit(FarmCommand(sid(),"native.quiz","personal",sid(),name=q.topic,date=java.text.SimpleDateFormat("yyyy-MM-dd",java.util.Locale.US).format(java.util.Date()),studioValue=i.toLong()))}){Text(v)}}}}}
         item{Text("Laboratoire — germination hypothétique",style=MaterialTheme.typography.titleLarge)}
         items(s.farms,key={"farm-"+it.id}){f->OutlinedButton(onClick={farmId=f.id}){Text((if(farmId==f.id)"✓ " else "")+f.name)}}
         item{

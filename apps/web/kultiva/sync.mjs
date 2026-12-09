@@ -42,3 +42,11 @@ export function prepareScopedBatch(entries,scope,max=50){
  if(events.some(e=>e.schemaVersion!==1||!uuid(e.farmId)||!uuid(e.aggregateId)||!Number.isSafeInteger(e.expectedVersion)||e.expectedVersion<0||e.command?.id!==e.eventId||e.command.farmId!==e.farmId||e.command.entityId!==e.aggregateId||e.command.expectedVersion!==e.expectedVersion))return {ok:false,reason:'INVALID_ENVELOPE'};
  return {ok:true,events:JSON.parse(JSON.stringify(events)),transportConnected:false,acknowledged:0};
 }
+
+// Candidate atomic application of a complete verified receipt batch, never on local_only entries.
+export function applyReceiptBatch(entries,receipts,session,transportVerified){
+ const q=validateQueue(entries,session);if(!q.ok||transportVerified!==true||!Array.isArray(receipts)||receipts.length<1||receipts.length>100)return {ok:false,reason:'INVALID_BATCH'};
+ const pending=q.pending.slice(0,receipts.length);if(pending.length!==receipts.length||receipts.some((r,i)=>r?.eventId!==pending[i]||(r.state!=='acknowledged'&&i!==receipts.length-1)))return {ok:false,reason:'INVALID_ORDER'};
+ const next=new Map();try{for(const r of receipts){const e=entries.find(e=>e.eventId===r.eventId);next.set(e.eventId,acceptReceipt(e,r,session,true));}}catch{return {ok:false,reason:'INVALID_RECEIPT'}}
+ return {ok:true,entries:entries.map(e=>next.get(e.eventId)??e),transportConnected:false};
+}
