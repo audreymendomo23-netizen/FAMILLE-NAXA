@@ -29,3 +29,8 @@ Preuve locale 48250937206 SUCCESS : trésorerie, révocation/concurrence, transf
 
 ## 09/12/2026 — Extension métier M07–M09
 B12–16 : campagnes 48251656630, 48251828308, 48251828229 SUCCESS sur les versions testées. M07 règles fidélité et consentement 0005 ; attribution/expiration/LOYABLE à intégrer. M08 planning et rémunération préparée 0005 ; absences, feuille de temps, paie et permissions déléguées à compléter. M09 FIFO déclaratif 0006 ; règlement, plan de comptes, résultat net et consolidation restent non qualifiés. Aucun statut métier intégral vert ni traitement SMS.
+
+## Checkpoint preuves — 09/12/2026
+Campagne 48292829481: 148264468392 completed success.
+Campagne 48293016116: 148265105302 in_progress sans conclusion.
+Web minimisation 48251925534 SUCCESS ; matrice 48251925358 SUCCESS. Campagne familiale 48251925470 FAILURE et 48292829493 CANCELLED ; pas de verdict familial. État métier toujours PARTIEL : aucun raccordement production, fidélité active/LOYABLE, paie, comptabilité complète et offline natif non attestés. SMS différés.

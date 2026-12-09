@@ -27,3 +27,8 @@ B12–14 : draft 0004 CRM, présence, dépenses et synthèse partielle ; preuves
 
 ## Extension M07–M09 / 09-12-2026
 0005 : planning/annulation, préparations rémunération à double contrôle, règles fidélité et consentements sans attribution ; 0006 : FIFO déclaratif par période, refus de marge si coût inconnu, pas de bénéfice confirmé. Sources BOOTIK LoyaltyPanel, NAXA SERVICES StaffRoster, ZIPPLE FinancialStatements ; logique KIOSKO adaptée sans API donneuse. Nouvelles recettes SQL déclenchées, non attestées. Raccordement, fidélité active, échéancier, paie et comptabilité complète restent ouverts.
+
+## Checkpoint preuves — 09/12/2026
+Campagne 48292829481: 148264468392 completed success.
+Campagne 48293016116: 148265105302 in_progress sans conclusion.
+Web minimisation 48251925534 SUCCESS ; matrice 48251925358 SUCCESS. Campagne familiale 48251925470 FAILURE et 48292829493 CANCELLED ; pas de verdict familial. État métier toujours PARTIEL : aucun raccordement production, fidélité active/LOYABLE, paie, comptabilité complète et offline natif non attestés. SMS différés.

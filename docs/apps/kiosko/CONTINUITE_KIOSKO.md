@@ -89,3 +89,8 @@ Preuves précédentes 48251656630 PostgreSQL SUCCESS, 48251828308 Web SUCCESS, 4
 
 ## 09/12/2026 — Coûts et marge commerciale déclarative
 Draft 0006 : calcul FIFO analytique sur intervalles de quantités historiques par produit, uniquement réceptions précédant la vente, période Africa/Douala, exactitude numeric, coût 0 traité inconnu par prudence ; aucune marge affichée si couverture incomplète ou coût inconnu, profit toujours null et règlement non vérifié. Méthode FIFO candidate à confirmer (pas de certification comptable). Tests SQL réceptions 2 lots, vente, coût inconnu, période future. Test approbation rémunération positive par second propriétaire ajouté sans paiement. Pas de migration, gateway, UI/paie certifiée ou SMS. Baseline 8b966b5cd6116057de23bc11df077384219b1788.
+
+## Checkpoint preuves — 09/12/2026
+Campagne 48292829481: 148264468392 completed success.
+Campagne 48293016116: 148265105302 in_progress sans conclusion.
+Web minimisation 48251925534 SUCCESS ; matrice 48251925358 SUCCESS. Campagne familiale 48251925470 FAILURE et 48292829493 CANCELLED ; pas de verdict familial. État métier toujours PARTIEL : aucun raccordement production, fidélité active/LOYABLE, paie, comptabilité complète et offline natif non attestés. SMS différés.
