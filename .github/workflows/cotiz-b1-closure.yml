@@ -172,7 +172,7 @@ jobs:
         run: |
           set -euo pipefail
           bash docs/cotiz/b1/candidat-2026-11-29/qualification/prepare.sh "$RUNNER_TEMP/cotiz-lab"
-          gradle -p "$RUNNER_TEMP/cotiz-lab" --no-daemon :cotiz:assembleDebug :cotiz:testDebugUnitTest
+          bash docs/cotiz/ci/gradle-precompile.sh -p "$RUNNER_TEMP/cotiz-lab" --no-daemon :cotiz:assembleDebug :cotiz:testDebugUnitTest
       - name: Activer KVM pour le runner éphémère
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
