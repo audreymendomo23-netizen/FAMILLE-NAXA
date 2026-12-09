@@ -53,3 +53,6 @@ Le périmètre intégral de récupération B01 reste à inventorier module par m
 
 ## Couverture lancement 360
 Sources relues packages/core-web/src/billing/duo-journal.mjs 1f75dd9048eb9ec44a60ab02530ba258d0696e48 (XAF entier, référence et séparation validation), packages/core-web/src/inventory/duo-purchase-order.mjs 7c5453acb900c265a746218d8c36116893db8fdc (transition/version, quantité/prix), packages/contracts/src/index.ts ebc8ab06bdc6cd455408368418d532efdf9db546 (conflit, enveloppe), market.mjs c536e1ee (lots/order), farm.mjs 8211bf64 (scope et journal). Adaptation des invariants uniquement : les packages DUO n'autorisent pas AGRICOLTE, aucun bypass ni écriture dans donneurs. Réutilisation directe du CAS, journal et état agricole AGRICOLTE.
+
+## Approfondissement métier 360
+Sources relues avant modification : market.mjs c536e1ee, supply.mjs (source de lotAvailability), operations.mjs 1e7c00cce9dbb4a1ed822a0c7f98a6afbb510d3c, twin.mjs 06aed23d618e6923f88249b793a59d074112d0bf, launch.mjs 9ae560fcd0162f122305f5bad2efb3ab6b7f779d, launch-ui.mjs 8c7920a5, lab.mjs 780ecbb7. Réemploi direct des modules et règles BOOTIK/DUO de stock, journal et version, JOBLY projection, COTIZ gouvernance, NAXA+ consentement déjà audités. Pas de nouvel import de composant donneur ni modification de donneur; aucun contournement AppId ou privilège.

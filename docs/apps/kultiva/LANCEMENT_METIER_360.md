@@ -213,3 +213,16 @@ Date : 09/12/2026. Référence code cbf7c0e8. Démarrage = premier comportement 
 - Vision IA réelle, corpus validé, modèles et prédictions scientifiques; sources météo/satellite/sol/IoT réelles; voix/Digital Human; bibliothèque 1500+ vidéos vérifiées.
 - Auth/RLS, paiements et entitlement My NAXA, notifications/RTC/accès expert, JOBLY; contrats, export, logistique et rappels avec effet réel.
 - Android parité, sync, recettes physiques, sécurité, conformité, qualification scientifique, production. B14/B15 : qualification logicielle engagée, portes finales non atteintes.
+
+## Incrément d'approfondissement transversal — af8256be (09/12/2026)
+| Exigences impactées | Incrément réel Web local | Limites |
+|---|---|---|
+| MKT-03, MKT-05, MKT-04, LOG-01, TRACE-02 | acceptation devis bornée par demande; livraison partielle, clôture offre, conservation stock livré | pas contrat opposable, reliquat partiel, substitution ou serveur |
+| TRACE-03, FACT-02, FARM-06 | rappel revu bloque allocations, livraisons, transformation et libération lot | aucun rappel externe ni levée automatisée |
+| FIN-01, FIN-02, AI-04 | gel déclaration, valeur partielle intégrée cycleEconomics/Farm Twin | pas comptabilité postée ni paiement vérifié |
+| FIN-05, FIN-07 | clôture locale scrutin/quorum/capacité; approbation projet d'achat | pas scrutin officiel, acquisition ni réception |
+| BIO-12, BIO-15, EXP-06, EXP-09 | changement mode et clôture révoquent les brouillons de partage | aucune autorisation serveur |
+| COACH-03, COACH-04 | présélection terrain par confirmation | aucun titre vérifié ni acquisition |
+| COM-01, SRV-01, EXP-05, EXP-07 | décisions masquage et clôture conditionnées à preuve locale revue | aucun canal public ou expert distant |
+| AI-04, UX-03, UX-08 | Pilotage 360, 17 rubriques projetées depuis état canonique | aucune preuve d'approfondissement individuel de toutes les 150 exigences |
+Autres lignes de la matrice inchangées. Aucun ID intégralement qualifié. 71 tests directs V8 réussis sur 7 suites sélectionnées ; nouvelle recette navigateur écrite, pas encore exécutée au checkpoint.

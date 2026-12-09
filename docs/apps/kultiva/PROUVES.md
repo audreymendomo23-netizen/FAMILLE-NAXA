@@ -90,3 +90,15 @@ Aucun test de modèle photo, traitement réel, accès distant, notification, ou 
 | 48293638444 / 48293921174 | CI nouvelles | en cours / attente au checkpoint |
 | commit présent | E2E lancement, persistance, revue et profil | écrit, non exécuté |
 Aucun test instrumenté appareil ni effet externe; le test paramétré couvre les 48 schémas en mémoire, pas 48 parcours navigateur complets. Matrice de suivi, non certificat de couverture.
+
+## Approfondissement transversal
+| SHA / campagne | Preuve | Résultat |
+|---|---|---|
+| 48293921174 / 48294300704 | CI Web et Android (lancement) | SUCCESS |
+| 0dc09586 | 7 suites directes V8, 5 nouveaux scénarios | 68/68 PASS |
+| af8256be | 7 suites directes V8, 8 nouveaux scénarios + 63 régressions | 71/71 PASS |
+| 48295187514 | CI e26e7b10 | en cours |
+| 48295448964 | CI 0dc09586 | annulée |
+| 48295679178 | CI af8256be | en attente |
+| présent commit | test/deep_e2e.py | écrit, à qualifier |
+Les tests V8 relisent les modules depuis GitHub et exécutent les assertions synchrones avec harnais direct, distinct du runner Node officiel. Aucune validation scientifique, exécution sur appareil ou preuve de transport distant.
