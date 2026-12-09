@@ -1,0 +1,50 @@
+package cm.naxa.kultiva
+
+import kotlinx.serialization.Serializable
+import java.text.SimpleDateFormat
+import java.util.Locale
+import java.util.TimeZone
+
+@Serializable data class FarmRecord(val id:String,val name:String,val structure:String)
+@Serializable data class PlotRecord(val id:String,val farmId:String,val name:String,val areaM2:Long)
+@Serializable data class CycleRecord(val id:String,val farmId:String,val plotId:String,val crop:String,val start:String,val end:String?=null,val version:Int=1)
+@Serializable data class FarmEvent(val id:String,val farmId:String,val cycleId:String,val type:String,val date:String,val note:String,val quantity:Long?=null,val unit:String?=null)
+@Serializable data class FarmCommand(val id:String,val kind:String,val farmId:String,val entityId:String,val name:String="",val structure:String="",val areaM2:Long=0,val plotId:String="",val crop:String="",val cycleId:String="",val date:String="",val type:String="",val quantity:Long?=null,val unit:String?=null,val expectedVersion:Int=0)
+@Serializable data class FarmState(val schema:Int=1,val farms:List<FarmRecord> = emptyList(),val plots:List<PlotRecord> = emptyList(),val cycles:List<CycleRecord> = emptyList(),val events:List<FarmEvent> = emptyList(),val outbox:List<FarmCommand> = emptyList())
+data class FarmResult(val state:FarmState?,val reason:String?=null,val duplicate:Boolean=false)
+object Agriculture {
+    private val idPattern=Regex("[a-zA-Z0-9_-]{1,100}")
+    private val datePattern=Regex("[0-9]{4}-[0-9]{2}-[0-9]{2}")
+    private val structures=setOf("individual","family","employer","multisite","cooperative","industry","institution")
+    private fun label(v:String)=v.trim().isNotEmpty()&&v.trim().length<=120
+    private fun date(v:String):Boolean {
+        if(!datePattern.matches(v))return false
+        return runCatching { val fmt=SimpleDateFormat("yyyy-MM-dd",Locale.US).apply{isLenient=false;timeZone=TimeZone.getTimeZone("UTC")};fmt.parse(v)?.let{fmt.format(it)==v}==true }.getOrDefault(false)
+    }
+    private fun reject(reason:String)=FarmResult(null,reason)
+    fun apply(s:FarmState,c:FarmCommand):FarmResult{
+        if(s.schema!=1||!listOf(c.id,c.farmId,c.entityId).all{idPattern.matches(it)}||c.expectedVersion<0)return reject("INVALID_COMMAND")
+        s.outbox.find{it.id==c.id}?.let{return if(it==c)FarmResult(s,duplicate=true) else reject("EVENT_ID_COLLISION")}
+        val farm=s.farms.find{it.id==c.farmId}
+        val n=when(c.kind){
+            "farm.create"->{if(farm!=null||c.entityId!=c.farmId||c.expectedVersion!=0||!label(c.name)||c.structure !in structures)return reject("INVALID_FARM")
+                s.copy(farms=s.farms+FarmRecord(c.entityId,c.name.trim(),c.structure))}
+            "plot.create"->{if(farm==null||s.plots.any{it.id==c.entityId}||c.expectedVersion!=0||!label(c.name)||c.areaM2 !in 1..9007199254740991L)return reject("INVALID_PLOT")
+                s.copy(plots=s.plots+PlotRecord(c.entityId,c.farmId,c.name.trim(),c.areaM2))}
+            "cycle.create"->{if(farm==null||s.plots.none{it.id==c.plotId&&it.farmId==c.farmId}||s.cycles.any{it.id==c.entityId}||c.expectedVersion!=0||!label(c.crop)||!date(c.date))return reject("INVALID_CYCLE")
+                if(s.cycles.any{it.plotId==c.plotId&&it.end==null})return reject("ACTIVE_CYCLE_EXISTS")
+                s.copy(cycles=s.cycles+CycleRecord(c.entityId,c.farmId,c.plotId,c.crop.trim(),c.date))}
+            "cycle.close"->{val cycle=s.cycles.find{it.id==c.entityId&&it.farmId==c.farmId&&it.end==null}?:return reject("INVALID_CYCLE")
+                if(cycle.version!=c.expectedVersion)return reject("VERSION_CONFLICT")
+                if(!date(c.date)||c.date<cycle.start||s.events.any{it.cycleId==cycle.id&&it.date>c.date})return reject("INVALID_DATE")
+                s.copy(cycles=s.cycles.map{if(it.id==cycle.id)it.copy(end=c.date,version=cycle.version+1) else it})}
+            "event.record"->{val cycle=s.cycles.find{it.id==c.cycleId&&it.farmId==c.farmId&&it.end==null}?:return reject("INVALID_EVENT")
+                if(s.events.any{it.id==c.entityId}||c.expectedVersion!=0||!date(c.date)||c.date<cycle.start||!label(c.name)||c.type !in setOf("observation","input","harvest","expense"))return reject("INVALID_EVENT")
+                val units=mapOf("input" to setOf("g","ml","piece"),"harvest" to setOf("g"),"expense" to setOf("XAF"))
+                if(c.type!="observation"&&((c.quantity?:0) !in 1..9007199254740991L||c.unit !in units.getValue(c.type)))return reject("INVALID_QUANTITY")
+                s.copy(events=s.events+FarmEvent(c.entityId,c.farmId,cycle.id,c.type,c.date,c.name.trim(),if(c.type=="observation")null else c.quantity,if(c.type=="observation")null else c.unit))}
+            else->return reject("UNKNOWN_KIND")
+        }
+        return FarmResult(n.copy(outbox=n.outbox+c))
+    }
+}

@@ -65,6 +65,18 @@ class MainActivity : ComponentActivity() {
     val context = LocalContext.current
     val store = remember { DemoTasks(context) }
     var tasks by remember { mutableStateOf(store.load()) }
+    val farmStore = remember { FarmStore(context) }
+    val initialFarm = remember { runCatching { farmStore.load() } }
+    var farmState by remember { mutableStateOf(initialFarm.getOrDefault(FarmState())) }
+    val farmEnabled = initialFarm.isSuccess
+    val applyFarm: (FarmCommand) -> String? = { command ->
+        val result = Agriculture.apply(farmState, command)
+        val next = result.state
+        if (!farmEnabled) "Stockage indisponible"
+        else if (next == null) result.reason
+        else if (runCatching { farmStore.save(next) }.getOrDefault(false)) { farmState = next; null }
+        else "Échec de l'enregistrement local"
+    }
     var selected by rememberSaveable { mutableIntStateOf(0) }
     val today = rememberNavBackStack(Today)
     val farm = rememberNavBackStack(Farm)
@@ -100,7 +112,7 @@ class MainActivity : ComponentActivity() {
                             entryDecorators = listOf(rememberSaveableStateHolderNavEntryDecorator()),
                             entryProvider = entryProvider {
                                 entry<Today> { Dashboard(tasks, { showTask = true }, open, { id -> tasks = tasks.map { if (it.id == id) it.copy(completed = !it.completed) else it }; store.save(tasks) }) }
-                                entry<Farm> { Module("Exploitation", "Parcelles, cycles et journal à construire.", { showTask = true }) }
+                                entry<Farm> { FarmScreen(farmState, farmEnabled, applyFarm) }
                                 entry<Market> { Module("Marché", "Offres et commandes non connectées.", { open("Catalogue — à construire") }) }
                                 entry<Assistant> { Module("Assistant", "Aucun moteur IA actif. Conseils non disponibles.", { open("Aide") }) }
                                 entry<Detail> { key ->
