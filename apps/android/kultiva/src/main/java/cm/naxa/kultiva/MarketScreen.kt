@@ -10,15 +10,18 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import java.util.UUID
+import kotlinx.coroutines.launch
 
 private fun commerceId()=UUID.randomUUID().toString()
-@Composable fun MarketScreen(s:FarmState,enabled:Boolean,commit:(FarmCommand)->String?){
+@Composable fun MarketScreen(s:FarmState,enabled:Boolean,commit:suspend (FarmCommand)->String?){
     var action by rememberSaveable{mutableStateOf("")}
     var selection by rememberSaveable{mutableStateOf("")}
     var label by rememberSaveable{mutableStateOf("")}
     var quantity by rememberSaveable{mutableStateOf("")}
     var price by rememberSaveable{mutableStateOf("")}
     var error by rememberSaveable{mutableStateOf<String?>(null)}
+    val scope=rememberCoroutineScope()
+    var saving by remember { mutableStateOf(false) }
     fun start(kind:String,id:String){action=kind;selection=id;label="";quantity="";price="";error=null}
     if(action.isNotEmpty()) AlertDialog(onDismissRequest={action=""},title={Text(when(action){"offer.create"->"Préparer une offre";"order.reserve"->"Réserver une commande locale";"order.deliver"->"Déclarer une livraison";"offer.cancel"->"Annuler l'offre";else->"Annuler la réservation"})},text={
         Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
@@ -27,15 +30,14 @@ private fun commerceId()=UUID.randomUUID().toString()
             if(action=="offer.create")OutlinedTextField(price,{price=it.take(16)},label={Text("Prix FCFA/kg")})
             error?.let{Text(it,color=MaterialTheme.colorScheme.error)}
         }
-    },confirmButton={TextButton(enabled=enabled,onClick={
+    },confirmButton={TextButton(enabled=enabled&&!saving,onClick={
         val c=when(action){
             "offer.create"->s.events.find{it.id==selection&&it.type=="harvest"}?.let{FarmCommand(commerceId(),action,it.farmId,commerceId(),name=label,quantity=quantity.toLongOrNull(),lotId=it.id,priceXafPerKg=price.toLongOrNull()?:0)}
             "order.reserve"->s.offers.find{it.id==selection}?.let{FarmCommand(commerceId(),action,it.farmId,commerceId(),quantity=quantity.toLongOrNull(),expectedVersion=it.version,offerId=it.id,buyerAlias=label)}
             "offer.cancel"->s.offers.find{it.id==selection}?.let{FarmCommand(commerceId(),action,it.farmId,it.id,expectedVersion=it.version)}
             else->s.orders.find{it.id==selection}?.let{FarmCommand(commerceId(),action,it.farmId,it.id,expectedVersion=it.version,reference=label)}
         }
-        error=if(c==null)"Élément indisponible" else commit(c)
-        if(error==null)action=""
+        if(!saving){saving=true;scope.launch{try{error=if(c==null)"Élément indisponible" else commit(c);if(error==null)action=""}finally{saving=false}}}
     }){Text("Enregistrer")}},dismissButton={TextButton(onClick={action=""}){Text("Retour")}})
     LazyColumn(state=rememberLazyListState(),contentPadding=PaddingValues(16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
         item{Text("Marché agricole",style=MaterialTheme.typography.headlineMedium);Text("Carnet local fictif. Aucun paiement confirmé ni publication externe.")}

@@ -12,9 +12,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import java.util.UUID
+import kotlinx.coroutines.launch
 
 private fun uid()=UUID.randomUUID().toString()
-@Composable fun FarmScreen(state:FarmState,enabled:Boolean,commit:(FarmCommand)->String?){
+@Composable fun FarmScreen(state:FarmState,enabled:Boolean,commit:suspend (FarmCommand)->String?){
     var error by rememberSaveable{mutableStateOf<String?>(null)}
     var form by rememberSaveable{mutableStateOf("")}
     var farmId by rememberSaveable{mutableStateOf("")}
@@ -26,7 +27,9 @@ private fun uid()=UUID.randomUUID().toString()
     var structure by rememberSaveable{mutableStateOf("individual")}
     var eventType by rememberSaveable{mutableStateOf("observation")}
     fun start(kind:String){text="";secondary="";date="";form=kind;error=null}
-    fun submit(c:FarmCommand){error=commit(c);if(error==null)form=""}
+    val scope=rememberCoroutineScope()
+    var saving by remember { mutableStateOf(false) }
+    fun submit(c:FarmCommand){if(saving)return;saving=true;scope.launch{try{error=commit(c);if(error==null)form=""}finally{saving=false}}}
     val farm=state.farms.find{it.id==farmId}
     val plot=state.plots.find{it.id==plotId&&it.farmId==farmId}
     val cycle=state.cycles.find{it.id==cycleId&&it.farmId==farmId&&it.end==null}
@@ -37,7 +40,7 @@ private fun uid()=UUID.randomUUID().toString()
             if(form=="plot"||form=="event"&&eventType!="observation")OutlinedTextField(secondary,{secondary=it.take(16)},label={Text(if(form=="plot")"Surface (m²)" else if(eventType=="expense")"Montant (FCFA)" else "Quantité (g)")})
             if(form in setOf("cycle","close","event"))OutlinedTextField(date,{date=it.take(10)},label={Text("Date AAAA-MM-JJ")})
             error?.let{Text(it,color=MaterialTheme.colorScheme.error)}
-        }},confirmButton={TextButton(enabled=enabled,onClick={
+        }},confirmButton={TextButton(enabled=enabled&&!saving,onClick={
             when(form){
                 "farm"->{val id=uid();submit(FarmCommand(uid(),"farm.create",id,id,name=text,structure=structure))}
                 "plot"->farm?.let{submit(FarmCommand(uid(),"plot.create",it.id,uid(),name=text,areaM2=secondary.toLongOrNull()?:0))}

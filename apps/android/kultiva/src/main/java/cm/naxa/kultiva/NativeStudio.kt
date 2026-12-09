@@ -1,0 +1,37 @@
+package cm.naxa.kultiva
+
+import kotlinx.serialization.Serializable
+import java.math.BigInteger
+
+@Serializable data class NativeTrial(val id:String,val farmId:String,val title:String,val seeds:Long,val germinated:Long,val rateBp:Int)
+@Serializable data class NativeCoach(val id:String,val goal:String,val budgetXaf:Long,val stage:Int=0,val version:Int=1,val evidence:List<String> = emptyList())
+object NativeStudio{
+    val stages=listOf("Orientation","Marché","Terrain et vérifications","Sol et eau","Choix de filière","Budget","Préparation","Installation","Suivi","Récolte","Commercialisation","Bilan")
+    fun rateBp(seeds:Long,germinated:Long):Int?{
+        if(seeds<=0||germinated<0||germinated>seeds)return null
+        return BigInteger.valueOf(germinated).multiply(BigInteger.valueOf(10000)).divide(BigInteger.valueOf(seeds)).toInt()
+    }
+    // Entry only from Agriculture.apply, which validates identifiers and idempotence.
+    fun apply(s:FarmState,c:FarmCommand):FarmResult{
+        fun reject()=FarmResult(null,"INVALID_NATIVE_STUDIO")
+        fun label(v:String)=v.trim().isNotEmpty()&&v.trim().length<=120
+        val next=when(c.kind){
+            "native.germination"->{
+                val rate=rateBp(c.studioValue,c.studioSecond)?:return reject()
+                if(c.expectedVersion!=0||!label(c.name)||s.farms.none{it.id==c.farmId}||s.nativeTrials.any{it.id==c.entityId})return reject()
+                s.copy(nativeTrials=s.nativeTrials+NativeTrial(c.entityId,c.farmId,c.name.trim(),c.studioValue,c.studioSecond,rate))
+            }
+            "native.coach.create"->{
+                if(c.farmId!="personal"||c.expectedVersion!=0||!label(c.name)||c.studioValue<0||s.nativeCoaches.any{it.id==c.entityId})return reject()
+                s.copy(nativeCoaches=s.nativeCoaches+NativeCoach(c.entityId,c.name.trim(),c.studioValue))
+            }
+            "native.coach.advance"->{
+                val x=s.nativeCoaches.find{it.id==c.entityId}?:return reject()
+                if(c.farmId!="personal"||x.version!=c.expectedVersion||x.stage>=stages.size||!label(c.reference)||x.stage==2&&c.type!="land_checked")return reject()
+                s.copy(nativeCoaches=s.nativeCoaches.map{if(it.id==x.id)it.copy(stage=x.stage+1,version=x.version+1,evidence=x.evidence+c.reference.trim())else it})
+            }
+            else->return reject()
+        }
+        return FarmResult(next.copy(outbox=next.outbox+c))
+    }
+}

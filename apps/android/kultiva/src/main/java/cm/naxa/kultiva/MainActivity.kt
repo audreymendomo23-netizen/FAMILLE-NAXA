@@ -35,6 +35,10 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import java.util.UUID
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -66,16 +70,38 @@ class MainActivity : ComponentActivity() {
     val store = remember { DemoTasks(context) }
     var tasks by remember { mutableStateOf(store.load()) }
     val farmStore = remember { FarmStore(context) }
-    val initialFarm = remember { runCatching { farmStore.load() } }
-    var farmState by remember { mutableStateOf(initialFarm.getOrDefault(FarmState())) }
-    val farmEnabled = initialFarm.isSuccess
-    val applyFarm: (FarmCommand) -> String? = { command ->
-        val result = Agriculture.apply(farmState, command)
-        val next = result.state
-        if (!farmEnabled) "Stockage indisponible"
-        else if (next == null) result.reason
-        else if (runCatching { farmStore.save(next) }.getOrDefault(false)) { farmState = next; null }
-        else "Échec de l'enregistrement local"
+    val database = remember(context.applicationContext) { KultivaRoom.open(context.applicationContext) }
+    val repository = remember(database) { RoomFarmRepository(database, "local-demo") }
+    val lock = remember { Mutex() }
+    var snapshot by remember { mutableStateOf<LocalFarmSnapshot?>(null) }
+    var farmError by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(repository) {
+        try { snapshot = withContext(Dispatchers.IO) { repository.loadOrImport { farmStore.load() } } }
+        catch (e: kotlinx.coroutines.CancellationException) { throw e }
+        catch (_: Exception) { farmError = "Stockage indisponible : anciennes données conservées." }
+    }
+    val farmState = snapshot?.state ?: FarmState()
+    val farmEnabled = snapshot != null
+    val applyFarm: suspend (FarmCommand) -> String? = { command ->
+        lock.withLock {
+            val current = snapshot
+            if (current == null) "Stockage indisponible"
+            else {
+                val result = Agriculture.apply(current.state, command)
+                val next = result.state
+                if (next == null) result.reason
+                else if (result.duplicate) null
+                else try {
+                    val saved = withContext(Dispatchers.IO) { repository.save(current.revision, next) }
+                    if (saved) { snapshot = LocalFarmSnapshot(current.revision + 1, next); null }
+                    else {
+                        snapshot = withContext(Dispatchers.IO) { repository.loadOrImport { error("Snapshot perdu") } }
+                        "Modification concurrente : données rechargées"
+                    }
+                } catch (e: kotlinx.coroutines.CancellationException) { throw e }
+                catch (_: Exception) { "Échec de l'enregistrement local" }
+            }
+        }
     }
     var selected by rememberSaveable { mutableIntStateOf(0) }
     val today = rememberNavBackStack(Today)
@@ -99,7 +125,7 @@ class MainActivity : ComponentActivity() {
         val wide = maxWidth >= 840.dp
         Scaffold(containerColor = MaterialTheme.colorScheme.background,
             topBar = { Row(Modifier.fillMaxWidth().statusBarsPadding().padding(16.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-                Column { Text("KULTIVA", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary); Text("Espace de démonstration") }
+                Column { Text("AGRICOLTE", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary); Text(farmError ?: if (farmEnabled) "Carnet local" else "Chargement du carnet") }
                 Row { IconButton(onClick = { open("Notifications") }) { Icon(Icons.Default.Notifications, "Notifications") }; IconButton(onClick = { open("Profil") }) { Icon(Icons.Default.Person, "Profil") } }
             } },
             bottomBar = { if (!wide) NavigationBar { labels.forEachIndexed { index, label -> NavigationBarItem(selected == index, { selected = index }, { Icon(icons[index], null) }, label = { Text(label) }) } } }
@@ -114,9 +140,9 @@ class MainActivity : ComponentActivity() {
                                 entry<Today> { Dashboard(tasks, { showTask = true }, { target -> when(target) { "Observer" -> selected=1; "Vendre" -> selected=2; else -> open(target) } }, { id -> tasks = tasks.map { if (it.id == id) it.copy(completed = !it.completed) else it }; store.save(tasks) }) }
                                 entry<Farm> { FarmScreen(farmState, farmEnabled, applyFarm) }
                                 entry<Market> { MarketScreen(farmState, farmEnabled, applyFarm) }
-                                entry<Assistant> { FarmTwinScreen(farmState) }
+                                entry<Assistant> { NativeStudioScreen(farmState, farmEnabled, applyFarm) { open("Farm Twin") } }
                                 entry<Detail> { key ->
-                                    if (key.section == "Profil") {
+                                    if (key.section == "Farm Twin") { FarmTwinScreen(farmState) } else if (key.section == "Profil") {
                                         Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                                             Text("Profil", style = MaterialTheme.typography.headlineMedium)
                                             Text("Espace de démonstration — aucun compte connecté.")
