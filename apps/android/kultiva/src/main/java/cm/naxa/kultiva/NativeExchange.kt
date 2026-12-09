@@ -1,7 +1,7 @@
 package cm.naxa.kultiva
 import kotlinx.serialization.Serializable
 @Serializable data class NativeQuoteRevision(val date:String,val reference:String,val quantityG:Long,val price:Long,val expiry:String)
-@Serializable data class NativeQuote(val id:String,val farmId:String,val lotId:String,val title:String,val buyer:String,val quantityG:Long,val price:Long,val expiry:String,val date:String,val reference:String,val status:String="proposed",val version:Int=1,val history:List<NativeQuoteRevision> = emptyList(),val orderId:String?=null,val decisionDate:String?=null,val decisionReference:String?=null)
+@Serializable data class NativeQuote(val id:String,val farmId:String,val lotId:String,val title:String,val buyer:String,val quantityG:Long,val price:Long,val expiry:String,val date:String,val reference:String,val status:String="proposed",val version:Int=1,val history:List<NativeQuoteRevision> = emptyList(),val orderId:String?=null,val decisionDate:String?=null,val decisionReference:String?=null,val demandId:String?=null)
 @Serializable data class NativeDispute(val id:String,val farmId:String,val orderId:String,val reason:String,val date:String,val reference:String,val status:String="open",val version:Int=1,val resolutionDate:String?=null,val resolutionReference:String?=null)
 @Serializable data class NativeIntervention(val id:String,val farmId:String,val bookingId:String,val equipmentId:String,val note:String,val date:String,val reference:String)
 @Serializable data class NativeLocalPost(val id:String,val farmId:String,val note:String,val date:String,val reference:String,val hidden:Boolean=false)
@@ -9,7 +9,10 @@ import kotlinx.serialization.Serializable
 @Serializable data class NativePriceObservation(val id:String,val farmId:String,val product:String,val market:String,val price:Long,val date:String,val source:String)
 @Serializable data class NativeLabProposal(val id:String,val farmId:String,val protocolId:String,val cycleId:String,val note:String,val date:String,val reference:String,val status:String="draft_review_required",val productionEffect:Boolean=false)
 data class LocalPriceSummary(val product:String,val market:String,val count:Int,val min:Long,val max:Long,val median:Long,val firstDate:String,val lastDate:String)
+@Serializable data class NativeDemand(val id:String,val farmId:String,val product:String,val quantityG:Long,val location:String,val buyer:String,val audience:String,val due:String,val date:String,val reference:String,val status:String="draft_local",val version:Int=1,val reviewDate:String?=null,val reviewReference:String?=null)
 object NativeExchange{
+ fun remainingDemand(s:FarmState,d:NativeDemand):Long = d.quantityG-s.nativeQuotes.filter{it.farmId==d.farmId&&it.demandId==d.id&&it.status=="accepted_local"}.sumOf{it.quantityG}
+ private fun usableDemand(s:FarmState,d:NativeDemand,date:String,qty:Long)=d.status=="reviewed_local"&&d.reviewDate!=null&&date>=d.reviewDate&&date<=d.due&&qty>0&&qty<=remainingDemand(s,d)
  fun priceSummary(s:FarmState,farmId:String,asOf:String):List<LocalPriceSummary>{
   if(!Agriculture.date(asOf)||s.farms.none{it.id==farmId})return emptyList()
   return s.nativePriceObservations.filter{it.farmId==farmId&&it.date<=asOf&&it.price>0}.groupBy{it.product.lowercase(java.util.Locale.ROOT) to it.market.lowercase(java.util.Locale.ROOT)}.values.map{rows->
@@ -27,12 +30,27 @@ object NativeExchange{
   fun terms()=Commerce.total(qty,c.priceXafPerKg)!=null&&Agriculture.date(c.crop)&&c.crop>=c.date
   fun match(x:NativeQuote?)=x!=null&&x.status=="proposed"&&x.version==c.expectedVersion&&x.version<Int.MAX_VALUE&&c.date>=x.date
   val next=when(c.kind){
+   "exchange.demand"->{
+    if(c.expectedVersion!=0||!label(c.name)||!label(c.buyerAlias)||!label(c.offerId)||c.type !in setOf("B2C","B2B")||qty !in 1..9007199254740991L||!Agriculture.date(c.crop)||c.crop<c.date||c.structure!="confirmed"||s.nativeDemands.any{it.id==c.entityId||it.farmId==c.farmId&&it.reference.equals(c.reference.trim(),ignoreCase=true)})return no()
+    s.copy(nativeDemands=s.nativeDemands+NativeDemand(c.entityId,c.farmId,c.name.trim(),qty,c.offerId.trim(),c.buyerAlias.trim(),c.type,c.crop,c.date,c.reference.trim()))}
+   "exchange.demandReview"->{
+    val d=s.nativeDemands.find{it.id==c.entityId&&it.farmId==c.farmId&&it.status=="draft_local"}?:return no()
+    if(d.version!=c.expectedVersion||c.date<d.date||c.date>d.due||c.structure!="confirmed")return no()
+    s.copy(nativeDemands=s.nativeDemands.map{if(it.id==d.id)it.copy(status="reviewed_local",version=d.version+1,reviewDate=c.date,reviewReference=c.reference.trim())else it})}
+   "exchange.demandCancel"->{
+    val d=s.nativeDemands.find{it.id==c.entityId&&it.farmId==c.farmId&&it.status!="cancelled"}?:return no()
+    if(d.version!=c.expectedVersion||c.date<(d.reviewDate?:d.date)||c.structure!="confirmed"||s.nativeQuotes.any{it.farmId==c.farmId&&it.demandId==d.id&&it.status=="accepted_local"})return no()
+    s.copy(nativeDemands=s.nativeDemands.map{if(it.id==d.id)it.copy(status="cancelled",version=d.version+1)else it})}
    "exchange.quote"->{val h=s.events.find{it.id==c.lotId&&it.farmId==c.farmId&&it.type=="harvest"&&it.unit=="g"}?:return no()
     if(c.expectedVersion!=0||s.nativeQuotes.any{it.id==c.entityId}||c.date<h.date||!terms()||qty>(h.quantity?:0)||!label(c.name)||!label(c.buyerAlias))return no()
-    s.copy(nativeQuotes=s.nativeQuotes+NativeQuote(c.entityId,c.farmId,h.id,c.name.trim(),c.buyerAlias.trim(),qty,c.priceXafPerKg,c.crop,c.date,c.reference.trim()))}
+    val demand=if(c.plotId.isEmpty())null else s.nativeDemands.find{it.id==c.plotId&&it.farmId==c.farmId}?:return no()
+    if(demand!=null&&(!usableDemand(s,demand,c.date,qty)||c.crop>demand.due||!demand.buyer.equals(c.buyerAlias.trim(),ignoreCase=true)||!demand.product.equals(s.cycles.find{it.id==h.cycleId&&it.farmId==c.farmId}?.crop,ignoreCase=true)))return no()
+    s.copy(nativeQuotes=s.nativeQuotes+NativeQuote(c.entityId,c.farmId,h.id,c.name.trim(),c.buyerAlias.trim(),qty,c.priceXafPerKg,c.crop,c.date,c.reference.trim(),demandId=demand?.id))}
    "exchange.counter"->{if(q==null||!match(q)||c.date>q.expiry||!terms()||qty>(s.events.find{it.id==q.lotId&&it.farmId==c.farmId}?.quantity?:0))return no()
+    if(q.demandId!=null){val d=s.nativeDemands.find{it.id==q.demandId&&it.farmId==c.farmId}?:return no();if(!usableDemand(s,d,c.date,qty)||c.crop>d.due)return no()}
     s.copy(nativeQuotes=s.nativeQuotes.map{if(it.id==q.id)it.copy(quantityG=qty,price=c.priceXafPerKg,expiry=c.crop,date=c.date,reference=c.reference.trim(),version=q.version+1,history=q.history+NativeQuoteRevision(q.date,q.reference,q.quantityG,q.price,q.expiry))else it})}
    "exchange.accept"->{if(q==null||!match(q)||c.date>q.expiry||c.structure!="confirmed"||!id.matches(c.offerId)||!id.matches(c.lotId)||c.offerId==c.lotId)return no()
+    if(q.demandId!=null){val d=s.nativeDemands.find{it.id==q.demandId&&it.farmId==c.farmId}?:return no();if(!usableDemand(s,d,c.date,q.quantityG))return no()}
     val offered=Commerce.apply(s,c.copy(kind="offer.create",entityId=c.offerId,expectedVersion=0,lotId=q.lotId,name=q.title,quantity=q.quantityG,priceXafPerKg=q.price)).state?:return no()
     val booked=Commerce.apply(offered.copy(outbox=s.outbox),c.copy(kind="order.reserve",entityId=c.lotId,expectedVersion=1,offerId=c.offerId,buyerAlias=q.buyer,quantity=q.quantityG)).state?:return no()
     booked.copy(nativeQuotes=s.nativeQuotes.map{if(it.id==q.id)it.copy(status="accepted_local",version=q.version+1,orderId=c.lotId,decisionDate=c.date,decisionReference=c.reference.trim())else it})}

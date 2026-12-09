@@ -3,7 +3,14 @@ import kotlinx.serialization.Serializable
 @Serializable data class NativeCoachLink(val id:String,val coachId:String,val farmId:String,val cycleId:String,val date:String,val reference:String)
 @Serializable data class NativeStudyPlan(val id:String,val farmId:String,val topic:String,val learner:String,val due:String,val reference:String,val completedDate:String?=null,val completionReference:String?=null,val version:Int=1)
 @Serializable data class NativePlanAttempt(val id:String,val farmId:String,val planId:String,val date:String,val answer:Int,val correct:Boolean,val reference:String)
+data class NativeCoachProgress(val projectId:String,val cycleId:String,val stage:Int,val observations:Int,val careCases:Int,val harvestG:String,val deliveredXaf:String,val directXaf:String,val indirectXaf:String,val indicativeDifferenceXaf:String,val automaticAdvance:Boolean=false)
 object NativeLearningFlow{
+ fun coachProgress(s:FarmState,farmId:String,coachId:String):NativeCoachProgress?{
+  val link=s.nativeCoachLinks.find{it.farmId==farmId&&it.coachId==coachId}?:return null
+  val coach=s.nativeCoaches.find{it.id==coachId}?:return null
+  val value=NativeCycleCosts.summary(s,farmId,link.cycleId)?:return null
+  return NativeCoachProgress(coachId,link.cycleId,coach.stage,s.events.count{it.farmId==farmId&&it.cycleId==link.cycleId&&it.type=="observation"},s.nativeCare.count{it.farmId==farmId&&it.cycleId==link.cycleId},value.harvestG,value.deliveredXaf,value.directXaf,value.indirectXaf,value.indicativeDifferenceXaf)
+ }
  private fun label(x:String)=x.trim().length in 1..120
  fun apply(s:FarmState,c:FarmCommand):FarmResult{
   fun no()=FarmResult(null,"INVALID_LEARNING_FLOW")

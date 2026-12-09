@@ -428,6 +428,11 @@
           "file": "NativeWorkforceCareTest.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
+        },
+        {
+          "file": "advanced.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
         }
       ],
       "gates": {
@@ -513,6 +518,16 @@
           "file": "NativeWorkforceCareTest.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
+        },
+        {
+          "file": "advanced.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "studio.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
         }
       ],
       "gates": {
@@ -538,6 +553,11 @@
           "file": "NativeWorkforceCareTest.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
+        },
+        {
+          "file": "studio.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
         }
       ],
       "gates": {
@@ -562,6 +582,16 @@
         {
           "file": "NativeFieldTest.kt",
           "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "field.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "sectors.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
           "verified": false
         }
       ],
@@ -592,6 +622,16 @@
         {
           "file": "NativeFieldTest.kt",
           "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "cl02_health.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "sectors.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
           "verified": false
         }
       ],
@@ -677,6 +717,16 @@
         {
           "file": "NativeFieldTest.kt",
           "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "field.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "sectors.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
           "verified": false
         }
       ],
@@ -766,6 +816,16 @@
         },
         {
           "file": "deep.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "NativeCL02ParityTest.kt",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "NativeExchange.kt",
           "kind": "related_test_candidate_partial_scope",
           "verified": false
         }
@@ -1163,6 +1223,11 @@
           "file": "NativeDeliveryRecallTest.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
+        },
+        {
+          "file": "deep.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
         }
       ],
       "gates": {
@@ -1413,6 +1478,16 @@
           "file": "NativeHerdCoopTest.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
+        },
+        {
+          "file": "deep.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "launch.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
         }
       ],
       "gates": {
@@ -1602,6 +1677,16 @@
         {
           "file": "NativeResidualsTest.kt",
           "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "sectors.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "launch.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
           "verified": false
         }
       ],
@@ -1948,6 +2033,16 @@
           "file": "MarketScreen.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
+        },
+        {
+          "file": "cl02_parity.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "NativeCL02ParityTest.kt",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
         }
       ],
       "gates": {
@@ -2233,6 +2328,11 @@
           "file": "cl02_cycle_costs.test.mjs",
           "kind": "implementation_or_test_candidate",
           "verified": false
+        },
+        {
+          "file": "NativeCL02ParityTest.kt",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
         }
       ],
       "gates": {
@@ -2267,6 +2367,11 @@
         {
           "file": "cl02_cycle_costs.test.mjs",
           "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "NativeCL02ParityTest.kt",
+          "kind": "related_test_candidate_partial_scope",
           "verified": false
         }
       ],
@@ -2303,6 +2408,11 @@
           "file": "cl02_cycle_costs.test.mjs",
           "kind": "implementation_or_test_candidate",
           "verified": false
+        },
+        {
+          "file": "NativeCL02ParityTest.kt",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
         }
       ],
       "gates": {
@@ -2338,6 +2448,11 @@
           "file": "cl02_cycle_costs.test.mjs",
           "kind": "implementation_or_test_candidate",
           "verified": false
+        },
+        {
+          "file": "NativeCL02ParityTest.kt",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
         }
       ],
       "gates": {
@@ -2362,6 +2477,16 @@
         {
           "file": "NativeLabProtocolTest.kt",
           "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "studio.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "cl02_parity.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
           "verified": false
         }
       ],
@@ -2388,6 +2513,16 @@
           "file": "NativeLabProtocolTest.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
+        },
+        {
+          "file": "studio.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "cl02_parity.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
         }
       ],
       "gates": {
@@ -2412,6 +2547,16 @@
         {
           "file": "NativeLabProtocolTest.kt",
           "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "studio.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "cl02_parity.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
           "verified": false
         }
       ],
@@ -2438,6 +2583,16 @@
           "file": "NativeLabProtocolTest.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
+        },
+        {
+          "file": "advanced.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "cl02_parity.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
         }
       ],
       "gates": {
@@ -2462,6 +2617,21 @@
         {
           "file": "NativeLabProtocolTest.kt",
           "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "field.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "studio.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "cl02_parity.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
           "verified": false
         }
       ],
@@ -2513,6 +2683,11 @@
           "file": "NativeLabProtocolTest.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
+        },
+        {
+          "file": "cl02_parity.test.mjs",
+          "kind": "related_test_candidate_partial_scope",
+          "verified": false
         }
       ],
       "gates": {
@@ -2527,7 +2702,7 @@
   ],
   "lastClosureReview": {
     "date": "2026-12-09",
-    "baseSha": "ba821889afb1209fceca08c89813f852b3c182a1",
+    "baseSha": "a5041862eb6393495d5ebeef3d668ae539d5511d",
     "verdict": "OPEN",
     "inventory": 76,
     "candidateEvidenceRequirements": 76,
@@ -2540,20 +2715,24 @@
     "priorAndroidFailure": "Maven HTTP 429 dependency resolution",
     "priorInstrumentedRun": 48342979415,
     "priorInstrumentedStatus": "cancelled",
-    "latestRun": 48355411568,
-    "latestStatus": "failure",
+    "latestRun": 48396207326,
+    "latestStatus": "in_progress",
     "qualificationRule": "Candidate association is not coverage of every subcriterion; verify exact revision, role, UI, replay and scope before green.",
     "correctedWebRun": 48352823334,
     "correctedWebTestsPassed": 177,
     "correctedWebTestsTotal": 177,
     "correctedWebBrowserStatus": "failure",
     "correctedWebBrowserFailure": "Strict locator ambiguity: farm h2 and two h3 sections; target exact level 2, preserve visibility assertions.",
-    "latestWebPassed": 179,
+    "latestWebPassed": 180,
     "latestWebTotal": 180,
     "latestWebFailure": "cl02_exchange.test.mjs:9 reads optional orders before first market command; use marketState projection; keep no-mutation and atomicity assertions",
     "latestAndroidStatus": "success",
     "latestAndroidJob": 148487135603,
-    "latestInstrumentedStatus": "cancelled",
-    "latestInstrumentedJob": 148495706383
+    "latestInstrumentedStatus": "in_progress",
+    "latestInstrumentedJob": 148495706383,
+    "latestQualifiedAppSha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+    "latestWebBrowserScripts": 13,
+    "bothPlatformTestCandidates": 76,
+    "newTestsPending": true
   }
 }

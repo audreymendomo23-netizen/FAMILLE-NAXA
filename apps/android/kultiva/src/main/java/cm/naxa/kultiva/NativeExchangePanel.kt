@@ -7,13 +7,26 @@ import androidx.compose.ui.unit.dp
 import java.util.UUID
 @Composable fun NativeExchangePanel(s:FarmState,enabled:Boolean,submit:(FarmCommand)->Unit){
  var date by rememberSaveable{mutableStateOf("")};var ref by rememberSaveable{mutableStateOf("")};var note by rememberSaveable{mutableStateOf("")};var buyer by rememberSaveable{mutableStateOf("")};var qty by rememberSaveable{mutableStateOf("")};var price by rememberSaveable{mutableStateOf("")};var expiry by rememberSaveable{mutableStateOf("")};var confirm by rememberSaveable{mutableStateOf(false)}
+ var demandLocation by rememberSaveable{mutableStateOf("")};var audience by rememberSaveable{mutableStateOf("B2C")}
  fun id()=UUID.randomUUID().toString()
  Column(verticalArrangement=Arrangement.spacedBy(6.dp)){
   Text("Négociations, litiges, interventions et communauté",style=MaterialTheme.typography.titleLarge)
   Text("Registres locaux, sans contrat, paiement ou publication externe.")
   OutlinedTextField(date,{date=it.take(10)},label={Text("Date")});OutlinedTextField(ref,{ref=it.take(120)},label={Text("Référence")});OutlinedTextField(note,{note=it.take(120)},label={Text("Objet / motif / observation")});OutlinedTextField(buyer,{buyer=it.take(120)},label={Text("Alias acheteur")});OutlinedTextField(qty,{qty=it.take(16)},label={Text("Quantité (g)")});OutlinedTextField(price,{price=it.take(16)},label={Text("Prix FCFA/kg")});OutlinedTextField(expiry,{expiry=it.take(10)},label={Text("Validité du devis")});Row{Checkbox(confirm,{confirm=it});Text("Confirmation explicite")}
+  OutlinedTextField(demandLocation,{demandLocation=it.take(120)},label={Text("Localité approximative du besoin")})
+  Row{listOf("B2C","B2B").forEach{v->OutlinedButton(onClick={audience=v}){Text((if(v==audience)"✓ " else "")+v)}}}
   for(f in s.farms){
    Text(f.name,style=MaterialTheme.typography.titleMedium)
+   Text("Besoins et appels d’offres : objet=produit, quantité, alias acheteur, localité et validité=date souhaitée. Déclaration locale non publiée.")
+   Button(enabled=enabled&&confirm,onClick={submit(FarmCommand(id(),"exchange.demand",f.id,id(),name=note,buyerAlias=buyer,offerId=demandLocation,type=audience,quantity=qty.toLongOrNull(),crop=expiry,date=date,reference=ref,structure="confirmed"));confirm=false}){Text("Préparer un besoin "+audience)}
+   s.nativeDemands.filter{it.farmId==f.id}.forEach{d->
+    Text(d.product+" · "+d.audience+" · "+d.location+" · reste "+NativeExchange.remainingDemand(s,d)+" g · "+d.status+" · "+d.due)
+    if(d.status=="draft_local")OutlinedButton(enabled=enabled&&confirm,onClick={submit(FarmCommand(id(),"exchange.demandReview",f.id,d.id,date=date,reference=ref,structure="confirmed",expectedVersion=d.version));confirm=false}){Text("Examiner le besoin")}
+    if(d.status!="cancelled")OutlinedButton(enabled=enabled&&confirm,onClick={submit(FarmCommand(id(),"exchange.demandCancel",f.id,d.id,date=date,reference=ref,structure="confirmed",expectedVersion=d.version));confirm=false}){Text("Annuler le besoin")}
+    if(d.status=="reviewed_local"&&NativeExchange.remainingDemand(s,d)>0)s.events.filter{h->h.farmId==f.id&&h.type=="harvest"&&h.unit=="g"&&s.cycles.any{it.id==h.cycleId&&it.farmId==f.id&&it.crop.equals(d.product,ignoreCase=true)}}.forEach{h->
+     OutlinedButton(enabled=enabled,onClick={submit(FarmCommand(id(),"exchange.quote",f.id,id(),plotId=d.id,lotId=h.id,name=d.product,buyerAlias=d.buyer,quantity=qty.toLongOrNull(),priceXafPerKg=price.toLongOrNull()?:0,crop=expiry,date=date,reference=ref))}){Text("Devis pour le besoin · "+h.id)}
+    }
+   }
    Text("Observatoire : objet=produit, alias acheteur=marché pour ce relevé, référence=source. Prix déclaré, pas une prévision.")
    OutlinedButton(enabled=enabled&&confirm,onClick={submit(FarmCommand(id(),"exchange.price",f.id,id(),name=note,crop=buyer,priceXafPerKg=price.toLongOrNull()?:0,date=date,reference=ref,structure="confirmed"));confirm=false}){Text("Consigner un prix")}
    NativeExchange.priceSummary(s,f.id,date).forEach{x->Text(x.product+" · "+x.market+" · "+x.count+" relevés · "+x.min+"–"+x.max+" FCFA/kg · médiane "+x.median+" · "+x.firstDate+" à "+x.lastDate)}
