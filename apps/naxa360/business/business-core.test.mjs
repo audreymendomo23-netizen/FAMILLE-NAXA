@@ -151,4 +151,36 @@ await check('collective escalation requires elapsed delay and independent destin
  await assert.rejects(()=>run('performance-alert-update',{...u,expectedRevision:2,decision:'acknowledge'},later,teamPort),/FORBIDDEN/);
  await run('performance-alert-update',{...u,expectedRevision:2,decision:'acknowledge'},manager,teamPort);
 });
+
+await check('native prospect import and qualification retain provenance and revalidate access',async()=>{
+ const source={status:'OK',tenantId:'A',ownerId:'a',id:'native-1',productId:'P',label:'Native prospect',sourceEventId:'event-1'},ports={prospect:async()=>source};
+ const d={id:'native-party',prospectId:'native-1'};
+ await run('prospect-import',d,ctx,ports,'import-native');
+ await assert.rejects(()=>run('prospect-import',d,ctx,{prospect:async()=>({status:'FORBIDDEN'})},'import-native'),/FORBIDDEN/);
+ const q={id:'native-score',partyId:d.id,prospectId:d.prospectId,policyId:'qual',version:1,scoresBps:{need:10000,budget:2500},evidenceRef:'visit-native'};
+ const r=await run('qualification-native',q,ctx,ports);assert.equal(r.classification,'DECLARED_ASSESSMENT_NATIVE_PROSPECT');
+ await assert.rejects(()=>run('qualification-native',{...q,id:'forged',partyId:'org'},ctx,ports),/FORBIDDEN/);
+ assert.equal(s.nativeProspectLinks[0].sourceEventId,'event-1');
+});
+await check('suggested segmentation applies only latest score and published catalogue',async()=>{
+ await publish('segment-catalogue','crm-catalogue',{segments:[{id:'high',label:'High'}],taskKinds:[{id:'visit',label:'Visit'}],priorities:[{id:'p',label:'Priority'}]});
+ const d={partyId:'native-party',qualificationId:'native-score',policyId:'qual',version:1,catalogueId:'segment-catalogue',catalogueVersion:1,expectedRevision:0,reason:'Reviewed'};
+ await assert.rejects(()=>run('segment-suggested',{...d,qualificationId:'assessment'}),/STALE_REVISION/);
+ await run('segment-suggested',d);assert.equal(s.segments.find(x=>x.partyId==='native-party').segmentId,'high');
+});
+await check('onboarding and health use published checklist and consented feedback',async()=>{
+ const value={productId:'P',steps:[{id:'welcome',label:'Welcome',delayDays:1},{id:'training',label:'Training',delayDays:2}],satisfactionPolicyId:'sat',satisfactionVersion:1,weights:{onboarding:5000,satisfaction:5000},riskAtOrBelowBps:3000,healthyAtBps:7000,offers:[{productId:'Q',minHealthBps:7000,reason:'Review potential'}]};
+ await publish('lifecycle','customer-lifecycle',value);
+ const d={id:'onboarding',partyId:'org',policyId:'lifecycle',version:1},read={partyId:d.partyId,policyId:d.policyId,version:1};
+ await run('onboarding-start',d);assert.equal((await run('health-read',read)).status,'DATA_UNAVAILABLE');
+ const u={...d,expectedRevision:1,stepId:'welcome',decision:'complete',evidenceRef:'welcome-proof'};
+ await run('onboarding-update',u);await assert.rejects(()=>run('onboarding-update',u),/STALE_REVISION/);
+ await run('satisfaction-record',{...feedback,id:'new-feedback',score:9,evidenceRef:'new-response'});
+ let health=await run('health-read',read);assert.equal(health.scoreBps,7000);assert.equal(health.suggestions[0].classification,'REVIEW_ONLY_PURCHASE_ELIGIBILITY_UNVERIFIED');
+ await run('onboarding-update',{...u,expectedRevision:2,stepId:'training'});health=await run('health-read',read);assert.equal(health.scoreBps,9500);
+ assert.equal((await run('party-timeline',{partyId:'org'})).crmEvents.some(x=>x.type==='onboarding'),true);
+ await assert.rejects(()=>run('health-read',read,{...ctx,accessMode:'scoped',objectGrants:[]}),/FORBIDDEN/);
+ await run('satisfaction-consent',{...consentData,granted:false,expectedRevision:3,evidenceRef:'withdraw-again'});
+ assert.equal((await run('health-read',read)).status,'DATA_UNAVAILABLE');
+});
 console.log('NAXA360_BUSINESS_CORE_PASS '+n);

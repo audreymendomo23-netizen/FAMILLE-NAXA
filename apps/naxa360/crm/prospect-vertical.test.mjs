@@ -4,6 +4,7 @@ import {signedFixture} from '../api/signed-session-fixture.mjs';
 import {createCollectHandler} from '../collect/collect-http.mjs';
 import {createPipelineHandler} from './pipeline-http-reference.mjs';
 import {createProspectHandler} from './prospect-http-reference.mjs';
+import {createBusinessProspectPort} from '../business/business-reference.mjs';
 const sql=(q,role='postgres')=>execFileSync('psql',['-X','-q','-A','-t','-v','ON_ERROR_STOP=1','-c',q],{encoding:'utf8',env:{...process.env,PGUSER:role},stdio:['ignore','pipe','pipe']}).trim();
 sql("update naxa360_ref.identity_session set active=true where session_id='s-a'; create role n360_collect_vertical login password 'disposable-ci-only'; grant n360_collector,n360_crm to n360_collect_vertical; insert into naxa360_ref.membership values('A','n360_collect_vertical','read'); insert into naxa360_ref.collect_device values('A','alice','phone','n360_collect_vertical',true); insert into naxa360_ref.collect_grant values('A','alice','P','n360_collect_vertical')");
 const fields=[{id:'kind',type:'choice',required:true,choices:['prospect','visit']},{id:'name',type:'text',required:true,maxLength:100}];
@@ -34,4 +35,11 @@ await check('cannot alter prospect provenance',()=>assert.throws(()=>sql("update
 await check('product permission revoked prevents creation',async()=>{sql("delete from naxa360_ref.collect_grant where db_login='n360_collect_vertical'");assert.equal((await create('op-create-3')).code,403)});
 await check('no confirmed sale in activity or transition',()=>{assert.equal(sql("select count(*) from naxa360_ref.collect_submission where event_type<>'activity.declared'"),'0');assert.equal(sql("select count(*) from naxa360_ref.crm_transition_log where event->>'eventType'<>'opportunity.stage_changed'"),'0')});
 await check('revoked session stops reads',async()=>{sql("update naxa360_ref.identity_session set active=false where session_id='s-a'");assert.equal((await req(prospects,'A/crm/prospects/'+prospectId,null)).code,401)});
+await check('business prospect adapter preserves tenant owner and source event',async()=>{
+ const read=createBusinessProspectPort({roleFor:async()=> 'n360_collect_vertical'});
+ const c={tenantId:'A',actorId:'alice'};const q={prospectId};
+ const result=await read(c,q);assert.equal(result.status,'OK');assert.equal(result.sourceEventId,'vertical-1');
+ assert.equal((await read({...c,actorId:'bob'},q)).status,'FORBIDDEN');
+ assert.equal((await read({...c,tenantId:'B'},q)).status,'FORBIDDEN');
+});
 console.log('NAXA360_PROSPECT_VERTICAL_PASS '+n);
