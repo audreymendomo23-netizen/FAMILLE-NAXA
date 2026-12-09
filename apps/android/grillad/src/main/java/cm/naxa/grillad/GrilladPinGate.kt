@@ -7,6 +7,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -27,7 +32,7 @@ import androidx.compose.ui.unit.dp
  Spacer(Modifier.height(20.dp))
  Text(tr(if(setup)"Créer votre code local" else "Déverrouiller GRILLAD"),style=MaterialTheme.typography.headlineMedium,fontWeight=FontWeight.Bold)
  Text(tr("Code personnel à quatre chiffres. Une connexion à votre compte reste nécessaire."),color=MaterialTheme.colorScheme.onSurfaceVariant)
- GrilladPinField(pin,{pin=it;message=""},tr("Code local"),enabled,"grillad.pin.input")
+ GrilladPinField(pin,{pin=it;message=""},tr("Code local"),enabled,"grillad.pin.input",hasNext=setup)
  if(setup)GrilladPinField(repeat,{repeat=it;message=""},tr("Confirmer le code"),enabled,"grillad.pin.confirm")
  Button({val r=if(setup)manager.enroll(user,pin)else manager.verify(user,pin);pin="";repeat="";if(r.code==LocalAccessPinCode.SUCCESS)onUnlocked() else message=when(r.code){LocalAccessPinCode.LOCKED->"Code verrouillé temporairement. Réessayez après le délai.";LocalAccessPinCode.INVALID->"Code incorrect. Tentatives restantes : "+r.attemptsRemaining;else->"Code indisponible ou invalide. Reconnectez-vous si nécessaire."}},enabled=enabled&&LocalAccessPinPolicy.isValid(pin)&&(!setup||pin==repeat),modifier=Modifier.fillMaxWidth().heightIn(min=52.dp).testTag("grillad.pin.submit")){Text(tr(if(setup)"Enregistrer et ouvrir" else "Déverrouiller"))}
  if(enabled&&!setup&&activity!=null&&manager.biometricEnabled(user)&&BiometricGate.available(activity))TextButton({if(manager.isLocked(user)){message="Code verrouillé temporairement."}else BiometricGate.prompt(activity,{if(alive&&!manager.isLocked(user))onUnlocked()},{if(alive)message="Biométrie indisponible. Utilisez votre code local."})}){Text(tr("Déverrouiller par biométrie"))}
@@ -35,8 +40,10 @@ import androidx.compose.ui.unit.dp
  TextButton(onSignOut,enabled=enabled,modifier=Modifier.fillMaxWidth()){Text(tr("Se déconnecter"))}
  }}
 }
-@Composable private fun GrilladPinField(value:String,onValue:(String)->Unit,label:String,enabled:Boolean,tag:String){
- OutlinedTextField(value,{onValue(it.filter{c->c in '0'..'9'}.take(4))},label={Text(label)},visualTransformation=PasswordVisualTransformation(),keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.NumberPassword),singleLine=true,enabled=enabled,modifier=Modifier.fillMaxWidth().testTag(tag))
+@Composable private fun GrilladPinField(value:String,onValue:(String)->Unit,label:String,enabled:Boolean,tag:String,hasNext:Boolean=false){
+ val focus=LocalFocusManager.current
+ val keyboard=LocalSoftwareKeyboardController.current
+ OutlinedTextField(value,{onValue(it.filter{c->c in '0'..'9'}.take(4))},label={Text(label)},visualTransformation=PasswordVisualTransformation(),keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.NumberPassword,imeAction=if(hasNext)ImeAction.Next else ImeAction.Done),keyboardActions=KeyboardActions(onNext={focus.moveFocus(FocusDirection.Next)},onDone={focus.clearFocus();keyboard?.hide()}),singleLine=true,enabled=enabled,modifier=Modifier.fillMaxWidth().testTag(tag))
  Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(9.dp)){repeat(4){i->OutlinedCard(Modifier.weight(1f).height(50.dp),shape=RoundedCornerShape(10.dp)){Box(Modifier.fillMaxSize(),contentAlignment=Alignment.Center){Text(if(i<value.length)"●" else "–",style=MaterialTheme.typography.titleMedium)}}}}
 }
 
