@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {emptyBusinessState} from './business-core.mjs';
-import {createBusinessRepository,createBusinessHandler,createBusinessCustomerPort,createBusinessPreviewPort,createBusinessActivationPort,createBusinessPacePort} from './business-reference.mjs';
+import {createBusinessRepository,createBusinessHandler,createBusinessCustomerPort,createBusinessPreviewPort,createBusinessActivationPort,createBusinessPacePort,createBusinessAtomicScorePort} from './business-reference.mjs';
 import {signedFixture} from '../api/signed-session-fixture.mjs';
 const sql=q=>execFileSync('psql',['-X','-q','-A','-t','-v','ON_ERROR_STOP=1','-c',q],{encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
 const lit=x=>"'"+String(x).replaceAll("'","''")+"'";
@@ -14,7 +14,7 @@ sql("insert into naxa360_ref.workflow_context(tenant_id,customer_id,product_id,c
 sql("insert into naxa360_ref.policy_version(tenant_id,policy_id,version,policy_type,scope,priority,effective,payload,authored_by) values('A','business-life',1,'lifecycle','{\"productId\":\"P\"}',50,'[2026-01-01,2027-01-01)','{\"dormantAfter\":30,\"inactiveAfter\":90,\"unit\":\"elapsed_days\",\"reference\":\"last_significant_activity\"}','fixture_author'); insert into naxa360_ref.publication(tenant_id,policy_id,version) values('A','business-life',1)");
 sql("create role n360_work_config_business login password 'disposable-ci-only'; grant n360_workflow_config to n360_work_config_business; insert into naxa360_ref.membership values('A','n360_work_config_business','read')");
 const renewalBilling={status:'OK',productId:'P',observedAt:'2026-12-06T00:00:00.000Z',classification:'REFERENCE_NATIVE_OBSERVATION',subscription:{validUntil:'2026-12-31T00:00:00.000Z',suspended:false,cadence:'monthly'},payments:[]};
-const repository=createBusinessRepository({role:'n360_business_ci',portalBilling:async ctx=>ctx.partyId==='org'?structuredClone(renewalBilling):{status:'DATA_UNAVAILABLE'},pace:createBusinessPacePort({roleFor:async(ctx,q)=>ctx.actorId==='alice'&&q.productId==='P'?'n360_demo_a':null}),attachmentKey:Buffer.alloc(32,7),attachmentTtlSeconds:60,activateWorkflow:createBusinessActivationPort({roleFor:async(ctx,q)=>ctx.actorId==='alice'&&q.partyId==='org'&&q.productId==='P'?'n360_work_config_business':null}),projectionRoleFor:async(ctx,q)=>ctx.actorId==='alice'&&q.commercialId==='alice'&&q.productId==='P'?'n360_project_a':null,customerContext:createBusinessCustomerPort({roleFor:async(ctx,q)=>ctx.actorId==='alice'&&q.partyId==='org'&&q.productId==='P'?'n360_work_business':null}),preview:createBusinessPreviewPort({roleFor:async(ctx)=>ctx.actorId==='alice'?'n360_demo_a':null})});
+const repository=createBusinessRepository({role:'n360_business_ci',atomicScore:createBusinessAtomicScorePort({roleFor:async ctx=>ctx.actorId==='alice'?'n360_demo_a':null}),portalBilling:async ctx=>ctx.partyId==='org'?structuredClone(renewalBilling):{status:'DATA_UNAVAILABLE'},pace:createBusinessPacePort({roleFor:async(ctx,q)=>ctx.actorId==='alice'&&q.productId==='P'?'n360_demo_a':null}),attachmentKey:Buffer.alloc(32,7),attachmentTtlSeconds:60,activateWorkflow:createBusinessActivationPort({roleFor:async(ctx,q)=>ctx.actorId==='alice'&&q.partyId==='org'&&q.productId==='P'?'n360_work_config_business':null}),projectionRoleFor:async(ctx,q)=>ctx.actorId==='alice'&&q.commercialId==='alice'&&q.productId==='P'?'n360_project_a':null,customerContext:createBusinessCustomerPort({roleFor:async(ctx,q)=>ctx.actorId==='alice'&&q.partyId==='org'&&q.productId==='P'?'n360_work_business':null}),preview:createBusinessPreviewPort({roleFor:async(ctx)=>ctx.actorId==='alice'?'n360_demo_a':null})});
 const h=createBusinessHandler({authenticate:async jwt=>await a.authenticate(jwt)??await b.authenticate(jwt),repository,clock:now});
 const url='https://reference.test/v1/tenants/A/business/W';
 const call=async(command=null,jwt=a.token(),path=url)=>{const r=await h(new Request(path,{method:command?'POST':'GET',headers:{authorization:'Bearer '+jwt,'content-type':'application/json'},...(command?{body:JSON.stringify(command)}:{})}));return {code:r.status,...await r.json()}};
@@ -57,6 +57,17 @@ await check('cockpit reuses existing signed-scope calculation and canonical proj
  assert.equal((await call(cmd('kpi-publish','policy-publish',{id:'kpi',version:1}),b.token())).status,'PUBLISHED');
  const r=await call(cmd('cockpit','cockpit-read',{policyId:'kpi',version:1,profile:'commercial',asOf:'2026-12-03T00:00:00.000Z'}));assert.equal(r.rows[0].value.achievementBps,'5000');
  assert.equal((await call(cmd('wrong-profile','cockpit-read',{policyId:'kpi',version:1,profile:'director',asOf:'2026-12-03T00:00:00.000Z'}))).code,403);
+});
+await check('atomic score reads canonical projection in a single transaction and retains provenance',async()=>{
+ const v={kpiId:'kpi',kpiVersion:1,criteria:[{metricId:'sales',weightBps:10000,fullScoreAtBps:10000}],consistency:'atomic-required'};
+ assert.equal((await call(cmd('atomic-score-draft','policy-save',{id:'atomic-score',kind:'score-source-preview',version:1,value:v}))).status,'DRAFT');
+ assert.equal((await call(cmd('atomic-score-pub','policy-publish',{id:'atomic-score',version:1}),b.token())).status,'PUBLISHED');
+ const d={policyId:'atomic-score',version:1,asOf:'2026-12-03T00:00:00.000Z'};
+ const r=await call(cmd('atomic-score-read','score-source-read',d));assert.equal(r.status,'OK');assert.equal(r.scoreBps,'5000');assert.equal(r.consistency,'SERIALIZABLE_SINGLE_TRANSACTION');assert.ok(r.items[0].factIds.some(x=>x.startsWith('coverage:')));
+ assert.equal((await call(cmd('atomic-score-denied','score-source-read',d),b.token())).code,403);
+ const read=createBusinessAtomicScorePort({roleFor:async()=> 'n360_demo_a'}),c={actorId:'alice',tenantId:'A',now:now().toISOString()};
+ const catalog=[{id:'sales',type:'target',subjectId:'alice',scope:{productId:'P'}},{id:'denied',type:'target',subjectId:'alice',scope:{productId:'other'}}];
+ const denied=await read(c,{asOf:d.asOf,catalog});assert.equal(denied.status,'FORBIDDEN');assert.equal(denied.rows,undefined);
 });
 await check('personal pace uses canonical target and attested partial projection, no client facts',async()=>{
  sql("insert into naxa360_ref.subject_grant values ('A','n360_demo_a','alice','{\"assignmentId\":\"alice\",\"productId\":\"P\"}','target','preview') on conflict do nothing");

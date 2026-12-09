@@ -32,7 +32,7 @@ export async function attachReviewSource(s,ctx,d,p,ports){
  if(row.mode==='field')observation=await fieldEvidence(ctx,{policyId:src.id,version:src.version,periodStart:row.periodStart,periodEnd:row.periodEnd},src,ports.collectEvidence);
  else {
   const k=current(s,'kpi',src.value.kpiId,src.value.kpiVersion);
-  observation=await scoreEvidence(ctx,{policyId:src.id,version:src.version,asOf:row.periodEnd},src,k,typeof ports.preview==='function'?q=>ports.preview(ctx,q):null);
+  observation=await scoreEvidence(ctx,{policyId:src.id,version:src.version,asOf:row.periodEnd},src,k,typeof ports.preview==='function'?q=>ports.preview(ctx,q):null,ports.atomicScore);
  }
  need(observation.status==='OK',observation.status==='FORBIDDEN'?'FORBIDDEN':'DATA_UNAVAILABLE');
  row.sourceEvidence={bindingId:b.id,bindingVersion:b.version,sourcePolicyId:src.id,sourcePolicyVersion:src.version,observedAt:ctx.now,observation:structuredClone(observation),classification:'HISTORICAL_SOURCE_OBSERVATION'};

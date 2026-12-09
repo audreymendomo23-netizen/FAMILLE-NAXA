@@ -315,7 +315,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
   body.append(el('h3',command.action==='field-source-read'?'Activités déclarées acceptées':'Aperçu du score source'));
   if(r.status!=='OK')body.append(el('p','Données indisponibles ou accès non autorisé.'));
   else if(command.action==='field-source-read')body.append(el('p',r.count+' déclarations acceptées · '+r.formId+' v'+r.formVersion));
-  else{body.append(el('p',r.scoreBps+' / 10000 · Aperçus indépendants'));for(const x of r.items)body.append(el('p',x.metricId+' · '+x.normalizedBps+' / 10000 · '+x.sourcePolicyId+' v'+x.sourcePolicyVersion))}
+  else{body.append(el('p',r.scoreBps+' / 10000 · '+(r.consistency==='SERIALIZABLE_SINGLE_TRANSACTION'?'Transaction unique':'Aperçus indépendants')));for(const x of r.items)body.append(el('p',x.metricId+' · '+x.normalizedBps+' / 10000 · '+x.sourcePolicyId+' v'+x.sourcePolicyVersion))}
   status.textContent='Lecture de référence, aucune décision automatique.';return;
  }
  if(command.action==='crm-export'){

@@ -75,6 +75,32 @@ export function createBusinessPreviewPort({roleFor}){
   return {code:response.status,body:await response.json()};
  };
 }
+// All metric previews share one canonical repository transaction and live authorization.
+// Reuse the same calculation handler and preserve canonical fact references.
+export function createBusinessAtomicScorePort({roleFor}){
+ if(typeof roleFor!=='function')throw Error('INVALID_REPOSITORY');
+ return async(ctx,d)=>{
+  if(!id(ctx.actorId)||!id(ctx.tenantId)||!Array.isArray(d.catalog)||!d.catalog.length||d.catalog.length>32||d.catalog.some(m=>m.type!=='target'||m.subjectId!==ctx.actorId))return {status:'FORBIDDEN'};
+  const queries=d.catalog.map(m=>({type:m.type,subjectId:m.subjectId,scope:m.scope,asOf:d.asOf}));
+  const roles=[];for(const q of queries)roles.push(await roleFor(ctx,q));const role=roles[0];
+  if(typeof role!=='string'||!/^n360_demo_[a-z0-9_]+$/.test(role)||roles.some(x=>x!==role))return {status:'FORBIDDEN'};
+  const repository=createReferenceRepository({roles:{[ctx.actorId]:role},projectedFacts:true});
+  try{return (await repository.withTransaction({actorId:ctx.actorId,tenantId:ctx.tenantId},async tx=>{
+   const rows=[];
+   for(let i=0;i<queries.length;i++){
+    let factIds=null;
+    const readOnly={...tx,facts:async(...args)=>{const data=await tx.facts(...args);factIds=data?.factIds??null;return data}};
+    const handler=createCalculationHandler({authenticate:async t=>t==='internal-reference'?{subject:ctx.actorId,tenantId:ctx.tenantId}:null,repository:readOnly,clock:()=>new Date(ctx.now)});
+    const response=await handler(new Request('https://reference.test/v1/tenants/'+encodeURIComponent(ctx.tenantId)+'/calculations/preview',{method:'POST',headers:{authorization:'Bearer internal-reference','content-type':'application/json'},body:JSON.stringify(queries[i])}));
+    const body=await response.json();
+    if(response.status===403||response.status===401)return {status:403,body:{status:'FORBIDDEN'}};
+    if(response.status!==200||body.status!=='PREVIEW'||!Array.isArray(factIds)||!factIds.length)return {status:503,body:{status:'DATA_UNAVAILABLE'}};
+    rows.push({metricId:d.catalog[i].id,response:{code:200,body},factIds});
+   }
+   return {status:200,body:{status:'OK',tenantId:ctx.tenantId,actorId:ctx.actorId,asOf:d.asOf,consistency:'SERIALIZABLE_SINGLE_TRANSACTION',rows}};
+  })).body}catch{return {status:'DATA_UNAVAILABLE'}}
+ };
+}
 export function createBusinessActivationPort({roleFor}){
  if(typeof roleFor!=='function')throw Error('INVALID_REPOSITORY');
  return async(ctx,q)=>{
@@ -106,7 +132,7 @@ export function createBusinessPacePort({roleFor}){
   }finally{db.close()}
  };
 }
-export function createBusinessRepository({role,projectionRoleFor,customerContext,preview,activateWorkflow,attachmentKey,attachmentTtlSeconds,cascade,portalBilling,pace,prospect,collectEvidence,opportunity,kycEvidence}){
+export function createBusinessRepository({role,projectionRoleFor,customerContext,preview,activateWorkflow,attachmentKey,attachmentTtlSeconds,cascade,portalBilling,pace,prospect,collectEvidence,opportunity,kycEvidence,atomicScore}){
  if(!/^n360_business_[a-z0-9_]+$/.test(role)||typeof projectionRoleFor!=='function')throw Error('INVALID_REPOSITORY');
  return {async execute({tenantId,workspaceId,actorId,now,command,portal=false}){
   const db=connect(role),where='tenant_id='+lit(tenantId)+' and workspace_id='+lit(workspaceId);
@@ -140,7 +166,7 @@ export function createBusinessRepository({role,projectionRoleFor,customerContext
      return await p.json("select naxa360_ref.project_sales("+[q.tenantId,q.productId,q.commercialId,q.currency].map(lit).concat([q.periodStart,q.periodEnd,q.asOf,q.knownAt].map(ts)).join(',')+")");
     }finally{p.close()}
    };
-   const out=command?await applyBusinessCommand(row.state,ctx,command,{project,customerContext,preview,activateWorkflow,cascade,pace,prospect,collectEvidence,opportunity,kycEvidence,attachmentManifest:async(_ctx,doc)=>db.json("select coalesce(jsonb_agg(jsonb_build_object('attachmentId',attachment_id,'filename',filename,'digest',digest,'size',octet_length(content)) order by attachment_id),'[]'::jsonb) from naxa360_ref.business_attachment where "+where+" and document_id="+lit(doc.id)+" and document_version="+doc.version)}):{changed:false,result:{status:'OK',...businessView(row.state,ctx)}};
+   const out=command?await applyBusinessCommand(row.state,ctx,command,{project,customerContext,preview,activateWorkflow,cascade,pace,prospect,collectEvidence,opportunity,kycEvidence,atomicScore,attachmentManifest:async(_ctx,doc)=>db.json("select coalesce(jsonb_agg(jsonb_build_object('attachmentId',attachment_id,'filename',filename,'digest',digest,'size',octet_length(content)) order by attachment_id),'[]'::jsonb) from naxa360_ref.business_attachment where "+where+" and document_id="+lit(doc.id)+" and document_version="+doc.version)}):{changed:false,result:{status:'OK',...businessView(row.state,ctx)}};
    if(out.changed&&command.action==='commission-estimate'){
     const item=out.state.commissions.find(x=>x.id===out.result.id),e=item.estimate;
     const inserted=await db.json("with claim as (insert into naxa360_ref.business_commission_claim(tenant_id,workspace_id,commission_id,commercial_id,product_id,currency,period) values("+[tenantId,workspaceId,item.id,item.commercialId,item.productId,e.currency].map(lit).concat("tstzrange("+ts(e.periodStart)+","+ts(e.periodEnd)+",'[)')").join(',')+") on conflict do nothing returning 1) select to_json(count(*)=1) from claim");

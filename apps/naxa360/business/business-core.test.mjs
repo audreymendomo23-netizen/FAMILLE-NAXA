@@ -524,4 +524,14 @@ await check('bounded formula studio validates units and simulates exact integer 
  await assert.rejects(()=>run('policy-save',{id:'bad-op',kind:'formula-studio',version:1,value:{...value,expression:{op:'eval',left:input('amount'),right:input('rate')}}}),/INVALID_INPUT/);
  await run('policy-publish',{id:'formula',version:1},other);assert.equal((await run('formula-simulate',d)).configurationStatus,'published');
 });
+
+await check('atomic score policy refuses independent fallback and retains canonical fact IDs',async()=>{
+ await publish('atomic-score','score-source-preview',{kpiId:'layout-kpi',kpiVersion:1,criteria:[{metricId:'a',weightBps:10000,fullScoreAtBps:8000}],consistency:'atomic-required'});
+ const d={policyId:'atomic-score',version:1,asOf:now},preview=async()=>({code:200,body:{status:'PREVIEW',policyId:'target',policyVersion:1,calculation:{status:'OK',achievementBps:'6000',met:false,remaining:4}}});
+ assert.equal((await run('score-source-read',d,ctx,{preview})).status,'DATA_UNAVAILABLE');
+ const atomicScore=async(c,q)=>({status:'OK',tenantId:c.tenantId,actorId:c.actorId,asOf:q.asOf,consistency:'SERIALIZABLE_SINGLE_TRANSACTION',rows:[{metricId:'a',response:await preview(),factIds:['coverage:synthetic','event:synthetic']}]});
+ const r=await run('score-source-read',d,ctx,{atomicScore});assert.equal(r.scoreBps,'7500');assert.equal(r.consistency,'SERIALIZABLE_SINGLE_TRANSACTION');assert.equal(r.items[0].factIds.length,2);
+ assert.equal((await run('score-source-read',d,ctx,{atomicScore:async(c,q)=>({...await atomicScore(c,q),actorId:'wrong'})})).status,'DATA_UNAVAILABLE');
+ assert.equal((await run('score-source-read',d,ctx,{atomicScore:async()=>({status:'FORBIDDEN'})})).status,'FORBIDDEN');
+});
 console.log('NAXA360_BUSINESS_CORE_PASS '+n);
