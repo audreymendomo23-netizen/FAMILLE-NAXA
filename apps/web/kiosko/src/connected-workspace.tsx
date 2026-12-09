@@ -56,7 +56,7 @@ function BillingOnly({context,invoke,onReload}:any){
 function ScopedWorkspace({context,chosen,invoke,changeSite}:any){
  const [bridge]=useState(()=>createWorkspaceBridge({appCode:"kiosko",orgId:chosen.org_id,appId:context.app_id,siteId:chosen.site_id,userId:context.actor},invoke));
  const [data,D]=useState<any>(null),[amount,A]=useState(""),[network,N]=useState("OM"),[busy,B]=useState(false),[status,M]=useState(""),[billing,L]=useState<any>(null),[budget,G]=useState<any>(null);
- const [businessLocked,setBusinessLocked]=useState(false);
+ const [businessLocked,setBusinessLocked]=useState(false),[varianceReason,setVarianceReason]=useState("");
  const pending=useRef<any>(null),lock=useRef(false),alive=useRef(true);
  const durable=useRef<any>(null);const [ready,setReady]=useState(false);
  useEffect(()=>{alive.current=true;return()=>{alive.current=false}},[]);
@@ -70,11 +70,12 @@ function ScopedWorkspace({context,chosen,invoke,changeSite}:any){
    const n=kind==="open"?0:/^\d+$/.test(amount)?Number(amount):NaN;
    if(!pending.current){
     if(!kind||!Number.isSafeInteger(n)||n<0)throw Error("INVALID_AMOUNT");
-    const candidate={eventId:crypto.randomUUID(),kind,network:["open","close"].includes(kind)?null:network,amount:n,version:data.version};
+    if(kind==="close"&&n!==data.cash&&!varianceReason){M("Sélectionnez le motif de l’écart avant de clôturer.");return}
+    const candidate={eventId:crypto.randomUUID(),kind,network:["open","close"].includes(kind)?null:network,amount:n,version:data.version,...(kind==="close"&&n!==data.cash?{varianceReason}:{})};
     treasuryCommand({appCode:"kiosko",orgId:chosen.org_id,appId:context.app_id,siteId:chosen.site_id,userId:context.actor},candidate);await durable.current.stage(candidate);pending.current=candidate;
    }
    await durable.current.send(pending.current.eventId);pending.current=null;
-   if(alive.current){D(null);M("Opération déclarative enregistrée. Aucun paiement opérateur confirmé.");A("")}
+   if(alive.current){D(null);M("Opération déclarative enregistrée. Aucun paiement opérateur confirmé.");A("");setVarianceReason("")}
    await load();
   });
  }
@@ -84,6 +85,7 @@ function ScopedWorkspace({context,chosen,invoke,changeSite}:any){
  <section className="k-panel" aria-label="Opérations de trésorerie" aria-busy={busy||businessLocked||!ready}><p>{data?data.shift_open?"Caisse ouverte":"Caisse fermée":"Solde non chargé"}</p>
  <button disabled={locked} onClick={()=>run(load)}>Actualiser les soldes</button>
  {chosen.write&&data&&<><label>Réseau<select value={network} disabled={locked} onChange={e=>N(e.target.value)}><option value="OM">Orange Money</option><option value="MTN">MTN MoMo</option></select></label><label>Montant FCFA<input inputMode="numeric" value={amount} disabled={locked} onChange={e=>A(e.target.value)}/></label>
+ {data.shift_open&&/^\d+$/.test(amount)&&Number.isSafeInteger(Number(amount))&&Number(amount)!==data.cash&&<div><p>Pour la clôture : écart compté/théorique {fmt(Number(amount)-data.cash)}. Le solde théorique reste inchangé.</p><label>Motif de l’écart de clôture<select value={varianceReason} disabled={locked} onChange={e=>setVarianceReason(e.target.value)}><option value="">Choisir</option>{[["count_error","Erreur de comptage"],["cash_missing","Espèces manquantes"],["cash_surplus","Excédent d’espèces"],["unrecorded_operation","Opération non enregistrée"],["investigation_pending","Écart à investiguer"]].map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label></div>}
  {data.declarative_enabled===true&&<p>Les nouvelles opérations passent par les déclarations opérateurs.</p>}
  <div className="k-actions">{(data.shift_open?[["deposit","Dépôt"],["withdrawal","Retrait"],["supply","Approvisionnement"],["close","Clôturer (montant compté)"]]:[["open","Ouvrir la caisse"]]).filter(([kind])=>data.declarative_enabled!==true||["open","close"].includes(kind)).map(([kind,label])=><button key={kind} disabled={locked} onClick={()=>send(kind)}>{label}</button>)}</div>
  {pending.current&&<button disabled={busy} onClick={()=>send()}>Reprendre la même demande</button>}</>}
