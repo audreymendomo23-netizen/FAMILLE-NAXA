@@ -1,0 +1,160 @@
+# AGRICOLTE — Registre résiduel CL01 (09/12/2026)
+Base 565153658264dba731217cea9820af7cacb03242; dernier SHA applicatif qualifié 2915809abfc1d79e4e87fd4f7b1789f3bfc336e3, CI 48331386698 SUCCESS 5/5. Inventaire des 150 IDs historiques extrait de LANCEMENT_METIER_360.md. La colonne base est historique et peut être dépassée; aucune affirmation de vérification individuelle. Attribution principale {"CL03":29,"CL01":7,"CL02":76,"CL04":38}; dépendances transverses CL01 (parité), CL03 (serveur), CL04 (qualification) applicables à tous les IDs selon CDC. Statut chaque ID : à réconcilier par preuve spécifique, jamais vert par héritage CI. Chaque responsable doit ajouter preuve SHA, nominal/négatif/limite/rôle et G1–G6 applicables, Web/Android/serveur/offline. Voir PLAN_CLOTURE_4_BULK.md.
+
+| ID | Base historique (non réauditée) | Lot principal | Statut |
+|---|---|---|---|
+| UX-01 | launch/profile; shell local | CL03 | À qualifier individuellement |
+| UX-02 | profil déclaratif, aucun RBAC | CL03 | À qualifier individuellement |
+| UX-03 | app.mjs; MainActivity | CL01 | À qualifier individuellement |
+| UX-04 | photo admission/voice draft; FR/EN et accessibilité à qualifier | CL01 | À qualifier individuellement |
+| UX-05 | profil/organisation locale, isolation serveur ouverte | CL03 | À qualifier individuellement |
+| UX-06 | IndexedDB CAS/Room/outbox, sync ouverte | CL03 | À qualifier individuellement |
+| UX-07 | launch notification/voice; messagerie, cartes offline et Digital Human à construire | CL03 | À qualifier individuellement |
+| UX-08 | shell adaptatif, filtres; exports partiels | CL01 | À qualifier individuellement |
+| FARM-01 | farm/geo/launch land+landSearch | CL02 | À qualifier individuellement |
+| FARM-02 | launch variety | CL02 | À qualifier individuellement |
+| FARM-03 | farm/operations plans; variété | CL02 | À qualifier individuellement |
+| FARM-04 | farm event journal; photo metadata | CL02 | À qualifier individuellement |
+| FARM-05 | operations inputs + launch supplier | CL02 | À qualifier individuellement |
+| FARM-06 | market lot + launch harvestGrade | CL02 | À qualifier individuellement |
+| FARM-07 | lab bilan eau + launch soil | CL02 | À qualifier individuellement |
+| FARM-08 | launch rotation | CL02 | À qualifier individuellement |
+| FARM-09 | supply equipment + launch assetCost | CL02 | À qualifier individuellement |
+| FARM-10 | lab scenario + coach | CL02 | À qualifier individuellement |
+| BIO-01 | studio case + photo admission, modèle absent | CL04 | À qualifier individuellement |
+| BIO-02 | care plans + treatmentGate sans traitement | CL04 | À qualifier individuellement |
+| BIO-03 | launch focus + studio expert | CL02 | À qualifier individuellement |
+| BIO-04 | launch remote observations, modèle absent | CL04 | À qualifier individuellement |
+| BIO-05 | studio photoCheck; voix brouillon | CL04 | À qualifier individuellement |
+| BIO-06 | advanced photoAdmission abstention; aucun diagnostic réel | CL04 | À qualifier individuellement |
+| BIO-07 | treatmentGate; corpus à qualifier | CL04 | À qualifier individuellement |
+| BIO-08 | care.plan / care.complete | CL02 | À qualifier individuellement |
+| BIO-09 | launch focus | CL02 | À qualifier individuellement |
+| BIO-10 | launch model registre brouillon; évaluation scientifique absente | CL04 | À qualifier individuellement |
+| BIO-11 | studio case | CL02 | À qualifier individuellement |
+| BIO-12 | studio modes et grant; changement mode à développer | CL04 | À qualifier individuellement |
+| BIO-13 | care plan; prescription indisponible | CL04 | À qualifier individuellement |
+| BIO-14 | care events/alerts; photos non conservées | CL02 | À qualifier individuellement |
+| BIO-15 | case.close; prévention launch focus | CL02 | À qualifier individuellement |
+| ANI-01 | sectors herd + launch animal | CL02 | À qualifier individuellement |
+| ANI-02 | launch animalCare/animal; blocage sanitaire réel à construire | CL02 | À qualifier individuellement |
+| ANI-03 | launch animalProduct + herd feed | CL02 | À qualifier individuellement |
+| ANI-04 | launch animalProduct/cold | CL02 | À qualifier individuellement |
+| AQUA-01 | sectors fish + launch pondWater | CL02 | À qualifier individuellement |
+| AQUA-02 | launch fishing | CL02 | À qualifier individuellement |
+| GEO-01 | geo boundary manuel; GPS/PostGIS/cache cartographique à construire | CL04 | À qualifier individuellement |
+| GEO-02 | launch remote; connecteur absent | CL04 | À qualifier individuellement |
+| GEO-03 | lab vegetationIndex + launch remote; autres indices à construire | CL04 | À qualifier individuellement |
+| GEO-04 | launch weather; flux absent | CL04 | À qualifier individuellement |
+| GEO-05 | launch soil; flux absent | CL04 | À qualifier individuellement |
+| GEO-06 | lab water + launch weather/rotation | CL04 | À qualifier individuellement |
+| GEO-07 | launch forecast; aucun modèle validé | CL04 | À qualifier individuellement |
+| GEO-08 | launch sensor; IoT réel absent | CL04 | À qualifier individuellement |
+| MKT-01 | market offer + launch demand | CL02 | À qualifier individuellement |
+| MKT-02 | launch demand | CL02 | À qualifier individuellement |
+| MKT-03 | launch quote; contrats réels à construire | CL02 | À qualifier individuellement |
+| MKT-04 | market order | CL02 | À qualifier individuellement |
+| MKT-05 | market allocation + launch partialDelivery, pas de mouvement partiel réel | CL02 | À qualifier individuellement |
+| MKT-06 | launch prices | CL02 | À qualifier individuellement |
+| MKT-07 | launch dispute | CL02 | À qualifier individuellement |
+| MKT-08 | launch purchase/demand | CL02 | À qualifier individuellement |
+| MKT-09 | launch export | CL03 | À qualifier individuellement |
+| MKT-10 | launch forecast | CL04 | À qualifier individuellement |
+| LOG-01 | market delivery + launch transport/partialDelivery | CL02 | À qualifier individuellement |
+| LOG-02 | launch transport | CL02 | À qualifier individuellement |
+| LOG-03 | supply cold + launch warehouse | CL02 | À qualifier individuellement |
+| FACT-01 | supply batch | CL02 | À qualifier individuellement |
+| FACT-02 | supply batch.review + launch harvestGrade | CL02 | À qualifier individuellement |
+| TRACE-01 | supply passport + launch traceLabel; QR rendu/signature non construits | CL02 | À qualifier individuellement |
+| TRACE-02 | supply passport JSON non signé | CL03 | À qualifier individuellement |
+| TRACE-03 | launch recall; pas de blocage réel | CL02 | À qualifier individuellement |
+| TRACE-04 | launch export; EPCIS non implémenté | CL03 | À qualifier individuellement |
+| ENV-01 | launch environment/rotation; pas certification | CL02 | À qualifier individuellement |
+| FIN-01 | launch journal + financialDraftSummary, non comptabilisé | CL02 | À qualifier individuellement |
+| FIN-02 | cycleEconomics + launch journal | CL02 | À qualifier individuellement |
+| FIN-03 | launch payment non vérifié | CL03 | À qualifier individuellement |
+| FIN-04 | launch subscription; pas entitlement | CL03 | À qualifier individuellement |
+| FIN-05 | launch vote/ballot + tally non officiel | CL02 | À qualifier individuellement |
+| FIN-06 | sectors pledge + launch vote; pas fonds | CL02 | À qualifier individuellement |
+| FIN-07 | launch purchase | CL02 | À qualifier individuellement |
+| FIN-08 | launch funding brouillon | CL03 | À qualifier individuellement |
+| FIN-09 | lab scenario + launch funding; aucun crédit automatisé | CL02 | À qualifier individuellement |
+| JOB-01 | sectors jobs/applications | CL03 | À qualifier individuellement |
+| JOB-02 | launch team | CL02 | À qualifier individuellement |
+| JOB-03 | launch matching + local shortlist | CL02 | À qualifier individuellement |
+| ACA-01 | studio catalogue/knowledge; droits et packs offline ouverts | CL04 | À qualifier individuellement |
+| ACA-02 | sectors learning + launch assessment | CL02 | À qualifier individuellement |
+| ACA-03 | studio catalogue + launch assessment | CL02 | À qualifier individuellement |
+| ACA-04 | studio resource.add + canonical URL | CL02 | À qualifier individuellement |
+| ACA-05 | knowledge search + catalogue | CL02 | À qualifier individuellement |
+| ACA-06 | studio study.complete | CL02 | À qualifier individuellement |
+| ACA-07 | catalogue liens uniquement; licences à vérifier | CL04 | À qualifier individuellement |
+| ACA-08 | catalogue 1 vidéo référencée; 1500 non atteint | CL04 | À qualifier individuellement |
+| ACA-09 | revue éditoriale pending_review; automatisation ouverte | CL04 | À qualifier individuellement |
+| ACA-10 | cache local de métadonnées; aucun téléchargement vidéo | CL04 | À qualifier individuellement |
+| ACA-11 | coachNext liens pédagogiques; personnalisation avancée ouverte | CL02 | À qualifier individuellement |
+| ACA-12 | launch assessment + study | CL02 | À qualifier individuellement |
+| EQP-01 | supply equipment/booking/hold + assetCost | CL02 | À qualifier individuellement |
+| EQP-02 | launch dispute/transport + supply booking | CL02 | À qualifier individuellement |
+| SRV-01 | studio expert/consult + launch service/intervention | CL03 | À qualifier individuellement |
+| SRV-02 | launch service video brouillon; RTC absent | CL03 | À qualifier individuellement |
+| COM-01 | launch community/report, locaux | CL02 | À qualifier individuellement |
+| AI-01 | lab agronomicAdvice + knowledge + launch model; RAG absent | CL04 | À qualifier individuellement |
+| AI-02 | photoAdmission + launch model; vision absente | CL04 | À qualifier individuellement |
+| AI-03 | launch voice transcription déclarée; STT/TTS absents | CL04 | À qualifier individuellement |
+| AI-04 | farmTwin | CL02 | À qualifier individuellement |
+| AI-05 | launch forecast; backtest absent | CL04 | À qualifier individuellement |
+| AI-06 | lab scenario + coachNext; optimisation avancée absente | CL04 | À qualifier individuellement |
+| AI-07 | launch voice intention; Digital Human non intégré | CL04 | À qualifier individuellement |
+| AI-08 | launch model | CL04 | À qualifier individuellement |
+| AI-09 | launch model; entraînement/consentement dataset non opérationnels | CL04 | À qualifier individuellement |
+| SEC-01 | expertReadPolicy candidat + scope local; RLS absent | CL03 | À qualifier individuellement |
+| SEC-02 | launch profile; auth réelle absente | CL03 | À qualifier individuellement |
+| SEC-03 | launch privacy demande; chiffrement/export complet/effacement à construire | CL01 | À qualifier individuellement |
+| SEC-04 | outbox + version; audit serveur/SBOM à qualifier | CL04 | À qualifier individuellement |
+| SEC-05 | consentement local + launch privacy; juridique à vérifier | CL04 | À qualifier individuellement |
+| SEC-06 | Room import/fixtures; restore et incident à qualifier | CL01 | À qualifier individuellement |
+| COST-01 | règles CDC, pas achat; quotas/licences à qualifier | CL04 | À qualifier individuellement |
+| COST-02 | connecteurs et licences ouverts | CL04 | À qualifier individuellement |
+| COST-03 | architecture locale; packs/APK signé non qualifiés | CL01 | À qualifier individuellement |
+| COACH-01 | studio coach.create | CL02 | À qualifier individuellement |
+| COACH-02 | coachNext marché + launch demand | CL02 | À qualifier individuellement |
+| COACH-03 | launch landSearch | CL02 | À qualifier individuellement |
+| COACH-04 | garde foncière déclarée + launch land | CL02 | À qualifier individuellement |
+| COACH-05 | coachNext sol/eau + launch soil | CL02 | À qualifier individuellement |
+| COACH-06 | coachNext choix | CL02 | À qualifier individuellement |
+| COACH-07 | coach budget + launch journal | CL02 | À qualifier individuellement |
+| COACH-08 | coachNext préparation | CL02 | À qualifier individuellement |
+| COACH-09 | coachNext installation + farm | CL02 | À qualifier individuellement |
+| COACH-10 | coachNext suivi + doctor | CL02 | À qualifier individuellement |
+| COACH-11 | coachNext récolte/market | CL02 | À qualifier individuellement |
+| COACH-12 | coachNext commercialisation/bilan | CL02 | À qualifier individuellement |
+| LAB-01 | studio UI progression ZIPPLE | CL02 | À qualifier individuellement |
+| LAB-02 | experiment.create | CL02 | À qualifier individuellement |
+| LAB-03 | experiment.start témoin/variante | CL02 | À qualifier individuellement |
+| LAB-04 | pause/resume/close | CL02 | À qualifier individuellement |
+| LAB-05 | scenario + physicalScenario; modèles scientifiques absents | CL04 | À qualifier individuellement |
+| LAB-06 | experiment.measure hypothèses; mesures réelles à intégrer | CL04 | À qualifier individuellement |
+| LAB-07 | trialComparison | CL02 | À qualifier individuellement |
+| LAB-08 | simulation isolée; promotion à construire | CL02 | À qualifier individuellement |
+| LAB-09 | cycle link; autres liens à étendre | CL02 | À qualifier individuellement |
+| LAB-10 | grant/consult draft; collaboration lab absente | CL03 | À qualifier individuellement |
+| LAB-11 | cache/IndexedDB + Room partiel | CL01 | À qualifier individuellement |
+| LAB-12 | tests logiciels, terrain absent | CL04 | À qualifier individuellement |
+| EXP-01 | studio expert fictif + launch matching | CL03 | À qualifier individuellement |
+| EXP-02 | expertReadPolicy candidat; vérification réelle absente | CL03 | À qualifier individuellement |
+| EXP-03 | nearbyExperts + matching | CL03 | À qualifier individuellement |
+| EXP-04 | launch service mode; aucun contact réel | CL03 | À qualifier individuellement |
+| EXP-05 | consult draft + launch intervention | CL03 | À qualifier individuellement |
+| EXP-06 | grant/revoke local + expertReadPolicy candidat | CL03 | À qualifier individuellement |
+| EXP-07 | caseSummary + intervention; espace expert distant absent | CL03 | À qualifier individuellement |
+| EXP-08 | launch notification; transport réel absent | CL03 | À qualifier individuellement |
+| EXP-09 | launch privacy + grant; journal serveur absent | CL03 | À qualifier individuellement |
+| EXP-10 | careAlerts + intervention | CL03 | À qualifier individuellement |
+| EXP-11 | launch intervention/service; labo partagé à construire | CL03 | À qualifier individuellement |
+| EXP-12 | tests unitaires candidats; deux comptes réels absents | CL03 | À qualifier individuellement |
+
+## Preuves récentes transverses
+- 48331386698 : passe 15 complète, Web/Android/PG/corpus/vision smoke. Ne prouve pas l'admission scientifique ni production.
+- 34 commandes canoniques, journal isolé; session RSA fixture, contrôleur Web et natif, droits granulaires et reçus persistants. Pas de fournisseur réel ni fusion multi-appareils.
+- 51 références, 19 vidéos, 112 passages antérieurs; aucune admission scientifique. 

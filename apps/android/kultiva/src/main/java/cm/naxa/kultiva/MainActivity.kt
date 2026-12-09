@@ -111,7 +111,8 @@ class MainActivity : ComponentActivity() {
     val stacks = listOf(today, farm, market, assistant)
     val stack = stacks[selected]
     val holder = rememberSaveableStateHolder()
-    val labels = listOf("Aujourd’hui", "Exploitation", "Marché", "Assistant")
+    var shellEnglish by rememberSaveable { mutableStateOf(context.getSharedPreferences("agricolte-ui",0).getBoolean("shellEnglish",false)) }
+    val labels = if(shellEnglish) listOf("Today","Farm","Market","Assistant") else listOf("Aujourd’hui", "Exploitation", "Marché", "Assistant")
     val icons = listOf(Icons.Default.Home, Icons.Default.List, Icons.Default.ShoppingCart, Icons.Default.Info)
     var input by rememberSaveable { mutableStateOf("") }
     var showTask by rememberSaveable { mutableStateOf(false) }
@@ -146,6 +147,11 @@ class MainActivity : ComponentActivity() {
                                         Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                                             Text("Profil", style = MaterialTheme.typography.headlineMedium)
                                             Text("Espace de démonstration — aucun compte connecté.")
+                                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                                Text("English navigation / Navigation anglaise", Modifier.weight(1f))
+                                                Switch(checked = shellEnglish, onCheckedChange = { shellEnglish=it;context.getSharedPreferences("agricolte-ui",0).edit().putBoolean("shellEnglish",it).apply() })
+                                            }
+                                            Text(if(shellEnglish) "Business screens remain in French." else "Les écrans métier restent en français.")
                                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                                 Text("Couleurs du téléphone", Modifier.weight(1f))
                                                 Switch(checked = dynamic, onCheckedChange = setDynamic, enabled = android.os.Build.VERSION.SDK_INT >= 31)
