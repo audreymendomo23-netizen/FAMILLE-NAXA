@@ -26,8 +26,8 @@ export function createCollectHandler({authenticate,roleFor,clock=()=>new Date(),
    const p={tenantId:principal.tenantId,actorId:principal.actorId,deviceId:principal.deviceId};
    const result=await ingest({role,principal:p,event,asOf:now.toISOString()});
    if(result?.status==='ACKNOWLEDGED'&&id(result.eventId)&&result.eventId===event?.eventId&&typeof result.replayed==='boolean')return json(result.replayed?200:201,result);
-   if(result?.status==='CONFLICT')return json(409,result);
-   if(result?.status==='REJECTED')return json(result.reason==='FORBIDDEN'?403:422,result);
+   if(result?.status==='CONFLICT'&&id(result.eventId)&&result.eventId===event?.eventId)return json(409,result);
+   if(result?.status==='REJECTED'&&id(result.eventId)&&result.eventId===event?.eventId)return json(result.reason==='FORBIDDEN'?403:422,result);
    throw Error('INVALID_INGEST_RESULT');
   }catch{return json(503,{status:'SERVICE_UNAVAILABLE'});}
  };

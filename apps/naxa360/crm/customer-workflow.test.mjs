@@ -19,6 +19,7 @@ check('no policy no invented status',()=>assert.equal(run({policies:[]}).status,
 check('no rules explicit',()=>assert.equal(run({rules:[]}).status,'CONFIGURATION_REQUIRED'));
 check('freshness parameter required',()=>assert.equal(run({maxSourceAgeDays:undefined}).status,'CONFIGURATION_REQUIRED'));
 check('stale source blocked',()=>assert.equal(run({customer:{...customer,sourceAsOf:'2026-12-01T00:00:00.000Z'}}).status,'DATA_UNAVAILABLE'));
+check('activity newer than source watermark cannot trigger notifications',()=>{const p=run({customer:{...customer,sourceAsOf:'2026-12-04T00:00:00.000Z',relationship:{referenceId:'late',at:'2026-12-05T00:00:00.000Z'}}});assert.equal(p.status,'DATA_UNAVAILABLE');assert.deepEqual(p.jobs,[])});
 check('missing reference unknown',()=>assert.equal(run({customer:{...customer,relationship:null}}).status,'DATA_UNAVAILABLE'));
 check('foreign tenant denied',()=>assert.throws(()=>run({customer:{...customer,tenantId:'B'}}),/INVALID_CUSTOMER/));
 check('foreign policy not fallback',()=>assert.equal(run({policies:[policy({},'B')]}).status,'CONFIGURATION_REQUIRED'));

@@ -31,10 +31,10 @@ function validateFields(fields,payload){
  return Object.keys(payload).every(k=>seen.has(k));
 }
 export async function ingestCollectReference({role,principal,event,asOf}){
- const invalid={status:'REJECTED',reason:'INVALID_EVENT'};
+ const invalid={status:'REJECTED',reason:'INVALID_EVENT',...(id(event?.eventId)?{eventId:event.eventId}:{})};
  if(!/^n360_collect_[a-z0-9_]+$/.test(role)||!exact(principal,['tenantId','actorId','deviceId'])||!Object.values(principal).every(id)||!date(asOf))throw Error('INVALID_SERVER_CONTEXT');
  if(!exact(event,['appId','schemaVersion','tenantId','actorId','deviceId','eventId','deviceSequence','formId','formVersion','productId','occurredAt','payload'])||event.appId!=='naxa360'||event.schemaVersion!==1||!['tenantId','actorId','deviceId','eventId','formId','productId'].every(k=>id(event[k]))||!positive(event.deviceSequence)||!positive(event.formVersion)||event.formVersion>2147483647||!date(event.occurredAt)||!obj(event.payload)||Buffer.byteLength(canonical(event))>65536||event.occurredAt>asOf)return invalid;
- if(['tenantId','actorId','deviceId'].some(k=>event[k]!==principal[k]))return {status:'REJECTED',reason:'FORBIDDEN'};
+ if(['tenantId','actorId','deviceId'].some(k=>event[k]!==principal[k]))return {status:'REJECTED',reason:'FORBIDDEN',eventId:event.eventId};
  const e=event,fingerprint=createHash('sha256').update(canonical(e)).digest('hex');
  const scope='tenant_id='+lit(e.tenantId)+' and actor_id='+lit(e.actorId)+' and device_id='+lit(e.deviceId);
  const db=connect(role);
@@ -44,7 +44,7 @@ export async function ingestCollectReference({role,principal,event,asOf}){
   // Serialize retries for the same device; explicit conflicts, never overwrite history.
   await db.query('select pg_advisory_xact_lock(hashtextextended('+lit(JSON.stringify([e.tenantId,e.actorId,e.deviceId]))+',0))');
   const authorized=await db.json("select to_json(exists(select 1 from naxa360_ref.collect_device where "+scope+") and exists(select 1 from naxa360_ref.collect_grant where tenant_id="+lit(e.tenantId)+" and actor_id="+lit(e.actorId)+" and product_id="+lit(e.productId)+"))");
-  const finish=async result=>{await db.query('commit');return result;};
+  const finish=async result=>{await db.query('commit');return {...result,eventId:e.eventId};};
   if(!authorized)return finish({status:'REJECTED',reason:'FORBIDDEN'});
   const prior=await db.json("select coalesce((select json_build_object('fingerprint',fingerprint,'eventId',event_id) from naxa360_ref.collect_submission where "+scope+" and event_id="+lit(e.eventId)+"),'null'::json)");
   if(prior)return finish(prior.fingerprint===fingerprint?{status:'ACKNOWLEDGED',eventId:e.eventId,replayed:true}:{status:'CONFLICT',reason:'EVENT_ID_REUSED'});

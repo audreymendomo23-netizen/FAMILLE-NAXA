@@ -55,7 +55,7 @@ export function createCollectQueue({store,scope,key,crypto=globalThis.crypto,clo
    if(!current||current.rev!==row.rev+1)return {status:'SUPERSEDED'};
    // Only the exact event acknowledgement can close a local occurrence.
    const matched=reply?.status==='ACKNOWLEDGED'&&reply.eventId===v.event.eventId;
-   const terminal=reply?.status==='CONFLICT'||reply?.status==='REJECTED';
+   const terminal=reply?.eventId===v.event.eventId&&(reply.status==='CONFLICT'||reply.status==='REJECTED');
    const final={...claimed,state:matched?'acknowledged':terminal?reply.status.toLowerCase():'queued',leaseUntil:null,nextAt:now()+retryMs,reason:matched?null:terminal?String(reply.reason??reply.status).slice(0,128):'TRANSPORT_UNCONFIRMED'};
    if(!await write(current,final))return {status:'SUPERSEDED'};
    return {status:final.state,eventId:v.event.eventId};

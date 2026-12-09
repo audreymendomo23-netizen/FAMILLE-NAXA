@@ -7,8 +7,8 @@ export function createCollectTransport({tenantId,getToken,fetcher=globalThis.fet
   if(![200,201,403,409,422].includes(r.status))throw Error('TRANSPORT_UNCONFIRMED');
   const body=await r.json();
   if((r.status===200||r.status===201)&&body?.status==='ACKNOWLEDGED'&&body.eventId===event.eventId)return body;
-  if(r.status===409&&body?.status==='CONFLICT')return body;
-  if([403,422].includes(r.status)&&body?.status==='REJECTED')return body;
+  if(r.status===409&&body?.status==='CONFLICT'&&body.eventId===event.eventId)return body;
+  if([403,422].includes(r.status)&&body?.status==='REJECTED'&&body.eventId===event.eventId)return body;
   throw Error('TRANSPORT_UNCONFIRMED');
  };
 }

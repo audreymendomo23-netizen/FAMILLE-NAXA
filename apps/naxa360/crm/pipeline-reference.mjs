@@ -17,5 +17,6 @@ export function transitionOpportunity({tenantId,opportunity,policy,actorId,allow
  const edge=edges.get(JSON.stringify([opportunity.stageId,request.toStageId]));
  if(!edge)return {status:'TRANSITION_NOT_ALLOWED'};
  if(edge.requiresReason&&!request.reason)return {status:'REASON_REQUIRED'};
+ if(opportunity.revision===Number.MAX_SAFE_INTEGER)throw Error('REVISION_OVERFLOW');
  return {status:'PLANNED',next:{...opportunity,stageId:request.toStageId,revision:opportunity.revision+1},event:{eventType:'opportunity.stage_changed',tenantId,opportunityId:opportunity.id,actorId,requestId:request.requestId,previousStageId:opportunity.stageId,nextStageId:request.toStageId,previousRevision:opportunity.revision,policyId:policy.policyId,policyVersion:policy.version,reason:request.reason,occurredAt:asOf}};
 }

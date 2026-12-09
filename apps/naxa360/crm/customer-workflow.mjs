@@ -30,7 +30,7 @@ export function planCustomer({tenantId,customer,policies,rules,asOf,maxSourceAge
  const p=resolvePolicy(policies,{tenantId,type:'lifecycle',scope:{productId:c.productId},asOf});
  if(p.status!=='RESOLVED')return {status:p.status,jobs:[]};
  const policy=p.policy,ref=policy.payload.reference==='last_significant_activity'?c.relationship:c.billing;
- if(!ref||ref.at>asOf)return {status:'DATA_UNAVAILABLE',jobs:[]};
+ if(!ref||ref.at>asOf||(policy.payload.reference==='last_significant_activity'&&ref.at>c.sourceAsOf))return {status:'DATA_UNAVAILABLE',jobs:[]};
  const lifecycle=snapshot(policy,{referenceAt:ref.at,reference:policy.payload.reference,asOf},asOf);
  const state=lifecycle.result.state;
  const local=rules.filter(r=>r?.tenantId===tenantId);

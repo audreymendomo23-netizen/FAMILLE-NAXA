@@ -16,4 +16,5 @@ check('out of assignment forbidden',()=>assert.equal(run({allowedOpportunityIds:
 check('missing policy explicit',()=>assert.equal(run({policy:null}).status,'CONFIGURATION_REQUIRED'));
 check('draft rejected',()=>assert.throws(()=>run({policy:{...policy,status:'draft'}}),/INVALID_PIPELINE_POLICY/));
 check('duplicate transition rejected',()=>assert.throws(()=>run({policy:{...policy,transitions:[...policy.transitions,policy.transitions[0]]}}),/INVALID_PIPELINE_TRANSITION/));
+check('revision overflow refused without event',()=>assert.throws(()=>run({opportunity:{...opportunity,revision:Number.MAX_SAFE_INTEGER},request:{...request,expectedRevision:Number.MAX_SAFE_INTEGER}}),/REVISION_OVERFLOW/));
 console.log('NAXA360_PIPELINE_PASS '+n);

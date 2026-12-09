@@ -14,6 +14,8 @@ await check('signed replay idempotent',async()=>assert.equal((await run()).repla
 await check('forged token rejected',async()=>assert.equal((await run({jwt:token({},true)})).code,401));
 await check('foreign tenant denied',async()=>assert.equal((await run({tenant:'A'})).code,403));
 await check('device claim cannot replace directory binding',async()=>assert.equal((await run({jwt:token({deviceId:'wrong'}),event:{...e,deviceId:'wrong'}})).code,403));
+await check('terminal form conflict identifies exact occurrence',async()=>{const r=await run({event:{...e,eventId:'signed-conflict',deviceSequence:201,formVersion:2}});assert.equal(r.code,409);assert.equal(r.eventId,'signed-conflict')});
+await check('foreign route denial does not acknowledge event',async()=>{const r=await run({tenant:'A'});assert.equal(r.code,403);assert.equal(r.eventId,undefined)});
 await check('revoked session stops replay',async()=>{sql("update naxa360_ref.identity_session set active=false where session_id='s-b'");assert.equal((await run()).code,401)});
 await check('one immutable declaration',()=>assert.equal(sql("select count(*) from naxa360_ref.collect_submission where event_id='signed-e1' and event_type='activity.declared'"),'1'));
 console.log('NAXA360_SIGNED_COLLECT_PASS '+n);
