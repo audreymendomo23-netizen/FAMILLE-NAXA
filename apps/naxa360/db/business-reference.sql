@@ -51,4 +51,20 @@ create policy object_grant_read on naxa360_ref.business_object_grant for select 
 grant select on naxa360_ref.business_object_grant to n360_business_service;
 revoke all on naxa360_ref.business_object_grant from public;
 revoke all on naxa360_ref.business_workspace,naxa360_ref.business_access,naxa360_ref.business_service_tenant,naxa360_ref.business_commission_claim from public;
+-- Private binary reference storage. No public URL, no update or overwrite.
+create table naxa360_ref.business_attachment(
+ tenant_id text not null,workspace_id text not null,attachment_id text not null,
+ document_id text not null,document_version bigint not null check(document_version>0),
+ filename text not null check(length(filename) between 1 and 120),
+ digest text not null check(digest ~ '^[a-f0-9]{64}$'),
+ content bytea not null check(octet_length(content) between 1 and 98304),
+ uploaded_by text not null,uploaded_at timestamptz not null,
+ primary key(tenant_id,workspace_id,attachment_id),
+ foreign key(tenant_id,workspace_id) references naxa360_ref.business_workspace
+);
+alter table naxa360_ref.business_attachment enable row level security;
+create policy attachment_read on naxa360_ref.business_attachment for select to n360_business_service using(exists(select 1 from naxa360_ref.business_service_tenant t where t.tenant_id=business_attachment.tenant_id and t.db_login=current_user));
+create policy attachment_insert on naxa360_ref.business_attachment for insert to n360_business_service with check(exists(select 1 from naxa360_ref.business_service_tenant t where t.tenant_id=business_attachment.tenant_id and t.db_login=current_user));
+grant select,insert on naxa360_ref.business_attachment to n360_business_service;
+revoke all on naxa360_ref.business_attachment from public;
 commit;

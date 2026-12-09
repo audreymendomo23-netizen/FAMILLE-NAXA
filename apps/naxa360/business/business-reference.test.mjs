@@ -13,7 +13,7 @@ const customer={tenantId:'A',customerId:'org',productId:'P',ownerId:'alice',supe
 sql("insert into naxa360_ref.workflow_context(tenant_id,customer_id,product_id,customer,policies,rules,max_source_age_days,max_attempts,retry_delay_seconds) values('A','org','P',"+lit(JSON.stringify(customer))+"::jsonb,'[]','[]',1,2,60)");
 sql("insert into naxa360_ref.policy_version(tenant_id,policy_id,version,policy_type,scope,priority,effective,payload,authored_by) values('A','business-life',1,'lifecycle','{\"productId\":\"P\"}',50,'[2026-01-01,2027-01-01)','{\"dormantAfter\":30,\"inactiveAfter\":90,\"unit\":\"elapsed_days\",\"reference\":\"last_significant_activity\"}','fixture_author'); insert into naxa360_ref.publication(tenant_id,policy_id,version) values('A','business-life',1)");
 sql("create role n360_work_config_business login password 'disposable-ci-only'; grant n360_workflow_config to n360_work_config_business; insert into naxa360_ref.membership values('A','n360_work_config_business','read')");
-const repository=createBusinessRepository({role:'n360_business_ci',activateWorkflow:createBusinessActivationPort({roleFor:async(ctx,q)=>ctx.actorId==='alice'&&q.partyId==='org'&&q.productId==='P'?'n360_work_config_business':null}),projectionRoleFor:async(ctx,q)=>ctx.actorId==='alice'&&q.commercialId==='alice'&&q.productId==='P'?'n360_project_a':null,customerContext:createBusinessCustomerPort({roleFor:async(ctx,q)=>ctx.actorId==='alice'&&q.partyId==='org'&&q.productId==='P'?'n360_work_business':null}),preview:createBusinessPreviewPort({roleFor:async(ctx)=>ctx.actorId==='alice'?'n360_demo_a':null})});
+const repository=createBusinessRepository({role:'n360_business_ci',attachmentKey:Buffer.alloc(32,7),attachmentTtlSeconds:60,activateWorkflow:createBusinessActivationPort({roleFor:async(ctx,q)=>ctx.actorId==='alice'&&q.partyId==='org'&&q.productId==='P'?'n360_work_config_business':null}),projectionRoleFor:async(ctx,q)=>ctx.actorId==='alice'&&q.commercialId==='alice'&&q.productId==='P'?'n360_project_a':null,customerContext:createBusinessCustomerPort({roleFor:async(ctx,q)=>ctx.actorId==='alice'&&q.partyId==='org'&&q.productId==='P'?'n360_work_business':null}),preview:createBusinessPreviewPort({roleFor:async(ctx)=>ctx.actorId==='alice'?'n360_demo_a':null})});
 const h=createBusinessHandler({authenticate:async jwt=>await a.authenticate(jwt)??await b.authenticate(jwt),repository,clock:now});
 const url='https://reference.test/v1/tenants/A/business/W';
 const call=async(command=null,jwt=a.token(),path=url)=>{const r=await h(new Request(path,{method:command?'POST':'GET',headers:{authorization:'Bearer '+jwt,'content-type':'application/json'},...(command?{body:JSON.stringify(command)}:{})}));return {code:r.status,...await r.json()}};
@@ -85,6 +85,26 @@ await check('scoped workspace signed owner transfer, object grants and replay is
  assert.equal((await call(cmd('timeline-denied','party-timeline',{partyId:'private'}),a.token(),path)).code,403);
  sql("delete from naxa360_ref.business_object_grant where workspace_id='SCOPED' and actor_id='alice'");
  assert.equal((await call(null,a.token(),path)).parties.length,0);
+});
+await check('private document bytes and short-lived actor-bound access',async()=>{
+ sql("insert into naxa360_ref.business_access values('A','W','alice','documents'),('A','W','bob','documents')");
+ const doc={id:'private-doc',partyId:'org',kind:'quote',version:1,title:'Synthetic PDF',currency:'XAF',lines:[{label:'Service',quantity:1,unitMinor:'100'}]};
+ assert.equal((await call(cmd('private-draft','document-draft',doc))).status,'DRAFT');
+ const base64=Buffer.from('%PDF-1.7\nsynthetic fixture\n%%EOF').toString('base64');
+ const upload=cmd('private-upload','attachment-upload',{attachmentId:'file1',documentId:'private-doc',version:1,filename:'quote.pdf',base64});
+ const r=await call(upload);assert.equal(r.status,'STORED');assert.equal((await call(upload)).replayed,true);
+ assert.equal((await call(cmd('bad-upload','attachment-upload',{...upload.data,attachmentId:'bad',base64:Buffer.from('not pdf').toString('base64')}))).status,'INVALID_ATTACHMENT');
+ const list=await call(cmd('private-list','attachment-list',{documentId:'private-doc',version:1}));assert.equal(list.attachments.length,1);assert.equal(list.attachments[0].digest,r.digest);assert.equal(Object.hasOwn(list.attachments[0],'content'),false);
+ const t=await call(cmd('private-ticket','attachment-ticket',{attachmentId:'file1'}));assert.equal(t.status,'AUTHORIZED');
+ const read=cmd('private-read','attachment-read',{ticket:t.ticket});assert.equal((await call(read)).base64,base64);
+ assert.equal((await call(read,b.token())).code,403);
+ assert.equal((await call(cmd('tampered','attachment-read',{ticket:t.ticket.slice(0,-2)+'xx'}))).code,403);
+ const expired=createBusinessHandler({authenticate:async()=>({subject:'alice',tenantId:'A'}),repository,clock:()=>new Date('2026-12-06T00:01:00.000Z')});
+ assert.equal((await expired(new Request(url,{method:'POST',headers:{authorization:'Bearer synthetic','content-type':'application/json'},body:JSON.stringify(read)}))).status,403);
+ assert.equal((await call(cmd('private-issue','document-issue',{id:'private-doc',version:1}))).status,'ISSUED');
+ assert.equal((await call(cmd('post-issue','attachment-upload',{...upload.data,attachmentId:'file2'}))).status,'INVALID_TRANSITION');
+ sql("delete from naxa360_ref.business_access where tenant_id='A' and workspace_id='W' and actor_id='alice' and capability='documents'");
+ assert.equal((await call(read)).code,403);
 });
 await check('revoked workspace access blocks replay',async()=>{sql("delete from naxa360_ref.business_access where tenant_id='A' and actor_id='alice'");assert.equal((await call(party)).code,403)});
 console.log('NAXA360_BUSINESS_POSTGRES_PASS '+n);

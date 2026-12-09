@@ -2,6 +2,7 @@
 import {connect,readPublishedPolicies,createReferenceRepository} from '../api/postgres-reference.mjs';
 import {createCalculationHandler} from '../api/service.mjs';
 import {runWorkflowReference} from '../crm/workflow-worker-reference.mjs';
+import {attachmentActions,executeAttachment} from './document-attachment-reference.mjs';
 import {applyBusinessCommand,businessView} from './business-core.mjs';
 const id=v=>typeof v==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(v);
 const lit=v=>"convert_from(decode('"+Buffer.from(String(v),'utf8').toString('hex')+"','hex'),'UTF8')";
@@ -41,7 +42,7 @@ export function createBusinessActivationPort({roleFor}){
   return runWorkflowReference({role,tenantId:ctx.tenantId,customerId:q.partyId,productId:q.productId,asOf:ctx.now,publishedPolicies:true,activation:{workspaceId:ctx.workspaceId,policyId:q.policyId,version:q.version,actorId:ctx.actorId,rules:q.rules,maxSourceAgeDays:q.maxSourceAgeDays}});
  };
 }
-export function createBusinessRepository({role,projectionRoleFor,customerContext,preview,activateWorkflow}){
+export function createBusinessRepository({role,projectionRoleFor,customerContext,preview,activateWorkflow,attachmentKey,attachmentTtlSeconds}){
  if(!/^n360_business_[a-z0-9_]+$/.test(role)||typeof projectionRoleFor!=='function')throw Error('INVALID_REPOSITORY');
  return {async execute({tenantId,workspaceId,actorId,now,command}){
   const db=connect(role),where='tenant_id='+lit(tenantId)+' and workspace_id='+lit(workspaceId);
@@ -54,6 +55,7 @@ export function createBusinessRepository({role,projectionRoleFor,customerContext
    const objectGrants=row.access_mode==='scoped'?await db.json("select coalesce(jsonb_agg(jsonb_build_object('partyId',party_id,'capability',capability)),'[]'::jsonb) from naxa360_ref.business_object_grant where "+where+" and actor_id="+lit(actorId)):[];
    const eligibleOwners=row.access_mode==='scoped'&&capabilities.includes('portfolio-admin')?await db.json("select coalesce(jsonb_agg(actor_id order by actor_id),'[]'::jsonb) from naxa360_ref.business_access where "+where+" and capability='crm'"):[];
    const ctx={tenantId,workspaceId,actorId,now,capabilities,accessMode:row.access_mode,objectGrants,eligibleOwners};
+   if(command&&attachmentActions.has(command.action)){const result=await executeAttachment({db,state:row.state,ctx,command,key:attachmentKey,ttlSeconds:attachmentTtlSeconds});await db.query('commit');return result}
    const project=async (context,q)=>{
     // Scope-specific grant must be resolved by trusted server; no default broad projection role.
     const portRole=await projectionRoleFor(context,q);if(typeof portRole!=='string'||!/^n360_project_[a-z0-9_]+$/.test(portRole))throw Error('FORBIDDEN');
@@ -94,7 +96,7 @@ export function createBusinessHandler({authenticate,repository,clock=()=>new Dat
   return json(r.status==='FORBIDDEN'?403:200,r);
  }catch(e){
   const status=e.message;
-  const code=['FORBIDDEN','SELF_APPROVAL'].includes(status)?403:['NOT_FOUND'].includes(status)?404:['STALE_REVISION','ALREADY_EXISTS','ALREADY_PUBLISHED','ALREADY_ISSUED','IDEMPOTENCY_CONFLICT','DUPLICATE_SOURCE','PERIOD_ALREADY_ESTIMATED','TICKET_CLOSED','INVALID_TRANSITION','PUBLICATION_CONFLICT','PARTY_MERGED','MERGE_CHAIN','MERGE_KIND_MISMATCH','ALREADY_ASSIGNED','ALREADY_ESCALATED','SLA_NOT_BREACHED','WORKFLOW_BINDING_CONFLICT','PORTFOLIO_GROUP_LOCKED','ALREADY_ALLOCATED'].includes(status)?409:['CONFIGURATION_REQUIRED','DATA_UNAVAILABLE','INVALID_INPUT','INVALID_CONFIGURATION','INVALID_COMMISSION_CONFIGURATION','INVALID_COMMISSION_BANDS','INVALID_CALENDAR','CALENDAR_COVERAGE_REQUIRED','INVALID_ALLOCATION_CONFIGURATION','ALLOCATION_SCOPE_MISMATCH'].includes(status)?422:503;
+  const code=['FORBIDDEN','SELF_APPROVAL'].includes(status)?403:['NOT_FOUND'].includes(status)?404:['STALE_REVISION','ALREADY_EXISTS','ALREADY_PUBLISHED','ALREADY_ISSUED','IDEMPOTENCY_CONFLICT','DUPLICATE_SOURCE','PERIOD_ALREADY_ESTIMATED','TICKET_CLOSED','INVALID_TRANSITION','PUBLICATION_CONFLICT','PARTY_MERGED','MERGE_CHAIN','MERGE_KIND_MISMATCH','ALREADY_ASSIGNED','ALREADY_ESCALATED','SLA_NOT_BREACHED','WORKFLOW_BINDING_CONFLICT','PORTFOLIO_GROUP_LOCKED','ALREADY_ALLOCATED'].includes(status)?409:['CONFIGURATION_REQUIRED','DATA_UNAVAILABLE','INVALID_INPUT','INVALID_CONFIGURATION','INVALID_COMMISSION_CONFIGURATION','INVALID_COMMISSION_BANDS','INVALID_CALENDAR','CALENDAR_COVERAGE_REQUIRED','INVALID_ALLOCATION_CONFIGURATION','ALLOCATION_SCOPE_MISMATCH','INVALID_ATTACHMENT'].includes(status)?422:503;
   return json(code,{status:code===503?'SERVICE_UNAVAILABLE':status});
  }};
 }
