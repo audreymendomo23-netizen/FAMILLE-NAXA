@@ -13,7 +13,7 @@ class NativeP04StatusTest{
    override suspend fun refresh(){}
    override suspend fun references(scope:OutboxScope)=emptyList<CommandV2>()
    override suspend fun send(command:CommandV2):CommandV2Receipt?=null
-   override suspend fun p04Status(scope:OutboxScope):List<NativeP04Row>{if(revoked)session.value=null;return listOf(NativeP04Row(id(5),"folio","committed",90),NativeP04Row(id(6),"transfer","committed",90),NativeP04Row(id(7),"folio","committed",90),NativeP04Row(id(7),"folio","pending",90))}
+   override suspend fun p04Status(scope:OutboxScope):List<NativeP04Row>{if(revoked)session.value=null;return listOf(NativeP04Row(id(5),"folio","committed",90,s),NativeP04Row(id(6),"transfer","committed",90,s),NativeP04Row(id(7),"folio","committed",90,s),NativeP04Row(id(7),"folio","pending",90,s),NativeP04Row(id(8),"folio","committed",90,s.copy(siteId=id(9))))}
   }
   val p=NativeP04Status(host,s){100}
   assertEquals(listOf(id(5)),p.available().map{it.id})
