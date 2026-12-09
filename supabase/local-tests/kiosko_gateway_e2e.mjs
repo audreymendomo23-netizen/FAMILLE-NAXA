@@ -203,6 +203,14 @@ try{
  const optIn={...optOut,p_id:uid(180),p_enabled:true};await invoke('set_service_reminders',optIn);assert.equal((await invoke('service_reminder_center',p)).rows.length,1);await invoke('set_service_reminders',optOut);assert.equal((await invoke('service_reminder_center',p)).rows.length,1);
  const prepaid={...svc,p_id:uid(181),p_provider:'ENEO',p_name:'Recharge prépayée',p_recurring:false,p_lead:0,p_bps:0};await invoke('create_service',prepaid);await invoke('link_service_customer',{...link,p_id:uid(182),p_service:uid(181),p_account:'SYNTH-PREPAID-03',p_due:'',p_reminders:false});assert.equal((await invoke('service_reminder_center',p)).rows.length,1);
  console.log('PASS ENEO invoice reminder, consent opt-out/replay, prepaid no recurring reminder');
+ const staffLink={...p,p_id:uid(210),p_staff:staff,p_member:member};await invoke('link_staff_member',staffLink);assert.deepEqual(await invoke('link_staff_member',staffLink),await invoke('link_staff_member',staffLink));
+ const delegatedAgain={...grant,p_id:uid(211),p_expires:new Date(Date.now()+3600000).toISOString()};await invoke('grant_site_delegation',delegatedAgain);
+ query("update famille_core.role_assignments set status='suspended' where membership_id='"+member+"' and role_code='owner'");
+ const own=await review('workspace_records',{...p,p_section:'staff_self',p_limit:100});assert.equal(own.rows.length,1);assert.equal(own.rows[0].staff_id,staff);await assert.rejects(review('workspace_records',{...p,p_section:'staff',p_limit:100}));
+ const selfIn={...p,p_id:uid(212),p_staff:staff,p_kind:'in',p_version:2};const inReceipt=await review('post_self_attendance',selfIn);assert.equal(inReceipt.actor,reviewerId);assert.deepEqual(await review('post_self_attendance',selfIn),inReceipt);await assert.rejects(review('post_self_attendance',{...selfIn,p_id:uid(213),p_staff:uid(999)}));await assert.rejects(review('post_self_attendance',{...selfIn,p_id:uid(214),p_version:3}));
+ await review('post_self_attendance',{...selfIn,p_id:uid(215),p_kind:'out',p_version:3});await invoke('revoke_site_delegation',{...p,p_id:uid(211)});await assert.rejects(review('post_self_attendance',{...selfIn,p_id:uid(216),p_version:4}));
+ query("update famille_core.role_assignments set status='active' where membership_id='"+member+"' and role_code='owner'");
+ console.log('PASS self attendance linked account, own profile only, sequence, replay, role revocation');
  assert.equal(context.billing_orgs[0].org_id,org);
  query("update famille_core.subscriptions set status='expired' where organization_id='"+org+"' and app_id='"+app+"'");
  const expired=await readWorkspaceContext(invoke);assert.equal(expired.sites.length,0);assert.equal(expired.billing_orgs[0].org_id,org);assert.equal((await bridge.subscription()).workspace_allowed,false);

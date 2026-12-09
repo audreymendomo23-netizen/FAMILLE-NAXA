@@ -62,6 +62,11 @@ begin
  when 'attendance' then
   if not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
   select coalesce(jsonb_agg(to_jsonb(q)),'[]'::jsonb) into rows from (select e.event_id,s.name staff_name,e.kind,e.recorded_at,e.actor from kiosko_private.attendance_events e join kiosko_private.staff_profiles s on (s.org_id,s.app_id,s.site_id,s.staff_id)=(e.org_id,e.app_id,e.site_id,e.staff_id) where e.org_id=p_org and e.app_id=p_app and e.site_id=p_site order by e.recorded_at desc,e.event_id limit p_limit+1)q;
+ when 'staff_members' then
+  if not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
+  select coalesce(jsonb_agg(to_jsonb(q)),'[]'::jsonb) into rows from (select m.id member_id,i.display_name name from famille_core.memberships m join famille_core.identities i on i.user_id=m.user_id where m.organization_id=p_org and m.app_id=p_app and m.status='active' order by i.display_name,m.id limit p_limit+1)q;
+ when 'staff_self' then
+  select coalesce(jsonb_agg(to_jsonb(q)),'[]'::jsonb) into rows from (select s.staff_id,s.name,s.present,s.version from kiosko_private.staff_profiles s where s.org_id=p_org and s.app_id=p_app and s.site_id=p_site and kiosko_private.self_attendance_scope(p_org,p_app,p_site,s.staff_id) order by s.staff_id limit p_limit+1)q;
  else raise exception 'unknown_section' using errcode='22023';
  end case;
  return jsonb_build_object('org_id',p_org,'app_id',p_app,'site_id',p_site,'section',p_section,'truncated',jsonb_array_length(rows)>p_limit,'rows',case when jsonb_array_length(rows)>p_limit then rows-p_limit else rows end);

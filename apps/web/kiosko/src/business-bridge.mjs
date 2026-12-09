@@ -1,7 +1,9 @@
 import {validateArgs} from './rpc-transport.mjs';
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const sections=['products','suppliers','customers','staff','planning','pay','loyalty','journal','expenses','commissions','transfers','sales','settlements','declarations','declaration_policy','services','service_accounts','service_payments','attendance'];
+const sections=['products','suppliers','customers','staff','planning','pay','loyalty','journal','expenses','commissions','transfers','sales','settlements','declarations','declaration_policy','services','service_accounts','service_payments','attendance','staff_members','staff_self'];
 const writes={
+ link_staff_member:['event_id','p_id',{staff_id:'p_staff',member_id:'p_member'}],
+ post_self_attendance:['event_id','p_id',{staff_id:'p_staff',kind:'p_kind',expected_version:'p_version'}],
  set_service_reminders:['event_id','p_id',{account_id:'p_account',enabled:'p_enabled'}],
  create_service:['event_id','p_id',{provider:'p_provider',name:'p_name',recurring:'p_recurring',lead_days:'p_lead',commission_bps:'p_bps'}],
  link_service_customer:['event_id','p_id',{service_id:'p_service',customer_id:'p_customer',account_ref:'p_account',initial_due_on:'p_due',initial_reminders:'p_reminders'}],

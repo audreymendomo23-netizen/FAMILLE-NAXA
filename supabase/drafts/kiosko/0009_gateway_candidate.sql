@@ -298,6 +298,14 @@ begin
  if (select count(*) from jsonb_object_keys(p_args))<>6 or not p_args ?& array['p_org','p_app','p_site','p_id','p_account','p_enabled'] then raise exception 'invalid_args' using errcode='22023';end if;
  if jsonb_typeof(p_args->'p_org')<>'string' or jsonb_typeof(p_args->'p_app')<>'string' or jsonb_typeof(p_args->'p_site')<>'string' or jsonb_typeof(p_args->'p_id')<>'string' or jsonb_typeof(p_args->'p_account')<>'string' or jsonb_typeof(p_args->'p_enabled')<>'boolean' then raise exception 'invalid_arg_type' using errcode='22023';end if;
  return kiosko_private.set_service_reminders((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_id')::uuid,(p_args->>'p_account')::uuid,(p_args->>'p_enabled')::boolean);
+ when 'link_staff_member' then
+ if (select count(*) from jsonb_object_keys(p_args))<>6 or not p_args ?& array['p_org','p_app','p_site','p_id','p_staff','p_member'] then raise exception 'invalid_args' using errcode='22023';end if;
+ if jsonb_typeof(p_args->'p_org')<>'string' or jsonb_typeof(p_args->'p_app')<>'string' or jsonb_typeof(p_args->'p_site')<>'string' or jsonb_typeof(p_args->'p_id')<>'string' or jsonb_typeof(p_args->'p_staff')<>'string' or jsonb_typeof(p_args->'p_member')<>'string' then raise exception 'invalid_arg_type' using errcode='22023';end if;
+ return kiosko_private.link_staff_member((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_id')::uuid,(p_args->>'p_staff')::uuid,(p_args->>'p_member')::uuid);
+ when 'post_self_attendance' then
+ if (select count(*) from jsonb_object_keys(p_args))<>7 or not p_args ?& array['p_org','p_app','p_site','p_id','p_staff','p_kind','p_version'] then raise exception 'invalid_args' using errcode='22023';end if;
+ if jsonb_typeof(p_args->'p_org')<>'string' or jsonb_typeof(p_args->'p_app')<>'string' or jsonb_typeof(p_args->'p_site')<>'string' or jsonb_typeof(p_args->'p_id')<>'string' or jsonb_typeof(p_args->'p_staff')<>'string' or jsonb_typeof(p_args->'p_kind')<>'string' or jsonb_typeof(p_args->'p_version')<>'number' then raise exception 'invalid_arg_type' using errcode='22023';end if;
+ return kiosko_private.post_self_attendance((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_id')::uuid,(p_args->>'p_staff')::uuid,(p_args->>'p_kind')::text,(p_args->>'p_version')::bigint);
  else raise exception 'unknown_operation' using errcode='22023';
  end case;
 end;

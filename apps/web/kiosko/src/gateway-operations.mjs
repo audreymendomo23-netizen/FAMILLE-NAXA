@@ -1,5 +1,7 @@
 // Generated from exact 0001–0008 candidate signatures; not an authorization boundary.
 export const operations=Object.freeze({
+"link_staff_member":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_id":"uuid","p_staff":"uuid","p_member":"uuid"},
+"post_self_attendance":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_id":"uuid","p_staff":"uuid","p_kind":"text","p_version":"bigint"},
 "set_service_reminders":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_id":"uuid","p_account":"uuid","p_enabled":"boolean"},
 "create_service":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_id":"uuid","p_provider":"text","p_name":"text","p_recurring":"boolean","p_lead":"integer","p_bps":"integer"},
 "link_service_customer":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_id":"uuid","p_service":"uuid","p_customer":"uuid","p_account":"text","p_due":"text","p_reminders":"boolean"},
