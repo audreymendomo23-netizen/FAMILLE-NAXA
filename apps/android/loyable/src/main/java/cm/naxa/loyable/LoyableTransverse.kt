@@ -66,7 +66,20 @@ private fun eventId()=UUID.randomUUID().toString()
  LaunchedEffect(selected){if(selected.isNotBlank()){while(true){kotlinx.coroutines.delay(6000);try{val id=selected;val d=call("n6_call_list",data("ticket_id" to id)).rows().firstOrNull();if(selected==id)activeCall=d}catch(e:CancellationException){throw e}catch(_:Exception){activeCall=null}}}}
  Button(enabled=!busy,onClick={run{load();if(selected.isNotBlank())thread(selected)}}){Text(t[4])}
  if(s.role!="support"){
- listOf("account","rent","subscription","documents","maintenance","camera","technical").forEach{c->TextButton(onClick={category=c}){Text(c+if(c==category)" ✓" else "")}}
+ val categoryIds=listOf("account","rent","subscription","documents","maintenance","camera","technical")
+ val categoryLabels=when(locale){
+  "en"->listOf("Account","Rent","Subscription","Documents","Maintenance","Camera","Technical")
+  "ar"->listOf("الحساب","الإيجار","الاشتراك","المستندات","الصيانة","الكاميرا","الدعم التقني")
+  "ff-CM"->listOf("Konte","Njoɓdi","Abonnema","Ɗereeji","Moƴƴitugol","Kamera","Ballal")
+  else->listOf("Compte","Loyer","Abonnement","Documents","Maintenance","Caméra","Technique")
+ }
+ var categoryOpen by remember{mutableStateOf(false)}
+ Box(Modifier.fillMaxWidth()){
+  OutlinedButton(onClick={categoryOpen=true},modifier=Modifier.fillMaxWidth().testTag("living-support-category")){Text(t[32]+ " : "+categoryLabels[categoryIds.indexOf(category)])}
+  DropdownMenu(expanded=categoryOpen,onDismissRequest={categoryOpen=false}){
+   categoryIds.forEachIndexed{i,id->DropdownMenuItem(text={Text(categoryLabels[i])},onClick={category=id;categoryOpen=false})}
+  }
+ }
  OutlinedTextField(subject,{subject=it.take(160)},label={Text(t[8])},modifier=Modifier.fillMaxWidth().testTag("living-support-subject"));OutlinedTextField(message,{message=it.take(4000)},label={Text(t[9])})
  Button(enabled=!busy&&subject.trim().length>=3&&message.isNotBlank(),onClick={run{val d=call("n6_support_create",data("event_id" to eventId(),"category" to category,"subject" to subject,"message" to message));subject="";message="";load();thread(d.getString("id"))}}){Text(t[11])}
  }

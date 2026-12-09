@@ -441,8 +441,11 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
    if(role=="tenant"&&destination==1)rule.onNodeWithText("Signalements et interventions").assertIsNotDisplayed()
   }
   rule.onNodeWithTag("living-hero-"+role).assertIsDisplayed()
-  rule.onNodeWithTag("living-quick-1").performScrollTo().performClick()
+  rule.onNodeWithTag("living-quick-1").performScrollTo().assertIsDisplayed().assertIsEnabled().performClick()
   rule.waitForIdle()
+  // Fail at the actual routing boundary, before a hidden property form can satisfy readiness checks.
+  rule.onNodeWithTag("living-nav-1").assertIsSelected().assertIsDisplayed()
+  rule.onNodeWithTag("living-nav-0").assertIsNotSelected()
   rule.onNodeWithTag("living-route-heading-1",useUnmergedTree=true).assertExists()
   if(role=="owner"){
    // The property form is unique to the property module; assert the active route independently.

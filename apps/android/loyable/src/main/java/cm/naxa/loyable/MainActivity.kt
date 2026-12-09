@@ -144,19 +144,18 @@ class MainActivity:ComponentActivity(){
  var session by remember{mutableStateOf<NativeSession?>(null)}
  LaunchedEffect(lockGeneration,session?.member,session?.org){themeJob?.cancel();themeJob=null}
  var assistantOpen by remember(session?.org,session?.member,session?.device,lockGeneration){mutableStateOf(false)}
- var selectedNav by remember(session?.org,session?.member,session?.device,lockGeneration){mutableIntStateOf(0)}
+ var rootNavigation by remember(session?.org,session?.member,session?.device,lockGeneration){mutableStateOf(LivingRootNavigation())}
+ val selectedNav=rootNavigation.selected
  var dashboardPhoto by remember(session?.org,session?.member,session?.device,lockGeneration){mutableStateOf<Pair<androidx.compose.ui.graphics.ImageBitmap,String>?>(null)}
- var previousNav by remember(session?.org,session?.member,session?.device,lockGeneration){mutableIntStateOf(0)}
+ val previousNav=rootNavigation.previous
  var backProgress by remember(session?.org,session?.member,session?.device,lockGeneration){mutableFloatStateOf(0f)}
  var backDirection by remember{mutableIntStateOf(1)}
  val roleNav=session?.let{it.role in setOf("owner","tenant")&&!it.mustChange&&unlocked==localScope(it)&&it.expiresAt>System.currentTimeMillis()&&(it.role=="owner"||(it.discoveryCompleted&&it.tourCompleted))}==true
  val drawerState=key(roleNav,lockGeneration){rememberDrawerState(DrawerValue.Closed)}
  var notificationEpoch by remember(session?.org,session?.member,session?.device,lockGeneration){mutableIntStateOf(0)}
- var secondaryRequest by remember(session?.org,session?.member,session?.device,lockGeneration){mutableStateOf<Pair<String,Int>?>(null)}
- var secondarySerial by remember(session?.org,session?.member,session?.device,lockGeneration){mutableIntStateOf(0)}
+ val secondaryRequest=rootNavigation.request
  val directStack=remember(session?.org,session?.member,session?.device,lockGeneration){mutableStateListOf<LivingDirectDestination>()}
  val activeDirect=directStack.lastOrNull()
- fun requestSecondary(id:String){secondarySerial++;secondaryRequest=id to secondarySerial}
  var busy by remember{mutableStateOf(true)}
  var message by remember{mutableStateOf("")}
  var landlordFocus by remember{mutableStateOf<String?>(null)}
@@ -234,14 +233,15 @@ class MainActivity:ComponentActivity(){
  }
  val entryScroll=key(roleNav,selectedNav,lockGeneration){rememberScrollState()}
  val focusManager=LocalFocusManager.current
- fun navigateLiving(target:Int){directStack.clear();dashboardPhoto=null;secondaryRequest=null;if(target!=selectedNav){focusManager.clearFocus(force=true);previousNav=if(target==4)selectedNav.coerceIn(0,3) else 0;selectedNav=target}}
- fun completeLivingBack(){secondaryRequest=null;focusManager.clearFocus(force=true);selectedNav=previousNav;previousNav=0}
- fun openDirect(destination:LivingDirectDestination){if(!roleNav||session?.role?.let{destination.allowed(it)}!=true)return;focusManager.clearFocus(force=true);dashboardPhoto=null;secondaryRequest=null;if(directStack.lastOrNull()!=destination){if(destination in directStack){while(directStack.last()!=destination)directStack.removeAt(directStack.lastIndex)}else directStack.add(destination)}}
+ fun navigateLiving(target:Int,shortcut:String?=null){directStack.clear();dashboardPhoto=null;focusManager.clearFocus(force=true);rootNavigation=rootNavigation.navigate(target,shortcut)}
+ fun completeLivingBack(expectedRevision:Long){if(directStack.isNotEmpty()||rootNavigation.revision!=expectedRevision)return;focusManager.clearFocus(force=true);rootNavigation=rootNavigation.back(expectedRevision)}
+ fun openDirect(destination:LivingDirectDestination){if(!roleNav||session?.role?.let{destination.allowed(it)}!=true)return;focusManager.clearFocus(force=true);dashboardPhoto=null;rootNavigation=rootNavigation.clearRequest();if(directStack.lastOrNull()!=destination){if(destination in directStack){while(directStack.last()!=destination)directStack.removeAt(directStack.lastIndex)}else directStack.add(destination)}}
  fun closeDirect(){focusManager.clearFocus(force=true);if(directStack.isNotEmpty())directStack.removeAt(directStack.lastIndex)}
  BackHandler(enabled=roleNav&&activeDirect!=null&&!drawerState.isOpen&&!assistantOpen){closeDirect()}
  LaunchedEffect(roleNav,lockGeneration){drawerState.snapTo(DrawerValue.Closed)}
  PredictiveBackHandler(enabled=roleNav&&activeDirect==null&&selectedNav!=0&&!drawerState.isOpen&&!assistantOpen){events->
-  try{events.collect{event->backProgress=event.progress.coerceIn(0f,1f);backDirection=if(event.swipeEdge==0)1 else -1};completeLivingBack()}
+  val revisionAtStart=rootNavigation.revision
+  try{events.collect{event->if(rootNavigation.revision==revisionAtStart){backProgress=event.progress.coerceIn(0f,1f);backDirection=if(event.swipeEdge==0)1 else -1}};completeLivingBack(revisionAtStart)}
   finally{backProgress=0f}
  }
  LaunchedEffect(roleNav,selectedNav){if(roleNav)entryScroll.scrollTo(0)}
@@ -374,7 +374,7 @@ class MainActivity:ComponentActivity(){
      if(roleNav&&selectedNav==0&&!drawerState.isOpen&&!assistantOpen)dashboardPhoto=bitmap to description
     }
     if(owner)LoyableModule{OwnerRentPhoto(propertyState.data.value,locale,propertyState.busy.value)} else LoyableModule{TenantDossierSummary(tenantState,locale)}
-    LoyableModule{LivingQuickActions(owner,locale,onNavigate={route,id->navigateLiving(route);requestSecondary(id)})}
+    LoyableModule{LivingQuickActions(owner,locale,active=selectedNav==0&&activeDirect==null,onNavigate={route,id->if(rootNavigation.selected==0&&directStack.isEmpty())navigateLiving(route,id)})}
     
    }
   }
@@ -641,7 +641,7 @@ private fun loyableNavLabels(role:String,locale:String):List<String> = when(loca
  Icon(painterResource(res),contentDescription=null,modifier=Modifier.size(24.dp))
 }
 
-@Composable private fun LivingQuickActions(owner:Boolean,locale:String,onNavigate:(Int,String)->Unit){
+@Composable private fun LivingQuickActions(owner:Boolean,locale:String,active:Boolean,onNavigate:(Int,String)->Unit){
  val labels=when(locale){
   "en"->if(owner)listOf("Rent receipts","Add a property","Record an expense") else listOf("Rent","My home","Report a problem")
   "ar"->if(owner)listOf("إيصالات الإيجار","إضافة عقار","تسجيل مصروف") else listOf("الإيجار","مسكني","الإبلاغ عن مشكلة")
@@ -654,7 +654,7 @@ private fun loyableNavLabels(role:String,locale:String):List<String> = when(loca
    val interaction=remember{MutableInteractionSource()}
    val pressed by interaction.collectIsPressedAsState()
    val scale by animateFloatAsState(if(pressed&&android.animation.ValueAnimator.areAnimatorsEnabled()).97f else 1f,spring(dampingRatio=Spring.DampingRatioMediumBouncy),label="quick-action")
-   FilledTonalButton(onClick={val targets=if(owner)listOf(2 to "receipt",1 to "unit",2 to "expense") else listOf(2 to "rent",1 to "home",3 to "maintenance");val target=targets[i];onNavigate(target.first,target.second)},interactionSource=interaction,modifier=Modifier.fillMaxWidth().testTag("living-quick-"+i).graphicsLayer{scaleX=scale;scaleY=scale}){Text(label)}
+   FilledTonalButton(enabled=active,onClick={val targets=if(owner)listOf(2 to "receipt",1 to "unit",2 to "expense") else listOf(2 to "rent",1 to "home",3 to "maintenance");val target=targets[i];onNavigate(target.first,target.second)},interactionSource=interaction,modifier=Modifier.fillMaxWidth().testTag("living-quick-"+i).graphicsLayer{scaleX=scale;scaleY=scale}){Text(label)}
   }
  }
 }
