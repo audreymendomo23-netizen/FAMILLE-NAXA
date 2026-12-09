@@ -1,5 +1,7 @@
 package cm.naxa.loyable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -200,7 +202,15 @@ private fun b5Payload(fields:List<B5Field>,values:Map<String,String>):JSONObject
  if(busy&&!loaded)LivingListSkeleton()
  if(loaded&&rows.isEmpty())LivingStatePanel(LivingPanelState.EMPTY,b5Label(locale,"No results","Aucun résultat"),"")
  rows.forEach{r->LivingRecord{page.columns.forEach{(k,fr,eg)->if(r.has(k)&&!r.isNull(k)&&(r.opt(k) is String||r.opt(k) is Number))Text((b5Label(locale,eg,fr))+": "+r.optString(k),style=if(k in setOf("title","name","rent","amount"))MaterialTheme.typography.titleMedium else MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurface)};if(page.id=="market"){TextButton(enabled=!busy,onClick={run{detail=withContext(Dispatchers.IO){api.marketPublicDetail(r.getString("id"),UUID.randomUUID().toString())}}}){Text(if(locale=="ar")"عرض الإعلان" else if(en)"View listing" else "Voir l’annonce")}};if(page.id=="market")Text((if(locale=="ar")"مرجع الإعلان" else if(en)"Listing reference" else "Référence de l’annonce")+": "+r.getString("id"));if(s!=null&&page.id in setOf("listings","assisted")&&selected==r.getString("id")&&s.role in setOf("owner","publisher"))key(selected){LoyableAttachments(api,s,locale,"listing_photo",selected)};if(page.id=="messages"){val history=r.optJSONArray("messages");if(history!=null){Text(b5Label(locale,"Message history","Historique des messages"));for(i in 0 until history.length()){val msg=history.getJSONObject(i);Text((if(msg.optString("author_role")=="provider"){b5Label(locale,"Provider","Prestataire")}else{b5Label(locale,"Landlord","Bailleur")})+": "+msg.optString("body"));Text(msg.optString("created_at")+" — "+msg.optString("state"))}}};if(page.op=="n5_maintenance_inbox"&&s!=null)key(r.getString("id")){MaintenanceFollowup(api,s,locale,r.getString("id"))};if(page.actions.any{it.selected})TextButton(enabled=!busy,onClick={selected=r.getString("id");action=null;confirmed=false}){Text((b5Label(locale,"Select","Sélectionner"))+(if(selected==r.getString("id"))" ✓" else ""))}}}
- if(page.id=="market")detail?.let{d->key(d.getString("id")){MarketNativeDetail(api,d,locale){detail=null}}}
+ if(page.id=="market")detail?.let{d->key(d.getString("id")){
+  androidx.compose.ui.window.Dialog(onDismissRequest={detail=null},properties=androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth=false,securePolicy=androidx.compose.ui.window.SecureFlagPolicy.SecureOn)){
+   Surface(modifier=Modifier.fillMaxWidth(.94f).fillMaxHeight(.9f),shape=MaterialTheme.shapes.large){
+    Column(Modifier.verticalScroll(rememberScrollState()).testTag("living-market-detail-window")){
+     LivingDetailReveal{MarketNativeDetail(api,d,locale){detail=null}}
+    }
+   }
+  }
+ }}
  if(loaded){page.actions.filter{!it.selected||selected.isNotBlank()}.forEach{a->TextButton(enabled=!busy,onClick={action=a;values=emptyMap();confirmed=false}){Text(b5Label(locale,a.en,a.fr))}}
  action?.let{a->Text(b5Label(locale,a.en,a.fr));a.fields.forEach{f->B5Entry(f,values[f.key].orEmpty(),locale){values=values+(f.key to it);confirmed=false}};Row{Checkbox(checked=confirmed,onCheckedChange={confirmed=it});Text(b5Label(locale,"I confirm this action","Je confirme cette action"))}
  Button(enabled=!busy&&confirmed&&a.fields.all{f->val v=values[f.key].orEmpty();v.isNotBlank()&&(f.kind!="number"||(v.toLongOrNull()?:0)>0)},onClick={run{val input=b5Payload(a.fields,values);if(a.selected)input.put("record_id",selected);val k=a.op+input.toString();if(pendingKey!=k||pendingId.isEmpty()){pendingKey=k;pendingId=UUID.randomUUID().toString()};val result=call(a.op,input.put("event_id",pendingId).put("confirmed",true));pendingId="";pendingKey="";message=(b5Label(locale,"Action confirmed by server","Action confirmée par le serveur"))+": "+result.optString("state");try{load()}catch(e:CancellationException){throw e}catch(e:Exception){loaded=false;rows=emptyList();selected="";action=null}}}){Text(b5Label(locale,a.en,a.fr))};TextButton(onClick={action=null}){Text(b5Label(locale,"Cancel","Annuler"))}}}
