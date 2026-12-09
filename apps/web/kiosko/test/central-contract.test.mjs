@@ -22,3 +22,5 @@ test('billing history and claims do not grant workspace access',async()=>{
  assert.equal((await createBillingEvidence(org,async()=>c).claims())[0].status,'pending_manual_review');
  await assert.rejects(createBillingEvidence(org,async()=>({...c,activation_available:true})).claims());
 });
+
+test('stable billing event survives restart and is bound to canonical inputs and actor',async()=>{const {webcrypto}=await import('node:crypto');const org={orgId:s.orgId,appId:s.appId,userId:s.userId},a=createBillingEvidence(org,async()=>null),b=createBillingEvidence(org,async()=>null);const event=await a.stableEvent(u(11),'OM',' synth-claim-001 ',2000,webcrypto);assert.match(event,/^[0-9a-f]{8}-[0-9a-f]{4}-8[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);assert.equal(await b.stableEvent(u(11),'OM','SYNTH-CLAIM-001',2000,webcrypto),event);assert.notEqual(await b.stableEvent(u(11),'OM','SYNTH-CLAIM-001',2001,webcrypto),event);assert.notEqual(await createBillingEvidence({...org,userId:u(9)},async()=>null).stableEvent(u(11),'OM','SYNTH-CLAIM-001',2000,webcrypto),event)});
