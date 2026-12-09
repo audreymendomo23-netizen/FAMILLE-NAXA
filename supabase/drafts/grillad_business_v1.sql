@@ -16,7 +16,7 @@ select a.id,p.code,p.name,p.amount,p.cycle from famille_core.applications a cros
 ) p(code,name,amount,cycle) where a.code='grillad' on conflict(app_id,code) do nothing;
 create table grillad_private.items(
  id uuid primary key, org uuid not null, site uuid not null, name text not null check(length(name) between 1 and 160),
- family text not null check(family in ('Porc','Poulet','Poisson','Brochettes','Omelettes')),
+ family text not null check(family in ('Porc','Poulet','Poisson','Brochettes','Omelettes','Accompagnements')),
  price bigint not null check(price between 1 and 1000000000), cost bigint check(cost between 0 and 1000000000),
  cost_basis text not null default 'manual' check(cost_basis in ('manual','composition_estimate')),cost_components jsonb,cost_batch_units integer not null default 1 check(cost_batch_units between 1 and 1000000),
  adjustment_net bigint not null default 0,
@@ -379,7 +379,7 @@ begin
   d:=(p_payload->>'day')::date;n:=(p_payload->>'amount')::bigint;label:=p_payload->>'kind';reason:=btrim(p_payload->>'reason');
   if d is null or n is null or n not between 0 and 1000000000 or label is null or label not in ('seller','family','item') or reason is null or length(reason) not between 1 and 300 then raise exception 'GRILLAD_TARGET_INPUT' using errcode='22023';end if;
   if label='family' then
-   if coalesce(p_payload->>'subject','') not in ('Porc','Poulet','Poisson','Brochettes','Omelettes') then raise exception 'GRILLAD_TARGET_SUBJECT' using errcode='22023';end if;
+   if coalesce(p_payload->>'subject','') not in ('Porc','Poulet','Poisson','Brochettes','Omelettes','Accompagnements') then raise exception 'GRILLAD_TARGET_SUBJECT' using errcode='22023';end if;
   elsif label='item' then
    if not exists(select 1 from grillad_private.items i where i.id=(p_payload->>'subject')::uuid and i.org=p_org and i.site=p_site and i.active) then raise exception 'GRILLAD_TARGET_SUBJECT' using errcode='42501';end if;
   else
