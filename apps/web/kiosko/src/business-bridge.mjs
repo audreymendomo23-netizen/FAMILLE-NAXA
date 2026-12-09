@@ -4,7 +4,7 @@ const sections=['products','suppliers','customers','staff','planning','pay','loy
 const writes={
  set_service_reminders:['event_id','p_id',{account_id:'p_account',enabled:'p_enabled'}],
  create_service:['event_id','p_id',{provider:'p_provider',name:'p_name',recurring:'p_recurring',lead_days:'p_lead',commission_bps:'p_bps'}],
- link_service_customer:['event_id','p_id',{service_id:'p_service',customer_id:'p_customer',account_ref:'p_account',initial_due_on:'p_due',reminders:'p_reminders'}],
+ link_service_customer:['event_id','p_id',{service_id:'p_service',customer_id:'p_customer',account_ref:'p_account',initial_due_on:'p_due',initial_reminders:'p_reminders'}],
  declare_service_payment:['event_id','p_id',{account_id:'p_account',amount:'p_amount',reference:'p_reference',channel:'p_channel',occurred_on:'p_occurred',next_due:'p_next_due',expected_version:'p_version'}],
  review_service_payment:['event_id','p_id',{},null,'reviewer'],
  service_commission:['event_id','p_id',{commission_actual:'p_amount'},null,'commission_actor'],

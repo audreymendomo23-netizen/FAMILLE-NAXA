@@ -83,3 +83,4 @@ jobs:
           test -f apps/android/kiosko/build/test-results/testDebugUnitTest/TEST-cm.naxa.kiosko.NativeRecoveryPolicyTest.xml
           test -f apps/android/kiosko/build/test-results/testDebugUnitTest/TEST-cm.naxa.kiosko.NativeBusinessWritePolicyTest.xml
           test -f apps/android/kiosko/build/test-results/testDebugUnitTest/TEST-cm.naxa.kiosko.NativeExtendedWritePolicyTest.xml
+          test -f apps/android/kiosko/build/test-results/testDebugUnitTest/TEST-cm.naxa.kiosko.NativeServiceWritePolicyTest.xml
