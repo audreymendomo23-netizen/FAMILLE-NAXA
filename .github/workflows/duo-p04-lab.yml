@@ -7,6 +7,8 @@ on:
       - '.github/workflows/duo-p04-lab.yml'
       - 'packages/core-web/test/operations/duo-p04-lab.test.mjs'
       - 'packages/core-web/src/operations/duo-p04-status.mjs'
+      - 'packages/core-web/src/operations/duo-p04-status-source.mjs'
+      - 'packages/core-web/src/operations/duo-identity-postgres.mjs'
       - 'apps/web/naxa-hotel/server/room-qr-lab.mjs'
       - 'apps/web/naxa-hotel/server/booking-p04-lab.mjs'
       - 'apps/web/naxa-hotel/server/calendar-p04-lab.mjs'

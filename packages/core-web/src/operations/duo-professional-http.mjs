@@ -4,7 +4,7 @@ import {createWorkspaceDirectory} from './duo-workspace-directory.mjs';
 import {identityBusinessAuthorizer} from './duo-business-postgres.mjs';
 // Host factory: cookie resolver and pools are deliberately not provisioned by this module.
 export function createProfessionalHttp({appId,origin,authClient,issuer,pool,businessPool,readCredential,commandHandler,executeBusiness,loadP04Status,clock=Date.now}={}){
- const directory=createWorkspaceDirectory({appId,authClient,issuer,pool,businessPool,readCredential,clock});
+ const directory=createWorkspaceDirectory({appId,authClient,issuer,pool,businessPool,readCredential,enableP04Status:typeof loadP04Status==='function',clock});
  const json=(x,status=200)=>new Response(JSON.stringify(x),{status,headers:{'content-type':'application/json','cache-control':'no-store, private','x-content-type-options':'nosniff'}});
  return async req=>{
   const url=new URL(req.url);
@@ -13,7 +13,7 @@ export function createProfessionalHttp({appId,origin,authClient,issuer,pool,busi
    try{const a=await directory.access(req);if(!a)return json({status:'session_required'},401);
     if(typeof loadP04Status!=='function')return json({status:'unavailable'},503);
     const rows=await loadP04Status({scope:a.scope,session:a.session});
-    const current=await directory.access(req);if(!current||JSON.stringify(current.scope)!==JSON.stringify(a.scope)||current.session.expiresAt<=clock())return json({status:'session_required'},401);
+    const current=await directory.access(req);if(!current||JSON.stringify(current.scope)!==JSON.stringify(a.scope)||current.session.userId!==a.session.userId||current.session.deviceId!==a.session.deviceId||current.session.expiresAt<=clock())return json({status:'session_required'},401);
     const projected=projectP04Status({session:current.session,siteId:current.scope.siteId,rows,now:clock()});if(!projected)return json({status:'unavailable'},503);
     return json({siteId:current.scope.siteId,rows:projected});
    }catch{return json({status:'unavailable'},503)}

@@ -4,16 +4,17 @@ import {commandEnvelope} from './duo-command-contract.mjs';
 import {validBusinessCommand} from './duo-business-postgres.mjs';
 const uuid=x=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(x);
 const actions={'naxa-hotel':['room.transition','linen.transfer','reception.checkin','reception.checkout','night.close'],campus237:['teacher.transition','library.return','school.payment','transfer.repair']};
+const statusActions={'naxa-hotel':['folio','invoice','loyalty','event','group'],campus237:['portfolio','transfer','gate','bus','recovery','community']};
 const offline=new Set(['room.transition','linen.transfer','teacher.transition','library.return']);
 export const businessAction=(op,c)=>op==='reception'&&['checkin','checkout'].includes(c?.action)?'reception.'+c.action:op==='payment'?'school.payment':['night.close','transfer.repair'].includes(op)?op:null;
 const refKeys=['appId','organizationId','siteId','aggregateId','commandId','action','expectedVersion'];
 // Only a host's verified cookie/session store may supply credential and selected site; never query-string/client role.
-export function createWorkspaceDirectory({appId,authClient,issuer,pool,businessPool,readCredential,clock=Date.now}={}){
+export function createWorkspaceDirectory({appId,authClient,issuer,pool,businessPool,readCredential,enableP04Status=false,clock=Date.now}={}){
  if(!Object.hasOwn(actions,appId)||typeof readCredential!=='function'||typeof pool?.connect!=='function'||typeof businessPool?.connect!=='function')throw Error('DIRECTORY_CONFIGURATION');
  async function access(req){const credential=await readCredential(req,appId);if(!credential||!uuid(credential.organizationId)||!uuid(credential.siteId)||typeof credential.token!=='string')return null;
  const claims=await verifySupabaseClaims({client:authClient,token:credential.token,issuer,now:clock()});if(!claims)return null;
  const scope={appId,organizationId:credential.organizationId,siteId:credential.siteId},db=await pool.connect();const eligible=new Map();
- try{for(const action of actions[appId]){const s=await resolveIdentity(db,claims,{...scope,action},clock());if(s)eligible.set(action,s)}}finally{db.release()}
+ try{for(const action of [...actions[appId],...(enableP04Status?statusActions[appId].map(x=>'p04.read.'+x):[])]){const s=await resolveIdentity(db,claims,{...scope,action},clock());if(s)eligible.set(action,s)}}finally{db.release()}
  const sessions=[...eligible.values()];if(!sessions.length||sessions.some(s=>s.userId!==sessions[0].userId||s.deviceId!==sessions[0].deviceId))return null;
  return {scope,claims,token:credential.token,eligible,session:{...sessions[0],permissions:[...eligible.keys()],expiresAt:Math.min(...sessions.map(s=>s.expiresAt))}};
  }
