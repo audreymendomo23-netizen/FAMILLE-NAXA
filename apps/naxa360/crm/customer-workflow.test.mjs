@@ -41,4 +41,10 @@ check('reopen previously cancelled unsent occurrence',()=>assert.equal(reconcile
 check('foreign outbox row denied',()=>assert.throws(()=>reconcile([{...pending[0],tenantId:'B'}]),/INVALID_EXISTING_JOB/));
 check('invalid delay rejected',()=>assert.throws(()=>run({rules:[rule('bad','internal','owner',{delayDays:-1})]}),/INVALID_RULE/));
 check('rule modification updates pending without duplicating',()=>assert.equal(reconcile(pending,run({rules:[{...rules[0],version:2},...rules.slice(1)]}))[0].action,'REPLACE_PENDING'));
+check('calendar months use clamped anniversary then elapsed delay',()=>{
+ const c={...customer,sourceAsOf:'2026-04-30T12:00:00.000Z',relationship:{referenceId:'jan',at:'2026-01-31T12:00:00.000Z'}};
+ const p=policy({unit:'calendar_months',dormantAfter:3,inactiveAfter:5}),a='2026-04-30T12:00:00.000Z';
+ const r=run({customer:c,asOf:a,policies:[p],rules:[rule('owner')]});assert.equal(r.lifecycle.result.state,'dormant');assert.equal(r.jobs[0].dueAt,a);
+ assert.equal(run({customer:c,asOf:a,policies:[p],rules:[rule('owner','internal','owner',{delayDays:1})]}).jobs.length,0);
+});
 console.log('NAXA360_CUSTOMER_WORKFLOW_PASS '+n);

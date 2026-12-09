@@ -1,5 +1,5 @@
 // Reference CRM/retention/workflow planner. No external delivery, scheduler or storage.
-import {resolvePolicy,snapshot} from '../domain/domain.mjs';
+import {resolvePolicy,snapshot,lifecycleBoundary} from '../domain/domain.mjs';
 import {createHash} from 'node:crypto';
 const id=x=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(x);
 const date=x=>typeof x==='string'&&Number.isFinite(Date.parse(x))&&new Date(Date.parse(x)).toISOString()===x;
@@ -45,7 +45,7 @@ export function planCustomer({tenantId,customer,policies,rules,asOf,maxSourceAge
   const recipientId=r.recipient==='owner'?c.ownerId:r.recipient==='supervisor'?c.supervisorId:c.customerId;
   if(!recipientId)continue;
   const threshold=state==='dormant'?policy.payload.dormantAfter:policy.payload.inactiveAfter;
-  const due=Date.parse(ref.at)+(threshold+r.delayDays)*day;
+  const due=lifecycleBoundary(ref.at,threshold,policy.payload.unit)+r.delayDays*day;
   if(!Number.isFinite(due)||Math.abs(due)>8640000000000000)fail('INVALID_DUE');
   if(due>Date.parse(asOf))continue;
   // Stable occurrence across policy/rule revisions; a new significant reference starts a new occurrence.
