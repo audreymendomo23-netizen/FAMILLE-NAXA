@@ -1318,6 +1318,562 @@ export const launchDomains=[
         "type": "yes"
       }
     ]
+  },
+  {
+    "key": "landSearch",
+    "title": "Recherche de terrain sans exploitation",
+    "tab": "assistant",
+    "ids": [
+      "COACH-03",
+      "COACH-04",
+      "FARM-01"
+    ],
+    "fields": [
+      {
+        "key": "f0",
+        "label": "Région",
+        "type": "text"
+      },
+      {
+        "key": "f1",
+        "label": "Surface recherchée (m²)",
+        "type": "positive"
+      },
+      {
+        "key": "f2",
+        "label": "Mode",
+        "type": "choice",
+        "values": [
+          "rent",
+          "buy",
+          "partner"
+        ]
+      },
+      {
+        "key": "f3",
+        "label": "Budget FCFA",
+        "type": "nonnegative"
+      },
+      {
+        "key": "f4",
+        "label": "Référence de visite",
+        "type": "text"
+      }
+    ]
+  },
+  {
+    "key": "supplier",
+    "title": "Fournisseurs et approvisionnement",
+    "tab": "farm",
+    "ids": [
+      "FARM-05"
+    ],
+    "fields": [
+      {
+        "key": "f0",
+        "label": "Fournisseur (alias)",
+        "type": "text"
+      },
+      {
+        "key": "f1",
+        "label": "Produit",
+        "type": "text"
+      },
+      {
+        "key": "f2",
+        "label": "Lot",
+        "type": "text"
+      },
+      {
+        "key": "f3",
+        "label": "Date",
+        "type": "date"
+      },
+      {
+        "key": "f4",
+        "label": "Référence",
+        "type": "text"
+      }
+    ]
+  },
+  {
+    "key": "harvestGrade",
+    "title": "Qualité et pertes de récolte",
+    "tab": "farm",
+    "ids": [
+      "FARM-06",
+      "FACT-02"
+    ],
+    "fields": [
+      {
+        "key": "f0",
+        "label": "Lot",
+        "type": "harvest"
+      },
+      {
+        "key": "f1",
+        "label": "Grade",
+        "type": "choice",
+        "values": [
+          "A",
+          "B",
+          "C",
+          "rejected"
+        ]
+      },
+      {
+        "key": "f2",
+        "label": "Quantité contrôlée (g)",
+        "type": "positive"
+      },
+      {
+        "key": "f3",
+        "label": "Pertes (g)",
+        "type": "nonnegative"
+      },
+      {
+        "key": "f4",
+        "label": "Référence",
+        "type": "text"
+      }
+    ]
+  },
+  {
+    "key": "assetCost",
+    "title": "Carburant et amortissement",
+    "tab": "farm",
+    "ids": [
+      "FARM-09",
+      "EQP-01"
+    ],
+    "fields": [
+      {
+        "key": "f0",
+        "label": "Équipement",
+        "type": "equipment"
+      },
+      {
+        "key": "f1",
+        "label": "Date",
+        "type": "date"
+      },
+      {
+        "key": "f2",
+        "label": "Carburant (ml)",
+        "type": "nonnegative"
+      },
+      {
+        "key": "f3",
+        "label": "Coût FCFA",
+        "type": "nonnegative"
+      },
+      {
+        "key": "f4",
+        "label": "Amortissement FCFA",
+        "type": "nonnegative"
+      },
+      {
+        "key": "f5",
+        "label": "Référence",
+        "type": "text"
+      }
+    ]
+  },
+  {
+    "key": "animalCare",
+    "title": "Traitement animal et délai d’attente déclaré",
+    "tab": "farm",
+    "ids": [
+      "ANI-01",
+      "ANI-02"
+    ],
+    "fields": [
+      {
+        "key": "f0",
+        "label": "Cheptel",
+        "type": "herd"
+      },
+      {
+        "key": "f1",
+        "label": "Sujet",
+        "type": "text"
+      },
+      {
+        "key": "f2",
+        "label": "Référence vétérinaire",
+        "type": "text"
+      },
+      {
+        "key": "f3",
+        "label": "Date",
+        "type": "date"
+      },
+      {
+        "key": "f4",
+        "label": "Fin du délai déclaré",
+        "type": "date"
+      }
+    ]
+  },
+  {
+    "key": "pondWater",
+    "title": "Mesures de qualité d’eau",
+    "tab": "farm",
+    "ids": [
+      "AQUA-01"
+    ],
+    "fields": [
+      {
+        "key": "f0",
+        "label": "Cycle piscicole",
+        "type": "fishCycle"
+      },
+      {
+        "key": "f1",
+        "label": "Date",
+        "type": "date"
+      },
+      {
+        "key": "f2",
+        "label": "pH (centièmes)",
+        "type": "nonnegative"
+      },
+      {
+        "key": "f3",
+        "label": "Température (dixièmes °C)",
+        "type": "integer"
+      },
+      {
+        "key": "f4",
+        "label": "Oxygène (mg/L millièmes)",
+        "type": "nonnegative"
+      },
+      {
+        "key": "f5",
+        "label": "Référence",
+        "type": "text"
+      }
+    ]
+  },
+  {
+    "key": "focus",
+    "title": "Foyers sanitaires et prévention",
+    "tab": "farm",
+    "ids": [
+      "BIO-03",
+      "BIO-09",
+      "BIO-15"
+    ],
+    "fields": [
+      {
+        "key": "f0",
+        "label": "Dossier sanitaire",
+        "type": "case"
+      },
+      {
+        "key": "f1",
+        "label": "Date",
+        "type": "date"
+      },
+      {
+        "key": "f2",
+        "label": "Zone approximative",
+        "type": "text"
+      },
+      {
+        "key": "f3",
+        "label": "Nombre de sujets",
+        "type": "positive"
+      },
+      {
+        "key": "f4",
+        "label": "Consentement",
+        "type": "yes"
+      }
+    ]
+  },
+  {
+    "key": "traceLabel",
+    "title": "Étiquette et identifiant de lot",
+    "tab": "market",
+    "ids": [
+      "TRACE-01",
+      "TRACE-02"
+    ],
+    "fields": [
+      {
+        "key": "f0",
+        "label": "Lot",
+        "type": "harvest"
+      },
+      {
+        "key": "f1",
+        "label": "Référence étiquette",
+        "type": "text"
+      },
+      {
+        "key": "f2",
+        "label": "Date",
+        "type": "date"
+      }
+    ]
+  },
+  {
+    "key": "partialDelivery",
+    "title": "Livraison partielle et substitution",
+    "tab": "market",
+    "ids": [
+      "MKT-05",
+      "LOG-01"
+    ],
+    "fields": [
+      {
+        "key": "f0",
+        "label": "Commande",
+        "type": "order"
+      },
+      {
+        "key": "f1",
+        "label": "Quantité déclarée (g)",
+        "type": "positive"
+      },
+      {
+        "key": "f2",
+        "label": "Type",
+        "type": "choice",
+        "values": [
+          "partial",
+          "substitution"
+        ]
+      },
+      {
+        "key": "f3",
+        "label": "Référence",
+        "type": "text"
+      },
+      {
+        "key": "f4",
+        "label": "Date",
+        "type": "date"
+      }
+    ]
+  },
+  {
+    "key": "ballot",
+    "title": "Bulletin coopératif local",
+    "tab": "farm",
+    "ids": [
+      "FIN-05"
+    ],
+    "fields": [
+      {
+        "key": "f0",
+        "label": "Scrutin",
+        "type": "vote"
+      },
+      {
+        "key": "f1",
+        "label": "Membre",
+        "type": "member"
+      },
+      {
+        "key": "f2",
+        "label": "Choix",
+        "type": "choice",
+        "values": [
+          "yes",
+          "no",
+          "abstain"
+        ]
+      },
+      {
+        "key": "f3",
+        "label": "Date",
+        "type": "date"
+      }
+    ]
+  },
+  {
+    "key": "assessment",
+    "title": "Évaluation et mentorat",
+    "tab": "assistant",
+    "ids": [
+      "ACA-02",
+      "ACA-03",
+      "ACA-12"
+    ],
+    "fields": [
+      {
+        "key": "f0",
+        "label": "Module",
+        "type": "text"
+      },
+      {
+        "key": "f1",
+        "label": "Score (%)",
+        "type": "nonnegative"
+      },
+      {
+        "key": "f2",
+        "label": "Mentor (alias)",
+        "type": "text"
+      },
+      {
+        "key": "f3",
+        "label": "Référence",
+        "type": "text"
+      },
+      {
+        "key": "f4",
+        "label": "Date",
+        "type": "date"
+      }
+    ]
+  },
+  {
+    "key": "matching",
+    "title": "Préférences de mise en relation",
+    "tab": "assistant",
+    "ids": [
+      "JOB-03",
+      "EXP-01",
+      "EXP-03"
+    ],
+    "fields": [
+      {
+        "key": "f0",
+        "label": "Compétence",
+        "type": "text"
+      },
+      {
+        "key": "f1",
+        "label": "Localité",
+        "type": "text"
+      },
+      {
+        "key": "f2",
+        "label": "Disponibilité",
+        "type": "date"
+      },
+      {
+        "key": "f3",
+        "label": "Consentement",
+        "type": "yes"
+      }
+    ]
+  },
+  {
+    "key": "intervention",
+    "title": "Compte rendu d’intervention",
+    "tab": "assistant",
+    "ids": [
+      "SRV-01",
+      "EXP-05",
+      "EXP-07",
+      "EXP-10",
+      "EXP-11"
+    ],
+    "fields": [
+      {
+        "key": "f0",
+        "label": "Demande",
+        "type": "service"
+      },
+      {
+        "key": "f1",
+        "label": "Date",
+        "type": "date"
+      },
+      {
+        "key": "f2",
+        "label": "Compte rendu",
+        "type": "text"
+      },
+      {
+        "key": "f3",
+        "label": "Référence",
+        "type": "text"
+      }
+    ]
+  },
+  {
+    "key": "notification",
+    "title": "Préférences d’alerte et contact",
+    "tab": "assistant",
+    "ids": [
+      "UX-07",
+      "EXP-08"
+    ],
+    "fields": [
+      {
+        "key": "f0",
+        "label": "Canal",
+        "type": "choice",
+        "values": [
+          "in_app",
+          "email",
+          "push"
+        ]
+      },
+      {
+        "key": "f1",
+        "label": "Objet",
+        "type": "choice",
+        "values": [
+          "care",
+          "task",
+          "expert",
+          "weather"
+        ]
+      },
+      {
+        "key": "f2",
+        "label": "Consentement",
+        "type": "yes"
+      },
+      {
+        "key": "f3",
+        "label": "Date",
+        "type": "date"
+      }
+    ]
+  },
+  {
+    "key": "privacy",
+    "title": "Export et effacement — demande locale",
+    "tab": "assistant",
+    "ids": [
+      "SEC-03",
+      "SEC-05",
+      "EXP-09"
+    ],
+    "fields": [
+      {
+        "key": "f0",
+        "label": "Action",
+        "type": "choice",
+        "values": [
+          "export",
+          "erase",
+          "restrict"
+        ]
+      },
+      {
+        "key": "f1",
+        "label": "Motif",
+        "type": "text"
+      },
+      {
+        "key": "f2",
+        "label": "Confirmation",
+        "type": "yes"
+      },
+      {
+        "key": "f3",
+        "label": "Date",
+        "type": "date"
+      }
+    ]
   }
 ];
 const id=x=>typeof x==='string'&&/^[a-zA-Z0-9_-]{1,100}$/.test(x);
@@ -1327,7 +1883,7 @@ const canon=x=>Array.isArray(x)?x.map(canon):x&&typeof x==='object'?Object.fromE
 const reject=reason=>({ok:false,reason});
 export const dossiers=s=>s.launchDossiers??[];
 export function candidates(s,farmId,type){
- const key={plot:'plots',cycle:'cycles',herd:'herds',group:'groups',order:'orders',harvest:'events'}[type];
+ const key={plot:'plots',cycle:'cycles',herd:'herds',group:'groups',order:'orders',harvest:'events',equipment:'equipment',fishCycle:'fishCycles',case:'cases',member:'members'}[type];
  if(key)return (s[key]??[]).filter(x=>x.farmId===farmId&&(type!=='harvest'||x.type==='harvest'));
  return dossiers(s).filter(x=>x.farmId===farmId&&x.domain===type&&x.status!=='cancelled');
 }
@@ -1347,7 +1903,7 @@ export function applyLaunch(s,c){
  if(!s||s.schema!==1||!c||!['id','farmId','entityId'].every(k=>id(c[k]))||!Number.isSafeInteger(c.expectedVersion)||c.expectedVersion<0)return reject('INVALID_COMMAND');
  const old=s.outbox.find(e=>e.id===c.id);if(old)return JSON.stringify(canon(old.command))===JSON.stringify(canon(c))?{ok:true,state:s,duplicate:true}:reject('EVENT_ID_COLLISION');
  const p=c.payload??{},rows=dossiers(s),d=launchDomains.find(x=>x.key===p.domain);
- if(!d||!(d.key==='profile'?c.farmId==='personal':s.farms.some(x=>x.id===c.farmId)))return reject('INVALID_SCOPE');
+ if(!d||!(['profile','landSearch','notification','privacy'].includes(d.key)?c.farmId==='personal':s.farms.some(x=>x.id===c.farmId)))return reject('INVALID_SCOPE');
  let next;
  if(c.kind==='launch.create'){
   if(c.expectedVersion!==0||rows.some(x=>x.id===c.entityId)||!p.fields||Object.keys(p.fields).length!==d.fields.length||!d.fields.every(f=>validateField(s,c.farmId,f,p.fields[f.key])))return reject('INVALID_FIELDS');
@@ -1358,6 +1914,11 @@ export function applyLaunch(s,c){
   if(d.key==='payment'||d.key==='transport'){const order=candidates(s,c.farmId,'order').find(x=>x.id===v.f0);if(order.state==='cancelled'||d.key==='payment'&&v.f1!==order.totalXaf||d.key==='transport'&&v.f3<order.quantityG)return reject('ORDER_MISMATCH')}
   if(d.key==='warehouse'){const lot=candidates(s,c.farmId,'harvest').find(x=>x.id===v.f0);if(v.f3>lot.quantity)return reject('QUANTITY_EXCEEDS_LOT')}
   if(d.key==='journal'||d.key==='payment'){const ref=d.key==='journal'?v.f3:v.f2;if(rows.some(x=>x.farmId===c.farmId&&x.domain===d.key&&x.fields[d.key==='journal'?'f3':'f2']===ref&&x.status!=='cancelled'))return reject('DUPLICATE_REFERENCE')}
+  if(d.key==='harvestGrade'){const lot=candidates(s,c.farmId,'harvest').find(x=>x.id===v.f0);if(v.f2>lot.quantity||v.f3>v.f2)return reject('INVALID_GRADE')}
+  if(d.key==='animalCare'&&v.f4<v.f3||d.key==='pondWater'&&v.f2>1400||d.key==='assessment'&&v.f1>100)return reject('INVALID_RANGE');
+  if(d.key==='partialDelivery'){const order=candidates(s,c.farmId,'order').find(x=>x.id===v.f0);if(order.state==='cancelled'||v.f1>order.quantityG)return reject('ORDER_MISMATCH')}
+  if(d.key==='ballot'){const vote=candidates(s,c.farmId,'vote').find(x=>x.id===v.f0),member=candidates(s,c.farmId,'member').find(x=>x.id===v.f1);if(member.groupId!==vote.fields.f0||member.status!=='active'||rows.some(x=>x.domain==='ballot'&&x.farmId===c.farmId&&x.fields.f0===v.f0&&x.fields.f1===v.f1&&x.status!=='cancelled'))return reject('INVALID_BALLOT')}
+  if(d.key==='traceLabel'&&rows.some(x=>x.domain==='traceLabel'&&x.farmId===c.farmId&&x.fields.f1===v.f1&&x.status!=='cancelled'))return reject('DUPLICATE_LABEL');
   next=[...rows,{id:c.entityId,farmId:c.farmId,domain:d.key,fields:Object.fromEntries(d.fields.map(f=>[f.key,typeof v[f.key]==='string'?v[f.key].trim():v[f.key]])),status:'draft_local',version:1,verified:false,externalEffect:false}];
  }else if(c.kind==='launch.transition'){
   const x=rows.find(x=>x.id===c.entityId&&x.farmId===c.farmId&&x.domain===d.key);
@@ -1371,3 +1932,5 @@ export function financialDraftSummary(s,farmId){
  for(const x of dossiers(s).filter(x=>x.farmId===farmId&&x.domain==='journal'&&x.status!=='cancelled'))amounts[x.fields.f1]+=BigInt(x.fields.f2);
  return {declared:Object.fromEntries(Object.entries(amounts).map(([k,v])=>[k,v.toString()])),verified:false,posted:false};
 }
+
+export function localBallotSummary(s,farmId,voteId){const v=dossiers(s).find(x=>x.farmId===farmId&&x.domain==='vote'&&x.id===voteId&&x.status!=='cancelled');if(!v)return null;const counts={yes:0,no:0,abstain:0};for(const b of dossiers(s).filter(x=>x.farmId===farmId&&x.domain==='ballot'&&x.fields.f0===voteId&&x.status!=='cancelled'))counts[b.fields.f2]++;const total=counts.yes+counts.no+counts.abstain;return {counts,total,quorumReached:total>=v.fields.f3,official:false};}
