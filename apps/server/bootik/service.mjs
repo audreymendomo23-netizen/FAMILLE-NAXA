@@ -39,7 +39,7 @@ function normalizeMaster(kind,p){
 }
 // Pure Import 360 staging reuses the exact existing ERP partner normalization.
 export function previewPartnerFile(kind,source){return previewPartnerCsv(kind,source,normalizeMaster)}
-export function createBootikService(db,{now=Date.now,securityDb=null,provisionDb=null,provisionToken=null,activationKey=null,legalDocuments=[],requireLegalDocuments=false,authThrottle=/** @type {null|((identifier:string)=>Promise<boolean>)} */(null)}={}){
+export function createBootikService(db,{now=Date.now,securityDb=/** @type {null|{query:(q:string,p?:any[])=>Promise<{rows:any[]}>}} */(null),provisionDb=null,provisionToken=null,activationKey=/** @type {string|null} */(null),legalDocuments=/** @type {ReadonlyArray<{kind:string,locale:string,version:string,text:string}>} */([]),requireLegalDocuments=false,authThrottle=/** @type {null|((identifier:string)=>Promise<boolean>)} */(null)}={}){
  const attempts=new Map();
  // Legal content must be provided by the authorized BOOTIK owner, never borrowed from another brand.
  const invalidLegalDocument=d=>!d||!['terms','privacy'].includes(d.kind)||typeof d.version!=='string'||!d.version.trim()||d.version.length>80
