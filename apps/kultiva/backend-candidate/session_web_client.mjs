@@ -1,0 +1,12 @@
+import {createSessionController} from '../../web/kultiva/session-controller.mjs';
+const [base,token,siteId,organizationId,eventId,entityId]=process.argv.slice(2),scope={siteId,organizationId};
+const command={id:eventId,entityId,farmId:siteId,kind:'plot.create',expectedVersion:0,payload:{name:'Session fixture',areaM2:25}};
+const local={outbox:[{id:eventId,command,state:'local_only'}]};let saved=null;
+const openStore=async(s,actor)=>{if(actor!=='20000000-0000-4000-8000-000000000001')throw Error('actor binding');return {load:async()=>saved,save:async(e,n)=>{if((saved?.generation??0)!==e)return false;saved=n;return true}}};
+const c=createSessionController({base,scope,getToken:async()=>token,openStore});
+if((await c.session()).role!=='administrator'||!(await c.directory()).members.length)throw Error('session');
+const p=await c.preview(local);if(!p.ready||p.pending!==1)throw Error('preview');
+const r=await c.confirm(local);if(r.state!=='confirmed'||saved?.receipts.length!==1)throw Error('confirm');
+const again=await c.preview(local);if(again.observed!==1)throw Error('replay');await c.confirm(local);
+if(saved.generation!==1)throw Error('duplicate');c.close();
+console.log('AGRICOLTE session-bound Web controller preview, confirm and receipt recovery PASS');

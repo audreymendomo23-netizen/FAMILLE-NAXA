@@ -1,4 +1,5 @@
 import sys,subprocess,json,threading,urllib.request,urllib.error
+from uuid import uuid4
 from pathlib import Path
 from canonical_bridge import make_canonical_server
 container=sys.argv[1];root=Path(__file__).parent
@@ -27,5 +28,6 @@ try:
     call("/v1/roles/change",change,fixture["admin"],403)
     call("/v1/roles/change",{**change,"active":False,"expectedVersion":result["version"]},fixture["admin"])
     call("/v1/session",{"siteId":site},fixture["field"],403)
+    subprocess.run(["node",str(root/"session_web_client.mjs"),base,fixture["admin"],site,org,str(uuid4()),str(uuid4())],check=True,timeout=50)
     print("AGRICOLTE asymmetric identity verification, scoped role directory and immediate revocation PASS")
 finally:server.shutdown();server.server_close()
