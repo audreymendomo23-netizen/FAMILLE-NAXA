@@ -49,8 +49,10 @@ internal class TenantDossierReadState {
  val rows=shared.rows.value;val loaded=shared.loaded.value;val error=shared.error.value;val busy=shared.loading.value
  Surface(Modifier.fillMaxWidth(),shape=MaterialTheme.shapes.large,color=MaterialTheme.colorScheme.secondaryContainer){
   Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
-   Text(when(locale){"en"->"Rental records";"ar"->"الملفات الإيجارية";"ff-CM"->"Fiilde am";else->"Dossiers accessibles"},style=MaterialTheme.typography.labelLarge)
-   if(busy&&!loaded)LivingSkeletonBlock(Modifier.fillMaxWidth(.4f).height(40.dp)) else Text(if(loaded&&!error)rows.size.toString() else "—",style=MaterialTheme.typography.headlineLarge)
+   Text(when(locale){"en"->"Rental records";"ar"->"الملفات الإيجارية";"ff-CM"->"Fiilde am";else->"Dossiers accessibles"},style=MaterialTheme.typography.labelLarge,color=MaterialTheme.colorScheme.onSecondaryContainer)
+   if(busy&&!loaded)LivingSkeletonBlock(Modifier.fillMaxWidth(.4f).height(40.dp)) else Text(if(loaded&&!error)rows.size.toString() else "—",style=MaterialTheme.typography.headlineSmall,color=MaterialTheme.colorScheme.onSecondaryContainer)
+   if(error)Text(when(locale){"en"->"Information unavailable";"ar"->"المعلومات غير متاحة";"ff-CM"->"Heɓotaako";else->"Informations indisponibles"},style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSecondaryContainer)
+   else if(!loaded)Text(when(locale){"en"->if(busy)"Loading…" else "Not loaded yet";"ar"->if(busy)"جار التحميل…" else "لم يتم التحميل بعد";"ff-CM"->if(busy)"Nana loowa…" else "Heɓotaako";else->if(busy)"Chargement…" else "Non chargé"},style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSecondaryContainer)
    if(loaded&&!error&&rows.isEmpty())Text(when(locale){"en"->"No rental record";"ar"->"لا توجد ملفات إيجارية";"ff-CM"->"Alaa fiilde";else->"Aucun dossier locatif"})
   }
  }
