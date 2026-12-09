@@ -324,5 +324,41 @@
     "externalOrExecutionLimitMeansIncomplete": true,
     "policyPath": "AGENTS.md",
     "continuityPath": "docs/naxa-services/NAXA_SERVICES_CONTINUITY_2026-11-21.md"
+  },
+  "latestQualificationFollowup": {
+    "date": "2026-12-09",
+    "previousCandidate": "975992236fd688598839b83e22f9765e465b97ef",
+    "previousJobs": {
+      "success": 20,
+      "failure": 4,
+      "skipped": 1
+    },
+    "previousMatrix": "BLOCKED_COLLECTOR",
+    "candidateCommit": "47d0b6a3976b86ba66466f5e15f6df9b02fc5489",
+    "matrixRun": 48253454976,
+    "collectorJob": 148129271760,
+    "registryCheck": "SUCCESS",
+    "matrixStatus": "COLLECTING_EXACT_SHA_EVIDENCE",
+    "responsive": {
+      "criteria": [
+        "B6-03",
+        "B6-04"
+      ],
+      "fixCommit": "0e612434b06ddd9743d3db46e2860bd0a82d3887",
+      "testCommit": "688b2db71140adccff37bd3e2a618cbec3a61473",
+      "job": 148129272018,
+      "status": "IN_PROGRESS"
+    },
+    "residualGuard": {
+      "criterion": "B4-03",
+      "status": "replay",
+      "note": "Reviewed exception for mandatory replay evidence note; no promotion without exact SHA finance/SQL/replay/Compose markers. Other residual notes remain partial."
+    },
+    "externalReserves": [
+      "B5-08 exact deployed SHA absent; no deployment authorized",
+      "B6-06 independently approved signer fingerprint missing"
+    ],
+    "newPassScoped": null,
+    "coverageChanged": false
   }
 }
