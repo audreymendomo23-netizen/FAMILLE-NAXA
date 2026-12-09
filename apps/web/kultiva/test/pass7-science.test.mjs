@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {searchScience,scientificCorpus} from '../knowledge.mjs';
+test('scientific corpus preserves attribution and abstains',()=>{assert.equal(scientificCorpus.length,4);assert.ok(searchScience('photo vision').some(x=>x.id==='mohanty-2016'));assert.ok(searchScience('manioc Nuru').some(x=>x.id==='mrisho-2020'));assert.equal(searchScience('xyz abc').length,0);assert.ok(scientificCorpus.every(x=>x.url.startsWith('https://')&&x.scientificValidation===false))});

@@ -93,3 +93,8 @@ jobs:
         run: |
           set -euo pipefail
           cat apps/kultiva/backend-candidate/fixture-auth.sql apps/kultiva/backend-candidate/expert-read.sql apps/kultiva/backend-candidate/fixture-tests.sql | docker exec -i ${{ job.services.postgres.id }} psql -U postgres -d postgres -v ON_ERROR_STOP=1
+
+      - name: Isolated signed-token expert HTTP and observation sync qualification
+        run: python3 apps/kultiva/backend-candidate/isolated_bridge_test.py ${{ job.services.postgres.id }}
+      - name: Vision evaluation metrics fixture
+        run: python3 apps/kultiva/backend-candidate/vision_eval_test.py
