@@ -198,3 +198,6 @@ Verdict : huit périmètres engagés, incréments locaux qualifiés selon preuve
 
 ### Correction Chromium finale
 48315491540 FAILURE, job 148343634662 : timeout champ Montant FCFA dès ouverture. Audit du composant operations-panel : référence expandedCenter sans import (ajout précédent n'avait pas trouvé la chaîne d'import avec centralCatalog). Import ajouté et journalisation immédiate des erreurs JS navigateur ; aucun relâchement de recette. Relance par commit ; résultat à vérifier.
+
+### Dernier contrôle B42–B49
+48315740344 : 8/8 SUCCESS, après sélection références natives. Régression Chromium 48315491540 FAILURE : import expandedCenter absent dans operations-panel.tsx, corrigé c5fd0c3a, diagnostic pageerror renforcé. Aucun changement des assertions. Relances 48316162258 in_progress ; 48316162259 in_progress . Ne pas déclarer la dernière révision Chromium verte avant preuve. SMS exclus, aucun déploiement.

@@ -81,3 +81,6 @@ Rôle : Principal ERP Architecture, Financial Integrity & Multiplatform Engineer
 - 48315491540 : 0/1 jobs SUCCESS; chromium completed failure.
 - 48315740344 : 7/8 jobs SUCCESS; B08 Android native build and unit tests in_progress .
 Verdict : huit périmètres engagés, incréments locaux qualifiés selon preuves ci-dessus, fermeture globale non atteinte ; prioriser levée des réserves plutôt que multiplication des BULK.
+
+### Dernier contrôle B42–B49
+48315740344 : 8/8 SUCCESS, après sélection références natives. Régression Chromium 48315491540 FAILURE : import expandedCenter absent dans operations-panel.tsx, corrigé c5fd0c3a, diagnostic pageerror renforcé. Aucun changement des assertions. Relances 48316162258 in_progress ; 48316162259 in_progress . Ne pas déclarer la dernière révision Chromium verte avant preuve. SMS exclus, aucun déploiement.
