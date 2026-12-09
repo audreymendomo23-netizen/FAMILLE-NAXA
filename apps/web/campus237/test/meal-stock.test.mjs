@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {schoolMealStock} from '../src/meal-stock.mjs';
+const eq=assert.equal;const x={"meal":{"schoolId":"s","id":"m","recipeVersion":"v","status":"available"},"student":{"schoolId":"s","id":"st","active":true},"actor":{"schoolId":"s","id":"a","role":"canteen_agent"},"event":{"id":"e","mealId":"m","studentId":"st","badgeVerified":true},"entitlement":{"schoolId":"s","studentId":"st","mealId":"m","status":"authorized","alreadyServed":false,"allergenReview":"cleared"},"ingredients":[{"schoolId":"s","itemId":"i","recipeVersion":"v","version":1,"requiredMilli":100,"availableMilli":300,"eligibleLotVerified":true}]};
+test("meal stock exact",()=>(x=>eq(schoolMealStock(x).changes[0].debitMilli,100))(x));
+test("duplicate meal denied",()=>(x=>eq(schoolMealStock({...x,entitlement:{...x.entitlement,alreadyServed:true}}).reason,'MEAL_SCOPE'))(x));
+test("insufficient ingredient denied",()=>(x=>eq(schoolMealStock({...x,ingredients:[{...x.ingredients[0],availableMilli:50}]}).reason,'STOCK_REVIEW'))(x));

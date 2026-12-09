@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {professionalCall} from '../../src/operations/duo-professional-call.mjs';
+const eq=assert.equal;const x={"session":{"appId":"naxa-hotel","organizationId":"o","siteId":"s","id":"call","callerId":"u","recipientId":"a","contextRef":"t","version":1,"state":"ringing"},"actor":{"appId":"naxa-hotel","organizationId":"o","siteId":"s","id":"a"},"event":{"id":"e","expectedVersion":1,"action":"accept"},"grant":{"sessionId":"call","actorId":"a","siteId":"s","authorized":true,"adultVerified":true,"expiresAt":200},"provider":{"appId":"naxa-hotel","organizationId":"o","siteId":"s","id":"p","status":"approved","contractVerified":true,"privacyVerified":true,"costAuthorized":true},"now":100};
+test("recipient accepts without media connection",()=>(x=>eq(professionalCall(x).mediaConnected,false))(x));
+test("minor not authorized",()=>(x=>eq(professionalCall({...x,grant:{...x.grant,adultVerified:false}}).reason,'CALL_SCOPE'))(x));
+test("unapproved provider denied",()=>(x=>eq(professionalCall({...x,provider:{...x.provider,costAuthorized:false}}).reason,'CALL_PROVIDER_REQUIRED'))(x));

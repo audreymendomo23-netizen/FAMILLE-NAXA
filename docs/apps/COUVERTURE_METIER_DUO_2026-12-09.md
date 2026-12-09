@@ -4,7 +4,7 @@ Révision antérieure vérifiée f83d753752182eb4c4e5579daa0b86a43aef1d9c. CDC H
 | Hôtel §17 domaine | Acquis / nouveau | Reste ouvert |
 |---|---|---|
 | 1 Organisation | A identité, consolidation, licence | profil de droits configurable candidat construit; administration et autorisation serveur réelles |
-| 2 PMS | A réservation, tarification, chambre, clé; N réception | prolongation, changement, liste attente, no-show, registre légal |
+| 2 PMS | A réservation, tarification, chambre, clé, réception, prolongation, changement, liste attente/no-show candidats | registre légal et transactions effectives |
 | 3 Commercial | A groupes, salles | devis événement complet, contrats, participants |
 | 4 Distribution | A calendrier normalisé, projection, suggestion tarifaire | codec iCal date-only construit; synchronisation réseau/horaires/récurrences, demande publique candidate; publication catalogue et validation réelle du tarif |
 | 5 CRM | A historique, points, avis/plaintes/préférences, parrainage conditionnel | échange de points et tirage promotionnel candidats; campagnes, arbitrages et activation réelle |
@@ -12,16 +12,16 @@ Révision antérieure vérifiée f83d753752182eb4c4e5579daa0b86a43aef1d9c. CDC H
 | 7 Restauration | A folio ZIPPLE; N room service | registre petit-déjeuner par chambre construit; catalogue/menus et API ZIPPLE |
 | 8 Prestations | A portail 4 entrées, demande partenaire | API NAXA SERVICES et confirmation réelle |
 | 9 Économat | A stock/import/achats/transfert, lots/péremption, inventaire, réception partielle, règlement dette | rapprochement facture/commande/réception construit; écritures réelles |
-| 10 Maintenance | A intervention | calendrier préventif, coût consolidé |
+| 10 Maintenance | A intervention et maintenance préventive candidates | planification effective et coût consolidé |
 | 11 RH | A congé, planning, paie aperçu | pointage et passation candidats; dossiers, contrats, calcul social validé |
 | 12 Finance | A journal candidat, mouvements grand livre, résultat par département et contrôle budget | soldes d'ouverture, états officiels, fiscalité et clôtures |
 | 13 Caisse | A folio, reçu, nuit | calcul devis/proforma/facture, avoir et entreprise construits; paiements, numérotation et émission réelle |
 | 14 Audit | A versions/commandes | journal persistant, délégations et audit métier |
 | 15 Sécurité | A clés, incidents partiels | coffre et cycle incident candidats; liaison NAXA SECURITY et révocation réelle |
-| 16 Portail | A projection quatre entrées | QR réel et catalogue public |
+| 16 Portail | A projection quatre entrées et résolution QR candidate | génération/stockage et accès public réel |
 | 17 Énergie | N lecture compteur | coût estimé sur historique complet construit; reset et tableaux réels |
 | 18 BI/IA | A occupation/BI; N briefing | prévision demande, pricing, rapports soir/nuit |
-| 19 Livechat | N contrat support | échanges et pièces, présence, canal réel |
+| 19 Livechat | A contrat support et cycle chat/agents/pièces candidat | transport réel, présence, persistance |
 | 20 Support | N reprise draft ZIPPLE | projection de statut central construite; service central réel, escalade et SLA |
 
 | Campus chapitre | Acquis / nouveau | Reste ouvert |
@@ -29,13 +29,13 @@ Révision antérieure vérifiée f83d753752182eb4c4e5579daa0b86a43aef1d9c. CDC H
 | 2–4 Organisation/pédagogie | A droits candidats et consolidation | référentiels et profils de droits configurables candidats; calendriers, affectations et activation réelle |
 | 5–6 Enrol/identité | A parcours nominal, exceptions, réinscription, fratries | carte signée, parcours transfert final et transactions |
 | 7 Paiement | A allocation/reçu; N audit | intégrations opérateur, preuve OCR/SMS, corrections, reversement |
-| 8 Cours | A teacher session; N capsule | programme, devoirs, progression, capture vidéo, études supervisées |
+| 8 Cours | A teacher session, capsule, plans/devoirs, étude surveillée, récupération cumulative | progression complète et capture vidéo réelle |
 | 9 Grading | A publication/radar/bulletin, correction, revue scan normalisé, clôture candidate | OCR réel, publication officielle et recalcul temps réel |
 | 10–11 Family/Gate | A droits et scan | vrais liens familles, badge signé, révocation, notifications |
 | 12 Sécurité | N revue signal normalisé | connecteur caméra, zones, protocoles et alertes réelles |
 | 13 Vie scolaire | A présence, discipline, accès infirmerie par finalité et urgences | recours et mesures positives candidats construits; publication réelle et recettes |
-| 14–15 Communication | A modération; N messagerie | messages réels, appels, pièces, signalement/recours |
-| 16 Services | A cantine, bibliothèque, transport, internat, patrimoine, vente/retour boutique, réservation bibliothèque | repas/stock, incidents et transactions réelles |
+| 14–15 Communication | A modération, messagerie et contrat appel adulte | transport, média, signalement/recours et pièces réels |
+| 16 Services | A cantine, bibliothèque, transport, internat, patrimoine, vente/retour boutique, réservation bibliothèque | repas/stock candidat et cycle incident commun; transactions et intégrations réelles |
 | 17 Knowledge | A droits, catalogue filtré | acquisition/licences, indexation et téléchargement réel autorisé |
 | 18 Opportunities | A publication/candidature, calcul affiliation conditionnel | arbitrage et activation affiliation, catalogue et paiement réel |
 | 19/40/41 Transferts, livret, Finder | A moteurs | signature, transfert réel, retour dossier, visites/replanification |
@@ -88,3 +88,7 @@ Le questionnaire [QUESTIONNAIRE_ARBITRAGES_DUO_2026-12-09.md](https://github.com
 
 ### BULK métier — restauration, RH, achats, énergie, incidents, Family Premium (09/12/2026)
 Hôtel : registre petit-déjeuner par chambre (hypothèse matin suivant nuit jusqu'au départ, à paramétrer), coûts énergie/eau par période complète et barème approuvé, aucun reset compteur silencieux. Commun : pointage salarié sur affectation et identité vérifiées, rapprochement facture fournisseur/commande/réceptions avec quantités déjà facturées et prix exacts, cycle incident humain. Campus : résumé hebdomadaire factuel Premium, réemploi parent-access par catégorie et par enfant, aucune donnée non autorisée ni décision IA; pas de LLM ni audio. 18/18 cas JS isolés, dont 3 résumé avec double; 19 tests Node écrits, non exécutés. Recherche de donneurs par mots-clés sans résultat exploitable; réemploi direct du contrôle parental, autres règles additives adaptées aux contrats existants. Pas de transaction réelle, endpoint ou émission fiscale; aucun arbitrage du questionnaire présumé. Aucun déploiement, migration ou relance manuelle CI. Acquis conservés.
+
+
+### BULK métier — communications, QR public, cantine et contre-audit (09/12/2026)
+Commun : cycle Livechat avec affectation agent, participants, pièces contrôlées; appels professionnels avec accord du destinataire adulte et prestataire approuvé (aucun média/transport réel). Hôtel : résolution QR chambre opaque vers 4 entrées publiques, aucun droit séjour/folio. Campus : consommation d'ingrédients cantine conditionnée au repas et stock vérifiés. Contre-audit : correction récupération pédagogique cumulative avec séances distinctes et interdiction de dépasser minutes restantes; correction roue gratuite qui exigeait auparavant séjour clôturé, désormais entrée gratuite vérifiée indépendante d'achat, juridique et budget restent préalables. 15/15 cas JS isolés pour les cinq fonctions testées; 16 tests Node nouveaux dont 1 roue non exécuté; tests antérieurs adaptés, pas de preuve de recette réelle. Cumul intervention 33/33 contrôles isolés, 35 tests Node ajoutés. Les intégrations de communication, persistance, QR sécurisé et contrôle réel des autorisations restent à construire/raccorder. Aucun arbitrage du questionnaire présumé, pas de déploiement/migration/activation commerciale. Acquis préservés.

@@ -1,0 +1,10 @@
+// Adult professional call consent, provider contract and state transitions; no media service.
+export function professionalCall({session,actor,event,grant,provider,now}={}){
+ const id=x=>typeof x==='string'&&x.trim()===x&&x.length>0,fail=reason=>({status:'rejected',reason});
+ if(!session||!['id','appId','organizationId','siteId','callerId','recipientId','contextRef'].every(k=>id(session[k]))||!['naxa-hotel','campus237'].includes(session.appId)||session.callerId===session.recipientId||!Number.isSafeInteger(session.version)||session.version<0||!actor||!id(actor.id)||actor.appId!==session.appId||actor.organizationId!==session.organizationId||![session.callerId,session.recipientId].includes(actor.id)||!grant||grant.sessionId!==session.id||grant.actorId!==actor.id||grant.siteId!==session.siteId||grant.authorized!==true||grant.adultVerified!==true||!Number.isSafeInteger(grant.expiresAt)||!Number.isSafeInteger(now)||now<0||now>=grant.expiresAt||!event||!id(event.id)||event.expectedVersion!==session.version)return fail('CALL_SCOPE');
+ if(!provider||provider.status!=='approved'||provider.appId!==session.appId||provider.organizationId!==session.organizationId||provider.contractVerified!==true||provider.privacyVerified!==true||provider.costAuthorized!==true||!id(provider.id))return fail('CALL_PROVIDER_REQUIRED');
+ const rules={invite:['draft','ringing',session.callerId],accept:['ringing','accepted',session.recipientId],decline:['ringing','declined',session.recipientId],cancel:['ringing','cancelled',session.callerId]};
+ if(event.action==='end'&&session.state==='accepted')return {status:'ready_for_server_transaction',sessionId:session.id,eventId:event.id,expectedVersion:session.version,to:'ended',providerId:provider.id,recordingAllowed:false};
+ if(!Object.hasOwn(rules,event.action))return fail('TRANSITION_DENIED');const [from,to,who]=rules[event.action];if(session.state!==from||actor.id!==who)return fail('TRANSITION_DENIED');
+ return {status:'ready_for_server_transaction',sessionId:session.id,eventId:event.id,expectedVersion:session.version,to,providerId:provider.id,recordingAllowed:false,mediaConnected:false};
+}
