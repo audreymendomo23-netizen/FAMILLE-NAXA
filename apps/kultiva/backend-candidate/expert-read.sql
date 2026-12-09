@@ -56,5 +56,27 @@ create policy observation_access on agricolte_candidate.observations for select 
  exists(select 1 from agricolte_candidate.cases c where c.id=case_id and c.organization_id=observations.organization_id and
  ((c.owner_id=(select auth.uid()) and exists(select 1 from agricolte_candidate.memberships m where m.organization_id=c.organization_id and m.user_id=c.owner_id and m.active)) or (c.open and exists(select 1 from agricolte_candidate.grants g where g.case_id=c.id and g.organization_id=c.organization_id and g.observations_allowed))))
 );
--- Deliberately read-only. Trusted grant provisioning/revocation and delivery not yet implemented.
+-- Direct tables remain read-only; owner-controlled RPC candidates.
+create function agricolte_candidate.issue_grant(p_id uuid,p_case uuid,p_expert uuid,p_expires timestamptz,p_subject boolean,p_observations boolean)
+returns uuid language plpgsql security definer set search_path=pg_catalog as $
+declare c agricolte_candidate.cases%rowtype;
+begin
+ select * into c from agricolte_candidate.cases where id=p_case for update;
+ if not found or not c.open or c.owner_id is distinct from auth.uid() or not exists(select 1 from agricolte_candidate.memberships m where m.organization_id=c.organization_id and m.user_id=c.owner_id and m.active) then raise exception 'grant denied' using errcode='42501';end if;
+ if p_id is null or p_expires is null or p_expires<=now() or p_expires>now()+interval '30 days' or p_subject is null or p_observations is null or not (p_subject or p_observations) or not exists(select 1 from agricolte_candidate.experts e where e.user_id=p_expert and e.verified) then raise exception 'grant invalid' using errcode='22023';end if;
+ insert into agricolte_candidate.grants(id,case_id,organization_id,expert_id,expires_at,subject_allowed,observations_allowed) values(p_id,c.id,c.organization_id,p_expert,p_expires,p_subject,p_observations);
+ return p_id;
+end $;
+create function agricolte_candidate.revoke_grant(p_id uuid)
+returns boolean language plpgsql security definer set search_path=pg_catalog as $
+declare c agricolte_candidate.cases%rowtype;
+begin
+ select ca.* into c from agricolte_candidate.cases ca join agricolte_candidate.grants g on g.case_id=ca.id and g.organization_id=ca.organization_id where g.id=p_id for update of ca;
+ if not found or c.owner_id is distinct from auth.uid() or not exists(select 1 from agricolte_candidate.memberships m where m.organization_id=c.organization_id and m.user_id=c.owner_id and m.active) then raise exception 'grant denied' using errcode='42501';end if;
+ update agricolte_candidate.grants set revoked_at=now() where id=p_id and revoked_at is null;
+ return true;
+end $;
+revoke all on function agricolte_candidate.issue_grant(uuid,uuid,uuid,timestamptz,boolean,boolean),agricolte_candidate.revoke_grant(uuid) from public,anon,authenticated;
+grant execute on function agricolte_candidate.issue_grant(uuid,uuid,uuid,timestamptz,boolean,boolean),agricolte_candidate.revoke_grant(uuid) to authenticated;
+-- No live transport, notification or hosted deployment.
 commit;

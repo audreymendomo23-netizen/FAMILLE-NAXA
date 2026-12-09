@@ -137,3 +137,7 @@ CI 48299639431 (b88b2a15) : SUCCESS confirmé, Web et Android. CI 48299892626 (f
 ## Passe 4 — premier incrément multisource
 - CI 48299892626 et 48300199679 : SUCCESS constatés ; PostgreSQL jetable et recette E2E sur SHA de passe 3, pas de serveur hébergé.
 - 5/5 assertions nouvelles testées directement dans V8 sur knowledge.mjs préparé ; fichier Node pass4.test.mjs inclus dans glob npm existant. Qualification CI du nouveau SHA non encore attestée. 32 liens dont 5 vidéos, pas d'inférence, pas de copie de contenu tiers ni de validation scientifique.
+
+## Passe 4 approfondissement
+- 48301592754 : SUCCESS Web/Android/PostgreSQL jetable sur 96d7a9ef.
+- 4/4 tests directs V8 nouveaux : fiches, climat conflictuel, scope expert, sync. Tests Node/JUnit et fixtures RPC ajoutés, CI nouveau SHA non attestée au checkpoint. Aucun modèle, terrain, vrai JWT, appareil ou transport réel.

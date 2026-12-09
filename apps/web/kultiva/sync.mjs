@@ -34,3 +34,11 @@ export function localJournalAudit(entries){
  const seen=new Set();for(const e of entries){if(!e||typeof e.id!=='string'||!e.id||seen.has(e.id)||e.command?.id!==e.id||e.state!=='local_only')return {ok:false,reason:'INVALID_JOURNAL'};seen.add(e.id)}
  return {ok:true,pendingLocal:entries.length,transportConnected:false,acknowledged:0};
 }
+
+export function prepareScopedBatch(entries,scope,max=50){
+ if(!Number.isSafeInteger(max)||max<1||max>100)return {ok:false,reason:'INVALID_LIMIT'};
+ const q=validateQueue(entries,scope);if(!q.ok)return q;
+ const selected=new Set(q.pending.slice(0,max)),events=entries.filter(e=>selected.has(e.eventId)).sort((a,b)=>a.sequence-b.sequence);
+ if(events.some(e=>e.schemaVersion!==1||!uuid(e.farmId)||!uuid(e.aggregateId)||!Number.isSafeInteger(e.expectedVersion)||e.expectedVersion<0||e.command?.id!==e.eventId||e.command.farmId!==e.farmId||e.command.entityId!==e.aggregateId||e.command.expectedVersion!==e.expectedVersion))return {ok:false,reason:'INVALID_ENVELOPE'};
+ return {ok:true,events:JSON.parse(JSON.stringify(events)),transportConnected:false,acknowledged:0};
+}

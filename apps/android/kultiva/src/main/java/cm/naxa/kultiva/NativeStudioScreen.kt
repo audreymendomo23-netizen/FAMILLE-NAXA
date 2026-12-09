@@ -32,6 +32,8 @@ private fun sid()=UUID.randomUUID().toString()
     fun submit(c:FarmCommand){if(!enabled||busy)return;busy=true;scope.launch{try{error=commit(c)}finally{busy=false}}}
     LazyColumn(contentPadding=PaddingValues(16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
         item{Text("AGRICOLTE — Assistant",style=MaterialTheme.typography.headlineMedium);Text("Carnet local, aucun diagnostic ni modèle biologique validé.");OutlinedButton(onClick=openTwin){Text("Ouvrir Farm Twin")};error?.let{Text(it,color=MaterialTheme.colorScheme.error)}}
+        item{Text("Fiches pratiques AGRICOLTE",style=MaterialTheme.typography.titleLarge);Text("Guides de documentation hors connexion, non validés scientifiquement.")}
+        items(NativeKnowledge.cards,key={"knowledge-"+it.topic}){c->Card{Column(Modifier.padding(12.dp)){Text(c.title);c.steps.forEach{Text(it)};Text("Sources externes (connexion requise)");c.sources.forEach{Text(it)}}}}
         item{Text("Laboratoire — germination hypothétique",style=MaterialTheme.typography.titleLarge)}
         items(s.farms,key={"farm-"+it.id}){f->OutlinedButton(onClick={farmId=f.id}){Text((if(farmId==f.id)"✓ " else "")+f.name)}}
         item{

@@ -44,3 +44,23 @@ do $$ begin if exists(select 1 from agricolte_candidate.subjects) or exists(sele
 reset role;
 do $$ begin if has_schema_privilege('anon','agricolte_candidate','USAGE') then raise exception 'anonymous access';end if;end $$;
 select 'AGRICOLTE isolated expert RLS PASS' as result;
+
+set role authenticated;
+select set_config('request.jwt.claim.sub','20000000-0000-4000-8000-000000000002',false);
+do $$ begin
+ begin perform agricolte_candidate.issue_grant('50000000-0000-4000-8000-000000000009','40000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000001',now()+interval '1 day',true,false);raise exception 'cross-org grant accepted';exception when insufficient_privilege then null;end;
+end $$;
+select set_config('request.jwt.claim.sub','20000000-0000-4000-8000-000000000001',false);
+select agricolte_candidate.issue_grant('50000000-0000-4000-8000-000000000009','40000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000001',now()+interval '1 day',true,false);
+select set_config('request.jwt.claim.sub','30000000-0000-4000-8000-000000000001',false);
+do $$ begin
+ if (select count(*) from agricolte_candidate.subjects)<>1 or exists(select 1 from agricolte_candidate.observations) then raise exception 'RPC scope';end if;
+ begin perform agricolte_candidate.revoke_grant('50000000-0000-4000-8000-000000000009');raise exception 'expert revoked grant';exception when insufficient_privilege then null;end;
+end $$;
+select set_config('request.jwt.claim.sub','20000000-0000-4000-8000-000000000001',false);
+select agricolte_candidate.revoke_grant('50000000-0000-4000-8000-000000000009');
+select agricolte_candidate.revoke_grant('50000000-0000-4000-8000-000000000009');
+select set_config('request.jwt.claim.sub','30000000-0000-4000-8000-000000000001',false);
+do $$ begin if exists(select 1 from agricolte_candidate.subjects) then raise exception 'RPC revoked grant visible';end if;end $$;
+reset role;
+do $$ begin if has_function_privilege('anon','agricolte_candidate.revoke_grant(uuid)','EXECUTE') then raise exception 'anonymous RPC';end if;end $$;

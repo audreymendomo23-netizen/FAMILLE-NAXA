@@ -9,7 +9,10 @@ export function farmBrain(s,farmId,asOf){
  if(x.health.alerts)add('health',0,x.health.alerts,'Examiner les alertes sanitaires et demander un avis qualifié.',topicSources('health'));
  if(x.health.due)add('care',1,x.health.due,'Réaliser les observations de suivi à échéance.');
  if(x.production.overdueTasks)add('plans',1,x.production.overdueTasks,'Examiner les tâches agricoles à échéance.');
- if(!x.geo.lastWeatherDate&&!x.geo.importedClimateDays)add('climate',2,0,'Obtenir des données météo datées avant une décision sensible.',topicSources('climate'));
+ if((!x.geo.lastWeatherDate||x.geo.weatherAgeDays>7)&&!climateWindow(s,farmId,asOf,7)?.complete)add('climate',2,0,'Obtenir des données météo datées avant une décision sensible.',topicSources('climate'));
+ if(x.livestock.heads!=='0'&&!x.livestock.identifiedAnimals)add('animal',2,x.livestock.heads,'Vérifier le suivi et l’identification du cheptel.',topicSources('animal'));
+ if(x.aquaculture.fish!=='0'&&!x.aquaculture.waterRecords)add('aquaculture',2,x.aquaculture.fish,'Consigner les observations du bassin.',topicSources('aquaculture'));
+ if(x.lab.running&&!x.lab.declaredMeasurements)add('research',2,x.lab.running,'Documenter les mesures distinctes des simulations.',topicSources('research'));
  if(x.production.nurseryPlants!=='0')add('nursery',2,x.production.nurseryPlants,'Vérifier les transferts de plants et le calendrier du cycle.');
  return {farmId,asOf,actions:actions.sort((a,b)=>a.priority-b.priority),mode:'local_rules',requiresHumanDecision:true,diagnosis:null,verified:false};
 }
@@ -25,7 +28,7 @@ export function coachContext(project,question,s){
 }
 export function expertProjection(s,farmId,grantId,asOf){
  const g=(s.grants??[]).find(x=>x.id===grantId&&x.farmId===farmId),c=g&&(s.cases??[]).find(x=>x.id===g.caseId&&x.farmId===farmId);
- if(!g||g.status!=='draft_local'||!c||c.status!=='open'||c.mode!=='expert'||typeof asOf!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(asOf)||!Number.isFinite(Date.parse(asOf))||asOf<c.date||asOf>g.expires)return null;
+ if(!g||!Array.isArray(g.fields)||!g.fields.length||g.fields.some(f=>!['subject','observations'].includes(f))||g.status!=='draft_local'||!c||c.status!=='open'||c.mode!=='expert'||typeof asOf!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(asOf)||!Number.isFinite(Date.parse(asOf))||new Date(asOf).toISOString().slice(0,10)!==asOf||asOf<c.date||asOf>g.expires)return null;
  const data={};if(g.fields.includes('subject'))data.subject=c.subject;
  if(g.fields.includes('observations'))data.observations=(s.careEvents??[]).filter(x=>x.farmId===farmId&&x.caseId===c.id&&x.date<=asOf).map(x=>({date:x.date,type:x.type,severity:x.severity,note:x.note}));
  return {data,localPreview:true,remoteAccess:false,notificationSent:false};
@@ -35,4 +38,12 @@ export function nasaRequest({lat,lon,start,end,asOf,consent}={}){
  if(consent!==true||!Number.isFinite(lat)||Math.abs(lat)>90||!Number.isFinite(lon)||Math.abs(lon)>180||![start,end,asOf].every(day)||start>end||end>asOf||(Date.parse(end)-Date.parse(start))/86400000>365)return null;
  // Round to approx 0.1 degree; not an exact farm location. User initiates link.
  return 'https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M,PRECTOTCORR&community=AG&longitude='+lon.toFixed(1)+'&latitude='+lat.toFixed(1)+'&start='+start.replaceAll('-','')+'&end='+end.replaceAll('-','')+'&format=JSON';
+}
+
+export function climateWindow(s,farmId,asOf,days=7){
+ const date=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;
+ if(!date(asOf)||!Number.isSafeInteger(days)||days<1||days>31||!s?.farms?.some(f=>f.id===farmId))return null;
+ const start=new Date(Date.parse(asOf)-(days-1)*86400000).toISOString().slice(0,10),rows=new Map(),conflicts=new Set();
+ for(const g of s.climateDays??[]){if(g.farmId!==farmId||!Array.isArray(g.rows))continue;for(const r of g.rows){if(!date(r.date)||r.date<start||r.date>asOf||!Number.isSafeInteger(r.temperatureDeciC)||r.temperatureDeciC< -1000||r.temperatureDeciC>800||!Number.isSafeInteger(r.rainMicromm)||r.rainMicromm<0||r.rainMicromm>2000000)continue;const p=rows.get(r.date);if(p&&(p.temperatureDeciC!==r.temperatureDeciC||p.rainMicromm!==r.rainMicromm))conflicts.add(r.date);else rows.set(r.date,r);}}
+ for(const d of conflicts)rows.delete(d);return {start,end:asOf,days,observed:rows.size,missing:days-rows.size,conflicts:conflicts.size,rainMicromm:[...rows.values()].reduce((n,x)=>n+x.rainMicromm,0),complete:rows.size===days,verifiedSource:false,forecast:false};
 }
