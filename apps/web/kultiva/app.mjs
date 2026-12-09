@@ -37,6 +37,15 @@ let agriculture=initial();let candidateSession=null;
 // Explicit host integration, never a persisted or fabricated login.
 export function connectCandidateSession(config){candidateSession?.close();candidateSession=config?createSessionController(config):null;render();}
 const main=document.querySelector('main'), status=document.querySelector('#status'), dialog=document.querySelector('#task-dialog'), input=document.querySelector('#task-title');
+// Reserve the measured mobile navigation and status area, including enlarged text.
+const nav=document.querySelector('nav');
+function measureMobileChrome(){
+ const root=document.documentElement;
+ root.style.setProperty('--mobile-nav-height',Math.ceil(nav.getBoundingClientRect().height)+'px');
+ root.style.setProperty('--mobile-status-height',Math.ceil(status.getBoundingClientRect().height)+'px');
+}
+if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(measureMobileChrome);observer.observe(nav);observer.observe(status)}
+window.addEventListener('resize',measureMobileChrome);measureMobileChrome();
 let language='fr';try{language=shellLanguage(localStorage.getItem('agricolte-shell-language'))}catch{}let words=translateShell(document,language);
 document.querySelector('#shell-language').onchange=e=>{language=shellLanguage(e.target.value);try{localStorage.setItem('agricolte-shell-language',language)}catch{}words=translateShell(document,language);render();network()};
 document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();main.focus();main.scrollIntoView({block:'start'})});

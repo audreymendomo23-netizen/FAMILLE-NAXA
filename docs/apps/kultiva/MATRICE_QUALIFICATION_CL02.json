@@ -4565,7 +4565,7 @@
   ],
   "lastClosureReview": {
     "date": "2026-12-09",
-    "baseSha": "99cb10f8b2f992d51cab2379346a4f5488f00114",
+    "baseSha": "7c0ab3ec433b1fca55ae1babe3e4aec04c04b821",
     "verdict": "OPEN",
     "inventory": 76,
     "candidateEvidenceRequirements": 76,
@@ -4578,18 +4578,18 @@
     "priorAndroidFailure": "Maven HTTP 429 dependency resolution",
     "priorInstrumentedRun": 48342979415,
     "priorInstrumentedStatus": "in_progress",
-    "latestRun": 48399252982,
-    "latestStatus": "pending",
+    "latestRun": 48400057252,
+    "latestStatus": "in_progress",
     "qualificationRule": "Candidate association is not coverage of every subcriterion; verify exact revision, role, UI, replay and scope before green.",
     "correctedWebRun": 48352823334,
     "correctedWebTestsPassed": 177,
     "correctedWebTestsTotal": 177,
     "correctedWebBrowserStatus": "failure",
     "correctedWebBrowserFailure": "Strict locator ambiguity: farm h2 and two h3 sections; target exact level 2, preserve visibility assertions.",
-    "latestWebPassed": 180,
-    "latestWebTotal": 180,
+    "latestWebPassed": 183,
+    "latestWebTotal": 183,
     "latestWebFailure": "cl02_exchange.test.mjs:9 reads optional orders before first market command; use marketState projection; keep no-mutation and atomicity assertions",
-    "latestAndroidStatus": "success",
+    "latestAndroidStatus": "in_progress",
     "latestAndroidJob": 148487135603,
     "latestInstrumentedStatus": "in_progress",
     "latestInstrumentedJob": 148495706383,
@@ -4599,6 +4599,17 @@
     "newTestsPending": true,
     "reviewedContractRequirements": 76,
     "priorQualifiedRun": 48396207326,
-    "gatePolicy": "No promotion from collective success or document review; require exact SHA and all applicable individual gates."
+    "gatePolicy": "No promotion from collective success or document review; require exact SHA and all applicable individual gates.",
+    "latestWebJob": 148646968786,
+    "priorParityRun": 48398393442,
+    "priorParityGeneralJobs": "5/5 success",
+    "priorParityAndroidJob": 148641041406,
+    "priorParityInstrumentedStatus": "in_progress",
+    "priorCancelledRun": 48399252982,
+    "priorCancelledAndroidStatus": "cancelled",
+    "crossCuttingQualification": {
+      "G2": "Web 100 synthetic offline operations passed; new Room test 100 persistent operations and four reopen checkpoints added; real 72h not demonstrated.",
+      "G3": "Web shell 360/768/1200 and keyboard passed previously; new 200% text reflow proxy and native large font navigation/profile scroll added, not yet qualified; TalkBack/device and full translation remain open."
+    }
   }
 }

@@ -20,6 +20,24 @@ with sync_playwright() as p:
     for width in (360,768,1200):
         page.set_viewport_size({"width":width,"height":800})
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    # Root text scaling to 200% is a reproducible reflow proxy, not a screen-reader or actual browser zoom test.
+    page.add_style_tag(content="html{font-size:200%!important}")
+    for width in (360,768,1200):
+        page.set_viewport_size({"width":width,"height":800})
+        for tab in ("Aujourd’hui","Exploitation","Marché","Assistant"):
+            page.get_by_role("link",name=tab,exact=True).click()
+            expect(page.locator("main")).to_be_visible()
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),(width,tab)
+            for link in page.locator("nav a").all():
+                expect(link).to_be_visible()
+            if width<840:
+                page.wait_for_function("""()=>{const n=document.querySelector('nav').getBoundingClientRect(),s=document.querySelector('#status').getBoundingClientRect();return s.bottom<=n.top+1}""")
+    page.locator(".skip").focus()
+    page.keyboard.press("Enter")
+    assert page.evaluate("document.activeElement.id")=="main"
+    page.evaluate("document.querySelectorAll('style').forEach(s=>{if(s.textContent==='html{font-size:200%!important}')s.remove()})")
+    page.get_by_role("link",name="Aujourd’hui",exact=True).click()
+    print("AGRICOLTE shell 200% root text reflow, navigation and keyboard proxy PASS")
     ctx.set_offline(True)
     page.reload()
     expect(page.get_by_role("link",name="Aujourd’hui")).to_be_visible()

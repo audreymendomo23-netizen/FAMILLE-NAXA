@@ -6,3 +6,13 @@
 
 /* CL01: avoid overflow on narrow screens and at enlarged text. */
 header{flex-wrap:wrap}.brand{min-width:0;overflow-wrap:anywhere}.header-actions{flex-wrap:wrap;align-items:center}.language{display:flex;align-items:center;gap:4px;font-size:.8rem}.language select{font:inherit;min-height:44px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px}.language-note{flex-basis:100%;font-size:.75rem;color:var(--muted);margin:0}.panel,.journal,.tile{overflow-wrap:anywhere}nav .nav-label{font-size:inherit;padding:0;border-radius:0;line-height:1.2;text-align:center;background:none!important}nav span[aria-hidden=true]{padding-inline:clamp(6px,3vw,18px)}.panel input[type=checkbox],.panel input[type=radio]{display:inline-block;width:24px;min-height:24px;height:24px;accent-color:var(--primary)}.panel textarea{max-width:100%;width:100%;font:inherit;background:var(--bg);color:var(--ink)}button:disabled{cursor:not-allowed;opacity:.65}main:focus{outline:none}main:focus-visible{outline:3px solid var(--primary);outline-offset:-3px}@media(max-width:400px){header{padding-inline:12px}main{padding-inline:12px}.hero{padding:16px}.tile{padding:12px}.header-actions button{width:44px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Enlarged-text reflow: don't obscure the last form controls behind the fixed navigation/status. */
+.panel button,.panel select,.panel input,.panel textarea,.actions button{max-width:100%;min-width:0;overflow-wrap:anywhere}
+.header-actions,.language{min-width:0;max-width:100%}.language{flex-wrap:wrap}
+nav a{min-width:0}.status{overflow-wrap:anywhere}
+@media(max-width:839px){
+ .status{bottom:calc(var(--mobile-nav-height,84px) + 4px)}
+ main{padding-bottom:calc(var(--mobile-nav-height,84px) + var(--mobile-status-height,28px) + 2rem)}
+ html{scroll-padding-bottom:calc(var(--mobile-nav-height,84px) + var(--mobile-status-height,28px) + 2rem)}
+}

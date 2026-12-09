@@ -10,6 +10,9 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -143,12 +146,21 @@ class MainActivity : ComponentActivity() {
         }) { Text("Enregistrer") } }, dismissButton = { TextButton(onClick = { showTask = false }) { Text("Annuler") } })
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val wide = maxWidth >= 840.dp
+        val enlargedText = LocalDensity.current.fontScale >= 1.5f
         Scaffold(containerColor = MaterialTheme.colorScheme.background,
             topBar = { Row(Modifier.fillMaxWidth().statusBarsPadding().padding(16.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-                Column { Text("AGRICOLTE", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary); Text(farmError ?: if (farmEnabled) "Carnet local" else "Chargement du carnet") }
+                Column(Modifier.weight(1f)) { Text("AGRICOLTE", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary); Text(farmError ?: if (farmEnabled) "Carnet local" else "Chargement du carnet") }
                 Row { IconButton(onClick = { open("Notifications") }) { Icon(Icons.Default.Notifications, "Notifications") }; IconButton(onClick = { open("Profil") }) { Icon(Icons.Default.Person, "Profil") } }
             } },
-            bottomBar = { if (!wide) NavigationBar { labels.forEachIndexed { index, label -> NavigationBarItem(selected == index, { selected = index }, { Icon(icons[index], null) }, label = { Text(label) }) } } }
+            bottomBar = { if (!wide) {
+                if(enlargedText) Column(Modifier.navigationBarsPadding()) {
+                    labels.indices.chunked(2).forEach { group ->
+                        NavigationBar(windowInsets=WindowInsets(0,0,0,0)) {
+                            group.forEach { index -> NavigationBarItem(selected == index, { selected = index }, { Icon(icons[index], null) }, label = { Text(labels[index]) }) }
+                        }
+                    }
+                } else NavigationBar { labels.forEachIndexed { index, label -> NavigationBarItem(selected == index, { selected = index }, { Icon(icons[index], null) }, label = { Text(label) }) } }
+            } }
         ) { padding ->
             Row(Modifier.fillMaxSize().padding(padding)) {
                 if (wide) NavigationRail { labels.forEachIndexed { index, label -> NavigationRailItem(selected == index, { selected = index }, { Icon(icons[index], null) }, label = { Text(label) }) } }
@@ -165,7 +177,7 @@ class MainActivity : ComponentActivity() {
                                     if (key.section == "Local backup") {
                                         NativeBackupScreen(shellEnglish, farmEnabled, exportNotebook, restoreNotebook) { if (stack.size > 1) stack.removeAt(stack.lastIndex) }
                                     } else if (key.section == "Farm Twin") { FarmTwinScreen(farmState) } else if (key.section == "Profil") {
-                                        Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                                        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                                             Text("Profil", style = MaterialTheme.typography.headlineMedium)
                                             Text("Espace de démonstration — aucun compte connecté.")
                                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
