@@ -74,4 +74,19 @@ end $fn$;
 create function public.grillad_organization_preference(p_org uuid,p_site uuid,p_mode text default null,p_revision integer default null) returns jsonb language sql security invoker set search_path=pg_catalog as $fn$select grillad_private.organization_preference(p_org,p_site,p_mode,p_revision)$fn$;
 revoke all on function grillad_private.organization_preference(uuid,uuid,text,integer),public.grillad_organization_preference(uuid,uuid,text,integer) from public,anon,authenticated;
 grant execute on function grillad_private.organization_preference(uuid,uuid,text,integer),public.grillad_organization_preference(uuid,uuid,text,integer) to authenticated;
+-- Authorization snapshot for the future central delegated issuer, not a grant of rights.
+create function grillad_private.employee_delegation_authority(p_org uuid,p_site uuid) returns jsonb
+language plpgsql stable security definer set search_path=pg_catalog as $fn$
+declare u uuid:=auth.uid();plan text;sites jsonb;
+begin
+ if u is null or grillad_private.scope(p_org,p_site) is distinct from 'owner' then raise exception 'GRILLAD_ROLE' using errcode='42501';end if;
+ plan:=grillad_private.pilotage_status(p_org,p_site)->>'plan';
+ select coalesce(jsonb_agg(x->>'site' order by x->>'site'),'[]'::jsonb) into sites from jsonb_array_elements(grillad_private.workspace()) x
+ where x->>'org'=p_org::text and x->>'role'='owner';
+ if jsonb_array_length(sites)=0 or not sites @> jsonb_build_array(p_site::text) then raise exception 'GRILLAD_SCOPE' using errcode='42501';end if;
+ return jsonb_build_object('role','owner','actor',u,'org',p_org,'active',true,'plan',plan,'sites',sites);
+end $fn$;
+create function public.grillad_employee_delegation_authority(p_org uuid,p_site uuid) returns jsonb language sql stable security invoker set search_path=pg_catalog as $fn$select grillad_private.employee_delegation_authority(p_org,p_site)$fn$;
+revoke all on function grillad_private.employee_delegation_authority(uuid,uuid),public.grillad_employee_delegation_authority(uuid,uuid) from public,anon,authenticated;
+grant execute on function grillad_private.employee_delegation_authority(uuid,uuid),public.grillad_employee_delegation_authority(uuid,uuid) to authenticated;
 commit;
