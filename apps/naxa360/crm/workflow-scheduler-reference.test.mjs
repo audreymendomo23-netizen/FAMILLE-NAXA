@@ -20,7 +20,7 @@ await check('new canonical relationship occurrence is not blocked by old respons
 const retry={maxAttempts:2,baseDelaySeconds:60,maxDelaySeconds:300};
 const ts=m=>'2026-12-06T00:'+m+':00.000Z';
 const snapshot=sql("select rules::text from naxa360_ref.workflow_context where customer_id='c3'");
-const corrupt=()=>sql("update naxa360_ref.workflow_context set rules='[{}]' where customer_id='c3'");
+const corrupt=()=>sql("update naxa360_ref.workflow_context set rules='[{\"tenantId\":\"A\"}]' where customer_id='c3'");
 const repair=()=>sql("update naxa360_ref.workflow_context set rules='"+snapshot.replaceAll("'","''")+"'::jsonb where customer_id='c3'");
 await check('reconciliation failure recorded once under parallel ticks',async()=>{corrupt();const r=await Promise.all([tick({asOf:ts('13'),retry}),tick({asOf:ts('13'),retry})]);assert.equal(r.flatMap(x=>x.results).filter(x=>x.status==='RETRY_SCHEDULED').length,1);assert.equal(sql("select failures from naxa360_ref.workflow_reconcile_retry where customer_id='c3'"),'1');assert.equal((await tick({asOf:ts('13'),retry})).results.length,0)});
 await check('automatic retry succeeds after repair and records recovery',async()=>{repair();assert.equal((await tick({asOf:ts('14'),retry})).results[0].status,'OK');assert.equal(sql("select count(*) from naxa360_ref.workflow_reconcile_retry"),'0');assert.equal(sql("select count(*) from naxa360_ref.workflow_reconcile_incident where event_kind='RECOVERED'"),'1')});
