@@ -1,4 +1,5 @@
-import sys,threading,secrets,json,urllib.request,urllib.error
+import sys,threading,secrets,json,urllib.request,urllib.error,subprocess
+from pathlib import Path
 from uuid import uuid4
 from isolated_bridge import token,literal
 from canonical_bridge import make_canonical_server,trusted_db,jsonarg
@@ -51,5 +52,6 @@ try:
     snap=call("/v1/canonical/read",{})
     assert snap["revision"]==rev and len(snap["snapshot"]["outbox"])==rev
     assert snap["snapshot"]["orders"][0]["deliveredG"]==2000 and snap["snapshot"]["batches"][0]["inputG"]==5000 and snap["snapshot"]["pledges"][0]["status"]=="cancelled"
+    subprocess.run(["node",str(Path(__file__).parent/"canonical_web_client.mjs"),base,token(secret,admin,org),site,org,uid(),uid()],check=True,timeout=40)
     print("AGRICOLTE canonical production, stock, order, transformation and cooperative HTTP PASS")
 finally:server.shutdown();server.server_close()

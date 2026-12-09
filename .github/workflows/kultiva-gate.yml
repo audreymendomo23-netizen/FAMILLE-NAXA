@@ -41,7 +41,7 @@ jobs:
           python3 test/pass5_e2e.py
   android:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
@@ -70,7 +70,17 @@ jobs:
           "$manager" --sdk_root="$sdk" "platforms;android-36" "build-tools;35.0.0" "build-tools;36.0.0"
           echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$sdk" >> "$GITHUB_ENV"
-      - run: gradle --no-daemon -p apps/android/kultiva testDebugUnitTest assembleDebug assembleDebugAndroidTest
+      - name: Android qualification with bounded retry for Maven rate limits only
+        shell: bash
+        run: |
+          set -o pipefail
+          for attempt in 1 2 3; do
+            if gradle --no-daemon -p apps/android/kultiva testDebugUnitTest assembleDebug assembleDebugAndroidTest 2>&1 | tee "/tmp/agricolte-gradle-$attempt.log"; then exit 0; fi
+            if ! grep -Eq 'Received status code 429 from server|HTTP (status )?429' "/tmp/agricolte-gradle-$attempt.log"; then exit 1; fi
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            sleep "$((attempt * 30))"
+          done
+          exit 1
 
   expert-rls-candidate:
     runs-on: ubuntu-24.04
