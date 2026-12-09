@@ -399,6 +399,8 @@ class MainActivity:ComponentActivity(){
   val propertyDraft=remember(localScope(s),s.role,lockGeneration){PropertyWorkspaceDraft(LivingSections.propertyWorkspace.minOrNull()!!)}
   val financeDraft=remember(localScope(s),s.role,lockGeneration){PropertyWorkspaceDraft(LivingSections.financeWorkspace.minOrNull()!!)}
   val tenantMaintenanceDraft=remember(localScope(s),s.role,lockGeneration){TenantMaintenanceDraft()}
+  val propertyAdvancedDraft=remember(localScope(s),s.role,lockGeneration){PropertyAdvancedDraft(livingAdvancedTabs(owner,LivingSections.propertyAdvanced).firstOrNull()?:0)}
+  val financeAdvancedDraft=remember(localScope(s),s.role,lockGeneration){PropertyAdvancedDraft(livingAdvancedTabs(owner,LivingSections.financeAdvanced).firstOrNull()?:0)}
   LivingRouteHost(rootNavigation.root,rootNavigation.origin,backProgress,backDirection){destination->
   when(destination){
   LivingRootDestination.HOME->key("living-home:"+localScope(s),lockGeneration){
@@ -427,7 +429,7 @@ class MainActivity:ComponentActivity(){
      key(landlordFocus){LoyableModule{TenantMemberships(api,s,legacyLocale,landlordFocus){landlordFocus=null}}}
      LoyableModule{PrivateDraftPanel(s,legacyLocale)}
     }
-    LoyableModule{PropertyAdvanced(api,s,legacyLocale,LivingSections.propertyAdvanced)}
+    LoyableModule{PropertyAdvanced(api,s,legacyLocale,LivingSections.propertyAdvanced,draft=propertyAdvancedDraft)}
     
    }
   }
@@ -437,7 +439,7 @@ class MainActivity:ComponentActivity(){
     if(!owner)LivingOfferCard(labels[2],when(locale){"en"->"View rent declarations, receipts and rental records.";"ar"->"اطلع على تصريحات الإيجار والإيصالات.";"ff-CM"->"Ƴeewto hollirde njoɓdi e seedeeji.";else->"Retrouvez vos déclarations de loyer et vos justificatifs."},Modifier.fillMaxWidth().testTag("tenant-rent-card"),emphasized=true)
     if(owner)LoyableModule{PropertyWorkspace(api,s,locale,propertyState,LivingSections.financeWorkspace,false,true,false,secondaryRequest.takeIf{selectedNav==2},draft=financeDraft)}
     if(owner)LoyableModule{OfflineSummaryPanel(api,s,locale)}
-    LoyableModule{PropertyAdvanced(api,s,legacyLocale,LivingSections.financeAdvanced)}
+    LoyableModule{PropertyAdvanced(api,s,legacyLocale,LivingSections.financeAdvanced,draft=financeAdvancedDraft)}
     LoyableModule{ReceiptArchive(api,s,legacyLocale)}
     LivingFocusedModule("rent",secondaryRequest.takeIf{selectedNav==2}){ReceiptHistory(api,s,legacyLocale)}
    }
