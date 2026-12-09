@@ -475,6 +475,24 @@ await check('privacy request requires independent scoped review, no automatic da
  const v=applyPortalCommand(s,{partyId:'org',actorId:'client',now},null).result;assert.equal(v.requests.find(x=>x.id===d.id).replies[0].body,d.customerMessage);assert.ok(!JSON.stringify(v).includes('declared-handling'));
 });
 
+await check('local privacy copy is produced, reviewed, digest-bound and fails closed on scope or change',async()=>{
+ const portal={partyId:'org',actorId:'client',now},request={requestId:'local-export',action:'portal-data-request',data:{category:'portability'}};
+ s=applyPortalCommand(s,portal,request).state;
+ const support={...ctx,accessMode:'scoped',capabilities:['support','privacy-review'],objectGrants:[{partyId:'org',capability:'support'},{partyId:'org',capability:'privacy-review'}]},reviewer={...support,actorId:'b',capabilities:['privacy-review'],objectGrants:[{partyId:'org',capability:'privacy-review'}]};
+ const read={requestId:'local-read',action:'portal-data-export',data:{id:'local-export'}};
+ assert.throws(()=>applyPortalCommand(s,portal,read),/FORBIDDEN/);
+ await run('privacy-prepare-export',{partyId:'org',id:'local-export',expectedRevision:0},support);
+ const d={partyId:'org',id:'local-export',expectedRevision:1,decision:'accept',reason:'Reviewed local copy'};
+ await assert.rejects(()=>run('privacy-decide',d,support),/SELF_APPROVAL/);
+ const before=structuredClone(s);s.parties.find(x=>x.id==='org').name='Changed';
+ await assert.rejects(()=>run('privacy-decide',d,reviewer),/STALE_REVISION/);s=before;
+ await run('privacy-decide',d,reviewer);
+ const r=applyPortalCommand(s,portal,read).result;assert.equal(r.status,'OK');assert.equal(r.classification,'LOCAL_PORTAL_COPY_NOT_EXHAUSTIVE');assert.equal(r.data.customer.id,'org');assert.equal(r.digest.length,64);
+ assert.ok(!Object.hasOwn(r.data,'notes'));assert.ok(!Object.hasOwn(r.data,'kycCases'));assert.ok(!Object.hasOwn(r.data,'contacts'));
+ assert.throws(()=>applyPortalCommand(s,{...portal,partyId:'missing'},read),/FORBIDDEN/);
+ const altered=structuredClone(s);altered.parties.find(x=>x.id==='org').name='Changed after approval';assert.throws(()=>applyPortalCommand(altered,portal,read),/STALE_REVISION/);
+});
+
 await check('KYC source-required fails closed and bounds validity by trusted evidence',async()=>{
  const policy={productId:'P-SOURCE',requiredEvidence:[{id:'identity',label:'Identity reference'}],validDays:30,verificationMode:'source-required'};
  await publish('kyc-source','kyc-checklist',policy);

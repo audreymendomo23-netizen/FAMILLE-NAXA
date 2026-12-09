@@ -142,6 +142,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
   list('Demandes de données',state.privacyCases??[],x=>x.category+' · '+x.partyId+' · '+x.status+(x.proposal?' · '+x.proposal.status:''));
   for(const x of (state.privacyCases??[]).filter(x=>x.status==='open')){
    const base={partyId:x.partyId,id:x.id,expectedRevision:x.revision};
+   if(has('support')&&['access','portability'].includes(x.category)&&(!x.proposal||x.proposal.status==='returned'))form('Préparer une copie locale — '+x.id,[],'privacy-prepare-export',()=>base);
    if(has('support')&&(!x.proposal||x.proposal.status==='returned'))form('Proposer le résultat — '+x.id,[['outcome','Résultat','select',[['fulfilled','Traitement déclaré effectué'],['refused','Refus motivé']]],['evidenceRef','Référence du traitement'],['customerMessage','Réponse client']],'privacy-propose',v=>({...base,...v}));
    if(x.proposal?.status==='pending'&&has('privacy-review')){body.append(el('p',x.proposal.outcome+' · '+x.proposal.evidenceRef+' · '+x.proposal.customerMessage));form('Examiner le résultat — '+x.id,[['decision','Décision','select',[['accept','Valider'],['return','Retourner']]],['reason','Motif']],'privacy-decide',v=>({...base,...v}));}
   }

@@ -1,4 +1,5 @@
 // ORG-07: separate client-facing projection. No internal notes, finance, configuration or staff identity.
+import {localPortalCopy} from './privacy-export.mjs';
 import {marketingConsent} from './studio-reference.mjs';
 import {partyAccess} from './portfolio-reference.mjs';
 const id=v=>typeof v==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(v);
@@ -9,12 +10,19 @@ export const visibleDoc=(s,p,d)=>d.partyId===p&&['issued','accepted','declined']
 export function portalView(s,partyId){
  const p=s.parties.find(x=>x.id===partyId);need(p);
  need(!(s.partyLinks??[]).some(x=>x.sourceId===partyId&&x.status==='active'));
- return {status:'OK',customer:{id:p.id,name:p.name},marketingPreferences:(s.marketingConsents??[]).filter(x=>x.partyId===partyId).map(({productId,granted,revision})=>({productId,granted,revision})),documents:s.documents.filter(d=>visibleDoc(s,partyId,d)).map(d=>({id:d.id,version:d.version,kind:d.kind,title:d.title,currency:d.currency,lines:d.lines,totalMinor:d.totalMinor,status:d.status,issuedAt:d.issuedAt,issuedDigest:d.issuedDigest,attachments:d.digestVersion===2?(d.attachmentManifest??[]):[]})),requests:(s.portalRequests??[]).filter(r=>r.partyId===partyId).map(r=>({id:r.id,subject:r.subject,body:r.body,createdAt:r.createdAt,status:r.status,...(r.kind==='renewal'?{kind:r.kind,productId:r.productId,expectedValidUntil:r.expectedValidUntil,classification:'REQUEST_ONLY'}:r.kind==='privacy'?{kind:r.kind,category:r.category,classification:'REQUEST_ONLY'}:{}),replies:r.replies.map(({body,at})=>({body,at}))}))};
+ return {status:'OK',customer:{id:p.id,name:p.name},marketingPreferences:(s.marketingConsents??[]).filter(x=>x.partyId===partyId).map(({productId,granted,revision})=>({productId,granted,revision})),documents:s.documents.filter(d=>visibleDoc(s,partyId,d)).map(d=>({id:d.id,version:d.version,kind:d.kind,title:d.title,currency:d.currency,lines:d.lines,totalMinor:d.totalMinor,status:d.status,issuedAt:d.issuedAt,issuedDigest:d.issuedDigest,attachments:d.digestVersion===2?(d.attachmentManifest??[]):[]})),requests:(s.portalRequests??[]).filter(r=>r.partyId===partyId).map(r=>({id:r.id,subject:r.subject,body:r.body,createdAt:r.createdAt,status:r.status,...(r.kind==='renewal'?{kind:r.kind,productId:r.productId,expectedValidUntil:r.expectedValidUntil,classification:'REQUEST_ONLY'}:r.kind==='privacy'?{kind:r.kind,category:r.category,classification:'REQUEST_ONLY',localExportAvailable:r.status==='closed'&&r.privacyProposal?.status==='accepted'&&r.privacyProposal?.classification==='LOCAL_PORTAL_EXPORT_PREPARED'}:{}),replies:r.replies.map(({body,at})=>({body,at}))}))};
 }
 export function applyPortalCommand(s,ctx,command,billing=null){
  const view=portalView(s,ctx.partyId);
  if(!command)return {state:s,changed:false,result:view};
- need(exact(command,['requestId','action','data'])&&id(command.requestId)&&['portal-request','portal-renewal-request','portal-marketing-withdraw','portal-data-request'].includes(command.action),'INVALID_INPUT');
+ need(exact(command,['requestId','action','data'])&&id(command.requestId)&&['portal-request','portal-renewal-request','portal-marketing-withdraw','portal-data-request','portal-data-export'].includes(command.action),'INVALID_INPUT');
+ if(command.action==='portal-data-export'){
+  const d=command.data;need(exact(d,['id'])&&id(d.id),'INVALID_INPUT');
+  const row=(s.portalRequests??[]).find(x=>x.partyId===ctx.partyId&&x.id===d.id&&x.kind==='privacy');
+  need(row&&['access','portability'].includes(row.category)&&row.status==='closed'&&row.privacyProposal?.status==='accepted'&&row.privacyProposal.classification==='LOCAL_PORTAL_EXPORT_PREPARED','FORBIDDEN');
+  const copy=localPortalCopy(s,ctx.partyId);need(copy.digest===row.privacyProposal.exportDigest,'STALE_REVISION');
+  return {state:s,changed:false,result:{status:'OK',classification:'LOCAL_PORTAL_COPY_NOT_EXHAUSTIVE',data:copy.data,digest:copy.digest}};
+ }
  if(command.action==='portal-marketing-withdraw'){
   const d=command.data;need(exact(d,['productId','expectedRevision'])&&id(d.productId)&&Number.isSafeInteger(d.expectedRevision)&&d.expectedRevision>=1,'INVALID_INPUT');
   const row=(s.marketingConsents??[]).find(x=>x.partyId===ctx.partyId&&x.productId===d.productId);need(row,'FORBIDDEN');

@@ -1,5 +1,6 @@
 // Configured quote tax estimate and governed privacy request disposition.
 // No assertion of legal tax rate, official invoice, legal compliance or actual erasure.
+import {localPortalCopy} from './privacy-export.mjs';
 import {roundRatio} from '../domain/domain.mjs';
 import {activeParty} from './business-extension.mjs';
 import {partyAccess} from './portfolio-reference.mjs';
@@ -35,7 +36,7 @@ function privacyAccess(s,ctx,partyId,cap){
  return ctx.accessMode==='scoped'&&ctx.capabilities.includes(cap)&&partyAccess(s,ctx,partyId,cap)&&!((s.partyLinks??[]).some(x=>x.sourceId===partyId&&x.status==='active'));
 }
 export function checkPrivacyAccess(s,ctx,a,d){
- const cap=a==='privacy-propose'?'support':'privacy-review';
+ const cap=['privacy-propose','privacy-prepare-export'].includes(a)?'support':'privacy-review';
  need(privacyAccess(s,ctx,d.partyId,cap),'FORBIDDEN');
  const row=(s.portalRequests??[]).find(x=>x.partyId===d.partyId&&x.id===d.id&&x.kind==='privacy');need(row,'FORBIDDEN');return row;
 }
@@ -44,7 +45,13 @@ export function privacyView(s,ctx){
 }
 export function privacyCommand(s,ctx,a,d){
  const row=checkPrivacyAccess(s,ctx,a,d);need(row.status==='open','INVALID_TRANSITION');need(uint(d.expectedRevision)&&d.expectedRevision<Number.MAX_SAFE_INTEGER&&(row.privacyRevision??0)===d.expectedRevision,'STALE_REVISION');
- if(a==='privacy-propose'){
+ if(a==='privacy-prepare-export'){
+  need(exact(d,['partyId','id','expectedRevision'])&&['access','portability'].includes(row.category));
+  need(!row.privacyProposal||row.privacyProposal.status==='returned','INVALID_TRANSITION');
+  const copy=localPortalCopy(s,d.partyId);
+  (row.privacyHistory??=[]).push({action:'prepare-local-export',at:ctx.now,actorId:ctx.actorId,previous:row.privacyProposal??null});
+  row.privacyProposal={status:'pending',outcome:'fulfilled',evidenceRef:copy.digest,customerMessage:'Une copie limitée aux données visibles dans votre espace client a été préparée. Les autres données nécessitent un traitement distinct.',by:ctx.actorId,at:ctx.now,classification:'LOCAL_PORTAL_EXPORT_PREPARED',exportDigest:copy.digest};
+ }else if(a==='privacy-propose'){
   need(exact(d,['partyId','id','expectedRevision','outcome','evidenceRef','customerMessage'])&&['fulfilled','refused'].includes(d.outcome)&&id(d.evidenceRef)&&txt(d.customerMessage,2000));
   need(!row.privacyProposal||row.privacyProposal.status==='returned','INVALID_TRANSITION');
   (row.privacyHistory??=[]).push({action:'propose',at:ctx.now,actorId:ctx.actorId,previous:row.privacyProposal??null});
@@ -52,9 +59,10 @@ export function privacyCommand(s,ctx,a,d){
  }else{
   need(exact(d,['partyId','id','expectedRevision','decision','reason'])&&['accept','return'].includes(d.decision)&&txt(d.reason,500));
   const p=row.privacyProposal;need(p?.status==='pending','INVALID_TRANSITION');need(p.by!==ctx.actorId,'SELF_APPROVAL');
+  if(d.decision==='accept'&&p.classification==='LOCAL_PORTAL_EXPORT_PREPARED')need(localPortalCopy(s,d.partyId).digest===p.exportDigest,'STALE_REVISION');
   (row.privacyHistory??=[]).push({action:d.decision,at:ctx.now,actorId:ctx.actorId,reason:d.reason});
   p.status=d.decision==='accept'?'accepted':'returned';row.privacyReview={decision:d.decision,by:ctx.actorId,at:ctx.now,reason:d.reason};
   if(d.decision==='accept'){row.replies.push({body:p.customerMessage,at:ctx.now,actorId:ctx.actorId});row.status='closed'}
  }
- row.privacyRevision=d.expectedRevision+1;return {status:'UPDATED',id:row.id,revision:row.privacyRevision,classification:'DECLARED_EXTERNAL_HANDLING_NO_DATA_MUTATION'};
+ row.privacyRevision=d.expectedRevision+1;return {status:'UPDATED',id:row.id,revision:row.privacyRevision,classification:row.privacyProposal?.classification==='LOCAL_PORTAL_EXPORT_PREPARED'?'LOCAL_PORTAL_EXPORT_GOVERNED':'DECLARED_EXTERNAL_HANDLING_NO_DATA_MUTATION'};
 }

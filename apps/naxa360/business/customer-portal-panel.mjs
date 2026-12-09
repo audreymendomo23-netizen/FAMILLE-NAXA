@@ -19,10 +19,18 @@ export function mountCustomerPortal(root,{request,newId=()=>crypto.randomUUID()}
   main.append(el('h3','Mes droits sur les données'),el('p','Demandez une prise en charge sans transmettre de justificatifs sensibles dans ce formulaire.'));
   for(const [category,label] of [['access','Accès'],['correction','Correction'],['erasure','Suppression'],['portability','Portabilité']]){const b=el('button',label);b.type='button';b.disabled=r.requests.some(x=>x.kind==='privacy'&&x.category===category&&x.status==='open');b.onclick=()=>{if(!locked&&!busy&&!pending)void send({requestId:newId(),action:'portal-data-request',data:{category}})};main.append(b)}
   main.append(el('h3','Mes demandes'));
-  for(const item of r.requests){const p=el('section');p.append(el('h4',item.subject),el('p',item.body),el('p',item.status));for(const x of item.replies)p.append(el('p',x.body));main.append(p)}
+  for(const item of r.requests){const p=el('section');p.append(el('h4',item.subject),el('p',item.body),el('p',item.status));for(const x of item.replies)p.append(el('p',x.body));if(item.localExportAvailable){const b=el('button','Télécharger ma copie locale');b.type='button';b.onclick=()=>void downloadCopy(item.id);p.append(b)}main.append(p)}
   const form=el('form'),subject=el('input'),body=el('textarea'),label1=el('label','Objet'),label2=el('label','Message');subject.required=body.required=true;subject.maxLength=200;body.maxLength=4000;label1.append(subject);label2.append(body);const submit=el('button','Envoyer une demande');submit.type='submit';form.append(label1,label2,submit);main.append(form);
   form.onsubmit=e=>{e.preventDefault();if(busy||pending||locked)return;void send({requestId:newId(),action:'portal-request',data:{subject:subject.value,body:body.value}})};
  }
+ async function downloadCopy(id){if(locked||busy||pending)return;clear();busy=true;refresh.disabled=true;try{
+  const r=await request({requestId:newId(),action:'portal-data-export',data:{id}});
+  if(locked)return;if(r.code!==200||r.status!=='OK'){if(r.code===401||r.code===403)main.replaceChildren();status.textContent='Copie indisponible ou à actualiser.';return}
+  const canonical=x=>JSON.stringify(x,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
+  const bytes=new TextEncoder().encode(canonical(r.data)),digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
+  if(locked)return;if(digest!==r.digest){status.textContent='Intégrité non confirmée.';return}
+  const url=URL.createObjectURL(new Blob([bytes],{type:'application/json'})),link=el('a','Enregistrer la copie locale');urls.add(url);link.href=url;link.download='naxa360-copie-locale.json';link.dataset.download='1';main.append(link);status.textContent='Copie locale vérifiée ; export non exhaustif.';
+ }catch{if(!locked)status.textContent='Copie indisponible.'}finally{busy=false;if(!locked)refresh.disabled=false}}
  async function download(a){if(locked||busy||pending)return;clear();busy=true;refresh.disabled=true;try{
  const ticket=await request({requestId:newId(),action:'attachment-ticket',data:{attachmentId:a.attachmentId}});
  if(locked)return;if(ticket.code!==200||ticket.status!=='AUTHORIZED'){main.replaceChildren();status.textContent='Accès indisponible.';return}
