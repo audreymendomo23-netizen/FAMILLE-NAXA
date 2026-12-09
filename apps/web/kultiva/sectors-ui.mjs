@@ -29,11 +29,12 @@ export function mountSectors(host,s,commit,enabled){
  d=section('Coopératives et engagements');
  d.append(el('p','Engagements fictifs, aucun encaissement ni détention de fonds.'));
  form(d,'Créer une coopérative locale',[f,['name','Nom du groupe'],num('capacity','Capacité maximale')],v=>create('group.create',{...v,capacity:Number(v.capacity)}));
- for(const g of n.groups)card(d,g.name,n.members.filter(m=>m.groupId===g.id).length+' / '+g.capacity+' membres');
+ for(const g of n.groups)card(d,g.name,n.members.filter(m=>m.farmId===g.farmId&&m.groupId===g.id&&m.status==='active').length+' / '+g.capacity+' membres');
  if(n.groups.length)form(d,'Ajouter un membre fictif',[['groupId','Groupe',opts(n.groups,x=>x.name)],['alias','Alias du membre'],['reference','Référence d’adhésion']],v=>{const x=n.groups.find(x=>x.id===v.groupId);return create('member.add',{...v,farmId:x.farmId})});
  if(n.members.some(x=>x.status==='active'))form(d,'Prévoir une cotisation',[['memberId','Membre',opts(n.members.filter(x=>x.status==='active'),x=>x.alias)],num('amountXaf','Montant FCFA'),['purpose','Objet'],day('due','Échéance')],v=>{const x=n.members.find(x=>x.id===v.memberId);return create('pledge.create',{...v,farmId:x.farmId,amountXaf:Number(v.amountXaf)})});
- for(const x of n.pledges)card(d,x.purpose,x.amountXaf+' FCFA · '+x.status+' · paiement non vérifié');
+ for(const x of n.pledges)card(d,x.purpose,x.amountXaf+' FCFA · paiement non vérifié'+(x.status==='cancelled'?' · engagement annulé':''));
  for(const [kind,title,status] of [['member.suspend','Suspendre une adhésion','active'],['member.restore','Réactiver une adhésion','suspended']]){const rows=n.members.filter(x=>x.status===status);if(rows.length)form(d,title,[['target','Membre',opts(rows,x=>x.alias)],day('date','Date'),['reference','Motif']],v=>{const x=rows.find(x=>x.id===v.target);return send(kind,x.farmId,x.id,v,x.version)})}
+ for(const m of n.members)card(d,m.alias,m.status==='active'?'Adhésion active':'Adhésion suspendue');
  const pledges=n.pledges.filter(x=>x.status==='pledged');if(pledges.length)form(d,'Annuler un engagement',[['target','Engagement',opts(pledges,x=>x.purpose)],day('date','Date'),['reference','Motif']],v=>{const x=pledges.find(x=>x.id===v.target);return send('pledge.cancel',x.farmId,x.id,v,x.version)});
  d=section('Emploi agricole et formation');
  d.append(el('p','Brouillons locaux, aucune publication JOBLY, aucune certification.'));
