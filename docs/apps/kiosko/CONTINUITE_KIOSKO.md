@@ -227,3 +227,6 @@ Référentiel CDC §13 (45 critères) et §4.1 F (18), total 63, 18 modules ; ex
 - 48319276665: 0/1 jobs SUCCESS; KIOSKO Room and Keystore API 35 148357041816 in_progress .
 - 48319276549: 3/4 jobs SUCCESS; Prompt 0.1 — build Android natif + Web/PWA 148357116213 in_progress .
 Verdict : toutes les campagnes existantes exécutables lancées ; tests locaux par module verts ; fermeture de l'ensemble des exigences fonctionnelles NON ATTEINTE. Ne pas faire passer un scénario incomplet ou non exécutable en succès.
+
+## 09/12/2026 — Fermeture fonctionnelle, correction RF08/RF15
+Recensement 63 critères préexistant vérifié. 48319276446 18/18 et 48319276473 8/8 SUCCESS. 0018 candidat : compensation append-only dépôt/retrait par second acteur, motif, lien initial, rejeu exact ; réception partielle liée à ligne d'achat, quantité reçue seulement, dépassement interdit. E2E HTTP/PG positif et négatif ajouté. RF08/RF15 R jusqu'à preuve ; UI non raccordée et pas de confirmation opérateur. RF41/RF42 L et REUSE17 P reflétés dans JSON. Relances simultanées par modification registre. Aucun SMS ni production.

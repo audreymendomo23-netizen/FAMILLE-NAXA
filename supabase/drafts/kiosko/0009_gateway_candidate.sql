@@ -202,6 +202,18 @@ begin
   if (select count(*) from jsonb_object_keys(p_args))<>2 or not p_args ?& array['p_org','p_app'] then raise exception 'invalid_args' using errcode='22023';end if;
   if jsonb_typeof(p_args->'p_org')<>'string' or jsonb_typeof(p_args->'p_app')<>'string' then raise exception 'invalid_arg_type' using errcode='22023';end if;
   return kiosko_private.billing_history((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid);
+ when 'compensate_manual' then
+  if (select count(*) from jsonb_object_keys(p_args))<>7 or not p_args ?& array['p_org','p_app','p_site','p_id','p_original','p_reason','p_version'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if jsonb_typeof(p_args->'p_org')<>'string' or jsonb_typeof(p_args->'p_app')<>'string' or jsonb_typeof(p_args->'p_site')<>'string' or jsonb_typeof(p_args->'p_id')<>'string' or jsonb_typeof(p_args->'p_original')<>'string' or jsonb_typeof(p_args->'p_reason')<>'string' or jsonb_typeof(p_args->'p_version')<>'number' then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.compensate_manual((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_id')::uuid,(p_args->>'p_original')::uuid,(p_args->>'p_reason')::text,(p_args->>'p_version')::bigint);
+ when 'order_purchase_line' then
+  if (select count(*) from jsonb_object_keys(p_args))<>8 or not p_args ?& array['p_org','p_app','p_site','p_id','p_product','p_supplier','p_qty','p_unit'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if jsonb_typeof(p_args->'p_org')<>'string' or jsonb_typeof(p_args->'p_app')<>'string' or jsonb_typeof(p_args->'p_site')<>'string' or jsonb_typeof(p_args->'p_id')<>'string' or jsonb_typeof(p_args->'p_product')<>'string' or jsonb_typeof(p_args->'p_supplier')<>'string' or jsonb_typeof(p_args->'p_qty')<>'number' or jsonb_typeof(p_args->'p_unit')<>'number' then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.order_purchase_line((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_id')::uuid,(p_args->>'p_product')::uuid,(p_args->>'p_supplier')::uuid,(p_args->>'p_qty')::bigint,(p_args->>'p_unit')::bigint);
+ when 'receive_purchase_line' then
+  if (select count(*) from jsonb_object_keys(p_args))<>7 or not p_args ?& array['p_org','p_app','p_site','p_id','p_line','p_qty','p_version'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if jsonb_typeof(p_args->'p_org')<>'string' or jsonb_typeof(p_args->'p_app')<>'string' or jsonb_typeof(p_args->'p_site')<>'string' or jsonb_typeof(p_args->'p_id')<>'string' or jsonb_typeof(p_args->'p_line')<>'string' or jsonb_typeof(p_args->'p_qty')<>'number' or jsonb_typeof(p_args->'p_version')<>'number' then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.receive_purchase_line((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_id')::uuid,(p_args->>'p_line')::uuid,(p_args->>'p_qty')::bigint,(p_args->>'p_version')::bigint);
  else raise exception 'unknown_operation' using errcode='22023';
  end case;
 end;

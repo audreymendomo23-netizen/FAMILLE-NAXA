@@ -269,9 +269,9 @@
     {
       "id": "RF-08",
       "criterion": "Une transaction corrigée conserve l'opération initiale et ajoute une écriture compensatoire.",
-      "status": "N",
+      "status": "R",
       "module": "M03",
-      "evidence": "Écriture compensatoire non construite"
+      "evidence": "0018 candidate, HTTP PostgreSQL positive and negative assertions added; awaiting CI; UI and hosted not proven"
     },
     {
       "id": "RF-09",
@@ -318,9 +318,9 @@
     {
       "id": "RF-15",
       "criterion": "Une réception partielle d'achat ne crédite que la quantité réellement reçue.",
-      "status": "N",
+      "status": "R",
       "module": "M06",
-      "evidence": "Réception partielle liée à commande non construite"
+      "evidence": "0018 candidate, HTTP PostgreSQL positive and negative assertions added; awaiting CI; UI and hosted not proven"
     },
     {
       "id": "RF-16",
@@ -500,16 +500,16 @@
     {
       "id": "RF-41",
       "criterion": "Les exports PDF et Excel portent le nom du site et la date.",
-      "status": "R",
+      "status": "L",
       "module": "M18",
-      "evidence": "Correctif nom et date, nouvelle recette lancée"
+      "evidence": "48319276492 independent PDF/XLSX; prior scope and read-right tests 48318822883"
     },
     {
       "id": "RF-42",
       "criterion": "Les droits d'export sont contrôlés.",
-      "status": "R",
+      "status": "L",
       "module": "M18",
-      "evidence": "Rejet mauvais acteur/site et droit de lecture, nouvelle recette lancée"
+      "evidence": "48319276492 independent PDF/XLSX; prior scope and read-right tests 48318822883"
     },
     {
       "id": "RF-43",
@@ -647,9 +647,9 @@
     {
       "id": "REUSE-17",
       "criterion": "Exports PDF/Excel réellement générés et ouverts, métadonnées, total rapprochement, accès comptable limité",
-      "status": "R",
+      "status": "P",
       "module": "M18",
-      "evidence": "Nom/date et contrôle accès relancés, ouverture indépendante et totaux complets restants"
+      "evidence": "Independent open SUCCESS 48319276492; total reconciliation and detailed accounting rights incomplete"
     },
     {
       "id": "REUSE-18",

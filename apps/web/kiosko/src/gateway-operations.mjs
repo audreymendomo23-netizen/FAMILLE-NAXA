@@ -1,5 +1,8 @@
 // Generated from exact 0001–0008 candidate signatures; not an authorization boundary.
 export const operations=Object.freeze({
+"compensate_manual":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_id":"uuid","p_original":"uuid","p_reason":"text","p_version":"bigint"},
+"order_purchase_line":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_id":"uuid","p_product":"uuid","p_supplier":"uuid","p_qty":"bigint","p_unit":"bigint"},
+"receive_purchase_line":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_id":"uuid","p_line":"uuid","p_qty":"bigint","p_version":"bigint"},
 "award_loyalty":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_id":"uuid","p_settlement":"uuid","p_rule":"uuid"},
 "loyalty_award_snapshot":{"p_org":"uuid","p_app":"uuid","p_site":"uuid"},
 "connector_snapshot":{"p_org":"uuid","p_app":"uuid","p_site":"uuid"},
