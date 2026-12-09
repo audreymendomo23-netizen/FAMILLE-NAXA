@@ -834,4 +834,104 @@ begin
 end $wm$;
 revoke all on function public.wm_company_action(text,text,jsonb) from public,anon,authenticated;
 grant execute on function public.wm_company_action(text,text,jsonb) to service_role;
+
+-- V2-02.2: private direct-call signaling only. No media grant, camera, microphone or meeting entitlement.
+-- Reuses the workspace actor gate and support call lifecycle, never the support ticket ACL.
+create table public.wm_direct_calls(
+ id uuid primary key, workspace_id uuid not null references public.wm_workspaces(id),
+ caller_id uuid not null references public.wm_accounts(id), callee_id uuid not null references public.wm_accounts(id),
+ caller_session uuid not null references public.wm_device_sessions(id), callee_session uuid references public.wm_device_sessions(id),
+ kind text not null check(kind in ('audio','video')),
+ state text not null check(state in ('requested','accepted','declined','cancelled','ended','expired')),
+ created_at timestamptz not null, deadline timestamptz not null, accepted_at timestamptz, ended_at timestamptz,
+ check(caller_id<>callee_id),check(deadline>created_at),
+ check((accepted_at is null)=(callee_session is null)),
+ check((state in ('requested','accepted'))=(ended_at is null))
+);
+create index wm_direct_calls_caller on public.wm_direct_calls(workspace_id,caller_id,created_at desc,id);
+create index wm_direct_calls_callee on public.wm_direct_calls(workspace_id,callee_id,created_at desc,id);
+create index wm_direct_calls_pending on public.wm_direct_calls(workspace_id,deadline) where state in ('requested','accepted');
+alter table public.wm_direct_calls enable row level security;
+revoke all on public.wm_direct_calls from public,anon,authenticated;
+grant select,insert,update on public.wm_direct_calls to service_role;
+create function public.wm_direct_call_action(p_hash text,p_action text,p_data jsonb)
+returns jsonb language plpgsql security invoker set search_path=pg_catalog,public as $wm$
+declare a record; c public.wm_direct_calls%rowtype; cid uuid; peer uuid; sid uuid; k text; ts timestamptz; v jsonb;
+begin
+ if jsonb_typeof(p_data) is distinct from 'object' then return null;end if;
+ -- Existing identity lock serializes requests/acceptance and membership mutations.
+ perform pg_advisory_xact_lock(hashtextextended('wm-identity-action-v1',0));
+ select * into a from public.wm_lock_room_actor_for(p_hash,null);
+ if not found or not exists(select 1 from public.wm_workspaces w where w.id=a.workspace_id and w.enabled and w.kind='enterprise') then return null;end if;
+ select d.id into sid from public.wm_device_sessions d where d.token_hash=p_hash and d.account_id=a.account_id and d.workspace_id=a.workspace_id and d.revoked_at is null and d.expires_at>clock_timestamp();
+ if sid is null then return null;end if;
+ ts:=clock_timestamp();
+ -- Expire abandoned requests and accepted signaling when a bound session or membership is no longer valid.
+ update public.wm_direct_calls d set state='expired',ended_at=ts
+ where d.workspace_id=a.workspace_id and d.state in ('requested','accepted') and
+ (d.deadline<=ts or not exists(select 1 from public.wm_device_sessions s where s.id=d.caller_session and s.account_id=d.caller_id and s.workspace_id=d.workspace_id and s.revoked_at is null and s.expires_at>ts)
+ or (d.callee_session is not null and not exists(select 1 from public.wm_device_sessions s where s.id=d.callee_session and s.account_id=d.callee_id and s.workspace_id=d.workspace_id and s.revoked_at is null and s.expires_at>ts))
+ or exists(select 1 from (values(d.caller_id),(d.callee_id)) p(id) where not exists(select 1 from public.wm_memberships m join public.wm_accounts x on x.id=m.account_id and x.enabled and not x.password_change_required where m.workspace_id=d.workspace_id and m.account_id=p.id and m.enabled)));
+ if p_action='center-call-list' then
+  if p_data<>'{}'::jsonb then return null;end if;
+  select coalesce(jsonb_agg(to_jsonb(q) order by q.created_at desc,q.id),'[]'::jsonb) into v from (
+   select d.id,case when d.caller_id=a.account_id then d.callee_id else d.caller_id end as peer_id,
+    case when d.caller_id=a.account_id then 'outgoing' else 'incoming' end as direction,d.kind,d.state,d.created_at,d.deadline,d.accepted_at,d.ended_at
+   from public.wm_direct_calls d join public.wm_memberships m on m.workspace_id=d.workspace_id and m.account_id=case when d.caller_id=a.account_id then d.callee_id else d.caller_id end and m.enabled
+   join public.wm_accounts x on x.id=m.account_id and x.enabled and not x.password_change_required
+   where d.workspace_id=a.workspace_id and a.account_id in (d.caller_id,d.callee_id)
+   order by (d.state in ('requested','accepted')) desc,d.created_at desc,d.id limit 100
+  ) q;
+  return jsonb_build_object('items',v);
+ end if;
+ if jsonb_typeof(p_data->'call_id') is distinct from 'string' then return null;end if;
+ cid:=(p_data->>'call_id')::uuid;
+ if p_action='center-call-request' then
+  if (p_data-'call_id'-'peer_id'-'kind')<>'{}'::jsonb or jsonb_typeof(p_data->'peer_id') is distinct from 'string' or jsonb_typeof(p_data->'kind') is distinct from 'string' then return null;end if;
+  peer:=(p_data->>'peer_id')::uuid;k:=p_data->>'kind';
+  if peer=a.account_id or k not in ('audio','video') then return null;end if;
+  perform 1 from public.wm_accounts x where x.id=peer and x.enabled and not x.password_change_required for share;
+  if not found then return null;end if;
+  perform 1 from public.wm_memberships m where m.workspace_id=a.workspace_id and m.account_id=peer and m.enabled for share;
+  if not found then return null;end if;
+  select * into c from public.wm_direct_calls d where d.id=cid for update;
+  if found then
+   if c.workspace_id<>a.workspace_id or c.caller_id<>a.account_id or c.callee_id<>peer or c.kind<>k or c.caller_session<>sid then return null;end if;
+  else
+   if exists(select 1 from public.wm_direct_calls d where d.workspace_id=a.workspace_id and d.state in ('requested','accepted') and (d.caller_id in (a.account_id,peer) or d.callee_id in (a.account_id,peer))) then return null;end if;
+   if to_timestamp(a.entitlement_end_ms/1000.0)<=ts then return null;end if;
+   insert into public.wm_direct_calls(id,workspace_id,caller_id,callee_id,caller_session,kind,state,created_at,deadline)
+   values(cid,a.workspace_id,a.account_id,peer,sid,k,'requested',ts,least(ts+interval '60 seconds',to_timestamp(a.entitlement_end_ms/1000.0))) returning * into c;
+  end if;
+ else
+  if (p_data-'call_id')<>'{}'::jsonb then return null;end if;
+  select * into c from public.wm_direct_calls d where d.id=cid and d.workspace_id=a.workspace_id and a.account_id in (d.caller_id,d.callee_id) for update;
+  if not found then return null;end if;
+  peer:=case when c.caller_id=a.account_id then c.callee_id else c.caller_id end;
+  perform 1 from public.wm_accounts x where x.id=peer and x.enabled and not x.password_change_required for share;
+  if not found then return null;end if;
+  perform 1 from public.wm_memberships m where m.workspace_id=a.workspace_id and m.account_id=peer and m.enabled for share;
+  if not found then return null;end if;
+  if p_action='center-call-accept' then
+   if a.account_id<>c.callee_id then return null;end if;
+   if c.state='accepted' and c.callee_session=sid then null;
+   elsif c.state='requested' and to_timestamp(a.entitlement_end_ms/1000.0)>ts then
+    update public.wm_direct_calls set state='accepted',callee_session=sid,accepted_at=ts,deadline=least(ts+interval '30 minutes',to_timestamp(a.entitlement_end_ms/1000.0)) where id=cid returning * into c;
+   else return null;end if;
+  elsif p_action='center-call-decline' then
+   if a.account_id<>c.callee_id or c.state not in ('requested','declined') then return null;end if;
+   if c.state='requested' then update public.wm_direct_calls set state='declined',ended_at=ts where id=cid returning * into c;end if;
+  elsif p_action='center-call-cancel' then
+   if a.account_id<>c.caller_id or c.caller_session<>sid or c.state not in ('requested','cancelled') then return null;end if;
+   if c.state='requested' then update public.wm_direct_calls set state='cancelled',ended_at=ts where id=cid returning * into c;end if;
+  elsif p_action='center-call-end' then
+   if c.state not in ('accepted','ended') or (a.account_id=c.caller_id and c.caller_session<>sid) or (a.account_id=c.callee_id and c.callee_session is distinct from sid) then return null;end if;
+   if c.state='accepted' then update public.wm_direct_calls set state='ended',ended_at=ts where id=cid returning * into c;end if;
+  elsif p_action<>'center-call-read' then return null;end if;
+ end if;
+ return jsonb_build_object('id',c.id,'peer_id',peer,'direction',case when c.caller_id=a.account_id then 'outgoing' else 'incoming' end,'kind',c.kind,'state',c.state,'created_at',c.created_at,'deadline',c.deadline,'accepted_at',c.accepted_at,'ended_at',c.ended_at);
+exception when invalid_text_representation then return null;
+end $wm$;
+revoke all on function public.wm_direct_call_action(text,text,jsonb) from public,anon,authenticated;
+grant execute on function public.wm_direct_call_action(text,text,jsonb) to service_role;
 commit;
