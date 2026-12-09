@@ -264,7 +264,7 @@
       "criterion": "Une opération incohérente est marquée « à vérifier ».",
       "status": "P",
       "module": "M03",
-      "evidence": "0019 : file needs_review persistante pour écart, historique et nature non mappée ; SQL 48322836224 PASS ; résolution complète/UI navigateur spécifique restante"
+      "evidence": "0019 : file persistante écart/historique/nature non mappée, SQL 48325372329 SUCCESS ; UI spécifique et résolution complète restantes"
     },
     {
       "id": "RF-08",
@@ -278,7 +278,7 @@
       "criterion": "Un identifiant opérateur déjà utilisé ne peut pas être rapproché une seconde fois.",
       "status": "P",
       "module": "M03",
-      "evidence": "0019 référence normalisée unique par organisation/app/réseau, replay et refus doublon ; SQL 48322836224 PASS ; rapprochement historique et multi-wallet/inter-parcours non couverts"
+      "evidence": "Référence unique org/app/réseau, blocage nouvelles écritures directes après politique, replay exact ; SQL 48326713074 SUCCESS ; ancien historique non relié, multi-wallet restant"
     },
     {
       "id": "RF-10",
@@ -374,23 +374,23 @@
     {
       "id": "RF-23",
       "criterion": "Une délégation expirée ne donne plus accès aux ressources.",
-      "status": "N",
+      "status": "L",
       "module": "M11",
-      "evidence": "Délégation expirée non intégrée"
+      "evidence": "48326713074 PASS droit manager actif puis refus après échéance et révocation, SQL local"
     },
     {
       "id": "RF-24",
       "criterion": "Un changement de rôle est journalisé et effectif côté serveur.",
-      "status": "N",
+      "status": "L",
       "module": "M01",
-      "evidence": "Changement rôle journalisé non attesté"
+      "evidence": "48326713074 PASS rôle manager accordé/révoqué, permissions effectives et 2 audits ; autres rôles non modifiés"
     },
     {
       "id": "RF-25",
       "criterion": "Une panne réseau ne bloque pas les fonctions locales prévues.",
-      "status": "N",
+      "status": "P",
       "module": "M04",
-      "evidence": "48321246806 / 148364047187 PASS 2 tests Room/Keystore sur émulateur ; lease offline métier non construit"
+      "evidence": "Capture Web chiffrée sous lease 8h, test mémoire WebCrypto 48326582457 SUCCESS ; PWA boot offline, Android hors réseau et synchronisation appareil réelle non prouvés"
     },
     {
       "id": "RF-26",
@@ -404,7 +404,7 @@
       "criterion": "Un conflit est présenté et résolu selon la règle métier ; aucune écriture financière n'est écrasée silencieusement.",
       "status": "P",
       "module": "M03",
-      "evidence": "Conflit conservé, résolution métier finale manquante"
+      "evidence": "Journal conservé, contrôle version/raison et blocage contournement 48325372329 SUCCESS ; résolution finale et ajout référence brouillon restant"
     },
     {
       "id": "RF-28",
@@ -425,14 +425,14 @@
       "criterion": "Un ticket suit son cycle complet de création à fermeture.",
       "status": "P",
       "module": "M13",
-      "evidence": "Ticket création/lecture, fermeture non raccordée"
+      "evidence": "0020 ticket propre résolu clôturable, replay et refus ouverture non résolue 48325372329 SUCCESS ; transitions opérateur support encore non raccordées"
     },
     {
       "id": "RF-31",
       "criterion": "Un accès support distant n'est possible qu'après autorisation explicite et traçable.",
-      "status": "N",
+      "status": "P",
       "module": "M13",
-      "evidence": "Assistance distante non intégrée"
+      "evidence": "0020 consentement demandeur 15min, scope support only, finance/audio/transport false, accès tiers refusé 48325372329 ; accès distant réel et retrait consentement non livrés"
     },
     {
       "id": "RF-32",
@@ -451,9 +451,9 @@
     {
       "id": "RF-34",
       "criterion": "L'audio est désactivé par défaut.",
-      "status": "N",
+      "status": "P",
       "module": "M14",
-      "evidence": "Audio physique non attesté"
+      "evidence": "0020 audio_enabled false dans contrat consentement, 48325372329 SUCCESS ; matériel et transport audio non attestés"
     },
     {
       "id": "RF-35",
@@ -486,16 +486,16 @@
     {
       "id": "RF-39",
       "criterion": "Un paiement ambigu est soumis à validation manuelle.",
-      "status": "N",
+      "status": "P",
       "module": "M17",
-      "evidence": "Validation paiement ambigu non raccordée"
+      "evidence": "0020 déclaration d'intention centrale avec montant ambigu pending_manual_review, rejet doublon, aucune activation 48325372329 SUCCESS ; revue centrale réelle restante"
     },
     {
       "id": "RF-40",
       "criterion": "Un paiement déjà utilisé ne peut pas activer un second abonnement.",
-      "status": "N",
+      "status": "P",
       "module": "M17",
-      "evidence": "Unicité de consommation paiement réelle non attestée"
+      "evidence": "0020 référence de déclaration paiement unique app/provider et lecture correspondance canonique ; aucune consommation/activation réelle testée"
     },
     {
       "id": "RF-41",
@@ -537,7 +537,7 @@
       "criterion": "Source donneur et SHA identifiés, compatibilité/licence/dépendances vérifiées, périmètre importé et exclusions documentés",
       "status": "P",
       "module": "M01",
-      "evidence": "Provenance portages documentée, licence/dépendances à vérifier"
+      "evidence": "Relecture 5 SHA historiques conformes, imports externes directs absents ; licence explicite non trouvée racine donneur, autres portages non intégralement audités"
     },
     {
       "id": "REUSE-02",
@@ -565,7 +565,7 @@
       "criterion": "Corpus agent OM/MoMo et réseaux compatibles : dépôt/retrait/approvisionnement/déstockage/C2C, ordre perturbé, doublon, faux SMS, contrôle du solde et file à classer",
       "status": "P",
       "module": "M03",
-      "evidence": "0019 déclaration structurée toutes natures, trois natures écrites via revue ; C2C/déstockage/crédit/forfait/facture classés sans mouvement, mapping à arbitrer"
+      "evidence": "0019 politique validée, 9 natures déclarables, 3 mappées ; référence absente brouillon, seuil/estimation, SQL 48326713074 ; reste C2C/déstockage/telecom/factures"
     },
     {
       "id": "REUSE-06",
@@ -586,14 +586,14 @@
       "criterion": "CRM, créances, crédit partiel et fidélité éligible ; dépôt/retrait brut ne crée aucun point",
       "status": "P",
       "module": "M07",
-      "evidence": "Crédit, points internes et principal exclu; rappels/consommation restants"
+      "evidence": "0020 consommation interne points, consentement et dépassement refusé, SQL 48325372329 ; pas d'avantage LOYABLE, UI et rappels restant"
     },
     {
       "id": "REUSE-09",
       "criterion": "Shifts, rôle, pointage facultatif et délégation ; preuve GPS soumise à politique, aucune collecte permanente",
       "status": "P",
       "module": "M08",
-      "evidence": "Planning, pointage, contrôle dual; délégation non intégrée"
+      "evidence": "0020 délégation manager par site et audit, expiration effective SQL 48326713074 ; rôles complets/pointage GPS optionnel restant"
     },
     {
       "id": "REUSE-10",
@@ -607,21 +607,21 @@
       "criterion": "Offline Android/Web : idempotence, conflit durable, redémarrage, changement de compte, recul horloge et retour réseau sans mélange",
       "status": "P",
       "module": "M04",
-      "evidence": "48321246806 PASS stockage réel Room/Keystore ; serveur simulé, lease, recul horloge et offline complet restant"
+      "evidence": "48321246806 tests instrumentés Room/Keystore; 48326582457 capture Web chiffrée, recul horloge et reprise simulée ; boot offline et Android capture non attestés"
     },
     {
       "id": "REUSE-12",
       "criterion": "Support FAQ/ticket/média autorisé et journalisé ; accès financier interdit par défaut, une conversation ne s'ouvre pas au mauvais tenant",
       "status": "P",
       "module": "M13",
-      "evidence": "Ticket consenti, média et cycle complet absents"
+      "evidence": "0020 demande assistance consentie scope support uniquement et clôture ticket résolu, 48325372329 ; médias et cycle opérateur restant"
     },
     {
       "id": "REUSE-13",
       "criterion": "Connecteur NAXA SECURITY : équipements compatibles uniquement, scopes par site, aucune alerte inventée, audio off, qualification physique distincte",
       "status": "P",
       "module": "M14",
-      "evidence": "Fail closed, matériel/audio réels absents"
+      "evidence": "Contrat consentement audio off, finance false, aucun transport ; matériel canonique non raccordé"
     },
     {
       "id": "REUSE-14",
@@ -642,7 +642,7 @@
       "criterion": "Facturation quatre prix, cycle 1/12 uniquement, rejet 3/6, preuve de paiement canonique et activation après contrôle ; tests concurrence et replay",
       "status": "P",
       "module": "M17",
-      "evidence": "Prix/cycles testés, activation paiement réelle restante"
+      "evidence": "0020 déclaration paiement liée intention centrale, référence unique, ambiguïté en revue 48325372329 ; consommation preuve et activation atomique non construites"
     },
     {
       "id": "REUSE-17",
@@ -656,7 +656,7 @@
       "criterion": "Parité Android natif/Web/PWA, aucun texte technique ou donnée de démo exposé en parcours commercial, aucune régression donneur/backend partagé",
       "status": "P",
       "module": "M01",
-      "evidence": "Web et Android build, parité et appareil réel non attestés"
+      "evidence": "Android déclaration 9 natures construite; 48326582369 8/8 SUCCESS, parité intégrale et appareil physique non attestés"
     }
   ],
   "latestEvidence": {
@@ -666,7 +666,7 @@
     "previousInstrumented": 48319276665
   },
   "declarativeProposal": {
-    "status": "PROPOSED",
+    "status": "APPROVED",
     "originalSmsCriteriaUnchanged": true,
     "substitutes": [
       {
@@ -795,7 +795,18 @@
     "evidence": {
       "sql": 48322836224,
       "web": 48322836176,
-      "instrumented": 48321246806
+      "instrumented": 48321246806,
+      "policySql": 48325372329,
+      "nativeMatrix": 48326582369,
+      "webCapture": 48326582457,
+      "finalSql": 48326713074
+    },
+    "approved": {
+      "independent": "direct",
+      "missingReference": "draft",
+      "validation": "exceptions",
+      "commissions": "mixed",
+      "offline": "secure"
     }
   }
 }
