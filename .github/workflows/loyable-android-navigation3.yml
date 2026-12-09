@@ -177,19 +177,29 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.11.1'
-      - name: Build and test Android with bounded Maven Central retry
+      - name: Build and test Android with official Maven Central failover
         run: |
           set -euo pipefail
           log="$(mktemp "$RUNNER_TEMP/loyable-gradle.XXXXXX")"
           trap 'rm -f "$log"' EXIT
+          gradle_args=(-p apps/android/loyable-navigation3 --no-daemon --stacktrace)
+          tasks=(:loyable:testDebugUnitTest :loyable:assembleDebug :loyable:assembleDebugAndroidTest)
+          alternate=()
           for attempt in 1 2 3; do
             set +e
-            gradle -p apps/android/loyable-navigation3 --no-daemon --stacktrace :loyable:testDebugUnitTest :loyable:assembleDebug :loyable:assembleDebugAndroidTest 2>&1 | tee "$log"
+            gradle "${gradle_args[@]}" "${alternate[@]}" "${tasks[@]}" 2>&1 | tee "$log"
             status=${PIPESTATUS[0]}
             set -e
-            if test "$status" -eq 0; then break; fi
-            if test "$attempt" -eq 3 || ! grep -Eq 'repo\.maven\.apache\.org/.*(429|Too Many Requests)' "$log"; then exit "$status"; fi
-            echo "LOYABLE_MAVEN_429_RETRY: transient Maven Central dependency download; attempt $attempt/3"
+            if test "$status" -eq 0; then exit 0; fi
+            if test "$attempt" -eq 3; then exit "$status"; fi
+            if test "$attempt" -eq 1; then
+              if ! grep -Eq 'repo\.maven\.apache\.org.*(status code 429|Too Many Requests)' "$log"; then exit "$status"; fi
+              echo "LOYABLE_MAVEN_429_FAILOVER: official alternate Maven Central host"
+              alternate=(-I "$GITHUB_WORKSPACE/docs/loyable/qualification/n1-auth/central-alternate.init.gradle")
+            else
+              if ! grep -Eq 'repo1\.maven\.org.*(status code 429|Too Many Requests)' "$log"; then exit "$status"; fi
+              echo "LOYABLE_MAVEN_429_RETRY: alternate host throttled; one bounded retry"
+            fi
             sleep "$((attempt * 20))"
           done
       - run: test -s apps/android/loyable/build/outputs/apk/debug/loyable-debug.apk
