@@ -146,7 +146,7 @@ grant execute on function kiosko_private.set_service_reminders(uuid,uuid,uuid,uu
 -- A: append-only reference evidence for a draft. It is not a payment or an approval.
 create table kiosko_private.service_draft_evidence(
  org_id uuid not null, app_id uuid not null, site_id uuid not null, event_id uuid not null,
- draft_id uuid not null, provider text not null, reference text not null check(reference~'^[A-Z0-9][A-Z0-9_-]{9,63} and reference!~'^[0-9]+),
+ draft_id uuid not null, provider text not null, reference text not null check(reference~'^[A-Z0-9][A-Z0-9_-]{9,63}$' and reference!~'^[0-9]+$'),
  actor uuid not null references auth.users(id), created_at timestamptz not null default clock_timestamp(),
  primary key(org_id,app_id,event_id),unique(org_id,app_id,draft_id),unique(org_id,app_id,provider,reference),
  foreign key(org_id,app_id,draft_id) references kiosko_private.service_payments(org_id,app_id,event_id));
@@ -157,7 +157,7 @@ language plpgsql security definer set search_path=pg_catalog as $body$
 declare d kiosko_private.service_payments%rowtype;r kiosko_private.service_draft_evidence%rowtype;ref text:=upper(trim(p_reference));
 begin
  if not kiosko_private.authorized(p_org,p_app,p_site,true) then raise exception 'scope_denied' using errcode='42501';end if;
- if p_id is null or p_draft is null or ref is null or ref!~'^[A-Z0-9][A-Z0-9_-]{9,63} or ref~'^[0-9]+ then raise exception 'invalid_reference' using errcode='22023';end if;
+ if p_id is null or p_draft is null or ref is null or ref!~'^[A-Z0-9][A-Z0-9_-]{9,63}$' or ref~'^[0-9]+$' then raise exception 'invalid_reference' using errcode='22023';end if;
  select * into d from kiosko_private.service_payments where org_id=p_org and app_id=p_app and site_id=p_site and event_id=p_draft for update;
  if not found or not kiosko_private.authorized(p_org,p_app,p_site,true) or (d.actor<>auth.uid() and not kiosko_private.owner_scope(p_org,p_app,p_site)) then raise exception 'scope_denied' using errcode='42501';end if;
  select * into r from kiosko_private.service_draft_evidence where org_id=p_org and app_id=p_app and event_id=p_id;
