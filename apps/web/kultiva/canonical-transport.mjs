@@ -31,3 +31,10 @@ export async function pushCanonical(base,token,s,revision,command,fetcher=global
  if(r?.siteId!==s.siteId||r.organizationId!==s.organizationId||r.eventId!==command.id||!rev(r.revision)||r.revision<1||r.revision>revision+1||r.state!=='acknowledged'||r.paymentVerified!==false||r.externalDeliveryVerified!==false)throw Error('INVALID_RECEIPT');
  return r;
 }
+
+export async function recoverCanonicalReceipt(base,token,s,eventId,fetcher=globalThis.fetch){
+ scope(s);if(!uuid(eventId))throw Error('INVALID_EVENT');
+ const r=await request(base,token,'/v1/canonical/receipt',{siteId:s.siteId,eventId},fetcher);
+ if(r?.siteId!==s.siteId||r.organizationId!==s.organizationId||r.eventId!==eventId||!rev(r.revision)||r.revision<1||r.state!=='acknowledged'||r.paymentVerified!==false||r.externalDeliveryVerified!==false)throw Error('INVALID_RECEIPT');
+ return r;
+}

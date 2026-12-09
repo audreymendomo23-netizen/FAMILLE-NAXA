@@ -39,6 +39,7 @@ jobs:
           python3 test/field_e2e.py
           python3 test/pass3_e2e.py
           python3 test/pass5_e2e.py
+          python3 test/pass14_receipts_e2e.py
   android:
     runs-on: ubuntu-24.04
     timeout-minutes: 35

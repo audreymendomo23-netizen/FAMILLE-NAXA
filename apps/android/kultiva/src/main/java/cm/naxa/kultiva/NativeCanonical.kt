@@ -63,6 +63,12 @@ object NativeCanonical {
   val r=Json.decodeFromString<CanonicalNativeReceipt>(request(base,token,"/v1/canonical/push",p))
   require(r.siteId==s.siteId&&r.organizationId==s.organizationId&&r.eventId==c.id&&r.revision in 1..minOf(1000,revision+1)&&r.state=="acknowledged"&&!r.paymentVerified&&!r.externalDeliveryVerified);return r
  }
+ fun recoverReceipt(base:String,token:String,s:FinanceScope,eventId:String):CanonicalNativeReceipt{
+  require(valid(s)&&uuid.matches(eventId))
+  val p=buildJsonObject{put("siteId",s.siteId);put("eventId",eventId)}
+  val r=Json.decodeFromString<CanonicalNativeReceipt>(request(base,token,"/v1/canonical/receipt",p))
+  require(r.siteId==s.siteId&&r.organizationId==s.organizationId&&r.eventId==eventId&&r.revision in 1..1000&&r.state=="acknowledged"&&!r.paymentVerified&&!r.externalDeliveryVerified);return r
+ }
  // Read-only candidate snapshot, never merge into Room. Native full replay parity is not established.
  fun read(base:String,token:String,s:FinanceScope):CanonicalNativeRead{
   require(valid(s));val r=Json.decodeFromString<CanonicalNativeRead>(request(base,token,"/v1/canonical/read",buildJsonObject{put("siteId",s.siteId)}))
