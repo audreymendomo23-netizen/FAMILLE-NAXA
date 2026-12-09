@@ -16,6 +16,7 @@ export function mergeParties(s,ctx,d){
  need(!links.some(x=>x.id===d.id),'ALREADY_EXISTS');
  // No chains: an existing target group cannot become a source.
  need(!links.some(x=>x.status==='active'&&x.targetId===d.sourceId),'MERGE_CHAIN');
+ for(const x of s.portfolioDelegations??[])if(!x.revokedAt&&[d.sourceId,d.targetId].includes(x.partyId)){x.revokedAt=ctx.now;x.revokedBy=ctx.actorId;x.revokeReason='PARTY_MERGED';}
  links.push({...d,status:'active',actorId:ctx.actorId,at:ctx.now});return {status:'MERGED',id:d.id};
 }
 export function restoreParty(s,ctx,d){

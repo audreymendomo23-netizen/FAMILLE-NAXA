@@ -263,4 +263,43 @@ await check('ticket reopening preserves the original closed SLA cycle and starts
  await run('ticket-reopen',u,next);const t=s.tickets.find(x=>x.id===d.id);assert.equal(t.cycle,2);assert.equal(t.closedCycles[0].closedAt,now);assert.equal(t.responseDueAt,'2026-12-07T00:30:00.000Z');assert.equal(t.firstResponseAt,undefined);assert.equal(t.messages.length,1);
  await assert.rejects(()=>run('ticket-reopen',u,next),/INVALID_TRANSITION/);
 });
+
+await check('temporary CRM delegation is bounded by role, expiry, owner revision and revocation',async()=>{
+ await publish('delegation','portfolio-delegation',{maxDays:7});
+ const owner={...ctx,accessMode:'scoped',capabilities:['crm','portfolio-admin'],eligibleOwners:['a','b']},delegate={...owner,actorId:'b',capabilities:['crm']};
+ await run('party-create',{id:'delegated-party',kind:'person',name:'Synthetic delegate',sourceRef:null},owner);
+ const d={id:'del-1',partyId:'delegated-party',policyId:'delegation',version:1,delegateId:'b',start:now,end:'2026-12-08T00:00:00.000Z',expectedPortfolioRevision:1,reason:'Coverage'};
+ await assert.rejects(()=>run('party-note',{partyId:d.partyId,note:'Test'},delegate),/FORBIDDEN/);
+ await run('delegation-create',d,owner);
+ await run('party-note',{partyId:d.partyId,note:'Delegated action'},delegate,{},'delegate-action');
+ await assert.rejects(()=>run('delegation-create',{...d,id:'regrant',delegateId:'a'},delegate),/FORBIDDEN/);
+ assert.equal(businessView(s,{...delegate,now:d.end}).parties.some(x=>x.id===d.partyId),false);
+ await assert.rejects(()=>run('party-note',{partyId:d.partyId,note:'Test'},{...delegate,eligibleOwners:['b']}),/FORBIDDEN/);
+ await run('delegation-revoke',{id:d.id,partyId:d.partyId,reason:'Return'},owner);
+ await assert.rejects(()=>run('party-note',{partyId:d.partyId,note:'Delegated action'},delegate,{},'delegate-action'),/FORBIDDEN/);
+ await run('delegation-create',{...d,id:'del-2'},owner);
+ await run('portfolio-transfer',{partyId:d.partyId,expectedRevision:1,actorId:'b',reason:'Transfer'},owner);
+ assert.equal(businessView(s,owner).portfolioDelegations.find(x=>x.id==='del-2').effective,false);
+});
+await check('appointment agenda uses configured types, avoids overlap and protects history',async()=>{
+ await publish('agenda','appointment-catalogue',{types:[{id:'visit',label:'Visit'}],maxDurationMinutes:120});
+ const d={id:'visit-1',partyId:'org',policyId:'agenda',version:1,typeId:'visit',title:'Visit',start:'2026-12-07T09:00:00.000Z',end:'2026-12-07T10:00:00.000Z'};
+ await run('appointment-create',d);await assert.rejects(()=>run('appointment-create',{...d,id:'visit-2'}),/INVALID_TRANSITION/);
+ const u={id:d.id,partyId:d.partyId,policyId:d.policyId,version:1,expectedRevision:1,decision:'complete',start:null,end:null,reason:'Visit done'};
+ await assert.rejects(()=>run('appointment-update',u),/INVALID_TRANSITION/);
+ await assert.rejects(()=>run('appointment-update',u,{...other,now:d.end}),/FORBIDDEN/);
+ await run('appointment-update',u,{...ctx,now:d.end});assert.equal(s.appointments[0].status,'completed');
+});
+await check('document retention hold and independent release preserve immutable document',async()=>{
+ await publish('retention-doc','document-retention',{kind:'quote',reviewAfterDays:1});
+ const d={id:'retention-quote',partyId:'org',kind:'quote',version:1,title:'Document',currency:'XAF',lines:[{label:'Service',quantity:1,unitMinor:'100'}]};
+ await run('document-draft',d);await run('document-issue',{id:d.id,version:1});const digest=s.documents.find(x=>x.id===d.id).issuedDigest;
+ const u={id:d.id,documentVersion:1,policyId:'retention-doc',version:1,expectedRevision:0,decision:'hold',reason:'Review'};
+ await run('document-disposition',u);
+ await assert.rejects(()=>run('document-disposition',{...u,expectedRevision:1,decision:'release'}),/SELF_APPROVAL/);
+ await run('document-disposition',{...u,expectedRevision:1,decision:'release'},other);
+ await assert.rejects(()=>run('document-disposition',{...u,expectedRevision:2,decision:'review'}),/INVALID_TRANSITION/);
+ await run('document-disposition',{...u,expectedRevision:2,decision:'review'},{...ctx,now:'2026-12-07T00:00:00.000Z'});
+ assert.equal(s.documents.find(x=>x.id===d.id).issuedDigest,digest);assert.equal(s.documents.find(x=>x.id===d.id).status,'issued');
+});
 console.log('NAXA360_BUSINESS_CORE_PASS '+n);
