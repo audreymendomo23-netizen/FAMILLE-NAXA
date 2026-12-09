@@ -22,7 +22,8 @@ create table kiosko_private.journal(
  network text, amount bigint not null check(amount between 0 and 9007199254740991),
  expected_version bigint not null, result_version bigint not null,
  cash_after bigint not null, om_after bigint not null, mtn_after bigint not null,
- counted bigint, variance bigint, shift_open boolean not null,
+ counted bigint, variance bigint, variance_reason text check(variance_reason in ('count_error','cash_missing','cash_surplus','unrecorded_operation','investigation_pending')), shift_open boolean not null,
+ check(variance_reason is null or (kind='close' and variance<>0)),
  created_at timestamptz not null default clock_timestamp(),
  status text not null default 'recorded_unverified' check(status='recorded_unverified'),
  primary key(org_id,app_id,event_id),
@@ -103,10 +104,34 @@ begin
  if not kiosko_private.authorized(p_org,p_app,p_site,true) then raise exception 'scope_denied' using errcode='42501';end if;
  if p_kind not in ('open','close') and exists(select 1 from kiosko_private.declaration_policies where org_id=p_org and app_id=p_app and site_id=p_site)
  and not exists(select 1 from kiosko_private.journal where org_id=p_org and app_id=p_app and site_id=p_site and event_id=p_event) then raise exception 'declaration_required' using errcode='22023';end if;
+ if p_kind='close' and not exists(select 1 from kiosko_private.journal where org_id=p_org and app_id=p_app and event_id=p_event) and exists(select 1 from kiosko_private.treasury where org_id=p_org and app_id=p_app and site_id=p_site and cash<>p_amount) then raise exception 'variance_reason_required' using errcode='22023';end if;
+ if p_kind='close' and exists(select 1 from kiosko_private.journal where org_id=p_org and app_id=p_app and event_id=p_event and variance_reason is not null) then raise exception 'event_conflict' using errcode='23505';end if;
  return kiosko_private.post_manual_internal(p_org,p_app,p_site,p_event,p_kind,p_network,p_amount,p_version);
 end $body$;
 revoke all on function kiosko_private.post_manual(uuid,uuid,uuid,uuid,text,text,bigint,bigint) from public,anon,authenticated;
 grant execute on function kiosko_private.post_manual(uuid,uuid,uuid,uuid,text,text,bigint,bigint) to authenticated;
+-- Atomic variance explanation: the theoretical balance never changes during count.
+create function kiosko_private.close_with_reason(p_org uuid,p_app uuid,p_site uuid,p_event uuid,p_amount bigint,p_version bigint,p_reason text) returns jsonb
+language plpgsql security definer set search_path=pg_catalog as $body$
+declare t kiosko_private.treasury%rowtype;j kiosko_private.journal%rowtype;r jsonb;
+begin
+ if not kiosko_private.authorized(p_org,p_app,p_site,true) then raise exception 'scope_denied' using errcode='42501';end if;
+ if p_reason is null or p_reason not in ('count_error','cash_missing','cash_surplus','unrecorded_operation','investigation_pending') then raise exception 'invalid_reason' using errcode='22023';end if;
+ select * into t from kiosko_private.treasury where org_id=p_org and app_id=p_app and site_id=p_site for update;
+ if not found or not kiosko_private.authorized(p_org,p_app,p_site,true) then raise exception 'scope_denied' using errcode='42501';end if;
+ select * into j from kiosko_private.journal where org_id=p_org and app_id=p_app and event_id=p_event;
+ if found then
+  if j.variance_reason is distinct from p_reason then raise exception 'event_conflict' using errcode='23505';end if;
+  return kiosko_private.post_manual_internal(p_org,p_app,p_site,p_event,'close',null,p_amount,p_version);
+ end if;
+ if t.version is distinct from p_version then raise exception 'version_conflict' using errcode='40001';end if;
+ if t.cash=p_amount then raise exception 'no_variance' using errcode='22023';end if;
+ r:=kiosko_private.post_manual_internal(p_org,p_app,p_site,p_event,'close',null,p_amount,p_version);
+ update kiosko_private.journal set variance_reason=p_reason where org_id=p_org and app_id=p_app and site_id=p_site and event_id=p_event returning * into j;
+ return to_jsonb(j);
+end $body$;
+revoke all on function kiosko_private.close_with_reason(uuid,uuid,uuid,uuid,bigint,bigint,text) from public,anon,authenticated;
+grant execute on function kiosko_private.close_with_reason(uuid,uuid,uuid,uuid,bigint,bigint,text) to authenticated;
 create function kiosko_private.read_treasury(p_org uuid,p_app uuid,p_site uuid)
 returns jsonb language plpgsql stable security definer set search_path=pg_catalog
 as $$
