@@ -1,5 +1,5 @@
 // Isolated test workspace. No claim of server authority or authenticated access.
-export const families=['Porc','Poulet','Poisson','Brochettes','Omelettes'];
+export const families=['Porc','Poulet','Poisson','Brochettes','Omelettes','Accompagnements'];
 export const prices={ACCESS:{month:2000,year:24000},PREMIUM:{month:6000,year:60000}};
 export function price(plan,cycle){if(!Object.hasOwn(prices,plan)||!['month','year'].includes(cycle))throw Error('FORMULE_INVALIDE');return prices[plan][cycle];}
 export function integer(n,min=0){if(typeof n!=='number'||!Number.isSafeInteger(n)||n<min)throw Error('VALEUR_INVALIDE');return n}
