@@ -71,6 +71,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
   for(const p of state.availablePolicies.filter(x=>x.kind==='marketing-plan')){
    const productId=p.catalogue.productId;
    form('Accord marketing — '+p.id,[['partyId','Client','select',opt(activeParties())],['granted','Décision','select',[['yes','Accord'],['no','Retrait']]],['evidenceRef','Référence déclarée']],'marketing-consent',v=>({partyId:v.partyId,productId,granted:v.granted==='yes',expectedRevision:(state.marketingConsents??[]).find(x=>x.partyId===v.partyId&&x.productId===productId)?.revision??0,evidenceRef:v.evidenceRef}));
+   if(state.accessMode==='scoped')form('Suivi des activités marketing — '+p.id,[['from','Début UTC','datetime-local'],['until','Fin UTC exclue','datetime-local']],'marketing-metrics',v=>({policyId:p.id,version:p.version,from:at(v.from),until:at(v.until)}));
    form('Audience interne — '+p.id,[],'marketing-audience',()=>({policyId:p.id,version:p.version,afterId:null}));
   }
   if(has('workflow'))for(const p of state.availablePolicies.filter(x=>x.kind==='health-enriched'))form('Santé enrichie — '+p.id,[['partyId','Client','select',opt(activeParties())]],'health-enriched-read',v=>({partyId:v.partyId,policyId:p.id,version:p.version}));
@@ -166,6 +167,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
    const fields=[['partyId','Client','select',opt(activeParties())],['itemId','Prestation','select',c.catalogue.items.filter(x=>x.active).map(x=>[x.id,x.label])],['quantity','Quantité','number']];
    for(const [action,label] of [['tax-quote-preview','Simuler le devis fiscal'],['tax-quote-create','Créer le devis avec taxes']])form(label+' — '+p.id,[...fields,...(action==='tax-quote-create'?[['title','Titre']]:[])],action,v=>({partyId:v.partyId,policyId:p.id,version:p.version,items:[{itemId:v.itemId,quantity:numeric(v.quantity)}],...(action==='tax-quote-create'?{id:newId(),title:v.title}:{})}));
   }
+  if(state.accessMode==='scoped')form('Prévision des échéances contractuelles',[['from','Début UTC','datetime-local'],['until','Fin UTC exclue','datetime-local'],['currency','Devise']],'contract-revenue-read',v=>({from:at(v.from),until:at(v.until),currency:v.currency}));
   list('Échéanciers contractuels prévisionnels',state.contractSchedules??[],x=>x.documentId+' · '+x.occurrences.length+' échéances · '+x.currency);
   for(const p of state.availablePolicies.filter(x=>x.kind==='contract-recurrence'))form('Planifier les échéances — '+p.id,[['doc','Contrat émis','select',state.documents.filter(x=>x.kind==='contract'&&x.status==='issued').map(x=>[x.id+'|'+x.version,x.title])],['anchor','Première échéance UTC','datetime-local'],['count','Nombre','number']],'contract-schedule-create',v=>{const [documentId,version]=v.doc.split('|');return {id:newId(),documentId,documentVersion:Number(version),policyId:p.id,version:p.version,anchor:at(v.anchor),count:numeric(v.count)}});
   list('Demandes de remise',state.discountRequests??[],x=>x.title+' · '+x.grossMinor+' → '+x.netMinor+' '+x.currency+' · '+x.status);
@@ -207,6 +209,8 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
   }
   for(const p of state.policies.filter(x=>x.kind==='formula-studio'))form('Simuler la formule — '+p.id+' v'+p.version,[['values','Valeurs JSON (entiers sous forme de chaînes)']],'formula-simulate',v=>({id:p.id,version:p.version,values:JSON.parse(v.values)}));
   for(const p of state.policies.filter(x=>x.status==='draft'))form('Prévisualiser les changements — '+p.id,[],'policy-preview',()=>({id:p.id,version:p.version}));
+  for(const p of state.availablePolicies.filter(x=>x.kind==='organization-matrix'))form('Consulter les affectations matricielles — '+p.id,[['asOf','Date UTC','datetime-local']],'organization-matrix-read',v=>({policyId:p.id,version:p.version,asOf:at(v.asOf)}));
+  if(state.accessMode==='scoped')form('Exporter des configurations publiées',[['ids','Identifiants séparés par virgules']],'configuration-bundle-export',v=>({ids:v.ids.split(',').map(x=>x.trim())}));
   for(const p of state.availablePolicies.filter(x=>x.kind==='capacity-allocation'))form('Simuler une allocation par capacité — '+p.id,[['total','Objectif total entier']],'capacity-simulate',v=>({policyId:p.id,version:p.version,total:v.total}));
   for(const p of state.availablePolicies.filter(x=>x.kind==='organization-assignments'))form('Consulter les affectations — '+p.id,[['asOf','Date UTC','datetime-local']],'organization-active-read',v=>({policyId:p.id,version:p.version,asOf:at(v.asOf)}));
   if(has('config-author')){
@@ -229,6 +233,8 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
    form('Catalogue de sites et relations',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'relationship-catalogue',version:numeric(v.version),value:JSON.parse(v.configuration)}));
    for(const [kind,label] of [['field-source-report','Rapport Smart Collect'],['score-source-preview','Score de performance source']])form(label,[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind,version:numeric(v.version),value:JSON.parse(v.configuration)}));
    form('Liaison preuve et évaluation',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'staff-evidence-binding',version:numeric(v.version),value:JSON.parse(v.configuration)}));
+   form('Organisation matricielle',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'organization-matrix',version:numeric(v.version),value:JSON.parse(v.configuration)}));
+   if(state.accessMode==='scoped')form('Importer un lot en brouillon',[['bundle','Lot JSON']],'configuration-bundle-import',v=>({bundle:JSON.parse(v.bundle)}));
    form('Capacités, absences et potentiel',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'capacity-allocation',version:numeric(v.version),value:JSON.parse(v.configuration)}));
    form('Détection de doublons',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'duplicate-detection',version:numeric(v.version),value:JSON.parse(v.configuration)}));
    form('Observation My NAXA',[...base,['source','Source','select',['portfolio','kyc']],['productId','Produit'],['maxAgeMinutes','Ancienneté maximale (minutes)','number']],'policy-save',v=>({id:v.id,kind:'my-naxa-observation',version:numeric(v.version),value:{source:v.source,productId:v.productId,maxAgeMinutes:numeric(v.maxAgeMinutes)}}));
@@ -388,6 +394,11 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
   for(const n of r.nodes??[])body.append(el('p',n.label+' · '+(n.parentId??'Racine')));
   for(const d of r.delegations??[])body.append(el('p',d.fromActor+' → '+d.toActor+' · '+d.unitId));
   status.textContent='Plan uniquement.';return;
+ }
+ if(['organization-matrix-read','contract-revenue-read','marketing-metrics','configuration-bundle-export'].includes(command.action)){
+  body.append(el('h3',{'organization-matrix-read':'Organisation matricielle','contract-revenue-read':'Échéances contractuelles prévisionnelles','marketing-metrics':'Activités marketing internes','configuration-bundle-export':'Lot de configuration'}[command.action]));
+  if(r.status==='OK')body.append(el('pre',JSON.stringify(r.bundle??r,null,2)));else body.append(el('p','Données indisponibles.'));
+  status.textContent='Lecture terminée.';return;
  }
  if(command.action==='capacity-simulate'){
   body.append(el('h3','Simulation de capacité — '+r.total));

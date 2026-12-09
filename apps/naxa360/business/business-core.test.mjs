@@ -231,6 +231,8 @@ await check('marketing audience enforces separate consent and current published 
  assert.equal((await run('marketing-audience',q,{...ctx,accessMode:'scoped',objectGrants:[]})).parties.length,0);
  await run('marketing-stage',d,ctx,{},'marketing-once');await assert.rejects(()=>run('marketing-stage',{...d,id:'duplicate-marketing'}),/ALREADY_EXISTS/);
  await run('marketing-consent',{...c,granted:false,expectedRevision:1,evidenceRef:'withdraw-marketing'});
+ const metrics={policyId:'marketing',version:1,from:start,until:'2026-12-06T01:00:00.000Z'},scoped={...ctx,now:metrics.until,accessMode:'scoped',objectGrants:[{partyId:d.partyId,capability:'crm'}]};
+ const m=await run('marketing-metrics',metrics,scoped);assert.equal(m.staged,1);assert.equal(m.withdrawn,1);assert.equal((await run('marketing-metrics',metrics,{...scoped,actorId:'unrelated',objectGrants:[]})).staged,0);
  assert.equal((await run('marketing-audience',q)).parties.length,0);await assert.rejects(()=>run('marketing-stage',d,ctx,{},'marketing-once'),/FORBIDDEN/);
 });
 await check('enriched health requires workflow scope and consented current feedback',async()=>{
@@ -381,11 +383,37 @@ await check('temporal organization scopes a review to current authorized ancesto
  const author={...ctx,accessMode:'scoped',eligibleLearners:roster,capabilities:['commercial']},reviewer={...author,actorId:'b',capabilities:['supervisor']};
  assert.ok(businessView(s,author).availablePolicies.some(x=>x.id==='scoped-score'));assert.ok(!businessView(s,{...reviewer,now:'2026-12-07T00:00:00.000Z'}).availablePolicies.some(x=>x.id==='scoped-score'));
 });
+await check('D01 matrix reporting uses primary roster and conserves weight without IAM changes',async()=>{
+ const admin={...ctx,accessMode:'scoped',eligibleLearners:[{actorId:'a',profile:'commercial'}]};
+ await publish('matrix-plan','organization-plan',{nodes:[{id:'matrix-root',parentId:null,label:'Root'},{id:'matrix-unit',parentId:'matrix-root',label:'Unit'}],delegations:[]});
+ await publish('matrix-assignment','organization-assignments',{planId:'matrix-plan',planVersion:1,assignments:[{id:'matrix-a',actorId:'a',profile:'commercial',unitId:'matrix-root',start,end:null}]});
+ const value={assignmentsId:'matrix-assignment',assignmentsVersion:1,links:[{id:'secondary',actorId:'a',unitId:'matrix-unit',start,end:null,weightBps:2500}]};
+ await publish('matrix','organization-matrix',value);const d={policyId:'matrix',version:1,asOf:now},r=await run('organization-matrix-read',d,admin);
+ assert.equal(r.rows[0].primary.weightBps,7500);assert.equal(r.rows[0].secondary[0].weightBps,2500);
+ await assert.rejects(()=>run('organization-matrix-read',d,{...admin,capabilities:['commercial']}),/FORBIDDEN/);
+ await assert.rejects(()=>run('organization-matrix-read',d,{...admin,eligibleLearners:[]}),/CONFIGURATION_REQUIRED/);
+ await assert.rejects(()=>run('policy-save',{id:'bad-matrix',kind:'organization-matrix',version:1,value:{...value,links:[...value.links,{...value.links[0],id:'overlap'}]}}),/INVALID_INPUT/);
+});
+await check('D01 configuration bundle roundtrip is atomic, draft-only and independently approved',async()=>{
+ const admin={...ctx,accessMode:'scoped'},r=await run('configuration-bundle-export',{ids:['matrix','crm-cat']},admin);
+ assert.equal(r.bundle.policies.length,2);const bundle=structuredClone(r.bundle);bundle.policies.forEach(x=>x.id='copy-'+x.id);
+ const invalid=structuredClone(bundle);invalid.policies[1].value={};
+ await assert.rejects(()=>run('configuration-bundle-import',{bundle:invalid},admin),/INVALID_INPUT/);
+ assert.ok(!s.policies.some(x=>x.id==='copy-matrix'));
+ assert.equal((await run('configuration-bundle-import',{bundle},admin)).count,2);
+ assert.equal(s.policies.find(x=>x.id==='copy-matrix').status,'draft');
+ await assert.rejects(()=>run('policy-publish',{id:'copy-matrix',version:1},admin),/SELF_APPROVAL/);
+ await assert.rejects(()=>run('configuration-bundle-import',{bundle},admin),/ALREADY_EXISTS/);
+});
+
 await check('contract recurrence anchors month end without payment or invoice',async()=>{
  await publish('recurrence','contract-recurrence',{intervalMonths:1,maxOccurrences:12});
  const d={id:'rec-contract',partyId:'org',kind:'contract',version:1,title:'Contract',currency:'XAF',lines:[{label:'Service',quantity:1,unitMinor:'500'}]};
  await run('document-draft',d);await run('document-issue',{id:d.id,version:1});const q={id:'schedule',documentId:d.id,documentVersion:1,policyId:'recurrence',version:1,anchor:'2026-12-31T00:00:00.000Z',count:4};
- await run('contract-schedule-create',q);const r=s.contractSchedules[0];assert.deepEqual(r.occurrences.map(x=>x.at.slice(0,10)),['2026-12-31','2027-01-31','2027-02-28','2027-03-31']);assert.equal(r.classification,'CONTRACTUAL_FORECAST_NOT_INVOICE_OR_PAYMENT');await assert.rejects(()=>run('contract-schedule-create',{...q,id:'duplicate'}),/ALREADY_EXISTS/);
+ await run('contract-schedule-create',q);const r=s.contractSchedules[0];assert.deepEqual(r.occurrences.map(x=>x.at.slice(0,10)),['2026-12-31','2027-01-31','2027-02-28','2027-03-31']);assert.equal(r.classification,'CONTRACTUAL_FORECAST_NOT_INVOICE_OR_PAYMENT');
+ const scoped={...ctx,accessMode:'scoped',objectGrants:[{partyId:'org',capability:'documents'}]},range={from:'2026-12-01T00:00:00.000Z',until:'2027-04-01T00:00:00.000Z',currency:'XAF'};
+ const forecast=await run('contract-revenue-read',range,scoped);assert.equal(forecast.totalMinor,'2000');assert.equal(forecast.occurrences,4);assert.equal((await run('contract-revenue-read',range,{...scoped,objectGrants:[]})).totalMinor,'0');
+ await assert.rejects(()=>run('contract-schedule-create',{...q,id:'duplicate'}),/ALREADY_EXISTS/);
 });
 await check('restore policy is new draft and requires independent publication',async()=>{
  await run('policy-save',{id:'recurrence',kind:'contract-recurrence',version:2,value:{intervalMonths:3,maxOccurrences:12}});await run('policy-publish',{id:'recurrence',version:2},other);

@@ -343,6 +343,9 @@ await check('signed My NAXA observation resolves persistent binding and current 
  sql("update naxa360_ref.business_my_naxa_binding set revoked_at='2026-12-06' where tenant_id='A' and workspace_id='"+workspace+"'");
  assert.equal((await ca(read)).status,'DATA_UNAVAILABLE');assert.equal(calls,1);
  sql("delete from naxa360_ref.business_object_grant where tenant_id='A' and workspace_id='"+workspace+"' and actor_id='alice'");
+ // Removing an explicit grant does not remove the independent ownership authorization.
+ assert.equal((await ca(read)).status,'DATA_UNAVAILABLE');assert.equal(calls,1);
+ sql("update naxa360_ref.business_workspace set state=jsonb_set(state,'{portfolio,0,ownerId}',to_jsonb('bob'::text)) where tenant_id='A' and workspace_id='"+workspace+"'");
  assert.equal((await ca(read)).code,403);assert.equal(calls,1);
 });
 await check('revoked workspace access blocks replay',async()=>{sql("delete from naxa360_ref.business_access where tenant_id='A' and actor_id='alice'");assert.equal((await call(party)).code,403)});
