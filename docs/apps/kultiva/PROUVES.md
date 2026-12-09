@@ -80,3 +80,13 @@ Aucune preuve de vision IA, guérison, télémétrie scientifique, accès expert
 | 5b49164a | 2 nouveaux tests natifs et migration Room raccordée | écrits, non prouvés par exécution à ce checkpoint |
 | présent commit | E2E avancé et parcours précédent | écrit, non exécuté |
 Aucun test de modèle photo, traitement réel, accès distant, notification, ou étude scientifique; aucune preuve de parité intégrale ou import 1500. 8 références éditoriales, dont 1 vidéo directe, liens uniquement.
+
+## Couverture initiale métier
+| SHA / campagne | Contrôle | Résultat |
+|---|---|---|
+| 48292200164 / 48292636439 | CI Web et Android | SUCCESS |
+| 500fc910 | 33 dossiers, 3 tests directs + 3 parsings | 6/6 PASS |
+| cbf7c0e8 | 48 dossiers, 4 tests directs + 3 parsings | 7/7 PASS |
+| 48293638444 / 48293921174 | CI nouvelles | en cours / attente au checkpoint |
+| commit présent | E2E lancement, persistance, revue et profil | écrit, non exécuté |
+Aucun test instrumenté appareil ni effet externe; le test paramétré couvre les 48 schémas en mémoire, pas 48 parcours navigateur complets. Matrice de suivi, non certificat de couverture.

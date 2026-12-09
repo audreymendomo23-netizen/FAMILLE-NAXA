@@ -1,0 +1,30 @@
+from pathlib import Path
+source=Path(__file__).with_name("browser_e2e.py").read_text()
+assert source.count("    browser.close()")==1
+exec(compile(source.replace("    browser.close()", '''    page.get_by_role("link",name="Marché").click()
+    def panel(title):
+        d=page.locator("details").filter(has=page.locator("summary").get_by_text(title,exact=True))
+        if not d.evaluate("(el)=>el.open"):
+            d.locator("summary").click()
+        return d
+    d=panel("Finance et budget")
+    d.get_by_label("Montant FCFA",exact=True).fill("500")
+    d.get_by_label("Référence",exact=True).fill("FIN-E2E")
+    d.get_by_role("button",name="Enregistrer le dossier").click()
+    expect(d.get_by_text("Dépenses déclarées 500 FCFA",exact=False)).to_be_visible()
+    d.get_by_label("Référence de revue").fill("REV-E2E")
+    d.get_by_role("button",name="Revue locale").click()
+    expect(d.get_by_text("reviewed_local · non vérifié")).to_be_visible()
+    page.reload()
+    d=panel("Finance et budget")
+    expect(d.get_by_text("reviewed_local · non vérifié")).to_be_visible()
+    page.get_by_role("link",name="Assistant").click()
+    d=panel("Recherche de terrain sans exploitation")
+    d.get_by_label("Région",exact=True).fill("Centre")
+    d.get_by_label("Surface recherchée (m²)",exact=True).fill("1000")
+    d.get_by_label("Budget FCFA",exact=True).fill("0")
+    d.get_by_label("Référence de visite",exact=True).fill("VISITE-E2E")
+    d.get_by_role("button",name="Enregistrer le dossier").click()
+    expect(d.get_by_text("draft_local · non vérifié")).to_be_visible()
+    print("AGRICOLTE launch offline workflow: PASS")
+    browser.close()'''),__file__,"exec"))
