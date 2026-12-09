@@ -42,6 +42,10 @@ begin
   return kiosko_private.revoke_remote_consent((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_id')::uuid);
  when 'workspace_context' then
   if p_args<>'{}'::jsonb then raise exception 'invalid_args' using errcode='22023';end if;return kiosko_private.workspace_context();
+ when 'close_with_reason' then
+  if (select count(*) from jsonb_object_keys(p_args))<>7 or not p_args ?& array['p_org','p_app','p_site','p_event','p_amount','p_version','p_reason'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if jsonb_typeof(p_args->'p_org')<>'string' or jsonb_typeof(p_args->'p_app')<>'string' or jsonb_typeof(p_args->'p_site')<>'string' or jsonb_typeof(p_args->'p_event')<>'string' or jsonb_typeof(p_args->'p_amount')<>'number' or jsonb_typeof(p_args->'p_version')<>'number' or jsonb_typeof(p_args->'p_reason')<>'string' or (p_args->>'p_amount')!~'^[0-9]+$' or (p_args->>'p_version')!~'^[0-9]+$' then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.close_with_reason((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_event')::uuid,(p_args->>'p_amount')::bigint,(p_args->>'p_version')::bigint,p_args->>'p_reason');
  when 'post_manual' then
   if (select count(*) from jsonb_object_keys(p_args))<>8 or not p_args ?& array['p_org','p_app','p_site','p_event','p_kind','p_network','p_amount','p_version'] then raise exception 'invalid_args' using errcode='22023';end if;
   if (jsonb_typeof(p_args->'p_org') <> 'string') or (jsonb_typeof(p_args->'p_app') <> 'string') or (jsonb_typeof(p_args->'p_site') <> 'string') or (jsonb_typeof(p_args->'p_event') <> 'string') or (jsonb_typeof(p_args->'p_kind') <> 'string') or (jsonb_typeof(p_args->'p_network') <> 'string' and jsonb_typeof(p_args->'p_network') <> 'null') or (jsonb_typeof(p_args->'p_amount') <> 'number') or (jsonb_typeof(p_args->'p_version') <> 'number') then raise exception 'invalid_arg_type' using errcode='22023';end if;
