@@ -227,15 +227,15 @@ export function createBootikService(db,{now=Date.now,securityDb=null,provisionDb
    result=await first('select bootik.bk_crm_profile_save($1,$2,$3,$4,$5,$6,$7::jsonb) as event_id',[...scope,p.activity_id,p.request_id,JSON.stringify(data)]);
   }
   else if(['objective-state','charge-state'].includes(action)&&validId(p.activity_id)){
-   const fn=action==='objective-state'?'bk_objective_state':'bk_charge_state';
-   result=(await first('select bootik.'+fn+'($1,$2,$3,$4,$5) as data',[...scope,p.activity_id])).data;
+   const statement=action==='objective-state'?'select bootik.bk_objective_state($1,$2,$3,$4,$5) as data':'select bootik.bk_charge_state($1,$2,$3,$4,$5) as data';
+   result=(await first(statement,[...scope,p.activity_id])).data;
   }
   else if(['objective-create','charge-action'].includes(action)&&validId(p.activity_id)&&validId(p.request_id)){
-   const fn=action==='objective-create'?'bk_objective_create':'bk_charge_action';
+   const statement=action==='objective-create'?'select bootik.bk_objective_create($1,$2,$3,$4,$5,$6,$7::jsonb) as event_id':'select bootik.bk_charge_action($1,$2,$3,$4,$5,$6,$7::jsonb) as event_id';
    const fields=action==='objective-create'?['period_type','period_start','target_fcfa','reason']:p.kind==='plan'?['kind','label','category','cadence','first_due','ends_on','expected_fcfa','cost_center']:p.kind==='occurrence'?['kind','plan_id','due_date','actual_fcfa','reference']:p.kind==='settle'?['kind','occurrence_id','entry_id']:[];
    if(!fields.length||fields.some(k=>typeof p[k]!=='string'||p[k].length>500))return reject();
    const data=Object.fromEntries(fields.map(k=>[k,p[k]]));
-   result=await first('select bootik.'+fn+'($1,$2,$3,$4,$5,$6,$7::jsonb) as event_id',[...scope,p.activity_id,p.request_id,JSON.stringify(data)]);
+   result=await first(statement,[...scope,p.activity_id,p.request_id,JSON.stringify(data)]);
   }
   else if(action==='return-state'&&validId(p.activity_id)){
    result=(await first('select bootik.bk_return_state($1,$2,$3,$4,$5) as data',[...scope,p.activity_id])).data;
