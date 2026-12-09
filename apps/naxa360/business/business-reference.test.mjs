@@ -57,5 +57,34 @@ await check('cockpit reuses existing signed-scope calculation and canonical proj
  const r=await call(cmd('cockpit','cockpit-read',{policyId:'kpi',version:1,profile:'commercial',asOf:'2026-12-03T00:00:00.000Z'}));assert.equal(r.rows[0].value.achievementBps,'5000');
  assert.equal((await call(cmd('wrong-profile','cockpit-read',{policyId:'kpi',version:1,profile:'director',asOf:'2026-12-03T00:00:00.000Z'}))).code,403);
 });
+await check('canonical financial adjustment preserves original claim and exact history',async()=>{
+ sql("insert into naxa360_ref.source_event(tenant_id,source_system,source_event_id,product_id,event_type,schema_version,subject_id,occurred_at,received_at,evidence_ref,amount_minor,currency,original_event_id) values('A','billing','business-r2','P','sale.reversed',1,'customer2','2026-12-04','2026-12-05','synthetic-refund',2000,'XAF','s2'); insert into naxa360_ref.projection_coverage values('A','P','XAF','2026-11-01','2026-12-01','2026-12-05','2026-12-06','business-adjusted')");
+ const value={commercialId:'alice',productId:'P',currency:'XAF',periodStart:'2026-11-01',periodEnd:'2026-12-01',fixedMinor:'10000',eligibleIntervals:[{start:'2026-11-16',end:'2026-12-01'}],rounding:'half_up',shares:[{beneficiaryId:'alice',weightBps:5000},{beneficiaryId:'bob',weightBps:5000}]};
+ assert.equal((await call(cmd('split-draft','policy-save',{id:'split',kind:'commission-allocation',version:1,value}))).status,'DRAFT');
+ assert.equal((await call(cmd('split-pub','policy-publish',{id:'split',version:1}),b.token())).status,'PUBLISHED');
+ const split=await call(cmd('allocate','commission-allocate',{id:'commission-1',policyId:'split',version:1}));assert.equal(split.allocation.fixedProratedMinor,'5000');assert.equal(split.allocation.commissionPoolMinor,'200');
+ const d=cmd('adjust','commission-adjust',{id:'commission-1',adjustmentId:'refund-adjust',asOf:'2026-12-05T00:00:00.000Z',knownAt:'2026-12-06T00:00:00.000Z',reason:'Reversal'});
+ const r=await call(d);assert.equal(r.status,'ADJUSTMENT_PENDING');assert.equal(r.deltaMinor,'-200');assert.equal((await call(d)).replayed,true);
+ assert.equal((await call(cmd('approve-adjust','commission-adjust-approve',{id:'commission-1',adjustmentId:'refund-adjust',decision:'approve',reason:'Reviewed'}),b.token())).status,'APPROVED');
+ const item=(await call(null,b.token())).commissions[0];assert.equal(item.estimate.estimatedMinor,'0');assert.equal(item.adjustments[0].previous.estimatedMinor,'200');assert.equal(item.allocations[0].status,'superseded');
+ assert.equal(sql("select count(*) from naxa360_ref.business_commission_claim where tenant_id='A'"),'1');
+});
+await check('scoped workspace signed owner transfer, object grants and replay isolation',async()=>{
+ const path=url.replace('/W','/SCOPED');
+ sql("insert into naxa360_ref.business_workspace(tenant_id,workspace_id,access_mode,state) values('A','SCOPED','scoped',"+lit(JSON.stringify(emptyBusinessState()))+"::jsonb); insert into naxa360_ref.business_access values ('A','SCOPED','alice','crm'),('A','SCOPED','alice','support'),('A','SCOPED','bob','crm'),('A','SCOPED','bob','portfolio-admin')");
+ const create=cmd('scoped-create','party-create',{id:'private',kind:'person',name:'Synthetic private',sourceRef:null});
+ assert.equal((await call(create,a.token(),path)).status,'CREATED');
+ assert.equal((await call(cmd('note','party-note',{partyId:'private',note:'Private note'}),a.token(),path)).status,'RECORDED');
+ assert.equal((await call(cmd('move-denied','portfolio-transfer',{partyId:'private',expectedRevision:1,actorId:'bob',reason:'move'}),a.token(),path)).code,403);
+ assert.equal((await call(cmd('move','portfolio-transfer',{partyId:'private',expectedRevision:1,actorId:'bob',reason:'move'}),b.token(),path)).status,'UPDATED');
+ assert.equal((await call(null,a.token(),path)).parties.length,0);
+ assert.equal((await call(create,a.token(),path)).code,403);
+ assert.equal((await call(cmd('note-denied','party-note',{partyId:'private',note:'not allowed'}),a.token(),path)).code,403);
+ sql("insert into naxa360_ref.business_object_grant values ('A','SCOPED','alice','private','support')");
+ assert.deepEqual((await call(null,a.token(),path)).parties,[{id:'private',kind:'person',name:'Synthetic private'}]);
+ assert.equal((await call(cmd('timeline-denied','party-timeline',{partyId:'private'}),a.token(),path)).code,403);
+ sql("delete from naxa360_ref.business_object_grant where workspace_id='SCOPED' and actor_id='alice'");
+ assert.equal((await call(null,a.token(),path)).parties.length,0);
+});
 await check('revoked workspace access blocks replay',async()=>{sql("delete from naxa360_ref.business_access where tenant_id='A' and actor_id='alice'");assert.equal((await call(party)).code,403)});
 console.log('NAXA360_BUSINESS_POSTGRES_PASS '+n);
