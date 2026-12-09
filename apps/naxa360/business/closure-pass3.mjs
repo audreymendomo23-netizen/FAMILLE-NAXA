@@ -74,3 +74,57 @@ export async function recheckKyc(s,ctx,d,p,verify){
  }
  return {status:'OK',classification:'CURRENT_SOURCE_ATTESTATIONS_REOBSERVED',id:r.id,validUntil:r.validUntil,observedAt:ctx.now};
 }
+
+export async function temporalActuals(s,ctx,d,p,project){
+ need(exact(d,['policyId','version','total','currency','asOf','knownAt','metric'])&&typeof d.currency==='string'&&/^[A-Z]{3}$/.test(d.currency)&&iso(d.asOf)&&iso(d.knownAt)&&p.value.periodEnd<=d.asOf&&d.asOf<=d.knownAt&&d.knownAt<=ctx.now&&['net_count','net_minor'].includes(d.metric));
+ const plan=temporalCapacity(s,ctx,{policyId:d.policyId,version:d.version,total:d.total},p);
+ if(typeof project!=='function')return missing();
+ const refs=new Set(),people=new Map(),units=new Map(),segments=[];
+ const add=(map,id,target,actual)=>{const old=map.get(id)??{target:0n,actual:0n};map.set(id,{target:old.target+target,actual:old.actual+actual})};
+ for(const row of plan.segments){
+  const q={tenantId:ctx.tenantId,commercialId:row.actorId,productId:plan.productId,currency:d.currency,periodStart:row.from,periodEnd:row.until,asOf:d.asOf,knownAt:d.knownAt};let f;
+  try{f=await project(ctx,q)}catch{return missing()}
+  if(f?.status==='FORBIDDEN')return {status:'FORBIDDEN'};
+  const value=f?.[d.metric==='net_count'?'netCount':'netMinor'];
+  if(f?.status!=='OK'||!['tenantId','commercialId','productId','currency'].every(k=>f[k]===q[k])||!id(f.coverageId)||!money(value)||!Array.isArray(f.eventRefs)||f.eventRefs.length>10000)return missing();
+  for(const ref of f.eventRefs){if(!Array.isArray(ref)||ref.length!==3||!ref.every(id)||!['sale.confirmed','sale.reversed'].includes(ref[2]))return missing();const k=JSON.stringify(ref.slice(0,2));if(refs.has(k))return missing();refs.add(k)}
+  const actual=BigInt(value),target=BigInt(row.target);add(people,row.actorId,target,actual);add(units,row.unitId,target,actual);
+  segments.push({...row,actual:value,coverageId:f.coverageId});
+ }
+ const out=map=>[...map.entries()].sort(([a],[b])=>a.localeCompare(b)).map(([id,x])=>({id,target:x.target.toString(),actual:x.actual.toString()}));
+ return {status:'OK',classification:'TEMPORAL_SEGMENT_SOURCE_PROJECTIONS_NOT_ATOMIC_OR_PUBLISHED_TARGET',metric:d.metric,currency:d.currency,totalTarget:plan.total,totalActual:[...people.values()].reduce((n,x)=>n+x.actual,0n).toString(),segments,people:out(people),units:out(units),asOf:d.asOf,knownAt:d.knownAt};
+}
+function currentSurveyPolicy(s,id,version){
+ const p=s.policies.find(x=>x.kind==='ticket-survey'&&x.id===id&&x.version===version&&x.status==='published');
+ return p&&!s.policies.some(x=>x.kind===p.kind&&x.id===p.id&&x.version>p.version&&x.status==='published')?p:null;
+}
+function surveyEligible(t,cycle,p,now){return t?.status==='closed'&&(t.cycle??1)===cycle&&iso(t.closedAt)&&t.closedAt<=now&&Date.parse(now)-Date.parse(t.closedAt)<=p.value.maxDays*86400000}
+export function inviteTicketSurvey(s,ctx,d,p){
+ need(ctx.accessMode==='scoped'&&ctx.capabilities.includes('support'),'FORBIDDEN');
+ need(exact(d,['id','policyId','version','cycle'])&&id(d.id)&&uint(d.cycle)&&d.cycle>0);
+ const t=s.tickets.find(x=>x.id===d.id);need(t&&partyAccess(s,ctx,t.partyId,'support'),'FORBIDDEN');activeParty(s,t.partyId);
+ need(surveyEligible(t,d.cycle,p,ctx.now),'INVALID_TRANSITION');
+ const rows=s.ticketSurveyInvites??=[];
+ need(!rows.some(x=>x.ticketId===t.id&&x.cycle===d.cycle)&&!(s.ticketSurveys??[]).some(x=>x.ticketId===t.id&&x.cycle===d.cycle),'ALREADY_EXISTS');
+ rows.push({ticketId:t.id,partyId:t.partyId,cycle:d.cycle,policyId:p.id,version:p.version,invitedAt:ctx.now,invitedBy:ctx.actorId});
+ return {status:'CREATED',id:t.id,classification:'PORTAL_SURVEY_INVITATION'};
+}
+export function portalSurveyView(s,partyId,now){
+ if(!iso(now))return [];
+ return (s.ticketSurveyInvites??[]).filter(x=>x.partyId===partyId).flatMap(x=>{
+  const p=currentSurveyPolicy(s,x.policyId,x.version),t=s.tickets.find(y=>y.id===x.ticketId&&y.partyId===partyId);
+  if(!p||!surveyEligible(t,x.cycle,p,now)||(s.ticketSurveys??[]).some(y=>y.ticketId===x.ticketId&&y.cycle===x.cycle))return [];
+  return [{ticketId:x.ticketId,cycle:x.cycle,subject:t.subject,scaleMax:p.value.scaleMax}];
+ });
+}
+export function portalSurveyCommand(s,ctx,command){
+ const d=command.data;need(exact(d,['ticketId','cycle','score','consent'])&&id(d.ticketId)&&uint(d.cycle)&&d.cycle>0&&uint(d.score)&&d.consent===true);
+ activeParty(s,ctx.partyId);
+ const invite=(s.ticketSurveyInvites??[]).find(x=>x.partyId===ctx.partyId&&x.ticketId===d.ticketId&&x.cycle===d.cycle);need(invite,'FORBIDDEN');
+ const prior=(s.ticketSurveys??[]).find(x=>x.ticketId===d.ticketId&&x.cycle===d.cycle);
+ if(prior){need(prior.partyId===ctx.partyId&&prior.classification==='DIRECT_AUTHENTICATED_PORTAL_FEEDBACK'&&prior.evidenceRef===command.requestId&&prior.recordedBy===ctx.actorId&&prior.score===d.score,'ALREADY_EXISTS');return {state:s,changed:false,result:{status:'RECORDED',id:d.ticketId,replayed:true}}}
+ const p=currentSurveyPolicy(s,invite.policyId,invite.version),t=s.tickets.find(x=>x.id===d.ticketId&&x.partyId===ctx.partyId);
+ need(p&&surveyEligible(t,d.cycle,p,ctx.now),'INVALID_TRANSITION');need(d.score<=p.value.scaleMax);
+ const next=structuredClone(s);(next.ticketSurveys??=[]).push({ticketId:t.id,partyId:ctx.partyId,cycle:d.cycle,policyId:p.id,version:p.version,score:d.score,scaleMax:p.value.scaleMax,satisfied:d.score>=p.value.satisfiedAt,respondedAt:ctx.now,consentRef:command.requestId,evidenceRef:command.requestId,recordedBy:ctx.actorId,recordedAt:ctx.now,classification:'DIRECT_AUTHENTICATED_PORTAL_FEEDBACK'});
+ return {state:next,changed:true,result:{status:'RECORDED',id:t.id,classification:'DIRECT_AUTHENTICATED_PORTAL_FEEDBACK'}};
+}

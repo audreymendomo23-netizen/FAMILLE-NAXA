@@ -31,6 +31,19 @@ await check('closed-ticket survey requires current scoped ticket and one consent
  assert.equal(businessView(s,{...support,objectGrants:[]}).ticketSurveys.length,0);
  await assert.rejects(()=>run('ticket-survey-record',d,{...support,objectGrants:[]}),/FORBIDDEN/);
 });
+await check('direct authenticated portal survey is invitation scoped, consented and idempotent',async()=>{
+ const support={...ctx,accessMode:'scoped',capabilities:['support'],objectGrants:[{partyId:'org',capability:'support'}]};
+ await run('ticket-create',{id:'direct-feedback',partyId:'org',subject:'Portal feedback',category:'billing',priority:'normal',policyId:'sla',version:1});
+ await run('ticket-close',{id:'direct-feedback',reason:'Resolved'});
+ await run('ticket-survey-invite',{id:'direct-feedback',policyId:'ticket-feedback',version:1,cycle:1},support);
+ const portal={partyId:'org',actorId:'customer',now},d={requestId:'direct-response',action:'portal-ticket-survey',data:{ticketId:'direct-feedback',cycle:1,score:5,consent:true}};
+ assert.equal(applyPortalCommand(s,portal,null).result.surveyInvitations[0].ticketId,'direct-feedback');
+ assert.throws(()=>applyPortalCommand(s,portal,{...d,data:{...d.data,consent:false}}),/INVALID_INPUT/);
+ s=applyPortalCommand(s,portal,d).state;assert.equal(applyPortalCommand(s,portal,d).result.replayed,true);
+ assert.equal(applyPortalCommand(s,portal,null).result.surveyInvitations.length,0);
+ assert.equal(businessView(s,support).ticketSurveys.find(x=>x.ticketId==='direct-feedback').classification,'DIRECT_AUTHENTICATED_PORTAL_FEEDBACK');
+ assert.throws(()=>applyPortalCommand(s,portal,{...d,requestId:'another'}),/ALREADY_EXISTS/);
+});
 await check('commission requires canonical port',()=>assert.rejects(()=>run('commission-estimate',input),/DATA_UNAVAILABLE/));
 await check('estimate and dual finance validation',async()=>{const r=await run('commission-estimate',input,ctx,{project});assert.equal(r.estimate.estimatedMinor,'200');await assert.rejects(()=>run('commission-validate',{id:'estimate',reason:'Reviewed'}),/SELF_APPROVAL/);await run('commission-validate',{id:'estimate',reason:'Reviewed'},other);assert.equal(s.commissions[0].status,'validated')});
 await check('commission payment reconciliation requires complete current scoped source',async()=>{
@@ -130,6 +143,8 @@ await check('temporal capacity allocates transfer segments without double counti
  const v={assignmentsId:'transfer-roster',assignmentsVersion:1,rootId:'transfer-root',productId:'P',periodStart:start,periodEnd:end,segments:[{assignmentId:'before',plannedMinutes:100,absenceMinutes:0,potentialBps:10000},{assignmentId:'after',plannedMinutes:100,absenceMinutes:50,potentialBps:10000}]};
  await publish('temporal','temporal-capacity',v);const q={policyId:'temporal',version:1,total:'11'},r=await run('temporal-capacity-simulate',q,admin);assert.deepEqual(r.people,[{id:'a',target:'11'}]);assert.deepEqual(r.units,[{id:'unit-a',target:'7'},{id:'unit-b',target:'4'}]);
  await assert.rejects(()=>run('temporal-capacity-simulate',q,{...admin,eligibleLearners:[]}),/CONFIGURATION_REQUIRED/);
+ const fact=async(c,q)=>({status:'OK',tenantId:c.tenantId,commercialId:q.commercialId,productId:q.productId,currency:q.currency,coverageId:'cover-'+(q.periodStart===start?'before':'after'),netCount:'2',netMinor:'100',eventRefs:[['billing',q.periodStart===start?'before-sale':'after-sale','sale.confirmed']]});
+ const actualQ={...q,currency:'XAF',asOf:now,knownAt:now,metric:'net_count'},actual=await run('temporal-actuals-read',actualQ,admin,{project:fact});assert.equal(actual.totalActual,'4');assert.deepEqual(actual.people,[{id:'a',target:'11',actual:'4'}]);assert.equal((await run('temporal-actuals-read',actualQ,admin,{project:async(c,q)=>({...await fact(c,q),eventRefs:[['billing','same','sale.confirmed']]})})).status,'DATA_UNAVAILABLE');
  await publish('incomplete-temporal','temporal-capacity',{...v,segments:v.segments.slice(0,1)});await assert.rejects(()=>run('temporal-capacity-simulate',{...q,policyId:'incomplete-temporal'},admin),/CONFIGURATION_REQUIRED/);
 });
 await check('round robin capacity and declared prospect response SLA use current owner and revision',async()=>{

@@ -1,4 +1,5 @@
 // ORG-07: separate client-facing projection. No internal notes, finance, configuration or staff identity.
+import {portalSurveyView,portalSurveyCommand} from './closure-pass3.mjs';
 import {localPortalCopy} from './privacy-export.mjs';
 import {marketingConsent} from './studio-reference.mjs';
 import {partyAccess} from './portfolio-reference.mjs';
@@ -11,15 +12,16 @@ function currentLocalExport(s,partyId,r){
  if(r.status!=='closed'||r.privacyProposal?.status!=='accepted'||r.privacyProposal?.classification!=='LOCAL_PORTAL_EXPORT_PREPARED')return false;
  try{return localPortalCopy(s,partyId).digest===r.privacyProposal.exportDigest}catch{return false}
 }
-export function portalView(s,partyId){
+export function portalView(s,partyId,now=null){
  const p=s.parties.find(x=>x.id===partyId);need(p);
  need(!(s.partyLinks??[]).some(x=>x.sourceId===partyId&&x.status==='active'));
- return {status:'OK',customer:{id:p.id,name:p.name},marketingPreferences:(s.marketingConsents??[]).filter(x=>x.partyId===partyId).map(({productId,granted,revision})=>({productId,granted,revision})),documents:s.documents.filter(d=>visibleDoc(s,partyId,d)).map(d=>({id:d.id,version:d.version,kind:d.kind,title:d.title,currency:d.currency,lines:d.lines,totalMinor:d.totalMinor,status:d.status,issuedAt:d.issuedAt,issuedDigest:d.issuedDigest,attachments:d.digestVersion===2?(d.attachmentManifest??[]):[]})),requests:(s.portalRequests??[]).filter(r=>r.partyId===partyId).map(r=>({id:r.id,subject:r.subject,body:r.body,createdAt:r.createdAt,status:r.status,...(r.kind==='renewal'?{kind:r.kind,productId:r.productId,expectedValidUntil:r.expectedValidUntil,classification:'REQUEST_ONLY'}:r.kind==='privacy'?{kind:r.kind,category:r.category,classification:'REQUEST_ONLY',localExportAvailable:currentLocalExport(s,partyId,r)}:{}),replies:r.replies.map(({body,at})=>({body,at}))}))};
+ return {status:'OK',customer:{id:p.id,name:p.name},surveyInvitations:portalSurveyView(s,partyId,now),marketingPreferences:(s.marketingConsents??[]).filter(x=>x.partyId===partyId).map(({productId,granted,revision})=>({productId,granted,revision})),documents:s.documents.filter(d=>visibleDoc(s,partyId,d)).map(d=>({id:d.id,version:d.version,kind:d.kind,title:d.title,currency:d.currency,lines:d.lines,totalMinor:d.totalMinor,status:d.status,issuedAt:d.issuedAt,issuedDigest:d.issuedDigest,attachments:d.digestVersion===2?(d.attachmentManifest??[]):[]})),requests:(s.portalRequests??[]).filter(r=>r.partyId===partyId).map(r=>({id:r.id,subject:r.subject,body:r.body,createdAt:r.createdAt,status:r.status,...(r.kind==='renewal'?{kind:r.kind,productId:r.productId,expectedValidUntil:r.expectedValidUntil,classification:'REQUEST_ONLY'}:r.kind==='privacy'?{kind:r.kind,category:r.category,classification:'REQUEST_ONLY',localExportAvailable:currentLocalExport(s,partyId,r)}:{}),replies:r.replies.map(({body,at})=>({body,at}))}))};
 }
 export function applyPortalCommand(s,ctx,command,billing=null){
- const view=portalView(s,ctx.partyId);
+ const view=portalView(s,ctx.partyId,ctx.now);
  if(!command)return {state:s,changed:false,result:view};
- need(exact(command,['requestId','action','data'])&&id(command.requestId)&&['portal-request','portal-renewal-request','portal-marketing-withdraw','portal-data-request','portal-data-export'].includes(command.action),'INVALID_INPUT');
+ need(exact(command,['requestId','action','data'])&&id(command.requestId)&&['portal-request','portal-renewal-request','portal-marketing-withdraw','portal-data-request','portal-data-export','portal-ticket-survey'].includes(command.action),'INVALID_INPUT');
+ if(command.action==='portal-ticket-survey')return portalSurveyCommand(s,ctx,command);
  if(command.action==='portal-data-export'){
   const d=command.data;need(exact(d,['id'])&&id(d.id),'INVALID_INPUT');
   const row=(s.portalRequests??[]).find(x=>x.partyId===ctx.partyId&&x.id===d.id&&x.kind==='privacy');
