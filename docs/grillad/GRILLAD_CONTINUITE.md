@@ -1755,3 +1755,10 @@ Révision technique inchangée 2789f725b9d7b4619f3eb42cb42928b224e6aa62, baselin
 - A1/A2/A3/P1 restent jaunes (0/4 entièrement qualifiés) ; aucune preuve nouvelle de déploiement préférences, raccordement fournisseur réel de délégation, permissions fines exhaustives, receveurs actifs/USSD/rapprochement financier. Les relevés financiers hébergés précédents ne sont pas rafraîchis lors de ce contrôle.
 
 Intervention limitée au contrôle demandé et mise à jour de continuité : aucune correction du code, relance, migration, dépense ou transaction. Ne pas relancer les campagnes jaunes encore actives.
+
+
+### 09/12/2026 — Follow-up PIN Android et qualification restante
+
+Lecture du composant GrilladPinGate.kt et de NativeConnectedRecipeTest.kt : le bouton de validation est actuellement dans le même conteneur vertical défilant que le formulaire. Le test attend une sémantique activée, mais le journal démontre une visibilité non acquise après transition clavier/insets. Hypothèse principale à confirmer : disposition/transition du viewport, non une panne d'authentification démontrée. Correction candidate préparée : formulaire défilant séparé de l'action principale persistante, attente bornée de visibilité réelle avant clic ; maintien des contrôles de validité, confirmation, verrouillage, vérification et assertions de sortie du sas. La tentative de publication du correctif a été bloquée par les contrôles de sécurité de l'outil ; aucun changement de code ni nouvelle campagne confirmé, branche technique inchangée. Ne pas considérer le correctif comme appliqué.
+
+Relevé sur 2789f725 : 5 campagnes vertes, 1 rouge, 3 jaunes. Détail Auth 48231300403 : 5 jobs réussis (read-models, push, zipple-mobile, attendance-review, resilience), 4 en cours (cash, billing-recovery, push-worker, manager), 11 queued. Foundation 48231300206 : 16 queued. Hosted Replay 48231300388 : endpoint/CORS réussi, real accounts/Chromium queued. Ne pas dupliquer les campagnes en cours. Aucun des quatre BULKS n'est clôturé. 
