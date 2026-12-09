@@ -6,9 +6,11 @@ import java.math.BigInteger
 @Serializable data class NativeTrial(val id:String,val farmId:String,val title:String,val seeds:Long,val germinated:Long,val rateBp:Int)
 @Serializable data class NativeCoach(val id:String,val goal:String,val budgetXaf:Long,val stage:Int=0,val version:Int=1,val evidence:List<String> = emptyList())
 @Serializable data class NativeWater(val id:String,val farmId:String,val cycleId:String,val date:String,val ml:Long,val reference:String)
-@Serializable data class NativeCare(val id:String,val farmId:String,val cycleId:String,val subject:String,val symptoms:String,val severity:Int,val date:String,val diagnosis:String?=null)
+@Serializable data class NativeCare(val id:String,val farmId:String,val cycleId:String,val subject:String,val symptoms:String,val severity:Int,val date:String,val diagnosis:String?=null,val spread:String="unknown",val onset:String="unknown",val waterChange:String="unknown")
 @Serializable data class NativeQuizAttempt(val id:String,val topic:String,val answer:Int,val correct:Boolean,val date:String,val credential:Boolean=false)
 object NativeStudio{
+    fun carePriority(severity:Int,spread:String):String=if(severity>=4||spread=="widespread")"prompt_review" else "observe"
+    fun validCareContext(spread:String,onset:String,waterChange:String):Boolean=spread in setOf("unknown","one","several","widespread")&&onset in setOf("unknown","recent","ongoing")&&waterChange in setOf("unknown","yes","no")
     val stages=listOf("Orientation","Marché","Terrain et vérifications","Sol et eau","Choix de filière","Budget","Préparation","Installation","Suivi","Récolte","Commercialisation","Bilan")
     fun rateBp(seeds:Long,germinated:Long):Int?{
         if(seeds<=0||germinated<0||germinated>seeds)return null
@@ -36,8 +38,8 @@ object NativeStudio{
             }
             "native.care"->{
                 val cycle=s.cycles.find{it.id==c.cycleId&&it.farmId==c.farmId&&it.end==null}?:return reject()
-                if(c.expectedVersion!=0||!label(c.name)||!label(c.reference)||c.studioValue !in 0..5L||!Agriculture.date(c.date)||c.date<cycle.start||s.nativeCare.any{it.id==c.entityId})return reject()
-                s.copy(nativeCare=s.nativeCare+NativeCare(c.entityId,c.farmId,cycle.id,c.name.trim(),c.reference.trim(),c.studioValue.toInt(),c.date))
+                if(c.expectedVersion!=0||!label(c.name)||!label(c.reference)||c.studioValue !in 0..5L||!validCareContext(c.careSpread,c.careOnset,c.careWaterChange)||!Agriculture.date(c.date)||c.date<cycle.start||s.nativeCare.any{it.id==c.entityId})return reject()
+                s.copy(nativeCare=s.nativeCare+NativeCare(c.entityId,c.farmId,cycle.id,c.name.trim(),c.reference.trim(),c.studioValue.toInt(),c.date,spread=c.careSpread,onset=c.careOnset,waterChange=c.careWaterChange))
             }
             "native.coach.create"->{
                 if(c.farmId!="personal"||c.expectedVersion!=0||!label(c.name)||c.studioValue<0||s.nativeCoaches.any{it.id==c.entityId})return reject()

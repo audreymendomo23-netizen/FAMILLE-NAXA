@@ -66,3 +66,20 @@ export async function fetchNasaHistory(params,fetcher=globalThis.fetch){
  return {ok:true,data,summary:parsed,reference:'NASA POWER – historique demandé, coordonnées arrondies',forecast:false};
  }catch{return {ok:false,reason:'SOURCE_UNAVAILABLE'}}
 }
+
+// Evidence checklist for admission to independent review, NOT an activation gate.
+export function modelEvidence(manifest){
+ const m=manifest??{},missing=[];
+ const nonempty=v=>typeof v==='string'&&v.trim().length>0&&v.length<=500;
+ const sha=v=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v);
+ const metric=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=1;
+ if(!nonempty(m.modelId)||!nonempty(m.version))missing.push('identity');
+ if(!sha(m.artifactSha256)||!Number.isSafeInteger(m.artifactBytes)||m.artifactBytes<=0)missing.push('artifact');
+ if(!nonempty(m.licenseReference)||m.redistributionReviewed!==true)missing.push('rights');
+ if(!sha(m.datasetSha256)||!nonempty(m.datasetLicenseReference))missing.push('dataset');
+ if(!Array.isArray(m.crops)||!m.crops.length||!m.crops.every(nonempty))missing.push('crop_scope');
+ if(!nonempty(m.evaluationReference)||m.independentHoldout!==true||!Number.isSafeInteger(m.evaluationCount)||m.evaluationCount<1)missing.push('evaluation');
+ if(!metric(m.macroF1)||!metric(m.calibrationError)||!metric(m.abstentionRate)||!metric(m.unknownRecall))missing.push('metrics');
+ if(!nonempty(m.unknownPolicyReference)||!nonempty(m.rollbackReference))missing.push('operational_policy');
+ return {status:missing.length?'missing_evidence':'ready_for_independent_review',missing,inferenceEnabled:false,scientificValidation:false,diagnosis:null};
+}

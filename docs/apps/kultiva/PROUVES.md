@@ -158,3 +158,5 @@ Recette E2E Academy : ciblage du parent direct du titre exact pour exclure les s
 
 ## Passe 6
 - 48308628325 et 48308329751 SUCCESS confirmées. 3/3 nouveaux tests V8 sur recherche, triage et journal, syntaxe UI validée. JUnit et SQL fixtures écrits, CI nouveau SHA non attestée. Aucun test scientifique, appareil ni JWT réel.
+
+- Passe 6 Doctor natif et vision : 1/1 test V8 (preuves complètes ne permettent pas l'inférence), syntaxe UI réussie; JUnit écrit non attesté sur ce SHA.
