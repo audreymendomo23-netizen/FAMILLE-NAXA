@@ -18,10 +18,22 @@ internal class TenantDossierReadState {
  val loading=mutableStateOf(false)
  val error=mutableStateOf(false)
 }
-@Composable internal fun TenantDossiers(api:LoyableAuth,s:NativeSession,locale:String,shared:TenantDossierReadState=remember{TenantDossierReadState()},showMaintenance:Boolean=true,showSummary:Boolean=true,autoLoad:Boolean=true){
+/** Report form and idempotency token, owned only by the unlocked session. */
+internal class TenantMaintenanceDraft {
+ val selected=mutableStateOf("")
+ val title=mutableStateOf("")
+ val description=mutableStateOf("")
+ val pending=mutableStateOf("")
+ val pendingKey=mutableStateOf("")
+ val category=mutableStateOf("")
+ val urgency=mutableStateOf("")
+ val observed=mutableStateOf("")
+ val availability=mutableStateOf("")
+}
+@Composable internal fun TenantDossiers(api:LoyableAuth,s:NativeSession,locale:String,shared:TenantDossierReadState=remember{TenantDossierReadState()},showMaintenance:Boolean=true,showSummary:Boolean=true,autoLoad:Boolean=true,draft:TenantMaintenanceDraft=remember{TenantMaintenanceDraft()}){
  val t=when(locale){"ar"->listOf("ملفاتي الإيجارية","تحديث ملفاتي","عرض البلاغات","عنوان البلاغ","تفاصيل البلاغ","إرسال البلاغ","مستلم","بانتظار إعادة تفعيل المؤجر","الطلب غير متاح");"en"->listOf("My rental records","Refresh my records","View reports","Report title","Report details","Send report","Received","Awaiting landlord reactivation","Request unavailable");"ff-CM"->listOf("Fiilde am","Hesɗitin fiilde","Hollu humpitooji","Tiitoonde humpito","Cifagol humpito","Neldu humpito","Jaɓaama","Nana sabbii","Heɓotaako");else->listOf("Mes dossiers locatifs","Actualiser mes dossiers","Voir les signalements","Titre du signalement","Détails du signalement","Envoyer le signalement","Reçu","En attente de réactivation du bailleur","Demande indisponible")}
  val scope=rememberCoroutineScope()
- var rows by shared.rows;var reports by remember{mutableStateOf(emptyList<JSONObject>())};var selected by remember{mutableStateOf("")};var title by remember{mutableStateOf("")};var description by remember{mutableStateOf("")};var busy by remember{mutableStateOf(false)};var error by remember{mutableStateOf(false)};var pending by remember{mutableStateOf("")};var pendingKey by remember{mutableStateOf("")};var category by remember{mutableStateOf("")};var urgency by remember{mutableStateOf("")};var observed by remember{mutableStateOf("")};var availability by remember{mutableStateOf("")};var similar by remember{mutableStateOf(emptyList<JSONObject>())}
+ var rows by shared.rows;var reports by remember{mutableStateOf(emptyList<JSONObject>())};var selected by draft.selected;var title by draft.title;var description by draft.description;var busy by remember{mutableStateOf(false)};var error by remember{mutableStateOf(false)};var pending by draft.pending;var pendingKey by draft.pendingKey;var category by draft.category;var urgency by draft.urgency;var observed by draft.observed;var availability by draft.availability;var similar by remember{mutableStateOf(emptyList<JSONObject>())}
  suspend fun op(name:String,input:JSONObject=JSONObject())=withContext(Dispatchers.IO){api.property(s,name,input)}
  fun unpack(data:JSONObject):List<JSONObject>{val a=data.getJSONArray("rows");return (0 until a.length()).map{a.getJSONObject(it)}}
  fun run(action:suspend ()->Unit){busy=true;error=false;scope.launch{try{action()}catch(e:CancellationException){throw e}catch(e:Exception){error=true;reports=emptyList()}finally{busy=false}}}
