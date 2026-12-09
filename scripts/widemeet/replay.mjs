@@ -1098,6 +1098,9 @@ try{
   await hPost.getByLabel("Votre commentaire").fill("Commentaire réel Chromium");
   await hPost.getByRole("button",{name:"Commenter",exact:true}).click();
   await hPost.getByText("Commentaire réel Chromium",{exact:true}).waitFor();
+  const commentLostPattern="**/widemeet-auth/identity";let commentLost=false;const commentAttempts=[];
+  await hp.route(commentLostPattern,async route=>{const payload=route.request().postDataJSON();if(payload?.action==="center-company-comment"&&payload?.data?.body==="Commentaire V2 réponse perdue"){commentAttempts.push(payload.data.comment_id);if(!commentLost){commentLost=true;const committed=await route.fetch();assert.equal(committed.status(),200);await route.abort();return;}}await route.continue();});
+  try{await hPost.getByLabel("Votre commentaire").fill("Commentaire V2 réponse perdue");await hPost.getByRole("button",{name:"Commenter",exact:true}).click();await hf.getByRole("alert").waitFor();await hf.getByRole("button",{name:"Réessayer le commentaire",exact:true}).click();await hPost.getByText("Commentaire V2 réponse perdue",{exact:true}).waitFor();assert.equal(commentLost,true);assert.equal(commentAttempts.length,2);assert.equal(commentAttempts[0],commentAttempts[1]);assert.equal(await hPost.getByText("Commentaire V2 réponse perdue",{exact:true}).count(),1);pass("PASS V2 Chromium company comment committed lost response and idempotent retry");}finally{await hp.unroute(commentLostPattern)}
   await hPost.getByRole("button",{name:/Commentaires \(/}).click();
   await hf.getByRole("button",{name:"Mes favoris",exact:true}).click();
   await hf.getByText("Actualité réelle Chromium",{exact:true}).waitFor();
