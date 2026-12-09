@@ -23,6 +23,14 @@ const config={commercialId:'alice',productId:'P',currency:'XAF',rounding:'half_u
 await check('commission configuration published',()=>publish('commission','commission',config));
 const input={id:'estimate',policyId:'commission',version:1,periodStart:start,periodEnd:end,asOf:cut,knownAt:known};
 const project=async()=>({status:'OK',tenantId:'A',commercialId:'alice',productId:'P',currency:'XAF',coverageId:'coverage',netMinor:'2000',netCount:'1',eventRefs:[['billing','s2','sale.confirmed']]});
+await check('closed-ticket survey requires current scoped ticket and one consented declared response per cycle',async()=>{
+ await publish('ticket-feedback','ticket-survey',{scaleMax:5,satisfiedAt:4,maxDays:7});
+ const support={...ctx,accessMode:'scoped',capabilities:['support'],objectGrants:[{partyId:'org',capability:'support'}]},d={id:'ticket',policyId:'ticket-feedback',version:1,cycle:1,score:4,respondedAt:now,consentRef:'declared-consent',evidenceRef:'feedback-proof'};
+ assert.equal((await run('ticket-survey-record',d,support)).status,'RECORDED');assert.equal(businessView(s,support).ticketSurveys[0].satisfied,true);
+ await assert.rejects(()=>run('ticket-survey-record',{...d,evidenceRef:'other-proof'},support),/ALREADY_EXISTS/);
+ assert.equal(businessView(s,{...support,objectGrants:[]}).ticketSurveys.length,0);
+ await assert.rejects(()=>run('ticket-survey-record',d,{...support,objectGrants:[]}),/FORBIDDEN/);
+});
 await check('commission requires canonical port',()=>assert.rejects(()=>run('commission-estimate',input),/DATA_UNAVAILABLE/));
 await check('estimate and dual finance validation',async()=>{const r=await run('commission-estimate',input,ctx,{project});assert.equal(r.estimate.estimatedMinor,'200');await assert.rejects(()=>run('commission-validate',{id:'estimate',reason:'Reviewed'}),/SELF_APPROVAL/);await run('commission-validate',{id:'estimate',reason:'Reviewed'},other);assert.equal(s.commissions[0].status,'validated')});
 await check('commission payment reconciliation requires complete current scoped source',async()=>{
@@ -114,6 +122,16 @@ await check('capacity allocation accounts for absence and potential with exact t
  await assert.rejects(()=>run('capacity-simulate',q,{...capCtx,capabilities:['commercial']}),/FORBIDDEN/);
 });
 
+await check('temporal capacity allocates transfer segments without double counting',async()=>{
+ const admin={...ctx,accessMode:'scoped',eligibleLearners:[{actorId:'a',profile:'commercial'}]};
+ const mid='2026-11-15T00:00:00.000Z';
+ await publish('transfer-plan','organization-plan',{nodes:[{id:'transfer-root',parentId:null,label:'Root'},{id:'unit-a',parentId:'transfer-root',label:'A'},{id:'unit-b',parentId:'transfer-root',label:'B'}],delegations:[]});
+ await publish('transfer-roster','organization-assignments',{planId:'transfer-plan',planVersion:1,assignments:[{id:'before',actorId:'a',profile:'commercial',unitId:'unit-a',start,end:mid},{id:'after',actorId:'a',profile:'commercial',unitId:'unit-b',start:mid,end:null}]});
+ const v={assignmentsId:'transfer-roster',assignmentsVersion:1,rootId:'transfer-root',productId:'P',periodStart:start,periodEnd:end,segments:[{assignmentId:'before',plannedMinutes:100,absenceMinutes:0,potentialBps:10000},{assignmentId:'after',plannedMinutes:100,absenceMinutes:50,potentialBps:10000}]};
+ await publish('temporal','temporal-capacity',v);const q={policyId:'temporal',version:1,total:'11'},r=await run('temporal-capacity-simulate',q,admin);assert.deepEqual(r.people,[{id:'a',target:'11'}]);assert.deepEqual(r.units,[{id:'unit-a',target:'7'},{id:'unit-b',target:'4'}]);
+ await assert.rejects(()=>run('temporal-capacity-simulate',q,{...admin,eligibleLearners:[]}),/CONFIGURATION_REQUIRED/);
+ await publish('incomplete-temporal','temporal-capacity',{...v,segments:v.segments.slice(0,1)});await assert.rejects(()=>run('temporal-capacity-simulate',{...q,policyId:'incomplete-temporal'},admin),/CONFIGURATION_REQUIRED/);
+});
 await check('round robin capacity and declared prospect response SLA use current owner and revision',async()=>{
  const admin={...ctx,accessMode:'scoped',capabilities:[...ctx.capabilities,'portfolio-admin'],eligibleOwners:['a','b','c']};
  await publish('round-robin','territory-routing',{territories:[{id:'north',label:'North',owners:['b','c','a']}],strategy:'round-robin',responseMinutes:60,maxPortfolio:10000});
@@ -618,6 +636,15 @@ await check('local privacy copy is produced, reviewed, digest-bound and fails cl
  assert.equal(applyPortalCommand(s,portal,null).result.requests.find(x=>x.id==='local-export').localExportAvailable,true);
 });
 
+await check('invoice observation requires complete matching source and reconciled amounts',async()=>{
+ await publish('invoice-observation','invoice-source',{productId:'P',currency:'XAF',maxAgeMinutes:60});
+ const doc={...ctx,accessMode:'scoped',capabilities:['documents'],objectGrants:[{partyId:'org',capability:'documents'}]},q={partyId:'org',policyId:'invoice-observation',version:1,from:start,until:end};
+ const source=async(c,q)=>({status:'OK',tenantId:c.tenantId,workspaceId:c.workspaceId,actorId:c.actorId,...q,observedAt:now,coverageId:'source-invoices',complete:true,invoices:[{invoiceId:'invoice1',number:'F-1',issuedAt:start,netMinor:'100',taxMinor:'19',totalMinor:'119',status:'ISSUED_CURRENT'}]});
+ const r=await run('invoice-source-read',q,doc,{invoiceSource:source});assert.equal(r.totalMinor,'119');
+ assert.equal((await run('invoice-source-read',q,doc)).status,'DATA_UNAVAILABLE');
+ assert.equal((await run('invoice-source-read',q,doc,{invoiceSource:async(c,q)=>({...await source(c,q),complete:false})})).status,'DATA_UNAVAILABLE');
+ await assert.rejects(()=>run('invoice-source-read',q,{...doc,objectGrants:[]},{invoiceSource:source}),/FORBIDDEN/);
+});
 await check('KYC source-required fails closed and bounds validity by trusted evidence',async()=>{
  const policy={productId:'P-SOURCE',requiredEvidence:[{id:'identity',label:'Identity reference'}],validDays:30,verificationMode:'source-required'};
  await publish('kyc-source','kyc-checklist',policy);
@@ -630,7 +657,11 @@ await check('KYC source-required fails closed and bounds validity by trusted evi
  await assert.rejects(()=>run('kyc-review',r,reviewer,{kycEvidence:async(c,q)=>({...await verify(c,q),partyId:'wrong'})}),/DATA_UNAVAILABLE/);
  await assert.rejects(()=>run('kyc-review',r,reviewer,{kycEvidence:async(c,q)=>({...await verify(c,q),validUntil:now})}),/DATA_UNAVAILABLE/);
  await run('kyc-review',r,reviewer,{kycEvidence:verify});const row=businessView(s,reviewer).kycCases.find(x=>x.id===d.id);
- assert.equal(row.verificationClassification,'TRUSTED_SOURCE_ATTESTATION_OBSERVED');assert.equal(row.validUntil,'2026-12-08T00:00:00.000Z');assert.equal(row.sourceAttestations[0].attestationId,'synthetic-attestation');assert.equal(businessView(s,{...reviewer,now:row.validUntil}).kycCases.find(x=>x.id===d.id).effectiveStatus,'expired');
+ assert.equal(row.verificationClassification,'TRUSTED_SOURCE_ATTESTATION_OBSERVED');assert.equal(row.validUntil,'2026-12-08T00:00:00.000Z');assert.equal(row.sourceAttestations[0].attestationId,'synthetic-attestation');
+ const q={id:d.id,partyId:d.partyId,policyId:d.policyId,version:1};
+ assert.equal((await run('kyc-source-recheck',q,reviewer,{kycEvidence:verify})).status,'OK');
+ assert.equal((await run('kyc-source-recheck',q,reviewer,{kycEvidence:async()=>({status:'REVOKED'})})).status,'DATA_UNAVAILABLE');
+ assert.equal((await run('kyc-source-recheck',q,{...reviewer,now:row.validUntil},{kycEvidence:verify})).status,'EXPIRED');assert.equal(businessView(s,{...reviewer,now:row.validUntil}).kycCases.find(x=>x.id===d.id).effectiveStatus,'expired');
 });
 
 await check('organization projection checks temporal assignments against authorized source cohort',async()=>{

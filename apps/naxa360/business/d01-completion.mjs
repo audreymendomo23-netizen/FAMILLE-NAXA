@@ -51,7 +51,7 @@ export function marketingMetrics(s,ctx,d,p){
  }
  return {status:'OK',classification:'INTERNAL_ACTIVITY_NOT_CAMPAIGN_DELIVERY_OR_ROI',policyId:p.id,version:p.version,from:d.from,until:d.until,staged:rows.length,open,completed,cancelled,withdrawn,unavailable};
 }
-const portable=new Set(['crm-catalogue','territory-routing','relationship-catalogue','duplicate-detection','contract-recurrence','quote-tax','formula-studio','support-knowledge','organization-plan','organization-assignments','organization-matrix','capacity-allocation']);
+const portable=new Set(['crm-catalogue','territory-routing','relationship-catalogue','duplicate-detection','contract-recurrence','quote-tax','formula-studio','support-knowledge','organization-plan','organization-assignments','organization-matrix','capacity-allocation','temporal-capacity','invoice-source','ticket-survey','interaction-catalogue','product-catalogue']);
 export function exportConfiguration(s,ctx,d){
  need(config(ctx),'FORBIDDEN');need(exact(d,['ids'])&&Array.isArray(d.ids)&&d.ids.length>0&&d.ids.length<=32&&d.ids.every(id)&&new Set(d.ids).size===d.ids.length);
  const policies=d.ids.map(id=>{const p=s.policies.filter(x=>x.id===id&&x.status==='published').sort((a,b)=>b.version-a.version)[0];need(p&&portable.has(p.kind),'CONFIGURATION_REQUIRED');return {id:p.id,kind:p.kind,sourceVersion:p.version,value:structuredClone(p.value)}});
@@ -70,7 +70,7 @@ export function checkImportedDependencies(s,p){
  const v=p.value,refs=[];
  if(p.kind==='quote-tax')refs.push(['product-catalogue',v.catalogueId,v.catalogueVersion]);
  if(p.kind==='organization-assignments')refs.push(['organization-plan',v.planId,v.planVersion]);
- if(['organization-matrix','capacity-allocation'].includes(p.kind))refs.push(['organization-assignments',v.assignmentsId,v.assignmentsVersion]);
+ if(['organization-matrix','capacity-allocation','temporal-capacity'].includes(p.kind))refs.push(['organization-assignments',v.assignmentsId,v.assignmentsVersion]);
  for(const [kind,id,version] of refs){
   const dep=s.policies.find(x=>x.kind===kind&&x.id===id&&x.version===version&&x.status==='published');
   need(dep&&!s.policies.some(x=>x.kind===kind&&x.id===id&&x.version>version&&x.status==='published'),'CONFIGURATION_REQUIRED');
