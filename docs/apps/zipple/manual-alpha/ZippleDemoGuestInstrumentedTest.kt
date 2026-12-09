@@ -1,5 +1,11 @@
 package cm.naxa.zipple
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.test.platform.app.InstrumentationRegistry
+import android.graphics.Bitmap
+import java.io.File
+import org.junit.Rule
 import org.junit.runner.RunWith
 import org.junit.Test
 import org.junit.Assert.*
@@ -63,5 +69,49 @@ class ZippleDemoGuestInstrumentedTest {
     ZippleManualFixture.guestReset(space)
    }
   }
+ }
+}
+
+
+/** Exercises the actual installable ALPHA activity, not just the local fixture. */
+@RunWith(AndroidJUnit4::class)
+class ZippleDemoVisualInstrumentedTest {
+ @get:Rule val compose = createAndroidComposeRule<MainActivity>()
+
+ private fun proof(name:String){
+  compose.waitForIdle()
+  val inst=InstrumentationRegistry.getInstrumentation()
+  val bitmap=requireNotNull(inst.uiAutomation.takeScreenshot()) { "Screenshot unavailable: $name" }
+  try {
+   File(inst.targetContext.filesDir,"zipple-proof-$name.png").outputStream().use {
+    check(bitmap.compress(Bitmap.CompressFormat.PNG,100,it))
+   }
+  } finally { bitmap.recycle() }
+ }
+
+ @Test fun realLoginAndBothGuestDestinations(){
+  compose.waitUntil(10000){compose.onAllNodesWithText("Client Restaurant-Bar").fetchSemanticsNodes().isNotEmpty()}
+  compose.onNodeWithContentDescription("ZIPPLE").assertExists()
+  compose.onNodeWithText("Client Restaurant-Bar").performScrollTo().assertIsDisplayed()
+  proof("login")
+  compose.onNodeWithText("Client Restaurant-Bar").performClick()
+  compose.onNodeWithText("Restaurant-Bar").assertIsDisplayed()
+  compose.onNodeWithText("À la carte").performScrollTo().assertIsDisplayed()
+  compose.onNodeWithContentDescription("Poulet braisé").performScrollTo().assertIsDisplayed()
+  proof("restaurant")
+  compose.onNodeWithText("Panier").performClick()
+  compose.onNodeWithText("Votre panier").assertIsDisplayed()
+  compose.onNodeWithText("Suivi").performClick()
+  compose.onNodeWithText("Suivi des commandes").assertIsDisplayed()
+  compose.onNodeWithText("Addition").performClick()
+  compose.onNodeWithText("Votre addition").assertIsDisplayed()
+  compose.onNodeWithText("Retour").performClick()
+  compose.onNodeWithText("Client Snack-Bar").performScrollTo().performClick()
+  compose.onNodeWithText("Snack-Bar").assertIsDisplayed()
+  compose.onNodeWithText("Omelette").performScrollTo().assertIsDisplayed()
+  compose.onNodeWithContentDescription("Omelette").performScrollTo().assertIsDisplayed()
+  proof("snack")
+  compose.onNodeWithText("Retour").performClick()
+  compose.onNodeWithText("Choisissez votre activité").performScrollTo().assertIsDisplayed()
  }
 }
