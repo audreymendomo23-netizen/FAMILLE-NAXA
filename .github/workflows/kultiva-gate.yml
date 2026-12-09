@@ -103,7 +103,9 @@ jobs:
         run: python3 apps/kultiva/backend-candidate/vision_eval_test.py
 
       - name: Corpus license and extraction fixture
-        run: python3 apps/kultiva/backend-candidate/corpus_ingest_test.py
+        run: |
+          python3 apps/kultiva/backend-candidate/corpus_ingest_test.py
+          python3 apps/kultiva/backend-candidate/corpus_failover_test.py
   research-corpus:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -114,6 +116,7 @@ jobs:
       - name: Fetch two attributed open access publications
         run: python3 apps/kultiva/backend-candidate/corpus_ingest.py --out /tmp/agricolte-research-corpus.json
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: agricolte-oa-research-corpus
           path: /tmp/agricolte-research-corpus.json

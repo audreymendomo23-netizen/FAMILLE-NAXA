@@ -10,7 +10,7 @@
     "authorReported": true
   },
   "decision": "not_admitted",
-  "reason": "weak legacy external results, no pinned verified artifact, no independent Cameroon holdout, unresolved rights",
+  "reason": "artifact integrity and technical inference verified in CI; poor synthetic rejection, weak legacy field results, independent Cameroon holdout and rights unresolved",
   "alternatives": [
     "PlantVillage Nuru",
     "PlantDoc independent only if not used in training"
@@ -21,5 +21,16 @@
   "expectedArtifactSha256": "f1a98e77629c36b5fe90a0fbed7ba56f097ce419c6dad8456bd135f36ea8d426",
   "artifactHashSource": "https://huggingface.co/neghani/plantvillage-mobilenetv2/blob/main/model.safetensors",
   "researchOnly": true,
-  "smokeTestPlanned": true
+  "smokeTestPlanned": false,
+  "artifactDownloadedInCI": true,
+  "smokeEvidence": {
+    "run": 48311838475,
+    "job": 148331465809,
+    "count": 3,
+    "unknownRecall": 0.3333333333333333,
+    "abstentionRate": 0.3333333333333333,
+    "calibrationError": 0.7583482066790262,
+    "macroF1": null,
+    "syntheticOnly": true
+  }
 }

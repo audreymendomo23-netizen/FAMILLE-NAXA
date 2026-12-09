@@ -31,6 +31,12 @@ private fun sid()=UUID.randomUUID().toString()
     var careOnset by rememberSaveable { mutableStateOf("unknown") }
     var careWaterChange by rememberSaveable { mutableStateOf("unknown") }
     var careSeverity by rememberSaveable { mutableStateOf("") }
+    var nurseryCrop by rememberSaveable { mutableStateOf("") }
+    var nurseryLot by rememberSaveable { mutableStateOf("") }
+    var nurseryCount by rememberSaveable { mutableStateOf("") }
+    var nurseryDelta by rememberSaveable { mutableStateOf("") }
+    var nurseryRef by rememberSaveable { mutableStateOf("") }
+    var nurseryReason by rememberSaveable { mutableStateOf("mortality") }
     var knowledgeQuestion by rememberSaveable { mutableStateOf("") }
     var checked by rememberSaveable { mutableStateOf(false) }
     fun submit(c:FarmCommand){if(!enabled||busy)return;busy=true;scope.launch{try{error=commit(c)}finally{busy=false}}}
@@ -51,6 +57,9 @@ private fun sid()=UUID.randomUUID().toString()
             Button(enabled=enabled&&!busy&&s.farms.any{it.id==farmId},onClick={submit(FarmCommand(sid(),"native.germination",farmId,sid(),name=title,studioValue=seeds.toLongOrNull()?:-1,studioSecond=germinated.toLongOrNull()?:-1))}){Text("Enregistrer l'hypothèse")}
         }
         items(s.nativeTrials,key={"trial-"+it.id}){t->Card{Column(Modifier.padding(12.dp)){Text(t.title);Text("${t.rateBp/100.0} % hypothétiques, non prédictifs")}}}
+        item{Text("Pépinières",style=MaterialTheme.typography.titleLarge);Text("Sélectionner une exploitation ci-dessus. Date commune aux observations : "+waterDate);OutlinedTextField(nurseryCrop,{nurseryCrop=it.take(120)},label={Text("Culture de pépinière")});OutlinedTextField(nurseryLot,{nurseryLot=it.take(120)},label={Text("Lot de semences")});OutlinedTextField(nurseryCount,{nurseryCount=it.take(16)},label={Text("Plants disponibles")});Button(enabled=enabled&&!busy&&s.farms.any{it.id==farmId},onClick={submit(FarmCommand(sid(),"native.nursery",farmId,sid(),crop=nurseryCrop,reference=nurseryLot,date=waterDate,studioValue=nurseryCount.toLongOrNull()?:-1))}){Text("Ouvrir une pépinière")}}
+        item{OutlinedTextField(nurseryDelta,{nurseryDelta=it.take(16)},label={Text("Quantité à déplacer ou perdue")});OutlinedTextField(nurseryRef,{nurseryRef=it.take(120)},label={Text("Justificatif pépinière")});listOf("mortality" to "Mortalité","damage" to "Dommage","other" to "Autre").forEach{(v,l)->OutlinedButton(onClick={nurseryReason=v}){Text((if(nurseryReason==v)"✓ " else "")+l)}}}
+        items(s.nativeNurseries.filter{it.farmId==farmId},key={"nursery-"+it.id}){n->Card{Column(Modifier.padding(12.dp)){Text(n.crop+" · "+n.remaining+"/"+n.initial+" plants");Text(n.seedLot);Button(enabled=enabled&&!busy&&n.remaining>0,onClick={submit(FarmCommand(sid(),"native.nursery.loss",n.farmId,n.id,date=waterDate,type=nurseryReason,reference=nurseryRef,studioValue=nurseryDelta.toLongOrNull()?:-1,expectedVersion=n.version))}){Text("Déclarer une perte")};s.cycles.filter{it.farmId==n.farmId&&it.end==null&&it.crop.trim().equals(n.crop,ignoreCase=true)}.forEach{cy->OutlinedButton(enabled=enabled&&!busy&&n.remaining>0,onClick={submit(FarmCommand(sid(),"native.nursery.move",n.farmId,n.id,cycleId=cy.id,date=waterDate,reference=nurseryRef,studioValue=nurseryDelta.toLongOrNull()?:-1,expectedVersion=n.version))}){Text("Transférer vers "+cy.crop+" · "+(s.plots.find{it.id==cy.plotId}?.name?:cy.plotId))}};n.moves.forEach{Text(it.date+" · "+it.count+" · "+it.reason)}}}}
         item{Text("Irrigation déclarée",style=MaterialTheme.typography.titleLarge)}
         items(s.cycles.filter{it.end==null},key={"water-cycle-"+it.id}){cy->OutlinedButton(onClick={waterCycle=cy.id}){Text((if(waterCycle==cy.id)"✓ " else "")+cy.crop+" · "+(s.farms.find{it.id==cy.farmId}?.name?:""))}}
         item{OutlinedTextField(waterMl,{waterMl=it.take(16)},label={Text("Eau apportée (ml)")});OutlinedTextField(waterDate,{waterDate=it.take(10)},label={Text("Date AAAA-MM-JJ")});OutlinedTextField(waterRef,{waterRef=it.take(120)},label={Text("Référence de mesure")});Button(enabled=enabled&&!busy&&s.cycles.any{it.id==waterCycle&&it.end==null},onClick={val cy=s.cycles.firstOrNull{it.id==waterCycle&&it.end==null};if(cy!=null)submit(FarmCommand(sid(),"native.irrigation",cy.farmId,sid(),cycleId=cy.id,date=waterDate,reference=waterRef,studioValue=waterMl.toLongOrNull()?:-1))}){Text("Consigner l'irrigation")}}

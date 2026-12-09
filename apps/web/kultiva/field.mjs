@@ -60,7 +60,7 @@ export function applyField(s,c){
   add('animals',{herdId:herd.id,tag:p.tag.trim(),date:p.date,status:'registered'});break;}
  case 'field.animalCheck':{
   const a=get('animals',p.animalId);
-  if(!fresh('animalChecks')||!a||a.status!=='registered'||!day(p.date)||p.date<a.date||!['observation','quarantine','reproduction','veterinary_review'].includes(p.type)||!label(p.reference))return no('INVALID_ANIMAL_CHECK');
+  if(!fresh('animalChecks')||!a||a.status!=='registered'||!day(p.date)||p.date<a.date||n.animalChecks.some(x=>x.farmId===c.farmId&&x.animalId===a.id&&x.date>p.date)||!['observation','quarantine','reproduction','veterinary_review'].includes(p.type)||!label(p.reference))return no('INVALID_ANIMAL_CHECK');
   add('animalChecks',{animalId:a.id,date:p.date,type:p.type,reference:p.reference.trim(),verification:'declared'});break;}
  case 'field.animalExit':{
   const a=get('animals'),herd=a&&get('herds',a.herdId);

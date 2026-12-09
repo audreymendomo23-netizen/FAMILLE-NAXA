@@ -4,7 +4,7 @@ import {lotHeld,deliveredQuantity,deliveredAmount} from './market.mjs';
 import {careAlerts} from './studio.mjs';
 const sum=(xs,fn)=>xs.reduce((n,x)=>n+BigInt(fn(x)),0n).toString();
 export function farmOverview(s,farmId,asOf){
- if(!s.farms.some(x=>x.id===farmId)||typeof asOf!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(asOf)||!Number.isFinite(Date.parse(asOf)))return null;
+ if(!s.farms.some(x=>x.id===farmId)||typeof asOf!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(asOf)||!Number.isFinite(Date.parse(asOf))||new Date(asOf).toISOString().slice(0,10)!==asOf)return null;
  const scoped=k=>(s[k]??[]).filter(x=>x.farmId===farmId);
  const rows=dossiers(s).filter(x=>x.farmId===farmId&&x.status!=='cancelled');
  const domain=k=>rows.filter(x=>x.domain===k);
