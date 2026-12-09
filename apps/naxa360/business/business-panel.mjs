@@ -190,6 +190,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
    for(const [kind,label] of [['staff-review','Rapports et évaluations commerciales'],['discount-policy','Politique de remise']])form(label,[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind,version:numeric(v.version),value:JSON.parse(v.configuration)}));
    for(const [kind,label] of [['organization-assignments','Affectations temporelles'],['contract-recurrence','Échéancier contractuel']])form(label,[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind,version:numeric(v.version),value:JSON.parse(v.configuration)}));
    form('Catalogue de sites et relations',[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind:'relationship-catalogue',version:numeric(v.version),value:JSON.parse(v.configuration)}));
+   for(const [kind,label] of [['field-source-report','Rapport Smart Collect'],['score-source-preview','Score de performance source']])form(label,[...base,['configuration','Configuration JSON']],'policy-save',v=>({id:v.id,kind,version:numeric(v.version),value:JSON.parse(v.configuration)}));
    form('Restaurer une version en brouillon',[['id','Règle'],['sourceVersion','Version source','number'],['newVersion','Nouvelle version','number'],['reason','Motif']],'policy-restore-draft',v=>({id:v.id,sourceVersion:numeric(v.sourceVersion),newVersion:numeric(v.newVersion),reason:v.reason}));
    form('Règles de qualification',[...base,['weights','Pondérations JSON (10000 au total)'],['bands','Seuils JSON (minBps, segmentId)']],'policy-save',v=>({id:v.id,kind:'crm-qualification',version:numeric(v.version),value:{weights:JSON.parse(v.weights),bands:JSON.parse(v.bands)}}));
    form('Territory Studio',[...base,['territories','Territoires JSON (id, label, owners)']],'policy-save',v=>({id:v.id,kind:'territory-routing',version:numeric(v.version),value:{territories:JSON.parse(v.territories)}}));
@@ -230,6 +231,8 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
    if(steps.length)form(label,[['step','Étape','select',steps],['evidence','Preuve ou commentaire']],action,v=>{const [id,stepId]=v.step.split('|');return {id,stepId,evidence:v.evidence}});
   }
  }else if(active==='cockpit'){
+  for(const p of state.availablePolicies.filter(x=>x.kind==='field-source-report'))form('Activités Smart Collect — '+p.id,[['periodStart','Début UTC','datetime-local'],['periodEnd','Fin UTC','datetime-local']],'field-source-read',v=>({policyId:p.id,version:p.version,periodStart:at(v.periodStart),periodEnd:at(v.periodEnd)}));
+  for(const p of state.availablePolicies.filter(x=>x.kind==='score-source-preview'))form('Score sur indicateurs — '+p.id,[['asOf','Date UTC','datetime-local']],'score-source-read',v=>({policyId:p.id,version:p.version,asOf:at(v.asOf)}));
   list('Rapports et évaluations',state.staffReviews??[],x=>x.mode+' · '+x.subjectId+' · '+x.periodStart+' · '+x.status+(x.scoreBps===null?'':' · '+x.scoreBps+' / 10000'));
   for(const p of state.availablePolicies.filter(x=>x.kind==='staff-review')){
    const fields=(p.catalogue.mode==='score'?Object.keys(p.catalogue.weights):p.catalogue.metrics).map(k=>['v:'+k,k,'number']);
@@ -268,6 +271,13 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
  async function submit(command){if(locked||busy)return;pending=command;busy=true;refresh.disabled=true;retry.hidden=true;try{const r=await request(command);if(locked)return;
  if(r.code>=500){status.textContent='Réponse non confirmée. Réessayez la même demande.';retry.hidden=false;return}
  pending=null;if(r.code!==200){if(r.code===401||r.code===403){clearReports();state=null;nav.replaceChildren();body.replaceChildren();}status.textContent=errors[r.status]??'Action refusée.';return}
+ if(command.action==='field-source-read'||command.action==='score-source-read'){
+  body.append(el('h3',command.action==='field-source-read'?'Activités déclarées acceptées':'Aperçu du score source'));
+  if(r.status!=='OK')body.append(el('p','Données indisponibles ou accès non autorisé.'));
+  else if(command.action==='field-source-read')body.append(el('p',r.count+' déclarations acceptées · '+r.formId+' v'+r.formVersion));
+  else{body.append(el('p',r.scoreBps+' / 10000 · Aperçus indépendants'));for(const x of r.items)body.append(el('p',x.metricId+' · '+x.normalizedBps+' / 10000 · '+x.sourcePolicyId+' v'+x.sourcePolicyVersion))}
+  status.textContent='Lecture de référence, aucune décision automatique.';return;
+ }
  if(command.action==='crm-export'){
   const view=el('section');view.append(el('h3','Export portefeuille'),el('p',r.count+' fiches autorisées'));
   const field=el('textarea');field.readOnly=true;field.value=r.csv;field.rows=6;view.append(field);body.append(view);

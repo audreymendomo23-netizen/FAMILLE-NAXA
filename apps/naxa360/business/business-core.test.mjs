@@ -384,4 +384,22 @@ await check('configuration preview compares draft and published without mutation
  const d={id:'relationships',version:2},r=await run('policy-preview',d);assert.equal(r.classification,'SCHEMA_DIFF_ONLY_NO_EFFECT_SIMULATION');assert.deepEqual(r.changes.map(x=>x.key),['siteKinds']);
  assert.equal(s.policies.find(x=>x.id===d.id&&x.version===2).status,'draft');await assert.rejects(()=>run('policy-preview',d,{...ctx,capabilities:['crm']}),/FORBIDDEN/);
 });
+
+await check('field source report uses trusted actor and period and never invents zero',async()=>{
+ await publish('field-source','field-source-report',{productId:'P',formId:'report',formVersion:1,maxDays:7});
+ const d={policyId:'field-source',version:1,periodStart:'2026-12-05T00:00:00.000Z',periodEnd:now};
+ const read=async(c,q)=>({status:'OK',tenantId:c.tenantId,actorId:c.actorId,...q,count:'2'});
+ const r=await run('field-source-read',d,ctx,{collectEvidence:read});assert.equal(r.count,'2');assert.equal(r.classification,'ACCEPTED_SMART_COLLECT_DECLARATIONS_ONLY');
+ assert.equal((await run('field-source-read',d,ctx,{collectEvidence:async(c,q)=>({...await read(c,q),actorId:'other'})})).status,'DATA_UNAVAILABLE');
+ assert.equal((await run('field-source-read',d,ctx,{collectEvidence:async(c,q)=>({...await read(c,q),count:'0'})})).status,'DATA_UNAVAILABLE');
+ await assert.rejects(()=>run('field-source-read',{...d,actorId:'other'},ctx,{collectEvidence:read}),/INVALID_INPUT/);
+});
+await check('source score uses authorized KPI previews and configured normalization',async()=>{
+ await publish('source-score','score-source-preview',{kpiId:'layout-kpi',kpiVersion:1,criteria:[{metricId:'a',weightBps:10000,fullScoreAtBps:8000}]});
+ const d={policyId:'source-score',version:1,asOf:now},preview=async()=>({code:200,body:{status:'PREVIEW',policyId:'target',policyVersion:1,calculation:{status:'OK',achievementBps:'6000',met:false,remaining:4}}});
+ const r=await run('score-source-read',d,ctx,{preview});assert.equal(r.scoreBps,'7500');assert.equal(r.consistency,'INDEPENDENT_PREVIEWS');
+ assert.equal((await run('score-source-read',d,ctx,{preview:async()=>({code:403})})).status,'FORBIDDEN');
+ assert.equal((await run('score-source-read',d,ctx,{})).status,'DATA_UNAVAILABLE');
+ await assert.rejects(()=>run('score-source-read',d,other,{preview}),/FORBIDDEN/);
+});
 console.log('NAXA360_BUSINESS_CORE_PASS '+n);
