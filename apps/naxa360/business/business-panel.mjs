@@ -122,7 +122,7 @@ export function mountBusinessWorkspace(root,{request,newId=()=>crypto.randomUUID
   if(state.accessMode==='scoped'&&has('portfolio-admin'))for(const [action,label] of [['portfolio-transfer','Transférer un portefeuille'],['portfolio-share','Partager une fiche'],['portfolio-revoke','Révoquer un partage']])form(label,[['partyId','Client','select',opt(activeParties())],['actorId','Commercial','select',state.eligibleOwners],['reason','Motif']],action,v=>({...v,expectedRevision:state.portfolio.find(p=>p.partyId===v.partyId)?.revision??0}));
   form('Consulter la fiche 360',[['partyId','Client','select',opt(activeParties())]],'party-timeline',v=>v);
  }else if(active==='kyc'){
-  list('Dossiers de conformité',state.kycCases??[],x=>x.partyId+' · '+x.productId+' · '+x.effectiveStatus);
+  list('Dossiers de conformité',state.kycCases??[],x=>x.partyId+' · '+x.productId+' · '+x.effectiveStatus+(x.verificationClassification==='TRUSTED_SOURCE_ATTESTATION_OBSERVED'?' · Attestation source':x.verificationClassification==='DECLARED_REVIEW_ONLY'?' · Examen déclaratif':''));
   if(has('kyc-submit'))for(const p of state.availablePolicies.filter(x=>x.kind==='kyc-checklist')){
    form('Soumettre le dossier — '+p.id,[['partyId','Client','select',opt(activeParties())],...p.catalogue.requiredEvidence.map(x=>['e:'+x.id,x.label+' — référence'])],'kyc-submit',v=>({id:newId(),partyId:v.partyId,policyId:p.id,version:p.version,evidence:p.catalogue.requiredEvidence.map(x=>({kindId:x.id,referenceId:v['e:'+x.id]}))}));
   }

@@ -276,7 +276,7 @@ export async function applyBusinessCommand(state,ctx,command,ports={}){
  case 'delegation-revoke':{result=delegationCommand(s,ctx,a,d);break;}
  case 'appointment-create':case 'appointment-update':{const p=published(s,'appointment-catalogue',d.policyId,d.version);result=appointmentCommand(s,ctx,a,d,p);break;}
  case 'document-disposition':{const p=published(s,'document-retention',d.policyId,d.version);result=documentDisposition(s,ctx,a,d,p);break;}
- case 'kyc-submit':case 'kyc-review':{const p=published(s,'kyc-checklist',d.policyId,d.version);result=kycCommand(s,ctx,a,d,p);break;}
+ case 'kyc-submit':case 'kyc-review':{const p=published(s,'kyc-checklist',d.policyId,d.version);result=await kycCommand(s,ctx,a,d,p,ports.kycEvidence);break;}
  case 'privacy-propose':case 'privacy-decide':{result=privacyCommand(s,ctx,a,d);break;}
  case 'tax-quote-create':{result=taxQuote(s,ctx,d,taxPolicy,taxCatalogue,quoteTotal,true);break;}
  case 'catalogue-quote':{const p=published(s,'product-catalogue',d.policyId,d.version);result=catalogueQuote(s,ctx,d,p,quoteTotal);break;}

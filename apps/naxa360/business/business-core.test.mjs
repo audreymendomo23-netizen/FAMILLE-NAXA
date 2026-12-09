@@ -474,4 +474,19 @@ await check('privacy request requires independent scoped review, no automatic da
  await assert.rejects(()=>run('privacy-decide',r,{...reviewer,objectGrants:[]},{},'privacy-accepted'),/FORBIDDEN/);
  const v=applyPortalCommand(s,{partyId:'org',actorId:'client',now},null).result;assert.equal(v.requests.find(x=>x.id===d.id).replies[0].body,d.customerMessage);assert.ok(!JSON.stringify(v).includes('declared-handling'));
 });
+
+await check('KYC source-required fails closed and bounds validity by trusted evidence',async()=>{
+ const policy={productId:'P-SOURCE',requiredEvidence:[{id:'identity',label:'Identity reference'}],validDays:30,verificationMode:'source-required'};
+ await publish('kyc-source','kyc-checklist',policy);
+ const submitter={...ctx,accessMode:'scoped',capabilities:['kyc-submit','kyc-review'],objectGrants:[{partyId:'org',capability:'kyc-submit'},{partyId:'org',capability:'kyc-review'}]},reviewer={...submitter,actorId:'b',capabilities:['kyc-review'],objectGrants:[{partyId:'org',capability:'kyc-review'}]};
+ const d={id:'kyc-source-case',partyId:'org',policyId:'kyc-source',version:1,evidence:[{kindId:'identity',referenceId:'source-reference'}]};await run('kyc-submit',d,submitter);
+ const r={id:d.id,partyId:d.partyId,policyId:d.policyId,version:1,expectedRevision:1,decision:'approve',reason:'Reviewed'};
+ await assert.rejects(()=>run('kyc-review',r,reviewer),/DATA_UNAVAILABLE/);
+ const verify=async(c,q)=>({status:'VERIFIED',tenantId:c.tenantId,workspaceId:c.workspaceId,...q,attestationId:'synthetic-attestation',verifiedAt:now,validUntil:'2026-12-08T00:00:00.000Z'});
+ await assert.rejects(()=>run('kyc-review',r,submitter,{kycEvidence:verify}),/SELF_APPROVAL/);
+ await assert.rejects(()=>run('kyc-review',r,reviewer,{kycEvidence:async(c,q)=>({...await verify(c,q),partyId:'wrong'})}),/DATA_UNAVAILABLE/);
+ await assert.rejects(()=>run('kyc-review',r,reviewer,{kycEvidence:async(c,q)=>({...await verify(c,q),validUntil:now})}),/DATA_UNAVAILABLE/);
+ await run('kyc-review',r,reviewer,{kycEvidence:verify});const row=businessView(s,reviewer).kycCases.find(x=>x.id===d.id);
+ assert.equal(row.verificationClassification,'TRUSTED_SOURCE_ATTESTATION_OBSERVED');assert.equal(row.validUntil,'2026-12-08T00:00:00.000Z');assert.equal(row.sourceAttestations[0].attestationId,'synthetic-attestation');assert.equal(businessView(s,{...reviewer,now:row.validUntil}).kycCases.find(x=>x.id===d.id).effectiveStatus,'expired');
+});
 console.log('NAXA360_BUSINESS_CORE_PASS '+n);

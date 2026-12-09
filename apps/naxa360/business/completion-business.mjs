@@ -1,7 +1,8 @@
 // Completion tranche: KYC review, governed product catalogue, support knowledge.
-// KYC evidence is a declared reference only; no identity documents, biometric data or automated activation.
+// KYC supports declared review and optional mandatory trusted server attestation. No identity document bytes, biometrics or automated activation.
 import {activeParty,workingDeadline} from './business-extension.mjs';
 const id=x=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(x);
+const iso=x=>typeof x==='string'&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString()===x;
 const uint=x=>Number.isSafeInteger(x)&&x>=0;
 const ver=x=>uint(x)&&x>0;
 const txt=(x,n)=>typeof x==='string'&&x.trim().length>0&&x.length<=n;
@@ -11,7 +12,7 @@ const need=(x,e='INVALID_INPUT')=>{if(!x)throw Error(e)};
 export const completionKinds=['kyc-checklist','product-catalogue','support-knowledge'];
 export function validateCompletion(kind,v){
  if(kind==='kyc-checklist'){
-  need(exact(v,['productId','requiredEvidence','validDays'])&&id(v.productId)&&ver(v.validDays)&&v.validDays<=3660&&Array.isArray(v.requiredEvidence)&&v.requiredEvidence.length>0&&v.requiredEvidence.length<=32);
+  need((exact(v,['productId','requiredEvidence','validDays'])||exact(v,['productId','requiredEvidence','validDays','verificationMode'])&&['declared','source-required'].includes(v.verificationMode))&&id(v.productId)&&ver(v.validDays)&&v.validDays<=3660&&Array.isArray(v.requiredEvidence)&&v.requiredEvidence.length>0&&v.requiredEvidence.length<=32);
   const seen=new Set();for(const e of v.requiredEvidence){need(exact(e,['id','label'])&&id(e.id)&&!seen.has(e.id)&&txt(e.label,120));seen.add(e.id)}
  }else if(kind==='product-catalogue'){
   need(exact(v,['currency','items'])&&typeof v.currency==='string'&&/^[A-Z]{3}$/.test(v.currency)&&Array.isArray(v.items)&&v.items.length>0&&v.items.length<=100);
@@ -21,7 +22,7 @@ export function validateCompletion(kind,v){
   const seen=new Set();for(const e of v.articles){need(exact(e,['id','category','title','body'])&&id(e.id)&&!seen.has(e.id)&&id(e.category)&&txt(e.title,200)&&txt(e.body,4000));seen.add(e.id)}
  }else throw Error('INVALID_CONFIGURATION');
 }
-export function kycCommand(s,ctx,a,d,p){
+export async function kycCommand(s,ctx,a,d,p,verify){
  need(ctx.accessMode==='scoped','FORBIDDEN');activeParty(s,d.partyId);
  const rows=s.kycCases??=[];
  if(a==='kyc-submit'){
@@ -33,12 +34,26 @@ export function kycCommand(s,ctx,a,d,p){
  }
  need(exact(d,['id','partyId','policyId','version','expectedRevision','decision','reason'])&&id(d.id)&&uint(d.expectedRevision)&&['approve','reject','return'].includes(d.decision)&&txt(d.reason,500));
  const row=rows.find(x=>x.id===d.id&&x.partyId===d.partyId);need(row,'NOT_FOUND');need(row.policyId===p.id&&row.version===p.version&&row.revision===d.expectedRevision,'STALE_REVISION');need(row.status==='pending','INVALID_TRANSITION');need(row.submittedBy!==ctx.actorId,'SELF_APPROVAL');
- row.status={approve:'approved',reject:'rejected',return:'returned'}[d.decision];row.revision++;row.reviewedBy=ctx.actorId;row.reviewedAt=ctx.now;row.validUntil=d.decision==='approve'?new Date(Date.parse(ctx.now)+p.value.validDays*86400000).toISOString():null;
+ let attestations=null,validUntil=d.decision==='approve'?new Date(Date.parse(ctx.now)+p.value.validDays*86400000).toISOString():null;
+ if(d.decision==='approve'&&p.value.verificationMode==='source-required'){
+  need(typeof verify==='function','DATA_UNAVAILABLE');
+  attestations=[];
+  for(const e of row.evidence){
+   const q={partyId:row.partyId,productId:row.productId,caseId:row.id,kindId:e.kindId,referenceId:e.referenceId};
+   const v=await verify(ctx,q);
+   need(v?.status==='VERIFIED',v?.status==='FORBIDDEN'?'FORBIDDEN':'DATA_UNAVAILABLE');
+   need(exact(v,['status','tenantId','workspaceId','partyId','productId','caseId','kindId','referenceId','attestationId','verifiedAt','validUntil'])&&v.tenantId===ctx.tenantId&&v.workspaceId===ctx.workspaceId&&Object.entries(q).every(([k,x])=>v[k]===x)&&id(v.attestationId)&&iso(v.verifiedAt)&&iso(v.validUntil)&&v.verifiedAt<=ctx.now&&v.validUntil>ctx.now&&v.verifiedAt<v.validUntil,'DATA_UNAVAILABLE');
+   need(!attestations.some(x=>x.attestationId===v.attestationId),'DATA_UNAVAILABLE');
+   attestations.push({kindId:e.kindId,referenceId:e.referenceId,attestationId:v.attestationId,verifiedAt:v.verifiedAt,validUntil:v.validUntil});if(v.validUntil<validUntil)validUntil=v.validUntil;
+  }
+ }
+ row.status={approve:'approved',reject:'rejected',return:'returned'}[d.decision];row.revision++;row.reviewedBy=ctx.actorId;row.reviewedAt=ctx.now;row.validUntil=validUntil;
+ if(d.decision==='approve'){row.verificationClassification=attestations?'TRUSTED_SOURCE_ATTESTATION_OBSERVED':'DECLARED_REVIEW_ONLY';if(attestations)row.sourceAttestations=attestations;}
  row.history.push({decision:d.decision,actorId:ctx.actorId,at:ctx.now,reason:d.reason});return {status:'UPDATED',id:d.id,revision:row.revision};
 }
 export function completionView(s,ctx,allowed){
  const can=x=>ctx.accessMode==='scoped'&&(allowed(x.partyId,'kyc-submit')||allowed(x.partyId,'kyc-review'))&&!(s.partyLinks??[]).some(l=>l.sourceId===x.partyId&&l.status==='active');
- return {kycCases:(s.kycCases??[]).filter(can).map(x=>({...x,effectiveStatus:x.status==='approved'&&x.validUntil<=ctx.now?'expired':x.status}))};
+ return {kycCases:(s.kycCases??[]).filter(can).map(x=>({...x,verificationClassification:x.status==='approved'?(x.verificationClassification??'DECLARED_REVIEW_ONLY'):null,effectiveStatus:x.status==='approved'&&x.validUntil<=ctx.now?'expired':x.status}))};
 }
 export function catalogueQuote(s,ctx,d,p,total){
  need(exact(d,['id','partyId','policyId','version','title','items'])&&id(d.id)&&txt(d.title,200)&&Array.isArray(d.items)&&d.items.length>0&&d.items.length<=100);activeParty(s,d.partyId);

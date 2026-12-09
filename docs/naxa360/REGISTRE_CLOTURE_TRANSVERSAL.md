@@ -318,3 +318,7 @@ R : catalogue publié, devis, arrondi BigInt, portail et file support, droits ob
 
 ### 09/12/2026 — contre-audit confidentialité passe J
 Projection support générique : suppression des champs internes privacyProposal/privacyReview/privacyHistory/privacyRevision ; seule vue privacyCases avec grant scoped expose les références internes. Refus de clôture générique privacy avant journal de rejeu. Ajout recette HTTP signée/PostgreSQL en workspace scoped : rôle/grant, auto-approbation, refus bypass, visibilité client et révocation avant rejeu. Qualification du correctif à confirmer. Aucun traitement de données réel ni migration hébergée.
+
+
+### 09/12/2026 — BULK 1 passe K : KYC source obligatoire
+R : KYC scoped, rôles soumission/examen et politique publiée, référence de pièce. C : mode configurable source-required, port serveur kycEvidence, approbation interdite si source absente/non vérifiée/hors tenant/workspace/fiche/produit/dossier/type/référence ou expirée ; attestation minimale persistée, durée d'approbation plafonnée par validité de toutes les preuves, classification explicite des anciennes approbations déclaratives. Une recette domaine avec port synthétique de référence. UI/API/port réutilisable. Limites : aucun fournisseur d'attestation KYC ni pièce réelle identifié/provisionné, mode source-required demeure bloquant sans intégration ; aucun contrôle biométrique ni activation automatique. Ne pas assimiler la qualification du port à la vérification de documents réels. BULK 1 reste non clôturé. Aucun autre produit ni déploiement.

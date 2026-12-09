@@ -87,7 +87,7 @@ P = acquis partiels en référence, pas de conformité intégrale. O = lacune ma
 | 15 | Omnichannel | AUTO-05,SUP-01 | Canaux réels |
 | 16 | Product Intelligence | REV-01,AUTO-07,PERF-06 | Conversion, marge et objections |
 | 17 | Workflow Studio | AUTO-01..08 | Déclencheurs génériques |
-| 18 | KYC & Compliance | ORG-06,SEC-02,SUP-02 | Pièces vérifiées et conformité |
+| 18 | KYC & Compliance | ORG-06,SEC-02,SUP-02 | Candidat contrat source obligatoire ; fournisseur KYC et pièces réelles à vérifier |
 | 19 | Document Center | SUP-02,CRM-05 | Modèles et cycle de conservation |
 | 20 | Training & Coaching | PERF-05,SUP-02 | Parcours et évaluation complète |
 | 21 | Business Intelligence | PERF-01,04,06,07 | Agrégats et vues |
@@ -169,3 +169,7 @@ R : catalogue publié, devis, arrondi BigInt, portail et file support, droits ob
 
 ### 09/12/2026 — contre-audit confidentialité passe J
 Projection support générique : suppression des champs internes privacyProposal/privacyReview/privacyHistory/privacyRevision ; seule vue privacyCases avec grant scoped expose les références internes. Refus de clôture générique privacy avant journal de rejeu. Ajout recette HTTP signée/PostgreSQL en workspace scoped : rôle/grant, auto-approbation, refus bypass, visibilité client et révocation avant rejeu. Qualification du correctif à confirmer. Aucun traitement de données réel ni migration hébergée.
+
+
+### 09/12/2026 — BULK 1 passe K : KYC source obligatoire
+R : KYC scoped, rôles soumission/examen et politique publiée, référence de pièce. C : mode configurable source-required, port serveur kycEvidence, approbation interdite si source absente/non vérifiée/hors tenant/workspace/fiche/produit/dossier/type/référence ou expirée ; attestation minimale persistée, durée d'approbation plafonnée par validité de toutes les preuves, classification explicite des anciennes approbations déclaratives. Une recette domaine avec port synthétique de référence. UI/API/port réutilisable. Limites : aucun fournisseur d'attestation KYC ni pièce réelle identifié/provisionné, mode source-required demeure bloquant sans intégration ; aucun contrôle biométrique ni activation automatique. Ne pas assimiler la qualification du port à la vérification de documents réels. BULK 1 reste non clôturé. Aucun autre produit ni déploiement.
