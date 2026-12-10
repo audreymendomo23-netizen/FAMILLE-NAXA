@@ -37,7 +37,7 @@ object NativeSitePolicy {
    val c=gateway.context();val app=c.getString("app_id");val actor=c.getString("actor");val rows=c.getJSONArray("sites")
    val values=(0 until rows.length()).map{i->val x=rows.getJSONObject(i);require(x.get("read") is Boolean&&x.get("write") is Boolean);AuthorizedSite(TreasuryScope(x.getString("org_id"),app,x.getString("site_id"),actor),x.getString("name"),x.getBoolean("read"),x.getBoolean("write"))}
    sites=NativeSitePolicy.authorized(app,actor,values);supportSites=try{gateway.supportAgentSites(app,actor)}catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception){emptyList()};val orgs=c.optJSONArray("billing_orgs");billingOrgs=if(orgs==null)emptyList() else (0 until orgs.length()).map{i->val x=orgs.getJSONObject(i);val s=NativeBillingScope(x.getString("org_id"),app,actor);val name=x.getString("name");require(NativeBillingPolicy.validScope(s)&&name.isNotBlank());s to name}.also{require(it.map{p->p.first.orgId}.distinct().size==it.size)};status=if(sites.isEmpty())"Aucun établissement autorisé. Consultez My NAXA." else "Sélectionnez votre établissement."
-  }catch(e:Exception){sites=emptyList();billingOrgs=emptyList();billing=null;chosen=null;status="Session indisponible ou accès refusé."}
+  }catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception){sites=emptyList();supportSites=emptyList();supportSite=null;billingOrgs=emptyList();billing=null;chosen=null;status="Session indisponible ou accès refusé."}
  }
  var business by remember{mutableStateOf(false)}
  val current=chosen;val selectedBilling=billing;val support=supportSite
