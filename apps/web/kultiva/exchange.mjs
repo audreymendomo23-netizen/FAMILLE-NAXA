@@ -28,6 +28,10 @@ export function localPriceSummary(s,farmId,asOf){
  }
  return [...groups.values()].map(g=>{const v=g.rows.map(x=>x.price).sort((a,b)=>a-b),n=v.length,m=Math.floor(n/2);return {product:g.product,market:g.market,grade:g.grade,unit:g.unit,count:n,min:v[0],max:v[n-1],medianXaf:n%2?String(v[m]):((BigInt(v[m-1])+BigInt(v[m]))/2n).toString(),firstDate:g.rows.map(x=>x.date).sort()[0],lastDate:g.rows.map(x=>x.date).sort().at(-1),sources:[...new Set(g.rows.map(x=>x.source))],verified:false};});
 }
+export function groupLineCurrent(s,g,l){
+ const o=(s.orders??[]).find(x=>x.id===l.orderId&&x.farmId===g.farmId),m=(s.members??[]).find(x=>x.id===l.memberId&&x.farmId===g.farmId&&x.groupId===g.groupId&&x.status==='active');
+ return !!o&&!!m&&o.state==='reserved'&&o.version===l.orderVersion&&m.version===l.memberVersion&&m.alias.toLowerCase()===o.buyerAlias.toLowerCase()&&offerAvailability(s,(s.offers??[]).find(x=>x.id===o.offerId&&x.farmId===g.farmId)??{state:'closed'})!==null&&!((s.launchDossiers??[]).some(x=>x.farmId===g.farmId&&x.domain==='recall'&&x.fields.f0===o.lotId&&x.status==='reviewed_local'));
+}
 export function applyExchange(s,c){
  if(s?.schema!==1||![c?.id,c?.farmId,c?.entityId].every(id)||!Number.isSafeInteger(c.expectedVersion)||c.expectedVersion<0)return no('INVALID_COMMAND');
  const old=s.outbox.find(x=>x.id===c.id);if(old)return JSON.stringify(stable(old.command))===JSON.stringify(stable(c))?{ok:true,state:s,duplicate:true}:no('EVENT_ID_COLLISION');
@@ -81,9 +85,36 @@ export function applyExchange(s,c){
  case 'exchange.reject':{const q=get('exchangeQuotes');if(!match(q)||q.status!=='proposed')return no('INVALID_QUOTE');patch('exchangeQuotes',q,{status:'rejected_local',decisionDate:p.date,decisionReference:p.reference.trim()});break;}
  case 'exchange.dispute':{
   const o=(s.orders??[]).find(x=>x.id===p.orderId&&x.farmId===c.farmId&&x.state!=='cancelled');
-  if(!fresh('exchangeDisputes')||!o||!label(p.reason)||own('exchangeDisputes').some(x=>x.orderId===o.id&&x.status==='open'))return no('INVALID_DISPUTE');
+  if(!fresh('exchangeDisputes')||!o||!label(p.reason)||own('exchangeDisputes').some(x=>x.orderId===o.id&&['open','mediating','appealed'].includes(x.status)))return no('INVALID_DISPUTE');
   add('exchangeDisputes',{orderId:o.id,reason:p.reason.trim(),status:'open'});break;}
- case 'exchange.resolve':{const x=get('exchangeDisputes');if(!match(x)||x.status!=='open'||!['agreement_declared','unresolved_closed'].includes(p.outcome)||p.confirm!==true)return no('INVALID_RESOLUTION');patch('exchangeDisputes',x,{status:p.outcome,resolutionDate:p.date,resolutionReference:p.reference.trim()});break;}
+ case 'exchange.resolve':{const x=get('exchangeDisputes');if(!match(x)||!['open','mediating'].includes(x.status)||p.date<(x.mediationDate??x.date)||!['agreement_declared','unresolved_closed'].includes(p.outcome)||p.confirm!==true)return no('INVALID_RESOLUTION');patch('exchangeDisputes',x,{status:p.outcome,resolutionDate:p.date,resolutionReference:p.reference.trim()});break;}
+ case 'exchange.mediate':{
+  const x=get('exchangeDisputes');if(!match(x)||x.status!=='open'||!label(p.mediator)||!label(p.note)||p.confirm!==true)return no('INVALID_MEDIATION');
+  patch('exchangeDisputes',x,{status:'mediating',mediator:p.mediator.trim(),mediationNote:p.note.trim(),mediationDate:p.date,mediationReference:p.reference.trim()});break;}
+ case 'exchange.disputeAppeal':{
+  const x=get('exchangeDisputes');if(!match(x)||!['agreement_declared','unresolved_closed'].includes(x.status)||x.appealDate||p.date<x.resolutionDate||!label(p.reason)||p.confirm!==true||own('exchangeDisputes').some(y=>y.id!==x.id&&y.orderId===x.orderId&&['open','mediating','appealed'].includes(y.status)))return no('INVALID_DISPUTE_APPEAL');
+  patch('exchangeDisputes',x,{status:'appealed',priorOutcome:x.status,appealDate:p.date,appealReason:p.reason.trim(),appealReference:p.reference.trim()});break;}
+ case 'exchange.disputeReview':{
+  const x=get('exchangeDisputes');if(!match(x)||x.status!=='appealed'||p.date<x.appealDate||!['agreement_declared','unresolved_closed'].includes(p.outcome)||!label(p.note)||p.confirm!==true)return no('INVALID_DISPUTE_REVIEW');
+  patch('exchangeDisputes',x,{status:p.outcome,appealReviewDate:p.date,appealReviewReference:p.reference.trim(),appealReviewNote:p.note.trim()});break;}
+ case 'exchange.rating':{
+  const o=(s.orders??[]).find(x=>x.id===p.orderId&&x.farmId===c.farmId&&['delivered','remainder_cancelled'].includes(x.state)&&deliveredQuantity(x)>0);
+  if(!fresh('exchangeRatings')||!o||!Number.isInteger(p.score)||p.score<1||p.score>5||!label(p.note)||p.confirm!==true||own('exchangeRatings').some(x=>x.orderId===o.id)||own('exchangeDisputes').some(x=>x.orderId===o.id&&['open','mediating','appealed'].includes(x.status)))return no('INVALID_RATING');
+  add('exchangeRatings',{orderId:o.id,score:p.score,note:p.note.trim(),status:'declared_local',verified:false});break;}
+ case 'exchange.groupage':{
+  const g=own('groups').find(x=>x.id===p.groupId);
+  if(!fresh('exchangeGroupages')||!g||!label(p.note)||p.confirm!==true)return no('INVALID_GROUPAGE');
+  add('exchangeGroupages',{groupId:g.id,note:p.note.trim(),status:'draft_local',lines:[]});break;}
+ case 'exchange.groupageAdd':{
+  const g=get('exchangeGroupages'),o=(s.orders??[]).find(x=>x.id===p.orderId&&x.farmId===c.farmId&&x.state==='reserved'),m=own('members').find(x=>x.id===p.memberId&&x.groupId===g?.groupId&&x.status==='active');
+  if(!match(g)||g.status!=='draft_local'||!o||!m||o.version!==p.orderVersion||m.version!==p.memberVersion||p.date<(g.lastDate??g.date)||p.confirm!==true||g.lines.length>=100||own('exchangeGroupages').some(x=>x.status!=='cancelled'&&x.lines.some(l=>l.orderId===o.id))||g.lines.some(l=>l.reference.toLowerCase()===p.reference.trim().toLowerCase()))return no('INVALID_GROUPAGE_LINE');
+  const line={orderId:o.id,orderVersion:o.version,memberId:m.id,memberVersion:m.version,quantityG:o.quantityG,totalXaf:o.totalXaf,date:p.date,reference:p.reference.trim()};
+  if(!groupLineCurrent(s,g,line))return no('INVALID_GROUPAGE_LINE');
+  patch('exchangeGroupages',g,{lines:[...g.lines,line],lastDate:p.date});break;}
+ case 'exchange.groupageFinalize':case 'exchange.groupageCancel':{
+  const g=get('exchangeGroupages');if(!match(g)||g.status!=='draft_local'||p.date<(g.lastDate??g.date)||p.confirm!==true)return no('INVALID_GROUPAGE_DECISION');
+  if(c.kind==='exchange.groupageFinalize'&&(new Set(g.lines.map(l=>l.memberId)).size<2||!g.lines.every(l=>groupLineCurrent(s,g,l))))return no('STALE_OR_INCOMPLETE_GROUPAGE');
+  patch('exchangeGroupages',g,{status:c.kind==='exchange.groupageFinalize'?'prepared_local':'cancelled',decisionDate:p.date,decisionReference:p.reference.trim()});break;}
  case 'exchange.intervention':{
   const b=(s.bookings??[]).find(x=>x.id===p.bookingId&&x.farmId===c.farmId&&['reserved','completed_declared'].includes(x.status));
   if(!fresh('exchangeInterventions')||!b||p.date<b.start||p.date>b.end||!label(p.note)||own('exchangeInterventions').some(x=>x.bookingId===b.id&&x.reference.toUpperCase()===p.reference.trim().toUpperCase()))return no('INVALID_INTERVENTION');

@@ -3,7 +3,10 @@ import kotlinx.serialization.Serializable
 @Serializable data class NativeContractDraft(val id:String,val farmId:String,val quoteId:String,val orderId:String,val orderVersion:Int,val lotId:String,val buyerAlias:String,val quantityG:Long,val totalXaf:Long,val note:String,val date:String,val reference:String,val status:String="draft_local",val signed:Boolean=false)
 @Serializable data class NativeQuoteRevision(val date:String,val reference:String,val quantityG:Long,val price:Long,val expiry:String)
 @Serializable data class NativeQuote(val id:String,val farmId:String,val lotId:String,val title:String,val buyer:String,val quantityG:Long,val price:Long,val expiry:String,val date:String,val reference:String,val status:String="proposed",val version:Int=1,val history:List<NativeQuoteRevision> = emptyList(),val orderId:String?=null,val decisionDate:String?=null,val decisionReference:String?=null,val demandId:String?=null)
-@Serializable data class NativeDispute(val id:String,val farmId:String,val orderId:String,val reason:String,val date:String,val reference:String,val status:String="open",val version:Int=1,val resolutionDate:String?=null,val resolutionReference:String?=null)
+@Serializable data class NativeDispute(val id:String,val farmId:String,val orderId:String,val reason:String,val date:String,val reference:String,val status:String="open",val version:Int=1,val resolutionDate:String?=null,val resolutionReference:String?=null,val mediator:String?=null,val mediationNote:String?=null,val mediationDate:String?=null,val mediationReference:String?=null,val priorOutcome:String?=null,val appealDate:String?=null,val appealReason:String?=null,val appealReference:String?=null,val appealReviewDate:String?=null,val appealReviewReference:String?=null,val appealReviewNote:String?=null)
+@Serializable data class NativeRating(val id:String,val farmId:String,val orderId:String,val score:Int,val note:String,val date:String,val reference:String,val verified:Boolean=false)
+@Serializable data class NativeGroupageLine(val orderId:String,val orderVersion:Int,val memberId:String,val memberVersion:Int,val quantityG:Long,val totalXaf:Long,val date:String,val reference:String)
+@Serializable data class NativeGroupage(val id:String,val farmId:String,val groupId:String,val note:String,val date:String,val reference:String,val status:String="draft_local",val version:Int=1,val lines:List<NativeGroupageLine> = emptyList(),val lastDate:String?=null,val decisionDate:String?=null,val decisionReference:String?=null)
 @Serializable data class NativeIntervention(val id:String,val farmId:String,val bookingId:String,val equipmentId:String,val note:String,val date:String,val reference:String,val operator:String?=null,val condition:String?=null,val version:Int=1,val disputeStatus:String?=null,val disputeReason:String?=null,val disputeDate:String?=null,val disputeReference:String?=null,val resolutionDate:String?=null,val resolutionReference:String?=null)
 @Serializable data class NativeLocalPost(val id:String,val farmId:String,val note:String,val date:String,val reference:String,val hidden:Boolean=false)
 @Serializable data class NativeLocalReport(val id:String,val farmId:String,val postId:String,val reason:String,val date:String,val reference:String,val status:String="pending",val version:Int=1,val reviewDate:String?=null,val reviewReference:String?=null,val appealDate:String?=null,val appealReason:String?=null,val appealReference:String?=null,val appealReviewDate:String?=null,val appealReviewReference:String?=null)
@@ -26,6 +29,11 @@ object NativeExchange{
  }
  private fun label(x:String)=x.trim().length in 1..120
  private val id=Regex("^[A-Za-z0-9_-]{1,100}$")
+ fun groupLineCurrent(s:FarmState,g:NativeGroupage,l:NativeGroupageLine):Boolean{
+  val o=s.orders.find{it.id==l.orderId&&it.farmId==g.farmId}?:return false
+  val m=s.nativeMembers.find{it.id==l.memberId&&it.farmId==g.farmId&&it.groupId==g.groupId&&it.active}?:return false
+  return o.state=="reserved"&&o.version==l.orderVersion&&m.version==l.memberVersion&&m.alias.equals(o.buyerAlias,ignoreCase=true)&&!NativeRecall.held(s,g.farmId,o.lotId)
+ }
  fun apply(s:FarmState,c:FarmCommand):FarmResult{
   fun no()=FarmResult(null,"INVALID_EXCHANGE")
   if(s.farms.none{it.id==c.farmId}||!Agriculture.date(c.date)||!label(c.reference))return no()
@@ -72,11 +80,43 @@ object NativeExchange{
     s.copy(nativeContracts=s.nativeContracts+NativeContractDraft(c.entityId,c.farmId,parent.id,o.id,o.version,o.lotId,o.buyerAlias,o.quantityG,o.totalXaf,c.name.trim(),c.date,c.reference.trim()))}
    "exchange.reject"->{if(q==null||!match(q))return no();s.copy(nativeQuotes=s.nativeQuotes.map{if(it.id==q.id)it.copy(status="rejected_local",version=q.version+1,decisionDate=c.date,decisionReference=c.reference.trim())else it})}
    "exchange.dispute"->{val o=s.orders.find{it.id==c.plotId&&it.farmId==c.farmId&&it.state!="cancelled"}?:return no()
-    if(c.expectedVersion!=0||!label(c.name)||s.nativeDisputes.any{it.id==c.entityId||it.farmId==c.farmId&&it.orderId==o.id&&it.status=="open"})return no()
+    if(c.expectedVersion!=0||!label(c.name)||s.nativeDisputes.any{it.id==c.entityId||it.farmId==c.farmId&&it.orderId==o.id&&it.status in setOf("open","mediating","appealed")})return no()
     s.copy(nativeDisputes=s.nativeDisputes+NativeDispute(c.entityId,c.farmId,o.id,c.name.trim(),c.date,c.reference.trim()))}
    "exchange.resolve"->{val x=s.nativeDisputes.find{it.id==c.entityId&&it.farmId==c.farmId}?:return no()
-    if(x.status!="open"||x.version!=c.expectedVersion||x.version==Int.MAX_VALUE||c.date<x.date||c.structure!="confirmed"||c.type !in setOf("agreement_declared","unresolved_closed"))return no()
+    if(x.status !in setOf("open","mediating")||x.version!=c.expectedVersion||x.version==Int.MAX_VALUE||c.date<(x.mediationDate?:x.date)||c.structure!="confirmed"||c.type !in setOf("agreement_declared","unresolved_closed"))return no()
     s.copy(nativeDisputes=s.nativeDisputes.map{if(it.id==x.id)it.copy(status=c.type,version=x.version+1,resolutionDate=c.date,resolutionReference=c.reference.trim())else it})}
+   "exchange.mediate","exchange.disputeAppeal","exchange.disputeReview"->{
+    val x=s.nativeDisputes.find{it.id==c.entityId&&it.farmId==c.farmId}?:return no()
+    if(x.version!=c.expectedVersion||x.version==Int.MAX_VALUE||c.date<x.date||c.structure!="confirmed"||!label(c.name))return no()
+    val changed=when(c.kind){
+     "exchange.mediate"->{if(x.status!="open"||!label(c.buyerAlias))return no();x.copy(status="mediating",version=x.version+1,mediator=c.buyerAlias.trim(),mediationNote=c.name.trim(),mediationDate=c.date,mediationReference=c.reference.trim())}
+     "exchange.disputeAppeal"->{if(x.status !in setOf("agreement_declared","unresolved_closed")||x.appealDate!=null||x.resolutionDate==null||c.date<x.resolutionDate||s.nativeDisputes.any{it.id!=x.id&&it.farmId==c.farmId&&it.orderId==x.orderId&&it.status in setOf("open","mediating","appealed")})return no();x.copy(status="appealed",version=x.version+1,priorOutcome=x.status,appealDate=c.date,appealReason=c.name.trim(),appealReference=c.reference.trim())}
+     else->{if(x.status!="appealed"||x.appealDate==null||c.date<x.appealDate||c.type !in setOf("agreement_declared","unresolved_closed"))return no();x.copy(status=c.type,version=x.version+1,appealReviewDate=c.date,appealReviewReference=c.reference.trim(),appealReviewNote=c.name.trim())}
+    }
+    s.copy(nativeDisputes=s.nativeDisputes.map{if(it.id==x.id)changed else it})}
+   "exchange.rating"->{
+    val o=s.orders.find{it.id==c.plotId&&it.farmId==c.farmId&&it.state in setOf("delivered","remainder_cancelled")&&Commerce.deliveredG(it)>0}?:return no()
+    if(c.expectedVersion!=0||c.studioValue !in 1..5L||!label(c.name)||c.structure!="confirmed"||s.nativeRatings.any{it.id==c.entityId||it.farmId==c.farmId&&it.orderId==o.id}||s.nativeDisputes.any{it.farmId==c.farmId&&it.orderId==o.id&&it.status in setOf("open","mediating","appealed")})return no()
+    s.copy(nativeRatings=s.nativeRatings+NativeRating(c.entityId,c.farmId,o.id,c.studioValue.toInt(),c.name.trim(),c.date,c.reference.trim()))}
+   "exchange.groupage"->{
+    val g=s.nativeGroups.find{it.id==c.plotId&&it.farmId==c.farmId}?:return no()
+    if(c.expectedVersion!=0||!label(c.name)||c.structure!="confirmed"||s.nativeGroupages.any{it.id==c.entityId})return no()
+    s.copy(nativeGroupages=s.nativeGroupages+NativeGroupage(c.entityId,c.farmId,g.id,c.name.trim(),c.date,c.reference.trim()))}
+   "exchange.groupageAdd","exchange.groupageFinalize","exchange.groupageCancel"->{
+    val g=s.nativeGroupages.find{it.id==c.entityId&&it.farmId==c.farmId&&it.status=="draft_local"}?:return no()
+    if(g.version!=c.expectedVersion||g.version==Int.MAX_VALUE||c.date<(g.lastDate?:g.date)||c.structure!="confirmed")return no()
+    val changed=if(c.kind=="exchange.groupageAdd"){
+     val o=s.orders.find{it.id==c.lotId&&it.farmId==c.farmId&&it.state=="reserved"}?:return no()
+     val m=s.nativeMembers.find{it.id==c.plotId&&it.farmId==c.farmId&&it.groupId==g.groupId&&it.active}?:return no()
+     if(o.version.toLong()!=c.studioValue||m.version.toLong()!=c.studioSecond||g.lines.size>=100||s.nativeGroupages.any{it.farmId==c.farmId&&it.status!="cancelled"&&it.lines.any{l->l.orderId==o.id}}||g.lines.any{it.reference.equals(c.reference.trim(),ignoreCase=true)})return no()
+     val line=NativeGroupageLine(o.id,o.version,m.id,m.version,o.quantityG,o.totalXaf,c.date,c.reference.trim())
+     if(!groupLineCurrent(s,g,line))return no()
+     g.copy(version=g.version+1,lines=g.lines+line,lastDate=c.date)
+    }else{
+     if(c.kind=="exchange.groupageFinalize"&&(g.lines.map{it.memberId}.distinct().size<2||g.lines.any{!groupLineCurrent(s,g,it)}))return no()
+     g.copy(version=g.version+1,status=if(c.kind=="exchange.groupageFinalize")"prepared_local" else "cancelled",decisionDate=c.date,decisionReference=c.reference.trim())
+    }
+    s.copy(nativeGroupages=s.nativeGroupages.map{if(it.id==g.id)changed else it})}
    "exchange.intervention"->{val b=s.nativeBookings.find{it.id==c.plotId&&it.farmId==c.farmId&&it.status in setOf("reserved","completed_declared")}?:return no()
     if(c.expectedVersion!=0||c.date<b.start||c.date>b.end||!label(c.name)||s.nativeInterventions.any{it.id==c.entityId||it.farmId==c.farmId&&it.bookingId==b.id&&it.reference.equals(c.reference.trim(),ignoreCase=true)})return no()
     if((c.buyerAlias.isNotEmpty()||c.type.isNotEmpty())&&(!label(c.buyerAlias)||c.type !in setOf("good","damaged","unassessed")))return no()
