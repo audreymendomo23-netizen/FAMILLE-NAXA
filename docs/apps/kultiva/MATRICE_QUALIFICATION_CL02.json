@@ -4783,7 +4783,11 @@
           48563834396
         ],
         "status": "failure_no_jobs",
-        "observed": "GitHub rejected workflow before job creation; inspected source contained truncated shell regex and missing airplane/wifi strict assertions due to replacement escaping. Fixed literally and rechecked guard; reason for GitHub rejection not exposed by connector."
+        "observed": "GitHub rejected workflow before job creation; inspected source contained truncated shell regex and missing airplane/wifi strict assertions due to replacement escaping. Fixed literally and rechecked guard; reason for GitHub rejection not exposed by connector.",
+        "followup": {
+          "sha": "b75b92fea0e217e3c7f6a1cb22c008dc95c872d7",
+          "issue": "Trailing duplicated old workflow block from text replacement discovered after first repair; removed entirely; parser for four named recipes compared byte-for-byte with prior valid workflow; unique phase, guard and artifact counts checked."
+        }
       }
     }
   }
