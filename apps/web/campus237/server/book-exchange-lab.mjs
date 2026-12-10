@@ -8,8 +8,8 @@ const terms=x=>({mode:x.mode??'barter',priceXaf:x.priceXaf??0,visibility:x.visib
 // Isolated SQLite laboratory. Network grants, catalogue equivalence, identity come only from trusted host.
 export function openBookExchangeLab({filename,resolveParent,resolveCatalogue,initialRecords=[],resolveNetwork=()=>null,resolveYears=()=>[],clock=Date.now}={}){
  if(![resolveParent,resolveCatalogue,resolveNetwork,resolveYears].every(x=>typeof x==='function'))throw Error('HOST_CONFIGURATION');
- const db=new DatabaseSync(filename);db.exec('PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS offers(school TEXT NOT NULL,id TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(school,id)); CREATE TABLE IF NOT EXISTS exchanges(school TEXT NOT NULL,id TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(school,id)); CREATE TABLE IF NOT EXISTS events(school TEXT NOT NULL,id TEXT NOT NULL,digest TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(school,id)); CREATE TABLE IF NOT EXISTS notices(school TEXT NOT NULL,event TEXT NOT NULL,recipient TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(school,event,recipient)); CREATE TABLE IF NOT EXISTS watches(school TEXT NOT NULL,id TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(school,id));');
- const tables={offers:['school','id','body'],exchanges:['school','id','body'],events:['school','id','digest','body'],notices:['school','event','recipient','body'],watches:['school','id','body']};
+ const db=new DatabaseSync(filename);db.exec('PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS offers(school TEXT NOT NULL,id TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(school,id)); CREATE TABLE IF NOT EXISTS exchanges(school TEXT NOT NULL,id TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(school,id)); CREATE TABLE IF NOT EXISTS events(school TEXT NOT NULL,id TEXT NOT NULL,digest TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(school,id)); CREATE TABLE IF NOT EXISTS notices(school TEXT NOT NULL,event TEXT NOT NULL,recipient TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(school,event,recipient)); CREATE TABLE IF NOT EXISTS watches(school TEXT NOT NULL,id TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(school,id)); CREATE TABLE IF NOT EXISTS messages(school TEXT NOT NULL,id TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(school,id)); CREATE TABLE IF NOT EXISTS reports(school TEXT NOT NULL,id TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(school,id));');
+ const tables={offers:['school','id','body'],exchanges:['school','id','body'],events:['school','id','digest','body'],notices:['school','event','recipient','body'],watches:['school','id','body'],messages:['school','id','body'],reports:['school','id','body']};
  if(!Array.isArray(initialRecords)||initialRecords.length>50000)throw Error('SNAPSHOT_LIMIT');
  for(const row of initialRecords){const cols=Object.hasOwn(tables,row.kind)?tables[row.kind]:null;if(!cols||!id(row.school)||!cols.every(k=>typeof row[k]==='string'))throw Error('SNAPSHOT_ROW');JSON.parse(row.body);db.prepare('INSERT INTO '+row.kind+' VALUES('+cols.map(()=>'?').join(',')+')').run(...cols.map(k=>row[k]))}
  const atomic=fn=>{db.exec('BEGIN IMMEDIATE');try{const x=fn();db.exec(x.status==='rejected'?'ROLLBACK':'COMMIT');return x}catch(e){db.exec('ROLLBACK');throw e}};
@@ -40,7 +40,43 @@ export function openBookExchangeLab({filename,resolveParent,resolveCatalogue,ini
  const notifyOffer=(s,x)=>{let queued=0;for(const t of schools(s,terms(x).visibility==='network'))for(const w of rows('watches',t))queued+=matchNotice(t,w,s,x);return queued};
  const eligiblePair=(s,a,t,b)=>a&&b&&a.ownerId!==b.ownerId&&a.yearId===b.yearId&&a.state==='published'&&b.state==='published'&&parent(s,a.ownerId)&&parent(t,b.ownerId)&&recheck(s,a)&&recheck(t,b)&&visible(s,t,b)&&visible(t,s,a)&&['barter','compensation'].includes(terms(a).mode)&&['barter','compensation'].includes(terms(b).mode)&&compare(s,a,t,b);
  const reservation=(s,x)=>s+':'+x.id;
+ const participant=(s,u,k,x)=>!!x&&parent(s,u)&&peers(s,k)&&peers(x.proposerSchool??k,x.recipientSchool??k)&&((x.proposer===u&&(x.proposerSchool??k)===s)||(x.recipient===u&&(x.recipientSchool??k)===s));
+ const otherParticipant=(s,u,k,x)=>x.proposer===u&&(x.proposerSchool??k)===s?{school:x.recipientSchool??k,id:x.recipient}:{school:x.proposerSchool??k,id:x.proposer};
+ const safeText=v=>typeof v==='string'&&v.trim().length>0&&v.length<=1000&&!/[\u0000-\u0008\u000b-\u001f\u007f]/.test(v)&&!/(https?:\/\/|www\.|\S+@\S+|(?:\+?\d[ .()-]*){8,})/i.test(v);
+ const reportReasons=['book_condition','wrong_edition','non_delivery','payment_disagreement','inappropriate_message','privacy','fraud','other'];
+ const reportView=x=>({id:x.id,exchangeId:x.exchangeId,state:x.state,reason:x.reason,version:x.version,outcome:x.outcome??null});
+ const openDispute=(k,x)=>rows('reports',k).some(v=>v.exchangeId===x.id&&v.state==='pending');
+
  return {
+ sendMessage({schoolId:s,actorId,exchangeSchoolId:s0=s,exchangeId,messageId,text}={}){
+  if(![s0,exchangeId,messageId].every(id)||!safeText(text))return deny('MESSAGE_CONTENT');
+  return atomic(()=>{const x=read('exchanges',s0,exchangeId);if(!participant(s,actorId,s0,x)||!['proposed','accepted'].includes(x.state)||openDispute(s0,x))return deny('CONVERSATION_SCOPE');
+   const other=otherParticipant(s,actorId,s0,x);if(!parent(other.school,other.id))return deny('CONVERSATION_SCOPE');
+   const previous=read('messages',s0,messageId);if(previous)return previous.exchangeId===exchangeId&&previous.senderId===actorId&&previous.senderSchool===s&&previous.text===text.trim()?{status:'committed',messageId,replayed:true}:deny('MESSAGE_COLLISION');
+   const all=rows('messages',s0).filter(m=>m.exchangeId===exchangeId);if(all.length>=200||all.filter(m=>m.senderId===actorId&&m.at>clock()-60000).length>=10)return deny('MESSAGE_LIMIT');
+   const m={id:messageId,exchangeId,senderId:actorId,senderSchool:s,text:text.trim(),at:clock()};db.prepare('INSERT INTO messages VALUES(?,?,?)').run(s0,m.id,JSON.stringify(m));return {status:'committed',messageId};
+  });
+ },
+ conversation({schoolId:s,actorId,exchangeSchoolId:k=s,exchangeId}={}){
+  if(![k,exchangeId].every(id))return deny('SCOPE');const x=read('exchanges',k,exchangeId);if(!participant(s,actorId,k,x))return deny('CONVERSATION_SCOPE');
+  return {status:'available',messages:rows('messages',k).filter(m=>m.exchangeId===exchangeId).sort((a,b)=>a.at-b.at||a.id.localeCompare(b.id)).map(m=>({id:m.id,text:m.text,at:m.at,mine:m.senderId===actorId&&m.senderSchool===s})),reports:rows('reports',k).filter(v=>v.exchangeId===exchangeId).map(reportView),canSend:['proposed','accepted'].includes(x.state)&&!openDispute(k,x)};
+ },
+ reportExchange({schoolId:s,actorId,exchangeSchoolId:k=s,exchangeId,reportId,reason,messageId=null}={}){
+  if(![k,exchangeId,reportId].every(id)||!reportReasons.includes(reason)||messageId!==null&&!id(messageId))return deny('REPORT');
+  return atomic(()=>{const x=read('exchanges',k,exchangeId);if(!participant(s,actorId,k,x)||!['proposed','accepted','completed'].includes(x.state))return deny('REPORT_SCOPE');
+   if(messageId){const m=read('messages',k,messageId);if(!m||m.exchangeId!==exchangeId||m.senderId===actorId)return deny('REPORT_SCOPE')}
+   const prior=read('reports',k,reportId);if(prior)return prior.actorId===actorId&&prior.actorSchool===s&&prior.exchangeId===exchangeId&&prior.reason===reason&&prior.messageId===messageId?{status:'committed',report:reportView(prior),replayed:true}:deny('REPORT_COLLISION');
+   if(rows('reports',k).some(v=>v.exchangeId===exchangeId&&v.actorId===actorId&&v.actorSchool===s&&v.state==='pending'))return deny('REPORT_PENDING');
+   const v={id:reportId,exchangeId,actorId,actorSchool:s,reason,messageId,state:'pending',version:0,at:clock()};db.prepare('INSERT INTO reports VALUES(?,?,?)').run(k,v.id,JSON.stringify(v));return {status:'committed',report:reportView(v)};
+  });
+ },
+ // Internal moderation adapter: only server-resolved moderator, never a parent endpoint.
+ reviewExchangeReport({schoolId:k,actor,reportId,expectedVersion,outcome,reviewRef}={}){
+  if(!id(k)||!id(actor?.id)||actor.verified!==true||actor.schoolId!==k||actor.role!=='moderator'||!id(reportId)||!id(reviewRef)||!['dismissed','resolved','escalated'].includes(outcome))return deny('MODERATION_SCOPE');
+  return atomic(()=>{const v=read('reports',k,reportId),x=v&&read('exchanges',k,v.exchangeId);if(!v||!x||v.state!=='pending'||v.version!==expectedVersion||[x.proposer,x.recipient].includes(actor.id))return deny('MODERATION_SCOPE');
+   v.state=outcome==='escalated'?'pending':'closed';v.outcome=outcome;v.version++;v.reviewRef=reviewRef;v.reviewerId=actor.id;v.reviewedAt=clock();save('reports',k,v);return {status:'committed',report:reportView(v)};
+  });
+ },
  catalogue({schoolId:s,actorId,yearId}={}){
    if(!parent(s,actorId))return deny('SCOPE');const source=resolveYears(s);if(!Array.isArray(source)||source.length>30)return deny('CATALOGUE_UNAVAILABLE');
    const years=source.filter(y=>y?.schoolId===s&&y.approved===true&&id(y.id)&&typeof y.label==='string'&&y.label.length<=80).map(({id,label})=>({id,label}));
@@ -79,7 +115,7 @@ export function openBookExchangeLab({filename,resolveParent,resolveCatalogue,ini
   const k=exchangeSchoolId;
   return atomic(()=>{const x=read('exchanges',k,exchangeId);if(!x)return deny('EXCHANGE_SCOPE');const ps=x.proposerSchool??k,rs=x.recipientSchool??k,isProposer=x.proposer===actorId&&ps===s,isRecipient=x.recipient===actorId&&rs===s;if(!isProposer&&!isRecipient||!peers(ps,rs))return deny('EXCHANGE_SCOPE');
    const agreement=x.agreement??bookAgreement({mode:'barter'}),monetary=agreement.amountXaf>0;
-   const d=hash([actorId,s,exchangeId,event.action,event.expectedVersion,event.paymentDeclared===true,event.agreementAmountXaf??null,event.agreementPayer??null]),old=replay(k,event.id,d,!x.agreement&&s===k&&!event.paymentDeclared&&event.agreementAmountXaf==null&&event.agreementPayer==null?hash([actorId,exchangeId,event.action,event.expectedVersion]):null);if(old)return old;if(x.version!==event.expectedVersion)return deny('VERSION');
+   const d=hash([actorId,s,exchangeId,event.action,event.expectedVersion,event.paymentDeclared===true,event.agreementAmountXaf??null,event.agreementPayer??null]),old=replay(k,event.id,d,!x.agreement&&s===k&&!event.paymentDeclared&&event.agreementAmountXaf==null&&event.agreementPayer==null?hash([actorId,exchangeId,event.action,event.expectedVersion]):null);if(old)return old;if(x.version!==event.expectedVersion)return deny('VERSION');if(openDispute(k,x))return deny('DISPUTE_PENDING');
    const ss=x.offerSchools??[k,k],os=x.offerIds.map((v,i)=>read('offers',ss[i],v));if(os.some(o=>!o))return deny('OFFER_SCOPE');const other=isProposer?x.recipient:x.proposer,otherSchool=isProposer?rs:ps;
    if(event.action==='accept'){if(x.state!=='proposed'||!isRecipient||!parent(ps,x.proposer)||!parent(rs,x.recipient)||monetary&&(event.agreementAmountXaf!==agreement.amountXaf||event.agreementPayer!==agreement.payer)||os.some((v,i)=>v.state!=='published'||v.version!==x.offerVersions[i]||!recheck(ss[i],v))||os.length===2&&!eligiblePair(ss[0],os[0],ss[1],os[1])||os.length===1&&!visible(ps,rs,os[0]))return deny('UNAVAILABLE');
     for(let i=0;i<os.length;i++){const o=os[i];o.state='reserved';o.reservation=reservation(k,x);o.version++;save('offers',ss[i],o)}x.state='accepted'}
