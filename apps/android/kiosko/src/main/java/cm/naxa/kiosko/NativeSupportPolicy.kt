@@ -18,3 +18,18 @@ object NativeAdvisoryPolicy{
  )
  fun explain(codes:List<String>):List<String>{require(codes.size<=rules.size&&codes.distinct().size==codes.size&&"profit_unconfirmed" in codes&&codes.all{it in rules});return codes.map{rules.getValue(it)}}
 }
+
+data class NativeSupportMessage(val ticket:String,val event:String,val body:String,val name:String="",val attachment:String="")
+data class NativeSupportRow(val event:String,val sender:String,val body:String,val name:String,val bytes:Int)
+data class NativeSupportThread(val party:String,val truncated:Boolean,val rows:List<NativeSupportRow>)
+data class NativeSupportAttachment(val name:String,val content:String)
+data class NativeSupportSite(val scope:TreasuryScope,val name:String)
+data class NativeSupportTicket(val id:String,val subject:String,val description:String,val status:String)
+data class NativeSupportDecision(val event:String,val ticket:String,val from:String,val to:String,val reason:String)
+object NativeSupportMessagePolicy{
+ fun size(s:String)=s.toByteArray(Charsets.UTF_8).size
+ fun validName(s:String)=s.matches(Regex("^[A-Za-z0-9][A-Za-z0-9_.-]{0,59}[.]txt$"))
+ fun validText(s:String,max:Int)=size(s) in 1..max&&!s.contains('\u0000')
+ fun valid(c:NativeSupportMessage)=NativeBillingPolicy.validId(c.ticket)&&NativeBillingPolicy.validId(c.event)&&c.body==c.body.trim()&&validText(c.body,2000)&&((c.name.isEmpty()&&c.attachment.isEmpty())||(validName(c.name)&&validText(c.attachment,4096)))
+ fun validRow(r:NativeSupportRow)=NativeBillingPolicy.validId(r.event)&&r.sender in listOf("customer","agent")&&validText(r.body,2000)&&((r.name.isEmpty()&&r.bytes==0)||(validName(r.name)&&r.bytes in 1..4096))
+}
