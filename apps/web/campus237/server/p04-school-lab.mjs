@@ -41,6 +41,15 @@ export function openSchoolP04Lab({filename,clock=Date.now}={}){
     record(schoolId,event.id,'visit',visitId,next.version);const notice={recipientId:visit.parentId,dedupeKey:'visit:'+visitId+':'+next.version,template:'visit_'+next.state,lockScreenText:'Nouvelle information disponible dans CAMPUS237.'};db.prepare('INSERT INTO notices VALUES(?,?,?)').run(schoolId,notice.dedupeKey,JSON.stringify(notice));return {status:'committed',version:next.version,state:next.state,admissionGuaranteed:false};
    });
   },
+  visitReview({schoolId,actor}={}){
+   if(!scope(schoolId,actor)||!['parent','admissions','director'].includes(actor.role))return deny('SCOPE');
+   const rows=db.prepare('SELECT body FROM visits WHERE school=? ORDER BY id').all(schoolId).map(r=>JSON.parse(r.body)).filter(v=>actor.role!=='parent'||v.parentId===actor.id);
+   return {status:'available',visits:rows.map(v=>{
+    const target=v.proposedSlotId?slot(schoolId,v.proposedSlotId):null;
+    const proposedAvailable=!!target&&target.status==='published'&&target.start>clock()&&target.confirmedCount<target.capacity;
+    return {id:v.id,slotId:v.slotId,proposedSlotId:v.proposedSlotId??null,state:v.state,version:v.version,needsNewProposal:v.state==='reschedule_proposed'&&!proposedAvailable,confirmed:v.state==='confirmed'};
+   })};
+  },
   publishMenu({schoolId,menu,actor,eventId,recipients,schoolToday}={}){
    if(!scope(schoolId,actor)||!id(menu?.id)||menu.schoolId!==schoolId||!id(eventId))return deny('SCOPE');
    return atomic(()=>{if(seen(schoolId,eventId))return deny('REPLAY');const prior=lookup('menus',schoolId,menu.id);
