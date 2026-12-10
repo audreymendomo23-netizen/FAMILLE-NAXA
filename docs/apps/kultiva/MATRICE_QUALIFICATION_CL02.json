@@ -2767,8 +2767,25 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
-      }
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "latestPartialEvidence": {
+          "date": "2026-12-10",
+          "sha": "53378f613ba4434a5b1d474fbe059a797335e802",
+          "run": 48517385090,
+          "webJob": 149050890274,
+          "androidJob": 149050890273,
+          "webStatus": "success",
+          "androidStatus": "success",
+          "instrumentedStatus": "failure_before_tests",
+          "scope": "P01 Web named tests: attendance scope/overlap/replay, status chronology, scheduled assignment and declared safety.",
+          "files": [
+            "apps/web/kultiva/test/cl02_workforce.test.mjs",
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeWorkforceCareTest.kt"
+          ],
+          "individualGateQualified": false
+        }
+      },
+      "statusReason": "Preuves partielles Web et build/JVM réconciliées; UI, rôle, legacy et portes applicables non intégralement démontrés. Pas de vert définitif."
     },
     {
       "id": "JOB-03",
@@ -2844,8 +2861,25 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Recherche locale volontaire explicable construite sur les deux plateformes; recette nouvelle non exécutée; recours humain (révision critères), absence classement/candidature automatique; G2/G3 et autres portes à prouver."
-      }
+        "statusReason": "Recherche locale volontaire explicable construite sur les deux plateformes; recette nouvelle non exécutée; recours humain (révision critères), absence classement/candidature automatique; G2/G3 et autres portes à prouver.",
+        "latestPartialEvidence": {
+          "date": "2026-12-10",
+          "sha": "53378f613ba4434a5b1d474fbe059a797335e802",
+          "run": 48517385090,
+          "webJob": 149050890274,
+          "androidJob": 149050890273,
+          "webStatus": "success",
+          "androidStatus": "success",
+          "instrumentedStatus": "failure_before_tests",
+          "scope": "P01 Web named tests: voluntary matching, offer closure, consented appeal; JVM suite successful on 16291920 and 53378f61.",
+          "files": [
+            "apps/web/kultiva/test/cl02_job_matching.test.mjs",
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeJobMatchingTest.kt"
+          ],
+          "individualGateQualified": false
+        }
+      },
+      "statusReason": "Preuves partielles Web et build/JVM réconciliées; UI, rôle, legacy et portes applicables non intégralement démontrés. Pas de vert définitif."
     },
     {
       "id": "ACA-02",
@@ -3258,6 +3292,21 @@
           "file": "NativeOrganizationTest.kt",
           "kind": "related_test_candidate_partial_scope",
           "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/test/cl02_p02.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeP02Test.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/test/supply_e2e.py",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
         }
       ],
       "gates": {
@@ -3290,8 +3339,26 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
-      }
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "latestPartialEvidence": {
+          "date": "2026-12-10",
+          "sha": "53378f613ba4434a5b1d474fbe059a797335e802",
+          "run": 48517385090,
+          "webJob": 149050890274,
+          "androidJob": 149050890273,
+          "webStatus": "success",
+          "androidStatus": "success",
+          "instrumentedStatus": "failure_before_tests",
+          "scope": "P02 Web named tests and supply_e2e.py passed on 53378f61: maintenance, rate, group quote, conflict and offline reload; Android JVM suite success, specific UI unproved.",
+          "files": [
+            "apps/web/kultiva/test/cl02_p02.test.mjs",
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeP02Test.kt",
+            "apps/web/kultiva/test/supply_e2e.py"
+          ],
+          "individualGateQualified": false
+        }
+      },
+      "statusReason": "Preuves partielles Web et build/JVM réconciliées; UI, rôle, legacy et portes applicables non intégralement démontrés. Pas de vert définitif."
     },
     {
       "id": "EQP-02",
@@ -3315,6 +3382,21 @@
         },
         {
           "file": "NativeExchangeTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/test/cl02_p02.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeP02Test.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/test/supply_e2e.py",
           "kind": "implementation_or_test_candidate",
           "verified": false
         }
@@ -3349,8 +3431,26 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
-      }
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "latestPartialEvidence": {
+          "date": "2026-12-10",
+          "sha": "53378f613ba4434a5b1d474fbe059a797335e802",
+          "run": 48517385090,
+          "webJob": 149050890274,
+          "androidJob": 149050890273,
+          "webStatus": "success",
+          "androidStatus": "success",
+          "instrumentedStatus": "failure_before_tests",
+          "scope": "P02 Web unit tests on grouped quote, operator, condition and versioned dispute; browser quote and conflict pass; native JVM suite success. Intervention/dispute UI and full proof lifecycle open.",
+          "files": [
+            "apps/web/kultiva/test/cl02_p02.test.mjs",
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeP02Test.kt",
+            "apps/web/kultiva/test/supply_e2e.py"
+          ],
+          "individualGateQualified": false
+        }
+      },
+      "statusReason": "Preuves partielles Web et build/JVM réconciliées; UI, rôle, legacy et portes applicables non intégralement démontrés. Pas de vert définitif."
     },
     {
       "id": "COM-01",
@@ -3374,6 +3474,16 @@
         },
         {
           "file": "NativeExchangeTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/test/cl02_p02.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeP02Test.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
         }
@@ -3408,8 +3518,25 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
-      }
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "latestPartialEvidence": {
+          "date": "2026-12-10",
+          "sha": "53378f613ba4434a5b1d474fbe059a797335e802",
+          "run": 48517385090,
+          "webJob": 149050890274,
+          "androidJob": 149050890273,
+          "webStatus": "success",
+          "androidStatus": "success",
+          "instrumentedStatus": "failure_before_tests",
+          "scope": "P02 Web named test moderation appeal preserves another active hide, native JVM suite successful; dedicated UI and actor authorization not fully proved.",
+          "files": [
+            "apps/web/kultiva/test/cl02_p02.test.mjs",
+            "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeP02Test.kt"
+          ],
+          "individualGateQualified": false
+        }
+      },
+      "statusReason": "Preuves partielles Web et build/JVM réconciliées; UI, rôle, legacy et portes applicables non intégralement démontrés. Pas de vert définitif."
     },
     {
       "id": "AI-04",
@@ -4565,7 +4692,7 @@
   ],
   "lastClosureReview": {
     "date": "2026-12-10",
-    "baseSha": "65dfcd6b9e8b3df5654882dd9f6e229acdf7113f",
+    "baseSha": "53378f613ba4434a5b1d474fbe059a797335e802",
     "verdict": "OPEN",
     "inventory": 76,
     "candidateEvidenceRequirements": 76,
@@ -4578,7 +4705,7 @@
     "priorAndroidFailure": "Maven HTTP 429 dependency resolution",
     "priorInstrumentedRun": 48342979415,
     "priorInstrumentedStatus": "in_progress",
-    "latestRun": 48477092728,
+    "latestRun": 48517385090,
     "latestStatus": "failure",
     "qualificationRule": "Candidate association is not coverage of every subcriterion; verify exact revision, role, UI, replay and scope before green.",
     "correctedWebRun": 48352823334,
@@ -4586,21 +4713,21 @@
     "correctedWebTestsTotal": 177,
     "correctedWebBrowserStatus": "failure",
     "correctedWebBrowserFailure": "Strict locator ambiguity: farm h2 and two h3 sections; target exact level 2, preserve visibility assertions.",
-    "latestWebPassed": 183,
-    "latestWebTotal": 183,
-    "latestWebFailure": "cl02_exchange.test.mjs:9 reads optional orders before first market command; use marketState projection; keep no-mutation and atomicity assertions",
+    "latestWebPassed": 190,
+    "latestWebTotal": 190,
+    "latestWebFailure": null,
     "latestAndroidStatus": "success",
-    "latestAndroidJob": 148915222070,
+    "latestAndroidJob": 149050890273,
     "latestInstrumentedStatus": "failure",
-    "latestInstrumentedJob": 148916751217,
-    "latestQualifiedAppSha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
+    "latestInstrumentedJob": 149053424109,
+    "latestQualifiedAppSha": "162919207b7b7b61005fddb8464f730404612605",
     "latestWebBrowserScripts": 13,
     "bothPlatformTestCandidates": 76,
     "newTestsPending": true,
     "reviewedContractRequirements": 76,
-    "priorQualifiedRun": 48396207326,
+    "priorQualifiedRun": 48510595237,
     "gatePolicy": "No promotion from collective success or document review; require exact SHA and all applicable individual gates.",
-    "latestWebJob": 148915222090,
+    "latestWebJob": 149050890274,
     "priorParityRun": 48398393442,
     "priorParityGeneralJobs": "5/5 success",
     "priorParityAndroidJob": 148641041406,
@@ -4608,10 +4735,10 @@
     "priorCancelledRun": 48399252982,
     "priorCancelledAndroidStatus": "cancelled",
     "crossCuttingQualification": {
-      "G2": "100 synthetic Web operations and backup/recovery passed on exact SHA 667a533; Android Room 100 persisted command recipe compiled, instrumentation pending; actual 72h not proved.",
-      "G3": "Web 200% root text scaling proxy passed on exact SHA 667a533; Android APK/test build passed; native 200% accessibility-tree execution pending; TalkBack, full business translation and physical target remain open."
+      "G2": "Web 100 synthetic operations and backup/restore passed on 53378f61; Room 100 persisted operations, replay, scope, migration and backup passed on 40232e7d and 16291920; current SHA instrumentation did not execute, 72h real not proved.",
+      "G3": "Web 200% root scaling proxy and shell 360/768/1200 passed on 53378f61; Android 200% accessibility tree passed on prior 40232e7d and 16291920. TalkBack, full business translation, targeted UI and physical target open."
     },
-    "latestInstrumentedLogStatus": "Boot completed 30996 ms. Mode avion=1, wifi=0, mobile_data=1 across 12 polls. Default network assertion not reached; no instrumented tests executed.",
+    "latestInstrumentedLogStatus": "Before install airplane=1 wifi=0 mobile=0, active default network none; after both APK installs wifi_on=2, airplane=1 mobile=0, guard failed before instrumentation. No active-network conclusion at second checkpoint and no tests executed.",
     "namedRecipeGate": {
       "sha": "c8a419703c67c66a18e65551f804b6762bede6c6",
       "run": 48404126963,
@@ -4635,12 +4762,20 @@
       "status": "partial_confirmed",
       "baseSha": "09cbd4b8d4eabf48c55d5dc50039218954fe2aad",
       "policy": "Use ConnectivityService airplane-mode enable instead of forbidden broadcast; disable wifi and mobile data; assert airplane=1, wifi=0, mobile=0, no active default network before APK install, before tests and after tests, fail closed, retain diagnostics and all four named recipes. This is not evidence of 72h real offline.",
-      "result": "Run 48477092728 confirms protected broadcast replaced, airplane mode and Wi-Fi assertions pass. Global mobile_data remains 1 after svc data disable. No evidence of active network or isolation beyond those settings."
+      "result": "Prior successful instrumentation confirms protocol; run 48517385090 found Wi-Fi preference drift after APK installation, actual network at that checkpoint not established."
     },
     "mobileDataRemediation": {
-      "status": "candidate_pending_ci",
+      "status": "confirmed_on_prior_runs",
       "baseSha": "65dfcd6b9e8b3df5654882dd9f6e229acdf7113f",
-      "policy": "Disable via telephony service, explicitly reconcile global and existing per-subscription mobile_data preferences to 0 on the disposable emulator, reapply service disable; check all preferences plus airplane, wifi and independent default network none before APK install, before and after tests; always collect connectivity and telephony reports, retain all four named tests. No real 72h or individual qualification inferred."
+      "policy": "Disable via telephony service, explicitly reconcile global and existing per-subscription mobile_data preferences to 0 on the disposable emulator, reapply service disable; check all preferences plus airplane, wifi and independent default network none before APK install, before and after tests; always collect connectivity and telephony reports, retain all four named tests. No real 72h or individual qualification inferred.",
+      "result": "CI 48506704718, 48510595237 and 48515905269: four named instrumented recipes successful; mobile=0 also confirmed on failed run 48517385090."
+    },
+    "wifiStabilizationRemediation": {
+      "status": "candidate_pending_ci",
+      "baseSha": "53378f613ba4434a5b1d474fbe059a797335e802",
+      "previousRun": 48517385090,
+      "previousJob": 149053424109,
+      "policy": "Disable auto-wake/scanning on disposable AVD, reapply service airplane/Wi-Fi/data disable, reconcile disabled Wi-Fi preference only after live WifiService reports disabled; three consecutive strict samples before install and before tests, final strict before-tests check and strict after-tests without remediation. Check airplane=1, wifi=0, mobile=0, per-subscription data=0, live Wi-Fi disabled and no active default network. Preserve all four named recipes and diagnostic reports. No inference of uninterrupted network isolation or 72h."
     }
   }
 }
