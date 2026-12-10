@@ -9,7 +9,7 @@ const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const denied=reason=>({status:'rejected',reason});
 // Synthetic isolated lab only. The actor, room and rates must be resolved server-side.
 export function openBookingP04Lab({filename}={}){
- const db=new DatabaseSync(filename);db.exec('PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS group_bookings(org TEXT NOT NULL,site TEXT NOT NULL,id TEXT NOT NULL,digest TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(org,site,id)); CREATE TABLE IF NOT EXISTS bookings(org TEXT NOT NULL,site TEXT NOT NULL,id TEXT NOT NULL,room TEXT NOT NULL,arrival TEXT NOT NULL,departure TEXT NOT NULL,state TEXT NOT NULL,body TEXT NOT NULL,digest TEXT NOT NULL,PRIMARY KEY(org,site,id)); CREATE TABLE IF NOT EXISTS nights(org TEXT NOT NULL,site TEXT NOT NULL,room TEXT NOT NULL,day TEXT NOT NULL,booking TEXT NOT NULL,PRIMARY KEY(org,site,room,day)); CREATE TABLE IF NOT EXISTS room_blocks(org TEXT NOT NULL,site TEXT NOT NULL,room TEXT NOT NULL,id TEXT NOT NULL,arrival TEXT NOT NULL,departure TEXT NOT NULL,PRIMARY KEY(org,site,id)); CREATE TABLE IF NOT EXISTS alert_ack(org TEXT NOT NULL,site TEXT NOT NULL,id TEXT NOT NULL,actor TEXT NOT NULL,at INTEGER NOT NULL,PRIMARY KEY(org,site,id)); CREATE TABLE IF NOT EXISTS alerts(org TEXT NOT NULL,site TEXT NOT NULL,id TEXT NOT NULL,kind TEXT NOT NULL,PRIMARY KEY(org,site,id))');
+ const db=new DatabaseSync(filename);db.exec('PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS group_bookings(org TEXT NOT NULL,site TEXT NOT NULL,id TEXT NOT NULL,digest TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(org,site,id)); CREATE TABLE IF NOT EXISTS bookings(org TEXT NOT NULL,site TEXT NOT NULL,id TEXT NOT NULL,room TEXT NOT NULL,arrival TEXT NOT NULL,departure TEXT NOT NULL,state TEXT NOT NULL,body TEXT NOT NULL,digest TEXT NOT NULL,PRIMARY KEY(org,site,id)); CREATE TABLE IF NOT EXISTS nights(org TEXT NOT NULL,site TEXT NOT NULL,room TEXT NOT NULL,day TEXT NOT NULL,booking TEXT NOT NULL,PRIMARY KEY(org,site,room,day)); CREATE TABLE IF NOT EXISTS room_blocks(org TEXT NOT NULL,site TEXT NOT NULL,room TEXT NOT NULL,id TEXT NOT NULL,arrival TEXT NOT NULL,departure TEXT NOT NULL,PRIMARY KEY(org,site,id)); CREATE TABLE IF NOT EXISTS alert_ack(org TEXT NOT NULL,site TEXT NOT NULL,id TEXT NOT NULL,actor TEXT NOT NULL,at INTEGER NOT NULL,PRIMARY KEY(org,site,id)); CREATE TABLE IF NOT EXISTS alerts(org TEXT NOT NULL,site TEXT NOT NULL,id TEXT NOT NULL,kind TEXT NOT NULL,PRIMARY KEY(org,site,id)); CREATE TABLE IF NOT EXISTS replacement_requests(org TEXT NOT NULL,site TEXT NOT NULL,id TEXT NOT NULL,guests INTEGER NOT NULL,PRIMARY KEY(org,site,id)); CREATE TABLE IF NOT EXISTS replacement_events(org TEXT NOT NULL,site TEXT NOT NULL,id TEXT NOT NULL,digest TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(org,site,id))');
  const atomic=fn=>{db.exec('BEGIN IMMEDIATE');try{const r=fn();db.exec('COMMIT');return r}catch(e){db.exec('ROLLBACK');throw e}};
  return {
   confirmGroup({group,actor,rooms,requests,rates,contract}={}){
@@ -55,6 +55,7 @@ export function openBookingP04Lab({filename}={}){
      const body={status:'needs_replacement',bookingId:request.id,confirmed:false,managerAlertQueued:true};
      db.prepare('INSERT INTO bookings VALUES(?,?,?,?,?,?,?,?,?)').run(...k,request.id,room.id,input.arrival,input.departure,'needs_replacement',JSON.stringify(body),digest);
      db.prepare('INSERT INTO alerts VALUES(?,?,?,?)').run(...k,request.id,'booking_conflict');
+     db.prepare('INSERT INTO replacement_requests VALUES(?,?,?,?)').run(...k,request.id,request.guests);
      return body;
     }
     if(decision!=='server_confirmation_required')return denied('CALENDAR_REVIEW');
@@ -65,8 +66,29 @@ export function openBookingP04Lab({filename}={}){
     return body;
    });
   },
-  managerInbox({organizationId,siteId,actor}={}){if(!hotelPermission({actor,action:'conflict.read',row:{organizationId,siteId}}))return denied('SCOPE');return {status:'available',alerts:db.prepare('SELECT a.id,a.kind,b.room,b.arrival,b.departure,CASE WHEN x.id IS NULL THEN 0 ELSE 1 END AS acknowledged FROM alerts a JOIN bookings b USING(org,site,id) LEFT JOIN alert_ack x USING(org,site,id) WHERE a.org=? AND a.site=? ORDER BY a.id').all(organizationId,siteId)}} ,
+  managerInbox({organizationId,siteId,actor}={}){if(!hotelPermission({actor,action:'conflict.read',row:{organizationId,siteId}}))return denied('SCOPE');return {status:'available',alerts:db.prepare('SELECT a.id,a.kind,b.room,b.arrival,b.departure,CASE WHEN x.id IS NULL THEN 0 ELSE 1 END AS acknowledged,b.state AS bookingState FROM alerts a JOIN bookings b USING(org,site,id) LEFT JOIN alert_ack x USING(org,site,id) WHERE a.org=? AND a.site=? ORDER BY a.id').all(organizationId,siteId)}} ,
   acknowledgeConflict({organizationId,siteId,actor,bookingId,at}={}){if(!hotelPermission({actor,action:'conflict.ack',row:{organizationId,siteId}})||!id(bookingId)||!Number.isSafeInteger(at)||at<0)return denied('SCOPE');return atomic(()=>{const k=[organizationId,siteId,bookingId];if(!db.prepare('SELECT id FROM alerts WHERE org=? AND site=? AND id=?').get(...k))return denied('UNKNOWN');const r=db.prepare('INSERT OR IGNORE INTO alert_ack VALUES(?,?,?,?,?)').run(...k,actor.id,at);return {status:'committed',replayed:r.changes===0,acknowledged:true,reservationConfirmed:false}})},
+  // Trusted lab host supplies the replacement room, current rates and explicit customer approval. No client proof is accepted by an HTTP API.
+  replaceConflict({organizationId,siteId,actor,bookingId,eventId,room,rates,approval}={}){
+   if(!hotelPermission({actor,action:'conflict.ack',row:{organizationId,siteId}})||![bookingId,eventId,room?.id].every(id)||room.organizationId!==organizationId||room.siteId!==siteId||room.inventoryStatus!=='active'||!Number.isSafeInteger(room.capacity)||!Array.isArray(rates)||rates.some(r=>r?.organizationId!==organizationId||r.siteId!==siteId)||approval?.verified!==true||approval.organizationId!==organizationId||approval.siteId!==siteId||approval.bookingId!==bookingId||approval.roomId!==room.id||!id(approval.ref)||!Number.isSafeInteger(approval.baseTotal))return denied('SCOPE_OR_APPROVAL');
+   const k=[organizationId,siteId],digest=hash([bookingId,room.id,approval.ref,approval.baseTotal]);
+   return atomic(()=>{
+    const previous=db.prepare('SELECT digest,body FROM replacement_events WHERE org=? AND site=? AND id=?').get(...k,eventId);
+    if(previous)return previous.digest===digest?{...JSON.parse(previous.body),replayed:true}:denied('REFERENCE_COLLISION');
+    const b=db.prepare('SELECT room,arrival,departure,state FROM bookings WHERE org=? AND site=? AND id=?').get(...k,bookingId);
+    const context=db.prepare('SELECT guests FROM replacement_requests WHERE org=? AND site=? AND id=?').get(...k,bookingId);
+    if(!b||b.state!=='needs_replacement'||!context||context.guests>room.capacity||b.room===room.id||approval.arrival!==b.arrival||approval.departure!==b.departure)return denied('REPLACEMENT_CONTEXT');
+    const input={roomId:room.id,arrival:b.arrival,departure:b.departure,roomType:room.roomType};
+    const rows=db.prepare("SELECT room AS roomId,arrival,departure,state AS status FROM bookings WHERE org=? AND site=? AND room=? AND state='confirmed'").all(...k,room.id).concat(db.prepare("SELECT room AS roomId,arrival,departure,'blocked' AS status FROM room_blocks WHERE org=? AND site=? AND room=?").all(...k,room.id));
+    if(localBookingDecision(input,rows,true)!=='server_confirmation_required')return denied('REPLACEMENT_CONFLICT');
+    const q=quoteStay(input,rates);if(q.status!=='base_quote'||q.baseTotal!==approval.baseTotal)return denied('RATE_APPROVAL');
+    const body={status:'committed',bookingId,confirmed:true,baseTotal:q.baseTotal,taxesIncluded:false,replacementRoomId:room.id};
+    for(const n of q.lines)db.prepare('INSERT INTO nights VALUES(?,?,?,?,?)').run(...k,room.id,n.date,bookingId);
+    if(db.prepare("UPDATE bookings SET room=?,state='confirmed',body=? WHERE org=? AND site=? AND id=? AND state='needs_replacement'").run(room.id,JSON.stringify(body),...k,bookingId).changes!==1)throw Error('REPLACEMENT_RACE');
+    db.prepare('INSERT INTO replacement_events VALUES(?,?,?,?,?)').run(...k,eventId,digest,JSON.stringify(body));
+    return body;
+   });
+  },
   inspect(org,site){return {bookings:db.prepare('SELECT id,state FROM bookings WHERE org=? AND site=?').all(org,site),nights:db.prepare('SELECT day,booking FROM nights WHERE org=? AND site=?').all(org,site),alerts:db.prepare('SELECT id,kind FROM alerts WHERE org=? AND site=?').all(org,site)}},
   close(){db.close()}
  }
