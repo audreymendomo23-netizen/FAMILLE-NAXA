@@ -104,20 +104,37 @@ jobs:
           # Android 35 protects AIRPLANE_MODE broadcasts from shell UID. Use ConnectivityService.
           adb_bounded 30s shell cmd connectivity airplane-mode enable
           adb_bounded 20s shell svc wifi disable
+          # Disable through the telephony service, then reconcile the emulator's
+          # global preference and any subscription-specific persisted preferences.
+          # The generic mobile_data key can otherwise retain its default value.
+          adb_bounded 20s shell svc data disable
+          adb_bounded 15s shell settings list global > /tmp/agricolte-mobile-settings-initial.txt
+          mapfile -t mobile_keys < <(sed -nE 's/^(mobile_data[0-9]+)=.*/\1/p' /tmp/agricolte-mobile-settings-initial.txt | sort -u)
+          for key in "${mobile_keys[@]}" mobile_data; do
+            adb_bounded 15s shell settings put global "$key" 0
+          done
+          # Reapply the service operation; settings alone are not network isolation.
           adb_bounded 20s shell svc data disable
           assert_offline() {
             local stage="$1" report="/tmp/agricolte-connectivity-$1.txt"
-            local airplane wifi mobile
-            airplane="$(adb_bounded 15s shell settings get global airplane_mode_on | tr -d '\r')"
-            wifi="$(adb_bounded 15s shell settings get global wifi_on | tr -d '\r')"
-            mobile="$(adb_bounded 15s shell settings get global mobile_data | tr -d '\r')"
+            local airplane wifi mobile settings_report
+            settings_report="/tmp/agricolte-mobile-settings-$stage.txt"
+            # Always retain connectivity and telephony diagnostics, even if a preference fails.
+            adb_bounded 30s shell dumpsys connectivity > "$report" || return 1
+            adb_bounded 20s shell dumpsys telephony.registry > "/tmp/agricolte-telephony-$stage.txt" || return 1
+            adb_bounded 15s shell settings list global | tr -d '\r' > "$settings_report" || return 1
+            airplane="$(adb_bounded 15s shell settings get global airplane_mode_on | tr -d '\r')" || return 1
+            wifi="$(adb_bounded 15s shell settings get global wifi_on | tr -d '\r')" || return 1
+            mobile="$(adb_bounded 15s shell settings get global mobile_data | tr -d '\r')" || return 1
             echo "Offline $stage: airplane=$airplane wifi=$wifi mobile=$mobile"
+            grep -E '^mobile_data[0-9]*=' "$settings_report" || return 1
             test "$airplane" = 1 || return 1
             test "$wifi" = 0 || return 1
             test "$mobile" = 0 || return 1
-            adb_bounded 30s shell dumpsys connectivity > "$report" || return 1
-            # Fail closed if an active default network exists or the report format is unrecognized.
-            grep -Ei '^[[:space:]]*Active default network:[[:space:]]*none[[:space:]]*$' "$report"
+            # All existing subscription preferences must also be disabled.
+            if grep -E '^mobile_data[0-9]+=' "$settings_report" | grep -Ev '=0$'; then return 1; fi
+            # Independent fail-closed check of the actual default network.
+            grep -Ei '^[[:space:]]*Active default network:[[:space:]]*none[[:space:]]*$' "$report" || return 1
           }
           offline=0
           for attempt in $(seq 1 12); do
@@ -180,6 +197,8 @@ jobs:
             /tmp/agricolte-logcat.txt
             /tmp/agricolte-connectivity.txt
             /tmp/agricolte-connectivity-*.txt
+            /tmp/agricolte-mobile-settings-*.txt
+            /tmp/agricolte-telephony-*.txt
             /tmp/agricolte-avd-create.log
             /tmp/agricolte-avd-list.txt
             /tmp/agricolte-avd-launch-list.txt

@@ -4565,7 +4565,7 @@
   ],
   "lastClosureReview": {
     "date": "2026-12-10",
-    "baseSha": "09cbd4b8d4eabf48c55d5dc50039218954fe2aad",
+    "baseSha": "65dfcd6b9e8b3df5654882dd9f6e229acdf7113f",
     "verdict": "OPEN",
     "inventory": 76,
     "candidateEvidenceRequirements": 76,
@@ -4578,7 +4578,7 @@
     "priorAndroidFailure": "Maven HTTP 429 dependency resolution",
     "priorInstrumentedRun": 48342979415,
     "priorInstrumentedStatus": "in_progress",
-    "latestRun": 48473167818,
+    "latestRun": 48477092728,
     "latestStatus": "failure",
     "qualificationRule": "Candidate association is not coverage of every subcriterion; verify exact revision, role, UI, replay and scope before green.",
     "correctedWebRun": 48352823334,
@@ -4590,9 +4590,9 @@
     "latestWebTotal": 183,
     "latestWebFailure": "cl02_exchange.test.mjs:9 reads optional orders before first market command; use marketState projection; keep no-mutation and atomicity assertions",
     "latestAndroidStatus": "success",
-    "latestAndroidJob": 148902191517,
+    "latestAndroidJob": 148915222070,
     "latestInstrumentedStatus": "failure",
-    "latestInstrumentedJob": 148903643861,
+    "latestInstrumentedJob": 148916751217,
     "latestQualifiedAppSha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
     "latestWebBrowserScripts": 13,
     "bothPlatformTestCandidates": 76,
@@ -4600,7 +4600,7 @@
     "reviewedContractRequirements": 76,
     "priorQualifiedRun": 48396207326,
     "gatePolicy": "No promotion from collective success or document review; require exact SHA and all applicable individual gates.",
-    "latestWebJob": 148902191129,
+    "latestWebJob": 148915222090,
     "priorParityRun": 48398393442,
     "priorParityGeneralJobs": "5/5 success",
     "priorParityAndroidJob": 148641041406,
@@ -4611,7 +4611,7 @@
       "G2": "100 synthetic Web operations and backup/recovery passed on exact SHA 667a533; Android Room 100 persisted command recipe compiled, instrumentation pending; actual 72h not proved.",
       "G3": "Web 200% root text scaling proxy passed on exact SHA 667a533; Android APK/test build passed; native 200% accessibility-tree execution pending; TalkBack, full business translation and physical target remain open."
     },
-    "latestInstrumentedLogStatus": "AVD created and listed, emulator boot completed in 31252 ms; phase 3 failed with SecurityException: protected AIRPLANE_MODE broadcast not permitted for shell UID 2000. No instrumented test executed.",
+    "latestInstrumentedLogStatus": "Boot completed 30996 ms. Mode avion=1, wifi=0, mobile_data=1 across 12 polls. Default network assertion not reached; no instrumented tests executed.",
     "namedRecipeGate": {
       "sha": "c8a419703c67c66a18e65551f804b6762bede6c6",
       "run": 48404126963,
@@ -4632,9 +4632,15 @@
       "result": "Exact SHA 09cbd4b run 48473167818 confirmed shared AVD paths and successful boot."
     },
     "offlineIsolationRemediation": {
-      "status": "candidate_pending_ci",
+      "status": "partial_confirmed",
       "baseSha": "09cbd4b8d4eabf48c55d5dc50039218954fe2aad",
-      "policy": "Use ConnectivityService airplane-mode enable instead of forbidden broadcast; disable wifi and mobile data; assert airplane=1, wifi=0, mobile=0, no active default network before APK install, before tests and after tests, fail closed, retain diagnostics and all four named recipes. This is not evidence of 72h real offline."
+      "policy": "Use ConnectivityService airplane-mode enable instead of forbidden broadcast; disable wifi and mobile data; assert airplane=1, wifi=0, mobile=0, no active default network before APK install, before tests and after tests, fail closed, retain diagnostics and all four named recipes. This is not evidence of 72h real offline.",
+      "result": "Run 48477092728 confirms protected broadcast replaced, airplane mode and Wi-Fi assertions pass. Global mobile_data remains 1 after svc data disable. No evidence of active network or isolation beyond those settings."
+    },
+    "mobileDataRemediation": {
+      "status": "candidate_pending_ci",
+      "baseSha": "65dfcd6b9e8b3df5654882dd9f6e229acdf7113f",
+      "policy": "Disable via telephony service, explicitly reconcile global and existing per-subscription mobile_data preferences to 0 on the disposable emulator, reapply service disable; check all preferences plus airplane, wifi and independent default network none before APK install, before and after tests; always collect connectivity and telephony reports, retain all four named tests. No real 72h or individual qualification inferred."
     }
   }
 }
