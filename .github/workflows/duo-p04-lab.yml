@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/duo-p04-lab.yml'
       - 'packages/core-web/test/operations/duo-p04-lab.test.mjs'
+      - 'packages/core-web/src/operations/duo-workspace-task-lab.mjs'
       - 'packages/core-web/src/operations/duo-p04-status.mjs'
       - 'packages/core-web/src/operations/duo-p04-status-source.mjs'
       - 'packages/core-web/src/operations/duo-notification-delivery-lab.mjs'
