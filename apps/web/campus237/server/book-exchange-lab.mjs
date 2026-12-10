@@ -1,5 +1,6 @@
 import {DatabaseSync} from 'node:sqlite';
 import {createHash} from 'node:crypto';
+import {normalizeBookPhoto} from './book-exchange-photo.mjs';
 import {parentAccess} from '../src/parent-access.mjs';
 import {validateBookLot,reciprocalBookLots,bookTerms,bookAgreement,bookModes} from '../src/book-exchange.mjs';
 const id=x=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(x);
@@ -8,8 +9,8 @@ const terms=x=>({mode:x.mode??'barter',priceXaf:x.priceXaf??0,visibility:x.visib
 // Isolated SQLite laboratory. Network grants, catalogue equivalence, identity come only from trusted host.
 export function openBookExchangeLab({filename,resolveParent,resolveCatalogue,initialRecords=[],resolveNetwork=()=>null,resolveYears=()=>[],clock=Date.now}={}){
  if(![resolveParent,resolveCatalogue,resolveNetwork,resolveYears].every(x=>typeof x==='function'))throw Error('HOST_CONFIGURATION');
- const db=new DatabaseSync(filename);db.exec('PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS offers(school TEXT NOT NULL,id TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(school,id)); CREATE TABLE IF NOT EXISTS exchanges(school TEXT NOT NULL,id TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(school,id)); CREATE TABLE IF NOT EXISTS events(school TEXT NOT NULL,id TEXT NOT NULL,digest TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(school,id)); CREATE TABLE IF NOT EXISTS notices(school TEXT NOT NULL,event TEXT NOT NULL,recipient TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(school,event,recipient)); CREATE TABLE IF NOT EXISTS watches(school TEXT NOT NULL,id TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(school,id)); CREATE TABLE IF NOT EXISTS messages(school TEXT NOT NULL,id TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(school,id)); CREATE TABLE IF NOT EXISTS reports(school TEXT NOT NULL,id TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(school,id));');
- const tables={offers:['school','id','body'],exchanges:['school','id','body'],events:['school','id','digest','body'],notices:['school','event','recipient','body'],watches:['school','id','body'],messages:['school','id','body'],reports:['school','id','body']};
+ const db=new DatabaseSync(filename);db.exec('PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS offers(school TEXT NOT NULL,id TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(school,id)); CREATE TABLE IF NOT EXISTS exchanges(school TEXT NOT NULL,id TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(school,id)); CREATE TABLE IF NOT EXISTS events(school TEXT NOT NULL,id TEXT NOT NULL,digest TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(school,id)); CREATE TABLE IF NOT EXISTS notices(school TEXT NOT NULL,event TEXT NOT NULL,recipient TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(school,event,recipient)); CREATE TABLE IF NOT EXISTS watches(school TEXT NOT NULL,id TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(school,id)); CREATE TABLE IF NOT EXISTS messages(school TEXT NOT NULL,id TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(school,id)); CREATE TABLE IF NOT EXISTS reports(school TEXT NOT NULL,id TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(school,id)); CREATE TABLE IF NOT EXISTS photos(school TEXT NOT NULL,id TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(school,id));');
+ const tables={offers:['school','id','body'],exchanges:['school','id','body'],events:['school','id','digest','body'],notices:['school','event','recipient','body'],watches:['school','id','body'],messages:['school','id','body'],reports:['school','id','body'],photos:['school','id','body']};
  if(!Array.isArray(initialRecords)||initialRecords.length>50000)throw Error('SNAPSHOT_LIMIT');
  for(const row of initialRecords){const cols=Object.hasOwn(tables,row.kind)?tables[row.kind]:null;if(!cols||!id(row.school)||!cols.every(k=>typeof row[k]==='string'))throw Error('SNAPSHOT_ROW');JSON.parse(row.body);db.prepare('INSERT INTO '+row.kind+' VALUES('+cols.map(()=>'?').join(',')+')').run(...cols.map(k=>row[k]))}
  const atomic=fn=>{db.exec('BEGIN IMMEDIATE');try{const x=fn();db.exec(x.status==='rejected'?'ROLLBACK':'COMMIT');return x}catch(e){db.exec('ROLLBACK');throw e}};
@@ -48,6 +49,30 @@ export function openBookExchangeLab({filename,resolveParent,resolveCatalogue,ini
  const openDispute=(k,x)=>rows('reports',k).some(v=>v.exchangeId===x.id&&v.state==='pending');
 
  return {
+ stagePhoto({schoolId:s,actorId,offerId,photoId,base64}={}){
+  if(!parent(s,actorId)||![offerId,photoId].every(id))return deny('PHOTO_SCOPE');const clean=normalizeBookPhoto(base64);if(!clean)return deny('PHOTO_FORMAT');
+  return atomic(()=>{const o=read('offers',s,offerId);if(!o||o.ownerId!==actorId||o.state!=='published')return deny('PHOTO_SCOPE');
+   const prior=read('photos',s,photoId);if(prior)return prior.offerId===offerId&&prior.ownerId===actorId&&prior.sha256===clean.sha256?{status:'committed',photoId,state:prior.state,replayed:true}:deny('PHOTO_COLLISION');
+   if(rows('photos',s).filter(p=>p.offerId===offerId&&p.state!=='removed').length>=4)return deny('PHOTO_LIMIT');
+   const p={id:photoId,offerId,ownerId:actorId,...clean,state:'pending',version:0,at:clock()};db.prepare('INSERT INTO photos VALUES(?,?,?)').run(s,p.id,JSON.stringify(p));return {status:'committed',photoId,state:p.state};
+  });
+ },
+ photosForOffer({schoolId:s,actorId,offerSchoolId:k=s,offerId}={}){
+  if(!parent(s,actorId)||![k,offerId].every(id)||!peers(s,k))return deny('PHOTO_SCOPE');const o=read('offers',k,offerId);if(!o)return deny('PHOTO_SCOPE');
+  const owner=s===k&&o.ownerId===actorId;if(!owner&&(o.state!=='published'||!parent(k,o.ownerId)||!visible(s,k,o)||!recheck(k,o)))return deny('PHOTO_SCOPE');
+  return {status:'available',photos:rows('photos',k).filter(p=>p.offerId===offerId&&(owner?p.state!=='removed':p.state==='approved')).map(p=>({id:p.id,state:p.state,version:p.version,...(p.base64&&(p.state==='approved'||owner)?{base64:p.base64,mime:p.mime}:{} )}))};
+ },
+ removePhoto({schoolId:s,actorId,photoId,expectedVersion}={}){
+  if(!parent(s,actorId)||!id(photoId))return deny('PHOTO_SCOPE');return atomic(()=>{const p=read('photos',s,photoId);if(!p||p.ownerId!==actorId||p.state==='removed'||p.version!==expectedVersion)return deny('PHOTO_SCOPE');p.state='removed';p.version++;delete p.base64;save('photos',s,p);return {status:'committed',photoId,state:p.state}});
+ },
+ moderationQueue({schoolId:k,actor}={}){
+  if(!id(k)||!id(actor?.id)||actor.verified!==true||actor.schoolId!==k||actor.role!=='moderator')return deny('MODERATION_SCOPE');
+  return {status:'available',reports:rows('reports',k).filter(v=>v.state==='pending').map(v=>({...reportView(v),messageId:v.messageId??null})),photos:rows('photos',k).filter(p=>p.state==='pending'&&p.ownerId!==actor.id).map(p=>({id:p.id,offerId:p.offerId,version:p.version,mime:p.mime,base64:p.base64}))};
+ },
+ reviewPhoto({schoolId:k,actor,photoId,expectedVersion,outcome,reviewRef}={}){
+  if(!id(k)||!id(actor?.id)||actor.verified!==true||actor.schoolId!==k||actor.role!=='moderator'||!id(photoId)||!id(reviewRef)||!['approved','rejected'].includes(outcome))return deny('MODERATION_SCOPE');
+  return atomic(()=>{const p=read('photos',k,photoId),o=p&&read('offers',k,p.offerId);if(!p||!o||o.state!=='published'||p.ownerId===actor.id||p.state!=='pending'||p.version!==expectedVersion)return deny('MODERATION_SCOPE');p.state=outcome;p.version++;p.reviewRef=reviewRef;p.reviewerId=actor.id;p.reviewedAt=clock();if(outcome==='rejected')delete p.base64;save('photos',k,p);return {status:'committed',photoId,state:p.state,version:p.version}});
+ },
  sendMessage({schoolId:s,actorId,exchangeSchoolId:s0=s,exchangeId,messageId,text}={}){
   if(![s0,exchangeId,messageId].every(id)||!safeText(text))return deny('MESSAGE_CONTENT');
   return atomic(()=>{const x=read('exchanges',s0,exchangeId);if(!participant(s,actorId,s0,x)||!['proposed','accepted'].includes(x.state)||openDispute(s0,x))return deny('CONVERSATION_SCOPE');
