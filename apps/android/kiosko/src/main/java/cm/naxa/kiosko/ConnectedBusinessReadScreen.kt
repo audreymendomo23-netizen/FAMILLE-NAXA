@@ -11,6 +11,9 @@ import kotlinx.coroutines.launch
 import java.util.UUID
 
 @Composable fun ConnectedBusinessReadScreen(scope:TreasuryScope,gateway:NativeTreasuryGateway,canWrite:Boolean,onBack:()->Unit){
+ var supportRows by remember(scope){mutableStateOf<List<Map<String,String>>>(emptyList())}
+ var supportHistory by remember(scope){mutableStateOf<List<String>>(emptyList())}
+ var advice by remember(scope){mutableStateOf<List<String>>(emptyList())}
  var reminders by remember(scope){mutableStateOf<List<NativeServiceReminder>>(emptyList())}
  var reminderError by remember(scope){mutableStateOf(false)}
  var section by remember{mutableStateOf("products")}
@@ -36,6 +39,15 @@ import java.util.UUID
  Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
   Button(enabled=ready&&!busy&&pending==null,onClick=onBack){Text("Retour à la trésorerie")}
   Text("Gestion métier",style=MaterialTheme.typography.headlineSmall)
+  Text("Conseiller de gestion",style=MaterialTheme.typography.titleMedium)
+  Text("Données déclaratives : aucun paiement, solde ou droit modifié.")
+  OutlinedButton(enabled=ready&&!busy&&pending==null,onClick={busy=true;coroutine.launch{try{advice=emptyList();advice=gateway.advisory(scope)}catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception){status="Conseils indisponibles"}finally{busy=false}}}){Text("Analyser les indicateurs")}
+  advice.forEach{Text(it)}
+  Text("Suivi de mes tickets",style=MaterialTheme.typography.titleMedium)
+  OutlinedButton(enabled=ready&&!busy&&pending==null,onClick={busy=true;coroutine.launch{try{supportRows=gateway.supportTickets(scope,false);supportHistory=emptyList()}catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception){supportRows=emptyList();supportHistory=emptyList();status="Tickets indisponibles"}finally{busy=false}}}){Text("Consulter mes tickets")}
+  supportRows.forEach{r->val ticket=r.getValue("event_id");Text(r.getValue("name")+" · "+NativeSupportPolicy.label(r.getValue("status")));OutlinedButton(enabled=ready&&!busy&&pending==null,onClick={busy=true;coroutine.launch{try{supportHistory=emptyList();supportHistory=gateway.supportTimeline(scope,ticket)}catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception){status="Historique indisponible"}finally{busy=false}}}){Text("Historique du ticket")};if(r["status"]=="resolved")OutlinedButton(enabled=ready&&!busy&&pending==null,onClick={busy=true;coroutine.launch{try{gateway.closeSupport(scope,ticket);supportRows=gateway.supportTickets(scope,false);status="Ticket fermé"}catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception){status="Fermeture non confirmée"}finally{busy=false}}}){Text("Fermer le ticket résolu")}}
+  supportHistory.forEach{Text(it)}
+  Text("Ne communiquez jamais de PIN, OTP, mot de passe ou SMS brut dans un ticket.")
   Text("Relances CRM : "+reminders.count{!it.contacted})
   if(reminderError)Text("Relances indisponibles pour ce compte")
   reminders.forEach{r->Text(r.customer+" · "+r.service+" · "+r.due+" · "+if(r.days<0)"En retard" else if(r.days==0)"Aujourd’hui" else "Dans "+r.days+" j");if(!r.contacted)OutlinedButton(enabled=!busy&&pending==null,onClick={busy=true;coroutine.launch{try{gateway.markContacted(scope,r.id);refresh++}catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception){status="Relance non confirmée"}finally{busy=false}}}){Text("Marquer comme relancé")}}
