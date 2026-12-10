@@ -1479,3 +1479,8 @@ Rôle Principal Enterprise IAM Security Auditor & Release Assurance Architect. V
 ### 10/12/2026 — Passe de finition simultanée des quatre applications
 Campagne 48016766114 sur 823c15c2 : edge-runtime et alias-sql terminal SUCCESS, verrou de reproductibilité confirmé. Priorité : raccorder issuer/activation réellement authentifiés aux transports natifs GRILLAD/BOOTIK/NS, en préservant refus fermé, révocation, isolation et preuves. Ne pas activer les flags ni simuler la qualification hébergée.
 Aucun déploiement, migration production, paiement réel, compte ou secret modifié. NO GO global tant que les preuves résiduelles ne sont pas acquises.
+
+
+### 10/12/2026 — Exécution parallèle de finition, passe 2
+Commit 8364fd84dd0074e57de4b8888bebff7ce313a9e7 : si le flag GRILLAD V2 est explicitement activé, configuration d'issuer indisponible ou requête legacy ne peut plus entraîner nouvelle provision ; capability retirée si issuer absent, refus 503 avant réservation/Auth. Flag désactivé et accès historiques inchangés. Test négatif ajouté. Campagnes 48584233525 et 48584233546 IN_PROGRESS. Ne constitue pas le raccordement complet des transports natifs BOOTIK/NS/GRILLAD. Aucun flag activé.
+Aucun déploiement, migration hébergée, paiement réel ou compte réel. Maintenir NO GO commercial jusqu'à qualification terminale des critères exacts.
