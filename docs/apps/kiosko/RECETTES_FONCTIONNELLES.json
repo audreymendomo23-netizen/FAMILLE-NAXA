@@ -159,7 +159,7 @@
         "durable-business.test.mjs"
       ],
       "server": "gateway E2E",
-      "reserve": "Cycle complet, console support et accès distant"
+      "reserve": "Conversation, médias, transport distant, recette UI dédiée et console agent Android"
     },
     {
       "id": "M14",
@@ -169,7 +169,7 @@
         "expanded-center.test.mjs"
       ],
       "server": "gateway E2E",
-      "reserve": "Transport canonique, équipement, audio et autorisations"
+      "reserve": "Producteur canonique des preuves et événements, transport, audio, parité native, matériel"
     },
     {
       "id": "M15",
@@ -189,7 +189,7 @@
         "recovered-bulk.test.mjs"
       ],
       "server": "gateway E2E (agrégats uniquement)",
-      "reserve": "Assistant connecté, motifs complets et contrôle des actions"
+      "reserve": "Assistant IA génératif connecté et recette de bout en bout ; conseiller déterministe local qualifié"
     },
     {
       "id": "M17",
@@ -425,49 +425,49 @@
       "criterion": "Un ticket suit son cycle complet de création à fermeture.",
       "status": "P",
       "module": "M13",
-      "evidence": "0020 ticket propre résolu clôturable, replay et refus ouverture non résolue 48325372329 SUCCESS ; transitions opérateur support encore non raccordées"
+      "evidence": "48510269536 / 149026422749 PASS cycle opérateur habilité et clôture client, rejeu, contrôle de version, révocation ; Web 93/93 et Android build verts. Parcours UI dédié complet non exécuté ; conserver P."
     },
     {
       "id": "RF-31",
       "criterion": "Un accès support distant n'est possible qu'après autorisation explicite et traçable.",
       "status": "P",
       "module": "M13",
-      "evidence": "0020 consentement demandeur 15min, scope support only, finance/audio/transport false, accès tiers refusé 48325372329 ; accès distant réel et retrait consentement non livrés"
+      "evidence": "48510269536 PASS demande consentement, retrait à résolution/clôture, portée site et exclusion caisse ; transport écran réel non raccordé."
     },
     {
       "id": "RF-32",
       "criterion": "Une caméra non compatible ne produit aucune fausse alerte.",
       "status": "P",
       "module": "M14",
-      "evidence": "Fail closed sans équipement, caméra réelle non testée"
+      "evidence": "48510269536 PASS projection synthétique : incompatible exclu, périmé inconnu, aucune alerte générée ; producteur canonique et matériel non testés."
     },
     {
       "id": "RF-33",
       "criterion": "Les événements de sécurité ne donnent pas accès aux livres financiers.",
       "status": "P",
       "module": "M14",
-      "evidence": "Contrat sans accès finance, service canonique non raccordé"
+      "evidence": "48510269536 PASS projection finance_access=false et agent sans accès trésorerie sur site ; flux réel d'événements SECURITY non raccordé."
     },
     {
       "id": "RF-34",
       "criterion": "L'audio est désactivé par défaut.",
       "status": "P",
       "module": "M14",
-      "evidence": "0020 audio_enabled false dans contrat consentement, 48325372329 SUCCESS ; matériel et transport audio non attestés"
+      "evidence": "48510269536 PASS projection audio_enabled=false et refus de paramètre audio ; matériel/transport non attestés."
     },
     {
       "id": "RF-35",
       "criterion": "L'IA ne valide pas de paiement, ne modifie pas un solde et ne change pas les droits seule.",
       "status": "P",
       "module": "M16",
-      "evidence": "Conseiller pur sans mutation, assistant connecté non attesté"
+      "evidence": "48510269536 PASS conseiller déterministe connecté lecture seule ; Web 48510309241 PASS refus d'autorité paiement/solde/droits. Modèle IA génératif non raccordé."
     },
     {
       "id": "RF-36",
       "criterion": "Chaque recommandation importante expose son motif.",
       "status": "P",
       "module": "M16",
-      "evidence": "Motif local coût manquant, couverture recommandation incomplète"
+      "evidence": "48510309241 / 149026561518 PASS motifs pour tous les signaux du conseiller déterministe ; recommandations d'un assistant génératif non attestées."
     },
     {
       "id": "RF-37",
@@ -614,14 +614,14 @@
       "criterion": "Support FAQ/ticket/média autorisé et journalisé ; accès financier interdit par défaut, une conversation ne s'ouvre pas au mauvais tenant",
       "status": "P",
       "module": "M13",
-      "evidence": "0020 demande assistance consentie scope support uniquement et clôture ticket résolu, 48325372329 ; médias et cycle opérateur restant"
+      "evidence": "48510269536 PASS cycle opérateur, contrôle tenant/site ; FAQ et historique Web construits, natif client compilé. Conversation et médias restent ouverts."
     },
     {
       "id": "REUSE-13",
       "criterion": "Connecteur NAXA SECURITY : équipements compatibles uniquement, scopes par site, aucune alerte inventée, audio off, qualification physique distincte",
       "status": "P",
       "module": "M14",
-      "evidence": "Contrat consentement audio off, finance false, aucun transport ; matériel canonique non raccordé"
+      "evidence": "48510269536 PASS projection de preuves synthétiques, compatibilité/fraîcheur, audio off, finance false et aucune alerte ; worker canonique, parité Android et matériel non attestés."
     },
     {
       "id": "REUSE-14",
@@ -635,7 +635,7 @@
       "criterion": "IA avec motif et données insuffisantes signalées ; refus de modifier solde, droits ou paiement sans action humaine",
       "status": "P",
       "module": "M16",
-      "evidence": "Signaux locaux, intégration assistant restante"
+      "evidence": "48510269536 et 48510309241 PASS agrégats et motifs déterministes, données insuffisantes, refus d'escalade. Assistant IA génératif non raccordé."
     },
     {
       "id": "REUSE-16",
