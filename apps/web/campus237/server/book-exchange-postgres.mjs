@@ -2,7 +2,7 @@ import {openBookExchangeLab} from './book-exchange-lab.mjs';
 import {verifySupabaseClaims} from '../../../../packages/core-web/src/operations/duo-postgres-http.mjs';
 import {resolveIdentity} from '../../../../packages/core-web/src/operations/duo-identity-postgres.mjs';
 const id=x=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(x);
-const schema='campus_books_candidate.',actions=['catalogue','browse','mine','publish','propose','transition','withdraw','subscribe','unsubscribe','alerts'];
+const schema='campus_books_candidate.',actions=['catalogue','browse','mine','publish','propose','transition','withdraw','subscribe','unsubscribe','alerts','sendMessage','conversation','reportExchange'];
 const deny=reason=>({status:'rejected',reason});
 const setScope=(db,schools)=>db.query("SELECT set_config('campus.books.schools',$1,true)",[schools.join(',')]);
 const key=x=>JSON.stringify([x.school,x.kind,x.id??x.event,x.recipient??'']);
@@ -58,7 +58,7 @@ export function createBookExchangePostgres({pool,authorize,clock=Date.now}={}){
     const old=new Map(prior.map(x=>[key(x),x])),next=new Map(lab.exportRecords().map(x=>[key(x),x]));
     if(next.size>50000)throw Error('LEDGER_PAGE_REQUIRED');
     for(const [k,x] of old)if(!next.has(k)){if(x.kind!=='notices')throw Error('IMMUTABLE_RECORD');await db.query('DELETE FROM '+schema+'ledger WHERE school_id=$1 AND kind=$2 AND record_id=$3 AND recipient=$4',toDb(x).slice(0,4))}
-    for(const [k,x] of next){if(!allowed.includes(x.school))throw Error('WRITE_SCOPE');const p=old.get(k);if(!p)await db.query('INSERT INTO '+schema+'ledger(school_id,kind,record_id,recipient,digest,body) VALUES($1,$2,$3,$4,$5,$6)',toDb(x));else if(p.body!==x.body||p.digest!==x.digest){if(['events','notices'].includes(x.kind))throw Error('IMMUTABLE_RECORD');const q=await db.query('UPDATE '+schema+'ledger SET digest=$5,body=$6 WHERE school_id=$1 AND kind=$2 AND record_id=$3 AND recipient=$4',toDb(x));if(q.rowCount!==1)throw Error('STALE_RECORD')}}
+    for(const [k,x] of next){if(!allowed.includes(x.school))throw Error('WRITE_SCOPE');const p=old.get(k);if(!p)await db.query('INSERT INTO '+schema+'ledger(school_id,kind,record_id,recipient,digest,body) VALUES($1,$2,$3,$4,$5,$6)',toDb(x));else if(p.body!==x.body||p.digest!==x.digest){if(['events','notices','messages'].includes(x.kind))throw Error('IMMUTABLE_RECORD');const q=await db.query('UPDATE '+schema+'ledger SET digest=$5,body=$6 WHERE school_id=$1 AND kind=$2 AND record_id=$3 AND recipient=$4',toDb(x));if(q.rowCount!==1)throw Error('STALE_RECORD')}}
     await db.query('COMMIT');begun=false;return {...result,sessionExpiresAt:Math.min(a.expiresAt,Number(grant.expires_ms))};
    }catch(e){if(begun)try{await db.query('ROLLBACK')}catch{db.release(e);released=true}if(['40001','40P01'].includes(e.code)&&attempt<2)continue;throw e}
    finally{lab?.close();if(!released)db.release()}
