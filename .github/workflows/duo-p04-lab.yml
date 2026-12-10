@@ -7,6 +7,7 @@ on:
       - '.github/workflows/duo-p04-lab.yml'
       - 'packages/core-web/test/operations/duo-p04-lab.test.mjs'
       - 'apps/web/campus237/server/book-exchange-lab.mjs'
+      - 'apps/web/campus237/server/book-exchange-http.mjs'
       - 'apps/web/campus237/src/book-exchange.mjs'
       - 'apps/web/campus237/src/parent-access.mjs'
       - 'packages/core-web/src/operations/duo-workspace-task-lab.mjs'
