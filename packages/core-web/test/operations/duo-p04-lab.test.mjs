@@ -309,6 +309,7 @@ test('Campus BMS commercial terms, donations, network equivalence, alerts and AC
  const ex=id(984);assert.equal(lab.propose({...A,exchangeId:ex,targetSchoolId:b,otherOfferId:sale.id}).exchange.agreement.amountXaf,1500);
  assert.equal(act(B,ex,'accept',0,985,{agreementAmountXaf:1499,agreementPayer:'proposer'}).status,'rejected');
  assert.equal(act(B,ex,'accept',0,985,{agreementAmountXaf:1500,agreementPayer:'proposer'}).exchange.state,'accepted');
+ assert.equal(lab.propose({...A,exchangeId:ex,targetSchoolId:b,otherOfferId:sale.id}).replayed,true);assert.equal(lab.propose({...A,exchangeId:ex,targetSchoolId:b,otherOfferId:sale.id,compensationXaf:1}).reason,'EXCHANGE_COLLISION');
  assert.equal(act(A,ex,'confirm_handover',1,986).status,'rejected');assert.equal(act(A,ex,'confirm_handover',1,986,{paymentDeclared:true}).exchange.state,'accepted');
  const completed=act(B,ex,'confirm_handover',2,987,{paymentDeclared:true}).exchange;assert.equal(completed.state,'completed');assert.equal(completed.paymentStatus,'declared_by_both');assert.equal(completed.paymentVerified,false);
  const donation=offer(988,'donation',yb);assert.equal(pub(B,{...donation,priceXaf:1}).status,'rejected');assert.equal(pub(B,donation).alertsQueued,1);
