@@ -14,7 +14,7 @@ async function qualifyBooks(page,base){
  await page.goto(new URL('?workspace=books',base).href);await loc('books-year').waitFor();
  await loc('books-filter').selectOption('sale');await loc('books-search').click();await page.waitForFunction(()=>!document.querySelector('[data-testid="books-search"]')?.disabled);assert.equal(await loc('books-offer').count(),0);
  await loc('books-network').check();await loc('books-search').click();await loc('books-offer').waitFor();assert.match(await loc('books-offer').textContent(),/1[\s\u00a0\u202f]?500 FCFA/);
- await loc('books-offer').getByRole('button').click();await page.waitForFunction(()=>document.querySelector('[data-testid="books-connected-result"]')?.textContent?.includes('enregistrée'));
+ await loc('books-offer').getByRole('button',{name:'Envoyer une proposition',exact:true}).click();await page.waitForFunction(()=>document.querySelector('[data-testid="books-connected-result"]')?.textContent?.includes('enregistrée'));
  assert.equal(lab.mine({schoolId:a,actorId:p}).exchanges.length,1);
  await loc('books-mode').selectOption('sale');await loc('books-price').waitFor();await loc('books-mode').selectOption('donation');await loc('books-price').waitFor({state:'detached'});
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
