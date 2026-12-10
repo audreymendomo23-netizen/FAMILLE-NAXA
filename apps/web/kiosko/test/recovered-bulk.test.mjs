@@ -49,3 +49,18 @@ test('BULK5 ticket conversation and inert text attachment verify exact scope and
  assert.equal((await createSupportWorkflow(bs,async()=>file).attachment(ticket,event)).content,file.content);
  await assert.rejects(createSupportWorkflow(bs,async()=>({...file,mime:'text/html'})).attachment(ticket,event));
 });
+
+test('BULK5 optional model receives only signal codes and cannot return novel recommendations',async()=>{
+ const {prioritizeSignals,createAdvisorHandler}=await import('../server/advisor-model.mjs');
+ const {readModelAdvice,advisoryRules}=await import('../src/advisory-center.mjs');
+ const codes=['cash_low','profit_unconfirmed'];const result=order=>new Response(JSON.stringify({status:'completed',output:[{type:'message',content:[{type:'output_text',text:JSON.stringify({order})}]}]}));
+ let calls=0;const cfg={apiKey:'synthetic-not-real',model:'synthetic-model',fetcher:async(url,opts)=>{calls++;assert.equal(url,'https://api.openai.com/v1/responses');const b=JSON.parse(opts.body);assert.deepEqual(JSON.parse(b.input),{signals:codes});assert.equal(b.store,false);assert.equal(Object.hasOwn(b,'tools'),false);assert.ok(!opts.body.includes(bs.orgId));return result([...codes].reverse())}};
+ assert.deepEqual(await prioritizeSignals(codes,cfg),[...codes].reverse());assert.equal(calls,1);
+ for(const order of [['cash_low'],['cash_low','cash_low'],['cash_low','transfer_money']])await assert.rejects(prioritizeSignals(codes,{...cfg,fetcher:async()=>result(order)}));
+ const handler=createAdvisorHandler({authOrigin:'https://synthetic-auth.invalid',publishableKey:'sb_publishable_local_fixture',appOrigin:'https://synthetic-app.invalid',apiKey:'',model:'',fetcher:async()=>{throw Error('NO_EXTERNAL_CALL')}});
+ const req=new Request('https://synthetic-app.invalid/api/advisor',{method:'POST',headers:{Origin:'https://synthetic-app.invalid','Content-Type':'application/json'},body:JSON.stringify({org_id:bs.orgId,app_id:bs.appId,site_id:bs.siteId,consent:true})});assert.equal((await handler(req)).status,503);
+ await assert.rejects(readModelAdvice(bs,false,async()=>{throw Error('NO_EXTERNAL_CALL')}));
+ const r={...base,mode:'model_prioritized_read_only',from:'2026-12-01',to:'2026-12-10',rows:codes.map(code=>({code,action:advisoryRules[code][0],reason:advisoryRules[code][1]})),payment_authority:false,balance_authority:false,rights_authority:false};
+ assert.equal((await readModelAdvice(bs,true,async()=>new Response(JSON.stringify(r)))).rows.length,2);
+ for(const patch of [{actor:bu(9)},{payment_authority:true},{rows:[{...r.rows[0],action:'Transfer money'},r.rows[1]]}])await assert.rejects(readModelAdvice(bs,true,async()=>new Response(JSON.stringify({...r,...patch}))));
+});
