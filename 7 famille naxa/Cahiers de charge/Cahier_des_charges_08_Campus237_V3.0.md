@@ -1,8 +1,8 @@
 # CAHIER DES CHARGES MAÎTRE — CAMPUS237
 ## ERP scolaire, plateforme familiale, protection des élèves et écosystème éducatif à 360°
 
-**Version :** 3.0.7 — ajout de la bourse aux manuels scolaires entre parents (V3.0.6 conservée)  
-**Date de référence :** 10 décembre 2026  
+**Version :** 3.0.8 — extensions commerciales et solidaires BOOK EXCHANGE (V3.0.7 conservée)  
+**Date de référence :** 11 décembre 2026  
 **Produit :** Campus237  
 **Dépôt :** Famille NAXA  
 **Document précédent :** Cahier_des_charges_08_Campus237.pdf — V2.0 du 5 novembre 2026  
@@ -3520,3 +3520,20 @@ Parent A publie le lot de 5e (références, éditions, état), recherche les man
 ## 52.4 Gouvernance
 Décision fonctionnelle BMS-01 à BMS-09 à construire suivant la demande ; modalités non précisées retenues comme choix prudents de conception et non décisions commerciales figées. BMS-10 conserve les arbitrages. Qualification indépendante en laboratoire, puis intégration authentifiée et qualification Android/terrain. Mise en production soumise aux gates existants. L'ordre de développement est additif ; préserver les 258 exigences historiques et tenir un registre BMS séparé jusqu'au rapprochement.
 **Fin de l'addendum V3.0.7.**
+
+
+# 53. CAMPUS237 BOOK EXCHANGE — EXTENSIONS COMMERCIALES ET SOLIDAIRES (V3.0.8, 11 décembre 2026)
+
+Décision du porteur du 11/12 : implémenter les sept extensions proposées après §52. La présente décision lève les arbitrages correspondants de BMS-10, sans modifier les autres fonctions Campus.
+| ID | Exigence validée |
+|---|---|
+| BMS-11 | Troc simple : livre ou lot contre livre ou lot, sans prix, correspondance réciproque des références, accord des deux parents. |
+| BMS-12 | Troc avec compensation : montant entier positif en FCFA, sens du versement explicite, accord bilatéral sur le montant figé ; aucune collecte de fonds ni preuve de paiement automatique. |
+| BMS-13 | Vente d'occasion : prix fixe déclaré en FCFA pour un livre ou un lot, demande par un parent, acceptation et réservation exclusive, remise et déclaration de règlement bilatérales. |
+| BMS-14 | Don solidaire : prix zéro, demande sans contrepartie, acceptation du donateur, confidentialité des bénéficiaires et absence de classement social. |
+| BMS-15 | Bourse interétablissements : opt-in de l'offre et réseau autorisé réciproquement par les établissements ; identité parentale vérifiée dans chaque école ; références de programme comparées par clé d'équivalence approuvée, jamais par titre seul. Pas d'accès aux dossiers scolaires d'une autre école. |
+| BMS-16 | Alertes intelligentes : recherches enregistrées par année, références, mode, prix maximal facultatif et périmètre ; correspondance déterministe sur catalogue approuvé, déduplication, révocation et désinscription, notifications privées sans information d'élève. |
+| BMS-17 | Les sept extensions sont accessibles en ACCESS gratuit, sous réserve du compte parent vérifié et des droits. Aucun abonnement Premium obligatoire, frais de transaction ou commission inventés. |
+
+Les montants sont des accords entre adultes ; CAMPUS237 ne détient pas les fonds. Un statut de remise/règlement déclaré par les deux parties n'est pas un paiement vérifié. Intégration future Orange Money/MTN MoMo seulement sur preuve serveur et contrôle de conformité, sans activation implicite. Annulation conjointe, litiges et sécurité de remise demeurent exigés. L'extension de visibilité est volontaire et limitée aux réseaux autorisés ; catalogue officiel, autorisation des écoles, modération, transport de notifications, RLS, Web authentifié et Android doivent être qualifiés avant production. Réemploi du registre des offres, réservation transactionnelle et droits parentaux du §52. Aucun déploiement autorisé par la seule construction.
+**Fin de l'addendum V3.0.8.**
