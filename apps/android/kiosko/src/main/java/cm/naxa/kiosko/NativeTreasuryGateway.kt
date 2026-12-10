@@ -16,7 +16,7 @@ class NativeTreasuryGateway(origin:String,private val publishableKey:String,priv
   endpoint=URL(u,"/rest/v1/rpc/kiosko_gateway")
  }
  private suspend fun call(op:String,args:JSONObject,actor:String?):JSONObject{
-  require(op in setOf("workspace_context","read_treasury","post_manual","close_with_reason","workspace_records","service_reminder_center","mark_service_contacted","support_snapshot","support_timeline","close_support_ticket","advisor_snapshot","service_financial_summary","billing_snapshot","billing_history","billing_claim_snapshot","declare_billing_claim","acknowledge_billing_match")||op in NativeBusinessWritePolicy.fields)
+  require(op in setOf("workspace_context","read_treasury","post_manual","close_with_reason","workspace_records","service_reminder_center","mark_service_contacted","support_snapshot","support_agent_context","support_agent_queue","support_transition","support_send_message","support_messages_snapshot","support_attachment","security_camera_snapshot","support_timeline","close_support_ticket","advisor_snapshot","service_financial_summary","billing_snapshot","billing_history","billing_claim_snapshot","declare_billing_claim","acknowledge_billing_match")||op in NativeBusinessWritePolicy.fields)
   val access=token();require(access.length>=20&&access.none{it.isWhitespace()})
   val body=JSONObject().put("p_operation",op).put("p_args",args).put("p_actor",actor?:JSONObject.NULL).toString().toByteArray(Charsets.UTF_8)
   return withContext(Dispatchers.IO){
@@ -80,6 +80,35 @@ class NativeTreasuryGateway(origin:String,private val publishableKey:String,priv
   val from=java.time.LocalDate.parse(j.getString("period_from"));val to=java.time.LocalDate.parse(j.getString("period_to"));check(!from.isAfter(to))
   val arr=j.getJSONArray("signals");val codes=(0 until arr.length()).map{arr.getString(it)}
   return NativeAdvisoryPolicy.explain(codes)
+ }
+ private fun supportScope(s:TreasuryScope,j:JSONObject){check(j.getString("org_id")==s.orgId&&j.getString("app_id")==s.appId&&j.getString("site_id")==s.siteId&&j.getString("actor")==s.userId&&j.get("finance_access")==false)}
+ private fun supportRow(j:JSONObject):NativeSupportRow{check(!j.has("attachment_text"));java.time.OffsetDateTime.parse(j.getString("created_at"));val n=j.get("attachment_bytes");check(n is Int);return NativeSupportRow(j.getString("event_id"),j.getString("sender"),j.getString("body"),j.getString("attachment_name"),n).also{check(NativeSupportMessagePolicy.validRow(it))}}
+ suspend fun supportMessages(s:TreasuryScope,ticket:String):NativeSupportThread{
+  require(NativeBillingPolicy.validId(ticket));val j=call("support_messages_snapshot",args(s).put("p_ticket",ticket),s.userId);supportScope(s,j);check(j.getString("ticket_id")==ticket&&j.get("truncated") is Boolean)
+  val party=j.getString("party");val rows=j.getJSONArray("rows");check(party in listOf("customer","agent")&&rows.length()<=50)
+  val list=(0 until rows.length()).map{supportRow(rows.getJSONObject(it))};check(list.map{it.event}.distinct().size==list.size);return NativeSupportThread(party,j.getBoolean("truncated"),list)
+ }
+ suspend fun sendSupportMessage(s:TreasuryScope,c:NativeSupportMessage){
+  require(NativeSupportMessagePolicy.valid(c));val j=call("support_send_message",args(s).put("p_ticket",c.ticket).put("p_id",c.event).put("p_body",c.body).put("p_filename",c.name).put("p_attachment",c.attachment),s.userId);supportScope(s,j);val row=supportRow(j);check(j.getString("ticket_id")==c.ticket&&row.event==c.event&&row.body==c.body&&row.name==c.name&&row.bytes==NativeSupportMessagePolicy.size(c.attachment))
+ }
+ suspend fun supportAttachment(s:TreasuryScope,ticket:String,event:String):NativeSupportAttachment{
+  require(NativeBillingPolicy.validId(ticket)&&NativeBillingPolicy.validId(event));val j=call("support_attachment",args(s).put("p_ticket",ticket).put("p_id",event),s.userId);supportScope(s,j);check(j.getString("ticket_id")==ticket&&j.getString("event_id")==event&&j.getString("mime")=="text/plain");return NativeSupportAttachment(j.getString("name"),j.getString("content")).also{check(NativeSupportMessagePolicy.validName(it.name)&&NativeSupportMessagePolicy.validText(it.content,4096))}
+ }
+ suspend fun supportAgentSites(app:String,actor:String):List<NativeSupportSite>{
+  val j=call("support_agent_context",JSONObject(),actor);check(j.getString("app_id")==app&&j.getString("actor")==actor&&j.get("finance_access")==false);val rows=j.getJSONArray("sites");check(rows.length()<=500)
+  return (0 until rows.length()).map{i->val r=rows.getJSONObject(i);val s=TreasuryScope(r.getString("org_id"),app,r.getString("site_id"),actor);check(TreasuryContract.valid(s,TreasuryCommand(actor,"open",null,0,0)));NativeSupportSite(s,r.getString("name").also{check(it.isNotBlank())})}.also{check(it.map{x->x.scope.orgId+":"+x.scope.siteId}.distinct().size==it.size)}
+ }
+ suspend fun supportAgentQueue(s:TreasuryScope):List<NativeSupportTicket>{
+  val j=call("support_agent_queue",args(s),s.userId);supportScope(s,j);val rows=j.getJSONArray("rows");check(rows.length()<=100)
+  return (0 until rows.length()).map{i->val r=rows.getJSONObject(i);val t=NativeSupportTicket(r.getString("id"),r.getString("subject"),r.getString("description"),r.getString("status"));check(NativeBillingPolicy.validId(t.id)&&t.status in listOf("open","in_progress","waiting_user","resolved"));t}
+ }
+ suspend fun supportDecision(s:TreasuryScope,c:NativeSupportDecision){
+  require(NativeBillingPolicy.validId(c.event)&&NativeBillingPolicy.validId(c.ticket)&&NativeSupportPolicy.permitted(c.from,c.to)&&c.reason.trim().length in 3..500)
+  val j=call("support_transition",args(s).put("p_id",c.event).put("p_ticket",c.ticket).put("p_from",c.from).put("p_to",c.to).put("p_reason",c.reason.trim()),s.userId);supportScope(s,j);check(j.getString("event_id")==c.event&&j.getString("ticket_id")==c.ticket&&j.getString("previous_status")==c.from&&j.getString("status")==c.to&&j.getString("reason")==c.reason.trim());java.time.OffsetDateTime.parse(j.getString("created_at"))
+ }
+ suspend fun cameraHealth(s:TreasuryScope):Pair<Boolean,List<String>>{
+  val j=call("security_camera_snapshot",args(s),s.userId);supportScope(s,j);check(j.get("transport_available")==false&&j.get("audio_enabled")==false&&j.get("alerts_generated")==false&&j.get("configuration_verified") is Boolean);val linked=j.getBoolean("configuration_verified");val a=j.getJSONArray("rows");check(a.length()<=100&&(linked||a.length()==0));val seen=mutableSetOf<String>()
+  return linked to (0 until a.length()).map{i->val r=a.getJSONObject(i);val id=r.getString("device_id");val health=r.getString("health");check(NativeBillingPolicy.validId(id)&&seen.add(id)&&r.get("compatible")==true&&health in listOf("online","offline","fault","unknown"));java.time.OffsetDateTime.parse(r.getString("observed_at"));"Caméra "+id.takeLast(8)+" · "+mapOf("online" to "En ligne","offline" to "Hors ligne","fault" to "Défaut signalé","unknown" to "État inconnu").getValue(health)}
  }
  suspend fun supportTimeline(s:TreasuryScope,ticket:String):List<String>{
   require(NativeBillingPolicy.validId(ticket));val j=call("support_timeline",args(s).put("p_ticket",ticket),s.userId)
