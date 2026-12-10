@@ -2,14 +2,15 @@
 const uuid=x=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(x);
 const json=(b,status=200)=>new Response(JSON.stringify(b),{status,headers:{'content-type':'application/json','cache-control':'no-store, private','x-content-type-options':'nosniff'}});
 const fields={catalogue:['yearId'],browse:['yearId','grade','subject','edition','condition','ownOfferId','mode','network','maxPriceXaf'],mine:[],publish:['offer'],propose:['exchangeId','ownOfferId','otherOfferId','targetSchoolId','compensationXaf','payer'],transition:['exchangeId','exchangeSchoolId','event'],withdraw:['offerId','expectedVersion'],subscribe:['watch'],unsubscribe:['watchId'],alerts:[]};
-export function createBookExchangeHttp({origin,lab,resolveSession,clock=Date.now}={}){
- if(typeof resolveSession!=='function'||!lab)throw Error('HOST_CONFIGURATION');
+export function createBookExchangeHttp({origin,lab,service,resolveSession,clock=Date.now}={}){
+ if(!service&&(typeof resolveSession!=='function'||!lab)||service&&typeof service.execute!=='function')throw Error('HOST_CONFIGURATION');
  const valid=s=>s?.appId==='campus237'&&s.role==='parent'&&s.verified===true&&uuid(s.actorId)&&uuid(s.schoolId)&&uuid(s.deviceId)&&Number.isSafeInteger(s.expiresAt)&&s.expiresAt>clock();
  return async req=>{
  const u=new URL(req.url);if(u.pathname!=='/api/campus/book-exchange'||u.origin!==new URL(origin).origin||u.protocol!=='https:'||u.search||req.method!=='POST'||req.headers.get('origin')!==u.origin||req.headers.get('sec-fetch-site')==='cross-site'||req.headers.get('content-type')?.split(';')[0]!=='application/json')return json({status:'denied'},403);
- try{const a=await resolveSession(req);if(!valid(a))return json({status:'session_required'},401);
+ try{const a=service?null:await resolveSession(req);if(!service&&!valid(a))return json({status:'session_required'},401);
  const reader=req.body?.getReader();if(!reader)return json({status:'invalid'},400);let size=0,parts=[];for(;;){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>16384){await reader.cancel();return json({status:'invalid'},413)}parts.push(value)}const bytes=new Uint8Array(size);let off=0;for(const p of parts){bytes.set(p,off);off+=p.length}let body;try{body=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes))}catch{return json({status:'invalid'},400)}
  if(!body||typeof body!=='object'||!Object.hasOwn(fields,body.action)||Object.keys(body).some(k=>k!=='action'&&!fields[body.action].includes(k)))return json({status:'invalid'},400);
+ if(service){const args=Object.fromEntries(fields[body.action].map(k=>[k,body[k]]));const result=await service.execute(req,body.action,args);return json(result,result?.reason==='SESSION'?401:result?.status==='rejected'?422:200)}
  const b=await resolveSession(req);if(!valid(b)||['actorId','schoolId','deviceId'].some(k=>a[k]!==b[k]))return json({status:'session_required'},401);
  const args=Object.fromEntries(fields[body.action].map(k=>[k,body[k]]));const result=await lab[body.action]({...args,schoolId:b.schoolId,actorId:b.actorId});return json(result,result?.status==='rejected'?422:200);
  }catch{return json({status:'unavailable'},503)}
