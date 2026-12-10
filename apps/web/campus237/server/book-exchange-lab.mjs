@@ -113,10 +113,10 @@ export function openBookExchangeLab({filename,resolveParent,resolveCatalogue,ini
  catalogue({schoolId:s,actorId,yearId}={}){
    if(!parent(s,actorId))return deny('SCOPE');const source=resolveYears(s);if(!Array.isArray(source)||source.length>30)return deny('CATALOGUE_UNAVAILABLE');
    const years=source.filter(y=>y?.schoolId===s&&y.approved===true&&id(y.id)&&typeof y.label==='string'&&y.label.length<=80).map(({id,label})=>({id,label}));
-   const selected=yearId??years[0]?.id;if(!selected)return {status:'available',years,yearId:null,books:[],networkAvailable:!!grant(s)};
+   const selected=yearId??years[0]?.id;if(!selected)return {status:'available',years,yearId:null,books:[],networkAvailable:!!grant(s),hdPhotos};
    if(!years.some(y=>y.id===selected))return deny('YEAR_SCOPE');
    const books=catalogue(s,selected).filter(x=>id(x?.id)&&approved(s,selected,x.id)&&typeof x.title==='string'&&x.title.length<=200&&typeof x.grade==='string'&&typeof x.edition==='string'&&typeof x.subject==='string').map(x=>({id:x.id,title:x.title,grade:x.grade,subject:x.subject,edition:x.edition,networkCompatible:!!eq(s,selected,x.id)}));
-   return {status:'available',years,yearId:selected,books,networkAvailable:!!grant(s)};
+   return {status:'available',years,yearId:selected,books,networkAvailable:!!grant(s),hdPhotos};
   },
  publish({schoolId:s,actorId,offer}={}){
   if(!parent(s,actorId)||!id(offer?.id)||!id(offer.yearId))return deny('SCOPE');
