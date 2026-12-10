@@ -24,6 +24,9 @@ begin
  if p_operation is distinct from 'workspace_context' and auth.uid() is distinct from p_actor then raise exception 'scope_denied' using errcode='42501';end if;
  if p_args is null or jsonb_typeof(p_args)<>'object' or octet_length(p_args::text)>16384 then raise exception 'invalid_args' using errcode='22023';end if;
  case p_operation
+ when 'advisor_snapshot' then
+  if (select count(*) from jsonb_object_keys(p_args))<>3 or not p_args ?& array['p_org','p_app','p_site'] or jsonb_typeof(p_args->'p_org')<>'string' or jsonb_typeof(p_args->'p_app')<>'string' or jsonb_typeof(p_args->'p_site')<>'string' then raise exception 'invalid_args' using errcode='22023';end if;
+  return kiosko_private.advisor_snapshot((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid);
  when 'support_agent_context' then
   if (select count(*) from jsonb_object_keys(p_args))<>0 then raise exception 'invalid_args' using errcode='22023';end if;
   return kiosko_private.support_agent_context();
