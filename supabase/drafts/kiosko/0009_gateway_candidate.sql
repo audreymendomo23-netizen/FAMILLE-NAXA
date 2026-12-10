@@ -24,6 +24,9 @@ begin
  if p_operation is distinct from 'workspace_context' and auth.uid() is distinct from p_actor then raise exception 'scope_denied' using errcode='42501';end if;
  if p_args is null or jsonb_typeof(p_args)<>'object' or octet_length(p_args::text)>16384 then raise exception 'invalid_args' using errcode='22023';end if;
  case p_operation
+ when 'advisor_model_request' then
+  if (select count(*) from jsonb_object_keys(p_args))<>3 or not p_args ?& array['p_org','p_app','p_site'] or jsonb_typeof(p_args->'p_org')<>'string' or jsonb_typeof(p_args->'p_app')<>'string' or jsonb_typeof(p_args->'p_site')<>'string' then raise exception 'invalid_args' using errcode='22023';end if;
+  return kiosko_private.advisor_model_request((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid);
  when 'support_send_message' then
   if (select count(*) from jsonb_object_keys(p_args))<>8 or not p_args ?& array['p_org','p_app','p_site','p_ticket','p_id','p_body','p_filename','p_attachment'] or jsonb_typeof(p_args->'p_org')<>'string' or jsonb_typeof(p_args->'p_app')<>'string' or jsonb_typeof(p_args->'p_site')<>'string' or jsonb_typeof(p_args->'p_ticket')<>'string' or jsonb_typeof(p_args->'p_id')<>'string' or jsonb_typeof(p_args->'p_body')<>'string' or jsonb_typeof(p_args->'p_filename')<>'string' or jsonb_typeof(p_args->'p_attachment')<>'string' then raise exception 'invalid_args' using errcode='22023';end if;
   return kiosko_private.support_send_message((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_ticket')::uuid,(p_args->>'p_id')::uuid,(p_args->>'p_body')::text,(p_args->>'p_filename')::text,(p_args->>'p_attachment')::text);
