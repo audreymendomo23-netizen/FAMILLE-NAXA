@@ -1,7 +1,7 @@
 // Optional parent gateway. Host must resolve a current authenticated adult session and school, never a client-supplied actor.
 const uuid=x=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(x);
 const json=(b,status=200)=>new Response(JSON.stringify(b),{status,headers:{'content-type':'application/json','cache-control':'no-store, private','x-content-type-options':'nosniff'}});
-const fields={browse:['yearId','grade','subject','edition','condition','ownOfferId'],mine:[],publish:['offer'],propose:['exchangeId','ownOfferId','otherOfferId'],transition:['exchangeId','event'],withdraw:['offerId','expectedVersion']};
+const fields={catalogue:['yearId'],browse:['yearId','grade','subject','edition','condition','ownOfferId','mode','network','maxPriceXaf'],mine:[],publish:['offer'],propose:['exchangeId','ownOfferId','otherOfferId','targetSchoolId','compensationXaf','payer'],transition:['exchangeId','exchangeSchoolId','event'],withdraw:['offerId','expectedVersion'],subscribe:['watch'],unsubscribe:['watchId'],alerts:[]};
 export function createBookExchangeHttp({origin,lab,resolveSession,clock=Date.now}={}){
  if(typeof resolveSession!=='function'||!lab)throw Error('HOST_CONFIGURATION');
  const valid=s=>s?.appId==='campus237'&&s.role==='parent'&&s.verified===true&&uuid(s.actorId)&&uuid(s.schoolId)&&uuid(s.deviceId)&&Number.isSafeInteger(s.expiresAt)&&s.expiresAt>clock();
