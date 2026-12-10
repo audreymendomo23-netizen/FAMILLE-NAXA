@@ -33,6 +33,7 @@ export function createBookExchangePostgres({pool,authorize,clock=Date.now}={}){
    try{
     await db.query('BEGIN ISOLATION LEVEL SERIALIZABLE');begun=true;
     const a=await authorize(db,req);if(!valid(a)||expected&&['actorId','schoolId','deviceId'].some(k=>a[k]!==expected[k])){await db.query('ROLLBACK');begun=false;return deny('SESSION')}
+    await db.query('SET LOCAL ROLE campus_books_runtime');
     await setScope(db,[a.schoolId]);
     const home=(await db.query('SELECT * FROM '+schema+'schools WHERE school_id=$1',[a.schoolId])).rows[0];if(!home||home.organization_id!==a.organizationId){await db.query('ROLLBACK');begun=false;return deny('SCHOOL_SCOPE')}
     const candidates=[...new Set([a.schoolId,...(home.network_enabled?home.peers:[])])].sort();if(candidates.length>51||!candidates.every(id))throw Error('NETWORK_SCOPE');
@@ -58,7 +59,7 @@ export function createBookExchangePostgres({pool,authorize,clock=Date.now}={}){
     if(next.size>50000)throw Error('LEDGER_PAGE_REQUIRED');
     for(const [k,x] of old)if(!next.has(k)){if(x.kind!=='notices')throw Error('IMMUTABLE_RECORD');await db.query('DELETE FROM '+schema+'ledger WHERE school_id=$1 AND kind=$2 AND record_id=$3 AND recipient=$4',toDb(x).slice(0,4))}
     for(const [k,x] of next){if(!allowed.includes(x.school))throw Error('WRITE_SCOPE');const p=old.get(k);if(!p)await db.query('INSERT INTO '+schema+'ledger(school_id,kind,record_id,recipient,digest,body) VALUES($1,$2,$3,$4,$5,$6)',toDb(x));else if(p.body!==x.body||p.digest!==x.digest){if(['events','notices'].includes(x.kind))throw Error('IMMUTABLE_RECORD');const q=await db.query('UPDATE '+schema+'ledger SET digest=$5,body=$6 WHERE school_id=$1 AND kind=$2 AND record_id=$3 AND recipient=$4',toDb(x));if(q.rowCount!==1)throw Error('STALE_RECORD')}}
-    await db.query('COMMIT');begun=false;return result;
+    await db.query('COMMIT');begun=false;return {...result,sessionExpiresAt:Math.min(a.expiresAt,Number(grant.expires_ms))};
    }catch(e){if(begun)try{await db.query('ROLLBACK')}catch{db.release(e);released=true}if(['40001','40P01'].includes(e.code)&&attempt<2)continue;throw e}
    finally{lab?.close();if(!released)db.release()}
   }
