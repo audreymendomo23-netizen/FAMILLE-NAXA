@@ -87,13 +87,23 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          for attempt in 1 2 3; do
-            if gradle --no-daemon -p apps/android/kultiva testDebugUnitTest assembleDebug assembleDebugAndroidTest 2>&1 | tee "/tmp/agricolte-gradle-$attempt.log"; then exit 0; fi
+          for attempt in 1 2 3 4; do
+            echo "Gradle qualification attempt $attempt/4"
+            if gradle --no-daemon --max-workers=2 -p apps/android/kultiva testDebugUnitTest assembleDebug assembleDebugAndroidTest 2>&1 | tee "/tmp/agricolte-gradle-$attempt.log"; then exit 0; fi
             if ! grep -Eq 'Received status code 429 from server|HTTP (status )?429' "/tmp/agricolte-gradle-$attempt.log"; then exit 1; fi
-            if [ "$attempt" = 3 ]; then exit 1; fi
-            sleep "$((attempt * 30))"
+            if [ "$attempt" = 4 ]; then exit 1; fi
+            sleep "$((attempt * 60 + RANDOM % 16))"
           done
           exit 1
+
+      - name: Preserve Gradle diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agricolte-gradle-diagnostics
+          path: /tmp/agricolte-gradle-*.log
+          retention-days: 7
+          if-no-files-found: warn
 
       - name: Stage exact-SHA APKs for offline instrumentation
         shell: bash

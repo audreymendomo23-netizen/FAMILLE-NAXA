@@ -43,23 +43,56 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          emulator -avd agricolte_ci -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > /tmp/agricolte-emulator.log 2>&1 &
-          trap 'adb logcat -d > /tmp/agricolte-logcat.txt 2>&1 || true; adb emu kill || true' EXIT
-          timeout 240 adb wait-for-device
-          timeout 240 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = "1" ]; do sleep 2; done'
-          adb shell input keyevent 82
-          adb shell svc wifi disable
-          adb shell svc data disable
-          adb shell settings put global airplane_mode_on 1
-          adb shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state true
-          test "$(adb shell settings get global airplane_mode_on | tr -d '\r')" = "1"
-          adb shell dumpsys connectivity > /tmp/agricolte-connectivity.txt
-          adb install /tmp/agricolte-apks/app.apk
-          adb install -t /tmp/agricolte-apks/test.apk
-          timeout 600 adb shell am instrument -w -r cm.naxa.kultiva.test/androidx.test.runner.AndroidJUnitRunner | tee /tmp/agricolte-instrumentation.txt
+          # Keep host ADB on one explicit emulator and make every wait kill-bounded.
+          export ANDROID_SERIAL=emulator-5554
+          adb_bounded() { local limit="$1"; shift; timeout --kill-after=5s "$limit" adb -s "$ANDROID_SERIAL" "$@"; }
+          cleanup() {
+            local rc=$?
+            trap - EXIT
+            set +e
+            echo "Cleanup: status=$rc"
+            adb_bounded 15s logcat -d > /tmp/agricolte-logcat.txt 2>&1
+            adb_bounded 10s emu kill
+            if [ -n "${emulator_pid:-}" ]; then kill "$emulator_pid" 2>/dev/null || true; fi
+            tail -n 80 /tmp/agricolte-emulator.log || true
+            exit "$rc"
+          }
+          trap cleanup EXIT
+          echo 'PHASE 1: start ADB and emulator'
+          timeout --kill-after=5s 30s adb start-server
+          emulator -avd agricolte_ci -port 5554 -accel on -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > /tmp/agricolte-emulator.log 2>&1 &
+          emulator_pid=$!
+          echo "Emulator PID=$emulator_pid"
+          echo 'PHASE 2: wait for transport and boot completion'
+          deadline=$((SECONDS + 300))
+          booted=0
+          while (( SECONDS < deadline )); do
+            if ! kill -0 "$emulator_pid" 2>/dev/null; then echo 'Emulator exited during boot'; exit 1; fi
+            state="$(adb_bounded 8s get-state 2>/dev/null || true)"
+            if [ "$state" = device ]; then
+              boot="$(adb_bounded 8s shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)"
+              if [ "$boot" = 1 ]; then booted=1; break; fi
+            fi
+            echo "Boot poll: elapsed=$SECONDS transport=$state"
+            sleep 5
+          done
+          test "$booted" = 1
+          echo 'PHASE 3: disable network and verify airplane mode'
+          adb_bounded 20s shell input keyevent 82
+          adb_bounded 20s shell svc wifi disable
+          adb_bounded 20s shell svc data disable
+          adb_bounded 20s shell settings put global airplane_mode_on 1
+          adb_bounded 30s shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state true
+          test "$(adb_bounded 15s shell settings get global airplane_mode_on | tr -d '\r')" = 1
+          adb_bounded 30s shell dumpsys connectivity > /tmp/agricolte-connectivity.txt
+          echo 'PHASE 4: install exact-revision APKs'
+          adb_bounded 120s install /tmp/agricolte-apks/app.apk
+          adb_bounded 120s install -t /tmp/agricolte-apks/test.apk
+          echo 'PHASE 5: execute and verify all instrumentation recipes'
+          adb_bounded 600s shell am instrument -w -r cm.naxa.kultiva.test/androidx.test.runner.AndroidJUnitRunner | tee /tmp/agricolte-instrumentation.txt
           count="$(sed -nE 's/^OK \(([0-9]+) tests?\).*/\1/p' /tmp/agricolte-instrumentation.txt | tail -n 1)"
           # Three Room recipes and one enlarged-text accessibility-tree recipe must execute.
-          [[ "$count" =~ ^[0-9]+$ ]] && (( count >= 4 ))
+          if ! [[ "$count" =~ ^[0-9]+$ ]] || (( count < 4 )); then echo "Insufficient completed tests: $count"; exit 1; fi
           if grep -Eq 'FAILURES!!!|INSTRUMENTATION_FAILED|INSTRUMENTATION_ABORTED|shortMsg=' /tmp/agricolte-instrumentation.txt; then exit 1; fi
           # A numerical count alone cannot establish that every named recipe ran.
           python3 - /tmp/agricolte-instrumentation.txt <<'PY'

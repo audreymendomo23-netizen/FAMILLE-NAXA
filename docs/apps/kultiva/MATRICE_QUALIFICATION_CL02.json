@@ -4564,8 +4564,8 @@
     }
   ],
   "lastClosureReview": {
-    "date": "2026-12-09",
-    "baseSha": "667a53373dec8017d94c10f657b24e6627aebe09",
+    "date": "2026-12-10",
+    "baseSha": "386026390a271af7933c8af864a811dae6804d04",
     "verdict": "OPEN",
     "inventory": 76,
     "candidateEvidenceRequirements": 76,
@@ -4578,8 +4578,8 @@
     "priorAndroidFailure": "Maven HTTP 429 dependency resolution",
     "priorInstrumentedRun": 48342979415,
     "priorInstrumentedStatus": "in_progress",
-    "latestRun": 48403073679,
-    "latestStatus": "in_progress",
+    "latestRun": 48404259618,
+    "latestStatus": "cancelled",
     "qualificationRule": "Candidate association is not coverage of every subcriterion; verify exact revision, role, UI, replay and scope before green.",
     "correctedWebRun": 48352823334,
     "correctedWebTestsPassed": 177,
@@ -4590,9 +4590,9 @@
     "latestWebTotal": 183,
     "latestWebFailure": "cl02_exchange.test.mjs:9 reads optional orders before first market command; use marketState projection; keep no-mutation and atomicity assertions",
     "latestAndroidStatus": "success",
-    "latestAndroidJob": 148657800191,
-    "latestInstrumentedStatus": "in_progress",
-    "latestInstrumentedJob": 148660078799,
+    "latestAndroidJob": 148662048951,
+    "latestInstrumentedStatus": "cancelled",
+    "latestInstrumentedJob": 148671884811,
     "latestQualifiedAppSha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
     "latestWebBrowserScripts": 13,
     "bothPlatformTestCandidates": 76,
@@ -4600,7 +4600,7 @@
     "reviewedContractRequirements": 76,
     "priorQualifiedRun": 48396207326,
     "gatePolicy": "No promotion from collective success or document review; require exact SHA and all applicable individual gates.",
-    "latestWebJob": 148657799275,
+    "latestWebJob": 148662048246,
     "priorParityRun": 48398393442,
     "priorParityGeneralJobs": "5/5 success",
     "priorParityAndroidJob": 148641041406,
@@ -4611,12 +4611,18 @@
       "G2": "100 synthetic Web operations and backup/recovery passed on exact SHA 667a533; Android Room 100 persisted command recipe compiled, instrumentation pending; actual 72h not proved.",
       "G3": "Web 200% root text scaling proxy passed on exact SHA 667a533; Android APK/test build passed; native 200% accessibility-tree execution pending; TalkBack, full business translation and physical target remain open."
     },
-    "latestInstrumentedLogStatus": "404 BlobNotFound during active job; no runtime conclusion",
+    "latestInstrumentedLogStatus": "Logs retrieved: ADB daemon starts at 21:16:27Z; no test output; job cancelled at 22:00:32Z after 45-minute job limit; exact command not proved.",
     "namedRecipeGate": {
       "sha": "c8a419703c67c66a18e65551f804b6762bede6c6",
       "run": 48404126963,
-      "status": "in_progress",
-      "policy": "Require all four named successes in addition to count and existing failure checks; no qualification inferred."
+      "status": "failure",
+      "policy": "Require all four named successes in addition to count and existing failure checks; no qualification inferred.",
+      "failure": "Android build Maven HTTP 429; instrumentation skipped on run 48404126963; subsequent run 48404259618 cancelled before recipe output."
+    },
+    "infrastructureRemediation": {
+      "status": "candidate_pending_ci",
+      "baseSha": "386026390a271af7933c8af864a811dae6804d04",
+      "policy": "Explicit emulator serial, bounded ADB calls and cleanup, boot polling with PID check, phase logs, preserved count and four named successes; Gradle worker cap and bounded backoff only on HTTP 429. No individual promotion."
     }
   }
 }
