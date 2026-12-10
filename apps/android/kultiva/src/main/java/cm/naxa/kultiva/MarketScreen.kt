@@ -19,21 +19,24 @@ private fun commerceId()=UUID.randomUUID().toString()
     var label by rememberSaveable{mutableStateOf("")}
     var quantity by rememberSaveable{mutableStateOf("")}
     var price by rememberSaveable{mutableStateOf("")}
+    var replacement by rememberSaveable{mutableStateOf("")};var consent by rememberSaveable{mutableStateOf(false)}
     var error by rememberSaveable{mutableStateOf<String?>(null)}
     val scope=rememberCoroutineScope()
     var saving by remember { mutableStateOf(false) }
-    fun start(kind:String,id:String){action=kind;selection=id;label="";quantity="";price="";error=null}
-    if(action.isNotEmpty()) AlertDialog(onDismissRequest={action=""},title={Text(when(action){"offer.create"->"Préparer une offre";"order.reserve"->"Réserver une commande locale";"order.deliver"->"Déclarer une livraison";"order.partial"->"Livraison partielle";"order.cancelRemainder"->"Annuler le reliquat";"offer.close"->"Clôturer l’offre";"offer.cancel"->"Annuler l'offre";else->"Annuler la réservation"})},text={
+    fun start(kind:String,id:String){action=kind;selection=id;label="";quantity="";price="";replacement="";consent=false;error=null}
+    if(action.isNotEmpty()) AlertDialog(onDismissRequest={action=""},title={Text(when(action){"offer.create"->"Préparer une offre";"order.reserve"->"Réserver une commande locale";"order.deliver"->"Déclarer une livraison";"order.partial"->"Livraison partielle";"order.substitute"->"Substitution du lot";"order.cancelRemainder"->"Annuler le reliquat";"offer.close"->"Clôturer l’offre";"offer.cancel"->"Annuler l'offre";else->"Annuler la réservation"})},text={
         Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
-            if(action in setOf("offer.create","order.reserve","order.deliver","order.partial","order.cancelRemainder","offer.close"))OutlinedTextField(label,{label=it.take(120)},label={Text(when(action){"offer.create"->"Produit";"order.reserve"->"Alias fictif de l'acheteur";else->"Référence fictive"})})
+            if(action in setOf("offer.create","order.reserve","order.deliver","order.partial","order.cancelRemainder","offer.close","order.substitute"))OutlinedTextField(label,{label=it.take(120)},label={Text(when(action){"offer.create"->"Produit";"order.reserve"->"Alias fictif de l'acheteur";else->"Référence fictive"})})
             if(action in setOf("offer.create","order.reserve","order.partial"))OutlinedTextField(quantity,{quantity=it.take(16)},label={Text("Quantité (g)")})
+            if(action=="order.substitute"){Text("Même produit, même prix, avant toute livraison. Consentement déclaré requis.");s.orders.find{it.id==selection}?.let{o->Commerce.substitutionOffers(s,o).forEach{x->OutlinedButton(onClick={replacement=x.id}){Text((if(replacement==x.id)"✓ " else "")+x.title+" · lot "+x.lotId)}}};Row{Checkbox(consent,{consent=it});Text("Consentement déclaré")}}
             if(action=="offer.create")OutlinedTextField(price,{price=it.take(16)},label={Text("Prix FCFA/kg")})
             error?.let{Text(it,color=MaterialTheme.colorScheme.error)}
         }
-    },confirmButton={TextButton(enabled=enabled&&!saving,onClick={
+    },confirmButton={TextButton(enabled=enabled&&!saving&&(action!="order.substitute"||consent&&replacement.isNotBlank()),onClick={
         val c=when(action){
             "offer.create"->s.events.find{it.id==selection&&it.type=="harvest"}?.let{FarmCommand(commerceId(),action,it.farmId,commerceId(),name=label,quantity=quantity.toLongOrNull(),lotId=it.id,priceXafPerKg=price.toLongOrNull()?:0)}
             "order.reserve"->s.offers.find{it.id==selection}?.let{FarmCommand(commerceId(),action,it.farmId,commerceId(),quantity=quantity.toLongOrNull(),expectedVersion=it.version,offerId=it.id,buyerAlias=label)}
+            "order.substitute"->s.orders.find{it.id==selection}?.let{o->Commerce.substitutionOffers(s,o).find{it.id==replacement}?.let{x->FarmCommand(commerceId(),action,o.farmId,o.id,offerId=x.id,expectedVersion=o.version,studioValue=x.version.toLong(),reference=label,structure=if(consent)"confirmed" else "")}}
             "offer.cancel","offer.close"->s.offers.find{it.id==selection}?.let{FarmCommand(commerceId(),action,it.farmId,it.id,expectedVersion=it.version,reference=label)}
             else->s.orders.find{it.id==selection}?.let{FarmCommand(commerceId(),action,it.farmId,it.id,expectedVersion=it.version,reference=label,quantity=quantity.toLongOrNull())}
         }
@@ -62,6 +65,8 @@ private fun commerceId()=UUID.randomUUID().toString()
         items(s.orders,key={"order-"+it.id}){o->Card{Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
             Text(o.state+" · "+o.quantityG+" g · "+o.totalXaf+" FCFA");Text("Paiement non vérifié");o.deliveryReference?.let{Text("Référence déclarée : "+it)}
             if(Commerce.deliveredG(o)>0)Text("Livré : "+Commerce.deliveredG(o)+" g · "+Commerce.deliveredXaf(o)+" FCFA non encaissés vérifiés")
+            o.substitutions.forEach{x->Text("Substitution consentie : "+x.fromLotId+" → "+x.toLotId+" · "+x.reference)}
+            if(Commerce.substitutionOffers(s,o).isNotEmpty())OutlinedButton(enabled=enabled&&!saving,onClick={start("order.substitute",o.id)}){Text("Substituer le lot")}
             val held=NativeRecall.held(s,o.farmId,o.lotId)
             if(held)Text("Lot rappelé : livraison bloquée",color=MaterialTheme.colorScheme.error)
             if(!held&&o.state in setOf("reserved","partial"))OutlinedButton(enabled=enabled,onClick={start("order.partial",o.id)}){Text("Livraison partielle")}

@@ -1,4 +1,4 @@
-import {applyMarket,priceTotal,lotAvailability,offerAvailability} from './market.mjs';
+import {applyMarket,priceTotal,lotAvailability,offerAvailability,deliveredQuantity,allocatedQuantity} from './market.mjs';
 import {passport} from './supply.mjs';
 const id=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,100}$/.test(x);
 const label=x=>typeof x==='string'&&x.trim().length>0&&x.trim().length<=120;
@@ -9,7 +9,9 @@ export function publicLocalPassport(s,farmId,lotId){
  const p=passport(s,farmId,lotId);if(!p)return null;
  return {schema:'agricolte.local.trace.v2',lotId:p.lotId,crop:p.crop,harvestDate:p.harvestDate,harvestG:p.harvestG,availableG:p.availableG,held:p.held,batches:p.batches.map(b=>({id:b.id,product:b.product,inputG:b.inputG,outputG:b.outputG,quality:b.quality})),deliveredG:p.deliveries.reduce((n,x)=>n+x.quantityG,0),certified:false};
 }
-export function remainingDemand(s,d){return Number(BigInt(d.quantityG)-(s.exchangeQuotes??[]).filter(q=>q.farmId===d.farmId&&q.demandId===d.id&&q.status==='accepted_local').reduce((n,q)=>n+BigInt(q.quantityG),0n))}
+const committedDemandQuantity=(s,q)=>{const o=(s.orders??[]).find(x=>x.id===q.orderId&&x.farmId===q.farmId);return !o?q.quantityG:o.state==='cancelled'?0:allocatedQuantity(o)};
+export function remainingDemand(s,d){return Number(BigInt(d.quantityG)-(s.exchangeQuotes??[]).filter(q=>q.farmId===d.farmId&&q.demandId===d.id&&q.status==='accepted_local').reduce((n,q)=>n+BigInt(committedDemandQuantity(s,q)),0n))}
+export function contractCurrent(s,c){const o=(s.orders??[]).find(x=>x.id===c.orderId&&x.farmId===c.farmId);return !!o&&o.version===c.orderVersion&&o.state==='reserved'}
 const usableDemand=(s,d,date,qty)=>d.status==='reviewed_local'&&date>=d.reviewDate&&date<=d.due&&Number.isSafeInteger(qty)&&qty>0&&qty<=remainingDemand(s,d);
 export function catalogQuantity(s,x){if(x.mode==='future')return x.quantityG;const o=(s.offers??[]).find(o=>o.id===x.targetId&&o.farmId===x.farmId);return o?offerAvailability(s,o)??0:0}
 // Reviewed observations only; a descriptive median is not a market forecast.
@@ -49,7 +51,7 @@ export function applyExchange(s,c){
  case 'exchange.demandReview':{
   const d=get('exchangeDemands');if(!match(d)||d.status!=='draft_local'||p.date>d.due||p.confirm!==true)return no('INVALID_DEMAND_REVIEW');patch('exchangeDemands',d,{status:'reviewed_local',reviewDate:p.date,reviewReference:p.reference.trim()});break;}
  case 'exchange.demandCancel':{
-  const d=get('exchangeDemands');if(!match(d)||d.status==='cancelled'||p.date<(d.reviewDate??d.date)||p.confirm!==true||own('exchangeQuotes').some(q=>q.demandId===d.id&&q.status==='accepted_local'))return no('INVALID_DEMAND_CANCEL');patch('exchangeDemands',d,{status:'cancelled',cancelDate:p.date,cancelReference:p.reference.trim()});break;}
+  const d=get('exchangeDemands');if(!match(d)||d.status==='cancelled'||p.date<(d.reviewDate??d.date)||p.confirm!==true||own('exchangeQuotes').some(q=>q.demandId===d.id&&q.status==='accepted_local'&&committedDemandQuantity(s,q)>0))return no('INVALID_DEMAND_CANCEL');patch('exchangeDemands',d,{status:'cancelled',cancelDate:p.date,cancelReference:p.reference.trim()});break;}
  case 'exchange.priceDetailed':{
   if(!fresh('exchangePrices')||!label(p.product)||!label(p.market)||!label(p.grade)||!['kg','piece','litre'].includes(p.unit)||!Number.isSafeInteger(p.price)||p.price<=0||p.confirm!==true||own('exchangePrices').some(x=>x.product.toLowerCase()===p.product.trim().toLowerCase()&&x.market.toLowerCase()===p.market.trim().toLowerCase()&&x.grade.toLowerCase()===p.grade.trim().toLowerCase()&&x.unit===p.unit&&x.date===p.date&&x.reference.toLowerCase()===p.reference.trim().toLowerCase()))return no('INVALID_PRICE');
   add('exchangePrices',{product:p.product.trim(),market:p.market.trim(),grade:p.grade.trim(),unit:p.unit,price:p.price});break;}
@@ -71,6 +73,11 @@ export function applyExchange(s,c){
   const reserved=applyMarket({...offered.state,outbox:s.outbox},{id:c.id,farmId:c.farmId,entityId:p.orderId,kind:'order.reserve',expectedVersion:1,payload:{offerId:p.offerId,buyerAlias:q.buyerAlias,quantityG:q.quantityG}});
   if(!reserved.ok||reserved.duplicate)return no(reserved.reason??'INVALID_ORDER');
   next=reserved.state;patch('exchangeQuotes',q,{status:'accepted_local',orderId:p.orderId,decisionDate:p.date,decisionReference:p.reference.trim()});break;}
+ case 'exchange.contractDraft':{
+  const q=own('exchangeQuotes').find(x=>x.id===p.quoteId&&x.status==='accepted_local');
+  const o=q&&(s.orders??[]).find(x=>x.id===q.orderId&&x.farmId===c.farmId&&x.state==='reserved');
+  if(!fresh('exchangeContracts')||!q||!o||o.version!==p.orderVersion||p.date<q.decisionDate||p.confirm!==true||!label(p.note)||own('exchangeContracts').some(x=>x.orderId===o.id&&x.orderVersion===o.version))return no('INVALID_CONTRACT_DRAFT');
+  add('exchangeContracts',{quoteId:q.id,orderId:o.id,orderVersion:o.version,lotId:o.lotId,buyerAlias:o.buyerAlias,quantityG:o.quantityG,totalXaf:o.totalXaf,note:p.note.trim(),status:'draft_local',signed:false});break;}
  case 'exchange.reject':{const q=get('exchangeQuotes');if(!match(q)||q.status!=='proposed')return no('INVALID_QUOTE');patch('exchangeQuotes',q,{status:'rejected_local',decisionDate:p.date,decisionReference:p.reference.trim()});break;}
  case 'exchange.dispute':{
   const o=(s.orders??[]).find(x=>x.id===p.orderId&&x.farmId===c.farmId&&x.state!=='cancelled');

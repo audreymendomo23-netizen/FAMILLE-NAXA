@@ -102,7 +102,7 @@ jobs:
               echo 'Complete Android qualification passed using cached dependencies'
               exit 0
             fi
-            if ! grep -Eiq 'No cached (version|resource|artifact).*(offline mode|available)|not available in offline mode|Cannot access .* in offline mode' /tmp/agricolte-gradle-offline.log; then
+            if ! grep -Eiq 'No cached (version|resource|artifact).*(offline mode|available)|not available in offline mode|Cannot access .* in offline mode|Plugin Repositories \(could not resolve plugin artifact' /tmp/agricolte-gradle-offline.log; then
               echo 'Offline qualification failed for a reason other than a missing cached dependency'
               exit 1
             fi

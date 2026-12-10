@@ -4,7 +4,8 @@ import kotlinx.serialization.Serializable
 import java.math.BigInteger
 
 @Serializable data class OfferRecord(val id:String,val farmId:String,val lotId:String,val title:String,val quantityG:Long,val priceXafPerKg:Long,val state:String="open",val version:Int=1)
-@Serializable data class OrderRecord(val id:String,val farmId:String,val offerId:String,val lotId:String,val buyerAlias:String,val quantityG:Long,val totalXaf:Long,val state:String="reserved",val paymentState:String="unverified",val version:Int=1,val deliveryReference:String?=null,val deliveredG:Long?=null,val deliveredXaf:Long?=null,val deliveryParts:List<NativeDeliveryPart> = emptyList(),val remainderCancelReference:String?=null)
+@Serializable data class OrderRecord(val id:String,val farmId:String,val offerId:String,val lotId:String,val buyerAlias:String,val quantityG:Long,val totalXaf:Long,val state:String="reserved",val paymentState:String="unverified",val version:Int=1,val deliveryReference:String?=null,val deliveredG:Long?=null,val deliveredXaf:Long?=null,val deliveryParts:List<NativeDeliveryPart> = emptyList(),val remainderCancelReference:String?=null,val substitutions:List<NativeSubstitution> = emptyList())
+@Serializable data class NativeSubstitution(val fromOfferId:String,val fromLotId:String,val toOfferId:String,val toLotId:String,val quantityG:Long,val totalXaf:Long,val reference:String)
 @Serializable data class NativeDeliveryPart(val quantityG:Long,val amountXaf:Long,val reference:String)
 data class FarmTwinSnapshot(val plots:Int,val activeCycles:Int,val unallocatedHarvestG:String,val reservedOrders:Int,val deliveredOrders:Int,val deliveredValueXaf:String,val next:String)
 object Commerce {
@@ -33,6 +34,13 @@ object Commerce {
         if(o.state!="open"||NativeRecall.held(s,o.farmId,o.lotId))return 0L
         val free=BigInteger.valueOf(o.quantityG)-sum(s.orders.filter{it.farmId==o.farmId&&it.offerId==o.id&&it.state!="cancelled"}.map{allocated(it)})
         return if(free.signum()>=0)free.toLong() else null
+    }
+    fun substitutionOffers(s:FarmState,o:OrderRecord):List<OfferRecord>{
+        if(o.state!="reserved"||deliveredG(o)!=0L)return emptyList()
+        val old=s.offers.find{it.id==o.offerId&&it.farmId==o.farmId&&it.state=="open"}?:return emptyList()
+        fun crop(lot:String):String?{val h=s.events.find{it.id==lot&&it.farmId==o.farmId&&it.type=="harvest"}?:return null;return s.cycles.find{it.id==h.cycleId&&it.farmId==o.farmId}?.crop?.trim()?.lowercase(java.util.Locale.ROOT)}
+        val original=crop(o.lotId)?:return emptyList()
+        return s.offers.filter{it.farmId==o.farmId&&it.id!=old.id&&it.lotId!=old.lotId&&it.priceXafPerKg==old.priceXafPerKg&&it.title.trim().equals(old.title.trim(),ignoreCase=true)&&crop(it.lotId)==original&&(availableOffer(s,it)?:0L)>=o.quantityG}
     }
     // Internal domain transition; Agriculture.apply validates command ids, versions and idempotency.
     internal fun apply(s:FarmState,c:FarmCommand):FarmResult {
@@ -66,6 +74,14 @@ object Commerce {
                 if(quantity>free)return no("INSUFFICIENT_OR_INVALID_QUANTITY")
                 orders=orders+OrderRecord(c.entityId,c.farmId,offer.id,offer.lotId,c.buyerAlias.trim(),quantity,amount)
                 offers=offers.map{if(it.id==offer.id)it.copy(version=it.version+1)else it}
+            }
+            "order.substitute"->{
+                val o=order?:return no("INVALID_SUBSTITUTION")
+                val old=offers.find{it.id==o.offerId&&it.farmId==c.farmId}?:return no("INVALID_SUBSTITUTION")
+                val target=substitutionOffers(s,o).find{it.id==c.offerId}?:return no("INVALID_SUBSTITUTION")
+                if(o.version!=c.expectedVersion||target.version.toLong()!=c.studioValue||c.structure!="confirmed"||!label(c.reference)||old.version==Int.MAX_VALUE||target.version==Int.MAX_VALUE||o.version==Int.MAX_VALUE||o.paymentState!="unverified"||total(o.quantityG,target.priceXafPerKg)!=o.totalXaf||o.substitutions.any{it.reference.equals(c.reference.trim(),ignoreCase=true)})return no("INVALID_SUBSTITUTION")
+                orders=orders.map{if(it.id==o.id)it.copy(offerId=target.id,lotId=target.lotId,version=it.version+1,substitutions=it.substitutions+NativeSubstitution(old.id,old.lotId,target.id,target.lotId,it.quantityG,it.totalXaf,c.reference.trim()))else it}
+                offers=offers.map{if(it.id==old.id||it.id==target.id)it.copy(version=it.version+1)else it}
             }
             "order.partial"->{
                 if(order==null||order.state !in setOf("reserved","partial")||NativeRecall.held(s,c.farmId,order.lotId)||order.version!=c.expectedVersion||!label(c.reference)||order.deliveryParts.any{it.reference==c.reference.trim()}||!valid(quantity)||quantity>order.quantityG-deliveredG(order))return no("INVALID_PARTIAL_DELIVERY")

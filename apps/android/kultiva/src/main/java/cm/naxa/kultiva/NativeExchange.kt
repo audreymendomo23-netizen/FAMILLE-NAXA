@@ -1,5 +1,6 @@
 package cm.naxa.kultiva
 import kotlinx.serialization.Serializable
+@Serializable data class NativeContractDraft(val id:String,val farmId:String,val quoteId:String,val orderId:String,val orderVersion:Int,val lotId:String,val buyerAlias:String,val quantityG:Long,val totalXaf:Long,val note:String,val date:String,val reference:String,val status:String="draft_local",val signed:Boolean=false)
 @Serializable data class NativeQuoteRevision(val date:String,val reference:String,val quantityG:Long,val price:Long,val expiry:String)
 @Serializable data class NativeQuote(val id:String,val farmId:String,val lotId:String,val title:String,val buyer:String,val quantityG:Long,val price:Long,val expiry:String,val date:String,val reference:String,val status:String="proposed",val version:Int=1,val history:List<NativeQuoteRevision> = emptyList(),val orderId:String?=null,val decisionDate:String?=null,val decisionReference:String?=null,val demandId:String?=null)
 @Serializable data class NativeDispute(val id:String,val farmId:String,val orderId:String,val reason:String,val date:String,val reference:String,val status:String="open",val version:Int=1,val resolutionDate:String?=null,val resolutionReference:String?=null)
@@ -12,7 +13,9 @@ import kotlinx.serialization.Serializable
 data class LocalPriceSummary(val product:String,val market:String,val count:Int,val min:Long,val max:Long,val median:Long,val firstDate:String,val lastDate:String,val grade:String="unclassified",val unit:String="kg",val sources:List<String> = emptyList())
 @Serializable data class NativeDemand(val id:String,val farmId:String,val product:String,val quantityG:Long,val location:String,val buyer:String,val audience:String,val due:String,val date:String,val reference:String,val status:String="draft_local",val version:Int=1,val reviewDate:String?=null,val reviewReference:String?=null)
 object NativeExchange{
- fun remainingDemand(s:FarmState,d:NativeDemand):Long = d.quantityG-s.nativeQuotes.filter{it.farmId==d.farmId&&it.demandId==d.id&&it.status=="accepted_local"}.sumOf{it.quantityG}
+ private fun committedDemandQuantity(s:FarmState,q:NativeQuote):Long{val o=s.orders.find{it.id==q.orderId&&it.farmId==q.farmId}?:return q.quantityG;return if(o.state=="cancelled")0L else Commerce.allocated(o)}
+ fun remainingDemand(s:FarmState,d:NativeDemand):Long = (java.math.BigInteger.valueOf(d.quantityG)-s.nativeQuotes.filter{it.farmId==d.farmId&&it.demandId==d.id&&it.status=="accepted_local"}.fold(java.math.BigInteger.ZERO){n,q->n+java.math.BigInteger.valueOf(committedDemandQuantity(s,q))}).toLong()
+ fun contractCurrent(s:FarmState,c:NativeContractDraft)=s.orders.any{it.id==c.orderId&&it.farmId==c.farmId&&it.version==c.orderVersion&&it.state=="reserved"}
  private fun usableDemand(s:FarmState,d:NativeDemand,date:String,qty:Long)=d.status=="reviewed_local"&&d.reviewDate!=null&&date>=d.reviewDate&&date<=d.due&&qty>0&&qty<=remainingDemand(s,d)
  fun priceSummary(s:FarmState,farmId:String,asOf:String):List<LocalPriceSummary>{
   if(!Agriculture.date(asOf)||s.farms.none{it.id==farmId})return emptyList()
@@ -47,7 +50,7 @@ object NativeExchange{
     s.copy(nativeDemands=s.nativeDemands.map{if(it.id==d.id)it.copy(status="reviewed_local",version=d.version+1,reviewDate=c.date,reviewReference=c.reference.trim())else it})}
    "exchange.demandCancel"->{
     val d=s.nativeDemands.find{it.id==c.entityId&&it.farmId==c.farmId&&it.status!="cancelled"}?:return no()
-    if(d.version!=c.expectedVersion||c.date<(d.reviewDate?:d.date)||c.structure!="confirmed"||s.nativeQuotes.any{it.farmId==c.farmId&&it.demandId==d.id&&it.status=="accepted_local"})return no()
+    if(d.version!=c.expectedVersion||c.date<(d.reviewDate?:d.date)||c.structure!="confirmed"||s.nativeQuotes.any{it.farmId==c.farmId&&it.demandId==d.id&&it.status=="accepted_local"&&committedDemandQuantity(s,it)>0})return no()
     s.copy(nativeDemands=s.nativeDemands.map{if(it.id==d.id)it.copy(status="cancelled",version=d.version+1)else it})}
    "exchange.quote"->{val h=s.events.find{it.id==c.lotId&&it.farmId==c.farmId&&it.type=="harvest"&&it.unit=="g"}?:return no()
     if(c.expectedVersion!=0||s.nativeQuotes.any{it.id==c.entityId}||c.date<h.date||!terms()||qty>(h.quantity?:0)||!label(c.name)||!label(c.buyerAlias))return no()
@@ -62,6 +65,11 @@ object NativeExchange{
     val offered=Commerce.apply(s,c.copy(kind="offer.create",entityId=c.offerId,expectedVersion=0,lotId=q.lotId,name=q.title,quantity=q.quantityG,priceXafPerKg=q.price)).state?:return no()
     val booked=Commerce.apply(offered.copy(outbox=s.outbox),c.copy(kind="order.reserve",entityId=c.lotId,expectedVersion=1,offerId=c.offerId,buyerAlias=q.buyer,quantity=q.quantityG)).state?:return no()
     booked.copy(nativeQuotes=s.nativeQuotes.map{if(it.id==q.id)it.copy(status="accepted_local",version=q.version+1,orderId=c.lotId,decisionDate=c.date,decisionReference=c.reference.trim())else it})}
+   "exchange.contractDraft"->{
+    val parent=s.nativeQuotes.find{it.id==c.plotId&&it.farmId==c.farmId&&it.status=="accepted_local"}?:return no()
+    val o=s.orders.find{it.id==parent.orderId&&it.farmId==c.farmId&&it.state=="reserved"}?:return no()
+    if(c.expectedVersion!=0||o.version.toLong()!=c.studioValue||parent.decisionDate==null||c.date<parent.decisionDate||c.structure!="confirmed"||!label(c.name)||s.nativeContracts.any{it.id==c.entityId||it.farmId==c.farmId&&it.orderId==o.id&&it.orderVersion==o.version})return no()
+    s.copy(nativeContracts=s.nativeContracts+NativeContractDraft(c.entityId,c.farmId,parent.id,o.id,o.version,o.lotId,o.buyerAlias,o.quantityG,o.totalXaf,c.name.trim(),c.date,c.reference.trim()))}
    "exchange.reject"->{if(q==null||!match(q))return no();s.copy(nativeQuotes=s.nativeQuotes.map{if(it.id==q.id)it.copy(status="rejected_local",version=q.version+1,decisionDate=c.date,decisionReference=c.reference.trim())else it})}
    "exchange.dispute"->{val o=s.orders.find{it.id==c.plotId&&it.farmId==c.farmId&&it.state!="cancelled"}?:return no()
     if(c.expectedVersion!=0||!label(c.name)||s.nativeDisputes.any{it.id==c.entityId||it.farmId==c.farmId&&it.orderId==o.id&&it.status=="open"})return no()

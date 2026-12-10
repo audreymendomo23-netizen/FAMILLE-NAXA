@@ -27,6 +27,13 @@ export function offerAvailability(s,offer){
  const free=BigInt(offer.quantityG)-used;
  return free>=0n?Number(free):null;
 }
+export function substitutionOffers(s,o){
+ if(o.state!=='reserved'||deliveredQuantity(o)!==0)return [];
+ const old=(s.offers??[]).find(x=>x.id===o.offerId&&x.farmId===o.farmId&&x.state==='open');if(!old)return [];
+ const crop=lot=>{const h=s.events.find(x=>x.id===lot&&x.farmId===o.farmId&&x.type==='harvest');return h?s.cycles.find(x=>x.id===h.cycleId&&x.farmId===o.farmId)?.crop.trim().toLowerCase():null};
+ const original=crop(o.lotId);if(!original)return [];
+ return (s.offers??[]).filter(x=>x.farmId===o.farmId&&x.id!==old.id&&x.lotId!==old.lotId&&x.priceXafPerKg===old.priceXafPerKg&&x.title.trim().toLowerCase()===old.title.trim().toLowerCase()&&crop(x.lotId)===original&&(offerAvailability(s,x)??0)>=o.quantityG);
+}
 export function priceTotal(quantityG,priceXafPerKg){
  if(!positive(quantityG)||!positive(priceXafPerKg))return null;
  const n=BigInt(quantityG)*BigInt(priceXafPerKg);
@@ -61,6 +68,11 @@ export function applyMarket(s,c){
   if(remaining===null||p.quantityG>remaining||total===null)return no('INSUFFICIENT_OR_INVALID_QUANTITY');
   orders=[...orders,{id:c.entityId,farmId:c.farmId,offerId:offer.id,lotId:offer.lotId,buyerAlias:p.buyerAlias.trim(),quantityG:p.quantityG,totalXaf:total,state:'reserved',paymentState:'unverified',version:1}];
   offers=offers.map(x=>x.id===offer.id?{...x,version:x.version+1}:x);break;}
+ case 'order.substitute':{
+  const old=order&&offers.find(x=>x.id===order.offerId&&x.farmId===c.farmId),target=order&&substitutionOffers(s,order).find(x=>x.id===p.offerId);
+  if(!order||!old||!target||order.version!==c.expectedVersion||target.version!==p.offerVersion||p.confirm!==true||!text(p.reference)||!Number.isSafeInteger(old.version+1)||!Number.isSafeInteger(target.version+1)||!Number.isSafeInteger(order.version+1)||order.paymentState!=='unverified'||priceTotal(order.quantityG,target.priceXafPerKg)!==order.totalXaf||(order.substitutions??[]).some(x=>x.reference.toLowerCase()===p.reference.trim().toLowerCase()))return no('INVALID_SUBSTITUTION');
+  orders=orders.map(x=>x.id===order.id?{...x,offerId:target.id,lotId:target.lotId,version:x.version+1,substitutions:[...(x.substitutions??[]),{fromOfferId:old.id,fromLotId:old.lotId,toOfferId:target.id,toLotId:target.lotId,quantityG:x.quantityG,totalXaf:x.totalXaf,reference:p.reference.trim()}]}:x);
+  offers=offers.map(x=>x.id===old.id||x.id===target.id?{...x,version:x.version+1}:x);break;}
  case 'order.partial':{
   if(!order||!['reserved','partial'].includes(order.state)||order.version!==c.expectedVersion||lotHeld(s,c.farmId,order.lotId)||!positive(p.quantityG)||!text(p.reference))return no('INVALID_PARTIAL_DELIVERY');
   const offer=offers.find(x=>x.id===order.offerId&&x.farmId===c.farmId),prior=deliveredQuantity(order),remaining=order.quantityG-prior;

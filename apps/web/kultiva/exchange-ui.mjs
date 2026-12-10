@@ -1,4 +1,4 @@
-import {publicLocalPassport,localPriceSummary,remainingDemand,catalogQuantity} from './exchange.mjs';
+import {publicLocalPassport,localPriceSummary,remainingDemand,catalogQuantity,contractCurrent} from './exchange.mjs';
 export function mountExchange(root,s,commit,enabled){
  const el=(tag,t)=>{const n=document.createElement(tag);if(t)n.textContent=t;return n};
  const box=el('section');box.className='panel';box.append(el('h2','Négociations, litiges, interventions et communauté'),el('p','Registres locaux. Aucun contrat, paiement, publication externe ou médiation officielle.'));
@@ -33,6 +33,8 @@ export function mountExchange(root,s,commit,enabled){
   }
   for(const q of (s.exchangeQuotes??[]).filter(x=>x.farmId===f.id)){box.append(el('p',q.title+' · '+q.quantityG+' g · '+q.priceXafPerKg+' FCFA/kg · '+q.status+' · '+q.history.length+' révisions'));if(q.status==='proposed'){
    btn('Contre-offre',()=>send(f.id,'exchange.counter',q.id,q.version,terms()));btn('Accepter et réserver',()=>send(f.id,'exchange.accept',q.id,q.version,{offerId:crypto.randomUUID(),orderId:crypto.randomUUID()}));btn('Refuser',()=>send(f.id,'exchange.reject',q.id,q.version,{}));}}
+  for(const q of (s.exchangeQuotes??[]).filter(x=>x.farmId===f.id&&x.status==='accepted_local')){const o=(s.orders??[]).find(x=>x.id===q.orderId&&x.farmId===f.id&&x.state==='reserved');if(o&&!(s.exchangeContracts??[]).some(x=>x.orderId===o.id&&x.orderVersion===o.version))btn('Préparer un contrat brouillon '+q.title,()=>send(f.id,'exchange.contractDraft',crypto.randomUUID(),0,{quoteId:q.id,orderVersion:o.version,note:note.value}));}
+  for(const x of (s.exchangeContracts??[]).filter(x=>x.farmId===f.id))box.append(el('p','Contrat non signé · '+x.quantityG+' g · '+x.totalXaf+' FCFA · lot '+x.lotId+' · '+x.reference+' · '+(contractCurrent(s,x)?'Brouillon actuel':'Brouillon historique, à réexaminer')));
   for(const o of (s.orders??[]).filter(x=>x.farmId===f.id&&x.state!=='cancelled'))btn('Ouvrir un litige '+o.id,()=>send(f.id,'exchange.dispute',crypto.randomUUID(),0,{orderId:o.id,reason:note.value}));
   for(const x of (s.exchangeDisputes??[]).filter(x=>x.farmId===f.id)){box.append(el('p',x.reason+' · '+x.status));if(x.status==='open'){btn('Accord déclaré',()=>send(f.id,'exchange.resolve',x.id,x.version,{outcome:'agreement_declared'}));btn('Clore sans accord',()=>send(f.id,'exchange.resolve',x.id,x.version,{outcome:'unresolved_closed'}));}}
   for(const b of (s.bookings??[]).filter(x=>x.farmId===f.id&&['reserved','completed_declared'].includes(x.status)))btn('Consigner une intervention '+b.id,()=>send(f.id,'exchange.intervention',crypto.randomUUID(),0,{bookingId:b.id,note:note.value,operator:operator.value,condition:condition.value}));
