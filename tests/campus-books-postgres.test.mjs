@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {createBookExchangePostgres,createBookParentAuthorizer} from '../apps/web/campus237/server/book-exchange-postgres.mjs';
+import {createBookNoticeWorker} from '../apps/web/campus237/server/book-exchange-notice-worker.mjs';
 import {createBookExchangeHttp} from '../apps/web/campus237/server/book-exchange-http.mjs';
 const require=createRequire(import.meta.url),{Pool}=require('pg');
 const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
@@ -23,6 +24,9 @@ test('PostgreSQL authoritative ledger: default deny, approved catalogue, cross-s
   const watch=id(22);assert.equal((await go(A,'subscribe',{watch:{id:watch,yearId:year,wanted:[bookA],modes:['sale'],network:true,maxPriceXaf:2000}})).status,'committed');
   assert.equal((await go(B,'publish',{offer:{id:offer,yearId:year,mode:'sale',priceXaf:1500,visibility:'network',items:[{catalogueId:bookB,condition:'good',annotated:false,missingPages:false}],wanted:[]}})).alertsQueued,1);
   assert.equal((await go(A,'alerts')).alerts.length,1);
+  let sends=0,verified=false;const worker=createBookNoticeWorker({pool:runtime,authorizeSchool:async(db,s)=>s===a,authorizeNotice:async()=>true,transport:async x=>{sends++;assert.deepEqual(Object.keys(x).sort(),['idempotencyKey','message','recipientRef']);return {idempotencyKey:x.idempotencyKey,status:'delivered',receiptRef:'test-receipt'}},verifyReceipt:async()=>verified});
+  const pending={schoolId:a,eventId:'match:'+b+':'+offer+':'+watch,recipientId:buyer};assert.equal((await worker.dispatch(pending)).status,'pending');verified=true;assert.equal((await worker.dispatch(pending)).status,'delivered');assert.equal((await worker.dispatch(pending)).replayed,true);assert.equal(sends,2);
+  assert.equal((await worker.dispatch({...pending,schoolId:c})).status,'denied');
   assert.equal((await go(A,'browse',{yearId:year,network:false})).offers.length,0);assert.equal((await go(A,'browse',{yearId:year,network:true})).offers.length,1);
   assert.equal((await go(session(c,buyer),'mine')).reason,'PARENT_GRANT');
   for(const [s,x] of [[A,ex1],[A2,ex2]])assert.equal((await go(s,'propose',{exchangeId:x,targetSchoolId:b,otherOfferId:offer})).status,'committed');
