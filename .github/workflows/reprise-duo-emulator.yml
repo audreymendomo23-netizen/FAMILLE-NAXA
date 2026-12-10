@@ -82,6 +82,11 @@ jobs:
           assert all(not any(x.find(tag) is not None for tag in ("failure","error","skipped")) for x in cases)
           assert sum(x.get("classname","").endswith("NativeWorkspaceInstrumentedTest") for x in cases)==3
           print("9 instrumented Room/workspace tests passed")
+          if "${{ matrix.app }}"=="campus237":
+              vault=[x for p in root.rglob("*.xml") for x in ET.parse(p).iter("testcase") if x.get("classname","").endswith("BookDraftVaultInstrumentedTest")]
+              assert len(vault)==1, f"expected 1 encrypted draft test, got {len(vault)}"
+              assert all(not any(x.find(tag) is not None for tag in ("failure","error","skipped")) for x in vault)
+              print("BOOK_DRAFT_VAULT 1/1 PASS")
           PY
       - uses: actions/upload-artifact@v4
         if: always()
