@@ -2,7 +2,7 @@
 import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 const controls=["all_tables_force_rls","consignment_table_and_function","identity_v2_activation","identity_v2_retired_identifiers","network_execute_scope","network_function_contract","network_invitation","network_settlements","network_table_client_isolation","network_trade","runtime_roles_no_elevated_privileges","schema_present","stock_import_opening_value"];
-const jobs=["contracts","web","android","android-device","jobly-inventory"];
+const jobs=["f01-fixed-rpc","contracts","web","android","android-device","jobly-inventory"];
 const artifacts=["bootik-debug-test-apks","bootik-web-qualification-build","bootik-instrumentation-report"];
 export function evaluateReleaseReadiness(e){
  const blockers=[];
