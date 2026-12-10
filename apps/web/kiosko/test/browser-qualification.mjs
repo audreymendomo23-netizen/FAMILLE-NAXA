@@ -21,4 +21,19 @@ try{
  assert.equal(await page.evaluate(()=>Object.keys(JSON.parse(sessionStorage.getItem('kiosko-browser-synthetic')).suppliers).length),1);
  for(const width of [360,768,1280]){await page.setViewportSize({width,height:800});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow at '+width)}
  assert.deepEqual(errors,[]);console.log('PASS Chromium IndexedDB reload/replay cash and supplier, responsive 360/768/1280, synthetic server');
+ await page.goto('http://127.0.0.1:4173/test/support-fixture.html');
+ const client=page.getByRole('region',{name:'Client',exact:true}),agent=page.getByRole('region',{name:'Agent',exact:true});
+ await client.getByRole('button',{name:'Historique du ticket'}).click();
+ const c=client.getByRole('region',{name:'Conversation d’assistance'});await c.getByRole('textbox',{name:'Message',exact:true}).fill('Diagnostic client');
+ await c.getByLabel('Pièce jointe texte (.txt, 4 Ko maximum)').setInputFiles({name:'trace.txt',mimeType:'text/plain',buffer:Buffer.from('Trace synthétique')});
+ await c.getByText('trace.txt',{exact:false}).waitFor();await c.getByRole('button',{name:'Envoyer le message',exact:true}).click();await c.getByText('Message enregistré.',{exact:true}).waitFor();
+ await agent.getByLabel('Ticket',{exact:true}).selectOption({label:'Ticket synthétique · Ouvert'});
+ const a=agent.getByRole('region',{name:'Conversation d’assistance'});await a.getByRole('button',{name:'Actualiser la conversation'}).click();await a.getByText('Diagnostic client',{exact:true}).waitFor();await a.getByRole('button',{name:'Lire trace.txt'}).click();await a.getByText('Trace synthétique',{exact:true}).waitFor();
+ await a.getByRole('textbox',{name:'Message',exact:true}).fill('Réponse agent');await a.getByRole('button',{name:'Envoyer le message',exact:true}).click();await a.getByText('Message enregistré.',{exact:true}).waitFor();
+ await c.getByRole('button',{name:'Actualiser la conversation'}).click();await c.getByText('Réponse agent',{exact:true}).waitFor();
+ await agent.getByLabel('Nouvel état').selectOption('in_progress');await agent.getByLabel('Motif visible par le demandeur').fill('Diagnostic en cours');await agent.getByRole('button',{name:'Enregistrer la décision'}).click();await agent.getByText('Décision enregistrée.',{exact:true}).waitFor();
+ await agent.getByLabel('Nouvel état').selectOption('resolved');await agent.getByLabel('Motif visible par le demandeur').fill('Diagnostic résolu');await agent.getByRole('button',{name:'Enregistrer la décision'}).click();await agent.getByText('Décision enregistrée.',{exact:true}).waitFor();
+ await client.getByRole('button',{name:'Actualiser côté client'}).click();await client.getByRole('button',{name:'Fermer ce ticket résolu'}).click();await client.getByText('Ticket fermé.',{exact:true}).waitFor();assert.equal(await c.getByRole('button',{name:'Envoyer le message',exact:true}).count(),0);
+ assert.deepEqual(errors,[]);console.log('PASS Chromium support conversation, inert file, agent transition and customer closure on synthetic fixture');
+
 }finally{await browser.close()}
