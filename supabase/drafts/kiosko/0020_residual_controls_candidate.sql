@@ -262,4 +262,30 @@ begin
 end $body$;
 revoke all on function kiosko_private.support_agent_context(),kiosko_private.support_agent_queue(uuid,uuid,uuid),kiosko_private.support_transition(uuid,uuid,uuid,uuid,uuid,text,text,text),kiosko_private.support_timeline(uuid,uuid,uuid,uuid) from public,anon,authenticated;
 grant execute on function kiosko_private.support_agent_context(),kiosko_private.support_agent_queue(uuid,uuid,uuid),kiosko_private.support_transition(uuid,uuid,uuid,uuid,uuid,text,text,text),kiosko_private.support_timeline(uuid,uuid,uuid,uuid) to authenticated;
+
+-- Deterministic advice from existing scoped aggregates. No external model, free-form prompt or write capability.
+create function kiosko_private.advisor_snapshot(p_org uuid,p_app uuid,p_site uuid) returns jsonb
+language plpgsql stable security definer set search_path=pg_catalog as $body$
+declare a jsonb;f jsonb;m jsonb;d date:=(now() at time zone 'Africa/Douala')::date;signals jsonb:='[]'::jsonb;
+begin
+ if not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
+ a:=kiosko_private.alert_snapshot(p_org,p_app,p_site);
+ f:=kiosko_private.management_summary(p_org,p_app,p_site);
+ m:=kiosko_private.commercial_margin(p_org,p_app,p_site,date_trunc('month',d)::date,d);
+ if (a->>'configured')::boolean is not true then signals:=signals||jsonb_build_array('thresholds_missing');
+ else
+  if (a->>'cash_low')::boolean then signals:=signals||jsonb_build_array('cash_low');end if;
+  if (a->>'om_low')::boolean then signals:=signals||jsonb_build_array('om_low');end if;
+  if (a->>'mtn_low')::boolean then signals:=signals||jsonb_build_array('mtn_low');end if;
+ end if;
+ if (f->>'outstanding_credit_xaf')::numeric>0 then signals:=signals||jsonb_build_array('credit_outstanding');end if;
+ if (m->>'sales_lines')::bigint=0 then signals:=signals||jsonb_build_array('no_sales');end if;
+ if m->>'declared_gross_margin_xaf' is null then signals:=signals||jsonb_build_array('cost_missing');
+ elsif (m->>'declared_gross_margin_xaf')::numeric<0 then signals:=signals||jsonb_build_array('negative_margin');end if;
+ -- The source deliberately cannot certify settlement or profit.
+ signals:=signals||jsonb_build_array('profit_unconfirmed');
+ return jsonb_build_object('org_id',p_org,'app_id',p_app,'site_id',p_site,'actor',auth.uid(),'basis','declared_unverified','mode','deterministic_read_only','period_from',date_trunc('month',d)::date,'period_to',d,'signals',signals,'payment_authority',false,'balance_authority',false,'rights_authority',false,'external_model',false);
+end $body$;
+revoke all on function kiosko_private.advisor_snapshot(uuid,uuid,uuid) from public,anon,authenticated;
+grant execute on function kiosko_private.advisor_snapshot(uuid,uuid,uuid) to authenticated;
 commit;
