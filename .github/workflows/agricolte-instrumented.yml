@@ -101,15 +101,35 @@ jobs:
           test "$booted" = 1
           echo 'PHASE 3: disable network and verify airplane mode'
           adb_bounded 20s shell input keyevent 82
+          # Android 35 protects AIRPLANE_MODE broadcasts from shell UID. Use ConnectivityService.
+          adb_bounded 30s shell cmd connectivity airplane-mode enable
           adb_bounded 20s shell svc wifi disable
           adb_bounded 20s shell svc data disable
-          adb_bounded 20s shell settings put global airplane_mode_on 1
-          adb_bounded 30s shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state true
-          test "$(adb_bounded 15s shell settings get global airplane_mode_on | tr -d '\r')" = 1
-          adb_bounded 30s shell dumpsys connectivity > /tmp/agricolte-connectivity.txt
+          assert_offline() {
+            local stage="$1" report="/tmp/agricolte-connectivity-$1.txt"
+            local airplane wifi mobile
+            airplane="$(adb_bounded 15s shell settings get global airplane_mode_on | tr -d '\r')"
+            wifi="$(adb_bounded 15s shell settings get global wifi_on | tr -d '\r')"
+            mobile="$(adb_bounded 15s shell settings get global mobile_data | tr -d '\r')"
+            echo "Offline $stage: airplane=$airplane wifi=$wifi mobile=$mobile"
+            test "$airplane" = 1 || return 1
+            test "$wifi" = 0 || return 1
+            test "$mobile" = 0 || return 1
+            adb_bounded 30s shell dumpsys connectivity > "$report" || return 1
+            # Fail closed if an active default network exists or the report format is unrecognized.
+            grep -Ei '^[[:space:]]*Active default network:[[:space:]]*none[[:space:]]*$' "$report"
+          }
+          offline=0
+          for attempt in $(seq 1 12); do
+            if assert_offline before-install; then offline=1; break; fi
+            sleep 3
+          done
+          test "$offline" = 1
+          cp /tmp/agricolte-connectivity-before-install.txt /tmp/agricolte-connectivity.txt
           echo 'PHASE 4: install exact-revision APKs'
           adb_bounded 120s install /tmp/agricolte-apks/app.apk
           adb_bounded 120s install -t /tmp/agricolte-apks/test.apk
+          assert_offline before-tests
           echo 'PHASE 5: execute and verify all instrumentation recipes'
           adb_bounded 600s shell am instrument -w -r cm.naxa.kultiva.test/androidx.test.runner.AndroidJUnitRunner | tee /tmp/agricolte-instrumentation.txt
           count="$(sed -nE 's/^OK \(([0-9]+) tests?\).*/\1/p' /tmp/agricolte-instrumentation.txt | tail -n 1)"
@@ -149,6 +169,7 @@ jobs:
           if missing or failed:
               raise SystemExit(f"Missing successful recipes: {sorted(missing)}; non-success statuses: {failed}")
           PY
+          assert_offline after-tests
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -158,6 +179,7 @@ jobs:
             /tmp/agricolte-emulator.log
             /tmp/agricolte-logcat.txt
             /tmp/agricolte-connectivity.txt
+            /tmp/agricolte-connectivity-*.txt
             /tmp/agricolte-avd-create.log
             /tmp/agricolte-avd-list.txt
             /tmp/agricolte-avd-launch-list.txt
