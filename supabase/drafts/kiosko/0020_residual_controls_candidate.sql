@@ -288,4 +288,26 @@ begin
 end $body$;
 revoke all on function kiosko_private.advisor_snapshot(uuid,uuid,uuid) from public,anon,authenticated;
 grant execute on function kiosko_private.advisor_snapshot(uuid,uuid,uuid) to authenticated;
+
+-- Security integration proof projection. Only a trusted, separately provisioned worker may populate it.
+-- No browser or APK write API, no camera commands, no audio, no inferred alert.
+create table kiosko_private.security_camera_proofs(
+ org_id uuid not null,app_id uuid not null,site_id uuid not null,kind text not null default 'naxa_security' check(kind='naxa_security'),
+ device_id uuid not null,source_observation_id uuid not null,compatible boolean not null,verified_at timestamptz not null,valid_until timestamptz not null,
+ observed_at timestamptz not null,health text not null check(health in ('online','offline','fault','unknown')),
+ primary key(org_id,app_id,site_id,device_id),
+ foreign key(org_id,app_id,site_id,kind) references kiosko_private.connector_registry(org_id,app_id,site_id,kind),
+ check(valid_until>verified_at and observed_at<=verified_at));
+alter table kiosko_private.security_camera_proofs enable row level security;
+revoke all on kiosko_private.security_camera_proofs from public,anon,authenticated;
+create function kiosko_private.security_camera_snapshot(p_org uuid,p_app uuid,p_site uuid) returns jsonb language plpgsql stable security definer set search_path=pg_catalog as $body$
+declare linked boolean;rows jsonb;
+begin
+ if not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
+ select exists(select 1 from kiosko_private.connector_registry r join famille_core.applications a on a.id=r.remote_app join famille_core.organization_apps oa on oa.organization_id=r.org_id and oa.app_id=r.remote_app where r.org_id=p_org and r.app_id=p_app and r.site_id=p_site and r.kind='naxa_security' and r.enabled and r.verified_at<=now() and r.valid_until>now() and a.code='naxa_security' and a.status='active' and oa.status='active') into linked;
+ select coalesce(jsonb_agg(to_jsonb(q)),'[]'::jsonb) into rows from(select device_id,case when observed_at>=now()-interval '120 seconds' and observed_at<=now() then health else 'unknown' end as health,observed_at,compatible from kiosko_private.security_camera_proofs where linked and org_id=p_org and app_id=p_app and site_id=p_site and compatible and verified_at<=now() and valid_until>now() order by device_id limit 100)q;
+ return jsonb_build_object('org_id',p_org,'app_id',p_app,'site_id',p_site,'actor',auth.uid(),'configuration_verified',linked,'rows',rows,'transport_available',false,'audio_enabled',false,'finance_access',false,'alerts_generated',false);
+end $body$;
+revoke all on function kiosko_private.security_camera_snapshot(uuid,uuid,uuid) from public,anon,authenticated;
+grant execute on function kiosko_private.security_camera_snapshot(uuid,uuid,uuid) to authenticated;
 commit;
