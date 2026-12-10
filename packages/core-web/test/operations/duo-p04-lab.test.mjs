@@ -181,3 +181,43 @@ import {publicHotelDestinations} from '../../../../apps/web/naxa-hotel/src/publi
 test('P04 hotel housekeeping sees only assigned rooms and reception/security cannot change rates or read finance',()=>{const hk={...actor,role:'housekeeping'},rows=[{...room,status:'vacant_dirty',version:1,assignedHousekeeperId:hk.id,guestName:'private'},{...room,id:id(701),assignedHousekeeperId:id(702)},{...room,id:id(703),siteId:id(704),assignedHousekeeperId:hk.id}];assert.deepEqual(projectHotelRooms({actor:hk,rooms:rows}),[{id:room.id,status:'vacant_dirty',version:1}]);assert.equal(hotelPermission({actor:hk,action:'room.clean',row:rows[1]}),false);assert.equal(hotelPermission({actor:{...actor,role:'reception'},action:'rate.write',row:room}),false);assert.equal(hotelPermission({actor:{...actor,role:'security'},action:'finance.read',row:room}),false)});
 test('P04 public destinations refuse professional paths and arbitrary origins',()=>{assert.equal(publicHotelDestinations().loyable_marketplace,'https://loyable-r0g.pages.dev/marketplace');assert.equal(publicHotelDestinations().naxa_pharmacy,null);for(const u of ['https://evil.example/medicine','https://naxa.cm/dashboard','https://naxa.cm/medicine?token=secret','https://naxa.cm/'])assert.equal(publicHotelDestinations({pharmacyUrl:u,pharmacyPublicUrl:u}).naxa_pharmacy,null);assert.equal(publicHotelDestinations({pharmacyUrl:'https://naxa.cm/medicine',pharmacyPublicUrl:'https://naxa.cm/other'}).naxa_pharmacy,null)});
 test('P04 offline conflict manager inbox persists acknowledgment without confirming or duplicate alert',()=>{const q=openBookingP04Lab({filename:':memory:'});try{const input={room:bookRoom,actor,request:req,rates};assert.equal(q.confirm(input).status,'committed');const other={...req,id:id(705),offline:true};assert.equal(q.confirm({...input,request:other}).status,'needs_replacement');assert.equal(q.confirm({...input,request:other}).replayed,true);const scope={organizationId:org,siteId:site,actor};assert.equal(q.managerInbox(scope).alerts.length,1);assert.equal(q.managerInbox({...scope,actor:{...actor,role:'reception'}}).status,'rejected');assert.equal(q.managerInbox({...scope,siteId:id(706)}).status,'rejected');assert.equal(q.acknowledgeConflict({...scope,bookingId:other.id,at:100}).reservationConfirmed,false);assert.equal(q.acknowledgeConflict({...scope,bookingId:other.id,at:101}).replayed,true);assert.equal(q.managerInbox(scope).alerts[0].acknowledged,1)}finally{q.close()}});
+
+test('P04 hotel conflict replacement checks manager scope, fresh occupancy, customer approval, capacity and exact replay',()=>{
+ const q=openBookingP04Lab({filename:':memory:'});try{
+ const other={...req,id:id(710),offline:true},replacement={...bookRoom,id:id(711)},blocked={...bookRoom,id:id(712)};
+ assert.equal(q.confirm({room:bookRoom,actor,request:req,rates}).status,'committed');
+ assert.equal(q.confirm({room:bookRoom,actor,request:other,rates}).status,'needs_replacement');
+ assert.equal(q.confirm({room:blocked,actor,request:{...req,id:id(713),roomId:blocked.id},rates}).status,'committed');
+ const scope={organizationId:org,siteId:site,actor,bookingId:other.id,eventId:id(714),room:replacement,rates,approval:{verified:true,organizationId:org,siteId:site,bookingId:other.id,roomId:replacement.id,ref:id(715),arrival:req.arrival,departure:req.departure,baseTotal:20000}};
+ assert.equal(q.replaceConflict({...scope,actor:{...actor,role:'reception'}}).status,'rejected');
+ assert.equal(q.replaceConflict({...scope,approval:{...scope.approval,verified:false}}).status,'rejected');
+ assert.equal(q.replaceConflict({...scope,room:{...replacement,capacity:1}}).reason,'REPLACEMENT_CONTEXT');
+ assert.equal(q.replaceConflict({...scope,room:blocked,approval:{...scope.approval,roomId:blocked.id}}).reason,'REPLACEMENT_CONFLICT');
+ assert.equal(q.replaceConflict({...scope,approval:{...scope.approval,baseTotal:19999}}).reason,'RATE_APPROVAL');
+ assert.equal(q.managerInbox(scope).alerts[0].bookingState,'needs_replacement');
+ assert.equal(q.replaceConflict(scope).replacementRoomId,replacement.id);
+ assert.equal(q.replaceConflict(scope).replayed,true);
+ assert.equal(q.replaceConflict({...scope,eventId:id(716)}).reason,'REPLACEMENT_CONTEXT');
+ assert.equal(q.managerInbox(scope).alerts[0].bookingState,'confirmed');
+ assert.equal(q.inspect(org,site).nights.filter(x=>x.booking===other.id).length,2);
+ }finally{q.close()}
+});
+test('P04 campus stale proposal is visible only to authorized parties and can be superseded without automatic confirmation',()=>{
+ const q=openSchoolP04Lab({filename:':memory:',clock:()=>100});try{
+ const third={...newSlot,id:id(720),start:600,end:700},another={...visit,id:id(721),parentId:id(722),slotId:newSlot.id};
+ q.seedSlot(oldSlot);q.seedSlot({...newSlot,capacity:1});q.seedSlot(third);q.seedVisit(visit);q.seedVisit(another);
+ const a={schoolId:site,visitId:visit.id,oldSlot,newSlot,actor:{...staff,verified:true},event};
+ assert.equal(q.reschedule(a).status,'committed');
+ assert.equal(q.transitionVisit({schoolId:site,visitId:another.id,actor:a.actor,event:{id:id(723),expectedVersion:1,action:'confirm'}}).status,'committed');
+ const parentActor={...parent,schoolId:site,verified:true},accept={...a,actor:parentActor,event:{id:id(724),expectedVersion:2,action:'accept'}};
+ assert.equal(q.reschedule(accept).reason,'SLOT_UNAVAILABLE');
+ assert.deepEqual(q.visitReview({schoolId:site,actor:parentActor}).visits.map(v=>[v.id,v.needsNewProposal]),[[visit.id,true]]);
+ assert.equal(q.visitReview({schoolId:site,actor:{...a.actor,role:'teacher'}}).status,'rejected');
+ assert.equal(q.visitReview({schoolId:id(99),actor:a.actor}).status,'rejected');
+ assert.equal(q.reschedule({...a,newSlot:third,event:{id:id(725),expectedVersion:2,action:'propose',reasonRef:'slot-full'}}).status,'committed');
+ assert.equal(q.reschedule(accept).status,'rejected');
+ assert.equal(q.reschedule({...accept,newSlot:third,event:{id:id(726),expectedVersion:3,action:'accept'}}).status,'committed');
+ const result=q.visitReview({schoolId:site,actor:parentActor}).visits[0];
+ assert.equal(result.state,'requested');assert.equal(result.confirmed,false);assert.equal(result.slotId,third.id);assert.equal(q.inspect(site).seats.length,1);
+ }finally{q.close()}
+});
