@@ -67,7 +67,7 @@ export function openBookExchangeLab({filename,resolveParent,resolveCatalogue,ini
  },
  moderationQueue({schoolId:k,actor}={}){
   if(!id(k)||!id(actor?.id)||actor.verified!==true||actor.schoolId!==k||actor.role!=='moderator')return deny('MODERATION_SCOPE');
-  return {status:'available',reports:rows('reports',k).filter(v=>v.state==='pending').map(v=>({...reportView(v),messageId:v.messageId??null})),photos:rows('photos',k).filter(p=>p.state==='pending'&&p.ownerId!==actor.id).map(p=>({id:p.id,offerId:p.offerId,version:p.version,mime:p.mime,base64:p.base64}))};
+  return {status:'available',reports:rows('reports',k).filter(v=>{const x=read('exchanges',k,v.exchangeId);return v.state==='pending'&&x&&![x.proposer,x.recipient].includes(actor.id)}).slice(0,50).map(v=>{const x=read('exchanges',k,v.exchangeId),m=v.messageId?read('messages',k,v.messageId):null;return {...reportView(v),transactionState:x.state,reportedMessage:m?.exchangeId===v.exchangeId?m.text:null}}),photos:rows('photos',k).filter(p=>p.state==='pending'&&p.ownerId!==actor.id).slice(0,20).map(p=>({id:p.id,offerId:p.offerId,version:p.version,mime:p.mime,base64:p.base64}))};
  },
  reviewPhoto({schoolId:k,actor,photoId,expectedVersion,outcome,reviewRef}={}){
   if(!id(k)||!id(actor?.id)||actor.verified!==true||actor.schoolId!==k||actor.role!=='moderator'||!id(photoId)||!id(reviewRef)||!['approved','rejected'].includes(outcome))return deny('MODERATION_SCOPE');
