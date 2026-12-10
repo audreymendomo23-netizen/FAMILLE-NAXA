@@ -1,0 +1,45 @@
+name: CAMPUS237 BOOK EXCHANGE — PostgreSQL industrial qualification
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/campus-books-postgres.yml'
+      - 'supabase/drafts/campus_books_industrial_candidate.sql'
+      - 'apps/web/campus237/server/book-exchange*.mjs'
+      - 'apps/web/campus237/src/book-exchange.mjs'
+      - 'apps/web/campus237/src/parent-access.mjs'
+      - 'packages/core-web/src/operations/duo-identity-postgres.mjs'
+      - 'tests/campus-books-postgres.test.mjs'
+permissions:
+  contents: read
+jobs:
+  postgres:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: books_lab
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d books_lab"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/books_lab
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/drafts/campus_books_industrial_candidate.sql
+      - run: npm install --prefix "$RUNNER_TEMP/books-tests" --no-save --ignore-scripts pg@8.16.3
+      - run: NODE_PATH="$RUNNER_TEMP/books-tests/node_modules" node --test tests/campus-books-postgres.test.mjs
