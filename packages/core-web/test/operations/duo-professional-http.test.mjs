@@ -38,3 +38,14 @@ test('campus conflict center is read-only, strips sensitive fields and denies ch
  assert.equal((await handle(new Request(url,{method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify({id:id(30)})}))).status,403);
  rotate=true;assert.equal((await handle(new Request(url))).status,401);
 });
+
+test('professional task dashboard denies foreign and inconsistent source, projects aggregate counts only',async()=>{
+ const metrics={total:2,open:1,assigned:0,inProgress:1,completed:0,overdue:1,privateAmount:999};
+ const lead={...row,role_code:'director'},req=new Request(origin+'/api/duo/tasks');
+ const pool={connect:async()=>({query:async()=>({rows:[lead]}),release(){}})};
+ const handle=make({pool,loadTaskDashboard:async()=>({status:'available',scope,metrics,tasks:[{studentName:'private'}]})});
+ assert.deepEqual(await (await handle(req)).json(),{siteId:scope.siteId,metrics:{total:2,open:1,assigned:0,inProgress:1,completed:0,overdue:1}});
+ assert.equal((await make({pool,loadTaskDashboard:async()=>({status:'available',scope:{...scope,siteId:id(99)},metrics})})(req)).status,503);
+ assert.equal((await make({pool,loadTaskDashboard:async()=>({status:'available',scope,metrics:{...metrics,completed:9}})})(req)).status,503);
+ assert.equal((await make({loadTaskDashboard:async()=>({status:'available',scope,metrics})})(req)).status,401);
+});
