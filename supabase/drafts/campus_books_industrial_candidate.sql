@@ -47,4 +47,21 @@ CREATE POLICY runtime_update ON campus_books_candidate.ledger FOR UPDATE TO camp
 CREATE POLICY runtime_delete ON campus_books_candidate.ledger FOR DELETE TO campus_books_runtime USING(campus_books_candidate.in_scope(school_id));
 GRANT INSERT,UPDATE,DELETE ON campus_books_candidate.ledger TO campus_books_runtime;
 REVOKE ALL ON ALL TABLES IN SCHEMA campus_books_candidate FROM PUBLIC;
+
+-- Outbox dispatch metadata separate from immutable notification body.
+CREATE TABLE campus_books_candidate.delivery_attempts(
+ school_id uuid REFERENCES campus_books_candidate.schools,
+ event_id text NOT NULL CHECK(length(event_id) BETWEEN 1 AND 240),
+ recipient uuid NOT NULL,
+ state text NOT NULL CHECK(state IN ('sending','pending','delivered','revoked','review_required')),
+ attempts integer NOT NULL CHECK(attempts BETWEEN 1 AND 5),
+ lease_token uuid NOT NULL, lease_until timestamptz NOT NULL, receipt_ref text,
+ PRIMARY KEY(school_id,event_id,recipient),
+ CHECK((state='delivered')=(receipt_ref IS NOT NULL))
+);
+ALTER TABLE campus_books_candidate.delivery_attempts ENABLE ROW LEVEL SECURITY;
+ALTER TABLE campus_books_candidate.delivery_attempts FORCE ROW LEVEL SECURITY;
+CREATE POLICY runtime_dispatch ON campus_books_candidate.delivery_attempts TO campus_books_runtime USING(campus_books_candidate.in_scope(school_id)) WITH CHECK(campus_books_candidate.in_scope(school_id));
+GRANT SELECT,INSERT,UPDATE ON campus_books_candidate.delivery_attempts TO campus_books_runtime;
+REVOKE ALL ON campus_books_candidate.delivery_attempts FROM PUBLIC;
 COMMIT;
