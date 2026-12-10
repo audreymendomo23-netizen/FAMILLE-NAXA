@@ -1,6 +1,6 @@
 // CDC maître §§10.4,23.3,47.4 (V3.0.3 parent decision). Pure local candidate.
 // Inputs must come from a verified server session. Not authentication or an RLS policy.
-const free=new Set(['balance','receipt','payment','attendance','gate_events','pickup','safety_alerts','convocations','sanctions','grades','report_cards','homework','timetable','school_record','messages','library','community','academic_rank','bus','canteen','appointments','teacher_status','lesson_capsules','portfolio','transfer_request']);
+const free=new Set(['balance','receipt','payment','attendance','gate_events','pickup','safety_alerts','convocations','sanctions','grades','report_cards','homework','timetable','school_record','messages','library','community','book_exchange','academic_rank','bus','canteen','appointments','teacher_status','lesson_capsules','portfolio','transfer_request']);
 const paid=new Set(['family_ai','weekly_summary','advanced_analytics','recommended_revision','consolidated_calendar','calendar_conflicts','resource_recommendations','comparative_history','meeting_preparation']);
 export function parentAccess(context,resource,child,now=Date.now()) {
  if(!context||!child||typeof child.id!=='string'||typeof child.schoolId!=='string')return false;
