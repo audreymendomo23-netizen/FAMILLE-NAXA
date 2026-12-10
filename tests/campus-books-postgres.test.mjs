@@ -62,6 +62,14 @@ test('PostgreSQL authoritative ledger: default deny, approved catalogue, cross-s
   assert.equal((await go(who,'propose',{exchangeId:winner,targetSchoolId:b,otherOfferId:offer})).replayed,true);
   assert.equal((await go(who,'transition',{exchangeId:winner,event:{id:id(32),action:'confirm_handover',expectedVersion:1,paymentDeclared:true}})).status,'committed');
   const done=await go(B,'transition',{exchangeSchoolId:a,exchangeId:winner,event:{id:id(33),action:'confirm_handover',expectedVersion:2,paymentDeclared:true}});assert.equal(done.exchange.state,'completed');assert.equal(done.exchange.paymentVerified,false);
+  // Bounded concurrency and cursor traversal; not a production capacity benchmark.
+  const start=Date.now();for(let n=100;n<124;n++)assert.equal((await go(B,'publish',{offer:{id:id(n),yearId:year,mode:'donation',visibility:'network',items:[{catalogueId:bookB,condition:'good',annotated:false,missingPages:false}],wanted:[]}})).status,'committed');
+  const pages=[];let cursor;do{const page=await go(A2,'browse',{yearId:year,network:true,mode:'donation',pageSize:7,...(cursor?{cursor}:{})});assert.equal(page.status,'available');assert.ok(page.offers.length<=7);pages.push(...page.offers.map(o=>o.id));cursor=page.nextCursor}while(cursor);
+  assert.equal(pages.length,24);assert.equal(new Set(pages).size,24);
+  assert.equal((await go(A2,'browse',{yearId:year,network:true,pageSize:51})).reason,'PAGE');
+  assert.equal((await go(A2,'browse',{yearId:year,network:false,pageSize:7,cursor:{schoolId:b,offerId:id(100)}})).reason,'PAGE_SCOPE');
+  const parallel=await Promise.all(Array.from({length:8},()=>go(A2,'browse',{yearId:year,network:true,mode:'donation',pageSize:7})));
+  assert.ok(parallel.every(p=>p.status==='available'&&p.offers.length===7));console.log('BOOKS_BOUNDED_LOAD 24 offers / 8 concurrent reads / cursor traversal',Date.now()-start,'ms');
   await pool.query('UPDATE campus_books_candidate.parent_grants SET active=false WHERE school_id=$1 AND actor_id=$2',[a,buyer]);assert.equal((await go(A,'mine')).reason,'PARENT_GRANT');
   const http=createBookExchangeHttp({origin,service:{execute:(req,action,args)=>go(A2,action,args)}});const res=await http(new Request(origin+'/api/campus/book-exchange',{method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify({action:'mine'})}));assert.equal(res.status,200);
  }finally{await pool.end()}
