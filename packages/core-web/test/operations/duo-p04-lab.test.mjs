@@ -291,3 +291,34 @@ test('Campus BMS gateway derives actor and school from current verified parent, 
  assert.equal((await handle(req({action:'mine'},'https://evil.test'))).status,403);
  current={...session,expiresAt:100};assert.equal((await handle(req({action:'mine'}))).status,401);
 });
+
+test('Campus BMS commercial terms, donations, network equivalence, alerts and ACCESS without subscription',()=>{
+ const a=site,b=id(970),net=id(971),yearId=id(972),p=id(973),q=id(974),child=id(975),x=id(976),y=id(977),xb=id(978),yb=id(979),keyX=id(980),keyY=id(981);let network=true;
+ const refs=[{id:x,schoolId:a,exchangeKey:keyX,grade:'5e'},{id:y,schoolId:a,exchangeKey:keyY,grade:'4e'},{id:xb,schoolId:b,exchangeKey:keyX,grade:'5e'},{id:yb,schoolId:b,exchangeKey:keyY,grade:'4e'}].map(v=>({...v,yearId,approved:true,equivalenceApproved:true,title:'Manuel '+v.grade,subject:'math',edition:'2026'}));
+ const lab=openBookExchangeLab({filename:':memory:',clock:()=>100,resolveParent:(s,u)=>({verified:true,actorId:u,role:'parent',child:{id:child,schoolId:s},context:{level:2,appId:'campus237',status:'active',expiresAt:200,subscriptionActive:false,grants:[{childId:child,schoolId:s,active:u===p&&s===a||u===q&&s===b,permissions:['book_exchange']}]}}),resolveCatalogue:s=>refs.filter(v=>v.schoolId===s),resolveNetwork:s=>({verified:true,enabled:network,schoolId:s,networkId:net,schoolIds:[a,b]}),resolveYears:s=>[{id:yearId,label:'2026/2027',schoolId:s,approved:true}]});
+ const A={schoolId:a,actorId:p},B={schoolId:b,actorId:q},item=catalogueId=>({catalogueId,condition:'good',annotated:false,missingPages:false}),offer=(n,mode,ref,wanted=[],priceXaf=0)=>({id:id(n),yearId,mode,priceXaf,visibility:'network',items:[item(ref)],wanted});
+ const pub=(ctx,o)=>lab.publish({...ctx,offer:o}),act=(ctx,e,action,version,n,extra={})=>lab.transition({...ctx,exchangeSchoolId:a,exchangeId:e,event:{id:id(n),action,expectedVersion:version,...extra}});
+ try{
+ assert.equal(lab.catalogue(A).books.length,2);
+ assert.equal(lab.subscribe({...A,watch:{id:id(982),yearId,wanted:[y],modes:['sale','donation','compensation'],network:true,maxPriceXaf:2000}}).status,'committed');
+ const sale=offer(983,'sale',yb,[],1500);assert.equal(pub(B,{...sale,priceXaf:0}).status,'rejected');
+ assert.equal(pub(B,sale).alertsQueued,1);assert.equal(lab.alerts(A).alerts.filter(x=>x.template==='book_exchange_match').length,1);
+ assert.equal(lab.browse({...A,yearId,network:false}).offers.length,0);assert.equal(lab.browse({...A,yearId,network:true,mode:'sale',maxPriceXaf:1000}).offers.length,0);
+ assert.equal(lab.browse({...A,yearId,network:true,mode:'sale'}).offers.length,1);
+ network=false;assert.equal(lab.browse({...A,yearId,network:true}).offers.length,0);assert.equal(lab.alerts(A).alerts.length,0);network=true;
+ const ex=id(984);assert.equal(lab.propose({...A,exchangeId:ex,targetSchoolId:b,otherOfferId:sale.id}).exchange.agreement.amountXaf,1500);
+ assert.equal(act(B,ex,'accept',0,985,{agreementAmountXaf:1499,agreementPayer:'proposer'}).status,'rejected');
+ assert.equal(act(B,ex,'accept',0,985,{agreementAmountXaf:1500,agreementPayer:'proposer'}).exchange.state,'accepted');
+ assert.equal(act(A,ex,'confirm_handover',1,986).status,'rejected');assert.equal(act(A,ex,'confirm_handover',1,986,{paymentDeclared:true}).exchange.state,'accepted');
+ const completed=act(B,ex,'confirm_handover',2,987,{paymentDeclared:true}).exchange;assert.equal(completed.state,'completed');assert.equal(completed.paymentStatus,'declared_by_both');assert.equal(completed.paymentVerified,false);
+ const donation=offer(988,'donation',yb);assert.equal(pub(B,{...donation,priceXaf:1}).status,'rejected');assert.equal(pub(B,donation).alertsQueued,1);
+ const gift=id(989);assert.equal(lab.propose({...A,exchangeId:gift,targetSchoolId:b,otherOfferId:donation.id}).exchange.agreement.amountXaf,0);assert.equal(act(B,gift,'accept',0,990).exchange.state,'accepted');assert.equal(act(A,gift,'confirm_handover',1,991).status,'committed');assert.equal(act(B,gift,'confirm_handover',2,992).exchange.state,'completed');
+ const left=offer(993,'compensation',x,[y]),right=offer(994,'compensation',yb,[xb]);assert.equal(pub(A,left).status,'committed');assert.equal(pub(B,right).status,'committed');
+ assert.equal(lab.browse({...A,yearId,network:true,ownOfferId:left.id,mode:'compensation'}).offers.length,1);
+ const swap=id(995),prop={...A,exchangeId:swap,ownOfferId:left.id,otherOfferId:right.id,targetSchoolId:b};
+ assert.equal(lab.propose({...prop,compensationXaf:400}).status,'rejected');assert.equal(lab.propose({...prop,compensationXaf:400,payer:'recipient'}).exchange.agreement.payer,'recipient');
+ assert.equal(act(B,swap,'accept',0,996,{agreementAmountXaf:400,agreementPayer:'proposer'}).status,'rejected');assert.equal(act(B,swap,'accept',0,996,{agreementAmountXaf:400,agreementPayer:'recipient'}).exchange.state,'accepted');
+ assert.equal(act(A,swap,'cancel',1,997).status,'committed');assert.equal(act(B,swap,'cancel',2,998).exchange.state,'cancelled');
+ assert.equal(lab.unsubscribe({...A,watchId:id(982)}).status,'committed');assert.equal(lab.alerts(A).alerts.filter(x=>x.template==='book_exchange_match').length,0);assert.equal(lab.mine(A).watches.length,0);
+ }finally{lab.close()}
+});
