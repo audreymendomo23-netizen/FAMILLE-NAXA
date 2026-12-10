@@ -54,7 +54,7 @@ jobs:
       group: agricolte-android-build-${{ github.ref }}
       cancel-in-progress: false
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -66,6 +66,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.13'
+          # This trusted push/dispatch workflow runs on a long-lived non-default branch.
+          cache-read-only: false
+          cache-cleanup: on-success
       - name: Resolve Android SDK and install compile platform
         shell: bash
         run: |
@@ -83,13 +86,40 @@ jobs:
           "$manager" --sdk_root="$sdk" "platforms;android-36" "build-tools;35.0.0" "build-tools;36.0.0"
           echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$sdk" >> "$GITHUB_ENV"
-      - name: Android qualification with bounded retry for Maven rate limits only
+      - name: Android qualification with cache-first and bounded Maven recovery
         shell: bash
         run: |
-          set -o pipefail
+          set -euo pipefail
+          tasks=(testDebugUnitTest assembleDebug assembleDebugAndroidTest)
+          gradle_build() {
+            gradle --no-daemon --max-workers=2 -p apps/android/kultiva "$@" "${tasks[@]}"
+          }
+          # The same complete qualification runs with or without a dependency cache.
+          # A compilation/test failure is never retried as a cache miss.
+          if [ "${GRADLE_BUILD_ACTION_CACHE_RESTORED:-false}" = true ]; then
+            echo 'Gradle cache restored: try exact qualification without dependency network'
+            if gradle_build --offline 2>&1 | tee /tmp/agricolte-gradle-offline.log; then
+              echo 'Complete Android qualification passed using cached dependencies'
+              exit 0
+            fi
+            if ! grep -Eiq 'No cached (version|resource|artifact).*(offline mode|available)|not available in offline mode|Cannot access .* in offline mode' /tmp/agricolte-gradle-offline.log; then
+              echo 'Offline qualification failed for a reason other than a missing cached dependency'
+              exit 1
+            fi
+            echo 'Cache incomplete; controlled online dependency resolution required'
+          fi
+          # Probe one previously blocked official artifact rather than flooding Central.
+          # curl retries transient responses, including 429, and respects Retry-After.
+          central_probe() {
+            curl --fail --silent --show-error --location --retry 3 --retry-max-time 240 --connect-timeout 10 --max-time 30 --output /dev/null --write-out 'Maven Central probe HTTP %{http_code}\n' 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.9.0/kotlinx-coroutines-core-1.9.0.pom'
+          }
           for attempt in 1 2 3 4; do
-            echo "Gradle qualification attempt $attempt/4"
-            if gradle --no-daemon --max-workers=2 -p apps/android/kultiva testDebugUnitTest assembleDebug assembleDebugAndroidTest 2>&1 | tee "/tmp/agricolte-gradle-$attempt.log"; then exit 0; fi
+            echo "Gradle online qualification attempt $attempt/4"
+            if ! central_probe 2>&1 | tee "/tmp/agricolte-gradle-probe-$attempt.log"; then
+              echo 'Official Maven Central probe failed; stop rather than amplify external throttling'
+              exit 1
+            fi
+            if gradle_build 2>&1 | tee "/tmp/agricolte-gradle-$attempt.log"; then exit 0; fi
             if ! grep -Eq 'Received status code 429 from server|HTTP (status )?429' "/tmp/agricolte-gradle-$attempt.log"; then exit 1; fi
             if [ "$attempt" = 4 ]; then exit 1; fi
             sleep "$((attempt * 60 + RANDOM % 16))"
