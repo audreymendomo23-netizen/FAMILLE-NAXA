@@ -7,7 +7,9 @@ import java.math.BigInteger
 @Serializable data class OrderRecord(val id:String,val farmId:String,val offerId:String,val lotId:String,val buyerAlias:String,val quantityG:Long,val totalXaf:Long,val state:String="reserved",val paymentState:String="unverified",val version:Int=1,val deliveryReference:String?=null,val deliveredG:Long?=null,val deliveredXaf:Long?=null,val deliveryParts:List<NativeDeliveryPart> = emptyList(),val remainderCancelReference:String?=null,val substitutions:List<NativeSubstitution> = emptyList())
 @Serializable data class NativeSubstitution(val fromOfferId:String,val fromLotId:String,val toOfferId:String,val toLotId:String,val quantityG:Long,val totalXaf:Long,val reference:String)
 @Serializable data class NativeDeliveryPart(val quantityG:Long,val amountXaf:Long,val reference:String)
-data class FarmTwinSnapshot(val plots:Int,val activeCycles:Int,val unallocatedHarvestG:String,val reservedOrders:Int,val deliveredOrders:Int,val deliveredValueXaf:String,val next:String)
+data class TwinEnvironment(val metric:String,val unit:String,val source:String,val count:Int,val declaredTotal:String)
+data class TwinCrossWave(val counts:Map<String,Int>,val environment:List<TwinEnvironment>,val verified:Boolean=false)
+data class FarmTwinSnapshot(val plots:Int,val activeCycles:Int,val unallocatedHarvestG:String,val reservedOrders:Int,val deliveredOrders:Int,val deliveredValueXaf:String,val next:String,val crossWave:TwinCrossWave=TwinCrossWave(emptyMap(),emptyList()))
 object Commerce {
     private val max=BigInteger.valueOf(9007199254740991L)
     private val thousand=BigInteger.valueOf(1000)
@@ -108,6 +110,16 @@ object Commerce {
         }
         return FarmResult(s.copy(offers=offers,orders=orders,outbox=s.outbox+c))
     }
+    fun crossWaveSummary(s:FarmState,farmId:String):TwinCrossWave{
+        val rows=s.nativeCrossWaveLinks.filter{it.farmId==farmId}
+        val counts=listOf("transportProof","batchEvidence","environmentMeasure","financeReview","studyEvidence","coachReview","labReview").associateWith{k->rows.count{it.kind==k}}
+        val environment=mutableListOf<TwinEnvironment>()
+        for((metric,unit) in listOf("water" to "ml","energy" to "Wh","waste" to "g","fuel" to "ml"))for(source in listOf("measured_declared","estimated")){
+            val values=rows.filter{it.kind=="environmentMeasure"&&it.metric==metric&&it.unit==unit&&it.source==source}
+            if(values.isNotEmpty())environment.add(TwinEnvironment(metric,unit,source,values.size,values.fold(java.math.BigInteger.ZERO){n,x->n+java.math.BigInteger.valueOf(x.quantity?:0)}.toString()))
+        }
+        return TwinCrossWave(counts,environment)
+    }
     fun twin(s:FarmState,farmId:String):FarmTwinSnapshot? {
         if(s.farms.none{it.id==farmId})return null
         val plots=s.plots.count{it.farmId==farmId}
@@ -117,6 +129,6 @@ object Commerce {
         val reserved=s.orders.count{it.farmId==farmId&&it.state in setOf("reserved","partial")}
         val delivered=s.orders.filter{it.farmId==farmId&&deliveredG(it)>0}
         val next=when{plots==0->"Créer une parcelle";active==0&&harvests.isEmpty()->"Ouvrir un cycle";reserved>0->"Préparer la livraison réservée";available.signum()>0->"Préparer une offre de récolte";else->"Mettre à jour le journal agricole"}
-        return FarmTwinSnapshot(plots,active,available.toString(),reserved,delivered.size,sum(delivered.map{deliveredXaf(it)}).toString(),next)
+        return FarmTwinSnapshot(plots,active,available.toString(),reserved,delivered.size,sum(delivered.map{deliveredXaf(it)}).toString(),next,crossWaveSummary(s,farmId))
     }
 }

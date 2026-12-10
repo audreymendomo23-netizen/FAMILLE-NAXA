@@ -69,7 +69,7 @@ export function applyProduction(s,c){
    row={kind,cycleId:cy.id,targetId:link.id,stage:project.stage,summary:cycleCostSummary(s,c.farmId,cy.id),note:p.note.trim(),automaticAdvance:false};
   }else{
    const e=own('experiments').find(x=>x.id===p.targetId&&x.status==='closed'&&x.cycleId===cy?.id);
-   const m=own('measurements').filter(x=>x.experimentId===e?.id);
+   const m=own('fieldTrials').filter(x=>x.experimentId===e?.id&&x.mode==='declared_measurement'&&x.date<=e.closedDate);
    if(!cy||!e||!e.closedDate||p.date<e.closedDate||!['control','variant'].every(a=>m.filter(x=>x.arm===a).length>=2)||duplicate(e.id))return no('INVALID_LAB_REVIEW');
    row={kind,cycleId:cy.id,targetId:e.id,controlCount:m.filter(x=>x.arm==='control').length,variantCount:m.filter(x=>x.arm==='variant').length,note:p.note.trim(),scientificValidation:false,productionEffect:false};
   }

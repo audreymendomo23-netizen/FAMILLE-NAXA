@@ -82,6 +82,9 @@ private fun commerceId()=UUID.randomUUID().toString()
             Text(farm.name,style=MaterialTheme.typography.titleLarge);Text("Parcelles : "+t.plots+" · Cycles actifs : "+t.activeCycles)
             Text("Récoltes non affectées : "+t.unallocatedHarvestG+" g")
             Text("Valeur déclarée livrée : "+t.deliveredValueXaf+" FCFA — revenu non vérifié")
+            val labels=mapOf("transportProof" to "Preuves transport","batchEvidence" to "Preuves transformation","environmentMeasure" to "Relevés environnement","financeReview" to "Bilans financiers locaux","studyEvidence" to "Formations liées","coachReview" to "Bilans Coach","labReview" to "Expériences liées")
+            t.crossWave.counts.forEach{(key,count)->Text((labels[key]?:key)+" : "+count)}
+            t.crossWave.environment.forEach{e->Text((mapOf("water" to "Eau","energy" to "Énergie","waste" to "Déchets","fuel" to "Carburant")[e.metric]?:e.metric)+" : "+e.declaredTotal+" "+e.unit+" · "+(if(e.source=="estimated")"estimations" else "mesures déclarées")+" · somme historique non vérifiée ("+e.count+" relevés)")}
             Text("Pointages locaux : "+NativeWorkforce.minutes(s,farm.id)+" min · "+s.nativeAttendance.count{it.farmId==farm.id}+" relevés")
             Text("Achats réceptionnés : "+s.nativePurchases.count{it.farmId==farm.id&&it.received})
             Text("Dossiers Doctor ouverts : "+s.nativeCare.count{x->x.farmId==farm.id&&s.nativeCareClosures.none{it.farmId==farm.id&&it.caseId==x.id}})
