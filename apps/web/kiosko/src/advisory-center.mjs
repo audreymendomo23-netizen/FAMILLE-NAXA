@@ -18,3 +18,11 @@ export async function readAdvice(s,invoke){
  if(r?.org_id!==s.orgId||r.app_id!==s.appId||r.site_id!==s.siteId||r.actor!==s.userId||r.basis!=='declared_unverified'||r.mode!=='deterministic_read_only'||r.external_model!==false||r.payment_authority!==false||r.balance_authority!==false||r.rights_authority!==false||!day(r.period_from)||!day(r.period_to)||r.period_from>r.period_to||!Array.isArray(r.signals)||r.signals.length>Object.keys(advisoryRules).length||new Set(r.signals).size!==r.signals.length||!r.signals.includes('profit_unconfirmed')||r.signals.some(x=>typeof x!=='string'||!Object.hasOwn(advisoryRules,x)))throw Error('INVALID_ADVICE');
  return {from:r.period_from,to:r.period_to,rows:r.signals.map(code=>({code,action:advisoryRules[code][0],reason:advisoryRules[code][1]}))};
 }
+
+export async function readModelAdvice(s,consent,fetcher=fetch){
+ if(consent!==true||![s.orgId,s.appId,s.siteId,s.userId].every(uuid))throw Error('INVALID_SCOPE');
+ const resp=await fetcher('/api/advisor',{method:'POST',credentials:'same-origin',redirect:'error',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({org_id:s.orgId,app_id:s.appId,site_id:s.siteId,consent:true})});
+ if(!resp.ok)throw Error('MODEL_UNAVAILABLE');const r=await resp.json();
+ if(r?.org_id!==s.orgId||r.app_id!==s.appId||r.site_id!==s.siteId||r.actor!==s.userId||r.mode!=='model_prioritized_read_only'||r.payment_authority!==false||r.balance_authority!==false||r.rights_authority!==false||!day(r.from)||!day(r.to)||r.from>r.to||!Array.isArray(r.rows)||r.rows.length>Object.keys(advisoryRules).length||!r.rows.some(x=>x.code==='profit_unconfirmed')||new Set(r.rows.map(x=>x.code)).size!==r.rows.length||r.rows.some(x=>!Object.hasOwn(advisoryRules,x.code)||x.action!==advisoryRules[x.code][0]||x.reason!==advisoryRules[x.code][1]))throw Error('INVALID_MODEL_ADVICE');
+ return {from:r.from,to:r.to,rows:r.rows.map(x=>({code:x.code,action:x.action,reason:x.reason}))};
+}
