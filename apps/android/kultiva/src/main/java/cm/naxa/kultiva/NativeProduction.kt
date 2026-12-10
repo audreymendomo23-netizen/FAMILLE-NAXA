@@ -1,16 +1,42 @@
 package cm.naxa.kultiva
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.*
+import kotlin.math.*
 @Serializable data class NativeLandDeclaration(val id:String,val farmId:String,val plotId:String,val status:String,val date:String,val reference:String)
-@Serializable data class NativeVarietyDeclaration(val id:String,val farmId:String,val cycleId:String,val crop:String,val variety:String,val supplier:String,val seedLot:String,val expiry:String,val date:String,val reference:String)
+@Serializable data class NativeVarietyDeclaration(val id:String,val farmId:String,val cycleId:String,val crop:String,val variety:String,val supplier:String,val seedLot:String,val expiry:String,val date:String,val reference:String,val previousId:String?=null,val version:Int=1)
+@Serializable data class NativeLandDocument(val id:String,val farmId:String,val plotId:String,val landId:String,val documentKind:String,val documentAlias:String,val validUntil:String?,val declaredAreaM2:Long,val boundaryVersion:Int,val estimatedAreaM2:Long?,val date:String,val reference:String,val verified:Boolean=false)
 @Serializable data class NativeRotation(val id:String,val farmId:String,val plotId:String,val previousCycleId:String,val nextCrop:String,val action:String,val date:String,val reference:String)
 @Serializable data class NativeCapture(val id:String,val farmId:String,val zone:String,val species:String,val quantityG:Long,val iceG:Long,val date:String,val reference:String,val authorizationVerified:Boolean=false)
 @Serializable data class NativeCaptureCold(val id:String,val farmId:String,val captureId:String,val temperatureDeciC:Long,val date:String,val reference:String)
+@Serializable data class NativeBoundary(val id:String,val farmId:String,val points:List<List<Double>>,val areaM2:Long,val source:String,val version:Int,val surveyVerified:Boolean=false)
 object NativeProduction{
+ fun boundary(raw:String):Pair<List<List<Double>>,Long>?=runCatching {
+  if(raw.length>20000)return null
+  val ring=Json.parseToJsonElement(raw).jsonArray.map{row->row.jsonArray.map{p->if(p.jsonPrimitive.isString)return null;p.jsonPrimitive.double}}.toMutableList()
+  if(ring.size !in 3..200||ring.any{it.size!=2||it.any{n->!n.isFinite()}||abs(it[0])>180||abs(it[1])>80})return null
+  if(ring.size>3&&ring.first()==ring.last())ring.removeAt(ring.lastIndex)
+  val n=ring.size;if(n<3||ring.distinct().size!=n||ring.maxOf{it[0]}-ring.minOf{it[0]}>0.5||ring.maxOf{it[1]}-ring.minOf{it[1]}>0.5)return null
+  fun cross(a:List<Double>,b:List<Double>,c:List<Double>)=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])
+  fun on(a:List<Double>,b:List<Double>,c:List<Double>)=abs(cross(a,b,c))<1e-14&&c[0]>=min(a[0],b[0])-1e-12&&c[0]<=max(a[0],b[0])+1e-12&&c[1]>=min(a[1],b[1])-1e-12&&c[1]<=max(a[1],b[1])+1e-12
+  for(i in 0 until n)for(j in i+1 until n){if(j==i+1||i==0&&j==n-1)continue;val a=ring[i];val b=ring[(i+1)%n];val c=ring[j];val d=ring[(j+1)%n];if(cross(a,b,c)*cross(a,b,d)<0&&cross(c,d,a)*cross(c,d,b)<0||on(a,b,c)||on(a,b,d)||on(c,d,a)||on(c,d,b))return null}
+  val rad=PI/180;val lat=ring.map{it[1]}.average()*rad;val local=ring.map{listOf((it[0]-ring[0][0])*rad*6371008.8*cos(lat),(it[1]-ring[0][1])*rad*6371008.8)}
+  val twice=(0 until n).sumOf{i->val a=local[i];val b=local[(i+1)%n];a[0]*b[1]-b[0]*a[1]};val area=floor(abs(twice)/2+0.5).toLong()
+  if(area<1)return null
+  (ring+listOf(ring.first())) to area
+ }.getOrNull()
+ fun currentVarieties(s:FarmState,farmId:String,cycleId:String):List<NativeVarietyDeclaration>{val rows=s.nativeVarieties.filter{it.farmId==farmId&&it.cycleId==cycleId};return rows.filter{x->rows.none{it.previousId==x.id}}}
+ fun applyBoundary(s:FarmState,c:FarmCommand):FarmResult{
+  val p=s.plots.find{it.id==c.entityId&&it.farmId==c.farmId}?:return FarmResult(null,"INVALID_BOUNDARY")
+  val prev=s.nativeBoundaries.find{it.id==p.id&&it.farmId==c.farmId};val result=boundary(c.name)?:return FarmResult(null,"INVALID_BOUNDARY")
+  if(c.structure!="confirmed"||c.type !in setOf("manual","gps_declared")||c.expectedVersion!=(prev?.version?:0)||c.expectedVersion==Int.MAX_VALUE)return FarmResult(null,"INVALID_BOUNDARY")
+  val row=NativeBoundary(p.id,c.farmId,result.first,result.second,c.type,c.expectedVersion+1)
+  return FarmResult(s.copy(nativeBoundaries=s.nativeBoundaries.filterNot{it.id==p.id&&it.farmId==c.farmId}+row,outbox=s.outbox+c))
+ }
  private const val MAX=9007199254740991L
  private fun label(x:String)=x.trim().length in 1..120
  fun apply(s:FarmState,c:FarmCommand):FarmResult{
   fun no()=FarmResult(null,"INVALID_PRODUCTION_DECLARATION")
-  if(c.expectedVersion!=0||s.farms.none{it.id==c.farmId}||!Agriculture.date(c.date)||!label(c.reference))return no()
+  if((c.kind!="production.varietyRevise"&&c.expectedVersion!=0)||s.farms.none{it.id==c.farmId}||!Agriculture.date(c.date)||!label(c.reference))return no()
   val p=s.plots.find{it.id==c.plotId&&it.farmId==c.farmId};val cy=s.cycles.find{it.id==c.cycleId&&it.farmId==c.farmId}
   fun duplicate(id:String,farmId:String,ref:String)=id==c.entityId||farmId==c.farmId&&ref.equals(c.reference.trim(),ignoreCase=true)
   val next=when(c.kind){
@@ -18,6 +44,15 @@ object NativeProduction{
     s.copy(nativeLandDeclarations=s.nativeLandDeclarations+NativeLandDeclaration(c.entityId,c.farmId,p.id,c.type,c.date,c.reference.trim()))}
    "production.variety"->{if(cy==null||cy.end!=null||c.date<cy.start||!label(c.name)||!label(c.buyerAlias)||!label(c.lotId)||!Agriculture.date(c.crop)||c.crop<c.date||s.nativeVarieties.any{duplicate(it.id,it.farmId,it.reference)||it.farmId==c.farmId&&it.cycleId==cy.id&&it.seedLot.equals(c.lotId.trim(),ignoreCase=true)})return no()
     s.copy(nativeVarieties=s.nativeVarieties+NativeVarietyDeclaration(c.entityId,c.farmId,cy.id,cy.crop,c.name.trim(),c.buyerAlias.trim(),c.lotId.trim(),c.crop,c.date,c.reference.trim()))}
+   "production.landDocument"->{
+    val land=s.nativeLandDeclarations.find{it.id==c.lotId&&it.farmId==c.farmId&&it.plotId==p?.id}?:return no()
+    val b=s.nativeBoundaries.find{it.id==p?.id&&it.farmId==c.farmId}
+    if(p==null||c.date<land.date||c.structure!="confirmed"||c.type !in setOf("title","lease","partnership","other")||!label(c.name)||c.crop.isNotEmpty()&&(!Agriculture.date(c.crop)||c.crop<c.date)||c.studioValue!=(b?.version?:0).toLong()||s.nativeLandDocuments.any{duplicate(it.id,it.farmId,it.reference)})return no()
+    s.copy(nativeLandDocuments=s.nativeLandDocuments+NativeLandDocument(c.entityId,c.farmId,p.id,land.id,c.type,c.name.trim(),c.crop.takeIf{it.isNotEmpty()},p.areaM2,b?.version?:0,b?.areaM2,c.date,c.reference.trim()))}
+   "production.varietyRevise"->{
+    val prev=currentVarieties(s,c.farmId,c.cycleId).find{it.id==c.lotId}?:return no()
+    if(cy==null||cy.end!=null||c.expectedVersion!=prev.version||prev.version==Int.MAX_VALUE||c.date<prev.date||c.structure!="confirmed"||!label(c.name)||!label(c.buyerAlias)||!Agriculture.date(c.crop)||c.crop<c.date||s.nativeVarieties.any{duplicate(it.id,it.farmId,it.reference)})return no()
+    s.copy(nativeVarieties=s.nativeVarieties+NativeVarietyDeclaration(c.entityId,c.farmId,cy.id,cy.crop,c.name.trim(),c.buyerAlias.trim(),prev.seedLot,c.crop,c.date,c.reference.trim(),prev.id,prev.version+1))}
    "production.rotation"->{if(p==null||cy==null||cy.plotId!=p.id||cy.end==null||c.date<cy.end||!label(c.crop)||c.type !in setOf("rotation","compost","agroforestry","erosion")||s.nativeRotations.any{duplicate(it.id,it.farmId,it.reference)||it.farmId==c.farmId&&it.plotId==p.id&&it.previousCycleId==cy.id&&it.action==c.type})return no()
     s.copy(nativeRotations=s.nativeRotations+NativeRotation(c.entityId,c.farmId,p.id,cy.id,c.crop.trim(),c.type,c.date,c.reference.trim()))}
    "production.capture"->{if(!label(c.name)||!label(c.crop)||c.studioValue !in 1..MAX||c.studioSecond !in 0..MAX||c.structure!="confirmed"||s.nativeCaptures.any{duplicate(it.id,it.farmId,it.reference)})return no()

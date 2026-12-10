@@ -13,7 +13,7 @@ export function mountSupply(host,s,commit,enabled){
  const card=(d,t,b)=>{const x=el('section');x.className='panel';x.append(el('h2',t),el('p',b));d.append(x)};
  let d=section('Cartographie des parcelles');
  d.append(el('p','Coordonnées WGS84 manuelles, longitude puis latitude. Calcul estimatif hors ligne, sans carte de fond ni relevé cadastral.'));
- if(s.plots.length)form(d,'Délimiter une parcelle',[['plotId','Parcelle',opts(s.plots,x=>x.name)],['points','Coordonnées JSON [[lon,lat],…]','textarea'],['consent','Consentement',[['yes','Oui'],['no','Non']]]],v=>{const p=s.plots.find(x=>x.id===v.plotId),b=n.boundaries.find(x=>x.id===p.id&&x.farmId===p.farmId);return send('boundary.set',p.farmId,p.id,{points:JSON.parse(v.points),source:'manual',consent:v.consent==='yes'},b?.version??0)});
+ if(s.plots.length)form(d,'Délimiter une parcelle',[['plotId','Parcelle',opts(s.plots,x=>x.name)],['points','Coordonnées JSON [[lon,lat],…]','textarea'],['source','Origine des coordonnées',[['manual','Manuelle'],['gps_declared','GPS déclaré']]],['consent','Consentement',[['yes','Oui'],['no','Non']]]],v=>{const p=s.plots.find(x=>x.id===v.plotId),b=n.boundaries.find(x=>x.id===p.id&&x.farmId===p.farmId);return send('boundary.set',p.farmId,p.id,{points:JSON.parse(v.points),source:v.source,consent:v.consent==='yes'},b?.version??0)});
  for(const b of n.boundaries)card(d,s.plots.find(x=>x.id===b.id)?.name??'Parcelle',b.areaM2+' m² estimés · non cadastral');
  d=section('Transformation, qualité et traçabilité');
  const lots=s.events.filter(x=>x.type==='harvest').map(x=>lotAvailability(s,x.farmId,x.id)).filter(x=>x&&x.availableG>0);

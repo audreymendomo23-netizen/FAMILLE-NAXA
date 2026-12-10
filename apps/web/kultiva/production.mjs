@@ -11,8 +11,9 @@ export function rotationSummary(s,farmId,plotId){
  const history=s.cycles.filter(x=>x.farmId===farmId&&x.plotId===plotId).slice().sort((a,b)=>a.start.localeCompare(b.start));
  return {history:history.map(x=>({cycleId:x.id,crop:x.crop,start:x.start,end:x.end??null})),plans:(s.rotations??[]).filter(x=>x.farmId===farmId&&x.plotId===plotId),assessment:'not_assessed'};
 }
+export function currentVarieties(s,farmId,cycleId){const rows=(s.varietyDeclarations??[]).filter(x=>x.farmId===farmId&&x.cycleId===cycleId);return rows.filter(x=>!rows.some(y=>y.previousId===x.id))}
 export function applyProduction(s,c){
- if(s?.schema!==1||![c?.id,c?.farmId,c?.entityId].every(id)||c.expectedVersion!==0)return no('INVALID_COMMAND');
+ if(s?.schema!==1||![c?.id,c?.farmId,c?.entityId].every(id)||!Number.isSafeInteger(c.expectedVersion)||c.expectedVersion<0||(c.kind!=='production.varietyRevise'&&c.expectedVersion!==0))return no('INVALID_COMMAND');
  const old=s.outbox.find(x=>x.id===c.id);if(old)return JSON.stringify(stable(old.command))===JSON.stringify(stable(c))?{ok:true,state:s,duplicate:true}:no('EVENT_ID_COLLISION');
  const p=c.payload??{},own=(k)=>(s[k]??[]).filter(x=>x.farmId===c.farmId);
  if(!s.farms.some(x=>x.id===c.farmId)||!day(p.date)||!label(p.reference))return no('INVALID_DECLARATION');
@@ -23,6 +24,14 @@ export function applyProduction(s,c){
  }else if(c.kind==='production.variety'){
   k='varietyDeclarations';if(!cy||cy.status!=='active'||p.date<cy.start||!label(p.variety)||!label(p.supplier)||!label(p.seedLot)||!day(p.expiry)||p.expiry<p.date||own(k).some(x=>x.cycleId===cy.id&&same(x.seedLot,p.seedLot)))return no('INVALID_VARIETY');
   row={cycleId:cy.id,crop:cy.crop,variety:p.variety.trim(),supplier:p.supplier.trim(),seedLot:p.seedLot.trim(),expiry:p.expiry};
+ }else if(c.kind==='production.landDocument'){
+  k='landDocuments';const land=own('landDeclarations').find(x=>x.id===p.landId&&x.plotId===plot?.id);const b=(s.boundaries??[]).find(x=>x.farmId===c.farmId&&x.id===plot?.id);
+  if(!plot||!land||p.date<land.date||p.confirm!==true||!['title','lease','partnership','other'].includes(p.documentKind)||!label(p.documentAlias)||(p.validUntil!==undefined&&p.validUntil!==''&&(!day(p.validUntil)||p.validUntil<p.date))||p.boundaryVersion!==(b?.version??0))return no('INVALID_LAND_DOCUMENT');
+  row={plotId:plot.id,landId:land.id,documentKind:p.documentKind,documentAlias:p.documentAlias.trim(),validUntil:p.validUntil||null,declaredAreaM2:plot.areaM2,boundaryVersion:b?.version??0,estimatedAreaM2:b?.areaM2??null,verified:false};
+ }else if(c.kind==='production.varietyRevise'){
+  k='varietyDeclarations';const prev=currentVarieties(s,c.farmId,p.cycleId).find(x=>x.id===p.previousId);
+  if(!cy||cy.status!=='active'||!prev||c.expectedVersion!==(prev.version??1)||!Number.isSafeInteger(c.expectedVersion+1)||p.date<prev.date||p.confirm!==true||!label(p.variety)||!label(p.supplier)||!day(p.expiry)||p.expiry<p.date)return no('INVALID_VARIETY_REVISION');
+  row={cycleId:cy.id,crop:cy.crop,variety:p.variety.trim(),supplier:p.supplier.trim(),seedLot:prev.seedLot,expiry:p.expiry,previousId:prev.id,version:c.expectedVersion+1};
  }else if(c.kind==='production.rotation'){
   k='rotations';const prev=cy;
   if(!plot||!prev||prev.plotId!==plot.id||prev.status!=='closed'||!day(prev.end)||p.date<prev.end||!label(p.nextCrop)||!['rotation','compost','agroforestry','erosion'].includes(p.action)||own(k).some(x=>x.plotId===plot.id&&x.previousCycleId===prev.id&&x.action===p.action))return no('INVALID_ROTATION');
