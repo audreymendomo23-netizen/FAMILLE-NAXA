@@ -16,7 +16,7 @@ export function rotationSummary(s,farmId,plotId){
 }
 export function currentVarieties(s,farmId,cycleId){const rows=(s.varietyDeclarations??[]).filter(x=>x.farmId===farmId&&x.cycleId===cycleId);return rows.filter(x=>!rows.some(y=>y.previousId===x.id))}
 export function waterBudget(s,plan){const used=(s.irrigations??[]).filter(x=>x.farmId===plan.farmId&&x.cycleId===plan.cycleId&&x.date>=plan.date&&x.date<=plan.until).reduce((n,x)=>n+BigInt(x.ml),0n);return {usedMl:used.toString(),remainingMl:(BigInt(plan.quantity)-used).toString(),assessment:'not_assessed'}}
-export function preventionStatus(s,x,asOf){if(!day(asOf))return 'date_required';if((s.healthLinks??[]).some(y=>y.farmId===x.farmId&&y.kind==='preventionDone'&&y.targetId===x.id))return 'completed_declared';return asOf>x.until?'overdue_local':'planned_local'}
+export function preventionStatus(s,x,asOf){if(!day(asOf))return 'date_required';if((s.healthLinks??[]).some(y=>y.farmId===x.farmId&&y.kind==='preventionDone'&&y.targetId===x.id&&y.date<=asOf))return 'completed_declared';return asOf>x.until?'overdue_local':'planned_local'}
 export function applyProduction(s,c){
  if(s?.schema!==1||![c?.id,c?.farmId,c?.entityId].every(id)||!Number.isSafeInteger(c.expectedVersion)||c.expectedVersion<0||(c.kind!=='production.varietyRevise'&&c.expectedVersion!==0))return no('INVALID_COMMAND');
  const old=s.outbox.find(x=>x.id===c.id);if(old)return JSON.stringify(stable(old.command))===JSON.stringify(stable(c))?{ok:true,state:s,duplicate:true}:no('EVENT_ID_COLLISION');
