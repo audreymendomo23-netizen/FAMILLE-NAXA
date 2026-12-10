@@ -7,7 +7,7 @@ export function validateArgs(operation,args){
  for(const [k,t] of Object.entries(fields)){
   if(!Object.hasOwn(args,k))throw Error('INVALID_ARGS');const v=args[k];
   if(v===null&&nullableFields.includes(operation+':'+k))continue;
-  if(t==='uuid'?!uuid.test(typeof v==='string'?v:''):t==='bigint'||t==='integer'?!Number.isSafeInteger(v):t==='boolean'?typeof v!=='boolean':typeof v!=='string'||v.length>2000)throw Error('INVALID_ARGS');
+  if(t==='uuid'?!uuid.test(typeof v==='string'?v:''):t==='bigint'||t==='integer'?!Number.isSafeInteger(v):t==='boolean'?typeof v!=='boolean':typeof v!=='string'||(operation==='support_send_message'&&k==='p_attachment'?new TextEncoder().encode(v).length>4096:v.length>2000))throw Error('INVALID_ARGS');
  }
  return args;
 }
