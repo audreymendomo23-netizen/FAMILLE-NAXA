@@ -24,6 +24,21 @@ begin
  if p_operation is distinct from 'workspace_context' and auth.uid() is distinct from p_actor then raise exception 'scope_denied' using errcode='42501';end if;
  if p_args is null or jsonb_typeof(p_args)<>'object' or octet_length(p_args::text)>16384 then raise exception 'invalid_args' using errcode='22023';end if;
  case p_operation
+ when 'support_agent_context' then
+  if (select count(*) from jsonb_object_keys(p_args))<>0 then raise exception 'invalid_args' using errcode='22023';end if;
+  return kiosko_private.support_agent_context();
+ when 'support_agent_queue' then
+  if (select count(*) from jsonb_object_keys(p_args))<>3 or not p_args ?& array['p_org','p_app','p_site'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if jsonb_typeof(p_args->'p_org')<>'string' or jsonb_typeof(p_args->'p_app')<>'string' or jsonb_typeof(p_args->'p_site')<>'string' then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.support_agent_queue((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid);
+ when 'support_transition' then
+  if (select count(*) from jsonb_object_keys(p_args))<>8 or not p_args ?& array['p_org','p_app','p_site','p_id','p_ticket','p_from','p_to','p_reason'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if jsonb_typeof(p_args->'p_org')<>'string' or jsonb_typeof(p_args->'p_app')<>'string' or jsonb_typeof(p_args->'p_site')<>'string' or jsonb_typeof(p_args->'p_id')<>'string' or jsonb_typeof(p_args->'p_ticket')<>'string' or jsonb_typeof(p_args->'p_from')<>'string' or jsonb_typeof(p_args->'p_to')<>'string' or jsonb_typeof(p_args->'p_reason')<>'string' then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.support_transition((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_id')::uuid,(p_args->>'p_ticket')::uuid,(p_args->>'p_from')::text,(p_args->>'p_to')::text,(p_args->>'p_reason')::text);
+ when 'support_timeline' then
+  if (select count(*) from jsonb_object_keys(p_args))<>4 or not p_args ?& array['p_org','p_app','p_site','p_ticket'] then raise exception 'invalid_args' using errcode='22023';end if;
+  if jsonb_typeof(p_args->'p_org')<>'string' or jsonb_typeof(p_args->'p_app')<>'string' or jsonb_typeof(p_args->'p_site')<>'string' or jsonb_typeof(p_args->'p_ticket')<>'string' then raise exception 'invalid_arg_type' using errcode='22023';end if;
+  return kiosko_private.support_timeline((p_args->>'p_org')::uuid,(p_args->>'p_app')::uuid,(p_args->>'p_site')::uuid,(p_args->>'p_ticket')::uuid);
  when 'attach_service_draft_evidence' then
   if (select count(*) from jsonb_object_keys(p_args))<>6 or not p_args ?& array['p_org','p_app','p_site','p_id','p_draft','p_reference'] then raise exception 'invalid_args' using errcode='22023';end if;
   if jsonb_typeof(p_args->'p_org') <> 'string' or jsonb_typeof(p_args->'p_app') <> 'string' or jsonb_typeof(p_args->'p_site') <> 'string' or jsonb_typeof(p_args->'p_id') <> 'string' or jsonb_typeof(p_args->'p_draft') <> 'string' or jsonb_typeof(p_args->'p_reference') <> 'string' then raise exception 'invalid_arg_type' using errcode='22023';end if;
