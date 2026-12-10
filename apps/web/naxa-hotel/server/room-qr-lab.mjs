@@ -6,7 +6,7 @@ const id=x=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{
 const hash=x=>createHash('sha256').update(x).digest('hex');
 const denied=reason=>({status:'denied',reason});
 // Isolated server-side candidate: caller provides trusted room/actor, never HTTP input.
-export function openRoomQrLab({filename,clock=Date.now}={}){
+export function openRoomQrLab({filename,clock=Date.now,resolveCatalogue}={}){
  const db=new DatabaseSync(filename);db.exec('PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS qr(org TEXT NOT NULL,site TEXT NOT NULL,room TEXT NOT NULL,version INTEGER NOT NULL,digest TEXT UNIQUE,status TEXT NOT NULL,expires INTEGER NOT NULL,PRIMARY KEY(org,site,room)); CREATE TABLE IF NOT EXISTS qr_audit(event TEXT PRIMARY KEY,org TEXT NOT NULL,site TEXT NOT NULL,room TEXT NOT NULL,version INTEGER NOT NULL,actor TEXT NOT NULL,action TEXT NOT NULL,at INTEGER NOT NULL)');
  return {
   change({room,actor,event}={}){
@@ -23,6 +23,7 @@ export function openRoomQrLab({filename,clock=Date.now}={}){
     db.exec('COMMIT');return {status:'committed',version,...(token?{token}:{})};
    }catch(e){db.exec('ROLLBACK');throw e}
   },
+  resolvePublic(token){if(typeof resolveCatalogue!=='function'||typeof token!=='string'||!/^[A-Za-z0-9_-]{43}$/.test(token))return denied('UNKNOWN_PORTAL');const r=db.prepare('SELECT * FROM qr WHERE digest=?').get(hash(token));if(!r||r.status!=='active'||r.expires<=clock())return denied('UNKNOWN_PORTAL');const ctx=resolveCatalogue({organizationId:r.org,siteId:r.site,roomId:r.room});if(!ctx||ctx.hotel?.organizationId!==r.org||ctx.hotel?.siteId!==r.site)return denied('UNKNOWN_PORTAL');const result=this.resolve({token,...ctx});return result.status==='public_catalogue'?{...result,establishment:typeof ctx.hotel.publicName==='string'&&ctx.hotel.publicName.length<=120?ctx.hotel.publicName:null}:result},
   resolve({token,hotel,internal,external}={}){
    if(typeof token!=='string'||!/^[A-Za-z0-9_-]{43}$/.test(token)||!hotel)return denied('UNKNOWN_PORTAL');
    const r=db.prepare('SELECT * FROM qr WHERE digest=?').get(hash(token));if(!r)return denied('UNKNOWN_PORTAL');

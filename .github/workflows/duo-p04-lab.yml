@@ -11,6 +11,7 @@ on:
       - 'packages/core-web/src/operations/duo-notification-delivery-lab.mjs'
       - 'packages/core-web/src/operations/duo-identity-postgres.mjs'
       - 'apps/web/naxa-hotel/server/room-qr-lab.mjs'
+      - 'apps/web/naxa-hotel/server/licence-p04-lab.mjs'
       - 'apps/web/naxa-hotel/server/booking-p04-lab.mjs'
       - 'apps/web/naxa-hotel/server/calendar-p04-lab.mjs'
       - 'apps/web/naxa-hotel/src/partner-catalogue-p04.mjs'

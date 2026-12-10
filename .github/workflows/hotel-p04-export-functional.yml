@@ -1,0 +1,46 @@
+name: HOTEL — independent PDF and Excel reading
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/web/naxa-hotel/test/p04-export-fixture.mjs'
+      - 'apps/web/naxa-hotel/server/report-*-engine.mjs'
+      - 'apps/web/naxa-hotel/server/report-p04-formats.mjs'
+      - '.github/workflows/hotel-p04-export-functional.yml'
+permissions:
+  contents: read
+jobs:
+  documents:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils python3-openpyxl
+      - run: |
+          set -euo pipefail
+          node apps/web/naxa-hotel/test/p04-export-fixture.mjs /tmp/hotel-exports
+          pdfinfo /tmp/hotel-exports/rapport.pdf
+          pdftotext /tmp/hotel-exports/rapport.pdf /tmp/hotel-exports/rapport.txt
+          /usr/bin/python3 - <<'PY'
+          from pathlib import Path
+          from openpyxl import load_workbook
+          p=Path('/tmp/hotel-exports')
+          text=(p/'rapport.txt').read_text()
+          for expected in ['Hotel Lab Akwa','2026-12-09','1250']:
+              assert expected in text, text
+          assert 'PRIVATE_FIXTURE' not in text
+          book=load_workbook(p/'rapport.xlsx',read_only=True,data_only=False)
+          rows=list(book.active.values)
+          assert ('Etablissement','Hotel Lab Akwa') in rows
+          assert ('Date','2026-12-09') in rows
+          assert ('Impayes (FCFA)',1250) in rows
+          assert 'PRIVATE_FIXTURE' not in str(rows)
+          assert not any(c.data_type=='f' for row in book.active.iter_rows() for c in row)
+          print('PASS: independent Poppler and openpyxl readers')
+          PY
