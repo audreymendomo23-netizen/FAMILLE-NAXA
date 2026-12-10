@@ -34,3 +34,18 @@ test('BULK5 live advice provides reason for every signal and cannot request writ
  let calls=[];const advice=await readAdvice(bs,async(op,p)=>{calls.push([op,p]);return r});assert.equal(advice.rows.length,3);assert.ok(advice.rows.every(x=>x.action&&x.reason));assert.deepEqual(calls,[['advisor_snapshot',{p_org:bs.orgId,p_app:bs.appId,p_site:bs.siteId}]]);
  for(const patch of [{actor:bu(9)},{site_id:bu(9)},{payment_authority:true},{balance_authority:true},{rights_authority:true},{external_model:true},{signals:['unknown','profit_unconfirmed']},{signals:['cost_missing']},{signals:['profit_unconfirmed','profit_unconfirmed']}])await assert.rejects(readAdvice(bs,async()=>({...r,...patch})));
 });
+
+test('BULK5 ticket conversation and inert text attachment verify exact scope and replay',async()=>{
+ const {prepareSupportMessage}=await import('../src/support-workflow.mjs');
+ const ticket=bu(5),event=bu(6),cmd=prepareSupportMessage(ticket,event,' Diagnostic ','trace.txt','ok');
+ const row={event_id:event,sender:'customer',body:'Diagnostic',attachment_name:'trace.txt',attachment_bytes:2,created_at:stamp};
+ const receipt={...base,...row,ticket_id:ticket,finance_access:false};const calls=[];
+ const bridge=createSupportWorkflow(bs,async(op,p)=>{calls.push([op,p]);return receipt});assert.deepEqual(await bridge.sendMessage(cmd),receipt);await bridge.sendMessage(cmd);assert.deepEqual(calls[0],calls[1]);
+ for(const patch of [{ticket_id:bu(9)},{actor:bu(9)},{body:'Changed'},{attachment_bytes:3},{finance_access:true},{attachment_text:'unexpected'}])await assert.rejects(createSupportWorkflow(bs,async()=>({...receipt,...patch})).sendMessage(cmd));
+ for(const name of ['../../bad.txt','bad.html','bad.exe','bad.txt.exe'])assert.throws(()=>prepareSupportMessage(ticket,event,'x',name,'x'));assert.throws(()=>prepareSupportMessage(ticket,event,'x','ok.txt','é'.repeat(2049)));
+ const snapshot={...base,ticket_id:ticket,party:'customer',finance_access:false,truncated:false,rows:[row]};assert.equal((await createSupportWorkflow(bs,async()=>snapshot).messages(ticket)).rows.length,1);
+ await assert.rejects(createSupportWorkflow(bs,async()=>({...snapshot,rows:[row,row]})).messages(ticket));await assert.rejects(createSupportWorkflow(bs,async()=>({...snapshot,site_id:bu(9)})).messages(ticket));
+ const file={...base,ticket_id:ticket,event_id:event,name:'trace.txt',content:'<script>inert text</script>',mime:'text/plain',finance_access:false};
+ assert.equal((await createSupportWorkflow(bs,async()=>file).attachment(ticket,event)).content,file.content);
+ await assert.rejects(createSupportWorkflow(bs,async()=>({...file,mime:'text/html'})).attachment(ticket,event));
+});
