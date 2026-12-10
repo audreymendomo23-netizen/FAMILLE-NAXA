@@ -310,4 +310,71 @@ begin
 end $body$;
 revoke all on function kiosko_private.security_camera_snapshot(uuid,uuid,uuid) from public,anon,authenticated;
 grant execute on function kiosko_private.security_camera_snapshot(uuid,uuid,uuid) to authenticated;
+
+-- Ticket conversation: bounded plain text only. Files are inert UTF-8 text; no HTML, URL or binary execution.
+create table kiosko_private.support_messages(
+ org_id uuid not null,app_id uuid not null,site_id uuid not null,event_id uuid not null,
+ ticket_id uuid not null references famille_core.support_tickets(id),actor uuid not null references auth.users(id),
+ sender text not null check(sender in ('customer','agent')),body text not null check(octet_length(body) between 1 and 2000),
+ attachment_name text not null default '',attachment_text text not null default '',
+ created_at timestamptz not null default clock_timestamp(),
+ primary key(org_id,app_id,event_id),foreign key(org_id,app_id,site_id) references kiosko_private.treasury(org_id,app_id,site_id),
+ check((attachment_name='' and attachment_text='') or (attachment_name ~ '^[A-Za-z0-9][A-Za-z0-9_.-]{0,59}[.]txt$' and octet_length(attachment_text) between 1 and 4096)));
+create index support_messages_ticket_time on kiosko_private.support_messages(org_id,app_id,site_id,ticket_id,created_at desc,event_id desc);
+alter table kiosko_private.support_messages enable row level security;
+revoke all on kiosko_private.support_messages from public,anon,authenticated;
+create function kiosko_private.support_party(p_org uuid,p_app uuid,p_site uuid,p_ticket uuid) returns text
+language plpgsql stable security definer set search_path=pg_catalog as $body$
+declare owner_id uuid;
+begin
+ select t.user_id into owner_id from kiosko_private.support_receipts r join famille_core.support_tickets t on t.id=r.event_id and t.user_id=r.actor and t.app_id=r.app_id and t.organization_id=r.org_id
+ where r.org_id=p_org and r.app_id=p_app and r.site_id=p_site and t.id=p_ticket and r.consent and t.deleted_at is null;
+ if not found or auth.uid() is null then raise exception 'scope_denied' using errcode='42501';end if;
+ if owner_id=auth.uid() and kiosko_private.authorized(p_org,p_app,p_site,false) then return 'customer';end if;
+ if owner_id<>auth.uid() and kiosko_private.support_agent_allowed(p_org,p_app,p_site) then return 'agent';end if;
+ raise exception 'scope_denied' using errcode='42501';
+end $body$;
+revoke all on function kiosko_private.support_party(uuid,uuid,uuid,uuid) from public,anon,authenticated;
+create function kiosko_private.support_send_message(p_org uuid,p_app uuid,p_site uuid,p_ticket uuid,p_id uuid,p_body text,p_filename text,p_attachment text) returns jsonb
+language plpgsql security definer set search_path=pg_catalog as $body$
+declare party text;t famille_core.support_tickets%rowtype;m kiosko_private.support_messages%rowtype;
+begin
+ party:=kiosko_private.support_party(p_org,p_app,p_site,p_ticket);
+ if p_id is null or p_body is null or octet_length(trim(p_body)) not between 1 and 2000 or p_filename is null or p_attachment is null or not ((p_filename='' and p_attachment='') or (p_filename ~ '^[A-Za-z0-9][A-Za-z0-9_.-]{0,59}[.]txt$' and octet_length(p_attachment) between 1 and 4096)) then raise exception 'invalid_message' using errcode='22023';end if;
+ select * into t from famille_core.support_tickets where id=p_ticket for update;
+ party:=kiosko_private.support_party(p_org,p_app,p_site,p_ticket);
+ select * into m from kiosko_private.support_messages where org_id=p_org and app_id=p_app and event_id=p_id;
+ if found then
+  if m.site_id<>p_site or m.ticket_id<>p_ticket or m.actor<>auth.uid() or m.sender<>party or m.body<>trim(p_body) or m.attachment_name<>p_filename or m.attachment_text<>p_attachment then raise exception 'event_conflict' using errcode='23505';end if;
+ else
+  if t.status not in ('open','in_progress','waiting_user') then raise exception 'ticket_not_open' using errcode='22023';end if;
+  if (select count(*) from kiosko_private.support_messages where org_id=p_org and app_id=p_app and site_id=p_site and ticket_id=p_ticket and actor=auth.uid() and created_at>clock_timestamp()-interval '1 minute')>=10 then raise exception 'message_rate_limit' using errcode='22023';end if;
+  insert into kiosko_private.support_messages(org_id,app_id,site_id,event_id,ticket_id,actor,sender,body,attachment_name,attachment_text)
+  values(p_org,p_app,p_site,p_id,p_ticket,auth.uid(),party,trim(p_body),p_filename,p_attachment) returning * into m;
+  update famille_core.support_tickets set updated_at=clock_timestamp() where id=p_ticket;
+  insert into famille_core.audit_events(app_id,organization_id,location_id,actor_id,action_code,entity_type,entity_id) values(p_app,p_org,p_site,auth.uid(),'kiosko_support_message','support_message',p_id::text);
+ end if;
+ return (to_jsonb(m)-'attachment_text')||jsonb_build_object('attachment_bytes',octet_length(m.attachment_text),'finance_access',false);
+end $body$;
+create function kiosko_private.support_messages_snapshot(p_org uuid,p_app uuid,p_site uuid,p_ticket uuid) returns jsonb
+language plpgsql stable security definer set search_path=pg_catalog as $body$
+declare party text;
+begin
+ party:=kiosko_private.support_party(p_org,p_app,p_site,p_ticket);
+ return jsonb_build_object('org_id',p_org,'app_id',p_app,'site_id',p_site,'actor',auth.uid(),'ticket_id',p_ticket,'party',party,'finance_access',false,
+ 'truncated',(select count(*)>50 from kiosko_private.support_messages where org_id=p_org and app_id=p_app and site_id=p_site and ticket_id=p_ticket),
+ 'rows',coalesce((select jsonb_agg(to_jsonb(q) order by q.created_at,q.event_id) from(select event_id,sender,body,attachment_name,octet_length(attachment_text) attachment_bytes,created_at from kiosko_private.support_messages where org_id=p_org and app_id=p_app and site_id=p_site and ticket_id=p_ticket order by created_at desc,event_id desc limit 50)q),'[]'::jsonb));
+end $body$;
+create function kiosko_private.support_attachment(p_org uuid,p_app uuid,p_site uuid,p_ticket uuid,p_id uuid) returns jsonb
+language plpgsql security definer set search_path=pg_catalog as $body$
+declare m kiosko_private.support_messages%rowtype;
+begin
+ perform kiosko_private.support_party(p_org,p_app,p_site,p_ticket);
+ select * into m from kiosko_private.support_messages where org_id=p_org and app_id=p_app and site_id=p_site and ticket_id=p_ticket and event_id=p_id and attachment_name<>'';
+ if not found then raise exception 'scope_denied' using errcode='42501';end if;
+ insert into famille_core.audit_events(app_id,organization_id,location_id,actor_id,action_code,entity_type,entity_id) values(p_app,p_org,p_site,auth.uid(),'kiosko_support_attachment_read','support_message',p_id::text);
+ return jsonb_build_object('org_id',p_org,'app_id',p_app,'site_id',p_site,'actor',auth.uid(),'ticket_id',p_ticket,'event_id',p_id,'name',m.attachment_name,'content',m.attachment_text,'mime','text/plain','finance_access',false);
+end $body$;
+revoke all on function kiosko_private.support_send_message(uuid,uuid,uuid,uuid,uuid,text,text,text),kiosko_private.support_messages_snapshot(uuid,uuid,uuid,uuid),kiosko_private.support_attachment(uuid,uuid,uuid,uuid,uuid) from public,anon,authenticated;
+grant execute on function kiosko_private.support_send_message(uuid,uuid,uuid,uuid,uuid,text,text,text),kiosko_private.support_messages_snapshot(uuid,uuid,uuid,uuid),kiosko_private.support_attachment(uuid,uuid,uuid,uuid,uuid) to authenticated;
 commit;
