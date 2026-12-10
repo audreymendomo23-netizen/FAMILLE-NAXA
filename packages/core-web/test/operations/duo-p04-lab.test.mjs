@@ -253,3 +253,30 @@ for(const [appId,kind,leadRole,staffRole] of [['naxa-hotel','cleaning','manager'
  }finally{q.close();rmSync(dir,{recursive:true,force:true})}
  });
 }
+
+import {openBookExchangeLab} from '../../../../apps/web/campus237/server/book-exchange-lab.mjs';
+test('Campus BMS verified parents, approved editions, reciprocal lots, exclusive acceptance, dual handover and replay',()=>{
+ const schoolId=site,yearId=id(900),p=id(901),q=id(902),other=id(903),foreign=id(904),child=id(905),refs=[id(910),id(911),id(912),id(913)];
+ let revoked=false;
+ const catalogue=refs.map((x,i)=>({id:x,schoolId,yearId,approved:true,title:'Book '+i,edition:i<2?'2025':'2026',grade:i<2?'5e':'4e',subject:i%2?'french':'math'}));
+ const resolveParent=(s,a)=>({verified:true,actorId:a,role:'parent',child:{id:child,schoolId:s},context:{level:a===foreign?1:2,appId:'campus237',status:'active',expiresAt:200,grants:[{childId:child,schoolId:s,active:s===schoolId&&!(revoked&&a===q),permissions:['book_exchange']}]}});const dir=mkdtempSync(join(tmpdir(),'campus-books-')),filename=join(dir,'books.db');
+ const opts={filename,clock:()=>100,resolveParent,resolveCatalogue:()=>catalogue};let lab=openBookExchangeLab(opts);
+ const lot=(i,reverse=false)=>({id:id(i),yearId,items:(reverse?refs.slice(2):refs.slice(0,2)).map(catalogueId=>({catalogueId,condition:'good',annotated:false,missingPages:false})),wanted:reverse?refs.slice(0,2):refs.slice(2)});
+ const offerA=lot(920),offerB=lot(921,true),offerC=lot(922,true);
+ const pub=(actorId,offer)=>lab.publish({schoolId,actorId,offer});const act=(actorId,exchangeId,action,version,e)=>lab.transition({schoolId,actorId,exchangeId,event:{id:id(e),action,expectedVersion:version}});
+ try{
+ assert.equal(pub(foreign,offerA).status,'rejected');assert.equal(pub(p,{...offerA,items:[{...offerA.items[0],catalogueId:id(999)}]}).reason,'CATALOGUE_OR_CONDITION');
+ assert.equal(pub(p,{...offerA,items:[{...offerA.items[0],missingPages:true}]}).status,'rejected');
+ assert.equal(pub(p,offerA).status,'committed');assert.equal(pub(q,offerB).status,'committed');assert.equal(pub(other,offerC).status,'committed');
+ const matches=lab.browse({schoolId,actorId:p,yearId,grade:'4e',edition:'2026',ownOfferId:offerA.id});assert.equal(matches.offers.length,2);assert.equal(JSON.stringify(matches).includes(q),false);
+ assert.equal(lab.browse({schoolId:id(999),actorId:p,yearId}).status,'rejected');
+ const ex=id(930),ex2=id(931);assert.equal(lab.propose({schoolId,actorId:p,exchangeId:ex,ownOfferId:offerA.id,otherOfferId:offerB.id}).status,'committed');
+ assert.equal(lab.propose({schoolId,actorId:p,exchangeId:ex2,ownOfferId:offerA.id,otherOfferId:offerC.id}).status,'committed');
+ assert.equal(act(p,ex,'accept',0,940).status,'rejected');revoked=true;assert.equal(act(q,ex,'accept',0,940).status,'rejected');revoked=false;
+ assert.equal(act(q,ex,'accept',0,940).exchange.state,'accepted');assert.equal(act(other,ex2,'accept',0,941).status,'rejected');
+ lab.close();lab=openBookExchangeLab(opts);
+ assert.equal(act(p,ex,'confirm_handover',1,942).exchange.state,'accepted');assert.equal(act(p,ex,'confirm_handover',1,942).replayed,true);
+ assert.equal(act(q,ex,'cancel',2,943).status,'rejected');assert.equal(act(q,ex,'confirm_handover',2,944).exchange.state,'completed');
+ assert.equal(lab.mine({schoolId,actorId:p}).offers[0].state,'exchanged');assert.equal(lab.mine({schoolId,actorId:other}).exchanges.length,1);
+ }finally{lab.close();rmSync(dir,{recursive:true,force:true})}
+});
