@@ -1,4 +1,5 @@
 import {DatabaseSync} from 'node:sqlite';
+import {hotelPermission} from './hotel-permissions-p04.mjs';
 import {createHash} from 'node:crypto';
 import {localBookingDecision} from '../src/booking-policy.mjs';
 import {prepareGroupBooking} from '../src/group-booking.mjs';
@@ -8,7 +9,7 @@ const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const denied=reason=>({status:'rejected',reason});
 // Synthetic isolated lab only. The actor, room and rates must be resolved server-side.
 export function openBookingP04Lab({filename}={}){
- const db=new DatabaseSync(filename);db.exec('PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS group_bookings(org TEXT NOT NULL,site TEXT NOT NULL,id TEXT NOT NULL,digest TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(org,site,id)); CREATE TABLE IF NOT EXISTS bookings(org TEXT NOT NULL,site TEXT NOT NULL,id TEXT NOT NULL,room TEXT NOT NULL,arrival TEXT NOT NULL,departure TEXT NOT NULL,state TEXT NOT NULL,body TEXT NOT NULL,digest TEXT NOT NULL,PRIMARY KEY(org,site,id)); CREATE TABLE IF NOT EXISTS nights(org TEXT NOT NULL,site TEXT NOT NULL,room TEXT NOT NULL,day TEXT NOT NULL,booking TEXT NOT NULL,PRIMARY KEY(org,site,room,day)); CREATE TABLE IF NOT EXISTS room_blocks(org TEXT NOT NULL,site TEXT NOT NULL,room TEXT NOT NULL,id TEXT NOT NULL,arrival TEXT NOT NULL,departure TEXT NOT NULL,PRIMARY KEY(org,site,id)); CREATE TABLE IF NOT EXISTS alerts(org TEXT NOT NULL,site TEXT NOT NULL,id TEXT NOT NULL,kind TEXT NOT NULL,PRIMARY KEY(org,site,id))');
+ const db=new DatabaseSync(filename);db.exec('PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS group_bookings(org TEXT NOT NULL,site TEXT NOT NULL,id TEXT NOT NULL,digest TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(org,site,id)); CREATE TABLE IF NOT EXISTS bookings(org TEXT NOT NULL,site TEXT NOT NULL,id TEXT NOT NULL,room TEXT NOT NULL,arrival TEXT NOT NULL,departure TEXT NOT NULL,state TEXT NOT NULL,body TEXT NOT NULL,digest TEXT NOT NULL,PRIMARY KEY(org,site,id)); CREATE TABLE IF NOT EXISTS nights(org TEXT NOT NULL,site TEXT NOT NULL,room TEXT NOT NULL,day TEXT NOT NULL,booking TEXT NOT NULL,PRIMARY KEY(org,site,room,day)); CREATE TABLE IF NOT EXISTS room_blocks(org TEXT NOT NULL,site TEXT NOT NULL,room TEXT NOT NULL,id TEXT NOT NULL,arrival TEXT NOT NULL,departure TEXT NOT NULL,PRIMARY KEY(org,site,id)); CREATE TABLE IF NOT EXISTS alert_ack(org TEXT NOT NULL,site TEXT NOT NULL,id TEXT NOT NULL,actor TEXT NOT NULL,at INTEGER NOT NULL,PRIMARY KEY(org,site,id)); CREATE TABLE IF NOT EXISTS alerts(org TEXT NOT NULL,site TEXT NOT NULL,id TEXT NOT NULL,kind TEXT NOT NULL,PRIMARY KEY(org,site,id))');
  const atomic=fn=>{db.exec('BEGIN IMMEDIATE');try{const r=fn();db.exec('COMMIT');return r}catch(e){db.exec('ROLLBACK');throw e}};
  return {
   confirmGroup({group,actor,rooms,requests,rates,contract}={}){
@@ -64,6 +65,8 @@ export function openBookingP04Lab({filename}={}){
     return body;
    });
   },
+  managerInbox({organizationId,siteId,actor}={}){if(!hotelPermission({actor,action:'conflict.read',row:{organizationId,siteId}}))return denied('SCOPE');return {status:'available',alerts:db.prepare('SELECT a.id,a.kind,b.room,b.arrival,b.departure,CASE WHEN x.id IS NULL THEN 0 ELSE 1 END AS acknowledged FROM alerts a JOIN bookings b USING(org,site,id) LEFT JOIN alert_ack x USING(org,site,id) WHERE a.org=? AND a.site=? ORDER BY a.id').all(organizationId,siteId)}} ,
+  acknowledgeConflict({organizationId,siteId,actor,bookingId,at}={}){if(!hotelPermission({actor,action:'conflict.ack',row:{organizationId,siteId}})||!id(bookingId)||!Number.isSafeInteger(at)||at<0)return denied('SCOPE');return atomic(()=>{const k=[organizationId,siteId,bookingId];if(!db.prepare('SELECT id FROM alerts WHERE org=? AND site=? AND id=?').get(...k))return denied('UNKNOWN');const r=db.prepare('INSERT OR IGNORE INTO alert_ack VALUES(?,?,?,?,?)').run(...k,actor.id,at);return {status:'committed',replayed:r.changes===0,acknowledged:true,reservationConfirmed:false}})},
   inspect(org,site){return {bookings:db.prepare('SELECT id,state FROM bookings WHERE org=? AND site=?').all(org,site),nights:db.prepare('SELECT day,booking FROM nights WHERE org=? AND site=?').all(org,site),alerts:db.prepare('SELECT id,kind FROM alerts WHERE org=? AND site=?').all(org,site)}},
   close(){db.close()}
  }

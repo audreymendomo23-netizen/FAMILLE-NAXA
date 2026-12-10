@@ -1,0 +1,63 @@
+/* LOYABLE presentation system — all roles, no business logic. */
+:root {
+  font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  color-scheme: light;
+  --canvas: #ffffff; --surface: #ffffff; --surface-soft: #f7f9fd;
+  --ink: #17212e; --muted: #53657d; --line: #d7e0ed;
+  --primary: #153a96; --primary-strong: #102966; --on-primary: #fff;
+  --accent: #f36b26; --on-accent: #18233b; --focus: #174abf;
+  --danger: #a6242e; 
+  --radius: 0px; --small-radius: 3px;
+  background: var(--canvas); color: var(--ink);
+  font-size: 16px; line-height: 1.55;
+}
+[data-theme=dark] {
+  color-scheme: dark;
+  --canvas: #131923; --surface: #131923; --surface-soft: #202e48;
+  --ink: #f3f6fc; --muted: #b7c4d9; --line: #40526f;
+  --primary: #b7ccff; --primary-strong: #d2dfff; --on-primary: #10224c;
+  --accent: #ff9a61; --on-accent: #172033; --focus: #b5caff;
+  --danger: #ffb4ab; 
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-inline-size: 0; background: var(--canvas); }
+main { max-inline-size: 1240px; margin-inline: auto; padding: clamp(14px, 3vw, 36px); min-inline-size: 0; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+header img { inline-size: 124px; max-inline-size: 100%; block-size: auto; border-radius:3px; }
+header div { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.loyable-header { padding: 12px 18px; border: 1px solid var(--line); border-radius:3px; background: var(--surface); margin-block-end: 24px;  grid-column: 1 / -1; }
+.loyable-brand { flex: 0 1 auto; gap: 10px; }
+.brand-caption { font-size: .75rem; letter-spacing: .04em; color: var(--muted); font-weight: 600; white-space: nowrap; }
+.header-controls { justify-content: flex-end; }
+.header-controls button { min-inline-size: 46px; }
+section { max-inline-size: 660px; min-inline-size: 0; margin: 18px auto; padding: clamp(18px, 3vw, 30px); border: 1px solid var(--line); border-radius:3px; background: var(--surface);  }
+.main-panel { margin-block-start: 0; }
+.main-panel > h1 { margin-block-start: 0; }
+h1,h2,h3,h4 { color: var(--primary-strong); line-height: 1.23; letter-spacing: -.018em; overflow-wrap: anywhere; }
+h1 { font-size: clamp(1.65rem, 4vw, 2.5rem); margin: 0 0 20px; font-weight: 750; }
+h2 { font-size: clamp(1.3rem, 2.6vw, 1.9rem); margin: 0 0 12px; }
+h3 { font-size: 1.18rem; margin-block: 0 12px; }
+h4 { font-size: 1.04rem; }
+p { margin-block: 8px 14px; overflow-wrap: anywhere; }
+a { color: var(--primary); text-underline-offset: .22em; }
+small { color: var(--muted); }
+form,label { display: grid; gap: 8px; min-inline-size: 0; }
+label { font-size: .91rem; font-weight: 600; color: var(--ink); margin-block: 8px; }
+form { gap: 14px; }
+input,select,textarea,button { font: inherit; max-inline-size: 100%; min-inline-size: 0; border: 1px solid var(--line); border-radius:3px; padding: 10px 13px; }
+input,select,textarea { color: var(--ink); background: var(--surface-soft); min-block-size: 46px; }
+textarea { resize: vertical; min-block-size: 88px; }
+input[type=file] { inline-size: 100%; overflow: hidden; }
+input[type=checkbox],input[type=radio] { inline-size: 20px; block-size: 20px; min-block-size: auto; accent-color: var(--primary); flex-shrink: 0; }
+button { min-block-size: 46px; background: var(--primary); color: var(--on-primary); border-color: transparent; font-weight: 650; cursor: pointer; line-height: 1.35; white-space: normal; overflow-wrap: anywhere; }
+button:disabled { opacity: .58; cursor: not-allowed; }
+button:not(:disabled):hover { filter: brightness(.93); }
+button.quiet { background: var(--surface-soft); color: var(--primary); border: 1px solid var(--line); }
+button[aria-pressed=true] { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+button[aria-pressed=false] { background: var(--surface-soft); color: var(--primary); border-color: var(--line); }
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.remember,label:has(> input[type=checkbox]),label:has(> input[type=radio]) { display: flex; align-items: center; gap: 10px; font-weight: 500; }
+nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-block: 12px 18px; min-inline-size: 0; }
+article { min-inline-size: 0; overflow-wrap: anywhere; }
+
+/* Exact LOYABLE base primitives, isolated by the HOTEL application entry point. Hotel brand retained. */
