@@ -1810,3 +1810,8 @@ P01 VERT — périmètre technique de correction et non-régression, hors Hosted
 ### 10/12/2026 — Passe de finition simultanée des quatre applications
 P01 technique confirmé 17/17 sur 9b37dca0; delta A2 : commit de correction 4fae0a4a35b779e2a0016d062e677261ad6b9f85 retourné par API pour ConnectedApp.tsx (allowlist owner/manager sur lectures et navigation, masquage d'une page devenue non autorisée). Relecture de branche immédiate non concordante : correction NON attestée sur HEAD, vérifier commit/CI avant tout statut. A1/A2/A3, Replay hébergé et paiement restent ouverts.
 Aucun déploiement, migration production, paiement réel, compte ou secret modifié. NO GO global tant que les preuves résiduelles ne sont pas acquises.
+
+
+### 10/12/2026 — Exécution parallèle de finition, passe 2
+Correction A2 4fae0a4a vérifiée sur commit exact (3 ajouts/3 suppressions), sans modification SQL. Sur sept campagnes du SHA, first-use Web 48583233050 et Firebase Android 48583233088 SUCCESS, cinq en cours (48583233062, 48583233102, 48583233109, 48583233142, 48583232945). Ne pas relancer en doublon. A1/A3 et droits fins serveur non clôturés.
+Aucun déploiement, migration hébergée, paiement réel ou compte réel. Maintenir NO GO commercial jusqu'à qualification terminale des critères exacts.
