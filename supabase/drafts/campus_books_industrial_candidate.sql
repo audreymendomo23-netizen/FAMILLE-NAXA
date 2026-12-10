@@ -1,0 +1,51 @@
+-- Candidate only; apply to disposable PostgreSQL first. Never expose these tables to browser roles.
+BEGIN;
+DO $$ BEGIN
+ IF NOT EXISTS(SELECT 1 FROM pg_roles WHERE rolname='campus_books_runtime') THEN CREATE ROLE campus_books_runtime NOLOGIN NOBYPASSRLS; END IF;
+ IF NOT EXISTS(SELECT 1 FROM pg_roles WHERE rolname='campus_books_source') THEN CREATE ROLE campus_books_source NOLOGIN NOBYPASSRLS; END IF;
+END $$;
+CREATE SCHEMA IF NOT EXISTS campus_books_candidate;
+REVOKE ALL ON SCHEMA campus_books_candidate FROM PUBLIC;
+GRANT USAGE ON SCHEMA campus_books_candidate TO campus_books_runtime,campus_books_source;
+CREATE TABLE campus_books_candidate.schools(
+ school_id uuid PRIMARY KEY, organization_id uuid NOT NULL, network_id uuid, network_enabled boolean NOT NULL DEFAULT false, peers uuid[] NOT NULL DEFAULT '{}', 
+ CHECK(cardinality(peers)<=50 AND (NOT network_enabled OR network_id IS NOT NULL))
+);
+CREATE TABLE campus_books_candidate.parent_grants(
+ school_id uuid REFERENCES campus_books_candidate.schools, actor_id uuid NOT NULL, child_ref uuid NOT NULL, active boolean NOT NULL DEFAULT false, adult_verified boolean NOT NULL DEFAULT false, expires_at timestamptz NOT NULL, PRIMARY KEY(school_id,actor_id)
+);
+CREATE TABLE campus_books_candidate.years(
+ school_id uuid REFERENCES campus_books_candidate.schools, year_id uuid NOT NULL,label text NOT NULL CHECK(length(label) BETWEEN 1 AND 80),approved boolean NOT NULL DEFAULT false, PRIMARY KEY(school_id,year_id)
+);
+CREATE TABLE campus_books_candidate.catalogue(
+ school_id uuid NOT NULL,year_id uuid NOT NULL,id uuid NOT NULL,title text NOT NULL CHECK(length(title) BETWEEN 1 AND 200),grade text NOT NULL,subject text NOT NULL,edition text NOT NULL,isbn text,exchange_key uuid,equivalence_approved boolean NOT NULL DEFAULT false,approved boolean NOT NULL DEFAULT false,
+ PRIMARY KEY(school_id,year_id,id),FOREIGN KEY(school_id,year_id) REFERENCES campus_books_candidate.years, CHECK(NOT equivalence_approved OR exchange_key IS NOT NULL)
+);
+CREATE TABLE campus_books_candidate.ledger(
+ school_id uuid REFERENCES campus_books_candidate.schools,kind text NOT NULL CHECK(kind IN ('offers','exchanges','events','notices','watches')),record_id text NOT NULL CHECK(length(record_id) BETWEEN 1 AND 240),recipient text NOT NULL DEFAULT '',digest text NOT NULL DEFAULT '',body text NOT NULL CHECK(jsonb_typeof(body::jsonb)='object' AND octet_length(body)<=65536),
+ PRIMARY KEY(school_id,kind,record_id,recipient),
+ CHECK((kind='notices')=(recipient<>'')),CHECK((kind='events')=(digest<>'')),CHECK(kind='notices' OR (body::jsonb->>'id'=record_id OR kind='events'))
+);
+CREATE FUNCTION campus_books_candidate.in_scope(s uuid) RETURNS boolean LANGUAGE sql STABLE SET search_path=pg_catalog AS $$ SELECT s::text=ANY(string_to_array(current_setting('campus.books.schools',true),',')) $$;
+REVOKE ALL ON FUNCTION campus_books_candidate.in_scope(uuid) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION campus_books_candidate.in_scope(uuid) TO campus_books_runtime;
+DO $$ DECLARE t text; BEGIN
+ FOREACH t IN ARRAY ARRAY['schools','parent_grants','years','catalogue','ledger'] LOOP
+  EXECUTE format('ALTER TABLE campus_books_candidate.%I ENABLE ROW LEVEL SECURITY',t);
+  EXECUTE format('ALTER TABLE campus_books_candidate.%I FORCE ROW LEVEL SECURITY',t);
+  EXECUTE format('CREATE POLICY runtime_read ON campus_books_candidate.%I FOR SELECT TO campus_books_runtime USING (campus_books_candidate.in_scope(school_id))',t);
+  IF t<>'ledger' THEN
+   EXECUTE format('CREATE POLICY source_admin ON campus_books_candidate.%I TO campus_books_source USING (true) WITH CHECK (true)',t);
+   EXECUTE format('GRANT SELECT,INSERT,UPDATE,DELETE ON campus_books_candidate.%I TO campus_books_source',t);
+  END IF;
+  EXECUTE format('GRANT SELECT ON campus_books_candidate.%I TO campus_books_runtime',t);
+ END LOOP;
+END $$;
+-- Row locks on source rows require UPDATE privilege; no runtime UPDATE policy exists on source tables.
+GRANT UPDATE ON campus_books_candidate.schools,campus_books_candidate.parent_grants,campus_books_candidate.years,campus_books_candidate.catalogue TO campus_books_runtime;
+CREATE POLICY runtime_insert ON campus_books_candidate.ledger FOR INSERT TO campus_books_runtime WITH CHECK(campus_books_candidate.in_scope(school_id));
+CREATE POLICY runtime_update ON campus_books_candidate.ledger FOR UPDATE TO campus_books_runtime USING(campus_books_candidate.in_scope(school_id)) WITH CHECK(campus_books_candidate.in_scope(school_id));
+CREATE POLICY runtime_delete ON campus_books_candidate.ledger FOR DELETE TO campus_books_runtime USING(campus_books_candidate.in_scope(school_id));
+GRANT INSERT,UPDATE,DELETE ON campus_books_candidate.ledger TO campus_books_runtime;
+REVOKE ALL ON ALL TABLES IN SCHEMA campus_books_candidate FROM PUBLIC;
+COMMIT;
