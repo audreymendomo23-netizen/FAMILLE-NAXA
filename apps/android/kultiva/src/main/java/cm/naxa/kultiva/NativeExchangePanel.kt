@@ -7,6 +7,7 @@ import androidx.compose.ui.unit.dp
 import java.util.UUID
 @Composable fun NativeExchangePanel(s:FarmState,enabled:Boolean,submit:(FarmCommand)->Unit){
  var date by rememberSaveable{mutableStateOf("")};var ref by rememberSaveable{mutableStateOf("")};var note by rememberSaveable{mutableStateOf("")};var buyer by rememberSaveable{mutableStateOf("")};var qty by rememberSaveable{mutableStateOf("")};var price by rememberSaveable{mutableStateOf("")};var expiry by rememberSaveable{mutableStateOf("")};var confirm by rememberSaveable{mutableStateOf(false)}
+ var condition by rememberSaveable{mutableStateOf("unassessed")}
  var demandLocation by rememberSaveable{mutableStateOf("")};var audience by rememberSaveable{mutableStateOf("B2C")}
  fun id()=UUID.randomUUID().toString()
  Column(verticalArrangement=Arrangement.spacedBy(6.dp)){
@@ -41,11 +42,12 @@ import java.util.UUID
     if(q.status=="proposed"){OutlinedButton(enabled=enabled,onClick={send("exchange.counter",q.id,q.version)}){Text("Contre-offre")};Button(enabled=enabled&&confirm,onClick={send("exchange.accept",q.id,q.version,lot=id(),offer=id())}){Text("Accepter et réserver")};OutlinedButton(enabled=enabled,onClick={send("exchange.reject",q.id,q.version)}){Text("Refuser")}}}
    s.orders.filter{it.farmId==f.id&&it.state!="cancelled"}.forEach{o->OutlinedButton(enabled=enabled,onClick={send("exchange.dispute",plot=o.id)}){Text("Ouvrir un litige "+o.id)}}
    s.nativeDisputes.filter{it.farmId==f.id}.forEach{x->Text(x.reason+" · "+x.status);if(x.status=="open")listOf("agreement_declared" to "Accord déclaré","unresolved_closed" to "Clore sans accord").forEach{(v,l)->OutlinedButton(enabled=enabled&&confirm,onClick={send("exchange.resolve",x.id,x.version,type=v)}){Text(l)}}}
-   s.nativeBookings.filter{it.farmId==f.id&&it.status in setOf("reserved","completed_declared")}.forEach{b->OutlinedButton(enabled=enabled,onClick={send("exchange.intervention",plot=b.id)}){Text("Consigner intervention "+b.id)}}
-   s.nativeInterventions.filter{it.farmId==f.id}.forEach{Text(it.date+" · "+it.note+" · "+it.reference)}
+   Text("État matériel déclaré ; alias opérateur dans le champ alias.");listOf("unassessed" to "Non évalué","good" to "Bon état déclaré","damaged" to "Dégradation déclarée").forEach{(valeur,libelle)->OutlinedButton(onClick={condition=valeur}){Text((if(condition==valeur)"✓ " else "")+libelle)}}
+   s.nativeBookings.filter{it.farmId==f.id&&it.status in setOf("reserved","completed_declared")}.forEach{b->OutlinedButton(enabled=enabled,onClick={send("exchange.intervention",plot=b.id,type=condition)}){Text("Consigner intervention "+b.id)}}
+   s.nativeInterventions.filter{it.farmId==f.id}.forEach{x->Text(x.date+" · "+x.note+" · "+x.reference+" · "+(x.operator?:"Opérateur non renseigné")+" · "+(x.condition?:"Non évalué")+" · "+(x.disputeStatus?:"Sans litige"));if(x.disputeStatus==null)OutlinedButton(enabled=enabled&&confirm,onClick={send("exchange.interventionDispute",x.id,x.version)}){Text("Ouvrir un litige matériel")};if(x.disputeStatus=="open")listOf("agreement_declared" to "Accord déclaré","unresolved_closed" to "Clore sans accord").forEach{(v,l)->OutlinedButton(enabled=enabled&&confirm,onClick={send("exchange.interventionResolve",x.id,x.version,type=v)}){Text(l)}}}
    Button(enabled=enabled&&confirm,onClick={send("exchange.post")}){Text("Ajouter une publication locale")}
    s.nativePosts.filter{it.farmId==f.id}.forEach{x->Text(if(x.hidden)"Publication masquée" else x.note);if(!x.hidden)OutlinedButton(enabled=enabled,onClick={send("exchange.report",plot=x.id)}){Text("Signaler")}}
-   s.nativeReports.filter{it.farmId==f.id}.forEach{x->Text(x.reason+" · "+x.status);if(x.status=="pending")listOf("hide" to "Masquer localement","dismiss" to "Classer").forEach{(v,l)->OutlinedButton(enabled=enabled&&confirm,onClick={send("exchange.moderate",x.id,x.version,type=v)}){Text(l)}}}
+   s.nativeReports.filter{it.farmId==f.id}.forEach{x->Text(x.reason+" · "+x.status);if(x.status=="pending")listOf("hide" to "Masquer localement","dismiss" to "Classer").forEach{(v,l)->OutlinedButton(enabled=enabled&&confirm,onClick={send("exchange.moderate",x.id,x.version,type=v)}){Text(l)}};if(x.status=="hide")OutlinedButton(enabled=enabled&&confirm,onClick={send("exchange.appeal",x.id,x.version)}){Text("Contester le masquage")};if(x.status=="appealed")listOf("restore" to "Restaurer après réexamen","uphold" to "Maintenir le masquage").forEach{(v,l)->OutlinedButton(enabled=enabled&&confirm,onClick={send("exchange.appealReview",x.id,x.version,type=v)}){Text(l)}}}
   }
  }
 }

@@ -4,8 +4,10 @@ import java.math.BigInteger
 @Serializable data class NativeGroup(val id:String,val farmId:String,val name:String,val capacity:Long)
 @Serializable data class NativeMember(val id:String,val farmId:String,val groupId:String,val alias:String,val reference:String,val active:Boolean=true,val version:Int=1,val statusDate:String?=null,val statusReference:String?=null)
 @Serializable data class NativePledge(val id:String,val farmId:String,val memberId:String,val purpose:String,val amountXaf:Long,val due:String,val status:String="pledged",val version:Int=1,val cancellationReference:String?=null)
-@Serializable data class NativeEquipment(val id:String,val farmId:String,val name:String,val reference:String,val maintenance:Boolean=false,val version:Int=1,val maintenanceReference:String?=null)
-@Serializable data class NativeBooking(val id:String,val farmId:String,val equipmentId:String,val alias:String,val start:String,val end:String,val status:String="reserved",val version:Int=1,val completionReference:String?=null)
+@Serializable data class NativeEquipment(val id:String,val farmId:String,val name:String,val reference:String,val maintenance:Boolean=false,val version:Int=1,val maintenanceReference:String?=null,val rateXaf:Long?=null,val rateReference:String?=null)
+@Serializable data class NativeBooking(val id:String,val farmId:String,val equipmentId:String,val alias:String,val start:String,val end:String,val status:String="reserved",val version:Int=1,val completionReference:String?=null,val quotedXaf:Long?=null,val rateVersion:Int?=null)
+@Serializable data class NativeRentalQuoteLine(val equipmentId:String,val rateXaf:Long,val version:Int)
+@Serializable data class NativeRentalQuote(val id:String,val farmId:String,val alias:String,val start:String,val end:String,val reference:String,val lines:List<NativeRentalQuoteLine>,val totalXaf:Long,val status:String="draft_local",val paymentState:String="unverified")
 object NativeOrganization {
  private fun label(v:String)=v.trim().isNotEmpty()&&v.trim().length<=120
  private fun date(v:String)=Agriculture.date(v)
@@ -48,10 +50,28 @@ object NativeOrganization {
     if(c.expectedVersion!=0||s.nativeEquipment.any{it.id==c.entityId}||!label(c.name)||!label(c.reference))return no()
     s.copy(nativeEquipment=s.nativeEquipment+NativeEquipment(c.entityId,c.farmId,c.name.trim(),c.reference.trim()))
    }
+   "org.equipment.rate"->{
+    val e=s.nativeEquipment.find{it.id==c.entityId&&it.farmId==c.farmId&&!it.maintenance}?:return no()
+    if(e.version!=c.expectedVersion||e.version==Int.MAX_VALUE||c.studioValue !in 1..9007199254740991L||!label(c.reference))return no()
+    s.copy(nativeEquipment=s.nativeEquipment.map{if(it.id==e.id)it.copy(rateXaf=c.studioValue,rateReference=c.reference.trim(),version=e.version+1)else it})
+   }
+   "org.equipment.groupQuote"->{
+    val ids=c.lotId.split(",")
+    if(c.expectedVersion!=0||ids.size !in 2..20||ids.toSet().size!=ids.size||ids.any{!Regex("^[A-Za-z0-9_-]{1,100}$").matches(it)}||s.nativeRentalQuotes.any{it.id==c.entityId}||!date(c.date)||!date(c.crop)||c.crop<c.date||!label(c.name)||!label(c.reference)||c.structure!="confirmed")return no()
+    val lines=ids.map{eid->
+     val e=s.nativeEquipment.find{it.id==eid&&it.farmId==c.farmId&&!it.maintenance}?:return no()
+     val rate=e.rateXaf?:return no()
+     if(rate !in 1..9007199254740991L||s.nativeBookings.any{it.farmId==c.farmId&&it.equipmentId==eid&&it.status=="reserved"&&it.start<=c.crop&&it.end>=c.date})return no()
+     NativeRentalQuoteLine(eid,rate,e.version)
+    }
+    val total=lines.fold(BigInteger.ZERO){sum,l->sum+BigInteger.valueOf(l.rateXaf)}
+    if(total>BigInteger.valueOf(9007199254740991L))return no()
+    s.copy(nativeRentalQuotes=s.nativeRentalQuotes+NativeRentalQuote(c.entityId,c.farmId,c.name.trim(),c.date,c.crop,c.reference.trim(),lines,total.longValueExact()))
+   }
    "org.equipment.reserve"->{
     val e=s.nativeEquipment.find{it.id==c.plotId&&it.farmId==c.farmId&&!it.maintenance}?:return no()
     if(c.expectedVersion!=0||s.nativeBookings.any{it.id==c.entityId}||!label(c.name)||!date(c.date)||!date(c.crop)||c.crop<c.date||s.nativeBookings.any{it.farmId==c.farmId&&it.equipmentId==e.id&&it.status=="reserved"&&it.start<=c.crop&&it.end>=c.date})return no()
-    s.copy(nativeBookings=s.nativeBookings+NativeBooking(c.entityId,c.farmId,e.id,c.name.trim(),c.date,c.crop))
+    s.copy(nativeBookings=s.nativeBookings+NativeBooking(c.entityId,c.farmId,e.id,c.name.trim(),c.date,c.crop,quotedXaf=e.rateXaf,rateVersion=e.rateXaf?.let{e.version}))
    }
    "org.equipment.cancel","org.equipment.complete"->{
     val r=s.nativeBookings.find{it.id==c.entityId&&it.farmId==c.farmId&&it.status=="reserved"}?:return no()

@@ -1,0 +1,18 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {initial} from '../farm.mjs';import {reduceLocal,verifyLocalSnapshot} from '../local-recovery.mjs';
+const fixture=()=>{let s=initial();const cmd=(kind,id,entityId,payload,expectedVersion=0,farmId='f')=>({kind,id,entityId,farmId,payload,expectedVersion});const add=c=>{const r=reduceLocal(s,c);assert.equal(r.ok,true,r.reason);s=r.state};add(cmd('farm.create','f','f',{name:'F',structure:'individual'}));add(cmd('farm.create','g','g',{name:'G',structure:'individual'},0,'g'));return {cmd,add,get s(){return s},reject(c){const before=JSON.stringify(s);assert.equal(reduceLocal(s,c).ok,false);assert.equal(JSON.stringify(s),before)}}};
+test('EQP-01/02 fixed rental tariff, grouped local quote, availability, snapshot and replay',()=>{const f=fixture(),{cmd,add,reject}=f;
+ for(const id of ['e','e2']){add(cmd('equipment.create',id,id,{name:id,reference:id}));add(cmd('equipment.rate','rate'+id,id,{rateXaf:500,reference:'R'},1))}
+ const q=cmd('equipment.groupQuote','q','q',{equipmentIds:['e','e2'],alias:'A',start:'2026-12-03',end:'2026-12-04',reference:'Q',confirm:true});reject({...q,payload:{...q.payload,equipmentIds:['e','e']}});reject({...q,farmId:'g'});add(q);assert.equal(f.s.equipmentQuotes[0].totalXaf,1000);assert.equal(f.s.bookings.length,0);
+ add(cmd('equipment.reserve','b','b',{equipmentId:'e',alias:'A',start:'2026-12-03',end:'2026-12-04'}));reject({...q,id:'q2',entityId:'q2'});add(cmd('equipment.rate','re','e',{rateXaf:700,reference:'N'},2));assert.equal(f.s.bookings[0].quotedXaf,500);assert.equal(f.s.equipmentQuotes[0].totalXaf,1000);assert.equal(reduceLocal(f.s,q).duplicate,true);assert.equal(verifyLocalSnapshot(f.s),true);
+});
+test('EQP-02 operator and condition, versioned intervention dispute',()=>{const f=fixture(),{cmd,add,reject}=f;
+ add(cmd('equipment.create','e','e',{name:'E',reference:'E'}));add(cmd('equipment.reserve','b','b',{equipmentId:'e',alias:'A',start:'2026-12-03',end:'2026-12-04'}));
+ const i=cmd('exchange.intervention','i','i',{bookingId:'b',note:'Retour',operator:'O',condition:'damaged',date:'2026-12-03',reference:'I'});reject({...i,payload:{...i.payload,operator:''}});add(i);
+ const d=cmd('exchange.interventionDispute','d','i',{reason:'État',date:'2026-12-04',reference:'D',confirm:true},1);reject({...d,payload:{...d.payload,confirm:false}});add(d);
+ const r=cmd('exchange.interventionResolve','r','i',{outcome:'agreement_declared',date:'2026-12-04',reference:'R',confirm:true},2);reject({...r,expectedVersion:1});add(r);assert.equal(f.s.exchangeInterventions[0].disputeStatus,'agreement_declared');assert.equal(f.s.bookings[0].paymentState,'unverified');assert.equal(verifyLocalSnapshot(f.s),true);
+});
+test('COM-01 consented appeal cannot restore a post with another upheld hide',()=>{const f=fixture(),{cmd,add,reject}=f;const ex=(kind,id,entity,p,version=0)=>cmd('exchange.'+kind,id,entity,{date:'2026-12-03',reference:id,confirm:true,...p},version);
+ add(ex('post','p','p',{note:'Observation'}));for(const id of ['r1','r2'])add(ex('report',id,id,{postId:'p',reason:'R'}));for(const id of ['r1','r2'])add(ex('moderate','m'+id,id,{outcome:'hide'},1));
+ const a=ex('appeal','a','r1',{reason:'Recours'},2);reject({...a,payload:{...a.payload,confirm:false}});add(a);add(ex('appealReview','v','r1',{outcome:'restore'},3));assert.equal(f.s.exchangePosts[0].status,'hidden_local');
+ add(ex('appeal','a2','r2',{reason:'Recours'},2));add(ex('appealReview','v2','r2',{outcome:'restore'},3));assert.equal(f.s.exchangePosts[0].status,'visible_local');reject({...a,id:'repeat',expectedVersion:4});assert.equal(verifyLocalSnapshot(f.s),true);
+});

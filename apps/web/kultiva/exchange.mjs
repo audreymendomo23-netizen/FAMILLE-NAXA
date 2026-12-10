@@ -54,7 +54,10 @@ export function applyExchange(s,c){
  case 'exchange.intervention':{
   const b=(s.bookings??[]).find(x=>x.id===p.bookingId&&x.farmId===c.farmId&&['reserved','completed_declared'].includes(x.status));
   if(!fresh('exchangeInterventions')||!b||p.date<b.start||p.date>b.end||!label(p.note)||own('exchangeInterventions').some(x=>x.bookingId===b.id&&x.reference.toUpperCase()===p.reference.trim().toUpperCase()))return no('INVALID_INTERVENTION');
-  add('exchangeInterventions',{bookingId:b.id,equipmentId:b.equipmentId,note:p.note.trim()});break;}
+  if((p.operator!==undefined||p.condition!==undefined)&&(!label(p.operator)||!['good','damaged','unassessed'].includes(p.condition)))return no('INVALID_INTERVENTION_DETAILS');
+  add('exchangeInterventions',{bookingId:b.id,equipmentId:b.equipmentId,note:p.note.trim(),...(p.operator===undefined?{}:{operator:p.operator.trim(),condition:p.condition})});break;}
+ case 'exchange.interventionDispute':{const x=get('exchangeInterventions');if(!match(x)||x.disputeStatus||!label(p.reason)||p.confirm!==true)return no('INVALID_INTERVENTION_DISPUTE');patch('exchangeInterventions',x,{disputeStatus:'open',disputeReason:p.reason.trim(),disputeDate:p.date,disputeReference:p.reference.trim()});break;}
+ case 'exchange.interventionResolve':{const x=get('exchangeInterventions');if(!match(x)||x.disputeStatus!=='open'||p.date<x.disputeDate||!['agreement_declared','unresolved_closed'].includes(p.outcome)||p.confirm!==true)return no('INVALID_INTERVENTION_RESOLUTION');patch('exchangeInterventions',x,{disputeStatus:p.outcome,resolutionDate:p.date,resolutionReference:p.reference.trim()});break;}
  case 'exchange.labProposal':{
   const trial=(s.experiments??[]).find(x=>x.id===p.experimentId&&x.farmId===c.farmId&&x.status==='closed'&&x.closureMode==='declared_measurements');
   const cycle=s.cycles.find(x=>x.id===p.cycleId&&x.farmId===c.farmId&&x.status==='active');
@@ -64,6 +67,14 @@ export function applyExchange(s,c){
  case 'exchange.post':{if(!fresh('exchangePosts')||!label(p.note)||p.confirm!==true)return no('INVALID_POST');add('exchangePosts',{note:p.note.trim(),status:'visible_local'});break;}
  case 'exchange.report':{const x=own('exchangePosts').find(x=>x.id===p.postId&&x.status==='visible_local');if(!fresh('exchangeReports')||!x||p.date<x.date||!label(p.reason))return no('INVALID_REPORT');add('exchangeReports',{postId:x.id,reason:p.reason.trim(),status:'pending'});break;}
  case 'exchange.moderate':{const x=get('exchangeReports'),post=x&&own('exchangePosts').find(y=>y.id===x.postId);if(!match(x)||x.status!=='pending'||!post||!['hide','dismiss'].includes(p.outcome)||p.confirm!==true)return no('INVALID_MODERATION');patch('exchangeReports',x,{status:p.outcome,reviewDate:p.date,reviewReference:p.reference.trim()});if(p.outcome==='hide'&&post.status!=='hidden_local')patch('exchangePosts',post,{status:'hidden_local'});break;}
+ case 'exchange.appeal':{
+  const x=get('exchangeReports');if(!match(x)||x.status!=='hide'||x.appealDate||p.date<x.reviewDate||!label(p.reason)||p.confirm!==true)return no('INVALID_MODERATION_APPEAL');
+  patch('exchangeReports',x,{status:'appealed',appealDate:p.date,appealReason:p.reason.trim(),appealReference:p.reference.trim()});break;}
+ case 'exchange.appealReview':{
+  const x=get('exchangeReports'),post=x&&own('exchangePosts').find(y=>y.id===x.postId);
+  if(!match(x)||x.status!=='appealed'||!post||p.date<x.appealDate||!['restore','uphold'].includes(p.outcome)||p.confirm!==true)return no('INVALID_APPEAL_REVIEW');
+  patch('exchangeReports',x,{status:p.outcome==='restore'?'restored':'upheld',appealReviewDate:p.date,appealReviewReference:p.reference.trim()});
+  if(p.outcome==='restore'&&post.status==='hidden_local'&&!own('exchangeReports').some(y=>y.id!==x.id&&y.postId===post.id&&['hide','appealed','upheld'].includes(y.status)))patch('exchangePosts',post,{status:'visible_local'});break;}
  default:return no('UNKNOWN_KIND');
  }
  return {ok:true,state:{...next,outbox:[...s.outbox,{id:c.id,command:JSON.parse(JSON.stringify(c)),state:'local_only'}]}};

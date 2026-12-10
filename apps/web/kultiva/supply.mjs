@@ -39,10 +39,22 @@ export function applySupply(s,c){
  case 'equipment.create':
   if(!fresh('equipment')||!label(p.name)||!label(p.reference))return no('INVALID_EQUIPMENT');
   add('equipment',{name:p.name.trim(),reference:p.reference.trim(),status:'available'});break;
+ case 'equipment.rate':{
+  const e=get('equipment');if(!match(e)||!pos(p.rateXaf)||!label(p.reference)||e.status!=='available')return no('INVALID_RENTAL_RATE');
+  patch('equipment',e,{rateXaf:p.rateXaf,rateReference:p.reference.trim()});break;}
+ case 'equipment.groupQuote':{
+  const ids=p.equipmentIds,quotes=s.equipmentQuotes??[];
+  if(c.expectedVersion!==0||!Array.isArray(ids)||ids.length<2||ids.length>20||ids.some(x=>!id(x))||new Set(ids).size!==ids.length||quotes.some(x=>x.id===c.entityId)||!day(p.start)||!day(p.end)||p.end<p.start||!label(p.alias)||!label(p.reference)||p.confirm!==true)return no('INVALID_GROUP_QUOTE');
+  const items=ids.map(x=>get('equipment',x));
+  if(items.some(e=>!e||e.status!=='available'||!pos(e.rateXaf)||n.bookings.some(b=>b.farmId===c.farmId&&b.equipmentId===e.id&&b.status==='reserved'&&b.start<=p.end&&b.end>=p.start)))return no('UNAVAILABLE_QUOTE_ITEM');
+  const total=items.reduce((sum,e)=>sum+BigInt(e.rateXaf),0n);if(total>BigInt(Number.MAX_SAFE_INTEGER))return no('QUOTE_TOTAL_OVERFLOW');
+  const quote={id:c.entityId,farmId:c.farmId,alias:p.alias.trim(),start:p.start,end:p.end,reference:p.reference.trim(),lines:items.map(e=>({equipmentId:e.id,rateXaf:e.rateXaf,version:e.version})),totalXaf:Number(total),status:'draft_local',paymentState:'unverified'};
+  return {ok:true,state:{...s,equipmentQuotes:[...quotes,quote],outbox:[...s.outbox,{id:c.id,command:JSON.parse(JSON.stringify(c)),state:'local_only'}]}};
+ }
  case 'equipment.reserve':{
   const e=get('equipment',p.equipmentId);if(!fresh('bookings')||!e||e.status!=='available'||!day(p.start)||!day(p.end)||p.end<p.start||!label(p.alias))return no('INVALID_BOOKING');
   if(n.bookings.some(x=>x.farmId===c.farmId&&x.equipmentId===e.id&&x.status==='reserved'&&x.start<=p.end&&x.end>=p.start))return no('BOOKING_CONFLICT');
-  add('bookings',{equipmentId:e.id,start:p.start,end:p.end,alias:p.alias.trim(),status:'reserved',paymentState:'unverified'});break;}
+  add('bookings',{equipmentId:e.id,start:p.start,end:p.end,alias:p.alias.trim(),status:'reserved',paymentState:'unverified',...(e.rateXaf===undefined?{}:{quotedXaf:e.rateXaf,rateVersion:e.version})});break;}
  case 'equipment.cancel':case 'equipment.complete':{
   const b=get('bookings');if(!match(b))return no('SCOPE_OR_VERSION');
   if(b.status!=='reserved'||!label(p.reference))return no('INVALID_BOOKING');
