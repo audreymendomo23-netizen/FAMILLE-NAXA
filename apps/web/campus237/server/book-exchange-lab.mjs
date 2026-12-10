@@ -118,10 +118,20 @@ export function openBookExchangeLab({filename,resolveParent,resolveCatalogue,ini
    if(t.visibility==='network'&&[...lot.items.map(x=>x.catalogueId),...lot.wanted].some(k=>!eq(s,offer.yearId,k)))return deny('EQUIVALENCE_REQUIRED');
    const x={...lot,...t,id:offer.id,yearId:offer.yearId,ownerId:actorId,state:'published',version:0,reservation:null};db.prepare('INSERT INTO offers VALUES(?,?,?)').run(s,x.id,JSON.stringify(x));return {status:'committed',offer:offerView(x,s),alertsQueued:notifyOffer(s,x)}});
  },
- browse({schoolId:s,actorId,yearId,grade,subject,edition,condition,ownOfferId,mode,network=false,maxPriceXaf}={}){
+ browse({schoolId:s,actorId,yearId,grade,subject,edition,condition,ownOfferId,mode,network=false,maxPriceXaf,pageSize,cursor}={}){
   if(!parent(s,actorId)||!id(yearId)||mode!==undefined&&!bookModes.includes(mode)||typeof network!=='boolean'||maxPriceXaf!==undefined&&(!Number.isSafeInteger(maxPriceXaf)||maxPriceXaf<0))return deny('SCOPE');
   const own=ownOfferId?read('offers',s,ownOfferId):null;if(ownOfferId&&(!own||own.ownerId!==actorId||own.yearId!==yearId||own.state!=='published'||!recheck(s,own)))return deny('OFFER_SCOPE');
-  return {status:'available',offers:schools(s,network).flatMap(t=>rows('offers',t).filter(x=>x.yearId===yearId&&x.state==='published'&&x.ownerId!==actorId&&parent(t,x.ownerId)&&recheck(t,x)&&visible(s,t,x)&&(!mode||terms(x).mode===mode)&&(maxPriceXaf===undefined||terms(x).priceXaf<=maxPriceXaf)&&(!own||eligiblePair(s,own,t,x))&&x.items.some(i=>(!grade||i.grade===grade)&&(!subject||i.subject===subject)&&(!edition||i.edition===edition)&&(!condition||i.condition===condition))).map(x=>offerView(x,t)))};
+  const matches=(t,x)=>>x.yearId===yearId&&x.state==='published'&&x.ownerId!==actorId&&parent(t,x.ownerId)&&recheck(t,x)&&visible(s,t,x)&&(!mode||terms(x).mode===mode)&&(maxPriceXaf===undefined||terms(x).priceXaf<=maxPriceXaf)&&(!own||eligiblePair(s,own,t,x))&&x.items.some(i=>(!grade||i.grade===grade)&&(!subject||i.subject===subject)&&(!edition||i.edition===edition)&&(!condition||i.condition===condition)));
+  if(pageSize===undefined&&cursor===undefined)return {status:'available',offers:schools(s,network).flatMap(t=>rows('offers',t).filter(x=>matches(t,x)).map(x=>offerView(x,t)))};
+  if(!Number.isSafeInteger(pageSize)||pageSize<1||pageSize>50||cursor!==undefined&&(!cursor||typeof cursor!=='object'||!id(cursor.schoolId)||!id(cursor.offerId)))return deny('PAGE');
+  // Cursor is an ordering key, not an authorization token. Revalidate every row.
+  const schoolList=schools(s,network).sort();if(cursor&&!schoolList.includes(cursor.schoolId))return deny('PAGE_SCOPE');
+  const output=[];for(const t of schoolList){if(cursor&&t<cursor.schoolId)continue;let after=cursor&&t===cursor.schoolId?cursor.offerId:'';
+   for(;;){const batch=db.prepare("SELECT id,body FROM offers WHERE school=? AND id>? ORDER BY id LIMIT 100").all(t,after);if(!batch.length)break;
+    for(const row of batch){after=row.id;const x=JSON.parse(row.body);if(matches(t,x)){output.push(offerView(x,t));if(output.length>pageSize){const last=output[pageSize-1];return {status:'available',offers:output.slice(0,pageSize),nextCursor:{schoolId:last.schoolId,offerId:last.id}}}}}
+    if(batch.length<100)break;
+   }
+  }return {status:'available',offers:output,nextCursor:null};
  },
  withdraw({schoolId:s,actorId,offerId,expectedVersion}={}){if(!parent(s,actorId)||!id(offerId))return deny('SCOPE');return atomic(()=>{const x=read('offers',s,offerId);if(!x||x.ownerId!==actorId||x.state!=='published'||x.version!==expectedVersion)return deny('OFFER_SCOPE');x.state='withdrawn';x.version++;save('offers',s,x);return {status:'committed',offer:offerView(x,s)}})},
  propose({schoolId:s,actorId,exchangeId,ownOfferId,otherOfferId,targetSchoolId=s,compensationXaf=0,payer=null}={}){
