@@ -50,7 +50,13 @@ export function BusinessWorkspace({experienceCandidate=false,collaborationCandid
    const readable=canReadOfflineSnapshot(role,action,body);
    if(!navigator.onLine){if(readable&&offlineReads.current.has(action))return structuredClone(offlineReads.current.get(action));throw Error("OFFLINE_CONFIRMATION_REQUIRED")}
    try{const result=(await businessRequest(base,action,{...body,site_id:site},token)).data;if(!authorized()){offlineReads.current.clear();throw Error("DENIED")}if(readable)offlineReads.current.set(action,structuredClone(result));return result}
-   catch(e){if(e instanceof Error&&"status" in e&&[401,403].includes(Number(e.status))){offlineReads.current.clear();D(null);SnapshotState("unconfirmed")}throw e}
+   catch(e){if(e instanceof Error&&"status" in e&&[401,403].includes(Number(e.status))){
+      offlineReads.current.clear();
+      // An optional, independently scoped module may legitimately refuse access.
+      // Only a session authentication failure or authoritative order snapshot denial invalidates the order context.
+      // Every rejected request still throws; no grant or mutation is inferred from the snapshot.
+      if(Number(e.status)===401||action==="snapshot"){D(null);SnapshotState("unconfirmed")}
+    }throw e}
  };
  const preferences=useOwnPreferences(call,scopeKey,online);
  useEffect(()=>{if(preferences.ready)SetLargeText(preferences.data.large_text)},[preferences.ready,preferences.data.large_text]);

@@ -28,7 +28,8 @@ for case in internal:
     case["closure_status"]="OPEN"
 manifest=json.loads((root/"n2-n5"/"qa-waves.json").read_text(encoding="utf-8"))
 assert [sum(c["wave"]==w for c in cases) for w in range(1,5)]==[50,50,50,29]
-assert [len(w["actions"]) for w in manifest["api"]]==[50,50,50,37]
+assert [w["wave"] for w in manifest["api"]]==[1,2,3,4,5]
+assert [len(w["actions"]) for w in manifest["api"]]==[50,50,50,50,27]
 # Fail early, before starting expensive Supabase matrices: the manifest must
 # cover the real exposed gateway actions exactly once, not merely have the right count.
 source=(root/"n2-n5"/"business-gateway.mjs").read_text(encoding="utf-8")

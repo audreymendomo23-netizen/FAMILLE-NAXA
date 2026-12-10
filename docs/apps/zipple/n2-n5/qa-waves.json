@@ -205,7 +205,52 @@
         "finance_backup_restore",
         "business_backup_snapshot",
         "business_backup_preview",
-        "business_backup_restore"
+        "business_backup_restore",
+        "accountant_workspace",
+        "collaboration_activate",
+        "collaboration_approve",
+        "collaboration_bill",
+        "collaboration_collect",
+        "collaboration_collection_history",
+        "collaboration_collection_status",
+        "collaboration_intent_list",
+        "collaboration_intent_prepare",
+        "collaboration_intent_resume",
+        "collaboration_participants",
+        "collaboration_recover",
+        "collaboration_review_list"
+      ]
+    },
+    {
+      "wave": 5,
+      "actions": [
+        "collaboration_review_release",
+        "collaboration_revoke",
+        "experience_context",
+        "experience_multisite",
+        "guest_collaboration_admission",
+        "guest_collaboration_bill",
+        "guest_collaboration_select",
+        "guest_design",
+        "guest_menu_photo",
+        "own_history",
+        "own_preferences",
+        "sales_assign",
+        "sales_followup",
+        "sales_followup_complete",
+        "sales_workspace",
+        "site_design_read",
+        "site_design_write",
+        "specialist_count_decide",
+        "specialist_count_snapshot",
+        "specialist_count_submit",
+        "specialist_grant",
+        "specialist_receipt_decide",
+        "specialist_receipt_snapshot",
+        "specialist_receipt_submit",
+        "specialist_task_advance",
+        "specialist_workspace",
+        "staff_receipt_document"
       ]
     }
   ]

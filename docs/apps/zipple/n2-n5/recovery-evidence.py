@@ -51,15 +51,20 @@ if __name__=="__main__":
     integrated=json.loads(integrated_files[0].read_text(encoding="utf-8")) if integrated_files else None
     result=reconcile(rows,reports,os.environ["GITHUB_SHA"],bindings,integrated)
     supplemental={}
+    missing_browser=[]
     for suite,expected in BROWSER_MARKERS.items():
         captures=list(evidence.glob("**/integrated-partial-"+suite+".json"))
-        if len(captures)!=1: raise ValueError("missing or duplicate browser proof "+suite)
+        if len(captures)>1: raise ValueError("duplicate browser proof "+suite)
+        if not captures:
+            missing_browser.append(suite)
+            continue
         actual=json.loads(captures[0].read_text(encoding="utf-8"))
         if actual!={"commit":os.environ["GITHUB_SHA"],"suite":suite,"cases":expected}: raise ValueError("invalid browser proof "+suite)
         for case,markers in expected.items(): supplemental.setdefault(case,[]).append({"suite":suite,"markers":markers})
     target=[r for r in rows if r["statut"] in {"P","A"}]
     if len(target)!=81: raise ValueError("unexpected internal scope; reconcile mandate explicitly")
     result["integrated_partial"]=supplemental
+    result["missing_browser_proofs"]=missing_browser
     successful={r["id"] for r in target if result["outcomes"][r["id"]] in {"PASS","PARTIAL","INTEGRATED_SUITE"}}
     failed={r["id"] for r in target if result["outcomes"][r["id"]] in {"FAILED","MISSING"}}
     supplementary={r["id"] for r in target if r["id"] in supplemental}
@@ -72,4 +77,4 @@ if __name__=="__main__":
     print(json.dumps(result["counts"]))
     print("ZIPPLE_BULK_EVIDENCE",json.dumps(result["by_bulk"]))
     print("ZIPPLE_RECOVERY_REPORT_ONLY; bulk_closed=false")
-    if result["counts"].get("MISSING",0) or result["counts"].get("FAILED",0) or result["matrix_result"] not in {"success","not_provided"}:sys.exit(1)
+    if missing_browser or result["counts"].get("MISSING",0) or result["counts"].get("FAILED",0) or result["matrix_result"] not in {"success","not_provided"}:sys.exit(1)

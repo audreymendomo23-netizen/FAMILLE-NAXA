@@ -49,6 +49,16 @@ export async function qualifyDashboards(browser,base){
    else await page.waitForFunction(()=>{const s=document.querySelector(".zipple-home-status")?.textContent??"";return !s.includes("Vérification")&&s.length>0});
    if(c.special.length)await page.locator(".zp-specialist-card[data-assignment="+c.special[0]+"]").waitFor();
    if(c.id==="multi-site")await page.getByText("Snack témoin",{exact:false}).waitFor();
+   // Deliberate optional endpoint denials must not erase independently confirmed service access.
+   if(c.id==="server"){
+    await page.waitForFunction(()=>document.querySelector(".zp-experience-heading h2")?.textContent==="Espace service");
+    assert.ok(requests.some(r=>r.id==="server"&&r.action==="station_snapshot"));
+    assert.ok(requests.some(r=>r.id==="server"&&r.action==="connection_snapshot"));
+    await nav.getByRole("button",{name:"Commandes",exact:true}).click();
+    await page.getByRole("heading",{name:"Nouvelle commande",exact:true}).waitFor();
+    await nav.getByRole("button",{name:"Accueil",exact:true}).click();
+    await page.waitForFunction(()=>document.querySelector(".zipple-home-status")?.textContent?.includes("Établissement configuré"));
+   }
    const labels=await nav.locator("button").allTextContents(),manage=c.role!=="staff";
    const expected={Commandes:manage||c.ops.length>0,Tables:manage||c.ops.includes("server"),Caisse:manage||c.ops.includes("cashier"),Catalogue:manage,"Stocks & finances":manage,"Missions livraison":c.space==="restaurant"&&(manage||c.id==="courier"),"Postes de préparation":manage||!!c.post,"Livraison Restaurant":c.space==="restaurant"&&c.role==="promoteur"};
    for(const [label,allowed] of Object.entries(expected))assert.equal(labels.includes(label),allowed,c.id+" "+label);

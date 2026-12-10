@@ -34,3 +34,10 @@ Décision initiale : NO GO commercial jusqu'à vérification de chaque gate. Si 
 - Studio : assertions Android alignées sur le véritable découplage canOrderDraft / canOrderWrite (scope/session/draft incertain, online et snapshotVerified) ; QR exige désormais aussi une session guest effective et menu confirmé. Assertions de sécurité renforcées, pas retirées.
 - ALPHA Room 2.8 : remplacement des trois RoomDatabase.use par fermeture explicite try/finally via helper suspend typé Unit, aucune suppression de test ; SQLite/Cursor.use conservés. Les tests de durabilité et migration devront compiler et tourner en émulateur.
 - Aucun changement de comportement produit : corrections des tests et protocole seulement. Nouveau candidat exact déclenche les cinq workflows ensemble, aucun déploiement.
+
+
+## 10/12/2026 — P01 : correction du registre et du contexte serveur
+- Candidat P01 : registre exact 227 actions (210 professionnelles / 17 publiques) contre 187 ; 5 vagues API (50/50/50/50/27), 13 suites métier au lieu de 12. Les 179 critères et 23 dépendances externes restent inchangés. Le récepteur SMS suit son contrat séparé. Activation des flags candidat uniquement dans les stacks API jetables de la branche refonte, même modèle que P1/P2. Aucune activation hébergée.
+- Un 403 d'un module optionnel ne doit pas effacer un snapshot commandes confirmé séparément ; 401 et refus snapshot restent fail-closed, cache mémoire effacé pour tout 401/403, erreur relancée. Recette navigateur renforcée : refus des endpoints poste/livraison pour serveur, destination Commandes et ouverture effective, refus caisse, révocation snapshot conservée. Cause à confirmer par exécution.
+- Rapport 179 : absence de preuve navigateur est explicitement publiée comme manquante et conserve un exit 1 ; duplicat/SHA erroné toujours rejeté. Aucun résultat partiel converti en PASS.
+- Cinq campagnes à qualifier sur le SHA commun de cette passe ; P01 reste OUVERT avant preuve. NO GO commercial ; aucun Bulk 7.

@@ -44,7 +44,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [web-workspaces, web-operations, web-guest-offline, wave1-business, wave2-business, wave3-business, wave4-business, android-native, api-1, api-2, api-3, api-4]
+        suite: [web-workspaces, web-operations, web-guest-offline, wave1-business, wave2-business, wave3-business, wave4-business, android-native, api-1, api-2, api-3, api-4, api-5]
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -102,6 +102,11 @@ jobs:
           test -s supabase/functions/zipple-n1/owner-onboarding.mjs
           cp "$GITHUB_WORKSPACE/docs/apps/zipple/n1/auth-boundary.mjs" supabase/functions/auth-boundary.mjs
           cp "$GITHUB_WORKSPACE/docs/apps/zipple/n2-n5/local-index.ts" supabase/functions/zipple-business/index.ts
+          # Only enable candidate routes in the disposable refonte API matrix, never a hosted deployment.
+          if [[ "$GITHUB_REF_NAME" == "work/zipple-refonte-experiences-metier-20261208" && "${{ matrix.suite }}" == api-* ]]; then
+            sed -i 's/allowGuestOpen:true/allowGuestOpen:true,allowExperienceCandidate:true,allowCollaborationCandidate:true/' supabase/functions/zipple-business/index.ts
+            grep -Fq 'allowExperienceCandidate:true,allowCollaborationCandidate:true' supabase/functions/zipple-business/index.ts
+          fi
           cp "$GITHUB_WORKSPACE/docs/apps/zipple/n2-n5/business-gateway.mjs" supabase/functions/zipple-business/business-gateway.mjs
           printf 'ZIPPLE_ALLOWED_ORIGINS=https://zipple.test\nZIPPLE_BUSINESS_DISPOSABLE=1\n' > supabase/functions/.env
           bash "$GITHUB_WORKSPACE/docs/apps/zipple/n1/backend/local-stack-start.sh" business "${{ matrix.suite }}" "$RUNNER_TEMP/zipple-business.env"
