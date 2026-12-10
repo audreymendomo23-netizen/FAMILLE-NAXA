@@ -1,4 +1,28 @@
 const {chromium}=require('playwright');const assert=require('node:assert/strict');const {qualify}=require('./duo-indexeddb-browser.cjs');const {qualifyConnected}=require('./duo-connected-workspace-browser.cjs');const {qualifyOnline,qualifyConflicts}=require('./duo-online-business-browser.cjs');const fs=require('node:fs');const path=require('node:path');
+
+async function qualifyBooks(page,base){
+ const {openBookExchangeLab}=await import('../apps/web/campus237/server/book-exchange-lab.mjs');
+ const {createBookExchangeHttp}=await import('../apps/web/campus237/server/book-exchange-http.mjs');
+ const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0'),a=id(901),b=id(902),year=id(903),p=id(904),q=id(905),book=id(906),remote=id(907),key=id(908),origin='https://campus.lab';
+ const books=[{id:book,schoolId:a},{id:remote,schoolId:b}].map(x=>({...x,yearId:year,title:'Manuel mathématiques 4e',grade:'4e',subject:'math',edition:'2026',approved:true,equivalenceApproved:true,exchangeKey:key}));
+ const lab=openBookExchangeLab({filename:':memory:',clock:()=>100,resolveYears:s=>[{id:year,schoolId:s,label:'2026/2027',approved:true}],resolveCatalogue:s=>books.filter(x=>x.schoolId===s),resolveNetwork:s=>({verified:true,enabled:true,schoolId:s,networkId:id(909),schoolIds:[a,b]}),resolveParent:(s,u)=>({verified:true,actorId:u,role:'parent',child:{id:id(910),schoolId:s},context:{level:2,appId:'campus237',status:'active',expiresAt:200,subscriptionActive:false,grants:[{childId:id(910),schoolId:s,active:u===p&&s===a||u===q&&s===b,permissions:['book_exchange']}]}})});
+ const seller={schoolId:b,actorId:q},saleId=id(911);assert.equal(lab.publish({...seller,offer:{id:saleId,yearId:year,mode:'sale',priceXaf:1500,visibility:'network',items:[{catalogueId:remote,condition:'good',annotated:false,missingPages:false}],wanted:[]}}).status,'committed');
+ let session={appId:'campus237',role:'parent',verified:true,actorId:p,schoolId:a,deviceId:id(912),expiresAt:200};
+ const handle=createBookExchangeHttp({origin,clock:()=>100,resolveSession:async()=>session,lab}),url='**/api/campus/book-exchange',loc=x=>page.getByTestId(x);
+ await page.route(url,async route=>{const response=await handle(new Request(origin+'/api/campus/book-exchange',{method:'POST',headers:{origin,'content-type':'application/json'},body:route.request().postData()}));await route.fulfill({status:response.status,contentType:'application/json',body:await response.text()})});
+ try{
+ await page.goto(new URL('?workspace=books',base).href);await loc('books-year').waitFor();
+ await loc('books-filter').selectOption('sale');await loc('books-search').click();await page.waitForFunction(()=>!document.querySelector('[data-testid="books-search"]')?.disabled);assert.equal(await loc('books-offer').count(),0);
+ await loc('books-network').check();await loc('books-search').click();await loc('books-offer').waitFor();assert.match(await loc('books-offer').textContent(),/1[\s\u00a0\u202f]?500 FCFA/);
+ await loc('books-offer').getByRole('button').click();await page.waitForFunction(()=>document.querySelector('[data-testid="books-connected-result"]')?.textContent?.includes('enregistrée'));
+ assert.equal(lab.mine({schoolId:a,actorId:p}).exchanges.length,1);
+ await loc('books-mode').selectOption('sale');await loc('books-price').waitFor();await loc('books-mode').selectOption('donation');await loc('books-price').waitFor({state:'detached'});
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ session=null;await page.getByRole('button',{name:'Actualiser',exact:true}).click();await loc('books-connected-locked').waitFor();await loc('books-year').waitFor({state:'detached'});
+ console.log('CAMPUS_BOOKS_CONNECTED PASS: real SQLite gateway, network sale, proposal, modes and session revocation');
+ }finally{await page.unroute(url);lab.close()}
+}
+
 const app=process.argv[2];const base=process.env.DEMO_URL;
 (async()=>{const browser=await chromium.launch({headless:true});try{for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
  const page=await browser.newPage({viewport});const errors=[];page.on('pageerror',e=>errors.push(String(e)));await page.goto(base);const loc=id=>page.getByTestId(id);const attr=async(id,key,value)=>{await loc(id).waitFor();assert.equal(await loc(id).getAttribute(key),value);};
@@ -34,5 +58,5 @@ const app=process.argv[2];const base=process.env.DEMO_URL;
  // Serve the actual checked-out queue module on the same ephemeral test origin.
  const moduleUrl=new URL('/packages/core-web/src/operations/duo-offline-queue.mjs',base).href;
  await page.route(moduleUrl,route=>route.fulfill({status:200,contentType:'text/javascript',body:fs.readFileSync(path.join(__dirname,'../packages/core-web/src/operations/duo-offline-queue.mjs'),'utf8')}));
- const checks=await qualify(page,base,app);assert.equal(checks.length,12);console.log(app,viewport.width,'IndexedDB',checks.length+'/12 PASS',checks.join('; '));assert.deepEqual(errors,[]);const connected=await qualifyConnected(page,base,app);assert.equal(connected,8);console.log(app,viewport.width,'Connected workspace 8/8 PASS');const online=await qualifyOnline(page,base,app);assert.equal(online,6);console.log(app,viewport.width,'Online business 6/6 PASS');await qualifyConflicts(page,base,app);assert.deepEqual(errors,[]);await page.close();
+ const checks=await qualify(page,base,app);assert.equal(checks.length,12);console.log(app,viewport.width,'IndexedDB',checks.length+'/12 PASS',checks.join('; '));assert.deepEqual(errors,[]);const connected=await qualifyConnected(page,base,app);assert.equal(connected,8);console.log(app,viewport.width,'Connected workspace 8/8 PASS');const online=await qualifyOnline(page,base,app);assert.equal(online,6);console.log(app,viewport.width,'Online business 6/6 PASS');await qualifyConflicts(page,base,app);if(app==='campus237')await qualifyBooks(page,base);assert.deepEqual(errors,[]);await page.close();
  }}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
