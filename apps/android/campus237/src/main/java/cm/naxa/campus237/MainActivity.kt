@@ -24,7 +24,9 @@ class MainActivity: ComponentActivity() {
         val outbox=ScopedOutbox(db.outbox(),scope)
         setContent { MaterialTheme {
             var connected by remember { mutableStateOf(false) }
-            if(connected) NativeBusinessWorkspaceScreen("campus237",(application as? NativeWorkspaceHostProvider)?.workspaceHost("campus237")) { connected=false }
+            var books by remember { mutableStateOf(false) }
+            if(books) BookExchangeNativeScreen((application as? NativeWorkspaceHostProvider)?.workspaceHost("campus237") as? BookExchangeNativeHost) {books=false}
+            else if(connected) NativeBusinessWorkspaceScreen("campus237",(application as? NativeWorkspaceHostProvider)?.workspaceHost("campus237")) { connected=false }
             else {
             var count by remember { mutableIntStateOf(0) }
             var ready by remember { mutableStateOf(false) }
@@ -39,6 +41,7 @@ class MainActivity: ComponentActivity() {
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),verticalArrangement=Arrangement.spacedBy(16.dp)) {
                 Text("CAMPUS237",style=MaterialTheme.typography.headlineMedium)
                 Text(stringResource(R.string.duo_demo_notice))
+                OutlinedButton(onClick={books=true}) { Text("Bourse aux manuels scolaires") }
                 OutlinedButton(onClick={connected=true}) { Text("Ouvrir l’espace professionnel") }
                 Text(stringResource(R.string.duo_queue_count,count),style=MaterialTheme.typography.titleLarge)
                 Button(enabled=ready&&!busy,onClick={
