@@ -1324,6 +1324,16 @@
           "file": "CommerceTest.kt",
           "kind": "related_test_candidate_partial_scope",
           "verified": false
+        },
+        {
+          "file": "cl02_p03.test.mjs",
+          "kind": "new_test_candidate_pending_ci",
+          "verified": false
+        },
+        {
+          "file": "NativeP03Test.kt",
+          "kind": "new_test_candidate_pending_ci",
+          "verified": false
         }
       ],
       "gates": {
@@ -1357,7 +1367,8 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentPass": "P03 candidate; CI pending"
       }
     },
     {
@@ -1383,6 +1394,16 @@
         {
           "file": "NativeExchange.kt",
           "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "cl02_p03.test.mjs",
+          "kind": "new_test_candidate_pending_ci",
+          "verified": false
+        },
+        {
+          "file": "NativeP03Test.kt",
+          "kind": "new_test_candidate_pending_ci",
           "verified": false
         }
       ],
@@ -1415,7 +1436,8 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentPass": "P03 candidate; CI pending"
       }
     },
     {
@@ -1605,6 +1627,16 @@
           "file": "NativeLastResidualsTest.kt",
           "kind": "related_test_candidate_partial_scope",
           "verified": false
+        },
+        {
+          "file": "cl02_p03.test.mjs",
+          "kind": "new_test_candidate_pending_ci",
+          "verified": false
+        },
+        {
+          "file": "NativeP03Test.kt",
+          "kind": "new_test_candidate_pending_ci",
+          "verified": false
         }
       ],
       "gates": {
@@ -1637,7 +1669,8 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentPass": "P03 candidate; CI pending"
       }
     },
     {
@@ -2770,22 +2803,23 @@
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "latestPartialEvidence": {
           "date": "2026-12-10",
-          "sha": "53378f613ba4434a5b1d474fbe059a797335e802",
-          "run": 48517385090,
-          "webJob": 149050890274,
-          "androidJob": 149050890273,
+          "sha": "4370b78d23c37e15531a30ced23ee1c9c9096000",
+          "run": 48564162098,
+          "webJob": 149214240527,
+          "androidJob": 149214240858,
           "webStatus": "success",
           "androidStatus": "success",
-          "instrumentedStatus": "failure_before_tests",
-          "scope": "P01 Web named tests: attendance scope/overlap/replay, status chronology, scheduled assignment and declared safety.",
+          "instrumentedStatus": "success",
+          "scope": "CI cumulative 6/6; Web 190/190, 13 scripts, four named Android instrumentation tests; not full individual gates",
           "files": [
             "apps/web/kultiva/test/cl02_workforce.test.mjs",
             "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeWorkforceCareTest.kt"
           ],
-          "individualGateQualified": false
+          "individualGateQualified": false,
+          "instrumentedJob": 149216768137
         }
       },
-      "statusReason": "Preuves partielles Web et build/JVM réconciliées; UI, rôle, legacy et portes applicables non intégralement démontrés. Pas de vert définitif."
+      "statusReason": "CI cumulative verte ; portes individuelles, UI, migration, endurance réelle et accessibilité restent ouvertes."
     },
     {
       "id": "JOB-03",
@@ -2864,22 +2898,23 @@
         "statusReason": "Recherche locale volontaire explicable construite sur les deux plateformes; recette nouvelle non exécutée; recours humain (révision critères), absence classement/candidature automatique; G2/G3 et autres portes à prouver.",
         "latestPartialEvidence": {
           "date": "2026-12-10",
-          "sha": "53378f613ba4434a5b1d474fbe059a797335e802",
-          "run": 48517385090,
-          "webJob": 149050890274,
-          "androidJob": 149050890273,
+          "sha": "4370b78d23c37e15531a30ced23ee1c9c9096000",
+          "run": 48564162098,
+          "webJob": 149214240527,
+          "androidJob": 149214240858,
           "webStatus": "success",
           "androidStatus": "success",
-          "instrumentedStatus": "failure_before_tests",
-          "scope": "P01 Web named tests: voluntary matching, offer closure, consented appeal; JVM suite successful on 16291920 and 53378f61.",
+          "instrumentedStatus": "success",
+          "scope": "CI cumulative 6/6; Web 190/190, 13 scripts, four named Android instrumentation tests; not full individual gates",
           "files": [
             "apps/web/kultiva/test/cl02_job_matching.test.mjs",
             "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeJobMatchingTest.kt"
           ],
-          "individualGateQualified": false
+          "individualGateQualified": false,
+          "instrumentedJob": 149216768137
         }
       },
-      "statusReason": "Preuves partielles Web et build/JVM réconciliées; UI, rôle, legacy et portes applicables non intégralement démontrés. Pas de vert définitif."
+      "statusReason": "CI cumulative verte ; portes individuelles, UI, migration, endurance réelle et accessibilité restent ouvertes."
     },
     {
       "id": "ACA-02",
@@ -3342,23 +3377,24 @@
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "latestPartialEvidence": {
           "date": "2026-12-10",
-          "sha": "53378f613ba4434a5b1d474fbe059a797335e802",
-          "run": 48517385090,
-          "webJob": 149050890274,
-          "androidJob": 149050890273,
+          "sha": "4370b78d23c37e15531a30ced23ee1c9c9096000",
+          "run": 48564162098,
+          "webJob": 149214240527,
+          "androidJob": 149214240858,
           "webStatus": "success",
           "androidStatus": "success",
-          "instrumentedStatus": "failure_before_tests",
-          "scope": "P02 Web named tests and supply_e2e.py passed on 53378f61: maintenance, rate, group quote, conflict and offline reload; Android JVM suite success, specific UI unproved.",
+          "instrumentedStatus": "success",
+          "scope": "CI cumulative 6/6; Web 190/190, 13 scripts, four named Android instrumentation tests; not full individual gates",
           "files": [
             "apps/web/kultiva/test/cl02_p02.test.mjs",
             "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeP02Test.kt",
             "apps/web/kultiva/test/supply_e2e.py"
           ],
-          "individualGateQualified": false
+          "individualGateQualified": false,
+          "instrumentedJob": 149216768137
         }
       },
-      "statusReason": "Preuves partielles Web et build/JVM réconciliées; UI, rôle, legacy et portes applicables non intégralement démontrés. Pas de vert définitif."
+      "statusReason": "CI cumulative verte ; portes individuelles, UI, migration, endurance réelle et accessibilité restent ouvertes."
     },
     {
       "id": "EQP-02",
@@ -3434,23 +3470,24 @@
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "latestPartialEvidence": {
           "date": "2026-12-10",
-          "sha": "53378f613ba4434a5b1d474fbe059a797335e802",
-          "run": 48517385090,
-          "webJob": 149050890274,
-          "androidJob": 149050890273,
+          "sha": "4370b78d23c37e15531a30ced23ee1c9c9096000",
+          "run": 48564162098,
+          "webJob": 149214240527,
+          "androidJob": 149214240858,
           "webStatus": "success",
           "androidStatus": "success",
-          "instrumentedStatus": "failure_before_tests",
-          "scope": "P02 Web unit tests on grouped quote, operator, condition and versioned dispute; browser quote and conflict pass; native JVM suite success. Intervention/dispute UI and full proof lifecycle open.",
+          "instrumentedStatus": "success",
+          "scope": "CI cumulative 6/6; Web 190/190, 13 scripts, four named Android instrumentation tests; not full individual gates",
           "files": [
             "apps/web/kultiva/test/cl02_p02.test.mjs",
             "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeP02Test.kt",
             "apps/web/kultiva/test/supply_e2e.py"
           ],
-          "individualGateQualified": false
+          "individualGateQualified": false,
+          "instrumentedJob": 149216768137
         }
       },
-      "statusReason": "Preuves partielles Web et build/JVM réconciliées; UI, rôle, legacy et portes applicables non intégralement démontrés. Pas de vert définitif."
+      "statusReason": "CI cumulative verte ; portes individuelles, UI, migration, endurance réelle et accessibilité restent ouvertes."
     },
     {
       "id": "COM-01",
@@ -3521,22 +3558,23 @@
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "latestPartialEvidence": {
           "date": "2026-12-10",
-          "sha": "53378f613ba4434a5b1d474fbe059a797335e802",
-          "run": 48517385090,
-          "webJob": 149050890274,
-          "androidJob": 149050890273,
+          "sha": "4370b78d23c37e15531a30ced23ee1c9c9096000",
+          "run": 48564162098,
+          "webJob": 149214240527,
+          "androidJob": 149214240858,
           "webStatus": "success",
           "androidStatus": "success",
-          "instrumentedStatus": "failure_before_tests",
-          "scope": "P02 Web named test moderation appeal preserves another active hide, native JVM suite successful; dedicated UI and actor authorization not fully proved.",
+          "instrumentedStatus": "success",
+          "scope": "CI cumulative 6/6; Web 190/190, 13 scripts, four named Android instrumentation tests; not full individual gates",
           "files": [
             "apps/web/kultiva/test/cl02_p02.test.mjs",
             "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeP02Test.kt"
           ],
-          "individualGateQualified": false
+          "individualGateQualified": false,
+          "instrumentedJob": 149216768137
         }
       },
-      "statusReason": "Preuves partielles Web et build/JVM réconciliées; UI, rôle, legacy et portes applicables non intégralement démontrés. Pas de vert définitif."
+      "statusReason": "CI cumulative verte ; portes individuelles, UI, migration, endurance réelle et accessibilité restent ouvertes."
     },
     {
       "id": "AI-04",
@@ -4705,8 +4743,8 @@
     "priorAndroidFailure": "Maven HTTP 429 dependency resolution",
     "priorInstrumentedRun": 48342979415,
     "priorInstrumentedStatus": "in_progress",
-    "latestRun": 48517385090,
-    "latestStatus": "failure",
+    "latestRun": 48564162098,
+    "latestStatus": "success",
     "qualificationRule": "Candidate association is not coverage of every subcriterion; verify exact revision, role, UI, replay and scope before green.",
     "correctedWebRun": 48352823334,
     "correctedWebTestsPassed": 177,
@@ -4717,17 +4755,17 @@
     "latestWebTotal": 190,
     "latestWebFailure": null,
     "latestAndroidStatus": "success",
-    "latestAndroidJob": 149050890273,
-    "latestInstrumentedStatus": "failure",
-    "latestInstrumentedJob": 149053424109,
-    "latestQualifiedAppSha": "162919207b7b7b61005fddb8464f730404612605",
+    "latestAndroidJob": 149214240858,
+    "latestInstrumentedStatus": "success",
+    "latestInstrumentedJob": 149216768137,
+    "latestQualifiedAppSha": "4370b78d23c37e15531a30ced23ee1c9c9096000",
     "latestWebBrowserScripts": 13,
     "bothPlatformTestCandidates": 76,
     "newTestsPending": true,
     "reviewedContractRequirements": 76,
     "priorQualifiedRun": 48510595237,
     "gatePolicy": "No promotion from collective success or document review; require exact SHA and all applicable individual gates.",
-    "latestWebJob": 149050890274,
+    "latestWebJob": 149214240527,
     "priorParityRun": 48398393442,
     "priorParityGeneralJobs": "5/5 success",
     "priorParityAndroidJob": 148641041406,
@@ -4738,7 +4776,7 @@
       "G2": "Web 100 synthetic operations and backup/restore passed on 53378f61; Room 100 persisted operations, replay, scope, migration and backup passed on 40232e7d and 16291920; current SHA instrumentation did not execute, 72h real not proved.",
       "G3": "Web 200% root scaling proxy and shell 360/768/1200 passed on 53378f61; Android 200% accessibility tree passed on prior 40232e7d and 16291920. TalkBack, full business translation, targeted UI and physical target open."
     },
-    "latestInstrumentedLogStatus": "Before install airplane=1 wifi=0 mobile=0, active default network none; after both APK installs wifi_on=2, airplane=1 mobile=0, guard failed before instrumentation. No active-network conclusion at second checkpoint and no tests executed.",
+    "latestInstrumentedLogStatus": "4 named tests passed; stable service Wi-Fi disabled, airplane=1 wifi=0 mobile=0 and Active default network none before install, before tests and after tests",
     "namedRecipeGate": {
       "sha": "c8a419703c67c66a18e65551f804b6762bede6c6",
       "run": 48404126963,
@@ -4789,6 +4827,7 @@
           "issue": "Trailing duplicated old workflow block from text replacement discovered after first repair; removed entirely; parser for four named recipes compared byte-for-byte with prior valid workflow; unique phase, guard and artifact counts checked."
         }
       }
-    }
+    },
+    "currentPass": "P03 pending exact revision CI"
   }
 }

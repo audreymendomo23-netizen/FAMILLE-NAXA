@@ -8,6 +8,7 @@ import java.util.UUID
 @Composable fun NativeExchangePanel(s:FarmState,enabled:Boolean,submit:(FarmCommand)->Unit){
  var date by rememberSaveable{mutableStateOf("")};var ref by rememberSaveable{mutableStateOf("")};var note by rememberSaveable{mutableStateOf("")};var buyer by rememberSaveable{mutableStateOf("")};var qty by rememberSaveable{mutableStateOf("")};var price by rememberSaveable{mutableStateOf("")};var expiry by rememberSaveable{mutableStateOf("")};var confirm by rememberSaveable{mutableStateOf(false)}
  var condition by rememberSaveable{mutableStateOf("unassessed")};var operator by rememberSaveable{mutableStateOf("")}
+ var grade by rememberSaveable{mutableStateOf("")};var priceMarket by rememberSaveable{mutableStateOf("")};var priceUnit by rememberSaveable{mutableStateOf("kg")}
  var demandLocation by rememberSaveable{mutableStateOf("")};var audience by rememberSaveable{mutableStateOf("B2C")}
  fun id()=UUID.randomUUID().toString()
  Column(verticalArrangement=Arrangement.spacedBy(6.dp)){
@@ -15,9 +16,15 @@ import java.util.UUID
   Text("Registres locaux, sans contrat, paiement ou publication externe.")
   OutlinedTextField(date,{date=it.take(10)},label={Text("Date")});OutlinedTextField(ref,{ref=it.take(120)},label={Text("Référence")});OutlinedTextField(note,{note=it.take(120)},label={Text("Objet / motif / observation")});OutlinedTextField(buyer,{buyer=it.take(120)},label={Text("Alias acheteur")});OutlinedTextField(qty,{qty=it.take(16)},label={Text("Quantité (g)")});OutlinedTextField(price,{price=it.take(16)},label={Text("Prix FCFA/kg")});OutlinedTextField(expiry,{expiry=it.take(10)},label={Text("Validité du devis")});Row{Checkbox(confirm,{confirm=it});Text("Confirmation explicite")}
   OutlinedTextField(demandLocation,{demandLocation=it.take(120)},label={Text("Localité approximative du besoin")})
+  OutlinedTextField(grade,{grade=it.take(120)},label={Text("Grade / qualité déclarée")});OutlinedTextField(priceMarket,{priceMarket=it.take(120)},label={Text("Marché du relevé")});Row{listOf("kg","piece","litre").forEach{v->OutlinedButton(onClick={priceUnit=v}){Text((if(v==priceUnit)"✓ " else "")+v)}}}
   Row{listOf("B2C","B2B").forEach{v->OutlinedButton(onClick={audience=v}){Text((if(v==audience)"✓ " else "")+v)}}}
   for(f in s.farms){
    Text(f.name,style=MaterialTheme.typography.titleMedium)
+   Text("Catalogue local : date de disponibilité dans le champ validité ; prévisions non réservables.")
+   fun describe(target:String,mode:String){submit(FarmCommand(id(),"exchange.catalog",f.id,id(),plotId=target,type=mode,name=grade,buyerAlias=demandLocation,crop=expiry,date=date,reference=ref,quantity=qty.toLongOrNull(),priceXafPerKg=price.toLongOrNull()?:0,structure="confirmed"));confirm=false}
+   s.offers.filter{it.farmId==f.id&&it.state=="open"&&s.nativeCatalog.none{x->x.farmId==f.id&&x.targetId==it.id&&x.mode=="present"}}.forEach{o->OutlinedButton(enabled=enabled&&confirm,onClick={describe(o.id,"present")}){Text("Décrire offre "+o.title)}}
+   s.cycles.filter{it.farmId==f.id&&it.end==null&&s.nativeCatalog.none{x->x.farmId==f.id&&x.targetId==it.id&&x.mode=="future"}}.forEach{c->OutlinedButton(enabled=enabled&&confirm,onClick={describe(c.id,"future")}){Text("Prévoir récolte "+c.crop)}}
+   s.nativeCatalog.filter{it.farmId==f.id}.forEach{x->val quantity=if(x.forecast)x.quantityG else s.offers.find{it.id==x.targetId&&it.farmId==f.id}?.let{Commerce.availableOffer(s,it)}?:0L;Text(x.product+" · "+x.grade+" · "+x.location+" · "+quantity+" g · "+x.priceXafPerKg+" FCFA/kg · "+x.available+" · "+(if(x.forecast)"Prévision non réservable" else "Quantité libre actuelle"))}
    Text("Besoins et appels d’offres : objet=produit, quantité, alias acheteur, localité et validité=date souhaitée. Déclaration locale non publiée.")
    Button(enabled=enabled&&confirm,onClick={submit(FarmCommand(id(),"exchange.demand",f.id,id(),name=note,buyerAlias=buyer,offerId=demandLocation,type=audience,quantity=qty.toLongOrNull(),crop=expiry,date=date,reference=ref,structure="confirmed"));confirm=false}){Text("Préparer un besoin "+audience)}
    s.nativeDemands.filter{it.farmId==f.id}.forEach{d->
@@ -30,7 +37,8 @@ import java.util.UUID
    }
    Text("Observatoire : objet=produit, alias acheteur=marché pour ce relevé, référence=source. Prix déclaré, pas une prévision.")
    OutlinedButton(enabled=enabled&&confirm,onClick={submit(FarmCommand(id(),"exchange.price",f.id,id(),name=note,crop=buyer,priceXafPerKg=price.toLongOrNull()?:0,date=date,reference=ref,structure="confirmed"));confirm=false}){Text("Consigner un prix")}
-   NativeExchange.priceSummary(s,f.id,date).forEach{x->Text(x.product+" · "+x.market+" · "+x.count+" relevés · "+x.min+"–"+x.max+" FCFA/kg · médiane "+x.median+" · "+x.firstDate+" à "+x.lastDate)}
+   OutlinedButton(enabled=enabled&&confirm,onClick={submit(FarmCommand(id(),"exchange.priceDetailed",f.id,id(),name=note,crop=priceMarket,buyerAlias=grade,type=priceUnit,priceXafPerKg=price.toLongOrNull()?:0,date=date,reference=ref,structure="confirmed"));confirm=false}){Text("Consigner un prix détaillé")}
+   NativeExchange.priceSummary(s,f.id,date).forEach{x->Text(x.product+" · "+x.market+" · "+x.count+" relevés · "+x.grade+" · "+x.min+"–"+x.max+" FCFA/"+x.unit+" · médiane "+x.median+" · "+x.firstDate+" à "+x.lastDate+" · sources "+x.sources.joinToString(", "))}
    fun send(kind:String,entity:String=id(),version:Int=0,plot:String="",lot:String="",offer:String="",type:String=""){submit(FarmCommand(id(),kind,f.id,entity,plotId=plot,lotId=lot,offerId=offer,expectedVersion=version,type=type,name=note,buyerAlias=buyer,date=date,reference=ref,crop=expiry,quantity=qty.toLongOrNull(),priceXafPerKg=price.toLongOrNull()?:0,structure=if(confirm)"confirmed" else ""));confirm=false}
    s.events.filter{it.farmId==f.id&&it.type=="harvest"&&it.unit=="g"}.forEach{h->
     val crop=s.cycles.find{it.id==h.cycleId&&it.farmId==f.id}?.crop?:""

@@ -1,4 +1,4 @@
-import {applyMarket,priceTotal,lotAvailability} from './market.mjs';
+import {applyMarket,priceTotal,lotAvailability,offerAvailability} from './market.mjs';
 import {passport} from './supply.mjs';
 const id=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,100}$/.test(x);
 const label=x=>typeof x==='string'&&x.trim().length>0&&x.trim().length<=120;
@@ -9,16 +9,22 @@ export function publicLocalPassport(s,farmId,lotId){
  const p=passport(s,farmId,lotId);if(!p)return null;
  return {schema:'agricolte.local.trace.v2',lotId:p.lotId,crop:p.crop,harvestDate:p.harvestDate,harvestG:p.harvestG,availableG:p.availableG,held:p.held,batches:p.batches.map(b=>({id:b.id,product:b.product,inputG:b.inputG,outputG:b.outputG,quality:b.quality})),deliveredG:p.deliveries.reduce((n,x)=>n+x.quantityG,0),certified:false};
 }
+export function remainingDemand(s,d){return Number(BigInt(d.quantityG)-(s.exchangeQuotes??[]).filter(q=>q.farmId===d.farmId&&q.demandId===d.id&&q.status==='accepted_local').reduce((n,q)=>n+BigInt(q.quantityG),0n))}
+const usableDemand=(s,d,date,qty)=>d.status==='reviewed_local'&&date>=d.reviewDate&&date<=d.due&&Number.isSafeInteger(qty)&&qty>0&&qty<=remainingDemand(s,d);
+export function catalogQuantity(s,x){if(x.mode==='future')return x.quantityG;const o=(s.offers??[]).find(o=>o.id===x.targetId&&o.farmId===x.farmId);return o?offerAvailability(s,o)??0:0}
 // Reviewed observations only; a descriptive median is not a market forecast.
 export function localPriceSummary(s,farmId,asOf){
  if(!day(asOf)||!s.farms.some(x=>x.id===farmId))return [];
  const groups=new Map();
  for(const x of (s.launchDossiers??[]).filter(x=>x.farmId===farmId&&x.domain==='prices'&&x.status==='reviewed_local')){
   const p=x.fields;if(!label(p.f0)||!label(p.f2)||!label(p.f4)||!day(p.f3)||p.f3>asOf||!Number.isSafeInteger(p.f1)||p.f1<=0)continue;
-  const k=JSON.stringify([p.f0.trim().toLowerCase(),p.f2.trim().toLowerCase()]),g=groups.get(k)??{product:p.f0,market:p.f2,rows:[]};
+  const k=JSON.stringify([p.f0.trim().toLowerCase(),p.f2.trim().toLowerCase(),'unclassified','kg']),g=groups.get(k)??{product:p.f0,market:p.f2,grade:'unclassified',unit:'kg',rows:[]};
   g.rows.push({price:p.f1,date:p.f3,source:p.f4});groups.set(k,g);
  }
- return [...groups.values()].map(g=>{const v=g.rows.map(x=>x.price).sort((a,b)=>a-b),n=v.length,m=Math.floor(n/2);return {product:g.product,market:g.market,count:n,min:v[0],max:v[n-1],medianXaf:n%2?String(v[m]):((BigInt(v[m-1])+BigInt(v[m]))/2n).toString(),firstDate:g.rows.map(x=>x.date).sort()[0],lastDate:g.rows.map(x=>x.date).sort().at(-1),sources:[...new Set(g.rows.map(x=>x.source))],verified:false};});
+ for(const p of (s.exchangePrices??[]).filter(x=>x.farmId===farmId&&x.date<=asOf)){
+  const k=JSON.stringify([p.product.toLowerCase(),p.market.toLowerCase(),p.grade.toLowerCase(),p.unit]),g=groups.get(k)??{product:p.product,market:p.market,grade:p.grade,unit:p.unit,rows:[]};g.rows.push({price:p.price,date:p.date,source:p.reference});groups.set(k,g);
+ }
+ return [...groups.values()].map(g=>{const v=g.rows.map(x=>x.price).sort((a,b)=>a-b),n=v.length,m=Math.floor(n/2);return {product:g.product,market:g.market,grade:g.grade,unit:g.unit,count:n,min:v[0],max:v[n-1],medianXaf:n%2?String(v[m]):((BigInt(v[m-1])+BigInt(v[m]))/2n).toString(),firstDate:g.rows.map(x=>x.date).sort()[0],lastDate:g.rows.map(x=>x.date).sort().at(-1),sources:[...new Set(g.rows.map(x=>x.source))],verified:false};});
 }
 export function applyExchange(s,c){
  if(s?.schema!==1||![c?.id,c?.farmId,c?.entityId].every(id)||!Number.isSafeInteger(c.expectedVersion)||c.expectedVersion<0)return no('INVALID_COMMAND');
@@ -31,15 +37,35 @@ export function applyExchange(s,c){
  const match=x=>x&&x.version===c.expectedVersion&&Number.isSafeInteger(x.version+1)&&p.date>=x.date;
  const terms=()=>priceTotal(p.quantityG,p.priceXafPerKg)!==null&&day(p.expiry)&&p.expiry>=p.date;
  switch(c.kind){
+ case 'exchange.catalog':{
+  if(!fresh('exchangeCatalog')||!['present','future'].includes(p.mode)||!label(p.grade)||!label(p.location)||!day(p.available)||p.available<p.date||p.confirm!==true||own('exchangeCatalog').some(x=>x.targetId===p.targetId&&x.mode===p.mode))return no('INVALID_CATALOG');
+  const offer=(s.offers??[]).find(x=>x.id===p.targetId&&x.farmId===c.farmId&&x.state==='open');
+  const cycle=s.cycles.find(x=>x.id===p.targetId&&x.farmId===c.farmId&&x.status==='active');
+  if(p.mode==='present'){if(!offer||!(offerAvailability(s,offer)>0))return no('INVALID_CATALOG');add('exchangeCatalog',{mode:p.mode,targetId:offer.id,product:offer.title,grade:p.grade.trim(),location:p.location.trim(),available:p.available,quantityG:offer.quantityG,priceXafPerKg:offer.priceXafPerKg,forecast:false});}
+  else{if(!cycle||p.available<cycle.start||priceTotal(p.quantityG,p.priceXafPerKg)===null)return no('INVALID_CATALOG');add('exchangeCatalog',{mode:p.mode,targetId:cycle.id,product:cycle.crop,grade:p.grade.trim(),location:p.location.trim(),available:p.available,quantityG:p.quantityG,priceXafPerKg:p.priceXafPerKg,forecast:true});}break;}
+ case 'exchange.demand':{
+  if(!fresh('exchangeDemands')||!label(p.product)||!label(p.buyerAlias)||!label(p.location)||!['B2C','B2B'].includes(p.audience)||!Number.isSafeInteger(p.quantityG)||p.quantityG<=0||!day(p.due)||p.due<p.date||p.confirm!==true||own('exchangeDemands').some(x=>x.reference.toLowerCase()===p.reference.trim().toLowerCase()))return no('INVALID_DEMAND');
+  add('exchangeDemands',{product:p.product.trim(),buyerAlias:p.buyerAlias.trim(),location:p.location.trim(),audience:p.audience,quantityG:p.quantityG,due:p.due,status:'draft_local'});break;}
+ case 'exchange.demandReview':{
+  const d=get('exchangeDemands');if(!match(d)||d.status!=='draft_local'||p.date>d.due||p.confirm!==true)return no('INVALID_DEMAND_REVIEW');patch('exchangeDemands',d,{status:'reviewed_local',reviewDate:p.date,reviewReference:p.reference.trim()});break;}
+ case 'exchange.demandCancel':{
+  const d=get('exchangeDemands');if(!match(d)||d.status==='cancelled'||p.date<(d.reviewDate??d.date)||p.confirm!==true||own('exchangeQuotes').some(q=>q.demandId===d.id&&q.status==='accepted_local'))return no('INVALID_DEMAND_CANCEL');patch('exchangeDemands',d,{status:'cancelled',cancelDate:p.date,cancelReference:p.reference.trim()});break;}
+ case 'exchange.priceDetailed':{
+  if(!fresh('exchangePrices')||!label(p.product)||!label(p.market)||!label(p.grade)||!['kg','piece','litre'].includes(p.unit)||!Number.isSafeInteger(p.price)||p.price<=0||p.confirm!==true||own('exchangePrices').some(x=>x.product.toLowerCase()===p.product.trim().toLowerCase()&&x.market.toLowerCase()===p.market.trim().toLowerCase()&&x.grade.toLowerCase()===p.grade.trim().toLowerCase()&&x.unit===p.unit&&x.date===p.date&&x.reference.toLowerCase()===p.reference.trim().toLowerCase()))return no('INVALID_PRICE');
+  add('exchangePrices',{product:p.product.trim(),market:p.market.trim(),grade:p.grade.trim(),unit:p.unit,price:p.price});break;}
  case 'exchange.quote':{
   const h=s.events.find(x=>x.id===p.lotId&&x.farmId===c.farmId&&x.type==='harvest'&&x.unit==='g');
   if(!fresh('exchangeQuotes')||!h||p.date<h.date||!terms()||p.quantityG>h.quantity||!label(p.buyerAlias)||!label(p.title))return no('INVALID_QUOTE');
-  add('exchangeQuotes',{lotId:h.id,title:p.title.trim(),buyerAlias:p.buyerAlias.trim(),quantityG:p.quantityG,priceXafPerKg:p.priceXafPerKg,expiry:p.expiry,status:'proposed',history:[]});break;}
+  const d=p.demandId===undefined?null:own('exchangeDemands').find(x=>x.id===p.demandId);
+  if(p.demandId!==undefined&&(!d||!usableDemand(s,d,p.date,p.quantityG)||p.expiry>d.due||d.buyerAlias.toLowerCase()!==p.buyerAlias.trim().toLowerCase()||d.product.toLowerCase()!==(s.cycles.find(x=>x.id===h.cycleId&&x.farmId===c.farmId)?.crop??'').toLowerCase()))return no('INVALID_DEMAND_LINK');
+  add('exchangeQuotes',{lotId:h.id,title:p.title.trim(),buyerAlias:p.buyerAlias.trim(),quantityG:p.quantityG,priceXafPerKg:p.priceXafPerKg,expiry:p.expiry,status:'proposed',history:[],...(d?{demandId:d.id}:{})});break;}
  case 'exchange.counter':{
   const q=get('exchangeQuotes');if(!match(q)||q.status!=='proposed'||p.date>q.expiry||!terms()||p.quantityG>(s.events.find(x=>x.id===q.lotId&&x.farmId===c.farmId)?.quantity??0))return no('INVALID_COUNTER');
+  if(q.demandId){const d=own('exchangeDemands').find(x=>x.id===q.demandId);if(!d||!usableDemand(s,d,p.date,p.quantityG)||p.expiry>d.due)return no('INVALID_DEMAND_LINK')}
   patch('exchangeQuotes',q,{quantityG:p.quantityG,priceXafPerKg:p.priceXafPerKg,expiry:p.expiry,date:p.date,reference:p.reference.trim(),history:[...q.history,{date:q.date,reference:q.reference,quantityG:q.quantityG,priceXafPerKg:q.priceXafPerKg,expiry:q.expiry}]});break;}
  case 'exchange.accept':{
   const q=get('exchangeQuotes');if(!match(q)||q.status!=='proposed'||p.date>q.expiry||p.confirm!==true||!id(p.offerId)||!id(p.orderId)||p.offerId===p.orderId)return no('INVALID_ACCEPTANCE');
+  if(q.demandId){const d=own('exchangeDemands').find(x=>x.id===q.demandId);if(!d||!usableDemand(s,d,p.date,q.quantityG))return no('INVALID_DEMAND_LINK')}
   const offered=applyMarket(s,{id:c.id,farmId:c.farmId,entityId:p.offerId,kind:'offer.create',expectedVersion:0,payload:{lotId:q.lotId,title:q.title,quantityG:q.quantityG,priceXafPerKg:q.priceXafPerKg}});
   if(!offered.ok||offered.duplicate)return no(offered.reason??'INVALID_OFFER');
   const reserved=applyMarket({...offered.state,outbox:s.outbox},{id:c.id,farmId:c.farmId,entityId:p.orderId,kind:'order.reserve',expectedVersion:1,payload:{offerId:p.offerId,buyerAlias:q.buyerAlias,quantityG:q.quantityG}});

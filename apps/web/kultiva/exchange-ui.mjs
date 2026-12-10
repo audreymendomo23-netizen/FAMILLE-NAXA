@@ -1,4 +1,4 @@
-import {publicLocalPassport,localPriceSummary} from './exchange.mjs';
+import {publicLocalPassport,localPriceSummary,remainingDemand,catalogQuantity} from './exchange.mjs';
 export function mountExchange(root,s,commit,enabled){
  const el=(tag,t)=>{const n=document.createElement(tag);if(t)n.textContent=t;return n};
  const box=el('section');box.className='panel';box.append(el('h2','Négociations, litiges, interventions et communauté'),el('p','Registres locaux. Aucun contrat, paiement, publication externe ou médiation officielle.'));
@@ -6,13 +6,27 @@ export function mountExchange(root,s,commit,enabled){
  const date=field('Date','date'),ref=field('Référence'),note=field('Objet / motif / observation'),buyer=field('Alias acheteur'),qty=field('Quantité (g)','number'),price=field('Prix FCFA/kg','number'),expiry=field('Validité du devis','date'),confirm=field('Confirmation explicite','checkbox'),operator=field('Alias opérateur');
  const condition=el('select');condition.setAttribute('aria-label','État déclaré du matériel');for(const [value,label] of [['unassessed','Non évalué'],['good','Bon état déclaré'],['damaged','Dégradation déclarée']]){const o=el('option',label);o.value=value;condition.append(o)}const conditionLabel=el('label','État déclaré du matériel');conditionLabel.append(condition);box.append(conditionLabel);
  const send=(farmId,kind,entityId,expectedVersion,p)=>commit({id:crypto.randomUUID(),farmId,kind,entityId,expectedVersion,payload:{date:date.value,reference:ref.value,confirm:confirm.checked,...p}});
+ const location=field('Localité approximative'),grade=field('Grade / qualité déclarée'),market=field('Marché du relevé'),unit=el('select'),audience=el('select');
+ for(const u of ['kg','piece','litre']){const o=el('option',u);o.value=u;unit.append(o)}const ul=el('label','Unité du relevé');ul.append(unit);box.append(ul);
+ for(const u of ['B2C','B2B']){const o=el('option',u);o.value=u;audience.append(o)}const al=el('label','Type de demande');al.append(audience);box.append(al);
  const terms=()=>({quantityG:Number(qty.value),priceXafPerKg:Number(price.value),expiry:expiry.value});
  const btn=(title,fn)=>{const b=el('button',title);b.type='button';b.disabled=!enabled;b.onclick=fn;box.append(b)};
  for(const f of s.farms){
   box.append(el('h3',f.name));
+  box.append(el('p','Catalogue local : offres présentes et prévisions non réservables. Grade et lieu approximatif déclarés.'));
+  for(const o of (s.offers??[]).filter(x=>x.farmId===f.id&&x.state==='open'&&!(s.exchangeCatalog??[]).some(c=>c.farmId===f.id&&c.mode==='present'&&c.targetId===x.id)))btn('Décrire offre '+o.title,()=>send(f.id,'exchange.catalog',crypto.randomUUID(),0,{mode:'present',targetId:o.id,grade:grade.value,location:location.value,available:expiry.value}));
+  for(const c of s.cycles.filter(x=>x.farmId===f.id&&x.status==='active'&&!(s.exchangeCatalog??[]).some(z=>z.farmId===f.id&&z.mode==='future'&&z.targetId===x.id)))btn('Prévoir récolte '+c.crop,()=>send(f.id,'exchange.catalog',crypto.randomUUID(),0,{mode:'future',targetId:c.id,grade:grade.value,location:location.value,available:expiry.value,...terms()}));
+  for(const x of (s.exchangeCatalog??[]).filter(x=>x.farmId===f.id))box.append(el('p',x.product+' · '+x.grade+' · '+x.location+' · '+catalogQuantity(s,x)+' g · '+x.priceXafPerKg+' FCFA/kg · '+x.available+' · '+(x.forecast?'Prévision non réservable':'Quantité libre actuelle')));
+  btn('Préparer un besoin '+f.name,()=>send(f.id,'exchange.demand',crypto.randomUUID(),0,{product:note.value,buyerAlias:buyer.value,location:location.value,audience:audience.value,quantityG:Number(qty.value),due:expiry.value}));
+  for(const d of (s.exchangeDemands??[]).filter(x=>x.farmId===f.id)){box.append(el('p',d.product+' · '+d.audience+' · '+d.location+' · reste '+remainingDemand(s,d)+' g · '+d.status+' · '+d.due));
+   if(d.status==='draft_local')btn('Examiner le besoin '+d.reference,()=>send(f.id,'exchange.demandReview',d.id,d.version,{}));
+   if(d.status!=='cancelled')btn('Annuler le besoin '+d.reference,()=>send(f.id,'exchange.demandCancel',d.id,d.version,{}));
+   if(d.status==='reviewed_local'&&remainingDemand(s,d)>0)for(const h of s.events.filter(x=>x.farmId===f.id&&x.type==='harvest'&&x.unit==='g'&&s.cycles.some(c=>c.farmId===f.id&&c.id===x.cycleId&&c.crop.toLowerCase()===d.product.toLowerCase())))btn('Devis pour le besoin '+d.reference+' · '+h.id,()=>send(f.id,'exchange.quote',crypto.randomUUID(),0,{demandId:d.id,lotId:h.id,title:d.product,buyerAlias:d.buyerAlias,...terms()}));
+  }
+  btn('Consigner un prix détaillé '+f.name,()=>send(f.id,'exchange.priceDetailed',crypto.randomUUID(),0,{product:note.value,market:market.value,grade:grade.value,unit:unit.value,price:Number(price.value)}));
   const today=new Date().toISOString().slice(0,10);
   box.append(el('p','Observatoire : relevés examinés, datés et sourcés ; médiane entière indicative, aucune prévision.'));
-  for(const x of localPriceSummary(s,f.id,today))box.append(el('p',x.product+' · '+x.market+' · '+x.count+' relevés · '+x.min+'–'+x.max+' FCFA/kg · médiane '+x.medianXaf+' · '+x.firstDate+' à '+x.lastDate+' · sources '+x.sources.join(', ')));
+  for(const x of localPriceSummary(s,f.id,today))box.append(el('p',x.product+' · '+x.market+' · '+x.count+' relevés · '+x.grade+' · '+x.min+'–'+x.max+' FCFA/'+x.unit+' · médiane '+x.medianXaf+' · '+x.firstDate+' à '+x.lastDate+' · sources '+x.sources.join(', ')));
   for(const h of s.events.filter(x=>x.farmId===f.id&&x.type==='harvest'&&x.unit==='g')){
    const p=publicLocalPassport(s,f.id,h.id);if(p){box.append(el('p','Passeport local '+p.lotId+' · '+p.crop+' · '+p.harvestDate+' · '+p.harvestG+' g · livré '+p.deliveredG+' g'+(p.held?' · RAPPEL':'')+' · non certifié'));for(const b of p.batches)box.append(el('p',b.product+' · '+b.outputG+' g · '+b.quality));}
    btn('Préparer un devis pour '+h.id,()=>send(f.id,'exchange.quote',crypto.randomUUID(),0,{lotId:h.id,title:note.value,buyerAlias:buyer.value,...terms()}));
