@@ -4,11 +4,24 @@ import {createWorkspaceHttp} from './duo-workspace-http.mjs';
 import {createWorkspaceDirectory} from './duo-workspace-directory.mjs';
 import {identityBusinessAuthorizer} from './duo-business-postgres.mjs';
 // Host factory: cookie resolver and pools are deliberately not provisioned by this module.
-export function createProfessionalHttp({appId,origin,authClient,issuer,pool,businessPool,readCredential,commandHandler,executeBusiness,loadP04Status,loadConflictCenter,ackConflict,clock=Date.now}={}){
- const directory=createWorkspaceDirectory({appId,authClient,issuer,pool,businessPool,readCredential,enableP04Status:typeof loadP04Status==='function',enableConflictCenter:typeof loadConflictCenter==='function',enableConflictAck:typeof ackConflict==='function',clock});
+export function createProfessionalHttp({appId,origin,authClient,issuer,pool,businessPool,readCredential,commandHandler,executeBusiness,loadP04Status,loadConflictCenter,ackConflict,loadTaskDashboard,clock=Date.now}={}){
+ const directory=createWorkspaceDirectory({appId,authClient,issuer,pool,businessPool,readCredential,enableP04Status:typeof loadP04Status==='function',enableConflictCenter:typeof loadConflictCenter==='function',enableConflictAck:typeof ackConflict==='function',enableTaskDashboard:typeof loadTaskDashboard==='function',clock});
  const json=(x,status=200)=>new Response(JSON.stringify(x),{status,headers:{'content-type':'application/json','cache-control':'no-store, private','x-content-type-options':'nosniff'}});
  return async req=>{
   const url=new URL(req.url);
+  if(url.pathname==='/api/duo/tasks'){
+   if(url.origin!==new URL(origin).origin||url.protocol!=='https:'||url.search||req.method!=='GET'||req.headers.get('sec-fetch-site')==='cross-site'||req.headers.get('origin')&&req.headers.get('origin')!==url.origin)return json({status:'denied'},403);
+   try{const action=appId==='naxa-hotel'?'hotel.tasks.read':'campus.tasks.read',a=await directory.access(req);if(!a||!a.eligible.has(action))return json({status:'session_required'},401);
+    if(typeof loadTaskDashboard!=='function')return json({status:'unavailable'},503);
+    const dashboard=await loadTaskDashboard(a);const current=await directory.access(req);
+    if(!current||!current.eligible.has(action)||current.session.expiresAt<=clock()||current.session.userId!==a.session.userId||current.session.deviceId!==a.session.deviceId||JSON.stringify(current.scope)!==JSON.stringify(a.scope))return json({status:'session_required'},401);
+    // Role changes during a read invalidate the result, even if another role still grants access.
+    if(JSON.stringify([...current.eligible.get(action).roles].sort())!==JSON.stringify([...a.eligible.get(action).roles].sort()))return json({status:'session_required'},401);
+    const metrics=dashboard?.metrics,keys=['total','open','assigned','inProgress','completed','overdue'];
+    if(dashboard?.status!=='available'||!metrics||!keys.every(k=>Number.isSafeInteger(metrics[k])&&metrics[k]>=0)||metrics.open+metrics.assigned+metrics.inProgress+metrics.completed!==metrics.total||metrics.overdue>metrics.total-metrics.completed)return json({status:'unavailable'},503);
+    return json({siteId:current.scope.siteId,metrics:Object.fromEntries(keys.map(k=>[k,metrics[k]]))});
+   }catch{return json({status:'unavailable'},503)}
+  }
   if(url.pathname==='/api/duo/conflicts')return createConflictCenterHttp({appId,origin,directory,loadConflictCenter,ackConflict,clock})(req);
   if(url.pathname==='/api/duo/p04-status'){
    if(url.origin!==new URL(origin).origin||url.protocol!=='https:'||url.search||req.method!=='GET'||req.headers.get('sec-fetch-site')==='cross-site'||req.headers.get('origin')&&req.headers.get('origin')!==url.origin)return json({status:'denied'},403);
