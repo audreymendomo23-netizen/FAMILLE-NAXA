@@ -280,3 +280,14 @@ test('Campus BMS verified parents, approved editions, reciprocal lots, exclusive
  assert.equal(lab.mine({schoolId,actorId:p}).offers[0].state,'exchanged');assert.equal(lab.mine({schoolId,actorId:other}).exchanges.length,1);
  }finally{lab.close();rmSync(dir,{recursive:true,force:true})}
 });
+
+import {createBookExchangeHttp} from '../../../../apps/web/campus237/server/book-exchange-http.mjs';
+test('Campus BMS gateway derives actor and school from current verified parent, rejects spoof and expired session',async()=>{
+ const origin='https://campus.test',session={appId:'campus237',role:'parent',verified:true,actorId:id(950),schoolId:site,deviceId:id(951),expiresAt:200};let current=session,seen=null;
+ const handle=createBookExchangeHttp({origin,clock:()=>100,resolveSession:async()=>current,lab:{mine:async x=>{seen=x;return {status:'available',offers:[],exchanges:[]}}}});
+ const req=(body,o=origin)=>new Request(origin+'/api/campus/book-exchange',{method:'POST',headers:{origin:o,'content-type':'application/json'},body:JSON.stringify(body)});
+ assert.equal((await handle(req({action:'mine'}))).status,200);assert.deepEqual(seen,{schoolId:site,actorId:session.actorId});
+ assert.equal((await handle(req({action:'mine',actorId:id(999)}))).status,400);
+ assert.equal((await handle(req({action:'mine'},'https://evil.test'))).status,403);
+ current={...session,expiresAt:100};assert.equal((await handle(req({action:'mine'}))).status,401);
+});
