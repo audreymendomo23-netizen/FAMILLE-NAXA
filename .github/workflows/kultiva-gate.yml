@@ -25,6 +25,8 @@ jobs:
         with:
           node-version: '22'
       - run: npm test
+      - name: V09-V15 release evidence fail-closed tests
+        run: node --test ../../kultiva/backend-candidate/release-readiness.test.mjs
       - name: Syntax check all local modules
         run: |
           set -e

@@ -1840,6 +1840,17 @@
         ],
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+      },
+      "latestCandidate": {
+        "date": "2026-12-11",
+        "base": "dd54b1476d1d747b303657f19f79fbeefa77d66a",
+        "command": "production.transportProof",
+        "files": [
+          "apps/web/kultiva/production.mjs",
+          "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProduction.kt"
+        ],
+        "verified": false,
+        "scope": "partial local linkage; no contract closure"
       }
     },
     {
@@ -1889,6 +1900,17 @@
         ],
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+      },
+      "latestCandidate": {
+        "date": "2026-12-11",
+        "base": "dd54b1476d1d747b303657f19f79fbeefa77d66a",
+        "command": "production.transportProof",
+        "files": [
+          "apps/web/kultiva/production.mjs",
+          "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProduction.kt"
+        ],
+        "verified": false,
+        "scope": "partial local linkage; no contract closure"
       }
     },
     {
@@ -1948,6 +1970,17 @@
         ],
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+      },
+      "latestCandidate": {
+        "date": "2026-12-11",
+        "base": "dd54b1476d1d747b303657f19f79fbeefa77d66a",
+        "command": "production.batchEvidence",
+        "files": [
+          "apps/web/kultiva/production.mjs",
+          "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProduction.kt"
+        ],
+        "verified": false,
+        "scope": "partial local linkage; no contract closure"
       }
     },
     {
@@ -1997,6 +2030,17 @@
         ],
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+      },
+      "latestCandidate": {
+        "date": "2026-12-11",
+        "base": "dd54b1476d1d747b303657f19f79fbeefa77d66a",
+        "command": "production.batchEvidence",
+        "files": [
+          "apps/web/kultiva/production.mjs",
+          "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProduction.kt"
+        ],
+        "verified": false,
+        "scope": "partial local linkage; no contract closure"
       }
     },
     {
@@ -2052,6 +2096,17 @@
         ],
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+      },
+      "latestCandidate": {
+        "date": "2026-12-11",
+        "base": "dd54b1476d1d747b303657f19f79fbeefa77d66a",
+        "command": "production.batchEvidence",
+        "files": [
+          "apps/web/kultiva/production.mjs",
+          "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProduction.kt"
+        ],
+        "verified": false,
+        "scope": "partial local linkage; no contract closure"
       }
     },
     {
@@ -2111,6 +2166,17 @@
         ],
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+      },
+      "latestCandidate": {
+        "date": "2026-12-11",
+        "base": "dd54b1476d1d747b303657f19f79fbeefa77d66a",
+        "command": "production.batchEvidence",
+        "files": [
+          "apps/web/kultiva/production.mjs",
+          "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProduction.kt"
+        ],
+        "verified": false,
+        "scope": "partial local linkage; no contract closure"
       }
     },
     {
@@ -2163,6 +2229,17 @@
         ],
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+      },
+      "latestCandidate": {
+        "date": "2026-12-11",
+        "base": "dd54b1476d1d747b303657f19f79fbeefa77d66a",
+        "command": "production.batchEvidence",
+        "files": [
+          "apps/web/kultiva/production.mjs",
+          "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProduction.kt"
+        ],
+        "verified": false,
+        "scope": "partial local linkage; no contract closure"
       }
     },
     {
@@ -2222,6 +2299,17 @@
         ],
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+      },
+      "latestCandidate": {
+        "date": "2026-12-11",
+        "base": "dd54b1476d1d747b303657f19f79fbeefa77d66a",
+        "command": "production.environmentMeasure",
+        "files": [
+          "apps/web/kultiva/production.mjs",
+          "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProduction.kt"
+        ],
+        "verified": false,
+        "scope": "partial local linkage; no contract closure"
       }
     },
     {
@@ -2349,6 +2437,17 @@
         ],
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+      },
+      "latestCandidate": {
+        "date": "2026-12-11",
+        "base": "dd54b1476d1d747b303657f19f79fbeefa77d66a",
+        "command": "production.financeReview",
+        "files": [
+          "apps/web/kultiva/production.mjs",
+          "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProduction.kt"
+        ],
+        "verified": false,
+        "scope": "partial local linkage; no contract closure"
       }
     },
     {
@@ -2476,6 +2575,17 @@
         ],
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+      },
+      "latestCandidate": {
+        "date": "2026-12-11",
+        "base": "dd54b1476d1d747b303657f19f79fbeefa77d66a",
+        "command": "production.financeReview",
+        "files": [
+          "apps/web/kultiva/production.mjs",
+          "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProduction.kt"
+        ],
+        "verified": false,
+        "scope": "partial local linkage; no contract closure"
       }
     },
     {
@@ -2683,6 +2793,17 @@
         ],
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+      },
+      "latestCandidate": {
+        "date": "2026-12-11",
+        "base": "dd54b1476d1d747b303657f19f79fbeefa77d66a",
+        "command": "production.financeReview",
+        "files": [
+          "apps/web/kultiva/production.mjs",
+          "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProduction.kt"
+        ],
+        "verified": false,
+        "scope": "partial local linkage; no contract closure"
       }
     },
     {
@@ -2973,6 +3094,17 @@
         ],
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+      },
+      "latestCandidate": {
+        "date": "2026-12-11",
+        "base": "dd54b1476d1d747b303657f19f79fbeefa77d66a",
+        "command": "production.studyEvidence",
+        "files": [
+          "apps/web/kultiva/production.mjs",
+          "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProduction.kt"
+        ],
+        "verified": false,
+        "scope": "partial local linkage; no contract closure"
       }
     },
     {
@@ -3197,6 +3329,17 @@
         ],
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+      },
+      "latestCandidate": {
+        "date": "2026-12-11",
+        "base": "dd54b1476d1d747b303657f19f79fbeefa77d66a",
+        "command": "production.studyEvidence",
+        "files": [
+          "apps/web/kultiva/production.mjs",
+          "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProduction.kt"
+        ],
+        "verified": false,
+        "scope": "partial local linkage; no contract closure"
       }
     },
     {
@@ -3311,6 +3454,17 @@
         ],
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+      },
+      "latestCandidate": {
+        "date": "2026-12-11",
+        "base": "dd54b1476d1d747b303657f19f79fbeefa77d66a",
+        "command": "production.studyEvidence",
+        "files": [
+          "apps/web/kultiva/production.mjs",
+          "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProduction.kt"
+        ],
+        "verified": false,
+        "scope": "partial local linkage; no contract closure"
       }
     },
     {
@@ -3639,6 +3793,17 @@
         ],
         "verdict": "OPEN",
         "statusReason": "Écart de comptage partiel détecté et corrigé Web; nouvelle qualification attendue."
+      },
+      "latestCandidate": {
+        "date": "2026-12-11",
+        "base": "dd54b1476d1d747b303657f19f79fbeefa77d66a",
+        "command": "production.labReview",
+        "files": [
+          "apps/web/kultiva/production.mjs",
+          "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProduction.kt"
+        ],
+        "verified": false,
+        "scope": "partial local linkage; no contract closure"
       }
     },
     {
@@ -4334,6 +4499,17 @@
         ],
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+      },
+      "latestCandidate": {
+        "date": "2026-12-11",
+        "base": "dd54b1476d1d747b303657f19f79fbeefa77d66a",
+        "command": "production.coachReview",
+        "files": [
+          "apps/web/kultiva/production.mjs",
+          "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProduction.kt"
+        ],
+        "verified": false,
+        "scope": "partial local linkage; no contract closure"
       }
     },
     {
@@ -4725,6 +4901,17 @@
         ],
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+      },
+      "latestCandidate": {
+        "date": "2026-12-11",
+        "base": "dd54b1476d1d747b303657f19f79fbeefa77d66a",
+        "command": "production.labReview",
+        "files": [
+          "apps/web/kultiva/production.mjs",
+          "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProduction.kt"
+        ],
+        "verified": false,
+        "scope": "partial local linkage; no contract closure"
       }
     }
   ],
@@ -4743,7 +4930,7 @@
     "priorAndroidFailure": "Maven HTTP 429 dependency resolution",
     "priorInstrumentedRun": 48342979415,
     "priorInstrumentedStatus": "in_progress",
-    "latestRun": 48564162098,
+    "latestRun": 48669349167,
     "latestStatus": "success",
     "qualificationRule": "Candidate association is not coverage of every subcriterion; verify exact revision, role, UI, replay and scope before green.",
     "correctedWebRun": 48352823334,
@@ -4758,7 +4945,7 @@
     "latestAndroidJob": 149214240858,
     "latestInstrumentedStatus": "success",
     "latestInstrumentedJob": 149216768137,
-    "latestQualifiedAppSha": "4370b78d23c37e15531a30ced23ee1c9c9096000",
+    "latestQualifiedAppSha": "0735504657a33017c89af1b0037a198ba08fdbaf",
     "latestWebBrowserScripts": 13,
     "bothPlatformTestCandidates": 76,
     "newTestsPending": true,
@@ -4828,6 +5015,8 @@
         }
       }
     },
-    "currentPass": "P03 pending exact revision CI"
+    "currentPass": "V05-V08 partial candidates; V09-V15 evidence preparation",
+    "latestCumulativePartialRun": 48672590705,
+    "latestCumulativePartialStatus": "5/6 success; instrumented SDK setup failed"
   }
 }
