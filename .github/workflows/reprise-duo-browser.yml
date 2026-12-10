@@ -48,3 +48,6 @@ jobs:
           done
           curl -fsS http://127.0.0.1:4173/ >/dev/null
           NODE_PATH="$RUNNER_TEMP/duo-browser/node_modules" DEMO_URL=http://127.0.0.1:4173/ node tests/reprise-duo-browser.cjs "${{ matrix.app }}"
+          if [ "${{ matrix.app }}" = "naxa-hotel" ]; then
+            NODE_PATH="$RUNNER_TEMP/duo-browser/node_modules" DEMO_URL=http://127.0.0.1:4173/ node tests/duo-hotel-design-browser.cjs
+          fi
