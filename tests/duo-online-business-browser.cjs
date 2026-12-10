@@ -17,4 +17,20 @@ async function qualifyOnline(page,base,app){
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  await page.unroute('**/api/duo/workspace');await page.unroute('**/api/duo/business');return 6;
 }
-module.exports={qualifyOnline};
+
+async function qualifyConflicts(page,base,app){
+ const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0'),hotel=app==='naxa-hotel',permission=hotel?'hotel.conflicts.read':'campus.conflicts.read';
+ const s={appId:app,organizationId:id(41),userId:id(42),deviceId:id(43),status:'active',deviceActive:true,siteIds:[id(44)],permissions:[permission,...(hotel?['hotel.conflicts.ack']:[])],expiresAt:Date.now()+600000};
+ const ref={id:id(45),state:hotel?'needs_replacement':'needs_new_proposal',acknowledged:false};let posts=0,ack=false,valid=false;
+ await page.route('**/api/duo/workspace',route=>route.fulfill({status:200,json:{session:s,commands:[]}}));
+ await page.route('**/api/duo/business',route=>route.fulfill({status:200,json:{references:[]}}));
+ await page.route('**/api/duo/conflicts',async route=>{if(route.request().method()==='GET')return route.fulfill({status:200,json:{siteId:s.siteIds[0],rows:[{...ref,acknowledged:ack}],canAcknowledge:hotel}});posts++;assert.deepEqual(route.request().postDataJSON(),{id:ref.id});if(valid)ack=true;return route.fulfill({status:200,json:{status:'acknowledged',id:ref.id,actorId:valid?s.userId:id(99),deviceId:s.deviceId,siteId:s.siteIds[0],reservationConfirmed:false}})});
+ await page.goto(new URL('?workspace=connected',base).href);const loc=x=>page.getByTestId(x);
+ await loc('conflict-row').waitFor();assert.equal(await loc('conflict-row').count(),1);
+ if(hotel){await loc('conflict-ack').click();await page.waitForFunction(()=>document.querySelector('[data-testid="conflict-result"]')?.getAttribute('data-state')==='review');valid=true;await loc('conflict-ack').click();await page.waitForFunction(()=>document.querySelector('[data-testid="conflict-result"]')?.getAttribute('data-state')==='acknowledged');await loc('conflict-ack').waitFor({state:'detached'});assert.equal(posts,2)}else{assert.equal(await loc('conflict-ack').count(),0);assert.equal(posts,0)}
+ s.permissions=[];await loc('workspace-refresh').click();await loc('conflict-center').waitFor({state:'detached'});
+ await page.unroute('**/api/duo/workspace');await page.unroute('**/api/duo/business');await page.unroute('**/api/duo/conflicts');
+ console.log(app,'conflict center PASS');
+}
+
+module.exports={qualifyOnline,qualifyConflicts};
