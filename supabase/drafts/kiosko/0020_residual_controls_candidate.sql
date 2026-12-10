@@ -197,4 +197,69 @@ begin
 end $body$;
 revoke all on function kiosko_private.submit_capture_declaration(uuid,uuid,uuid,uuid,uuid,text,text,bigint,text,bigint,timestamptz) from public,anon,authenticated;
 grant execute on function kiosko_private.submit_capture_declaration(uuid,uuid,uuid,uuid,uuid,text,text,bigint,text,bigint,timestamptz) to authenticated;
+
+-- BULK 5: independent, explicitly provisioned support staff grants, never a financial role.
+create table kiosko_private.support_agent_grants(
+ org_id uuid not null,app_id uuid not null,site_id uuid not null,agent uuid not null references auth.users(id),
+ valid_until timestamptz not null,revoked_at timestamptz,primary key(org_id,app_id,site_id,agent),
+ foreign key(org_id,app_id,site_id) references kiosko_private.treasury(org_id,app_id,site_id));
+alter table kiosko_private.support_agent_grants enable row level security;
+revoke all on kiosko_private.support_agent_grants from public,anon,authenticated;
+create function kiosko_private.support_agent_allowed(p_org uuid,p_app uuid,p_site uuid) returns boolean language sql stable security definer set search_path=pg_catalog as $body$
+ select coalesce(auth.uid() is not null and famille_core.current_app_id()=p_app and coalesce(auth.jwt()->'app_metadata'->>'must_change_password','false')<>'true'
+ and exists(select 1 from auth.sessions where user_id=auth.uid() and id::text=auth.jwt()->>'session_id')
+ and exists(select 1 from famille_core.identities where user_id=auth.uid() and status='active')
+ and exists(select 1 from famille_core.client_app_access where user_id=auth.uid() and app_id=p_app and status='granted')
+ and exists(select 1 from famille_core.applications where id=p_app and code='kiosko' and status='active')
+ and exists(select 1 from kiosko_private.support_agent_grants where org_id=p_org and app_id=p_app and site_id=p_site and agent=auth.uid() and revoked_at is null and valid_until>now())
+ and not kiosko_private.authorized(p_org,p_app,p_site,false) and not kiosko_private.authorized(p_org,p_app,p_site,true),false)
+$body$;
+revoke all on function kiosko_private.support_agent_allowed(uuid,uuid,uuid) from public,anon,authenticated;
+create table kiosko_private.support_transitions(
+ org_id uuid not null,app_id uuid not null,site_id uuid not null,event_id uuid not null,ticket_id uuid not null references famille_core.support_tickets(id),
+ actor uuid not null references auth.users(id),previous_status text not null,status text not null,reason text not null,created_at timestamptz not null default clock_timestamp(),
+ primary key(org_id,app_id,event_id),foreign key(org_id,app_id,site_id) references kiosko_private.treasury(org_id,app_id,site_id));
+alter table kiosko_private.support_transitions enable row level security;
+revoke all on kiosko_private.support_transitions from public,anon,authenticated;
+create function kiosko_private.support_agent_context() returns jsonb language plpgsql stable security definer set search_path=pg_catalog as $body$
+begin
+ perform kiosko_private.workspace_context();
+ return jsonb_build_object('actor',auth.uid(),'app_id',famille_core.current_app_id(),'finance_access',false,'sites',coalesce((select jsonb_agg(jsonb_build_object('org_id',g.org_id,'site_id',g.site_id,'name',l.name) order by l.name,g.site_id) from kiosko_private.support_agent_grants g join famille_core.locations l on l.id=g.site_id and l.organization_id=g.org_id where g.agent=auth.uid() and kiosko_private.support_agent_allowed(g.org_id,g.app_id,g.site_id)),'[]'::jsonb));
+end $body$;
+create function kiosko_private.support_agent_queue(p_org uuid,p_app uuid,p_site uuid) returns jsonb language plpgsql stable security definer set search_path=pg_catalog as $body$
+begin
+ if not kiosko_private.support_agent_allowed(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
+ return jsonb_build_object('org_id',p_org,'app_id',p_app,'site_id',p_site,'actor',auth.uid(),'finance_access',false,'rows',coalesce((select jsonb_agg(to_jsonb(q)) from(select t.id,t.subject,t.description,t.status,t.updated_at from kiosko_private.support_receipts r join famille_core.support_tickets t on t.id=r.event_id and t.user_id=r.actor and t.app_id=r.app_id and t.organization_id=r.org_id where r.org_id=p_org and r.app_id=p_app and r.site_id=p_site and r.consent and t.deleted_at is null and t.user_id<>auth.uid() and t.status<>'closed' order by t.updated_at,t.id limit 100)q),'[]'::jsonb));
+end $body$;
+create function kiosko_private.support_transition(p_org uuid,p_app uuid,p_site uuid,p_id uuid,p_ticket uuid,p_from text,p_to text,p_reason text) returns jsonb language plpgsql security definer set search_path=pg_catalog as $body$
+declare t famille_core.support_tickets%rowtype;r kiosko_private.support_transitions%rowtype;
+begin
+ if not kiosko_private.support_agent_allowed(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
+ if p_id is null or p_ticket is null or p_from is null or p_to is null or p_reason is null or length(trim(p_reason)) not between 3 and 500 or not ((p_from='open' and p_to='in_progress') or (p_from='in_progress' and p_to in ('waiting_user','resolved')) or (p_from='waiting_user' and p_to='in_progress') or (p_from='resolved' and p_to='in_progress')) then raise exception 'invalid_transition' using errcode='22023';end if;
+ select x.* into t from famille_core.support_tickets x join kiosko_private.support_receipts k on k.event_id=x.id and k.actor=x.user_id and k.app_id=x.app_id and k.org_id=x.organization_id where k.org_id=p_org and k.app_id=p_app and k.site_id=p_site and k.consent and x.id=p_ticket and x.deleted_at is null and x.user_id<>auth.uid() for update of x;
+ if not found or not kiosko_private.support_agent_allowed(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
+ select * into r from kiosko_private.support_transitions where org_id=p_org and app_id=p_app and event_id=p_id;
+ if found then
+  if r.site_id<>p_site or r.actor<>auth.uid() or r.ticket_id<>p_ticket or r.previous_status<>p_from or r.status<>p_to or r.reason<>trim(p_reason) then raise exception 'event_conflict' using errcode='23505';end if;
+ else
+  if t.status<>p_from then raise exception 'version_conflict' using errcode='40001';end if;
+  update famille_core.support_tickets set status=p_to,updated_at=clock_timestamp() where id=p_ticket;
+  insert into kiosko_private.support_transitions(org_id,app_id,site_id,event_id,ticket_id,actor,previous_status,status,reason) values(p_org,p_app,p_site,p_id,p_ticket,auth.uid(),p_from,p_to,trim(p_reason)) returning * into r;
+  insert into famille_core.audit_events(app_id,organization_id,location_id,actor_id,action_code,entity_type,entity_id) values(p_app,p_org,p_site,auth.uid(),'kiosko_support_transition','support_ticket',p_ticket::text);
+  -- Resolving a ticket terminates outstanding consent even before customer closure.
+  if p_to='resolved' then
+   with revoked as (update kiosko_private.remote_consents set revoked_at=clock_timestamp() where org_id=p_org and app_id=p_app and site_id=p_site and ticket_id=p_ticket and revoked_at is null returning event_id)
+   insert into famille_core.audit_events(app_id,organization_id,location_id,actor_id,action_code,entity_type,entity_id)
+   select p_app,p_org,p_site,auth.uid(),'kiosko_remote_consent_revoked','remote_consent',event_id::text from revoked;
+  end if;
+ end if;
+ return to_jsonb(r)||jsonb_build_object('finance_access',false);
+end $body$;
+create function kiosko_private.support_timeline(p_org uuid,p_app uuid,p_site uuid,p_ticket uuid) returns jsonb language plpgsql stable security definer set search_path=pg_catalog as $body$
+begin
+ if not kiosko_private.authorized(p_org,p_app,p_site,false) or not exists(select 1 from kiosko_private.support_receipts k join famille_core.support_tickets t on t.id=k.event_id and t.user_id=k.actor and t.app_id=k.app_id and t.organization_id=k.org_id where k.org_id=p_org and k.app_id=p_app and k.site_id=p_site and k.event_id=p_ticket and k.actor=auth.uid() and t.deleted_at is null) then raise exception 'scope_denied' using errcode='42501';end if;
+ return jsonb_build_object('org_id',p_org,'app_id',p_app,'site_id',p_site,'actor',auth.uid(),'ticket_id',p_ticket,'rows',coalesce((select jsonb_agg(to_jsonb(q)) from(select event_id,previous_status,status,reason,created_at from kiosko_private.support_transitions where org_id=p_org and app_id=p_app and site_id=p_site and ticket_id=p_ticket order by created_at desc,event_id limit 100)q),'[]'::jsonb));
+end $body$;
+revoke all on function kiosko_private.support_agent_context(),kiosko_private.support_agent_queue(uuid,uuid,uuid),kiosko_private.support_transition(uuid,uuid,uuid,uuid,uuid,text,text,text),kiosko_private.support_timeline(uuid,uuid,uuid,uuid) from public,anon,authenticated;
+grant execute on function kiosko_private.support_agent_context(),kiosko_private.support_agent_queue(uuid,uuid,uuid),kiosko_private.support_transition(uuid,uuid,uuid,uuid,uuid,text,text,text),kiosko_private.support_timeline(uuid,uuid,uuid,uuid) to authenticated;
 commit;
