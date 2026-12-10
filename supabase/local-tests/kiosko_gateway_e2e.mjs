@@ -181,13 +181,25 @@ try{
  await assert.rejects(review('support_transition',{...agentTransition,p_to:'resolved'}));
  const accepted=await review('support_transition',agentTransition);assert.equal(accepted.status,'in_progress');assert.equal(accepted.finance_access,false);assert.deepEqual(await review('support_transition',agentTransition),accepted);
  await assert.rejects(review('support_transition',{...agentTransition,p_reason:'different reason'}));
+
+ const customerMsg={...p,p_ticket:agentTicket,p_id:uid(260),p_body:'Synthetic diagnostic',p_filename:'diagnostic.txt',p_attachment:'Synthetic non-sensitive text'};
+ const sent=await invoke('support_send_message',customerMsg);assert.equal(sent.sender,'customer');assert.equal(sent.attachment_bytes,customerMsg.p_attachment.length);assert.equal(sent.finance_access,false);assert.equal(Object.hasOwn(sent,'attachment_text'),false);assert.deepEqual(await invoke('support_send_message',customerMsg),sent);
+ await assert.rejects(invoke('support_send_message',{...customerMsg,p_body:'Changed'}));
+ await assert.rejects(invoke('support_send_message',{...customerMsg,p_id:uid(261),p_filename:'bad.html'}));
+ await assert.rejects(invoke('support_send_message',{...customerMsg,p_id:uid(262),p_attachment:'x'.repeat(4097)}));
+ await assert.rejects(review('support_messages_snapshot',{...p,p_site:target,p_ticket:agentTicket}));await assert.rejects(review('support_attachment',{...p,p_site:target,p_ticket:agentTicket,p_id:uid(260)}));
+ const reply={...p,p_ticket:agentTicket,p_id:uid(263),p_body:'Synthetic reply',p_filename:'',p_attachment:''};assert.equal((await review('support_send_message',reply)).sender,'agent');
+ const conversation=await invoke('support_messages_snapshot',{...p,p_ticket:agentTicket});assert.equal(conversation.party,'customer');assert.equal(conversation.rows.length,2);assert.equal(conversation.rows[1].sender,'agent');assert.equal(conversation.rows[0].attachment_name,'diagnostic.txt');assert.ok(conversation.rows.every(x=>!Object.hasOwn(x,'attachment_text')));
+ const file=await review('support_attachment',{...p,p_ticket:agentTicket,p_id:uid(260)});assert.equal(file.mime,'text/plain');assert.equal(file.content,customerMsg.p_attachment);assert.equal(file.finance_access,false);
+ console.log('PASS support messages bidirectional scoped text attachment, audit boundary, exact replay and invalid file denial');
  const waiting={...agentTransition,p_id:uid(245),p_from:'in_progress',p_to:'waiting_user',p_reason:'Awaiting details'};await review('support_transition',waiting);
  await assert.rejects(review('support_transition',{...agentTransition,p_id:uid(246),p_from:'in_progress',p_to:'resolved'}));
  await review('support_transition',{...agentTransition,p_id:uid(247),p_from:'waiting_user',p_to:'in_progress',p_reason:'Details received'});
  const resolved=await review('support_transition',{...agentTransition,p_id:uid(248),p_from:'in_progress',p_to:'resolved',p_reason:'Issue resolved'});assert.equal(resolved.status,'resolved');
+ await assert.rejects(invoke('support_send_message',{...customerMsg,p_id:uid(264)}));assert.deepEqual(await invoke('support_send_message',customerMsg),sent);
  const timeline=await invoke('support_timeline',{...p,p_ticket:agentTicket});assert.equal(timeline.rows.length,4);assert.equal(timeline.rows[0].status,'resolved');await assert.rejects(review('support_timeline',{...p,p_ticket:agentTicket}));
  query("update kiosko_private.support_agent_grants set revoked_at=now() where agent='"+reviewerId+"' and org_id='"+org+"' and app_id='"+app+"' and site_id='"+site+"'");
- await assert.rejects(review('support_agent_queue',p));assert.equal((await review('support_agent_context',{})).sites.length,0);
+ await assert.rejects(review('support_agent_queue',p));assert.equal((await review('support_agent_context',{})).sites.length,0);await assert.rejects(review('support_messages_snapshot',{...p,p_ticket:agentTicket}));await assert.rejects(review('support_attachment',{...p,p_ticket:agentTicket,p_id:uid(260)}));
  query("update famille_core.role_assignments set status='active' where membership_id='"+member+"' and role_code='owner'");
  console.log('PASS RF30 support lifecycle through authorized agent, scoped queue, audit, stale state/replay, revocation and no treasury access');
  const advisorBefore=await bridge.treasury(),advice=await invoke('advisor_snapshot',p);assert.equal(advice.mode,'deterministic_read_only');assert.equal(advice.payment_authority,false);assert.equal(advice.balance_authority,false);assert.equal(advice.rights_authority,false);assert.equal(advice.external_model,false);assert.ok(advice.signals.includes('profit_unconfirmed'));assert.equal(new Set(advice.signals).size,advice.signals.length);assert.deepEqual(await bridge.treasury(),advisorBefore);await assert.rejects(invoke('advisor_snapshot',{...p,p_site:uid(999)}));await assert.rejects(invoke('advisor_snapshot',{...p,action:'pay'}));
