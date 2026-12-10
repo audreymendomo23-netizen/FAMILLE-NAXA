@@ -1,8 +1,8 @@
 # CAHIER DES CHARGES MAÎTRE — CAMPUS237
 ## ERP scolaire, plateforme familiale, protection des élèves et écosystème éducatif à 360°
 
-**Version :** 3.0.6 — audit de capitalisation NAXA / FAMILLE-NAXA et matrice de réemploi CAMPUS237  
-**Date de référence :** 29 novembre 2026  
+**Version :** 3.0.7 — ajout de la bourse aux manuels scolaires entre parents (V3.0.6 conservée)  
+**Date de référence :** 10 décembre 2026  
 **Produit :** Campus237  
 **Dépôt :** Famille NAXA  
 **Document précédent :** Cahier_des_charges_08_Campus237.pdf — V2.0 du 5 novembre 2026  
@@ -3493,3 +3493,30 @@ Les lots K sont des recommandations d'organisation et ne remplacent pas E0–E14
 10. Cet addendum autorise uniquement la mise à jour documentaire demandée ; aucun changement applicatif, migration, lancement CI, publication APK, déploiement ou activation sensible n'en découle.
 
 **Fin de l'addendum CAMPUS237 V3.0.6.**
+
+
+# 52. CAMPUS237 — BOURSE AUX MANUELS SCOLAIRES ENTRE PARENTS (V3.0.7, 10 décembre 2026)
+
+## 52.1 Décision du porteur et périmètre
+🔒 Le porteur demande une marketplace d'échange de manuels au programme entre parents : livre individuel ou lot (ex. lot 5e contre lot 4e), selon état, édition et compatibilité du programme. Le module est distinct de la bibliothèque de prêt de l'établissement ; aucun transfert automatique de propriété, paiement ou publication publique. Les autres décisions V3.0.6 demeurent intactes.
+
+## 52.2 Exigences de construction et de recette
+| ID | Exigence |
+|---|---|
+| BMS-01 | Catalogue scolaire validé par établissement, année cible, classe, matière, titre, auteur/éditeur, édition et ISBN si disponible ; édition ancienne seulement si équivalence explicitement validée. Pas de compatibilité déduite du seul titre. |
+| BMS-02 | Parent vérifié niveau 2, rattachement actif à l'établissement et droit explicite ; niveau 1, élèves, comptes révoqués et tiers exclus. Aucun nom d'enfant, matricule, téléphone ou adresse dans une annonce. |
+| BMS-03 | Publier une offre de livre ou lot et rechercher classe/matière/édition ; déclarer état (neuf, très bon, bon, acceptable, abîmé), pages manquantes ou annotations ; photo facultative après filtrage des données personnelles. |
+| BMS-04 | Indiquer les références recherchées ; filtrer et proposer un échange réciproque compatible, total ou partiel si les deux parties l'acceptent explicitement ; aucun prix ou équivalence monétaire présumé. |
+| BMS-05 | Proposition, acceptation/refus/retrait, réservation atomique des deux lots, annulation conjointe avant remise, double confirmation de remise, historique ; protection contre concurrence, rejeu et double échange. |
+| BMS-06 | Alertes privées de correspondance et d'évolution, via outbox et transport authentifié ; aucun détail d'enfant sur écran verrouillé. |
+| BMS-07 | Signalement, modération, suspension d'annonce et litige ; recours selon les principes de COMMUNITY. Rendez-vous convenu par adultes, préférer un lieu public ou établissement autorisé ; messagerie privée, jamais de contact public. |
+| BMS-08 | Web/PWA responsive et Android Kotlin/Compose, FR/EN et autres langues selon référentiel ; brouillon hors ligne, aucune réservation ou confirmation sans serveur, cache cloisonné et effaçable. |
+| BMS-09 | Contrôle serveur, RLS, stockage photos privé, audit, rétention configurable ; tests d'accès, éditions incompatibles, états, lots, concurrence, révocation, notifications et parcours multi-écrans. |
+| BMS-10 | Arbitrages à confirmer avant extension : accès ACCESS/PREMIUM (candidat ACCESS gratuit), échanges inter-écoles (par défaut même établissement), éventuelles ventes/soultes/dons, photos et frais. Aucun tarif inventé ; première version troc sans paiement, lots complets ou livres unitaires ; échange partiel multi-lots en réserve. |
+
+## 52.3 Parcours de référence
+Parent A publie le lot de 5e (références, éditions, état), recherche les manuels de 4e pour la prochaine année. Parent B publie le lot de 4e et recherche la 5e. L'application vérifie les deux listes contre le catalogue cible. Les parents consultent les états/éditions avant de proposer puis accepter. Les lots deviennent indisponibles pour les autres propositions seulement après acceptation atomique. La remise physique est confirmée par les deux adultes ; aucun paiement n'est déclenché.
+
+## 52.4 Gouvernance
+Décision fonctionnelle BMS-01 à BMS-09 à construire suivant la demande ; modalités non précisées retenues comme choix prudents de conception et non décisions commerciales figées. BMS-10 conserve les arbitrages. Qualification indépendante en laboratoire, puis intégration authentifiée et qualification Android/terrain. Mise en production soumise aux gates existants. L'ordre de développement est additif ; préserver les 258 exigences historiques et tenir un registre BMS séparé jusqu'au rapprochement.
+**Fin de l'addendum V3.0.7.**
