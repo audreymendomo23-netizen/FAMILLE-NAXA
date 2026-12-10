@@ -17,7 +17,7 @@ export function openBookExchangeLab({filename,resolveParent,resolveCatalogue,clo
  const notice=(s,event,recipient,template)=>db.prepare('INSERT OR IGNORE INTO notices VALUES(?,?,?,?)').run(s,event,recipient,JSON.stringify({template,lockScreenText:'Nouvelle information disponible dans CAMPUS237.',deliveryConfirmed:false}));
  const replay=(s,e,d)=>{const x= db.prepare('SELECT digest,body FROM events WHERE school=? AND id=?').get(s,e);return x?x.digest===d?{...JSON.parse(x.body),replayed:true}:deny('EVENT_COLLISION'):null};
  const record=(s,e,d,x)=>{db.prepare('INSERT INTO events VALUES(?,?,?,?)').run(s,e,d,JSON.stringify(x));return x};
- const recheck=(s,x)=>validateBookLot({items:x.items,wanted:x.wanted,catalogue:resolveCatalogue(s,x.yearId),schoolId:s,yearId:x.yearId});
+ const recheck=(s,x)=>{const current=validateBookLot({items:x.items,wanted:x.wanted,catalogue:resolveCatalogue(s,x.yearId),schoolId:s,yearId:x.yearId});return current&&JSON.stringify(current.items)===JSON.stringify(x.items)&&JSON.stringify(current.wanted)===JSON.stringify(x.wanted)};
  return {
  publish({schoolId:s,actorId,offer}={}){
   if(!parent(s,actorId)||!id(offer?.id)||!id(offer.yearId))return deny('SCOPE');
