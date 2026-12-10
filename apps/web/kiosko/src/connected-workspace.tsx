@@ -7,6 +7,7 @@ import {exportConnectedJournal} from "./connected-report.mjs";
 import {createDurableTreasury,recoveryMessage} from "./durable-treasury.mjs";
 import {OfflineCapturePanel} from "./offline-capture-panel";
 import {OperationsPanel} from "./operations-panel";
+import {SupportAgentPanel} from "./support-workflow-panel";
 import {ConnectedBusiness} from "./connected-business";
 import {readOrganizationSubscription,createBillingEvidence} from "./central-contract.mjs";
 import {createWorkspaceBridge} from "./workspace-bridge.mjs";
@@ -27,7 +28,7 @@ export function ConnectedWorkspace({invoke}:{invoke:(op:string,args:Record<strin
  const chosen=ctx?.sites.find((x:any)=>x.site_id===site&&x.read);
  return <main className="k-shell"><header><strong>KIOSKO</strong><span>Espace connecté</span></header>
  {error&&<p role="alert">{error}</p>}{!ctx&&<button onClick={()=>R(x=>x+1)}>Vérifier la session</button>}
- {ctx&&!chosen&&<><p>Aucun établissement opérationnel autorisé. Contactez votre administrateur.</p><BillingOnly context={ctx} invoke={invoke} onReload={()=>R(x=>x+1)}/></>}
+ {ctx&&!chosen&&<><p>Aucun établissement opérationnel autorisé. Contactez votre administrateur.</p><BillingOnly context={ctx} invoke={invoke} onReload={()=>R(x=>x+1)}/><SupportAgentPanel key={ctx.actor+":"+ctx.app_id} context={ctx} invoke={invoke}/></>}
  {chosen&&<ScopedWorkspace key={ctx.actor+":"+chosen.org_id+":"+site} context={ctx} chosen={chosen} invoke={invoke} changeSite={S}/>}
  </main>;
 }
