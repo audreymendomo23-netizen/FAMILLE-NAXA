@@ -57,7 +57,7 @@
         "durable-treasury.test.mjs"
       ],
       "server": "manual treasury, concurrency, gateway E2E",
-      "reserve": "Motif d'écart, rapprochement et comptabilité unifiée"
+      "reserve": "Rapprochement historique et comptabilité unifiée ; RF-12 attesté localement"
     },
     {
       "id": "M05",
@@ -297,9 +297,9 @@
     {
       "id": "RF-12",
       "criterion": "Une clôture compare le théorique et le réel et trace le motif de tout écart.",
-      "status": "P",
+      "status": "L",
       "module": "M04",
-      "evidence": "Écart réel/théorique attesté, motif non enregistré"
+      "evidence": "SQL 48398062472 / 148639857044 PASS RF12 : motif obligatoire, comparaison, rejeu immuable et journal ; Web 48398170351 / 148640245335 90/90 dont export PDF/XLSX, contrat et reprise chiffrée ; Android 48398196424 / 148640337987 SUCCESS et Room/Keystore 48398196146 ; attesté localement, pas en production."
     },
     {
       "id": "RF-13",
