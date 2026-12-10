@@ -14,3 +14,10 @@ test('canonical billing acknowledgement cannot imply activation or central mutat
  for(const patch of [{status:'activated'},{amount_xaf:2000},{acknowledged_at:'invalid'},{provider:'other'}])await assert.rejects(expandedCenter(s,async()=>({...snapshot,rows:[{...row,...patch}]})).billingClaims());
  await assert.rejects(expandedCenter(s,async()=>({...snapshot,activation_available:true})).billingClaims());
 });
+
+test('BULK5 compatible camera proof only, no financial/audio/remote/alert authority',async()=>{
+ const r={...base,configuration_verified:true,rows:[{device_id:u(5),compatible:true,health:'unknown',observed_at:'2026-12-10T08:00:00Z'}],transport_available:false,audio_enabled:false,finance_access:false,alerts_generated:false};
+ assert.equal((await expandedCenter(s,async(op,p)=>{assert.equal(op,'security_camera_snapshot');assert.deepEqual(p,{p_org:s.orgId,p_app:s.appId,p_site:s.siteId});return r}).securityCameras()).rows[0].health,'unknown');
+ for(const patch of [{actor:u(9)},{site_id:u(9)},{configuration_verified:false},{transport_available:true},{audio_enabled:true},{finance_access:true},{alerts_generated:true},{rows:[{...r.rows[0],compatible:false}]},{rows:[{...r.rows[0],health:'alarm'}]},{rows:[r.rows[0],r.rows[0]]}])await assert.rejects(expandedCenter(s,async()=>({...r,...patch})).securityCameras());
+ assert.deepEqual((await expandedCenter(s,async()=>({...r,configuration_verified:false,rows:[]})).securityCameras()).rows,[]);
+});
