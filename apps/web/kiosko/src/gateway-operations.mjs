@@ -50,6 +50,7 @@ export const operations=Object.freeze({
 "billing_catalog":{"p_org":"uuid","p_app":"uuid"},
  "workspace_records":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_section":"text","p_limit":"integer"},
   "close_with_reason":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_event":"uuid","p_amount":"bigint","p_version":"bigint","p_reason":"text"},
+  "advisor_snapshot":{"p_org":"uuid","p_app":"uuid","p_site":"uuid"},
   "support_agent_context":{},
   "support_agent_queue":{"p_org":"uuid","p_app":"uuid","p_site":"uuid"},
   "support_transition":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_id":"uuid","p_ticket":"uuid","p_from":"text","p_to":"text","p_reason":"text"},
