@@ -9,7 +9,7 @@ async function qualifyBooks(page,base){
  const seller={schoolId:b,actorId:q},saleId=id(911);assert.equal(lab.publish({...seller,offer:{id:saleId,yearId:year,mode:'sale',priceXaf:1500,visibility:'network',items:[{catalogueId:remote,condition:'good',annotated:false,missingPages:false}],wanted:[]}}).status,'committed');
  let session={appId:'campus237',role:'parent',verified:true,actorId:p,schoolId:a,deviceId:id(912),expiresAt:200};
  const handle=createBookExchangeHttp({origin,clock:()=>100,resolveSession:async()=>session,lab}),url='**/api/campus/book-exchange',loc=x=>page.getByTestId(x);
- await page.route(url,async route=>{const response=await handle(new Request(origin+'/api/campus/book-exchange',{method:'POST',headers:{origin,'content-type':'application/json'},body:route.request().postData()}));await route.fulfill({status:response.status,contentType:'application/json',body:await response.text()})});
+ await page.route(url,async route=>{const response=await handle(new Request(origin+'/api/campus/book-exchange',{method:'POST',headers:{origin,'content-type':'application/json'},body:route.request().postData()}));const b=await response.json();await route.fulfill({status:response.status,contentType:'application/json',body:JSON.stringify({...b,...(response.ok&&session?{draftScope:'a'.repeat(64),sessionExpiresAt:Date.now()+600000}:{})})})});
  try{
  await page.goto(new URL('?workspace=books',base).href);await loc('books-year').waitFor();
  await loc('books-filter').selectOption('sale');await loc('books-search').click();await page.waitForFunction(()=>!document.querySelector('[data-testid="books-search"]')?.disabled);assert.equal(await loc('books-offer').count(),0);
@@ -38,6 +38,14 @@ async function qualifyBooks(page,base){
  await page.goto(new URL('?workspace=books',base).href);await loc('books-year').waitFor();
  console.log('CAMPUS_BOOKS_MODERATION PASS: private message, report, director review, revocation');
  await loc('books-mode').selectOption('sale');await loc('books-price').waitFor();await loc('books-mode').selectOption('donation');await loc('books-price').waitFor({state:'detached'});
+ await page.getByRole('button',{name:'Enregistrer le brouillon local',exact:true}).click();
+ await page.getByText('Brouillon local enregistré ou restauré. Aucun envoi.',{exact:true}).waitFor();
+ await page.reload();await loc('books-year').waitFor();await loc('books-mode').selectOption('sale');
+ await page.getByRole('button',{name:'Restaurer le brouillon',exact:true}).click();
+ await page.waitForFunction(()=>document.querySelector('[data-testid="books-mode"]')?.value==='donation');
+ await page.getByRole('button',{name:'Effacer le brouillon local',exact:true}).click();
+ await page.getByText('Brouillon local enregistré ou restauré. Aucun envoi.',{exact:true}).waitFor();
+ console.log('CAMPUS_BOOKS_DRAFT PASS: encrypted browser draft restored after reload and deleted');
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  session=null;await page.getByRole('button',{name:'Actualiser',exact:true}).click();await loc('books-connected-locked').waitFor();await loc('books-year').waitFor({state:'detached'});
  console.log('CAMPUS_BOOKS_CONNECTED PASS: real SQLite gateway, network sale, proposal, modes and session revocation');
