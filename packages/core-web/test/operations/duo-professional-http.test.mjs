@@ -17,3 +17,24 @@ test('server review is not a success',async()=>assert.equal((await make({execute
 test('no authorized session no directory',async()=>assert.equal((await make({readCredential:async()=>null})(get())).status,401));
 
 test('different command reference denied even if directory adapter returns a mismatched row',async()=>assert.equal((await make()(post({id:id(999)}))).status,422));
+
+import {createConflictCenterHttp} from '../../src/operations/duo-workspace-conflicts.mjs';
+test('hotel conflict center filters foreign and duplicate cases, acknowledges only a scoped reference and never confirms booking',async()=>{
+ const scope={appId:'naxa-hotel',organizationId:id(1),siteId:id(2)},session={userId:user,deviceId:device,expiresAt:200},eligible=new Map([['hotel.conflicts.read',{roles:['manager']}],['hotel.conflicts.ack',{roles:['manager']}]]);
+ const access={scope,session,eligible},base={...scope,state:'needs_replacement',acknowledged:false},rows=[{...base,id:id(20),guestName:'private'},{...base,id:id(21),siteId:id(99)},{...base,id:id(22)},{...base,id:id(22)}];let writes=0;
+ const handle=createConflictCenterHttp({appId:scope.appId,origin,clock:()=>100,directory:{access:async()=>access},loadConflictCenter:async()=>rows,ackConflict:async({id:ref})=>{assert.equal(ref,id(20));writes++;return {status:'committed',acknowledged:true,reservationConfirmed:false}}});
+ const url=origin+'/api/duo/conflicts',post=x=>new Request(url,{method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify(x)});
+ assert.deepEqual(await (await handle(new Request(url))).json(),{siteId:scope.siteId,rows:[{id:id(20),state:'needs_replacement',acknowledged:false}],canAcknowledge:true});
+ assert.equal((await handle(post({id:id(21)}))).status,422);
+ assert.equal((await handle(post({id:id(20),role:'manager'}))).status,400);
+ assert.equal((await handle(post({id:id(20)}))).status,200);assert.equal(writes,1);
+ eligible.delete('hotel.conflicts.ack');assert.equal((await handle(post({id:id(20)}))).status,403);
+ eligible.delete('hotel.conflicts.read');assert.equal((await handle(new Request(url))).status,401);
+});
+test('campus conflict center is read-only, strips sensitive fields and denies changed session',async()=>{
+ const scope={appId:'campus237',organizationId:id(1),siteId:id(2)},access={scope,session:{userId:user,deviceId:device,expiresAt:200},eligible:new Map([['campus.conflicts.read',{roles:['admissions']} ]])};let calls=0,rotate=false;
+ const handle=createConflictCenterHttp({appId:scope.appId,origin,clock:()=>100,directory:{access:async()=>{calls++;return rotate&&calls%2===0?{...access,session:{...access.session,userId:id(99)}}:access}},loadConflictCenter:async()=>[{...scope,id:id(30),state:'needs_new_proposal',acknowledged:false,studentName:'private'}]});
+ const url=origin+'/api/duo/conflicts';assert.deepEqual(await (await handle(new Request(url))).json(),{siteId:scope.siteId,rows:[{id:id(30),state:'needs_new_proposal',acknowledged:false}],canAcknowledge:false});
+ assert.equal((await handle(new Request(url,{method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify({id:id(30)})}))).status,403);
+ rotate=true;assert.equal((await handle(new Request(url))).status,401);
+});
