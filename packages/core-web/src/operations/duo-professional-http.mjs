@@ -18,7 +18,7 @@ export function createProfessionalHttp({appId,origin,authClient,issuer,pool,busi
     // Role changes during a read invalidate the result, even if another role still grants access.
     if(JSON.stringify([...current.eligible.get(action).roles].sort())!==JSON.stringify([...a.eligible.get(action).roles].sort()))return json({status:'session_required'},401);
     const metrics=dashboard?.metrics,keys=['total','open','assigned','inProgress','completed','overdue'];
-    if(dashboard?.status!=='available'||!metrics||!keys.every(k=>Number.isSafeInteger(metrics[k])&&metrics[k]>=0)||metrics.open+metrics.assigned+metrics.inProgress+metrics.completed!==metrics.total||metrics.overdue>metrics.total-metrics.completed)return json({status:'unavailable'},503);
+    if(dashboard?.status!=='available'||!['appId','organizationId','siteId'].every(k=>dashboard.scope?.[k]===current.scope[k])||!metrics||!keys.every(k=>Number.isSafeInteger(metrics[k])&&metrics[k]>=0)||metrics.open+metrics.assigned+metrics.inProgress+metrics.completed!==metrics.total||metrics.overdue>metrics.total-metrics.completed)return json({status:'unavailable'},503);
     return json({siteId:current.scope.siteId,metrics:Object.fromEntries(keys.map(k=>[k,metrics[k]]))});
    }catch{return json({status:'unavailable'},503)}
   }
