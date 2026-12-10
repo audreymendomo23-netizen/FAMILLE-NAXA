@@ -15,7 +15,7 @@ Source : CDC 2.0 §13 et §4.1 F, baseline 029d885e1a91905a50bc2625b5e1979cd543e
 | RF-09 | Un identifiant opérateur déjà utilisé ne peut pas être rapproché une seconde fois. | M03 | P | Référence unique org/app/réseau, blocage nouvelles écritures directes après politique, replay exact ; SQL 48326713074 SUCCESS ; ancien historique non relié, multi-wallet restant |
 | RF-10 | Les opérations reçues dans le désordre ne créent pas de fausse rupture de solde. | M03 | P | 0019 historique antérieur à dernière écriture mis en revue sans mouvement ; SQL 48322836224 PASS ; reconstruction chronologique complète restante |
 | RF-11 | Les soldes espèces et floats sont tenus dans des livres distincts. | M04 | L | manual treasury + gateway : espèces/OM/MTN séparés |
-| RF-12 | Une clôture compare le théorique et le réel et trace le motif de tout écart. | M04 | P | Écart réel/théorique attesté, motif non enregistré |
+| RF-12 | Une clôture compare le théorique et le réel et trace le motif de tout écart. | M04 | L | SQL 48398062472 PASS RF12 ; Web 48398170351 90/90, export et reprise chiffrée ; Android 48398196424 et 48398196146 SUCCESS ; preuve locale uniquement. |
 | RF-13 | Un employé ne peut pas supprimer librement une opération financière. | M04 | L | Refus accès tables et opérations hors allowlist |
 | RF-14 | Une vente d'article décrémente le stock du bon site. | M05 | L | commerce + gateway : vente et stock site |
 | RF-15 | Une réception partielle d'achat ne crédite que la quantité réellement reçue. | M06 | L | 48320498199 / 148361388277 PASS RF15 : réception 4/10 puis 6/10, stock exact, rejeu, refus dépassement ; UI et achat multi-lignes distincts |
