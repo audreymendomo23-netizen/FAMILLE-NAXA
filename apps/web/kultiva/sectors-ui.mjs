@@ -9,7 +9,7 @@ export function mountSectors(host,s,commit,enabled){
  const section=(title)=>{const d=el('details');d.className='panel';d.append(el('summary',title));d.open=opened.has(title);d.addEventListener('toggle',()=>{if(!d.isConnected)return;if(d.open)opened.add(title);else opened.delete(title)});host.append(d);return d};
  const form=(host,title,fields,handler)=>{const f=el('form');f.className='panel';f.append(el('h2',title));const controls={};
  for(const [key,name,kind] of fields){const l=el('label',name),x=el(Array.isArray(kind)?'select':'input');x.setAttribute('aria-label',name);if(Array.isArray(kind)){for(const [v,n] of kind){const o=el('option',n);o.value=v;x.append(o)}}else{x.type=kind??'text';x.maxLength=120;if(kind==='number'){x.min='1';x.step='1'}if(kind==='date')x.value=new Date().toISOString().slice(0,10)}x.required=true;l.append(x);f.append(l);controls[key]=x}
- const b=el('button','Enregistrer');b.type='submit';b.disabled=!enabled;f.append(b);f.onsubmit=async e=>{e.preventDefault();b.disabled=true;try{await handler(Object.fromEntries(Object.entries(controls).map(([k,v])=>[k,v.value])))}finally{b.disabled=!enabled}};host.append(f)};
+ const b=el('button','Enregistrer');b.type='submit';b.disabled=!enabled;f.append(b);f.onsubmit=async e=>{e.preventDefault();b.disabled=true;try{await handler(Object.fromEntries(Object.entries(controls).map(([k,v])=>[k,v.value])))}finally{b.disabled=!enabled}};host.append(f);return f};
  const send=(kind,farmId,entityId,payload,expectedVersion=0)=>commit({kind,id:crypto.randomUUID(),farmId,entityId,payload,expectedVersion});
  const create=(kind,v)=>send(kind,v.farmId,crypto.randomUUID(),v);
  const f=['farmId','Exploitation',farms],num=(k,n)=>[k,n,'number'],day=(k,n)=>[k,n,'date'];
@@ -40,18 +40,23 @@ export function mountSectors(host,s,commit,enabled){
  d=section('Emploi agricole et formation');
  d.append(el('p','Brouillons locaux, aucune publication JOBLY, aucune certification.'));
  form(d,'Préparer une offre d’emploi',[f,['title','Intitulé'],['location','Lieu'],num('slots','Nombre de places'),day('start','Début'),day('end','Fin')],v=>create('job.create',{...v,slots:Number(v.slots)}));
- for(const j of n.jobs)card(d,j.title,j.slots+' places · brouillon local');
+ for(const j of n.jobs)card(d,j.title,j.slots+' places · '+(j.status==='closed_local'?'Clôturée localement':'Brouillon local'));
+ const openJobs=n.jobs.filter(j=>j.status==='draft_local');
+ if(openJobs.length)form(d,'Clôturer une offre locale',[['target','Offre à clôturer',opts(openJobs,x=>x.title)],day('date','Date de clôture'),['reference','Motif de clôture']],v=>{const j=openJobs.find(x=>x.id===v.target);return send('job.close',j.farmId,j.id,v,j.version)});
  const matches=el('section');matches.className='panel';matches.setAttribute('aria-live','polite');
- form(d,'Rechercher volontairement des offres locales',[f,['skill','Compétence recherchée'],['location','Localité souhaitée'],day('available','Disponible à partir du'),['consent','Consentement à la recherche',[['no','Non'],['yes','Oui']]]],v=>{
+ const searchForm=form(d,'Rechercher volontairement des offres locales',[f,['skill','Compétence recherchée'],['location','Localité souhaitée'],day('available','Disponible à partir du'),['consent','Consentement à la recherche',[['no','Non'],['yes','Oui']]]],v=>{
   matches.replaceChildren();
   const r=localJobMatches(s,v.farmId,{skill:v.skill,location:v.location,available:v.available,consent:v.consent==='yes'});
   matches.append(el('p',r.status==='consent_required'?'Consentement nécessaire.':r.status==='invalid'?'Critères incomplets.':r.rows.length?'Correspondances locales, décision humaine.':'Aucune correspondance. Modifiez vos critères ou renoncez.'));
   for(const x of r.rows)matches.append(el('p',x.title+' · '+x.location+' · '+x.remaining+' place(s) · '+x.reasons.join(' ; ')));
   matches.append(el('p','Aucun classement de personnes, aucune candidature ni transmission automatique.'));
  });
+ const clearMatches=()=>matches.replaceChildren();
+ searchForm.addEventListener('input',clearMatches);searchForm.addEventListener('change',clearMatches);
+ const withdraw=el('button','Retirer le consentement et effacer la recherche');withdraw.type='button';withdraw.onclick=()=>{searchForm.reset();clearMatches();matches.append(el('p','Recherche effacée. Aucun envoi externe.'))};searchForm.append(withdraw);
  d.append(matches);
- if(n.jobs.length)form(d,'Préparer une candidature fictive',[['jobId','Offre',opts(n.jobs,x=>x.title)],['alias','Alias du candidat'],['consent','Consentement déclaré',[['yes','Oui'],['no','Non']]]],v=>{const x=n.jobs.find(x=>x.id===v.jobId);return create('application.create',{...v,farmId:x.farmId,consent:v.consent==='yes'})});
- const drafts=n.applications.filter(x=>x.status==='draft_local');
+ if(openJobs.length)form(d,'Préparer une candidature fictive',[['jobId','Offre',opts(openJobs,x=>x.title)],['alias','Alias du candidat'],['consent','Consentement déclaré',[['yes','Oui'],['no','Non']]]],v=>{const x=n.jobs.find(x=>x.id===v.jobId);return create('application.create',{...v,farmId:x.farmId,consent:v.consent==='yes'})});
+ const drafts=n.applications.filter(x=>x.status==='draft_local'&&openJobs.some(j=>j.id===x.jobId&&j.farmId===x.farmId));
  if(drafts.length)form(d,'Examiner une candidature',[['target','Candidature',opts(drafts,x=>x.alias)],['decision','Décision',[['shortlisted','Présélectionner'],['declined','Refuser']]],['reference','Motif ou référence']],v=>{const x=drafts.find(x=>x.id===v.target);return send('application.review',x.farmId,x.id,v,x.version)});
  for(const x of n.applications)card(d,x.alias,x.status+' · non transmise');
  form(d,'Planifier une formation',[f,['title','Intitulé'],['source','Source ou formateur'],['learnerAlias','Alias apprenant'],day('due','Échéance')],v=>create('learning.create',v));

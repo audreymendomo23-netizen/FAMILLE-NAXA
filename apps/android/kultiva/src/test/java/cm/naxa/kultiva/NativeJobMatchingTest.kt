@@ -13,4 +13,20 @@ class NativeJobMatchingTest{
   add(FarmCommand("r","employment.review","f","a",type="shortlisted",date="2026-12-10",reference="R",expectedVersion=1))
   assertEquals(0,search().rows.size);assertTrue(NativeLocalRecovery.verify(s))
  }
+ @Test fun closedOfferRequiresHumanReviewAndDisappearsFromSearch(){
+  var s=FarmState();fun add(c:FarmCommand){s=checkNotNull(Agriculture.apply(s,c).state)}
+  add(FarmCommand("f","farm.create","f","f",name="F",structure="individual"))
+  add(FarmCommand("j","employment.job","f","j",name="Récolte",buyerAlias="Centre",studioValue=2,date="2026-12-10",crop="2026-12-11",reference="J"))
+  val application=FarmCommand("a","employment.apply","f","a",plotId="j",name="A",date="2026-12-09",reference="A",structure="consented")
+  add(application)
+  val close=FarmCommand("close","employment.close","f","j",date="2026-12-10",reference="R",expectedVersion=1)
+  assertNull(Agriculture.apply(s,close).state)
+  add(FarmCommand("r","employment.review","f","a",type="declined",date="2026-12-10",reference="R",expectedVersion=1))
+  assertNull(Agriculture.apply(s,close.copy(expectedVersion=0)).state)
+  assertNull(Agriculture.apply(s,close.copy(date="2026-12-09")).state)
+  add(close)
+  assertTrue(NativeJobMatching.search(s,"f","récolte","centre","2026-12-09",true).rows.isEmpty())
+  assertNull(Agriculture.apply(s,application.copy(id="b",entityId="b",name="B")).state)
+  assertEquals(s,Agriculture.apply(s,close).state);assertTrue(NativeLocalRecovery.verify(s))
+ }
 }

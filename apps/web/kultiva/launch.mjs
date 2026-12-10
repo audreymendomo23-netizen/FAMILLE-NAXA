@@ -1961,6 +1961,7 @@ export function applyLaunch(s,c){
  }else if(c.kind==='launch.staffStatus'){
   const x=rows.find(y=>y.id===c.entityId&&y.farmId===c.farmId&&y.domain==='staff');
   if(d.key!=='staff'||!x||x.version!==c.expectedVersion||x.status!=='reviewed_local'||!['active','suspended'].includes(p.to)||(x.staffStatus??'active')===p.to||!day(p.date)||p.date<x.fields.f2||x.staffStatusDate&&p.date<x.staffStatusDate||!label(p.reference)||p.confirm!==true)return reject('INVALID_STAFF_STATUS');
+  if((s.attendance??[]).some(y=>y.farmId===c.farmId&&y.staffId===x.id&&y.date>p.date))return reject('ATTENDANCE_AFTER_STATUS_DATE');
   if(p.to==='suspended'&&rows.some(y=>y.farmId===c.farmId&&y.domain==='staffWork'&&y.fields.f0===x.id&&y.status!=='cancelled'&&!y.decision&&y.fields.f2>=p.date))return reject('ACTIVE_ASSIGNMENT');
   next=rows.map(y=>y.id===x.id?{...y,staffStatus:p.to,staffStatusDate:p.date,staffStatusReference:p.reference.trim(),version:y.version+1}:y);
  }else if(c.kind==='launch.transportStep'){

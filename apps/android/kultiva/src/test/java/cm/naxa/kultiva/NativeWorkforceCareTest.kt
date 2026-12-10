@@ -20,4 +20,15 @@ class NativeWorkforceCareTest{
   assertNull(Agriculture.apply(s,close.copy(id="other",entityId="other")).state)
   assertTrue(NativeLocalRecovery.verify(s))
  }
+ @Test fun statusCannotPredateAttendanceAndSuspendedStaffCannotClock(){
+  var s=FarmState();fun add(c:FarmCommand){s=checkNotNull(Agriculture.apply(s,c).state)}
+  add(FarmCommand("f","farm.create","f","f",name="F",structure="individual"))
+  add(FarmCommand("staff","workforce.staff","f","staff",name="A",type="field_worker",structure="consented",date="2026-12-01",reference="R"))
+  val clock=FarmCommand("a","workforce.attendance","f","a",plotId="staff",date="2026-12-03",reference="R",structure="consented",studioValue=0,studioSecond=1440)
+  add(clock)
+  val suspend=FarmCommand("suspend","workforce.suspend","f","staff",date="2026-12-02",reference="R",expectedVersion=1)
+  assertNull(Agriculture.apply(s,suspend).state);add(suspend.copy(date="2026-12-03"))
+  assertNull(Agriculture.apply(s,clock.copy(id="b",entityId="b",date="2026-12-04")).state)
+  assertEquals(s,Agriculture.apply(s,clock).state);assertTrue(NativeLocalRecovery.verify(s))
+ }
 }

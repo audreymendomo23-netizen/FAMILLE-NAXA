@@ -75,14 +75,17 @@ export function applySectors(s,c){
   add('jobs',{title:p.title.trim(),location:p.location.trim(),slots:p.slots,start:p.start,end:p.end,status:'draft_local'});break;
  case 'application.create':{
   const j=get('jobs',p.jobId);
-  if(!fresh('applications')||!j||!label(p.alias)||p.consent!==true||n.applications.some(x=>x.jobId===j.id&&x.alias.toLowerCase()===p.alias.trim().toLowerCase()))return no('APPLICATION_DENIED');
+  if(!fresh('applications')||!j||j.status!=='draft_local'||!label(p.alias)||p.consent!==true||n.applications.some(x=>x.jobId===j.id&&x.alias.toLowerCase()===p.alias.trim().toLowerCase()))return no('APPLICATION_DENIED');
   add('applications',{jobId:j.id,alias:p.alias.trim(),consent:true,status:'draft_local',externalSubmission:false});break;}
  case 'application.review':{
   const a=get('applications');if(!match(a))return no('SCOPE_OR_VERSION');
   const j=get('jobs',a.jobId);
-  if(!j||a.status!=='draft_local'||!['shortlisted','declined'].includes(p.decision)||!label(p.reference))return no('INVALID_REVIEW');
+  if(!j||j.status!=='draft_local'||a.status!=='draft_local'||!['shortlisted','declined'].includes(p.decision)||!label(p.reference))return no('INVALID_REVIEW');
   if(p.decision==='shortlisted'&&n.applications.filter(x=>x.jobId===j.id&&x.status==='shortlisted').length>=j.slots)return no('CAPACITY_REACHED');
   patch('applications',a,{status:p.decision,reference:p.reference.trim()});break;}
+ case 'job.close':{
+  const j=get('jobs');if(!match(j)||j.status!=='draft_local'||!date(p.date)||p.date<j.start||!label(p.reference)||n.applications.some(x=>x.farmId===c.farmId&&x.jobId===j.id&&x.status==='draft_local'))return no('INVALID_JOB_CLOSE');
+  patch('jobs',j,{status:'closed_local',closedAt:p.date,closeReference:p.reference.trim()});break;}
  case 'learning.create':
   if(!fresh('learning')||!label(p.title)||!label(p.source)||!label(p.learnerAlias)||!date(p.due))return no('INVALID_LEARNING');
   add('learning',{title:p.title.trim(),source:p.source.trim(),learnerAlias:p.learnerAlias.trim(),due:p.due,status:'planned',credential:'none'});break;

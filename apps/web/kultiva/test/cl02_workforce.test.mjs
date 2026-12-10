@@ -9,3 +9,17 @@ test('consented local attendance scope, intervals, no overlap and replay',()=>{
  assert.equal(reduceLocal(s,{...p,id:'b',entityId:'b',payload:{...p.payload,start:599,end:620}}).ok,false);
  add({...p,id:'c',entityId:'c',payload:{...p.payload,start:600,end:660}});assert.deepEqual(workforceSummary(s,'f'),{records:2,minutes:'180',verified:false});assert.equal(verifyLocalSnapshot(s),true);
 });
+
+test('JOB-02 status cannot predate attendance; boundary and replay remain atomic',()=>{
+ let s=initial();const add=c=>{const r=reduceLocal(s,c);assert.equal(r.ok,true,r.reason);s=r.state};
+ add({id:'f',entityId:'f',farmId:'f',kind:'farm.create',expectedVersion:0,payload:{name:'F',structure:'individual'}});
+ add({id:'staff',entityId:'staff',farmId:'f',kind:'launch.create',expectedVersion:0,payload:{domain:'staff',fields:{f0:'A',f1:'field_worker',f2:'2026-12-01',f3:true}}});
+ add({id:'review',entityId:'staff',farmId:'f',kind:'launch.transition',expectedVersion:1,payload:{domain:'staff',to:'reviewed_local',reference:'R'}});
+ const clock={id:'a',entityId:'a',farmId:'f',kind:'workforce.attendance',expectedVersion:0,payload:{staffId:'staff',date:'2026-12-03',start:0,end:1440,reference:'R',consent:true}};
+ add(clock);
+ const suspend={id:'suspend',entityId:'staff',farmId:'f',kind:'launch.staffStatus',expectedVersion:2,payload:{domain:'staff',to:'suspended',date:'2026-12-02',reference:'R',confirm:true}};
+ const before=JSON.stringify(s);assert.equal(reduceLocal(s,suspend).reason,'ATTENDANCE_AFTER_STATUS_DATE');assert.equal(JSON.stringify(s),before);
+ add({...suspend,payload:{...suspend.payload,date:'2026-12-03'}});
+ assert.equal(reduceLocal(s,{...clock,id:'b',entityId:'b',payload:{...clock.payload,date:'2026-12-04'}}).ok,false);
+ assert.equal(reduceLocal(s,clock).duplicate,true);assert.equal(verifyLocalSnapshot(s),true);
+});

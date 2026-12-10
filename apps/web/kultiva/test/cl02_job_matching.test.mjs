@@ -11,3 +11,20 @@ test('JOB-03 voluntary local matching explains criteria and never mutates or sub
  add('application.create','a',{jobId:'j',alias:'A',consent:true});add('application.review','review',{decision:'shortlisted',reference:'R'},1,'f','a');
  assert.equal(localJobMatches(s,'f',p).rows.length,0);assert.equal(s.applications[0].externalSubmission,false);assert.equal(verifyLocalSnapshot(s),true);
 });
+
+test('JOB-03 close local offer only after human review; no further matching or application',()=>{
+ let s=initial();const cmd=(kind,id,payload,expectedVersion=0,entityId=id,farmId='f')=>({kind,id,entityId,farmId,expectedVersion,payload});
+ const add=c=>{const r=reduceLocal(s,c);assert.equal(r.ok,true,r.reason);s=r.state};
+ add(cmd('farm.create','f',{name:'F',structure:'individual'}));add(cmd('farm.create','g',{name:'G',structure:'individual'},0,'g','g'));
+ add(cmd('job.create','j',{title:'Récolte',location:'Centre',slots:2,start:'2026-12-10',end:'2026-12-11'}));
+ add(cmd('application.create','a',{jobId:'j',alias:'A',consent:true}));
+ const close=cmd('job.close','close',{date:'2026-12-10',reference:'Décision locale'},1,'j');
+ const before=JSON.stringify(s);assert.equal(reduceLocal(s,close).ok,false);assert.equal(reduceLocal(s,{...close,farmId:'g'}).ok,false);assert.equal(JSON.stringify(s),before);
+ add(cmd('application.review','review',{decision:'declined',reference:'R'},1,'a'));
+ assert.equal(reduceLocal(s,{...close,expectedVersion:0}).ok,false);
+ assert.equal(reduceLocal(s,{...close,payload:{...close.payload,date:'2026-12-09'}}).ok,false);
+ add(close);
+ const p={skill:'récolte',location:'centre',available:'2026-12-09',consent:true};assert.equal(localJobMatches(s,'f',p).rows.length,0);
+ assert.equal(reduceLocal(s,cmd('application.create','b',{jobId:'j',alias:'B',consent:true})).ok,false);
+ assert.equal(reduceLocal(s,close).duplicate,true);assert.equal(verifyLocalSnapshot(s),true);
+});
