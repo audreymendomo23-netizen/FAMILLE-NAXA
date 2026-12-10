@@ -9,7 +9,9 @@ import kotlin.math.*
 @Serializable data class NativeCapture(val id:String,val farmId:String,val zone:String,val species:String,val quantityG:Long,val iceG:Long,val date:String,val reference:String,val authorizationVerified:Boolean=false)
 @Serializable data class NativeCaptureCold(val id:String,val farmId:String,val captureId:String,val temperatureDeciC:Long,val date:String,val reference:String)
 @Serializable data class NativeBoundary(val id:String,val farmId:String,val points:List<List<Double>>,val areaM2:Long,val source:String,val version:Int,val surveyVerified:Boolean=false)
+@Serializable data class NativeProductionLink(val id:String,val farmId:String,val kind:String,val date:String,val reference:String,val cycleId:String?=null,val targetId:String?=null,val moveIndex:Int?=null,val varietyId:String?=null,val quantity:Long?=null,val unit:String?=null,val note:String?=null,val until:String?=null,val lotId:String?=null,val plotId:String?=null,val amountXaf:Long?=null,val revenueXaf:Long?=null,val bookingVersion:Int?=null,val quotedXaf:Long?=null,val sourceReference:String?=null)
 object NativeProduction{
+ fun waterBudget(s:FarmState,p:NativeProductionLink):Pair<String,String>{val used=s.nativeWater.filter{it.farmId==p.farmId&&it.cycleId==p.cycleId&&it.date>=p.date&&it.date<=(p.until?:p.date)}.fold(java.math.BigInteger.ZERO){n,x->n+java.math.BigInteger.valueOf(x.ml)};return used.toString() to (java.math.BigInteger.valueOf(p.quantity?:0)-used).toString()}
  fun boundary(raw:String):Pair<List<List<Double>>,Long>?=runCatching {
   if(raw.length>20000)return null
   val ring=Json.parseToJsonElement(raw).jsonArray.map{row->row.jsonArray.map{p->if(p.jsonPrimitive.isString)return null;p.jsonPrimitive.double}}.toMutableList()
@@ -53,6 +55,24 @@ object NativeProduction{
     val prev=currentVarieties(s,c.farmId,c.cycleId).find{it.id==c.lotId}?:return no()
     if(cy==null||cy.end!=null||c.expectedVersion!=prev.version||prev.version==Int.MAX_VALUE||c.date<prev.date||c.structure!="confirmed"||!label(c.name)||!label(c.buyerAlias)||!Agriculture.date(c.crop)||c.crop<c.date||s.nativeVarieties.any{duplicate(it.id,it.farmId,it.reference)})return no()
     s.copy(nativeVarieties=s.nativeVarieties+NativeVarietyDeclaration(c.entityId,c.farmId,cy.id,cy.crop,c.name.trim(),c.buyerAlias.trim(),prev.seedLot,c.crop,c.date,c.reference.trim(),prev.id,prev.version+1))}
+   "production.nurseryTrace","production.harvestGrade","production.fertilizerTrace","production.waterBudget","production.rotationLink","production.equipmentUse","production.scenario"->{
+    val rows=s.nativeProductionLinks.filter{it.farmId==c.farmId}
+    if(c.structure!="confirmed"||s.nativeProductionLinks.any{duplicate(it.id,it.farmId,it.reference)})return no()
+    val kind=c.kind.substringAfter('.');val common=NativeProductionLink(c.entityId,c.farmId,kind,c.date,c.reference.trim(),cycleId=cy?.id)
+    val row=when(kind){
+     "nurseryTrace"->{val n=s.nativeNurseries.find{it.id==c.plotId&&it.farmId==c.farmId}?:return no();val i=c.studioValue;if(i<0||i>=n.moves.size.toLong())return no();val m=n.moves[i.toInt()];val v=s.nativeVarieties.find{it.id==c.lotId&&it.farmId==c.farmId&&it.cycleId==cy?.id}?:return no()
+      if(cy==null||m.cycleId!=cy.id||!n.seedLot.equals(v.seedLot,ignoreCase=true)||!n.crop.equals(cy.crop,ignoreCase=true)||v.date>m.date||n.date>v.expiry||c.date<m.date||rows.any{it.kind==kind&&it.targetId==n.id&&it.moveIndex==i.toInt()})return no()
+      common.copy(targetId=n.id,moveIndex=i.toInt(),varietyId=v.id,quantity=m.count,unit="plant",sourceReference=m.reference)}
+     "harvestGrade"->{val e=s.events.find{it.id==c.lotId&&it.farmId==c.farmId&&it.cycleId==cy?.id&&it.type=="harvest"&&it.unit=="g"}?:return no();if(cy==null||c.date<e.date||!label(c.name)||rows.any{it.kind==kind&&it.targetId==e.id})return no();common.copy(targetId=e.id,quantity=e.quantity,unit="g",note=c.name.trim())}
+     "fertilizerTrace"->{val m=s.nativeLotMoves.find{it.id==c.lotId&&it.farmId==c.farmId&&it.type=="issue"}?:return no();val move=s.nativeInputMoves.find{it.id==m.id&&it.farmId==c.farmId&&it.cycleId==cy?.id&&it.type=="issue"}?:return no();val item=s.nativeInputs.find{it.id==move.inputId&&it.farmId==c.farmId}?:return no()
+      if(cy==null||item.unit !in setOf("g","ml")||c.type!="fertilizer_declared"||c.date<m.date||rows.any{it.kind==kind&&it.targetId==m.id})return no()
+      common.copy(targetId=m.id,lotId=m.lotId,quantity=m.quantity,unit=item.unit,sourceReference=m.reference)}
+     "waterBudget"->{if(cy==null||cy.end!=null||c.date<cy.start||!Agriculture.date(c.crop)||c.crop<c.date||c.studioValue !in 1..MAX||rows.any{it.kind==kind&&it.cycleId==cy.id&&it.date<=c.crop&&(it.until?:it.date)>=c.date})return no();common.copy(quantity=c.studioValue,unit="ml",until=c.crop)}
+     "rotationLink"->{val plan=s.nativeRotations.find{it.id==c.lotId&&it.farmId==c.farmId}?:return no();val prior=s.cycles.find{it.id==plan.previousCycleId&&it.farmId==c.farmId}?:return no();if(cy==null||prior.end==null||cy.id==prior.id||cy.plotId!=plan.plotId||!cy.crop.equals(plan.nextCrop,ignoreCase=true)||cy.start<prior.end||cy.start<plan.date||c.date<cy.start||rows.any{it.kind==kind&&it.targetId==plan.id})return no();common.copy(targetId=plan.id,sourceReference=plan.reference)}
+     "equipmentUse"->{val b=s.nativeBookings.find{it.id==c.lotId&&it.farmId==c.farmId&&it.status=="completed_declared"}?:return no();if(cy==null||b.version.toLong()!=c.priceXafPerKg||c.date<b.start||c.date>b.end||c.date<cy.start||cy.end?.let{c.date>it}==true||c.studioValue !in 0..MAX||c.studioSecond !in 0..MAX||rows.any{it.kind==kind&&it.targetId==b.id})return no();common.copy(targetId=b.id,bookingVersion=b.version,quantity=c.studioValue,unit="ml",amountXaf=c.studioSecond,quotedXaf=b.quotedXaf)}
+     else->{if(p==null||!label(c.name)||c.areaM2 !in 1..p.areaM2||c.studioValue !in 1..MAX||c.studioSecond !in 0..MAX)return no();common.copy(plotId=p.id,note=c.name.trim(),quantity=c.areaM2,unit="m2",revenueXaf=c.studioValue,amountXaf=c.studioSecond)}
+    }
+    s.copy(nativeProductionLinks=s.nativeProductionLinks+row)}
    "production.rotation"->{if(p==null||cy==null||cy.plotId!=p.id||cy.end==null||c.date<cy.end||!label(c.crop)||c.type !in setOf("rotation","compost","agroforestry","erosion")||s.nativeRotations.any{duplicate(it.id,it.farmId,it.reference)||it.farmId==c.farmId&&it.plotId==p.id&&it.previousCycleId==cy.id&&it.action==c.type})return no()
     s.copy(nativeRotations=s.nativeRotations+NativeRotation(c.entityId,c.farmId,p.id,cy.id,c.crop.trim(),c.type,c.date,c.reference.trim()))}
    "production.capture"->{if(!label(c.name)||!label(c.crop)||c.studioValue !in 1..MAX||c.studioSecond !in 0..MAX||c.structure!="confirmed"||s.nativeCaptures.any{duplicate(it.id,it.farmId,it.reference)})return no()
