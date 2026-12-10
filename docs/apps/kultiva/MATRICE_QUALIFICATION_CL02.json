@@ -4565,7 +4565,7 @@
   ],
   "lastClosureReview": {
     "date": "2026-12-10",
-    "baseSha": "386026390a271af7933c8af864a811dae6804d04",
+    "baseSha": "89a1270c017b29bbd99fc99f2631af8ae3bfdf3b",
     "verdict": "OPEN",
     "inventory": 76,
     "candidateEvidenceRequirements": 76,
@@ -4578,8 +4578,8 @@
     "priorAndroidFailure": "Maven HTTP 429 dependency resolution",
     "priorInstrumentedRun": 48342979415,
     "priorInstrumentedStatus": "in_progress",
-    "latestRun": 48404259618,
-    "latestStatus": "cancelled",
+    "latestRun": 48469499350,
+    "latestStatus": "failure",
     "qualificationRule": "Candidate association is not coverage of every subcriterion; verify exact revision, role, UI, replay and scope before green.",
     "correctedWebRun": 48352823334,
     "correctedWebTestsPassed": 177,
@@ -4590,9 +4590,9 @@
     "latestWebTotal": 183,
     "latestWebFailure": "cl02_exchange.test.mjs:9 reads optional orders before first market command; use marketState projection; keep no-mutation and atomicity assertions",
     "latestAndroidStatus": "success",
-    "latestAndroidJob": 148662048951,
-    "latestInstrumentedStatus": "cancelled",
-    "latestInstrumentedJob": 148671884811,
+    "latestAndroidJob": 148889823585,
+    "latestInstrumentedStatus": "failure",
+    "latestInstrumentedJob": 148891404835,
     "latestQualifiedAppSha": "f8222515b9cc54aa7f30339b15b98b31113bc745",
     "latestWebBrowserScripts": 13,
     "bothPlatformTestCandidates": 76,
@@ -4600,7 +4600,7 @@
     "reviewedContractRequirements": 76,
     "priorQualifiedRun": 48396207326,
     "gatePolicy": "No promotion from collective success or document review; require exact SHA and all applicable individual gates.",
-    "latestWebJob": 148662048246,
+    "latestWebJob": 148889823577,
     "priorParityRun": 48398393442,
     "priorParityGeneralJobs": "5/5 success",
     "priorParityAndroidJob": 148641041406,
@@ -4611,7 +4611,7 @@
       "G2": "100 synthetic Web operations and backup/recovery passed on exact SHA 667a533; Android Room 100 persisted command recipe compiled, instrumentation pending; actual 72h not proved.",
       "G3": "Web 200% root text scaling proxy passed on exact SHA 667a533; Android APK/test build passed; native 200% accessibility-tree execution pending; TalkBack, full business translation and physical target remain open."
     },
-    "latestInstrumentedLogStatus": "Logs retrieved: ADB daemon starts at 21:16:27Z; no test output; job cancelled at 22:00:32Z after 45-minute job limit; exact command not proved.",
+    "latestInstrumentedLogStatus": "Emulator exited during boot: Unknown AVD name [agricolte_ci]; agricolte_ci.ini not found in searched home; no test execution.",
     "namedRecipeGate": {
       "sha": "c8a419703c67c66a18e65551f804b6762bede6c6",
       "run": 48404126963,
@@ -4620,9 +4620,15 @@
       "failure": "Android build Maven HTTP 429; instrumentation skipped on run 48404126963; subsequent run 48404259618 cancelled before recipe output."
     },
     "infrastructureRemediation": {
-      "status": "candidate_pending_ci",
+      "status": "partial_confirmed",
       "baseSha": "386026390a271af7933c8af864a811dae6804d04",
-      "policy": "Explicit emulator serial, bounded ADB calls and cleanup, boot polling with PID check, phase logs, preserved count and four named successes; Gradle worker cap and bounded backoff only on HTTP 429. No individual promotion."
+      "policy": "Explicit emulator serial, bounded ADB calls and cleanup, boot polling with PID check, phase logs, preserved count and four named successes; Gradle worker cap and bounded backoff only on HTTP 429. No individual promotion.",
+      "result": "Run 48469499350: Gradle first attempt BUILD SUCCESSFUL, phase and PID checks exposed missing AVD in seconds; AVD setup not qualified."
+    },
+    "avdRemediation": {
+      "status": "candidate_pending_ci",
+      "baseSha": "89a1270c017b29bbd99fc99f2631af8ae3bfdf3b",
+      "policy": "Explicit ANDROID_USER_HOME, ANDROID_EMULATOR_HOME and ANDROID_AVD_HOME persisted across steps; explicit avdmanager --path, ini/config checks, exact name in list-avds before launch, logs preserved. Existing offline and named four recipes unchanged."
     }
   }
 }

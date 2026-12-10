@@ -38,7 +38,22 @@ jobs:
           test -e /dev/kvm
           sudo chmod 0666 /dev/kvm
           avdmanager="$(dirname "$manager")/avdmanager"
-          echo no | "$avdmanager" create avd --force --name agricolte_ci --package "system-images;android-35;google_apis;x86_64"
+          test -x "$avdmanager"
+          # Creation and launch must use the same isolated Android home.
+          export ANDROID_USER_HOME="$RUNNER_TEMP/agricolte-android-user"
+          export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME"
+          export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+          unset ANDROID_SDK_HOME
+          mkdir -p "$ANDROID_AVD_HOME"
+          printf "%s\n" "ANDROID_USER_HOME=$ANDROID_USER_HOME" "ANDROID_EMULATOR_HOME=$ANDROID_EMULATOR_HOME" "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+          avd_dir="$ANDROID_AVD_HOME/agricolte_ci.avd"
+          echo "AVD create: $avd_dir"
+          printf "no\n" | timeout --kill-after=5s 120s "$avdmanager" create avd --force --name agricolte_ci --package "system-images;android-35;google_apis;x86_64" --path "$avd_dir" 2>&1 | tee /tmp/agricolte-avd-create.log
+          test -s "$ANDROID_AVD_HOME/agricolte_ci.ini"
+          test -s "$avd_dir/config.ini"
+          grep -Fx "path=$avd_dir" "$ANDROID_AVD_HOME/agricolte_ci.ini"
+          timeout --kill-after=5s 30s "$sdk/emulator/emulator" -list-avds | tee /tmp/agricolte-avd-list.txt
+          grep -Fx agricolte_ci /tmp/agricolte-avd-list.txt
       - name: Boot emulator, disable network and execute Room instrumentation
         shell: bash
         run: |
@@ -58,7 +73,14 @@ jobs:
             exit "$rc"
           }
           trap cleanup EXIT
-          echo 'PHASE 1: start ADB and emulator'
+          echo 'PHASE 1: verify AVD, start ADB and emulator'
+          unset ANDROID_SDK_HOME
+          : "${ANDROID_AVD_HOME:?Missing shared AVD directory}"
+          test -s "$ANDROID_AVD_HOME/agricolte_ci.ini"
+          test -s "$ANDROID_AVD_HOME/agricolte_ci.avd/config.ini"
+          grep -Fx "path=$ANDROID_AVD_HOME/agricolte_ci.avd" "$ANDROID_AVD_HOME/agricolte_ci.ini"
+          timeout --kill-after=5s 30s emulator -list-avds | tee /tmp/agricolte-avd-launch-list.txt
+          grep -Fx agricolte_ci /tmp/agricolte-avd-launch-list.txt
           timeout --kill-after=5s 30s adb start-server
           emulator -avd agricolte_ci -port 5554 -accel on -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > /tmp/agricolte-emulator.log 2>&1 &
           emulator_pid=$!
@@ -136,4 +158,7 @@ jobs:
             /tmp/agricolte-emulator.log
             /tmp/agricolte-logcat.txt
             /tmp/agricolte-connectivity.txt
+            /tmp/agricolte-avd-create.log
+            /tmp/agricolte-avd-list.txt
+            /tmp/agricolte-avd-launch-list.txt
           retention-days: 7
