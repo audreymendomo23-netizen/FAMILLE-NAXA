@@ -1,0 +1,129 @@
+# AGRICOLTE — Plan séquentiel de fermeture du BULK 2 (CL02)
+
+Date : 10/12/2026. Mandat propriétaire : ne pas fermer les huit chantiers simultanément ; les classer selon facilité et fixer des passes. Base documentaire d3aa1b1f53e8c8b9c840269258bf14fc29aa5d19 ; preuve applicative 74b6b552f7f1b9d0fd24d1769392a83a3fc06bea, CI 48506704718 SUCCESS 6/6, 183 tests Web, 13 scripts Chromium, 4 tests Android instrumentés nominativement réussis, absence réseau avant/après. Matrice 76/76 candidats, 0/76 intégralement qualifiés.
+
+Directeur : Chief Agritech Enterprise Delivery & Recovery Architect. Rôles ci-dessous = angles d'expertise, non experts humains effectivement engagés. 30 passes métier + 2 transversales (T0 et T1) = 32 passes de travail estimées, non délai ni garantie. Réemploi avant code neuf. Ordre séquentiel par sous-BULK, pas de fermeture simultanée. Le nombre de passes est une estimation à réviser uniquement sur preuve de résidu. Aucun ID déplacé vers un autre grand BULK sans justification contractuelle.
+
+## T0 — passe transverse de préparation (avant 2.1)
+
+Principal E2E Qualification & Offline Systems Architect : réconcilier le registre sur le dernier SHA vert, détailler sous-critères et preuves par ID/plateforme, déterminer G4–G6 selon contrat, définir les cas positifs/négatifs/limites/rôles, établir le protocole d'endurance 72h sur cible persistante autorisée (disponibilité non attestée), inventorier les prérequis TalkBack et traduction. Ne pas bloquer les constructions locales indépendantes par une dépendance externe documentée, mais ne pas les déclarer définitivement vertes sans portes applicables.
+
+## Ordre de fermeture des huit sous-BULK
+
+### 2.1 — Emploi, équipements et communauté (5 IDs ; 2 passes ; difficulté Faible relative)
+
+Responsable : Principal Workforce, Equipment & Community Systems Architect. Réemploi : workforce.mjs, NativeWorkforce.kt, job-matching.mjs, NativeJobMatching.kt, supply, NativeOrganization, exchange. Justification : 5 IDs, workflows locaux déjà construits; portée réduite. Aucun service externe nécessaire pour les fonctions locales.
+
+IDs : JOB-02, JOB-03, EQP-01, EQP-02, COM-01.
+
+- P01 (2.1.1) : Pointage, équipes, horaires, matching consenti et explicable; compléter les limites, recours et scénarios négatifs Web/Android (JOB-02/03).
+
+- P02 (2.1.2) : Location, maintenance, réservation, intervention et litige; publication/modération/recours locaux; qualification des 5 IDs et des conflits (EQP-01/02, COM-01).
+
+### 2.2 — Marketplace et commerce (8 IDs ; 3 passes ; difficulté Modérée)
+
+Responsable : Principal Marketplace, Order Management & Inventory Architect. Réemploi : market.mjs, exchange.mjs, Commerce.kt, NativeExchange.kt, deep/CommercePartial tests. Justification : Moteurs commandes, réservations, livraisons partielles et devis déjà présents; invariants de stock et consentement à compléter; utiliser le stock existant, puis retester après 2.3/2.5/2.6.
+
+IDs : MKT-01, MKT-02, MKT-03, MKT-04, MKT-05, MKT-06, MKT-07, MKT-08.
+
+- P03 (2.2.1) : Catalogue, besoins B2B/B2C, prix et agrégats datés, droits et capacité (MKT-01/02/06).
+
+- P04 (2.2.2) : Devis, contre-offres, commandes, réservations, substitutions, historique et replay sans double effet (MKT-03/04/05).
+
+- P05 (2.2.3) : Litiges, recours, groupage et consentement (MKT-07/08); E2E catalogue→commande→livraison sur deux clients, 8 fiches réconciliées.
+
+### 2.3 — Production agricole (10 IDs ; 4 passes ; difficulté Élevée)
+
+Responsable : Principal Agricultural ERP & Farm Operations Architect. Réemploi : production, farm, operations, input-lots, cycle-costs, NativeProduction, NativeInputLots, Agriculture. Justification : 10 IDs, noyau agricole solide; géométrie, médias, provenance, gestion des stocks et cohérence de cycle multiplient les invariants.
+
+IDs : FARM-01, FARM-02, FARM-03, FARM-04, FARM-05, FARM-06, FARM-07, FARM-08, FARM-09, FARM-10.
+
+- P06 (2.3.1) : Foncier GPS/manuelle, surfaces, documents, catalogue variétés et semences versionnées (FARM-01/02).
+
+- P07 (2.3.2) : Cycle complet, journal médias/temps/coûts, observations, récoltes partielles et filiation (FARM-03/04/06).
+
+- P08 (2.3.3) : Intrants, lots, FEFO, pertes, bilan hydrique et reprise transactionnelle (FARM-05/07).
+
+- P09 (2.3.4) : Rotation, agroforesterie, matériel, carburant/amortissement et diversification (FARM-08/09/10); E2E cycle→récolte→stock et requalification du commerce.
+
+### 2.4 — Santé, élevage, pêche et aquaculture (12 IDs ; 4 passes ; difficulté Élevée)
+
+Responsable : Principal Agro-Biological Safety & Livestock Systems Architect. Réemploi : herd-safety, NativeHerdSafety, NativeCareFlow, NativeField, studio, production. Justification : 12 IDs avec règles sanitaires et confidentialité sensibles; aucun diagnostic automatique, seuil biologique ou avis expert réel inventé.
+
+IDs : BIO-03, BIO-08, BIO-09, BIO-11, BIO-14, BIO-15, ANI-01, ANI-02, ANI-03, ANI-04, AQUA-01, AQUA-02.
+
+- P10 (2.4.1) : Dossiers santé, symptômes, photos consenties, suivi daté et confidentialité (BIO-03/11/14).
+
+- P11 (2.4.2) : Plans de soins, rappels, prévention, clôture déclarée, anonymisation des foyers et escalade locale (BIO-08/09/15).
+
+- P12 (2.4.3) : Individus/bandes, reproduction, vaccination, quarantaine, ponte/lait et froid; blocage des sorties/produits (ANI-01–04).
+
+- P13 (2.4.4) : Bassins, pêche, mesures/captures et raccordement au stock (AQUA-01/02); E2E traitement→quarantaine→sorties et 12 fiches.
+
+### 2.5 — Logistique, transformation, traçabilité et environnement (8 IDs ; 4 passes ; difficulté Très élevée)
+
+Responsable : Principal Supply Chain, Food Traceability & Quality Architect. Réemploi : supply, market, exchange, NativeLogistics, NativeFactory, NativeRecall, NativeProduction. Justification : 8 IDs mais filiation multi-niveaux et impacts de rappel transverses; dépend des lots stables de 2.3 et des commandes de 2.2.
+
+IDs : LOG-01, LOG-02, LOG-03, FACT-01, FACT-02, TRACE-01, TRACE-03, ENV-01.
+
+- P14 (2.5.1) : Collecte, créneaux, transporteurs, devis, capacité, tournées, preuves, GPS consenti (LOG-01/02).
+
+- P15 (2.5.2) : Entrepôt, froid, FIFO/FEFO, transformation, bilan matière, coûts, qualité et blocages (LOG-03, FACT-01/02).
+
+- P16 (2.5.3) : QR local, export, fraction/fusion et rappel amont/aval multi-niveaux (TRACE-01/03).
+
+- P17 (2.5.4) : Eau/énergie/déchets et indicateurs déclarés (ENV-01); E2E récolte→transformation→rappel→commande; requalification 2.2/2.3/2.4 selon impacts.
+
+### 2.6 — Finance et coopératives (6 IDs ; 4 passes ; difficulté Très élevée)
+
+Responsable : Principal Financial ERP & Cooperative Accounting Architect. Réemploi : ledger, NativeLedger, procurement, NativeProcurement, stock-value, cycle-costs, NativeCoopVote. Justification : 6 IDs mais exactitude XAF, clôture, coût non dupliqué et dépendances livraison/stock; revue comptable indépendante à distinguer de la recette logicielle.
+
+IDs : FIN-01, FIN-02, FIN-05, FIN-06, FIN-07, FIN-09.
+
+- P18 (2.6.1) : Partie double, caisse, créances/dettes, budgets, clôture/contrepassation et export (FIN-01).
+
+- P19 (2.6.2) : Coûts/marges, valorisation, réceptions partielles, répartition et rectifications sans double imputation (FIN-02/07).
+
+- P20 (2.6.3) : Parts/membres, électorat, quorum, PV, registre de liaison COTIZ et simulations explicables (FIN-05/06/09); aucune transaction réelle.
+
+- P21 (2.6.4) : E2E stock→commande→livraison→journal et coopérative→achat→répartition→comptabilité, rapprochement des montants et 6 fiches.
+
+### 2.7 — Academy et Coach (19 IDs ; 5 passes ; difficulté Très élevée)
+
+Responsable : Principal Agritech Learning, Coaching & Workflow Architect. Réemploi : learning-flow, NativeLearningFlow, studio, NativeStudio, knowledge, NativeKnowledge, cycle-costs. Justification : 19 IDs; capitalisation des moteurs production, Doctor, marché et finance précédemment stabilisés; droits pédagogiques et cohérence de numérotation.
+
+IDs : ACA-02, ACA-03, ACA-04, ACA-05, ACA-06, ACA-11, ACA-12, COACH-01, COACH-02, COACH-03, COACH-04, COACH-05, COACH-06, COACH-07, COACH-08, COACH-09, COACH-10, COACH-11, COACH-12.
+
+- P22 (2.7.1) : Catalogue, provenance/licence, recherche/filtres, niveaux et retrait (ACA-03/04/05).
+
+- P23 (2.7.2) : Quiz, mentorat local, notes/favoris, progression, recommandations et packs licites offline (ACA-02/06/11/12).
+
+- P24 (2.7.3) : Coach orientation, marché, foncier et checklist (COACH-01–04).
+
+- P25 (2.7.4) : Sol/eau/climat, plan financier, préparation et installation (COACH-05–08).
+
+- P26 (2.7.5) : Réconcilier numérotation 08–10 avec extension, suivi, récolte, vente et bilan (COACH-09–12); parcours 12 étapes, décisions humaines, raccordements et 19 fiches.
+
+### 2.8 — Laboratoire et Farm Twin (8 IDs ; 4 passes ; difficulté Maximale)
+
+Responsable : Principal Scientific Software, Experimentation & Digital Twin Architect. Réemploi : studio, lab, NativeLabProtocol, overview-ui, MarketScreen, NativeCL02ParityTest. Justification : 8 IDs; agrégateur final dépendant des domaines précédents; isolation et distinction scientifique/opérationnelle; pas d'admission de modèle CL04.
+
+IDs : AI-04, LAB-01, LAB-02, LAB-03, LAB-04, LAB-07, LAB-08, LAB-09.
+
+- P27 (2.8.1) : Espace accessible, hypothèses, brouillons, facteurs, témoins/variantes et répétitions (LAB-01/02/03).
+
+- P28 (2.8.2) : Machine d'état, historique, comparaison, unités, coûts, incertitude, courbes/export (LAB-04/07).
+
+- P29 (2.8.3) : Sandbox sans mutation, décision humaine et liens canoniques aux moteurs métier (LAB-08/09).
+
+- P30 (2.8.4) : Farm Twin lecture seule et parité livraisons partielles (AI-04); E2E laboratoire→analyse→Twin→décision humaine, 8 fiches et régression des raccordements.
+
+## T1 — passe transverse de clôture finale (après P30)
+
+Principal Cross-platform E2E Qualification & Release Assurance Architect : requalification cumulative de chaque parcours intégré, G1 nominal/négatif/limite/rôle par plateforme ; G2 72h réelles, 100 opérations, reprise/redémarrage/conflits/rejeu ; G3 FR/EN, clavier/TalkBack, texte 200%, tailles cibles ; G4–G6 selon applicabilité, preuves exactes SHA ; analyse des régressions et révision du registre. Un essai 72h doit être effectivement horodaté sur une cible stable et toute modification impactant sa preuve exige requalification. Aucun test synthétique ne remplace durée réelle. Si une porte transverse demeure non prouvée, le sous-lot est prêt métier ou partiellement qualifié mais pas définitivement fermé. Les intégrations réelles, science et production relevant de CL03/CL04 ne sont pas maquillée en fonctionnalités locales ; aucune dépense ou activation externe autorisée.
+
+## Règles de sortie à chaque sous-BULK
+
+Audit contradictoire, réutilisation, implémentation Web/Android des sous-critères manquants, tests ciblés et E2E, CI dernier SHA et mise à jour CONTINUITE/PROUVES/matrice. Ne passer au chantier suivant qu'après clôture du périmètre local (ou réserve transverse explicite avec preuve et responsable, sans vert définitif). Le commerce peut être qualifié sur stock existant puis requalifié après production/supply/finance : aucune validation de raccordement futur par anticipation. Un échec implique correction du périmètre, pas abaissement des seuils. Si CI commune reste verte mais un critère individuel manque, l'ID reste jaune. T1 valide la clôture cumulative si et seulement si toutes portes applicables sont prouvées. Pas de fermeture globale de CL01, CL03, CL04 par ce plan.
+
+État initial : plan enregistré uniquement, T0 et P01–P30/T1 non exécutées. Aucun changement applicatif ni relance CI dans ce mandat de planification.
