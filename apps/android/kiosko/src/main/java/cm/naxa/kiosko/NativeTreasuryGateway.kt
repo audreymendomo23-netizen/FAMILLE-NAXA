@@ -91,10 +91,10 @@ class NativeTreasuryGateway(origin:String,private val publishableKey:String,priv
   require(NativeBillingPolicy.validId(ticket));val j=call("close_support_ticket",args(s).put("p_id",ticket),s.userId)
   check(j.getString("org_id")==s.orgId&&j.getString("app_id")==s.appId&&j.getString("site_id")==s.siteId&&j.getString("actor")==s.userId&&j.getString("event_id")==ticket&&j.getString("status")=="closed");java.time.OffsetDateTime.parse(j.getString("updated_at"))
  }
- suspend fun supportTickets(s:TreasuryScope):List<Map<String,String>>{
+ suspend fun supportTickets(s:TreasuryScope,activeOnly:Boolean=true):List<Map<String,String>>{
   val j=call("support_snapshot",args(s),s.userId);check(j.getString("org_id")==s.orgId&&j.getString("app_id")==s.appId&&j.getString("site_id")==s.siteId)
   val rows=j.getJSONArray("rows");check(rows.length()<=100)
-  return (0 until rows.length()).map{i->val r=rows.getJSONObject(i);val id=r.getString("id");val subject=r.getString("subject");val status=r.getString("status");check(java.util.UUID.fromString(id).toString()==id.lowercase()&&status in listOf("open","in_progress","waiting_user","resolved","closed"));mapOf("event_id" to id,"name" to subject,"status" to status)}.filter{it["status"] in listOf("open","in_progress","waiting_user")}
+  return (0 until rows.length()).map{i->val r=rows.getJSONObject(i);val id=r.getString("id");val subject=r.getString("subject");val status=r.getString("status");check(java.util.UUID.fromString(id).toString()==id.lowercase()&&status in listOf("open","in_progress","waiting_user","resolved","closed"));mapOf("event_id" to id,"name" to subject,"status" to status)}.filter{!activeOnly||it["status"] in listOf("open","in_progress","waiting_user")}
  }
  suspend fun serviceFinancialSummary(s:TreasuryScope):NativeServiceFinancialSummary{
   val j=call("service_financial_summary",args(s),s.userId);check(j.getString("org_id")==s.orgId&&j.getString("app_id")==s.appId&&j.getString("site_id")==s.siteId&&j.has("profit_xaf")&&j.isNull("profit_xaf")&&j.get("provider_settlement_verified")==false)
