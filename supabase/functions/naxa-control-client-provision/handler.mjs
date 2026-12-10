@@ -19,9 +19,11 @@ const targetId=async(event,kind)=>{
 };
 const temporaryPassword=()=>hex(crypto.getRandomValues(new Uint8Array(24)))+'Aa9!';
 function claims(t){const b=t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(atob(b.padEnd(Math.ceil(b.length/4)*4,'=')))}
-export function createClientProvisionHandler({url,anon,service,fetcher=fetch,enabledApps=['grillad'],grilladAlias=false,bootikConfig,identityV2Adapters={},origins=['https://naxa-control.pages.dev','https://control.naxa.cm']}){
+export function createClientProvisionHandler({url,anon,service,fetcher=fetch,enabledApps=['grillad'],grilladAlias=false,bootikConfig,identityV2Adapters={},requiredIdentityV2Apps=[],origins=['https://naxa-control.pages.dev','https://control.naxa.cm']}){
  if(!url||!anon||!service||anon===service)throw Error('CONFIG');
  const active=new Set(enabledApps.filter(appName));
+ const requiredV2=new Set(requiredIdentityV2Apps.filter(appName));
+ const hasV2=app=>Object.hasOwn(identityV2Adapters,app)&&typeof identityV2Adapters[app]?.issue==='function';
  let bootik;
  if(active.has('bootik')){
   try{bootik=createBootikOrganizationProvisioner({...bootikConfig,fetcher});}
@@ -46,9 +48,10 @@ export function createClientProvisionHandler({url,anon,service,fetcher=fetch,ena
    if(c.aal==='aal1'){const policy=await rpc('password_status',{},token);if(!['legacy','ready'].includes(policy?.state)||policy?.mfa_required!==false)throw Error('DENIED');}
    if((await rpc('dashboard',{p_app:null},token))?.role!=='administrator')throw Error('DENIED');
    const raw=await req.text();if(raw.length>10000)throw Error('INPUT');const b=JSON.parse(raw);
-   if(b.action==='capabilities')return reply(200,{ok:true,applications:[...active].map(code=>({code,...(code==='grillad'?{identity:grilladAlias?'alias':'phone'}:{}),...(code==='grillad'&&grilladAlias&&typeof identityV2Adapters.grillad?.issue==='function'?{identity_version:2}:{})}))});
+   if(b.action==='capabilities')return reply(200,{ok:true,applications:[...active].filter(code=>!requiredV2.has(code)||hasV2(code)).map(code=>({code,...(code==='grillad'?{identity:grilladAlias?'alias':'phone'}:{}),...(code==='grillad'&&grilladAlias&&typeof identityV2Adapters.grillad?.issue==='function'?{identity_version:2}:{})}))});
    if(!active.has(b.app)||!uuid.test(b.request_id??''))throw Error('INPUT');
    const v2=b.identity_version===2;
+   if(requiredV2.has(b.app)&&(b.action??'create')==='create'&&(!v2||!hasV2(b.app)))return reply(503,{ok:false,error:'IDENTITY_V2_REQUIRED'});
    const adapter=Object.hasOwn(identityV2Adapters,b.app)?identityV2Adapters[b.app]:null;
    if(v2&&((b.action??'create')!=='create'||typeof adapter?.issue!=='function'||!valid(b.family_name,2,120)||b.app==='grillad'&&!grilladAlias))throw Error('INPUT');
    if(b.identity_version!==undefined&&!v2)throw Error('INPUT');

@@ -8,10 +8,10 @@ test('administrator creates new GrillaD identity only after reservation, returns
 test('denies weak authentication, other role, other solution, missing consent and existing identity reservation',async()=>{for(const [opts,b,aal] of [[{},body,'aal1'],[{role:'commercial'},body,'aal2'],[{}, {...body,app:'bootik'},'aal2'],[{}, {...body,customer_consent:false},'aal2'],[{denyReserve:true},body,'aal2']]){const {calls,invoke}=setup(opts);assert.equal((await invoke(b,aal)).status,403);assert.ok(!calls.some(p=>p.endsWith('/admin/users')))}});
 test('native provisioning failure is not success and is not retried',async()=>{const {calls,invoke}=setup({denyFinish:true});assert.equal((await invoke()).status,403);assert.equal(calls.filter(p=>p.endsWith('/admin/users')).length,1)});
 
-function nativeFixture({enabledApps=['naxa-services','bootik','zipple','grillad'],aal='aal2',passwordPolicy=null,role='administrator',failFinish=false,denyAfterCreate=false,identityV2Adapters={}}={}){
+function nativeFixture({enabledApps=['naxa-services','bootik','zipple','grillad'],aal='aal2',passwordPolicy=null,role='administrator',failFinish=false,denyAfterCreate=false,identityV2Adapters={},requiredIdentityV2Apps=[]}={}){
  const calls=[];
  const h=createClientProvisionHandler({
-  url:'https://fixture.invalid',anon:'public-fixture',service:'private-fixture',enabledApps,grilladAlias:true,identityV2Adapters,
+  url:'https://fixture.invalid',anon:'public-fixture',service:'private-fixture',enabledApps,grilladAlias:true,identityV2Adapters,requiredIdentityV2Apps,
   bootikConfig:{origin:'https://bootik-fixture.invalid',token:'bootik-private-test-token-with-32-chars'},
   fetcher:async(url,init)=>{
    const {pathname,hostname}=new URL(url);
@@ -180,3 +180,5 @@ test('uncertain V2 issuance never returns native password',async()=>{
  const response=await f.invoke({...requestFor('zipple'),identity_version:2,family_name:'Fixture'});
  assert.equal(response.status,403);assert.ok(!('temporary_password' in await response.json()));
 });
+
+test('explicit V2 policy blocks legacy fallback and missing issuer before reservation',async()=>{const f=nativeFixture({requiredIdentityV2Apps:['grillad']});const caps=await (await f.invoke({action:'capabilities'})).json();assert.ok(!caps.applications.some(x=>x.code==='grillad'));for(const input of [requestFor('grillad'),{...requestFor('grillad'),identity_version:2,family_name:'Fixture'}]){const r=await f.invoke(input);assert.equal(r.status,503);assert.equal((await r.json()).error,'IDENTITY_V2_REQUIRED');}assert.ok(f.calls.every(x=>!x.pathname.includes('reserve')&&!x.pathname.includes('/admin/users')));const ready=nativeFixture({requiredIdentityV2Apps:['grillad'],identityV2Adapters:{grillad:{issue:async()=>{throw Error('not called')}}}});assert.equal((await ready.invoke(requestFor('grillad'))).status,503);assert.ok(ready.calls.every(x=>!x.pathname.includes('reserve')&&!x.pathname.includes('/admin/users')));});

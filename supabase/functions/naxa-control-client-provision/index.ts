@@ -7,8 +7,9 @@ const nativeApps=(Deno.env.get('NAXA_CONTROL_NATIVE_CLIENT_APPS')??'')
 const grilladAlias=Deno.env.get('NAXA_CONTROL_GRILLAD_ALIAS')==='true';
 // The independent end-user gateway and recovery must be qualified before enabling this flag.
 // A malformed or unavailable V2 configuration must never affect historical provisioning.
+const requireGrilladV2=Deno.env.get('NAXA_CONTROL_IDENTITY_V2_GRILLAD')==='true';
 let identityV2Adapters = {};
-if(Deno.env.get('NAXA_CONTROL_IDENTITY_V2_GRILLAD')==='true'&&grilladAlias&&nativeApps.includes('grillad')){
+if(requireGrilladV2&&grilladAlias&&nativeApps.includes('grillad')){
  let close: (()=>Promise<unknown>)|undefined;
  try{
   const connection=Deno.env.get('NAXA_GRILLAD_V2_ISSUER_DB_URL');
@@ -41,4 +42,5 @@ Deno.serve(createClientProvisionHandler({
  bootikConfig:{origin:Deno.env.get('BOOTIK_PROVISION_ORIGIN'),token:Deno.env.get('BOOTIK_FAMILY_PROVISION_TOKEN')},
  grilladAlias,
  identityV2Adapters,
+ requiredIdentityV2Apps:requireGrilladV2?['grillad']:[],
 }));
