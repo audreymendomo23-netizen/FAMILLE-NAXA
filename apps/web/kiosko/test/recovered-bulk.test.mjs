@@ -9,3 +9,28 @@ test('referral strips query and preserves opaque code',()=>{const c='a'.repeat(3
 test('provisional report excluded',()=>assert.deepEqual(activitySeries([{service_day:'2026-12-09',version:1,data:{provisional:true,ca:5}}]),[]));
 test('support requires consent and remains draft',()=>{assert.throws(()=>supportDraft({subject:'A',description:'B',category:'technical',consent:false}));assert.equal(supportDraft({subject:'A',description:'B',category:'technical',consent:true},()=> 'demo').ticket,null)});
 test('shared annual price',()=>assert.equal(packagePrice(2500,12),25000));
+
+import {createSupportWorkflow,supportAgentContext,transitions} from '../src/support-workflow.mjs';
+import {readAdvice} from '../src/advisory-center.mjs';
+const bu=n=>'11111111-1111-4111-8111-'+String(n).padStart(12,'0'),bs={appCode:'kiosko',orgId:bu(1),appId:bu(2),siteId:bu(3),userId:bu(4)},base={org_id:bs.orgId,app_id:bs.appId,site_id:bs.siteId,actor:bs.userId},stamp='2026-12-10T08:00:00Z';
+test('BULK5 operator workflow enforces scope, transitions, immutable reason and no financial access',async()=>{
+ const cmd={event:bu(5),ticket:bu(6),from:'open',to:'in_progress',reason:'Examiner la demande'};
+ const receipt={...base,event_id:cmd.event,ticket_id:cmd.ticket,previous_status:cmd.from,status:cmd.to,reason:cmd.reason,created_at:stamp,finance_access:false};
+ let calls=[];const b=createSupportWorkflow(bs,async(op,p)=>{calls.push([op,p]);return receipt});
+ assert.deepEqual(await b.transition(cmd),receipt);await b.transition(cmd);assert.deepEqual(calls[0],calls[1]);
+ assert.equal(calls[0][0],'support_transition');assert.deepEqual(transitions.closed,[]);
+ await assert.rejects(b.transition({...cmd,to:'resolved'}));assert.equal(calls.length,2);
+ for(const patch of [{actor:bu(9)},{site_id:bu(9)},{ticket_id:bu(9)},{reason:'changed'},{finance_access:true}])await assert.rejects(createSupportWorkflow(bs,async()=>({...receipt,...patch})).transition(cmd));
+ const queue={...base,finance_access:false,rows:[{id:cmd.ticket,subject:'Support',description:'Synthetic',status:'open',updated_at:stamp}]};
+ assert.equal((await createSupportWorkflow(bs,async()=>queue).queue()).length,1);
+ await assert.rejects(createSupportWorkflow(bs,async()=>({...queue,finance_access:true})).queue());
+ const closed={...base,event_id:cmd.ticket,status:'closed',updated_at:stamp};
+ assert.equal((await createSupportWorkflow(bs,async()=>closed).close(cmd.ticket)).status,'closed');
+ await assert.rejects(createSupportWorkflow(bs,async()=>({...closed,status:'resolved'})).close(cmd.ticket));
+ await assert.rejects(supportAgentContext({actor:bs.userId,app_id:bs.appId},async()=>({actor:bs.userId,app_id:bs.appId,finance_access:true,sites:[]})));
+});
+test('BULK5 live advice provides reason for every signal and cannot request writes',async()=>{
+ const r={...base,basis:'declared_unverified',mode:'deterministic_read_only',period_from:'2026-12-01',period_to:'2026-12-10',signals:['cost_missing','cash_low','profit_unconfirmed'],payment_authority:false,balance_authority:false,rights_authority:false,external_model:false};
+ let calls=[];const advice=await readAdvice(bs,async(op,p)=>{calls.push([op,p]);return r});assert.equal(advice.rows.length,3);assert.ok(advice.rows.every(x=>x.action&&x.reason));assert.deepEqual(calls,[['advisor_snapshot',{p_org:bs.orgId,p_app:bs.appId,p_site:bs.siteId}]]);
+ for(const patch of [{actor:bu(9)},{site_id:bu(9)},{payment_authority:true},{balance_authority:true},{rights_authority:true},{external_model:true},{signals:['unknown','profit_unconfirmed']},{signals:['cost_missing']},{signals:['profit_unconfirmed','profit_unconfirmed']}])await assert.rejects(readAdvice(bs,async()=>({...r,...patch})));
+});
