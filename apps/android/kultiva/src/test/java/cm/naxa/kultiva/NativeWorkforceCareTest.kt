@@ -31,4 +31,17 @@ class NativeWorkforceCareTest{
   assertNull(Agriculture.apply(s,clock.copy(id="b",entityId="b",date="2026-12-04")).state)
   assertEquals(s,Agriculture.apply(s,clock).state);assertTrue(NativeLocalRecovery.verify(s))
  }
+ @Test fun scheduledWorkRequiresSafetyAndBlocksOverlapAndSuspension(){
+  var s=FarmState();fun add(c:FarmCommand){s=checkNotNull(Agriculture.apply(s,c).state)}
+  add(FarmCommand("f","farm.create","f","f",name="F",structure="individual"))
+  add(FarmCommand("staff","workforce.staff","f","staff",name="A",type="field_worker",structure="consented",date="2026-12-01",reference="R"))
+  val a=FarmCommand("a","workforce.assign","f","a",plotId="staff",date="2026-12-03",reference="R",structure="consented",type="safety_declared",name="Récolte",crop="Chaleur",buyerAlias="Pause prévue",studioValue=480,studioSecond=600)
+  assertNull(Agriculture.apply(s,a.copy(type="")).state);add(a)
+  assertNull(Agriculture.apply(s,a.copy(id="b",entityId="b",studioValue=599,studioSecond=620)).state)
+  val suspend=FarmCommand("suspend","workforce.suspend","f","staff",date="2026-12-03",reference="R",expectedVersion=1)
+  assertNull(Agriculture.apply(s,suspend).state)
+  val finish=FarmCommand("finish","workforce.assignmentFinish","f","a",date="2026-12-03",reference="R",structure="confirmed",type="completed",expectedVersion=1)
+  assertNull(Agriculture.apply(s,finish.copy(expectedVersion=0)).state);add(finish);add(suspend)
+  assertFalse(s.nativeWorkAssignments.first().verified);assertEquals(s,Agriculture.apply(s,finish).state);assertTrue(NativeLocalRecovery.verify(s))
+ }
 }

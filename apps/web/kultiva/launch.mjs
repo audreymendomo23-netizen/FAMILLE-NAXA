@@ -1911,7 +1911,7 @@ export function applyLaunch(s,c){
   if(c.expectedVersion!==0||rows.some(x=>x.id===c.entityId)||!p.fields||Object.keys(p.fields).length!==d.fields.length||!d.fields.every(f=>validateField(s,c.farmId,f,p.fields[f.key])))return reject('INVALID_FIELDS');
   const v=p.fields;
   if(d.key==='staff'&&rows.some(x=>x.farmId===c.farmId&&x.domain==='staff'&&x.status!=='cancelled'&&x.fields.f0.toLowerCase()===v.f0.trim().toLowerCase()))return reject('DUPLICATE_STAFF');
-  if(d.key==='staffWork'){const m=candidates(s,c.farmId,'staff').find(x=>x.id===v.f0);if(!m||m.status!=='reviewed_local'||m.staffStatus==='suspended'||v.f2<m.fields.f2||m.staffStatusDate&&v.f2<m.staffStatusDate||v.f3>1440||rows.some(x=>x.farmId===c.farmId&&x.domain==='staffWork'&&x.status!=='cancelled'&&x.fields.f4.toLowerCase()===v.f4.trim().toLowerCase()))return reject('INVALID_STAFF_ASSIGNMENT');}
+  if(d.key==='staffWork'){if((s.workAssignments??[]).some(x=>x.farmId===c.farmId&&x.staffId===v.f0&&x.date===v.f2&&x.status!=='cancelled'))return reject('STRUCTURED_ASSIGNMENT_EXISTS');const m=candidates(s,c.farmId,'staff').find(x=>x.id===v.f0);if(!m||m.status!=='reviewed_local'||m.staffStatus==='suspended'||v.f2<m.fields.f2||m.staffStatusDate&&v.f2<m.staffStatusDate||v.f3>1440||rows.some(x=>x.farmId===c.farmId&&x.domain==='staffWork'&&x.status!=='cancelled'&&x.fields.f4.toLowerCase()===v.f4.trim().toLowerCase()))return reject('INVALID_STAFF_ASSIGNMENT');}
   if(d.key==='animalProduct'&&(v.f1==='eggs'?v.f3!=='piece':v.f3!=='ml'))return reject('UNIT_MISMATCH');
   if(d.key==='soil'&&v.f3>1400||d.key==='remote'&&(v.f3>100||Math.abs(v.f5)>1000)||d.key==='vote'&&v.f3>v.f2||d.key==='forecast'&&(v.f1==='yield'&&v.f5!=='g'||v.f1==='price'&&v.f5!=='XAF_per_kg'||v.f1==='demand'&&v.f5!=='g_demand'||v.f2>v.f3||v.f3>v.f4)||d.key==='sensor'&&(v.f2==='temperature'&&v.f4!=='deciC'||v.f2==='moisture'&&(v.f4!=='percent'||v.f3<0||v.f3>100)||v.f2==='water'&&(v.f4!=='ml'||v.f3<0)))return reject('INVALID_RANGE');
   if(d.key==='quote'){const demand=candidates(s,c.farmId,'demand').find(x=>x.id===v.f0);if(v.f1>demand.fields.f1||BigInt(v.f1)*BigInt(v.f2)%1000n!==0n||BigInt(v.f1)*BigInt(v.f2)/1000n>BigInt(Number.MAX_SAFE_INTEGER))return reject('INVALID_QUOTE')}
@@ -1962,6 +1962,7 @@ export function applyLaunch(s,c){
   const x=rows.find(y=>y.id===c.entityId&&y.farmId===c.farmId&&y.domain==='staff');
   if(d.key!=='staff'||!x||x.version!==c.expectedVersion||x.status!=='reviewed_local'||!['active','suspended'].includes(p.to)||(x.staffStatus??'active')===p.to||!day(p.date)||p.date<x.fields.f2||x.staffStatusDate&&p.date<x.staffStatusDate||!label(p.reference)||p.confirm!==true)return reject('INVALID_STAFF_STATUS');
   if((s.attendance??[]).some(y=>y.farmId===c.farmId&&y.staffId===x.id&&y.date>p.date))return reject('ATTENDANCE_AFTER_STATUS_DATE');
+  if(p.to==='suspended'&&(s.workAssignments??[]).some(y=>y.farmId===c.farmId&&y.staffId===x.id&&y.status==='planned'))return reject('ACTIVE_ASSIGNMENT');
   if(p.to==='suspended'&&rows.some(y=>y.farmId===c.farmId&&y.domain==='staffWork'&&y.fields.f0===x.id&&y.status!=='cancelled'&&!y.decision&&y.fields.f2>=p.date))return reject('ACTIVE_ASSIGNMENT');
   next=rows.map(y=>y.id===x.id?{...y,staffStatus:p.to,staffStatusDate:p.date,staffStatusReference:p.reference.trim(),version:y.version+1}:y);
  }else if(c.kind==='launch.transportStep'){
