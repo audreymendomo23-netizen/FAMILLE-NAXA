@@ -64,4 +64,14 @@ ALTER TABLE campus_books_candidate.delivery_attempts FORCE ROW LEVEL SECURITY;
 CREATE POLICY runtime_dispatch ON campus_books_candidate.delivery_attempts TO campus_books_runtime USING(campus_books_candidate.in_scope(school_id)) WITH CHECK(campus_books_candidate.in_scope(school_id));
 GRANT SELECT,INSERT,UPDATE ON campus_books_candidate.delivery_attempts TO campus_books_runtime;
 REVOKE ALL ON campus_books_candidate.delivery_attempts FROM PUBLIC;
+CREATE TABLE campus_books_candidate.source_revisions(
+ school_id uuid PRIMARY KEY REFERENCES campus_books_candidate.schools,
+ revision bigint NOT NULL CHECK(revision>=0),source_ref uuid NOT NULL,
+ digest text NOT NULL CHECK(length(digest)=64),updated_at timestamptz NOT NULL DEFAULT clock_timestamp()
+);
+ALTER TABLE campus_books_candidate.source_revisions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE campus_books_candidate.source_revisions FORCE ROW LEVEL SECURITY;
+CREATE POLICY source_revision_admin ON campus_books_candidate.source_revisions TO campus_books_source USING(true) WITH CHECK(true);
+GRANT SELECT,INSERT,UPDATE ON campus_books_candidate.source_revisions TO campus_books_source;
+REVOKE ALL ON campus_books_candidate.source_revisions FROM PUBLIC;
 COMMIT;
