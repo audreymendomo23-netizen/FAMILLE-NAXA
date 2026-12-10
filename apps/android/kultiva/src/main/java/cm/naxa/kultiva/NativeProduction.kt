@@ -10,7 +10,9 @@ import kotlin.math.*
 @Serializable data class NativeCaptureCold(val id:String,val farmId:String,val captureId:String,val temperatureDeciC:Long,val date:String,val reference:String)
 @Serializable data class NativeBoundary(val id:String,val farmId:String,val points:List<List<Double>>,val areaM2:Long,val source:String,val version:Int,val surveyVerified:Boolean=false)
 @Serializable data class NativeProductionLink(val id:String,val farmId:String,val kind:String,val date:String,val reference:String,val cycleId:String?=null,val targetId:String?=null,val moveIndex:Int?=null,val varietyId:String?=null,val quantity:Long?=null,val unit:String?=null,val note:String?=null,val until:String?=null,val lotId:String?=null,val plotId:String?=null,val amountXaf:Long?=null,val revenueXaf:Long?=null,val bookingVersion:Int?=null,val quotedXaf:Long?=null,val sourceReference:String?=null)
+@Serializable data class NativeHealthLink(val id:String,val farmId:String,val kind:String,val date:String,val reference:String,val targetId:String?=null,val caseId:String?=null,val cycleId:String?=null,val herdId:String?=null,val fishCycleId:String?=null,val quantity:Long?=null,val unit:String?=null,val note:String,val professional:String?=null,val action:String?=null,val until:String?=null,val temperatureDeciC:Long?=null,val held:Boolean?=null,val fishCount:Long?=null,val waterId:String?=null)
 object NativeProduction{
+ fun preventionStatus(s:FarmState,x:NativeHealthLink,asOf:String):String=if(!Agriculture.date(asOf))"date_required" else if(s.nativeHealthLinks.any{it.farmId==x.farmId&&it.kind=="preventionDone"&&it.targetId==x.id})"completed_declared" else if(asOf>(x.until?:x.date))"overdue_local" else "planned_local"
  fun waterBudget(s:FarmState,p:NativeProductionLink):Pair<String,String>{val used=s.nativeWater.filter{it.farmId==p.farmId&&it.cycleId==p.cycleId&&it.date>=p.date&&it.date<=(p.until?:p.date)}.fold(java.math.BigInteger.ZERO){n,x->n+java.math.BigInteger.valueOf(x.ml)};return used.toString() to (java.math.BigInteger.valueOf(p.quantity?:0)-used).toString()}
  fun boundary(raw:String):Pair<List<List<Double>>,Long>?=runCatching {
   if(raw.length>20000)return null
@@ -55,6 +57,20 @@ object NativeProduction{
     val prev=currentVarieties(s,c.farmId,c.cycleId).find{it.id==c.lotId}?:return no()
     if(cy==null||cy.end!=null||c.expectedVersion!=prev.version||prev.version==Int.MAX_VALUE||c.date<prev.date||c.structure!="confirmed"||!label(c.name)||!label(c.buyerAlias)||!Agriculture.date(c.crop)||c.crop<c.date||s.nativeVarieties.any{duplicate(it.id,it.farmId,it.reference)})return no()
     s.copy(nativeVarieties=s.nativeVarieties+NativeVarietyDeclaration(c.entityId,c.farmId,cy.id,cy.crop,c.name.trim(),c.buyerAlias.trim(),prev.seedLot,c.crop,c.date,c.reference.trim(),prev.id,prev.version+1))}
+   "production.careEvidence","production.prevention","production.preventionDone","production.vaccinationTrace","production.animalProductQuality","production.fishLot"->{
+    val rows=s.nativeHealthLinks.filter{it.farmId==c.farmId};val kind=c.kind.substringAfter('.')
+    if(c.structure!="confirmed"||!label(c.name)||s.nativeHealthLinks.any{duplicate(it.id,it.farmId,it.reference)})return no()
+    val common=NativeHealthLink(c.entityId,c.farmId,kind,c.date,c.reference.trim(),note=c.name.trim())
+    val row=when(kind){
+     "careEvidence"->{val x=s.nativeCare.find{it.id==c.plotId&&it.farmId==c.farmId}?:return no();val e=s.nativeCareFollowups.find{it.id==c.lotId&&it.farmId==c.farmId&&it.caseId==x.id}?:return no()
+      if(c.date<e.date||s.nativeCareClosures.any{it.caseId==x.id&&it.farmId==c.farmId}||rows.any{it.kind==kind&&it.targetId==e.id})return no();common.copy(caseId=x.id,cycleId=x.cycleId,targetId=e.id,quantity=e.severity.toLong(),unit="severity")}
+     "prevention"->{val x=s.nativeCare.find{it.id==c.plotId&&it.farmId==c.farmId}?:return no();if(c.date<x.date||!Agriculture.date(c.crop)||c.crop<c.date||c.type !in setOf("observe","contact_expert","review_document"))return no();common.copy(caseId=x.id,cycleId=x.cycleId,action=c.type,until=c.crop)}
+     "preventionDone"->{val x=rows.find{it.id==c.lotId&&it.kind=="prevention"}?:return no();if(c.date<x.date||rows.any{it.kind==kind&&it.targetId==x.id})return no();common.copy(caseId=x.caseId,cycleId=x.cycleId,targetId=x.id)}
+     "vaccinationTrace"->{val e=s.nativeSectorEvents.find{it.id==c.lotId&&it.farmId==c.farmId&&it.sector=="herd"&&it.type=="vaccination"}?:return no();if(s.nativeHerds.none{it.id==e.targetId&&it.farmId==c.farmId}||c.date<e.date||!label(c.buyerAlias)||rows.any{it.kind==kind&&it.targetId==e.id})return no();common.copy(targetId=e.id,herdId=e.targetId,quantity=e.quantity,unit="head",professional=c.buyerAlias.trim())}
+     "animalProductQuality"->{val x=s.animalProducts.find{it.id==c.lotId&&it.farmId==c.farmId}?:return no();if(c.date<x.date||c.studioValue !in -1000..1000||rows.any{it.kind==kind&&it.targetId==x.id&&it.date>c.date})return no();common.copy(targetId=x.id,herdId=x.herdId,quantity=x.quantity,unit=x.unit,temperatureDeciC=c.studioValue,held=x.heldAtRecord||NativeHerdSafety.blocked(s,c.farmId,x.herdId,x.date)||NativeHerdSafety.blocked(s,c.farmId,x.herdId,c.date))}
+     else->{val e=s.nativeSectorEvents.find{it.id==c.lotId&&it.farmId==c.farmId&&it.sector=="fish"&&it.type=="harvest"}?:return no();val w=s.nativePondChecks.find{it.id==c.offerId&&it.farmId==c.farmId&&it.cycleId==e.targetId&&it.date<=e.date};if(s.nativeFish.none{it.id==e.targetId&&it.farmId==c.farmId}||c.date<e.date||c.studioValue !in 1..MAX||(c.offerId.isNotEmpty()&&w==null)||rows.any{it.kind==kind&&it.targetId==e.id})return no();common.copy(targetId=e.id,fishCycleId=e.targetId,fishCount=e.quantity,quantity=c.studioValue,unit="g",waterId=w?.id)}
+    }
+    s.copy(nativeHealthLinks=s.nativeHealthLinks+row)}
    "production.nurseryTrace","production.harvestGrade","production.fertilizerTrace","production.waterBudget","production.rotationLink","production.equipmentUse","production.scenario"->{
     val rows=s.nativeProductionLinks.filter{it.farmId==c.farmId}
     if(c.structure!="confirmed"||s.nativeProductionLinks.any{duplicate(it.id,it.farmId,it.reference)})return no()

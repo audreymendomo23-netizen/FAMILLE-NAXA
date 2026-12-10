@@ -1,3 +1,4 @@
+import {herdBlocked} from './herd-safety.mjs';
 // Local declarations only: no legal title, seed certification, fishing authorization or cold-chain certification.
 const id=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,100}$/.test(x);
 const label=x=>typeof x==='string'&&x.trim().length>0&&x.trim().length<=120;
@@ -13,6 +14,7 @@ export function rotationSummary(s,farmId,plotId){
 }
 export function currentVarieties(s,farmId,cycleId){const rows=(s.varietyDeclarations??[]).filter(x=>x.farmId===farmId&&x.cycleId===cycleId);return rows.filter(x=>!rows.some(y=>y.previousId===x.id))}
 export function waterBudget(s,plan){const used=(s.irrigations??[]).filter(x=>x.farmId===plan.farmId&&x.cycleId===plan.cycleId&&x.date>=plan.date&&x.date<=plan.until).reduce((n,x)=>n+BigInt(x.ml),0n);return {usedMl:used.toString(),remainingMl:(BigInt(plan.quantity)-used).toString(),assessment:'not_assessed'}}
+export function preventionStatus(s,x,asOf){if(!day(asOf))return 'date_required';if((s.healthLinks??[]).some(y=>y.farmId===x.farmId&&y.kind==='preventionDone'&&y.targetId===x.id))return 'completed_declared';return asOf>x.until?'overdue_local':'planned_local'}
 export function applyProduction(s,c){
  if(s?.schema!==1||![c?.id,c?.farmId,c?.entityId].every(id)||!Number.isSafeInteger(c.expectedVersion)||c.expectedVersion<0||(c.kind!=='production.varietyRevise'&&c.expectedVersion!==0))return no('INVALID_COMMAND');
  const old=s.outbox.find(x=>x.id===c.id);if(old)return JSON.stringify(stable(old.command))===JSON.stringify(stable(c))?{ok:true,state:s,duplicate:true}:no('EVENT_ID_COLLISION');
@@ -33,6 +35,30 @@ export function applyProduction(s,c){
   k='varietyDeclarations';const prev=currentVarieties(s,c.farmId,p.cycleId).find(x=>x.id===p.previousId);
   if(!cy||cy.status!=='active'||!prev||c.expectedVersion!==(prev.version??1)||!Number.isSafeInteger(c.expectedVersion+1)||p.date<prev.date||p.confirm!==true||!label(p.variety)||!label(p.supplier)||!day(p.expiry)||p.expiry<p.date)return no('INVALID_VARIETY_REVISION');
   row={cycleId:cy.id,crop:cy.crop,variety:p.variety.trim(),supplier:p.supplier.trim(),seedLot:prev.seedLot,expiry:p.expiry,previousId:prev.id,version:c.expectedVersion+1};
+ }else if(c.kind==='production.careEvidence'){
+  k='healthLinks';const x=own('cases').find(x=>x.id===p.caseId&&x.status==='open'),e=own('careEvents').find(e=>e.id===p.observationId&&e.caseId===x?.id);
+  if(!x||!e||p.date<e.date||!label(p.note)||p.confirm!==true||own(k).some(y=>y.kind==='careEvidence'&&y.targetId===e.id))return no('INVALID_CARE_EVIDENCE');
+  row={kind:'careEvidence',caseId:x.id,cycleId:x.cycleId,targetId:e.id,quantity:e.severity,unit:'severity',note:p.note.trim(),mediaStored:false,remoteSent:false};
+ }else if(c.kind==='production.prevention'){
+  k='healthLinks';const x=own('cases').find(x=>x.id===p.caseId);
+  if(!x||p.date<x.date||!day(p.until)||p.until<p.date||!label(p.note)||!['observe','contact_expert','review_document'].includes(p.action)||p.confirm!==true)return no('INVALID_PREVENTION');
+  row={kind:'prevention',caseId:x.id,cycleId:x.cycleId,note:p.note.trim(),action:p.action,until:p.until,remoteSent:false,prescription:false};
+ }else if(c.kind==='production.preventionDone'){
+  k='healthLinks';const x=own(k).find(x=>x.id===p.planId&&x.kind==='prevention');
+  if(!x||p.date<x.date||!label(p.note)||p.confirm!==true||own(k).some(y=>y.kind==='preventionDone'&&y.targetId===x.id))return no('INVALID_PREVENTION_COMPLETION');
+  row={kind:'preventionDone',caseId:x.caseId,cycleId:x.cycleId,targetId:x.id,note:p.note.trim()};
+ }else if(c.kind==='production.vaccinationTrace'){
+  k='healthLinks';const e=own('animalEvents').find(e=>e.id===p.eventId&&e.type==='vaccination'),h=e&&own('herds').find(h=>h.id===e.herdId);
+  if(!h||p.date<e.date||!label(p.note)||!label(p.professional)||p.confirm!==true||own(k).some(y=>y.kind==='vaccinationTrace'&&y.targetId===e.id))return no('INVALID_VACCINATION_TRACE');
+  row={kind:'vaccinationTrace',targetId:e.id,herdId:h.id,quantity:e.quantity,unit:'head',note:p.note.trim(),professional:p.professional.trim(),verified:false};
+ }else if(c.kind==='production.animalProductQuality'){
+  k='healthLinks';const x=own('animalProducts').find(x=>x.id===p.productId);
+  if(!x||p.date<x.date||!label(p.note)||!Number.isSafeInteger(p.temperatureDeciC)||p.temperatureDeciC< -1000||p.temperatureDeciC>1000||p.confirm!==true||own(k).some(y=>y.kind==='animalProductQuality'&&y.targetId===x.id&&y.date>p.date))return no('INVALID_PRODUCT_QUALITY');
+  row={kind:'animalProductQuality',targetId:x.id,herdId:x.herdId,quantity:x.quantity,unit:x.unit,note:p.note.trim(),temperatureDeciC:p.temperatureDeciC,held:x.heldAtRecord||herdBlocked(s,c.farmId,x.herdId,x.date)||herdBlocked(s,c.farmId,x.herdId,p.date),saleAuthorized:false};
+ }else if(c.kind==='production.fishLot'){
+  k='healthLinks';const e=own('fishEvents').find(e=>e.id===p.eventId&&e.type==='harvest'),f=e&&own('fishCycles').find(f=>f.id===e.cycleId),w=p.waterId?own('waterChecks').find(w=>w.id===p.waterId&&w.cycleId===f?.id&&w.date<=e.date):null;
+  if(!f||p.date<e.date||!positive(p.weightG)||!label(p.note)||p.confirm!==true||(p.waterId&&!w)||own(k).some(y=>y.kind==='fishLot'&&y.targetId===e.id))return no('INVALID_FISH_LOT');
+  row={kind:'fishLot',targetId:e.id,fishCycleId:f.id,fishCount:e.quantity,quantity:p.weightG,unit:'g',note:p.note.trim(),waterId:w?.id??null,saleAuthorized:false,stockEffect:false};
  }else if(c.kind==='production.nurseryTrace'){
   k='productionLinks';const n=own('nurseries').find(x=>x.id===p.nurseryId),m=n?.moves?.[p.moveIndex],v=own('varietyDeclarations').find(x=>x.id===p.varietyId&&x.cycleId===cy?.id);
   if(!cy||!n||!m||!v||!Number.isSafeInteger(p.moveIndex)||p.moveIndex<0||m.cycleId!==cy.id||!same(n.seedLot,v.seedLot)||!same(n.crop,cy.crop)||v.date>m.date||n.date>v.expiry||p.date<m.date||p.confirm!==true||own(k).some(x=>x.kind==='nurseryTrace'&&x.targetId===n.id&&x.moveIndex===p.moveIndex))return no('INVALID_NURSERY_TRACE');
