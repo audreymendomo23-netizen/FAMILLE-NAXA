@@ -135,7 +135,9 @@ jobs:
             grep -E '^mobile_data[0-9]*=' "$settings_report" || return 1
             cat "$wifi_report"
             # Check the live WifiService independently of its persisted preference.
-            grep -Eiq '^[[:space:]]*Wifi is disabled[[:space:]]*
+            grep -Eiq '^[[:space:]]*Wifi is disabled[[:space:]]*$' "$wifi_report" || return 1
+            test "$airplane" = 1 || return 1
+            test "$wifi" = 0 || return 1
             test "$mobile" = 0 || return 1
             # All existing subscription preferences must also be disabled.
             if grep -E '^mobile_data[0-9]+=' "$settings_report" | grep -Ev '=0$'; then return 1; fi
@@ -143,7 +145,7 @@ jobs:
             grep -Ei '^[[:space:]]*Active default network:[[:space:]]*none[[:space:]]*$' "$report" || return 1
           }
           stabilize_offline() {
-            local stage="$1" attempt wifi live_wifi stable
+            local stage="$1" attempt sample wifi live_wifi stable
             # Only before tests: a late boot/installation service transition can
             # change wifi_on. Require independent service-off + no active network.
             disable_radios "$stage-initial" || return 1

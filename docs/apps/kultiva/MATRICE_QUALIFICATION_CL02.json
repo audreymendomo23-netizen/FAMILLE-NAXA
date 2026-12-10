@@ -4775,7 +4775,16 @@
       "baseSha": "53378f613ba4434a5b1d474fbe059a797335e802",
       "previousRun": 48517385090,
       "previousJob": 149053424109,
-      "policy": "Disable auto-wake/scanning on disposable AVD, reapply service airplane/Wi-Fi/data disable, reconcile disabled Wi-Fi preference only after live WifiService reports disabled; three consecutive strict samples before install and before tests, final strict before-tests check and strict after-tests without remediation. Check airplane=1, wifi=0, mobile=0, per-subscription data=0, live Wi-Fi disabled and no active default network. Preserve all four named recipes and diagnostic reports. No inference of uninterrupted network isolation or 72h."
+      "policy": "Disable auto-wake/scanning on disposable AVD, reapply service airplane/Wi-Fi/data disable, reconcile disabled Wi-Fi preference only after live WifiService reports disabled; three consecutive strict samples before install and before tests, final strict before-tests check and strict after-tests without remediation. Check airplane=1, wifi=0, mobile=0, per-subscription data=0, live Wi-Fi disabled and no active default network. Preserve all four named recipes and diagnostic reports. No inference of uninterrupted network isolation or 72h.",
+      "initialCandidate": {
+        "sha": "f4e49a8bb8d12104fe22f9e8886a27161f755322",
+        "runs": [
+          48563836773,
+          48563834396
+        ],
+        "status": "failure_no_jobs",
+        "observed": "GitHub rejected workflow before job creation; inspected source contained truncated shell regex and missing airplane/wifi strict assertions due to replacement escaping. Fixed literally and rechecked guard; reason for GitHub rejection not exposed by connector."
+      }
     }
   }
 }
