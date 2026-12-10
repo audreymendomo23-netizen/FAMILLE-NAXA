@@ -1,5 +1,6 @@
 // Generated from exact 0001–0008 candidate signatures; not an authorization boundary.
 export const operations=Object.freeze({
+"advisor_model_request":{"p_org":"uuid","p_app":"uuid","p_site":"uuid"},
 "support_send_message":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_ticket":"uuid","p_id":"uuid","p_body":"text","p_filename":"text","p_attachment":"text"},
 "support_messages_snapshot":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_ticket":"uuid"},
 "support_attachment":{"p_org":"uuid","p_app":"uuid","p_site":"uuid","p_ticket":"uuid","p_id":"uuid"},
