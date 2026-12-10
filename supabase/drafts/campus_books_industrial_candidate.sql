@@ -22,7 +22,7 @@ CREATE TABLE campus_books_candidate.catalogue(
  PRIMARY KEY(school_id,year_id,id),FOREIGN KEY(school_id,year_id) REFERENCES campus_books_candidate.years, CHECK(NOT equivalence_approved OR exchange_key IS NOT NULL)
 );
 CREATE TABLE campus_books_candidate.ledger(
- school_id uuid REFERENCES campus_books_candidate.schools,kind text NOT NULL CHECK(kind IN ('offers','exchanges','events','notices','watches','messages','reports')),record_id text NOT NULL CHECK(length(record_id) BETWEEN 1 AND 240),recipient text NOT NULL DEFAULT '',digest text NOT NULL DEFAULT '',body text NOT NULL CHECK(jsonb_typeof(body::jsonb)='object' AND octet_length(body)<=65536),
+ school_id uuid REFERENCES campus_books_candidate.schools,kind text NOT NULL CHECK(kind IN ('offers','exchanges','events','notices','watches','messages','reports','photos')),record_id text NOT NULL CHECK(length(record_id) BETWEEN 1 AND 240),recipient text NOT NULL DEFAULT '',digest text NOT NULL DEFAULT '',body text NOT NULL CHECK(jsonb_typeof(body::jsonb)='object' AND octet_length(body)<=65536),
  PRIMARY KEY(school_id,kind,record_id,recipient),
  CHECK((kind='notices')=(recipient<>'')),CHECK((kind='events')=(digest<>'')),CHECK(kind='notices' OR (body::jsonb->>'id'=record_id OR kind='events'))
 );
