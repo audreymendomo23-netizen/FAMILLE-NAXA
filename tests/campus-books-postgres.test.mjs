@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {createBookExchangePostgres,createBookParentAuthorizer} from '../apps/web/campus237/server/book-exchange-postgres.mjs';
+import {createBookSourceSync} from '../apps/web/campus237/server/book-exchange-source-sync.mjs';
+import {normalizeBookPhoto} from '../apps/web/campus237/server/book-exchange-photo.mjs';
 import {createBookNoticeWorker} from '../apps/web/campus237/server/book-exchange-notice-worker.mjs';
 import {createBookExchangeHttp} from '../apps/web/campus237/server/book-exchange-http.mjs';
 const require=createRequire(import.meta.url),{Pool}=require('pg');
@@ -11,7 +13,7 @@ const pool=new Pool({connectionString:process.env.DATABASE_URL});
 const origin='https://campus.test';
 const session=(schoolId,actorId)=>({appId:'campus237',role:'parent',verified:true,schoolId,organizationId:org,actorId,deviceId:id(20),expiresAt:Date.now()+600000});
 const runtime={async connect(){const db=await pool.connect();try{await db.query('SET ROLE campus_books_runtime');return {query:(...args)=>db.query(...args),release(e){db.release(e||true)}}}catch(e){db.release(e);throw e}}};
-const service=createBookExchangePostgres({pool:runtime,authorize:async(db,req)=>req.session});
+const service=createBookExchangePostgres({pool:runtime,authorize:async(db,req)=>req.session,authorizeModerator:async(db,req)=>req.session});
 const go=(s,action,args={})=>service.execute({session:s},action,args);
 test('PostgreSQL authoritative ledger: default deny, approved catalogue, cross-school concurrent reservations, replay and revoke',async()=>{
  try{
@@ -21,8 +23,25 @@ test('PostgreSQL authoritative ledger: default deny, approved catalogue, cross-s
   const db=await runtime.connect();try{assert.equal((await db.query('SELECT * FROM campus_books_candidate.schools')).rowCount,0);await db.query('BEGIN');await db.query("SELECT set_config('campus.books.schools',$1,true)",[a]);assert.equal((await db.query('SELECT * FROM campus_books_candidate.schools')).rowCount,1);await assert.rejects(db.query("INSERT INTO campus_books_candidate.ledger VALUES($1,'offers','x','','','{\"id\":\"x\"}')",[b]),e=>e.code==='42501');await db.query('ROLLBACK')}finally{db.release()}
   const A=session(a,buyer),B=session(b,seller),A2=session(a,buyer2);
   assert.equal((await go(A,'catalogue')).books.length,1);
+  const sourceRef=id(60);let snapshot={verified:true,sourceRef,complete:true,revision:1,school:{schoolId:c,organizationId:org,networkEnabled:false,peers:[]},parents:[{schoolId:c,actorId:buyer,childRef:id(21),active:true,adultVerified:true,expiresAt:Date.now()+600000}],years:[{schoolId:c,id:year,label:'2026/2027',approved:true}],books:[]};
+  const sync=createBookSourceSync({pool,authorize:async()=>({verified:true,schoolId:c,sourceRef,organizationId:org,expiresAt:Date.now()+600000}),readApprovedSnapshot:async()=>snapshot});
+  assert.equal((await sync.sync({schoolId:c,sourceRef})).status,'committed');assert.equal((await sync.sync({schoolId:c,sourceRef})).replayed,true);
+  assert.equal((await go(session(c,buyer),'catalogue')).years.length,1);
+  snapshot={...snapshot,revision:2,parents:[]};assert.equal((await sync.sync({schoolId:c,sourceRef})).status,'committed');assert.equal((await go(session(c,buyer),'mine')).reason,'PARENT_GRANT');
+  snapshot={...snapshot,revision:1};assert.equal((await sync.sync({schoolId:c,sourceRef})).reason,'STALE_OR_COLLISION');
   const watch=id(22);assert.equal((await go(A,'subscribe',{watch:{id:watch,yearId:year,wanted:[bookA],modes:['sale'],network:true,maxPriceXaf:2000}})).status,'committed');
   assert.equal((await go(B,'publish',{offer:{id:offer,yearId:year,mode:'sale',priceXaf:1500,visibility:'network',items:[{catalogueId:bookB,condition:'good',annotated:false,missingPages:false}],wanted:[]}})).alertsQueued,1);
+  const photoId=id(61),image='iVBORw0KGgoAAAANSUhEUgAAAAMAAAADCAIAAADZSiLoAAAAGHRFWHRDb21tZW50AHByaXZhdGUgbWV0YWRhdGGezJzmAAAAF0lEQVR4nGOUSwlgYGBgYGBgYoABBAsAFz4A2Gvn87QAAAAASUVORK5CYII=';
+  assert.equal(Buffer.from(normalizeBookPhoto(image).base64,'base64').includes(Buffer.from('private metadata')),false);
+  assert.equal((await go(B,'stagePhoto',{offerId:offer,photoId,base64:'invalid'})).reason,'PHOTO_FORMAT');
+  assert.equal((await go(B,'stagePhoto',{offerId:offer,photoId,base64:image})).state,'pending');
+  assert.equal((await go(A,'photosForOffer',{offerSchoolId:b,offerId:offer})).photos.length,0);
+  const modB={...session(b,id(62)),role:'moderator'},modA={...session(a,id(63)),role:'moderator'};
+  assert.equal((await go(B,'reviewPhoto',{photoId,expectedVersion:0,outcome:'approved',reviewRef:id(64)})).reason,'SESSION');
+  assert.equal((await go(modA,'reviewPhoto',{photoId,expectedVersion:0,outcome:'approved',reviewRef:id(64)})).status,'rejected');
+  assert.equal((await go(modB,'moderationQueue')).photos.length,1);
+  assert.equal((await go(modB,'reviewPhoto',{photoId,expectedVersion:0,outcome:'approved',reviewRef:id(64)})).state,'approved');
+  assert.equal((await go(A,'photosForOffer',{offerSchoolId:b,offerId:offer})).photos.length,1);
   assert.equal((await go(A,'alerts')).alerts.length,1);
   let sends=0,verified=false;const worker=createBookNoticeWorker({pool:runtime,authorizeSchool:async(db,s)=>s===a,authorizeNotice:async()=>true,transport:async x=>{sends++;assert.deepEqual(Object.keys(x).sort(),['idempotencyKey','message','recipientRef']);return {idempotencyKey:x.idempotencyKey,status:'delivered',receiptRef:'test-receipt'}},verifyReceipt:async()=>verified});
   const pending={schoolId:a,eventId:'match:'+b+':'+offer+':'+watch,recipientId:buyer};assert.equal((await worker.dispatch(pending)).status,'pending');verified=true;assert.equal((await worker.dispatch(pending)).status,'delivered');assert.equal((await worker.dispatch(pending)).replayed,true);assert.equal(sends,2);
@@ -30,6 +49,13 @@ test('PostgreSQL authoritative ledger: default deny, approved catalogue, cross-s
   assert.equal((await go(A,'browse',{yearId:year,network:false})).offers.length,0);assert.equal((await go(A,'browse',{yearId:year,network:true})).offers.length,1);
   assert.equal((await go(session(c,buyer),'mine')).reason,'PARENT_GRANT');
   for(const [s,x] of [[A,ex1],[A2,ex2]])assert.equal((await go(s,'propose',{exchangeId:x,targetSchoolId:b,otherOfferId:offer})).status,'committed');
+  assert.equal((await go(A,'sendMessage',{exchangeId:ex1,messageId:id(65),text:'Bonjour, le manuel est-il complet ?'})).status,'committed');
+  assert.equal((await go(A2,'conversation',{exchangeId:ex1})).status,'rejected');
+  assert.equal((await go(B,'conversation',{exchangeSchoolId:a,exchangeId:ex1})).messages[0].mine,false);
+  assert.equal((await go(B,'sendMessage',{exchangeSchoolId:a,exchangeId:ex1,messageId:id(66),text:'Appelez le 699123456'})).reason,'MESSAGE_CONTENT');
+  const reportId=id(67);assert.equal((await go(B,'reportExchange',{exchangeSchoolId:a,exchangeId:ex1,reportId,reason:'book_condition'})).status,'committed');
+  assert.equal((await go(B,'transition',{exchangeSchoolId:a,exchangeId:ex1,event:{id:id(68),action:'accept',expectedVersion:0,agreementAmountXaf:1500,agreementPayer:'proposer'}})).reason,'DISPUTE_PENDING');
+  assert.equal((await go(modA,'reviewExchangeReport',{reportId,expectedVersion:0,outcome:'resolved',reviewRef:id(69)})).status,'committed');
   const accept=(x,n)=>go(B,'transition',{exchangeSchoolId:a,exchangeId:x,event:{id:id(n),action:'accept',expectedVersion:0,agreementAmountXaf:1500,agreementPayer:'proposer'}});
   const outcomes=await Promise.all([accept(ex1,30),accept(ex2,31)]);assert.equal(outcomes.filter(x=>x.status==='committed').length,1);assert.equal(outcomes.filter(x=>x.status==='rejected').length,1);
   const winner=outcomes[0].status==='committed'?ex1:ex2,who=winner===ex1?A:A2;
