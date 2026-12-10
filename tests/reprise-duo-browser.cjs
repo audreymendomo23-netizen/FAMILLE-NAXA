@@ -14,6 +14,7 @@ const app=process.argv[2];const base=process.env.DEMO_URL;
  await loc('radar-check').click();await attr('radar-result','data-decision','provisional');await attr('radar-rank','data-value','1');
  await loc('radar-parent').selectOption('other');await loc('radar-check').click();await attr('radar-result','data-decision','denied');
  await loc('teacher-check').click();await attr('teacher-result','data-decision','rejected');await loc('teacher-verified').check();await loc('teacher-check').click();await attr('teacher-result','data-decision','ready_for_server_transaction');
+ await loc('book-exchange').waitFor();await loc('book-propose').click();await loc('book-exchange-result').waitFor();await loc('book-wanted-grade').selectOption('5e');assert.equal(await loc('book-propose').count(),0);await loc('book-offered-grade').selectOption('4e');await loc('book-propose').click();await loc('book-exchange-result').waitFor();
  await loc('bus-check').click();await attr('bus-result','data-decision','offline_pending');await loc('bus-online').check();await loc('bus-check').click();await attr('bus-result','data-decision','ready_for_server_transaction');
 
  }else if(app==='naxa-hotel'){
