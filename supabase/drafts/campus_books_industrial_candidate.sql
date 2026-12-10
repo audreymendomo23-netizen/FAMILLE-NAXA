@@ -74,4 +74,17 @@ ALTER TABLE campus_books_candidate.source_revisions FORCE ROW LEVEL SECURITY;
 CREATE POLICY source_revision_admin ON campus_books_candidate.source_revisions TO campus_books_source USING(true) WITH CHECK(true);
 GRANT SELECT,INSERT,UPDATE ON campus_books_candidate.source_revisions TO campus_books_source;
 REVOKE ALL ON campus_books_candidate.source_revisions FROM PUBLIC;
+-- Private binary payloads are read individually after domain authorization.
+CREATE TABLE campus_books_candidate.photo_bytes(
+ school_id uuid NOT NULL REFERENCES campus_books_candidate.schools,
+ photo_id uuid NOT NULL, sha256 text NOT NULL CHECK(sha256 ~ '^[a-f0-9]{64}
+),
+ bytes bytea NOT NULL CHECK(octet_length(bytes) BETWEEN 45 AND 2097152),
+ PRIMARY KEY(school_id,photo_id)
+);
+ALTER TABLE campus_books_candidate.photo_bytes ENABLE ROW LEVEL SECURITY;
+ALTER TABLE campus_books_candidate.photo_bytes FORCE ROW LEVEL SECURITY;
+CREATE POLICY runtime_photo ON campus_books_candidate.photo_bytes TO campus_books_runtime USING(campus_books_candidate.in_scope(school_id)) WITH CHECK(campus_books_candidate.in_scope(school_id));
+GRANT SELECT,INSERT,DELETE ON campus_books_candidate.photo_bytes TO campus_books_runtime;
+REVOKE ALL ON campus_books_candidate.photo_bytes FROM PUBLIC;
 COMMIT;
