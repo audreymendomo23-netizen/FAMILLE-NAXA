@@ -28,3 +28,21 @@ test('JOB-03 close local offer only after human review; no further matching or a
  assert.equal(reduceLocal(s,cmd('application.create','b',{jobId:'j',alias:'B',consent:true})).ok,false);
  assert.equal(reduceLocal(s,close).duplicate,true);assert.equal(verifyLocalSnapshot(s),true);
 });
+
+test('JOB-03 a consented dated appeal reopens a refusal once, never auto-shortlists',()=>{
+ let s=initial();const command=(kind,id,entityId,payload,expectedVersion=0,farmId='f')=>({kind,id,entityId,farmId,payload,expectedVersion});
+ const add=c=>{const r=reduceLocal(s,c);assert.equal(r.ok,true,r.reason);s=r.state};
+ add(command('farm.create','f','f',{name:'F',structure:'individual'}));
+ add(command('job.create','j','j',{title:'Récolte',location:'Centre',slots:1,start:'2026-12-10',end:'2026-12-12'}));
+ add(command('application.create','a','a',{jobId:'j',alias:'A',consent:true,date:'2026-12-09'}));
+ add(command('application.review','r','a',{decision:'declined',reference:'R',date:'2026-12-10'},1));
+ const appeal=command('application.appeal','appeal','a',{reference:'Réexamen',date:'2026-12-11',consent:true},2);
+ assert.equal(reduceLocal(s,{...appeal,payload:{...appeal.payload,consent:false}}).ok,false);
+ assert.equal(reduceLocal(s,{...appeal,payload:{...appeal.payload,date:'2026-12-09'}}).ok,false);
+ add(appeal);assert.equal(s.applications[0].status,'draft_local');assert.equal(s.applications[0].priorDecisionReference,'R');
+ assert.equal(reduceLocal(s,command('job.close','close','j',{date:'2026-12-11',reference:'R'},1)).ok,false);
+ assert.equal(reduceLocal(s,command('application.review','r2','a',{decision:'declined',reference:'R2',date:'2026-12-10'},3)).ok,false);
+ add(command('application.review','r2','a',{decision:'declined',reference:'R2',date:'2026-12-11'},3));
+ assert.equal(reduceLocal(s,{...appeal,id:'repeat',expectedVersion:4}).ok,false);
+ assert.equal(reduceLocal(s,appeal).duplicate,true);assert.equal(verifyLocalSnapshot(s),true);
+});

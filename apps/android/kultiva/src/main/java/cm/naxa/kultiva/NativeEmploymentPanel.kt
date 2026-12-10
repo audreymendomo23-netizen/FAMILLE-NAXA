@@ -25,7 +25,7 @@ import java.util.UUID
   s.nativeJobs.filter{it.farmId==farmId}.forEach{j->
    Text(j.title+" · "+j.slots+" places · "+(if(j.closed)"Clôturée" else "Brouillon local"))
    if(!j.closed){Button(enabled=enabled&&consent,onClick={submit(FarmCommand(id(),"employment.apply",farmId,id(),plotId=j.id,name=alias,date=date,reference=ref,structure="consented"));consent=false}){Text("Consigner une candidature")}
-    s.nativeApplications.filter{it.farmId==farmId&&it.jobId==j.id}.forEach{x->Text(x.alias+" · "+x.status);if(x.status=="draft_local")listOf("shortlisted" to "Présélectionner","declined" to "Refuser").forEach{(v,l)->OutlinedButton(enabled=enabled,onClick={submit(FarmCommand(id(),"employment.review",farmId,x.id,type=v,date=date,reference=ref,expectedVersion=x.version))}){Text(l)}}}
+    s.nativeApplications.filter{it.farmId==farmId&&it.jobId==j.id}.forEach{x->Text(x.alias+" · "+x.status+(x.appealDate?.let{" · recours le "+it}?:""));if(x.status=="declined"&&x.appealDate==null)OutlinedButton(enabled=enabled&&consent,onClick={submit(FarmCommand(id(),"employment.appeal",farmId,x.id,date=date,reference=ref,structure="consented",expectedVersion=x.version));consent=false}){Text("Demander un réexamen local")};if(x.status=="draft_local")listOf("shortlisted" to "Présélectionner","declined" to "Refuser").forEach{(v,l)->OutlinedButton(enabled=enabled,onClick={submit(FarmCommand(id(),"employment.review",farmId,x.id,type=v,date=date,reference=ref,expectedVersion=x.version))}){Text(l)}}}
     OutlinedButton(enabled=enabled,onClick={submit(FarmCommand(id(),"employment.close",farmId,j.id,date=date,reference=ref,expectedVersion=j.version))}){Text("Clôturer l'offre locale")}
    }
   }

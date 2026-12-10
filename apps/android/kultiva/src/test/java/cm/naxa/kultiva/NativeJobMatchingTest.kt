@@ -29,4 +29,17 @@ class NativeJobMatchingTest{
   assertNull(Agriculture.apply(s,application.copy(id="b",entityId="b",name="B")).state)
   assertEquals(s,Agriculture.apply(s,close).state);assertTrue(NativeLocalRecovery.verify(s))
  }
+ @Test fun consentedAppealReopensRefusalOnceWithoutAutomaticShortlist(){
+  var s=FarmState();fun add(c:FarmCommand){s=checkNotNull(Agriculture.apply(s,c).state)}
+  add(FarmCommand("f","farm.create","f","f",name="F",structure="individual"))
+  add(FarmCommand("j","employment.job","f","j",name="Récolte",buyerAlias="Centre",studioValue=1,date="2026-12-10",crop="2026-12-12",reference="J"))
+  add(FarmCommand("a","employment.apply","f","a",plotId="j",name="A",date="2026-12-09",reference="A",structure="consented"))
+  add(FarmCommand("r","employment.review","f","a",type="declined",date="2026-12-10",reference="R",expectedVersion=1))
+  val appeal=FarmCommand("appeal","employment.appeal","f","a",date="2026-12-11",reference="Réexamen",structure="consented",expectedVersion=2)
+  assertNull(Agriculture.apply(s,appeal.copy(structure="")).state);assertNull(Agriculture.apply(s,appeal.copy(date="2026-12-09")).state)
+  add(appeal);assertEquals("draft_local",s.nativeApplications.first().status);assertEquals("R",s.nativeApplications.first().priorDecisionReference)
+  val review=FarmCommand("r2","employment.review","f","a",type="declined",date="2026-12-11",reference="R2",expectedVersion=3)
+  assertNull(Agriculture.apply(s,review.copy(date="2026-12-10")).state);add(review)
+  assertNull(Agriculture.apply(s,appeal.copy(id="repeat",expectedVersion=4)).state);assertEquals(s,Agriculture.apply(s,appeal).state);assertTrue(NativeLocalRecovery.verify(s))
+ }
 }
