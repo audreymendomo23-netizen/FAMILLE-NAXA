@@ -41,8 +41,7 @@ DO $$ DECLARE t text; BEGIN
   EXECUTE format('GRANT SELECT ON campus_books_candidate.%I TO campus_books_runtime',t);
  END LOOP;
 END $$;
--- Row locks on source rows require UPDATE privilege; no runtime UPDATE policy exists on source tables.
-GRANT UPDATE ON campus_books_candidate.schools,campus_books_candidate.parent_grants,campus_books_candidate.years,campus_books_candidate.catalogue TO campus_books_runtime;
+-- Runtime cannot alter source data; source provisioning is separately authorized.
 CREATE POLICY runtime_insert ON campus_books_candidate.ledger FOR INSERT TO campus_books_runtime WITH CHECK(campus_books_candidate.in_scope(school_id));
 CREATE POLICY runtime_update ON campus_books_candidate.ledger FOR UPDATE TO campus_books_runtime USING(campus_books_candidate.in_scope(school_id)) WITH CHECK(campus_books_candidate.in_scope(school_id));
 CREATE POLICY runtime_delete ON campus_books_candidate.ledger FOR DELETE TO campus_books_runtime USING(campus_books_candidate.in_scope(school_id));
