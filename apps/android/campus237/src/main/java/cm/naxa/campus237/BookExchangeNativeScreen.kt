@@ -1,0 +1,140 @@
+package cm.naxa.campus237
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import cm.naxa.duo.offline.NativeWorkspaceSession
+import kotlinx.coroutines.*
+import org.json.JSONArray
+import org.json.JSONObject
+
+private fun JSONObject.rows(key:String):List<JSONObject> {
+    val a=optJSONArray(key)?:return emptyList()
+    require(a.length()<=5000)
+    return (0 until a.length()).mapNotNull{a.optJSONObject(it)}
+}
+private fun JSONObject.args(vararg values:Pair<String,Any?>):JSONObject=apply{values.forEach{(k,v)->put(k,v?:JSONObject.NULL)}}
+@Composable
+fun BookExchangeNativeScreen(host:BookExchangeNativeHost?,onBack:()->Unit){
+    val context=LocalContext.current
+    val vault=remember{BookDraftVault(context)}
+    val session=if(host!=null)host.session.collectAsState().value else null
+    var now by remember{mutableLongStateOf(System.currentTimeMillis())}
+    LaunchedEffect(Unit){while(true){now=System.currentTimeMillis();delay(1000)}}
+    val live=session?.takeIf{it.scope.appId=="campus237"&&"campus.books.access" in it.permissions&&it.expiresAt>now}
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
+        Text("CAMPUS237 BOOK EXCHANGE",style=MaterialTheme.typography.headlineMedium)
+        OutlinedButton(onClick=onBack){Text("Retour")}
+        Text("ACCESS gratuit • Aucun encaissement par CAMPUS237")
+        if(live==null||host==null){Text("Session parent vérifiée indisponible. Aucun échange possible.");return@Column}
+        key(live.scope,live.expiresAt){BookNativeContent(host,live,vault)}
+    }
+}
+@Composable
+private fun BookNativeContent(host:BookExchangeNativeHost,session:NativeWorkspaceSession,vault:BookDraftVault){
+    val scope=session.scope
+    val coroutine=rememberCoroutineScope()
+    var fr by remember{mutableStateOf(true)}
+    fun t(a:String,b:String)=if(fr)a else b
+    var catalogue by remember{mutableStateOf<JSONObject?>(null)}
+    var mine by remember{mutableStateOf<JSONObject?>(null)}
+    var results by remember{mutableStateOf(emptyList<JSONObject>())}
+    var alerts by remember{mutableStateOf(emptyList<JSONObject>())}
+    var mode by remember{mutableStateOf("barter")}
+    var price by remember{mutableStateOf("")}
+    var items by remember{mutableStateOf(setOf<String>())}
+    var wanted by remember{mutableStateOf(setOf<String>())}
+    var condition by remember{mutableStateOf("good")}
+    var network by remember{mutableStateOf(false)}
+    var own by remember{mutableStateOf("")}
+    var compensation by remember{mutableStateOf("")}
+    var payer by remember{mutableStateOf("proposer")}
+    var selectedYear by remember{mutableStateOf("")}
+    var busy by remember{mutableStateOf(false)}
+    var status by remember{mutableStateOf("")}
+    var online by remember{mutableStateOf(false)}
+    fun live()=host.session.value?.let{it.scope==scope&&it.expiresAt==session.expiresAt&&it.expiresAt>System.currentTimeMillis()&&"campus.books.access" in it.permissions}==true
+    suspend fun call(action:String,args:JSONObject=JSONObject()):JSONObject{
+        check(live());val r=host.bookRequest(scope,action,args)?:error("UNAVAILABLE")
+        check(live()&&r.optString("status") in setOf("available","committed"))
+        val expiry=r.optLong("sessionExpiresAt",session.expiresAt)
+        check(expiry>System.currentTimeMillis());return r
+    }
+    suspend fun reload(){
+        catalogue=call("catalogue",JSONObject().apply{if(selectedYear.isNotBlank())put("yearId",selectedYear)})
+        selectedYear=catalogue?.optString("yearId").orEmpty()
+        mine=call("mine");alerts=call("alerts").rows("alerts");online=true
+    }
+    fun run(block:suspend ()->Unit){
+        if(busy)return
+        busy=true;status=""
+        coroutine.launch{try{block();status=t("Opération enregistrée","Operation recorded")}catch(e:CancellationException){throw e}catch(_:Exception){online=false;catalogue=null;mine=null;results=emptyList();alerts=emptyList();status=t("Non confirmé. Brouillon uniquement.","Not confirmed. Draft only.")}finally{busy=false}}
+    }
+    fun draft()=JSONObject().args("yearId" to selectedYear,"mode" to mode,"price" to price,"condition" to condition,"items" to JSONArray(items.toList()),"wanted" to JSONArray(wanted.toList()),"network" to network)
+    LaunchedEffect(Unit){
+        withContext(Dispatchers.IO){vault.load(scope)}?.let{d->
+            selectedYear=d.optString("yearId").takeIf(BookNativePolicy::reference).orEmpty()
+            mode=d.optString("mode").takeIf{it in BookNativePolicy.modes}?:"barter"
+            price=d.optString("price").take(16);condition=d.optString("condition").takeIf{it in BookNativePolicy.conditions}?:"good"
+            fun refs(k:String):Set<String>{val a=d.optJSONArray(k)?:return emptySet();return (0 until minOf(a.length(),40)).map{a.optString(it)}.filter(BookNativePolicy::reference).toSet()}
+            items=refs("items");wanted=refs("wanted");network=d.optBoolean("network")
+        }
+        try{reload()}catch(e:CancellationException){throw e}catch(_:Exception){online=false;catalogue=null;mine=null}
+    }
+    TextButton(onClick={fr=!fr}){Text(if(fr)"English" else "Français")}
+    Button(enabled=!busy,onClick={run{reload()}}){Text(t("Actualiser / reconnecter","Refresh / reconnect"))}
+    Text(if(online)t("Session connectée","Connected session") else t("Hors connexion : aucun envoi automatique","Offline: no automatic submission"))
+    Text(t("Brouillon de mon offre","My offer draft"),style=MaterialTheme.typography.titleLarge)
+    for(m in BookNativePolicy.modes){FilterChip(selected=mode==m,onClick={mode=m;if(m in setOf("sale","donation"))wanted=emptySet()},label={Text(when(m){"sale"->t("Vente","Sale");"donation"->t("Don","Donation");"compensation"->t("Compensation","Adjustment");else->t("Échange","Swap")})})}
+    if(mode=="sale")OutlinedTextField(value=price,onValueChange={price=it.take(16)},label={Text("FCFA")})
+    for(c in BookNativePolicy.conditions){FilterChip(selected=condition==c,onClick={condition=c},label={Text(c)})}
+    val available=catalogue?.rows("books").orEmpty()
+    for(b in available){val id=b.optString("id");if(!BookNativePolicy.reference(id))continue
+        Text(b.optString("title")+" — "+b.optString("edition"))
+        Row{Checkbox(checked=id in items,onCheckedChange={items=if(it)items+id else items-id});Text(t("Proposer","Offer"))}
+        if(mode in setOf("barter","compensation"))Row{Checkbox(checked=id in wanted,onCheckedChange={wanted=if(it)wanted+id else wanted-id});Text(t("Rechercher","Want"))}
+    }
+    if(!online)Text(t("Références du brouillon : ","Draft references: ")+items.size+" / "+wanted.size)
+    Row{Checkbox(checked=network,onCheckedChange={network=it},enabled=catalogue?.optBoolean("networkAvailable")==true);Text(t("Réseau autorisé","Authorized network"))}
+    Button(enabled=!busy&&live(),onClick={run{val d=draft();withContext(Dispatchers.IO){vault.save(scope,d)}}}){Text(t("Enregistrer le brouillon local","Save local draft"))}
+    OutlinedButton(enabled=!busy,onClick={run{withContext(Dispatchers.IO){vault.clear(scope)};items=emptySet();wanted=emptySet();price=""}}){Text(t("Effacer le brouillon","Delete draft"))}
+    val amount=if(mode=="sale")price.toLongOrNull()?:-1 else 0L
+    val approved=available.map{it.optString("id")}.toSet()
+    Button(enabled=online&&!busy&&BookNativePolicy.canDraft(mode,amount,items.toList(),wanted.toList())&&approved.containsAll(items+wanted)&&BookNativePolicy.reference(selectedYear),onClick={run{
+        val lot=JSONArray();items.forEach{lot.put(JSONObject().args("catalogueId" to it,"condition" to condition,"annotated" to false,"missingPages" to false))}
+        call("publish",JSONObject().args("offer" to JSONObject().args("id" to BookNativePolicy.newId(),"yearId" to selectedYear,"mode" to mode,"priceXaf" to amount,"visibility" to if(network)"network" else "school","items" to lot,"wanted" to JSONArray(wanted.toList()))))
+        withContext(Dispatchers.IO){vault.clear(scope)};items=emptySet();wanted=emptySet();reload()
+    }}){Text(t("Publier en ligne","Publish online"))}
+    if(online){
+        Text(t("Mes offres et échanges","My offers and exchanges"),style=MaterialTheme.typography.titleLarge)
+        for(o in mine?.rows("offers").orEmpty()){val id=o.optString("id");Text(o.optString("mode")+" — "+o.optString("state"));if(o.optString("state")=="published"&&o.optString("mode") in setOf("barter","compensation"))FilterChip(selected=own==id,onClick={own=if(own==id)"" else id},label={Text(t("Choisir mon lot","Select my lot"))})}
+        Button(enabled=!busy,onClick={run{results=call("browse",JSONObject().args("yearId" to selectedYear,"network" to network).apply{if(own.isNotBlank())put("ownOfferId",own)}).rows("offers")}}){Text(t("Rechercher","Search"))}
+        Button(enabled=!busy&&wanted.isNotEmpty(),onClick={run{call("subscribe",JSONObject().args("watch" to JSONObject().args("id" to BookNativePolicy.newId(),"yearId" to selectedYear,"wanted" to JSONArray(wanted.toList()),"modes" to JSONArray(BookNativePolicy.modes.toList()),"network" to network)));reload()}}){Text(t("Créer une alerte","Create alert"))}
+        OutlinedTextField(value=compensation,onValueChange={compensation=it.take(16)},label={Text(t("Compensation FCFA","Adjustment XAF"))})
+        FilterChip(selected=payer=="proposer",onClick={payer=if(payer=="proposer")"recipient" else "proposer"},label={Text(if(payer=="proposer")t("Je verse","I pay") else t("L'autre parent verse","Other parent pays"))})
+        for(o in results){val m=o.optString("mode");Text(o.rows("items").joinToString{it.optString("title")+" "+it.optString("edition")});Text(m+" • "+o.optLong("priceXaf")+" FCFA")
+            Button(enabled=!busy&&(m in setOf("sale","donation")||own.isNotBlank())&&(m!="compensation"||(compensation.toLongOrNull()?:0)>0),onClick={run{
+                val p=JSONObject().args("exchangeId" to BookNativePolicy.newId(),"otherOfferId" to o.optString("id"),"targetSchoolId" to o.optString("schoolId"))
+                if(m in setOf("barter","compensation"))p.put("ownOfferId",own);if(m=="compensation"){p.put("compensationXaf",compensation.toLong());p.put("payer",payer)}
+                call("propose",p);results=emptyList();reload()
+            }}){Text(t("Proposer","Propose"))}
+        }
+        for(x in mine?.rows("exchanges").orEmpty()){
+            val a=x.optJSONObject("agreement")?:continue;val state=x.optString("state");val sum=a.optLong("amountXaf")
+            Text(a.optString("mode")+" — "+state+" • "+sum+" FCFA")
+            var declared by remember(x.optString("id"),x.optInt("version")){mutableStateOf(false)}
+            fun action(name:String){run{val event=JSONObject().args("id" to BookNativePolicy.newId(),"action" to name,"expectedVersion" to x.optInt("version"));if(name=="accept"&&sum>0)event.args("agreementAmountXaf" to sum,"agreementPayer" to a.optString("payer"));if(name=="confirm_handover"&&sum>0)event.put("paymentDeclared",declared);call("transition",JSONObject().args("exchangeId" to x.optString("id"),"exchangeSchoolId" to x.optString("exchangeSchoolId"),"event" to event));reload()}}
+            if(state=="proposed"&&x.optString("role")=="recipient"){Button(enabled=!busy,onClick={action("accept")}){Text(t("Accepter","Accept"))};OutlinedButton(enabled=!busy,onClick={action("decline")}){Text(t("Refuser","Decline"))}}
+            if(state=="accepted"){if(sum>0){Row{Checkbox(checked=declared,onCheckedChange={declared=it});Text(t("Règlement déclaré, non vérifié","Settlement declared, not verified"))}}
+                Button(enabled=!busy&&!x.optBoolean("myConfirmed")&&x.optInt("cancellations")==0&&(sum==0L||declared),onClick={action("confirm_handover")}){Text(t("Confirmer la remise","Confirm handover"))}
+            }
+        }
+        Text(t("Alertes","Alerts")+" : "+alerts.size)
+    }
+    if(status.isNotBlank())Text(status)
+}
