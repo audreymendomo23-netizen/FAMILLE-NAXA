@@ -1,5 +1,5 @@
 import React from 'react';
 import {publicHotelDestinations} from './public-destinations.mjs';
-const env=import.meta.env as typeof import.meta.env & {VITE_NAXA_PUBLIC_PHARMACY_URL?:string;VITE_NAXA_APPROVED_PUBLIC_PHARMACY_URL?:string};
+const env=import.meta.env as {VITE_NAXA_PUBLIC_PHARMACY_URL?:string;VITE_NAXA_APPROVED_PUBLIC_PHARMACY_URL?:string};
 const destinations=publicHotelDestinations({pharmacyUrl:env.VITE_NAXA_PUBLIC_PHARMACY_URL,pharmacyPublicUrl:env.VITE_NAXA_APPROVED_PUBLIC_PHARMACY_URL});
 export function HotelPublicLinks({lang='fr'}:{lang?:'fr'|'en'}){const fr=lang==='fr';return <nav className="hotel-public-links" aria-label={fr?'Services publics':'Public services'}><a href={destinations.loyable_marketplace} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer">{fr?'Marketplace LOYABLE':'LOYABLE marketplace'}</a>{destinations.naxa_pharmacy?<a href={destinations.naxa_pharmacy} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer">{fr?'Recherche de médicaments NAXA+':'NAXA+ medicine search'}</a>:<span role="status">{fr?'NAXA+ — lien public indisponible':'NAXA+ — public link unavailable'}</span>}</nav>}
