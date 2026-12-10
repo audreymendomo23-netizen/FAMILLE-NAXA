@@ -427,4 +427,23 @@ end $body$;
 revoke all on function kiosko_private.refresh_security_camera(uuid,uuid,uuid,uuid) from public,anon,authenticated;
 grant usage on schema kiosko_private to kiosko_security_reader;
 grant execute on function kiosko_private.refresh_security_camera(uuid,uuid,uuid,uuid) to kiosko_security_reader;
+
+-- Explicit model request quota. No raw business/customer data sent: the server selects signal codes only.
+create table kiosko_private.advisor_model_requests(app_id uuid not null,actor uuid not null references auth.users(id),requested_at timestamptz not null default clock_timestamp(),id uuid primary key default gen_random_uuid());
+create index advisor_model_request_actor_time on kiosko_private.advisor_model_requests(app_id,actor,requested_at desc);
+alter table kiosko_private.advisor_model_requests enable row level security;
+revoke all on kiosko_private.advisor_model_requests from public,anon,authenticated;
+create function kiosko_private.advisor_model_request(p_org uuid,p_app uuid,p_site uuid) returns jsonb
+language plpgsql security definer set search_path=pg_catalog as $body$
+declare result jsonb;
+begin
+ if not kiosko_private.owner_scope(p_org,p_app,p_site) then raise exception 'scope_denied' using errcode='42501';end if;
+ perform pg_advisory_xact_lock(hashtextextended('kiosko-advisor:'||p_app::text||':'||auth.uid()::text,0));
+ result:=kiosko_private.advisor_snapshot(p_org,p_app,p_site);
+ if exists(select 1 from kiosko_private.advisor_model_requests where app_id=p_app and actor=auth.uid() and requested_at>clock_timestamp()-interval '15 seconds') or (select count(*) from kiosko_private.advisor_model_requests where app_id=p_app and actor=auth.uid() and requested_at>clock_timestamp()-interval '1 hour')>=10 then raise exception 'advisor_rate_limit' using errcode='22023';end if;
+ insert into kiosko_private.advisor_model_requests(app_id,actor) values(p_app,auth.uid());
+ return result;
+end $body$;
+revoke all on function kiosko_private.advisor_model_request(uuid,uuid,uuid) from public,anon,authenticated;
+grant execute on function kiosko_private.advisor_model_request(uuid,uuid,uuid) to authenticated;
 commit;
