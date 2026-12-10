@@ -28,6 +28,8 @@ test("native Android business screen reaches disposable GoTrue and Edge, posts u
  const mixedItem=await ok("menu_add",{name:"Multi-règlement natif",post:"kitchen",price_xaf:1000,qty:1});
  const mixedOrder=await ok("order_create",{channel:"counter",request_id:id(),lines:[{item_id:mixedItem,qty:1}]});
  for(const next of ["preparing","ready","served"])await ok("line_advance",{order_id:mixedOrder.id,item_id:mixedItem,next});
+ // Confirm the exact real cash and three served bills before launching Compose; never seed fake UI results.
+ const split=await ok("split_snapshot");assert.ok(split.cash_sessions.some(c=>c.id===cash&&c.label==="Caisse principale"),"real cash fixture visible to split RPC");for(const o of [order,secondOrder,mixedOrder])assert.ok(split.orders.some(x=>x.id===o.id),"served bill exposed to real split RPC");
  // A fixed local HTTPS bridge forwards only the two isolated gateways. No production endpoint or credentials.
  server=createServer({key:await readFile(process.env.ZIPPLE_TLS_KEY),cert:await readFile(process.env.ZIPPLE_TLS_CERT)},async(req,res)=>{
   try{const path=new URL(req.url,"https://127.0.0.1:4443").pathname,m=path.match(/^\/(gateway|zipple-business)\/([a-z_]+)$/);
@@ -39,6 +41,7 @@ test("native Android business screen reaches disposable GoTrue and Edge, posts u
   const responseBytes=Buffer.from(await response.arrayBuffer());
   if(payload?.order_id===order.id&&response.ok&&lostRequest===null){lostRequest=payload.request_id;console.log("ZIPPLE_BULK2_NATIVE_ACK_WITHHELD_AFTER_COMMIT");/* The isolated bridge has committed the payment but cannot confirm it to the client. An explicit upstream unavailable response avoids platform-dependent automatic socket retry. */res.writeHead(503,{"content-type":"application/json","cache-control":"no-store","connection":"close"});res.end(JSON.stringify({error:"OPERATION_UNAVAILABLE"}));return}
   if(payload?.order_id===secondOrder.id&&response.ok&&socketRequest===null){socketRequest=payload.request_id;console.log("ZIPPLE_BULK2_NATIVE_SOCKET_LOST_AFTER_COMMIT");res.destroy();return}
+  if(m[2]==="split_snapshot")console.log("ZIPPLE_NATIVE_SPLIT_SNAPSHOT_HTTP",response.status);
   if(m[2]==="split_collect")console.log("ZIPPLE_BULK2_NATIVE_SPLIT_RESPONSE",response.status);
   res.writeHead(response.status,{"content-type":"application/json","cache-control":"no-store"});res.end(responseBytes);
   }catch{res.writeHead(503).end()}

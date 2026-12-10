@@ -27,15 +27,20 @@ class Bulk2LiveDeviceTest {
   val itemNo=requireNotNull(args.getString("zippleSplitNumber"));val amountNo=requireNotNull(args.getString("zippleAmountNumber"));val mixedNo=requireNotNull(args.getString("zippleMixedNumber"))
   fun step(label:String,block:()->Unit){try{block();android.util.Log.i("ZIPPLE_BULK2_TEST","PASS "+label)}catch(e:Throwable){throw AssertionError("ZIPPLE_BULK2_STEP_FAILED: "+label,e)}}
   fun awaitText(text:String)=step("await "+text){compose.waitUntil(30000){compose.onAllNodesWithText(text,substring=false).fetchSemanticsNodes().isNotEmpty()}}
-  fun click(text:String)=step("click "+text){val matcher=hasText(text,substring=false) and hasClickAction() and isEnabled();compose.waitUntil(30000){compose.onAllNodes(matcher).fetchSemanticsNodes().size==1};compose.onNode(matcher).performScrollTo();compose.waitForIdle();compose.onNode(matcher).performClick();compose.waitForIdle()}
+  fun click(text:String)=step("click "+text){val matcher=hasText(text,substring=false) and hasClickAction() and isEnabled();compose.waitUntil(30000){compose.onAllNodes(matcher).fetchSemanticsNodes().size==1};val node=compose.onNode(matcher);if(!node.isDisplayed())node.performScrollTo();compose.waitForIdle();node.assertIsDisplayed().performClick();compose.waitForIdle()}
   fun input(text:String,value:String)=step("input "+text){val matcher=hasText(text,substring=false) and hasSetTextAction();compose.waitUntil(30000){compose.onAllNodes(matcher).fetchSemanticsNodes().size==1};compose.onNode(matcher).performScrollTo();compose.waitForIdle();compose.onNode(matcher).performTextInput(value);compose.waitForIdle()}
+  // Drive the actual drawer instead of clicking a composed but off-screen destination.
+  fun go(label:String){
+   if(label=="Commandes"){click(label)}else{click("Menu");awaitText("Autres espaces");click(label)}
+   step("route "+label){val pane=SemanticsMatcher.expectValue(androidx.compose.ui.semantics.SemanticsProperties.PaneTitle,if(label=="Mon profil")"Profil" else label);compose.waitUntil(30000){compose.onAllNodes(pane).fetchSemanticsNodes().isNotEmpty()}}
+  }
   input("Identifiant",login);input("Mot de passe",password);click("Se connecter")
   awaitText("Configurer votre code local");input("PIN","1234");click("Continuer")
-  awaitText("Addition fractionnée");click("Addition fractionnée")
+  go("Addition fractionnée");awaitText("Actualiser les additions")
   click("Caisse principale");click("#"+itemNo+" · 3000 FCFA")
   input("Personne ou groupe","Personne A");input("Assiette native · 3 · 1000 FCFA","1")
   click("Confirmer le règlement partiel reçu");awaitText("Réessayer le même règlement")
-  click("Commandes");click("Addition fractionnée");click("Réessayer le même règlement");awaitText("Règlement confirmé — solde : 2000 FCFA")
+  go("Commandes");go("Addition fractionnée");click("Réessayer le même règlement");awaitText("Règlement confirmé — solde : 2000 FCFA")
   awaitText("Assiette native · 2 · 1000 FCFA")
   input("Personne ou groupe","Personne B");input("Assiette native · 2 · 1000 FCFA","2")
   click("Confirmer le règlement partiel reçu");awaitText("Règlement confirmé — solde : 0 FCFA")
@@ -49,7 +54,7 @@ class Bulk2LiveDeviceTest {
   click("#"+mixedNo+" · 1000 FCFA");click("Paiement complet multi-moyens")
   input("Montant du règlement 1","200");input("Montant du règlement 2","300");click("Ajouter un règlement");input("Montant du règlement 3","500");click("Confirmer le paiement complet reçu");awaitText("Règlement confirmé — solde : 0 FCFA")
   // Reuse the same authenticated UI/session and local Edge stack from Bulk 2.
-  click("ERP 360° — gestion complète")
+  go("Gestion de l’activité")
   input("Nom","Fournisseur ERP natif")
   input("Délai en jours","30")
   click("Confirmer");awaitText("Opération confirmée")
@@ -110,7 +115,7 @@ class Bulk2LiveDeviceTest {
    repeat(120){if(dao.get(eventId)?.state=="conflict")return@repeat;delay(250)}
    assertEquals("conflict",dao.get(eventId)?.state);assertEquals("queued",dao.get(nextEventId)?.state)
   }}
-  click("Revue hors connexion")
+  go("Opérations en attente")
   input("Motif de l’abandon","Stock actualisé, comptage à refaire")
   click("Abandonner après vérification");awaitText("Revue confirmée.")
   step("ERP native Room review unblocks ordered queue"){runBlocking{
@@ -120,21 +125,21 @@ class Bulk2LiveDeviceTest {
    assertTrue(review.rows("events").any{it.getString("event_id")==eventId&&!it.isNull("reviewed_at")&&it.getString("state")=="conflict"})
   }}
   // Re-enter the formerly crashing route and assert the durable reviewed record.
-  click("ERP 360° — gestion complète");click("Revue hors connexion");click("Traitées");awaitText("Revue enregistrée : Stock actualisé, comptage à refaire")
+  go("Gestion de l’activité");go("Opérations en attente");click("Traitées");awaitText("Revue enregistrée : Stock actualisé, comptage à refaire")
   // Actual Compose UI and persisted Edge response, not a mock view.
-  click("Profil")
+  go("Mon profil")
   step("profile edit"){val matcher=hasTestTag("zipple-profile-display-name") and hasSetTextAction() and isEnabled();compose.waitUntil(30000){compose.onAllNodes(matcher).fetchSemanticsNodes().size==1};compose.onNode(matcher).performScrollTo();compose.waitForIdle();compose.onNode(matcher).performTextReplacement("Profil ERP natif");compose.waitForIdle()}
   input("Téléphone professionnel","699123456");click("Enregistrer le profil");awaitText("Opération enregistrée")
-  click("Support professionnel");input("Intitulé","Ticket ERP natif");input("Description","Demande interne native");click("Catégorie : —");click("Technique");click("Créer");awaitText("Ticket ERP natif · Ouvert")
+  go("Support professionnel");input("Intitulé","Ticket ERP natif");input("Description","Demande interne native");click("Catégorie : —");click("Technique");click("Créer");awaitText("Ticket ERP natif · Ouvert")
   click("Ouvrir le dossier");input("Message ou observation","Réponse native");click("Envoyer");awaitText("Opération enregistrée")
   click("En cours");awaitText("Ticket ERP natif · En cours");click("Terminé");awaitText("Ticket ERP natif · Terminé")
-  click("Notifications");awaitText("Ticket ERP natif · Nouveau");click("Filtrer les notifications : Toutes");click("Lues");step("unread ticket excluded"){compose.onNodeWithText("Ticket ERP natif · Nouveau",substring=false).assertDoesNotExist()};click("Filtrer les notifications : Lues");click("Non lues");awaitText("Ticket ERP natif · Nouveau")
-  click("Équipe");awaitText("Employé : —");input("Rechercher un employé","aucun-employe-qa-xyz");awaitText("Aucun employé correspondant.");step("clear team search"){val matcher=hasText("Rechercher un employé",substring=false) and hasSetTextAction();compose.onNode(matcher).performScrollTo().performTextClearance()};awaitText("Employé : —")
-  click("Plannings");awaitText("Historique")
-  click("Objectifs");awaitText("Historique")
-  click("Formation");awaitText("Historique")
-  click("Feedback interne");awaitText("Historique")
-  click("Absences et rémunérations");input("Début AAAA-MM-JJ","2027-02-01");input("Fin AAAA-MM-JJ","2027-02-02");input("Motif professionnel","Congé ERP natif");click("Soumettre la demande");awaitText("Absence · Profil ERP natif · À valider");input("Motif de décision","Planning natif contrôlé");click("Approuvé");awaitText("Absence · Profil ERP natif · Approuvé")
+  go("Notifications");awaitText("Ticket ERP natif · Nouveau");click("Filtrer les notifications : Toutes");click("Lues");step("unread ticket excluded"){compose.onNodeWithText("Ticket ERP natif · Nouveau",substring=false).assertDoesNotExist()};click("Filtrer les notifications : Lues");click("Non lues");awaitText("Ticket ERP natif · Nouveau")
+  go("Équipe");awaitText("Employé : —");input("Rechercher un employé","aucun-employe-qa-xyz");awaitText("Aucun employé correspondant.");step("clear team search"){val matcher=hasText("Rechercher un employé",substring=false) and hasSetTextAction();compose.onNode(matcher).performScrollTo().performTextClearance()};awaitText("Employé : —")
+  go("Plannings");awaitText("Historique")
+  go("Objectifs");awaitText("Historique")
+  go("Formation");awaitText("Historique")
+  go("Feedback interne");awaitText("Historique")
+  go("Absences et rémunérations");input("Début AAAA-MM-JJ","2027-02-01");input("Fin AAAA-MM-JJ","2027-02-02");input("Motif professionnel","Congé ERP natif");click("Soumettre la demande");awaitText("Absence · Profil ERP natif · À valider");input("Motif de décision","Planning natif contrôlé");click("Approuvé");awaitText("Absence · Profil ERP natif · Approuvé")
   click("Filtrer par statut : Tous");click("À valider");awaitText("Aucune demande correspondante.")
   click("Réinitialiser les filtres");awaitText("Absence · Profil ERP natif · Approuvé")
   click("Type de demande : Absence");click("Prime")
@@ -143,11 +148,11 @@ class Bulk2LiveDeviceTest {
   click("Filtrer par type : Tous");click("Prime");awaitText("Montants approuvés dans cette sélection (hors absences, non versés automatiquement) : 4500 FCFA")
   click("Réinitialiser les filtres")
   android.util.Log.i("ZIPPLE_BULK2_TEST","ZIPPLE_QA_CASE_PARTIAL B5-005 B5-007 NATIVE_HR_FILTERS_PASS")
-  click("ZIPPLE Intelligence");awaitText("Analyse explicable, sans assistant génératif connecté.")
+  go("ZIPPLE Intelligence");awaitText("Analyse explicable, sans assistant génératif connecté.")
   step("create native loyalty fixture through Edge"){runBlocking{
    business.call(session,site,"customer_add",body("name" to "Client QR natif","phone" to ""))
   }}
-  click("Tables");input("Nom de la table ou du point","Table QR native");click("Créer un point de commande")
+  go("Tables");input("Nom de la table ou du point","Table QR native");click("Créer un point de commande")
   step("native order QR creation and rotation"){
    val matcher=hasContentDescription("QR de commande",substring=false)
    compose.waitUntil(30000){compose.onAllNodes(matcher).fetchSemanticsNodes().size==1}
@@ -158,7 +163,7 @@ class Bulk2LiveDeviceTest {
    compose.onNode(matcher).performScrollTo().assertIsDisplayed()
   }
   android.util.Log.i("ZIPPLE_BULK2_TEST","ZIPPLE_NATIVE_TABLE_QR_PASS")
-  click("Salles et réservations")
+  go("Salles et réservations")
   input("Nom de la zone","Salle native test");click("Créer la zone");awaitText("Configuration enregistrée")
   click("Table à configurer : —");click("Table QR native")
   click("Zone de la table : —");click("Salle native test")
@@ -220,7 +225,7 @@ class Bulk2LiveDeviceTest {
     }
     firstNumber=served(sourceSession);secondNumber=served(targetSession)
   }}
-  click("Additions de table");click("Table source : —");click("Addition source native")
+  go("Additions de table");click("Table source : —");click("Addition source native")
   awaitText("Reste à régler : 500 FCFA")
   click("Commande à transférer : —");click("#"+firstNumber)
   click("Table destinataire : —");click("Addition cible native");input("Motif du transfert","Transfert natif contrôlé")
@@ -236,7 +241,7 @@ class Bulk2LiveDeviceTest {
     }
   }}
   android.util.Log.i("ZIPPLE_BULK2_TEST","ZIPPLE_NATIVE_TABLE_BILL_TRANSFER_AND_GROUP_PASS")
-  click("Fidélité et parrainage");awaitText("Points non monétaires ; avantages sur commande ultérieure réglée.")
+  go("Fidélité et parrainage");awaitText("Points non monétaires ; avantages sur commande ultérieure réglée.")
   click("Client : —");click("Client QR natif")
   click("Générer la carte de fidélité");awaitText("Opération enregistrée")
   step("native loyalty card QR displayed"){val matcher=hasContentDescription("QR de carte de fidélité",substring=false);compose.waitUntil(30000){compose.onAllNodes(matcher).fetchSemanticsNodes().size==1};compose.onNode(matcher).performScrollTo().assertIsDisplayed()}
@@ -273,7 +278,7 @@ class Bulk2LiveDeviceTest {
   }}
   android.util.Log.i("ZIPPLE_BULK2_TEST","ZIPPLE_NATIVE_QR_PNG_SHARE_CONTRACT_PASS")
   android.util.Log.i("ZIPPLE_BULK2_TEST","ZIPPLE_NATIVE_LOYALTY_QR_DISPLAY_PASS")
-  click("Livraison Restaurant");awaitText("Préparation des zones et livreurs ; commande externe non activée.")
+  go("Livraison Restaurant");awaitText("Préparation des zones et livreurs ; commande externe non activée.")
   input("Nom de zone","Zone ERP native");input("Périmètre et consignes","Secteur test");input("Frais FCFA","500");click("Enregistrer la zone");awaitText("Opération enregistrée")
   click("Modifier la zone : Zone ERP native")
   step("replace existing zone fee"){val matcher=hasText("Frais FCFA",substring=false) and hasSetTextAction();compose.onNode(matcher).performScrollTo().performTextReplacement("750");compose.onNode(matcher).assert(hasText("750"))};click("Zone active dans le projet : Oui");click("Non");click("Enregistrer la zone");awaitText("Zone ERP native · 750 FCFA · Secteur test · Inactive")
@@ -281,7 +286,7 @@ class Bulk2LiveDeviceTest {
   click("Livreur de l'établissement : —");click("Profil ERP natif");click("Enregistrer le livreur");awaitText("Livreur affecté : Profil ERP natif")
   click("Retirer l’affectation : Profil ERP natif");awaitText("Opération enregistrée")
   android.util.Log.i("ZIPPLE_BULK2_TEST","ZIPPLE_QA_CASE_PARTIAL B4-017 NATIVE_ZONE_AND_COURIER_PASS")
-  click("NAXA SECURITY et partenaires");awaitText("Demande enregistrée localement ; aucun flux vidéo ou accès externe ouvert.")
+  go("NAXA SECURITY et partenaires");awaitText("Demande enregistrée localement ; aucun flux vidéo ou accès externe ouvert.")
   step("actual native workspace persistence"){runBlocking{
    val profile=business.call(session,site,"workspace_snapshot",body("page" to "profile")) as JSONObject
    assertEquals("Profil ERP natif",profile.getJSONObject("profile").getString("display_name"))
@@ -293,7 +298,7 @@ class Bulk2LiveDeviceTest {
    assertFalse(delivery.rows("members").single{it.optString("id")==session.member}.optBoolean("enabled"))
   }}
   android.util.Log.i("ZIPPLE_BULK2_TEST","ZIPPLE_BULK45_NATIVE_WORKSPACES_PASS")
-  click("Déconnexion")
+  go("Mon profil");click("Déconnexion")
   awaitText("Se connecter")
  }
 }

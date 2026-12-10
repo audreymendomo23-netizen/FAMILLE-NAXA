@@ -41,3 +41,9 @@ Décision initiale : NO GO commercial jusqu'à vérification de chaque gate. Si 
 - Un 403 d'un module optionnel ne doit pas effacer un snapshot commandes confirmé séparément ; 401 et refus snapshot restent fail-closed, cache mémoire effacé pour tout 401/403, erreur relancée. Recette navigateur renforcée : refus des endpoints poste/livraison pour serveur, destination Commandes et ouverture effective, refus caisse, révocation snapshot conservée. Cause à confirmer par exécution.
 - Rapport 179 : absence de preuve navigateur est explicitement publiée comme manquante et conserve un exit 1 ; duplicat/SHA erroné toujours rejeté. Aucun résultat partiel converti en PASS.
 - Cinq campagnes à qualifier sur le SHA commun de cette passe ; P01 reste OUVERT avant preuve. NO GO commercial ; aucun Bulk 7.
+
+
+## 10/12/2026 — P01 passe 2 : cohérence interversions
+- f987729e : 4/5 campagnes vertes, 9/13 suites métier vertes, quatre suites rouges (3 Web et Android). Rapport 179 effectivement produit mais gate rouge. Aucun réemploi de SHA ancien comme preuve du nouveau.
+- Reprendre uniquement recettes historiques : shell Web par profil, destinations dans détails, accès profil via en-tête, titres FR/EN ; ouvrir explicitement commandes/postes au lieu de supposer une page initiale. Contrôles négatifs sur le DOM même replié ; pas de click forcé ni injection de navigation. Hors connexion : texte courant et revalidation menu réel avant reprise. Android : navigation drawer réelle, vérification paneTitle, nouvelle nomenclature ERP, revue et profil, contrôle réel préalable du split_snapshot (caisse et trois commandes), trace HTTP sans données personnelles. Aucun changement au moteur métier ni droits.
+- Les assertions SQL, montants, unicité, révocation, stock, idempotence, assertions de paiement, markers historiques restent. Qualification intégrale sur SHA commun requise ; aucun GO commercial avant fermeture complète.

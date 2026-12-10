@@ -43,12 +43,12 @@ test("B2-025 guest offline and lost acknowledgement preserve exactly one order",
   assert.equal(await input.inputValue(),"1");
   for(const [width,height] of [[320,568],[360,640],[390,844],[768,1024],[844,390],[1280,800]]){await page.setViewportSize({width,height});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"guest overflow "+width+"x"+height);assert.equal(await input.inputValue(),"1")}await page.setViewportSize({width:390,height:844});console.log("ZIPPLE_GUEST_RESPONSIVE_MATRIX_PASS");
   await ctx.setOffline(true);
-  await page.getByText(/Hors connexion : votre panier/).waitFor();
+  await page.getByRole("status").filter({hasText:"Hors connexion : carte et panier locaux, prix et disponibilité à vérifier au retour du réseau."}).waitFor();
   const submit=page.getByRole("button",{name:"Confirmer ma commande"});
   assert.equal(await submit.isDisabled(),true);
   assert.equal(await input.inputValue(),"1");
   assert.equal(Number(await scalar("select count(*) from zp_orders where org_id=$1",[org])),0);
-  await ctx.setOffline(false);await submit.click();
+  const refreshed=page.waitForResponse(r=>r.url().endsWith("/guest_menu")&&r.request().method()==="POST"&&r.status()===200);await ctx.setOffline(false);await refreshed;await submit.click();
   await page.getByText(/Confirmation en attente/).waitFor();
   await page.getByRole("alert").waitFor();
   assert.equal(await input.isDisabled(),true);

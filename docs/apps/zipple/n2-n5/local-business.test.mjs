@@ -1,4 +1,5 @@
 import test from "node:test";import assert from "node:assert/strict";import pg from "pg";import {randomUUID} from "node:crypto";import {chromium} from "playwright";import {createServer} from "node:https";import {readFile} from "node:fs/promises";import {resolve,extname,sep} from "node:path";
+import {businessNav,navButton,revealNav,openBusiness} from "./local-business-navigation.mjs";
 const base=process.env.API_URL,dbUrl=process.env.DB_URL,service=process.env.SERVICE_ROLE_KEY;
 assert.ok(/^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(base));assert.ok(["127.0.0.1","localhost"].includes(new URL(dbUrl).hostname));
 const db=new pg.Pool({connectionString:dbUrl}),origin="https://zipple.test",publicOrigin="https://127.0.0.1:4443",configured="https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-business";
@@ -35,8 +36,8 @@ test("actual GoTrue, PostgREST, ZIPPLE business Edge, professional browser and g
   });await new Promise((ok,fail)=>{server.once("error",fail);server.listen(4443,"127.0.0.1",ok)});
   browser=await chromium.launch({headless:true});
   async function context(){const ctx=await browser.newContext({ignoreHTTPSErrors:true,reducedMotion:"reduce",serviceWorkers:"block",viewport:{width:390,height:844}});await ctx.route("**/*",async route=>{const req=route.request(),url=req.url();if(url.startsWith(publicOrigin+"/"))return route.continue();if(!url.startsWith(configured+"/"))return route.abort();const action=url.slice(configured.length+1);if(!/^[a-z_]+$/.test(action))return route.abort();const cors={"access-control-allow-origin":publicOrigin,"access-control-allow-headers":"authorization,content-type","access-control-allow-methods":"POST,OPTIONS","cache-control":"no-store"};if(req.method()==="OPTIONS")return route.fulfill({status:204,headers:cors});if(req.method()!=="POST")return route.abort();const response=await fetch(base+"/functions/v1/zipple-business/"+action,{method:"POST",headers:{origin,"content-type":"application/json",...(req.headers().authorization?{authorization:req.headers().authorization}:{})},body:req.postDataBuffer()??Buffer.from("{}")});return route.fulfill({status:response.status,headers:{...cors,"content-type":"application/json"},body:Buffer.from(await response.arrayBuffer())})});return ctx}
-  const staff=await context(),page=await staff.newPage();await page.goto(publicOrigin);await page.getByLabel("Identifiant").fill(login);await page.getByLabel("Mot de passe",{exact:true}).fill(password);await page.getByRole("button",{name:"Se connecter"}).click();await page.getByRole("heading",{name:"Espace de gestion ZIPPLE",exact:true}).waitFor();await page.getByRole("combobox",{name:"Établissement autorisé",exact:true}).selectOption(site);await page.getByRole("navigation",{name:"Navigation de gestion",exact:true}).getByRole("button",{name:"Commandes",exact:true}).click();await page.getByRole("heading",{name:"Nouvelle commande"}).waitFor();
-  for(const [width,height] of [[320,568],[360,640],[390,844],[768,1024],[844,390],[1280,800]]){await page.setViewportSize({width,height});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"professional overflow "+width+"x"+height);const nav=page.getByRole("navigation",{name:"Navigation de gestion",exact:true}).getByRole("button",{name:"Commandes",exact:true});await nav.scrollIntoViewIfNeeded();assert.ok((await nav.boundingBox()).width>0)}await page.setViewportSize({width:390,height:844});console.log("ZIPPLE_PRO_RESPONSIVE_MATRIX_PASS");
+  const staff=await context(),page=await staff.newPage();await page.goto(publicOrigin);await page.getByLabel("Identifiant").fill(login);await page.getByLabel("Mot de passe",{exact:true}).fill(password);await page.getByRole("button",{name:"Se connecter"}).click();await page.getByRole("heading",{name:"Espace promoteur",exact:true}).waitFor();await page.getByRole("combobox",{name:"Établissement autorisé",exact:true}).selectOption(site);await openBusiness(page,"Commandes");await page.getByRole("heading",{name:"Nouvelle commande"}).waitFor();
+  for(const [width,height] of [[320,568],[360,640],[390,844],[768,1024],[844,390],[1280,800]]){await page.setViewportSize({width,height});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"professional overflow "+width+"x"+height);const nav=page.getByRole("navigation",{name:"Navigation métier",exact:true}).getByRole("button",{name:"Commandes",exact:true});await nav.scrollIntoViewIfNeeded();assert.ok((await nav.boundingBox()).width>0)}await page.setViewportSize({width:390,height:844});console.log("ZIPPLE_PRO_RESPONSIVE_MATRIX_PASS");
   const guestCtx=await context(),guest=await guestCtx.newPage();await guest.goto(publicOrigin+"/#table="+qr);await guest.getByRole("heading",{name:"À table !",exact:true}).waitFor();await guest.getByRole("button",{name:"Voir la carte"}).click();await guest.getByLabel(/Plat recette/).fill("1");await guest.getByRole("button",{name:"Confirmer ma commande"}).click();await guest.getByRole("heading",{name:"Commande confirmée"}).waitFor();
   assert.equal(Number(await scalar("select count(*) from zp_orders where org_id=$1 and guest_id is not null",[org])),1);
   await guest.getByRole("button",{name:"J’ai été servi"}).click();await guest.getByText("Service confirmé par vous").waitFor();
@@ -47,7 +48,7 @@ test("actual GoTrue, PostgREST, ZIPPLE business Edge, professional browser and g
   await guest.getByRole("heading",{name:"Votre avis (facultatif)"}).waitFor({timeout:15000});await guest.getByRole("combobox",{name:"Note du poste kitchen"}).selectOption("4");await guest.getByLabel("Motif facultatif").selectOption("wait");await guest.getByRole("button",{name:"Envoyer mon avis"}).click();await guest.getByText("Merci pour votre avis.").waitFor();assert.equal(await scalar("select rating from zp_feedback_posts where org_id=$1 and post='kitchen'",[org]),4);
   assert.equal(Number(await scalar("select count(*) from zp_feedback where org_id=$1",[org])),1);assert.equal(await scalar("select reason from zp_feedback where org_id=$1",[org]),"wait");
   assert.equal(await scalar("select available_qty from zp_menu_items where id=$1",[item.body.data]),2);
-  await page.getByRole("button",{name:"Stocks & finances"}).click();await page.getByRole("heading",{name:"Stocks et finances"}).waitFor();
+  await openBusiness(page,"Stocks & finances");await page.getByRole("heading",{name:"Stocks et finances"}).waitFor();
   await page.getByLabel("Nom de la matière").fill("Farine recette");await page.getByLabel("SKU",{exact:true}).fill("FAR-TEST");await page.getByRole("button",{name:"Ajouter la matière"}).click();
   await page.getByRole("combobox",{name:"Matière",exact:true}).locator("option").filter({hasText:"Farine recette (kg)"}).waitFor({state:"attached"});
   await page.getByRole("combobox",{name:"Matière",exact:true}).selectOption({label:"Farine recette (kg)"});
@@ -150,7 +151,7 @@ test("actual GoTrue, PostgREST, ZIPPLE business Edge, professional browser and g
   await page.getByText(/Dette fournisseur enregistrée : 601 FCFA/).waitFor();
   assert.equal(Number(await scalar("select received_cost from zp_purchases where id=(select purchase_ids[1] from zp_purchase_batches where id=$1)",[batchId])),301);
   console.log("ZIPPLE_BULK3_REAL_EDGE_MULTILINE_PURCHASE_PASS");
-  await page.getByRole("button",{name:"Clients",exact:true}).click();await page.getByRole("heading",{name:"Relation client"}).waitFor();
+  await openBusiness(page,"Clients");await page.getByRole("heading",{name:"Relation client"}).waitFor();
   await page.getByLabel("Nom d’usage").fill("Client recette");await page.getByLabel("Téléphone volontaire (facultatif)").fill("237699000001");await page.getByLabel("Le client a volontairement communiqué ces informations.").check();await page.getByRole("button",{name:"Enregistrer la fiche"}).click();
   await page.getByRole("combobox",{name:"Client sélectionné"}).selectOption({label:"Client recette · 237699000001"});
   const orderId=await scalar("select id from zp_orders where org_id=$1",[org]);
@@ -160,7 +161,7 @@ test("actual GoTrue, PostgREST, ZIPPLE business Edge, professional browser and g
   assert.ok(await scalar("select completed_at from zp_customer_followups where org_id=$1",[org]));
   console.log("ZIPPLE_CRM_REAL_EDGE_BROWSER_PASS");
   // Reuse the same real professional session for packaging and transfer, no mocked response.
-  await page.getByRole("button",{name:"Stocks & finances"}).click();await page.getByRole("button",{name:"Consignes",exact:true}).click();
+  await openBusiness(page,"Stocks & finances");await page.getByRole("button",{name:"Consignes",exact:true}).click();
   await page.getByRole("combobox",{name:"Fiche de contrepartie",exact:true}).selectOption({label:"Grossiste recette"});
   await page.getByLabel("Type d'emballage").fill("Casiers recette");await page.getByLabel("Valeur unitaire de référence FCFA").fill("500");await page.getByRole("button",{name:"Créer le suivi de consigne"}).click();
   await page.getByRole("combobox",{name:"Emballage suivi",exact:true}).selectOption({label:"Casiers recette · Grossiste recette"});
@@ -178,17 +179,17 @@ test("actual GoTrue, PostgREST, ZIPPLE business Edge, professional browser and g
   await page.getByText(/1 · in_transit/).waitFor();
   assert.equal(Number(await scalar("select remaining_milli from zp_ingredient_lots where id=$1",[sourceLot])),2000);
   await page.getByRole("combobox",{name:"Établissement autorisé",exact:true}).selectOption(destination);
-  await page.getByRole("navigation",{name:"Navigation de gestion",exact:true}).getByRole("button",{name:"Commandes",exact:true}).click();await page.getByRole("heading",{name:"Nouvelle commande"}).waitFor();await page.getByRole("button",{name:"Stocks & finances"}).click();await page.getByRole("button",{name:"Transferts",exact:true}).click();
+  await openBusiness(page,"Commandes");await page.getByRole("heading",{name:"Nouvelle commande"}).waitFor();await openBusiness(page,"Stocks & finances");await page.getByRole("button",{name:"Transferts",exact:true}).click();
   await page.getByRole("button",{name:"Confirmer la réception",exact:true}).click();await page.getByText(/1 · received/).waitFor();
   assert.equal(Number(await scalar("select remaining_milli from zp_ingredient_lots where ingredient_id=$1",[destinationIngredient.body.data])),1000);
   console.log("ZIPPLE_N5_REAL_EDGE_TRANSFER_UI_PASS");
-  await page.getByRole("combobox",{name:"Établissement autorisé",exact:true}).selectOption(site);await page.getByRole("navigation",{name:"Navigation de gestion",exact:true}).getByRole("button",{name:"Commandes",exact:true}).click();await page.getByRole("heading",{name:"Nouvelle commande"}).waitFor();
-  await page.getByRole("button",{name:"Pilotage",exact:true}).click();await page.getByRole("heading",{name:"Pilotage et recommandations"}).waitFor();
+  await page.getByRole("combobox",{name:"Établissement autorisé",exact:true}).selectOption(site);await openBusiness(page,"Commandes");await page.getByRole("heading",{name:"Nouvelle commande"}).waitFor();
+  await openBusiness(page,"Pilotage");await page.getByRole("heading",{name:"Pilotage et recommandations"}).waitFor();
   await page.getByText(/Historique insuffisant : 28 jours/).waitFor();
   await page.getByText(/Charges enregistrées : 2[\s\u00a0\u202f]500 FCFA/).waitFor();
   const stationReview=page.getByTestId("post-feedback-kitchen");await stationReview.waitFor();assert.match(await stationReview.innerText(),/4\/5/);assert.match(await stationReview.innerText(),/Échantillon insuffisant/);console.log("ZIPPLE_BULK5_REAL_POST_SATISFACTION_UI_PASS");
   console.log("ZIPPLE_N7_REAL_EDGE_PILOTAGE_UI_PASS");
-  await page.getByRole("button",{name:"Salles et réservations"}).click();
+  await openBusiness(page,"Salles et réservations");
   await page.getByLabel("Nom de la zone").fill("Terrasse test");await page.getByRole("button",{name:"Créer la zone"}).click();
   await page.getByRole("combobox",{name:"Table à configurer"}).selectOption(tableId);
   await page.getByRole("combobox",{name:"Zone de la table"}).selectOption({label:"Terrasse test"});await page.getByLabel("Nombre de places").fill("6");await page.getByRole("button",{name:"Enregistrer la table"}).click();
@@ -248,7 +249,7 @@ test("actual GoTrue, PostgREST, ZIPPLE business Edge, professional browser and g
   const creditProduct=await ok("menu_add",{name:"Ardoise navigateur",post:"kitchen",price_xaf:1000,qty:3});
   const creditTicket=await ok("order_create",{channel:"counter",request_id:id(),lines:[{item_id:creditProduct,qty:1}]});
   for(const next of ["preparing","ready","served"])await ok("line_advance",{order_id:creditTicket.id,item_id:creditProduct,next});
-  await page.getByRole("button",{name:"Actualiser",exact:true}).click();await page.getByRole("button",{name:"Clients",exact:true}).click();
+  await page.getByRole("button",{name:"Actualiser",exact:true}).click();await openBusiness(page,"Clients");
   await page.getByRole("heading",{name:"Ardoises et créances"}).waitFor();
   await page.getByLabel("Client autorisé au crédit",{exact:true}).selectOption(creditCustomer);
   await page.getByLabel("Plafond de crédit FCFA").fill("1500");await page.getByRole("button",{name:"Autoriser le plafond"}).click();
@@ -274,7 +275,7 @@ test("actual GoTrue, PostgREST, ZIPPLE business Edge, professional browser and g
   assert.equal((await ok("cash_close",{cash_id:newCash,counted_xaf:500})).variance_xaf,0);
   console.log("ZIPPLE_BULK3_REAL_EDGE_MIXED_CASH_PASS");
   const outflowCash=await ok("cash_desk_open",{desk_id:newDesk,opening_xaf:1000});
-  await page.getByRole("button",{name:"Caisse",exact:true}).click();
+  await openBusiness(page,"Caisse");
   await page.getByRole("heading",{name:"Décaissements, retraits et remboursements"}).waitFor();
   await page.getByLabel("Caisse de décaissement",{exact:true}).selectOption(outflowCash);
   await page.getByLabel("Type de sortie",{exact:true}).selectOption("refund");
@@ -299,7 +300,7 @@ test("actual GoTrue, PostgREST, ZIPPLE business Edge, professional browser and g
   assert.equal(prepReceipt.loss_cost,0);assert.equal(await scalar("select available_qty from zp_menu_items where id=$1",[destPrep]),1);
   console.log("ZIPPLE_BULK3_REAL_EDGE_PREPARED_TRANSFER_PASS");
   await page.getByRole("button",{name:"Actualiser",exact:true}).click();
-  await page.getByRole("button",{name:"Stocks & finances",exact:true}).click();await page.getByRole("button",{name:"Production",exact:true}).click();
+  await openBusiness(page,"Stocks & finances");await page.getByRole("button",{name:"Production",exact:true}).click();
   await page.getByLabel("Article produit").selectOption(sourcePrep);await page.getByText("Version active : 1",{exact:true}).waitFor();
   const beforeOfflineQty=Number(await scalar("select available_qty from zp_menu_items where id=$1",[sourcePrep]));
   await staff.setOffline(true);
@@ -406,7 +407,7 @@ test("actual GoTrue, PostgREST, ZIPPLE business Edge, professional browser and g
   await page.getByText(/Provisoire — contrôles ou clôture incomplets/).waitFor();
   const reports=page.waitForEvent("download");await page.getByRole("button",{name:"Exporter les états de gestion"}).click();assert.equal((await reports).suggestedFilename(),"zipple-etats-gestion.csv");
   console.log("ZIPPLE_BULK3_REAL_EDGE_STATEMENTS_PASS");
-  await page.getByRole("button",{name:"Clients",exact:true}).click();
+  await openBusiness(page,"Clients");
   await page.getByLabel("Compte d’ardoise",{exact:true}).selectOption(creditAccount);
   await page.getByLabel("Nouveau plafond FCFA").fill("2000");await page.getByLabel("Motif de révision du plafond").fill("Révision recette");
   await page.getByRole("button",{name:"Réviser le plafond"}).click();await page.getByText(/Créance : 600 \/ 2000 FCFA/).waitFor();
@@ -416,7 +417,7 @@ test("actual GoTrue, PostgREST, ZIPPLE business Edge, professional browser and g
   await page.waitForFunction(()=>[...document.querySelectorAll("label")].some(x=>x.textContent.includes("Date de relance de créance")&&x.querySelector("input")?.value===""));
   assert.ok(await scalar("select followup_id from zp_credit_followups where sale_id=$1",[creditSale]));
   console.log("ZIPPLE_BULK3_REAL_EDGE_CREDIT_REVISION_FOLLOWUP_PASS");
-  await page.getByRole("button",{name:"Caisse",exact:true}).click();
+  await openBusiness(page,"Caisse");
   await page.getByRole("heading",{name:"Avoirs commerciaux et retours"}).waitFor();
   await page.getByLabel("Créance à corriger",{exact:true}).selectOption(creditSale);
   await page.getByLabel("Montant de l’avoir FCFA").fill("200");await page.getByLabel("Motif de l’avoir").fill("Avoir commercial recette");
@@ -436,7 +437,7 @@ test("actual GoTrue, PostgREST, ZIPPLE business Edge, professional browser and g
   console.log("ZIPPLE_BULK3_REAL_EDGE_TREASURY_PASS");
 
 
-  await page.getByRole("button",{name:"Tables",exact:true}).click();await page.getByLabel("Nom de la table").fill("Table QR recette");await page.getByRole("button",{name:"Créer une table"}).click();
+  await openBusiness(page,"Tables");await page.getByLabel("Nom de la table").fill("Table QR recette");await page.getByRole("button",{name:"Créer une table"}).click();
   const qrImg=page.getByRole("img",{name:"QR de commande de table"});await qrImg.waitFor();assert.match(await qrImg.getAttribute("src"),/^data:image\/png;base64,/);
   assert.equal(await page.getByRole("link",{name:"Enregistrer le QR imprimable"}).getAttribute("download"),"zipple-table-qr.png");
   const newTable=await scalar("select id from zp_tables where site_id=$1 and label='Table QR recette'",[site]);
@@ -450,7 +451,7 @@ test("actual GoTrue, PostgREST, ZIPPLE business Edge, professional browser and g
   const convIng=await ok("ingredient_add",{name:"Farine conditionnement navigateur",sku:"CONV-EDGE",unit:"kg",reorder_milli:0,supplier_whatsapp:""});
   const convSupplier=await ok("supplier_add",{name:"Grossiste conversion navigateur",phone:"",whatsapp:"",terms_days:0});
   const convRule=await ok("conversion_add",{ingredient_id:convIng,request_id:id(),label:"Sac 5 kg",base_milli_per_unit:5000});
-  await page.getByRole("button",{name:"Stocks & finances",exact:true}).click();await page.getByRole("button",{name:"Achats",exact:true}).click();
+  await openBusiness(page,"Stocks & finances");await page.getByRole("button",{name:"Achats",exact:true}).click();
   const converted=page.getByRole("heading",{name:"Achats en conditionnement fournisseur",exact:true});await converted.waitFor();
   await page.getByRole("button",{name:"Actualiser les conversions d’achats",exact:true}).click();
   await page.getByRole("combobox",{name:"Fournisseur du conditionnement",exact:true}).selectOption(convSupplier);
@@ -488,27 +489,27 @@ test("actual GoTrue, PostgREST, ZIPPLE business Edge, professional browser and g
   await ok("mode",{site_id:snackSite,space:"snack_bar",bar:false,delivery:false});
   // Actual professional UI: switching establishments must change the mode and menu, not only the site ID.
   const modeContext=await context(),modePage=await modeContext.newPage();await modePage.goto(publicOrigin);await modePage.getByLabel("Identifiant").fill(login);await modePage.getByLabel("Mot de passe",{exact:true}).fill(password);await modePage.getByRole("button",{name:"Se connecter"}).click();
-  const managerNav=modePage.getByRole("navigation",{name:"Navigation de gestion",exact:true});
+  const managerNav=modePage.getByRole("navigation",{name:"Navigation métier",exact:true});
   const modeLabel=modePage.getByTestId("zipple-site-mode");
-  const chooseSite=async(s,expected)=>{await modePage.getByRole("combobox",{name:"Établissement autorisé",exact:true}).selectOption(s);await modeLabel.getByText(expected,{exact:true}).waitFor();};
+  const chooseSite=async(s,expected)=>{await modePage.getByRole("combobox",{name:"Établissement autorisé",exact:true}).selectOption(s);await modeLabel.filter({hasText:new RegExp("^"+expected+"$")}).waitFor();};
   const assertCatalogPosts=async(expected)=>{const select=modePage.getByRole("combobox",{name:"Poste",exact:true});await select.waitFor({state:"visible"});await select.locator("option").first().waitFor({state:"attached"});assert.deepEqual(await select.locator("option").evaluateAll(xs=>xs.map(x=>x.value)),expected);};
   await chooseSite(snackSite,"Snack-Bar");
-  assert.equal(await managerNav.getByRole("button",{name:"Livraison Restaurant",exact:true}).count(),0);
-  assert.equal(await managerNav.getByRole("button",{name:"Missions livraison",exact:true}).count(),0);
-  await managerNav.getByRole("button",{name:"Salle et additions",exact:true}).click();
+  assert.equal(await navButton(managerNav,"Livraison Restaurant").count(),0);
+  assert.equal(await navButton(managerNav,"Missions livraison").count(),0);
+  await openBusiness(modePage,"Salle et additions");
   await modePage.getByRole("heading",{name:"Salle et additions Snack-Bar",exact:true}).waitFor();
   assert.equal(await modePage.getByRole("button",{name:"Réserver la table",exact:true}).count(),0);
-  await managerNav.getByRole("button",{name:"Catalogue",exact:true}).click();
+  await openBusiness(modePage,"Catalogue");
   await assertCatalogPosts(["snack"]);
   await chooseSite(destination,"Restaurant");
-  await managerNav.getByRole("button",{name:"Catalogue",exact:true}).click();
+  await openBusiness(modePage,"Catalogue");
   await assertCatalogPosts(["kitchen"]);
-  await managerNav.getByRole("button",{name:"Salles et réservations",exact:true}).waitFor();
+  await revealNav(managerNav,"Salles et réservations");
   await chooseSite(site,"Restaurant-Bar");
-  await managerNav.getByRole("button",{name:"Livraison Restaurant",exact:true}).waitFor();
-  await managerNav.getByRole("button",{name:"Catalogue",exact:true}).click();
+  await revealNav(managerNav,"Livraison Restaurant");
+  await openBusiness(modePage,"Catalogue");
   await assertCatalogPosts(["kitchen","bar"]);
-  await managerNav.getByRole("button",{name:"Commandes",exact:true}).click();
+  await openBusiness(modePage,"Commandes");
   await modePage.getByRole("heading",{name:"Nouvelle commande"}).waitFor();
   await modeContext.close();
   console.log("ZIPPLE_MODE_SEPARATION_REAL_BROWSER_PASS");
@@ -554,6 +555,7 @@ test("actual GoTrue, PostgREST, ZIPPLE business Edge, professional browser and g
   await ok("station_grant",{site_id:snackSite,member_id:staffId,post:"snack",enabled:true});
   for(const next of ["preparing","ready"])await ok("line_advance",{site_id:snackSite,order_id:tableOrder,item_id:snackItem,next});
   const stationCtx=await context(),stationPage=await stationCtx.newPage();await stationPage.goto(publicOrigin);await stationPage.getByLabel("Identifiant").fill(staffLogin);await stationPage.getByLabel("Mot de passe",{exact:true}).fill(password);await stationPage.getByRole("button",{name:"Se connecter"}).click();await stationPage.getByRole("combobox",{name:"Établissement autorisé",exact:true}).selectOption(snackSite);
+  await openBusiness(stationPage,"Postes de préparation");
   const stationLine=stationPage.getByTestId("station-line-"+tableOrder+"-"+snackItem);
   await stationLine.getByText("Prête — remise par le personnel de salle").waitFor();assert.equal(await stationLine.getByRole("button",{name:"Étape suivante",exact:true}).count(),0);await stationCtx.close();
   const snackStaffLogin=await call("zipple-n1","login",{identifier:staffLogin,password});assert.equal(snackStaffLogin.status,200);
@@ -574,7 +576,7 @@ test("actual GoTrue, PostgREST, ZIPPLE business Edge, professional browser and g
   const tickets=await ok("order_support_snapshot",{site_id:snackSite});assert.ok(tickets.some(x=>x.order_id===tableOrder&&x.message==="Besoin de couverts"));
   assert.equal((await b("order_support_reply",{site_id:site,order_id:tableOrder,reply:"Autre site"})).status,403);
   const serverCtx=await context(),serverPage=await serverCtx.newPage();await serverPage.goto(publicOrigin);await serverPage.getByLabel("Identifiant").fill(staffLogin);await serverPage.getByLabel("Mot de passe",{exact:true}).fill(password);await serverPage.getByRole("button",{name:"Se connecter"}).click();await serverPage.getByRole("combobox",{name:"Établissement autorisé",exact:true}).selectOption(snackSite);
-  await serverPage.getByRole("button",{name:"Assistance commandes",exact:true}).click();
+  await openBusiness(serverPage,"Assistance commandes");
   await serverPage.getByText(/Besoin de couverts/).waitFor();assert.match(await serverPage.getByText(/Demandes sans réponse \(liste chargée\)/).innerText(),/1$/);await serverPage.getByLabel(/Réponse à la commande/).fill("Nous arrivons");await serverPage.getByRole("button",{name:"Envoyer la réponse",exact:true}).click();
   await serverPage.getByText("Aucune demande dans cette vue.").waitFor();assert.equal(await serverPage.getByText("Nous arrivons",{exact:true}).count(),0);await serverPage.getByRole("checkbox",{name:"Afficher uniquement les demandes sans réponse"}).uncheck();await serverPage.getByText("Nous arrivons",{exact:true}).waitFor();await serverCtx.close();
   assert.equal(await scalar("select reply from zp_order_support where order_id=$1",[tableOrder]),"Nous arrivons");
@@ -583,14 +585,14 @@ test("actual GoTrue, PostgREST, ZIPPLE business Edge, professional browser and g
   const otherSnackGuest=await b("guest_open",{qr:snackTable.qr},"",true);assert.equal(otherSnackGuest.status,200);
   assert.equal((await b("guest_support_read",{order_id:tableOrder},otherSnackGuest.body.guest_token,true)).status,403);
   await snackGuestCtx.close();console.log("ZIPPLE_SNACK_TABLE_HANDOFF_AND_PERFORMANCE_PASS");console.log("ZIPPLE_BULK4_ORDER_SUPPORT_ISOLATION_PASS");
-  const worker=await context(),workerPage=await worker.newPage();await workerPage.goto(publicOrigin);await workerPage.getByLabel("Identifiant").fill(staffLogin);await workerPage.getByLabel("Mot de passe",{exact:true}).fill(password);await workerPage.getByRole("button",{name:"Se connecter"}).click();await workerPage.getByRole("combobox",{name:"Établissement autorisé",exact:true}).selectOption(site);await workerPage.getByRole("heading",{name:"Nouvelle commande"}).waitFor();
-  assert.equal(await workerPage.getByRole("button",{name:"Stocks & finances"}).count(),0);assert.equal(await workerPage.getByRole("button",{name:"Caisse",exact:true}).count(),0);
+  const worker=await context(),workerPage=await worker.newPage();await workerPage.goto(publicOrigin);await workerPage.getByLabel("Identifiant").fill(staffLogin);await workerPage.getByLabel("Mot de passe",{exact:true}).fill(password);await workerPage.getByRole("button",{name:"Se connecter"}).click();await workerPage.getByRole("combobox",{name:"Établissement autorisé",exact:true}).selectOption(site);await openBusiness(workerPage,"Commandes");await workerPage.getByRole("heading",{name:"Nouvelle commande"}).waitFor();
+  assert.equal(await navButton(businessNav(workerPage),"Stocks & finances").count(),0);assert.equal(await navButton(businessNav(workerPage),"Caisse").count(),0);
   await ok("operational_grant",{member_id:staffId,role:"server",enabled:false});assert.equal((await b("snapshot",{},snackStaffToken)).status,403);
   await workerPage.getByRole("heading",{name:"Nouvelle commande"}).waitFor({state:"hidden",timeout:15000});
   // Route through distinct preparation subdivisions and prove the employee's UI boundary.
   const grillProduct=await ok("menu_add",{name:"Grillade routée",post:"kitchen",price_xaf:1200,qty:2});
   const sideProduct=await ok("menu_add",{name:"Garniture routée",post:"kitchen",price_xaf:300,qty:2});
-  await page.getByRole("button",{name:"Catalogue",exact:true}).click();
+  await openBusiness(page,"Catalogue");
   await page.getByText("Sous-postes de préparation",{exact:true}).click();
   await page.getByLabel("Nom du sous-poste").fill("Grillades");await page.getByRole("button",{name:"Enregistrer le sous-poste"}).click();
   await page.getByText("Grillades · kitchen · 1",{exact:true}).waitFor();
@@ -603,6 +605,7 @@ test("actual GoTrue, PostgREST, ZIPPLE business Edge, professional browser and g
   {const [response]=await Promise.all([page.waitForResponse(r=>r.url().includes("/substation_assign")&&r.request().method()==="POST"),page.getByRole("combobox",{name:"Sous-poste pour Garniture routée",exact:true}).selectOption(sideStation)]);assert.equal(response.status(),200);}
   await ok("substation_grant",{member_id:staffId,substation_id:grillStation,enabled:true});
   const routedTicket=await ok("order_create",{channel:"counter",request_id:id(),lines:[{item_id:grillProduct,qty:1},{item_id:sideProduct,qty:1}]});
+  await openBusiness(workerPage,"Postes de préparation");
   const routedGrillLine=workerPage.getByTestId("station-line-"+routedTicket.id+"-"+grillProduct);
   await routedGrillLine.waitFor({timeout:15000});
   assert.equal(await workerPage.getByTestId("station-line-"+routedTicket.id+"-"+sideProduct).count(),0);
@@ -625,7 +628,7 @@ test("actual GoTrue, PostgREST, ZIPPLE business Edge, professional browser and g
   console.log("ZIPPLE_BULK2_REAL_EDGE_STAFF_REVOCATION_PASS");
   // Real browser uses synthetic test geolocation only, never a real employee location.
   await staff.grantPermissions(["geolocation"],{origin:publicOrigin});await staff.setGeolocation({latitude:4.05,longitude:9.7,accuracy:20});
-  await page.getByRole("button",{name:"Pointage",exact:true}).click();
+  await openBusiness(page,"Pointage");
   await page.getByRole("button",{name:"Prise de service",exact:true}).click();await page.getByText("Service en cours",{exact:true}).waitFor();
   assert.equal(Number(await scalar("select count(*) from zp_attendance_events where member_id=$1 and site_id=$2 and event_type='clock_in'",[member,site])),1);
   assert.equal((await b("attendance_record",{request_id:id(),event_type:"clock_out",latitude:4.05,longitude:9.7,accuracy_m:20,gps_at:new Date().toISOString(),member_id:staffId})).status,400);
@@ -661,13 +664,13 @@ test("actual GoTrue, PostgREST, ZIPPLE business Edge, professional browser and g
   assert.equal((await b("guest_post_feedback",{order_id:winningOrder,ratings:[{post:"sub:"+grillStation,rating:4}]},contenderTokens[winner],true)).status,200);
   assert.equal(Number(await scalar("select rating from zp_feedback_posts where order_id=$1 and post=$2",[winningOrder,"sub:"+grillStation])),4);
   console.log("ZIPPLE_BULK2_REAL_EDGE_SUBSTATION_FEEDBACK_PASS");
-  await page.getByRole("button",{name:"Pilotage",exact:true}).click();
+  await openBusiness(page,"Pilotage");
   await page.getByTestId("post-feedback-sub:"+grillStation).getByText(/Grillades · 4/).waitFor();
   console.log("ZIPPLE_BULK2_REAL_SUBSTATION_LABEL_PASS");
   const splitUIItem=await ok("menu_add",{name:"Assiette à partager",post:"kitchen",price_xaf:1000,qty:3});
   const splitUIOrder=await ok("order_create",{channel:"counter",request_id:id(),lines:[{item_id:splitUIItem,qty:3}]});
   for(const next of ["preparing","ready","served"])await ok("line_advance",{order_id:splitUIOrder.id,item_id:splitUIItem,next});
-  await page.getByRole("button",{name:"Caisse",exact:true}).click();
+  await openBusiness(page,"Caisse");
   await page.getByRole("combobox",{name:"Caisse du règlement fractionné",exact:true}).selectOption(mainCash);
   await page.getByRole("combobox",{name:"Commande à fractionner",exact:true}).selectOption(splitUIOrder.id);
   await page.getByLabel("Personne ou groupe",{exact:true}).fill("Personne A");
@@ -681,8 +684,8 @@ test("actual GoTrue, PostgREST, ZIPPLE business Edge, professional browser and g
   assert.ok(lostSplitRequest);
   assert.equal(Number(await scalar("select paid_xaf from zp_credit_sales where order_id=$1",[splitUIOrder.id])),1000);
   await page.unroute("**/split_collect",loseAck);
-  await page.getByRole("button",{name:"Commandes",exact:true}).click();
-  await page.getByRole("button",{name:"Caisse",exact:true}).click();
+  await openBusiness(page,"Commandes");
+  await openBusiness(page,"Caisse");
   await page.getByRole("button",{name:"Réessayer le même règlement"}).click();
   await page.getByText("Règlement confirmé — solde : 2000 FCFA",{exact:true}).waitFor();
   assert.equal(Number(await scalar("select count(*) from zp_credit_payments where request_id=$1",[lostSplitRequest])),1);
@@ -716,7 +719,7 @@ test("actual GoTrue, PostgREST, ZIPPLE business Edge, professional browser and g
   const controlIngredient=await ok("ingredient_add",{name:"Matière contrôle UI",sku:"CTL-UI-SKU",unit:"kg",reorder_milli:0,supplier_whatsapp:""});
   const controlSupplier=await ok("supplier_add",{name:"Fournisseur contrôle UI",phone:"",whatsapp:"",terms_days:0});
   const controlPurchase=await ok("purchase_create",{supplier_id:controlSupplier,ingredient_id:controlIngredient,request_id:id(),reference:"CTL-UI-PO",qty_milli:2000,total_xaf:2000});
-  await page.getByRole("button",{name:"Stocks & finances",exact:true}).click();await page.getByRole("button",{name:"Contrôles ERP",exact:true}).click();
+  await openBusiness(page,"Stocks & finances");await page.getByRole("button",{name:"Contrôles ERP",exact:true}).click();
   await page.getByLabel("Seuil achats FCFA",{exact:true}).fill("1000");await page.getByLabel("Seuil dépenses FCFA",{exact:true}).fill("1000");
   await page.getByLabel("Inspection obligatoire",{exact:true}).check();await page.getByLabel("Motif de décision / contrôle",{exact:true}).fill("Politique recette navigateur");
   const policyResponse=page.waitForResponse(r=>r.url().endsWith("/erp_control_set"));await page.getByRole("button",{name:"Valider la politique",exact:true}).click();assert.equal((await policyResponse).status(),200);
