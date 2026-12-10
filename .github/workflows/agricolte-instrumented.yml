@@ -30,7 +30,17 @@ jobs:
           set +o pipefail
           yes | "$manager" --sdk_root="$sdk" --licenses > /tmp/agricolte-emulator-licenses.log
           set -o pipefail
-          "$manager" --sdk_root="$sdk" "platforms;android-36" "build-tools;35.0.0" "build-tools;36.0.0" "platform-tools" "emulator" "system-images;android-35;google_apis;x86_64"
+          # Retry official SDK downloads only for the observed corrupt archive / transient transport failures.
+          installed=0
+          for attempt in 1 2 3; do
+            if "$manager" --sdk_root="$sdk" "platforms;android-36" "build-tools;35.0.0" "build-tools;36.0.0" "platform-tools" "emulator" "system-images;android-35;google_apis;x86_64" 2>&1 | tee "/tmp/agricolte-sdk-$attempt.log"; then installed=1; break; fi
+            if ! grep -Eiq 'Error on ZipFile|unknown archive|connection reset|timed out|HTTP (429|50[0234])' "/tmp/agricolte-sdk-$attempt.log"; then exit 1; fi
+            if [ "$attempt" -lt 3 ]; then sleep "$((attempt * 30))"; fi
+          done
+          test "$installed" = 1
+          test -x "$sdk/emulator/emulator"
+          test -x "$sdk/platform-tools/adb"
+          test -s "$sdk/system-images/android-35/google_apis/x86_64/package.xml"
           echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$sdk" >> "$GITHUB_ENV"
           echo "$sdk/platform-tools" >> "$GITHUB_PATH"
@@ -239,6 +249,7 @@ jobs:
             /tmp/agricolte-mobile-settings-*.txt
             /tmp/agricolte-telephony-*.txt
             /tmp/agricolte-wifi-*.txt
+            /tmp/agricolte-sdk-*.log
             /tmp/agricolte-avd-create.log
             /tmp/agricolte-avd-list.txt
             /tmp/agricolte-avd-launch-list.txt

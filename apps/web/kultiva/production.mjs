@@ -1,3 +1,5 @@
+import {lotTrace,deliveredQuantity,deliveredAmount} from './market.mjs';
+import {cycleCostSummary} from './cycle-costs.mjs';
 import {herdBlocked} from './herd-safety.mjs';
 // Local declarations only: no legal title, seed certification, fishing authorization or cold-chain certification.
 const id=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,100}$/.test(x);
@@ -35,6 +37,42 @@ export function applyProduction(s,c){
   k='varietyDeclarations';const prev=currentVarieties(s,c.farmId,p.cycleId).find(x=>x.id===p.previousId);
   if(!cy||cy.status!=='active'||!prev||c.expectedVersion!==(prev.version??1)||!Number.isSafeInteger(c.expectedVersion+1)||p.date<prev.date||p.confirm!==true||!label(p.variety)||!label(p.supplier)||!day(p.expiry)||p.expiry<p.date)return no('INVALID_VARIETY_REVISION');
   row={cycleId:cy.id,crop:cy.crop,variety:p.variety.trim(),supplier:p.supplier.trim(),seedLot:prev.seedLot,expiry:p.expiry,previousId:prev.id,version:c.expectedVersion+1};
+ }else if(['production.transportProof','production.batchEvidence','production.environmentMeasure','production.financeReview','production.studyEvidence','production.coachReview','production.labReview'].includes(c.kind)){
+  k='crossWaveLinks';const kind=c.kind.slice(11);
+  if(p.confirm!==true||!label(p.note))return no('CONFIRMATION_REQUIRED');
+  const duplicate=target=>own(k).some(x=>x.kind===kind&&x.targetId===target);
+  if(kind==='transportProof'){
+   const t=own('launchDossiers').find(x=>x.id===p.targetId&&x.domain==='transport'&&x.status==='reviewed_local'&&x.transportStatus==='received'),o=t&&own('orders').find(x=>x.id===t.fields.f0&&x.state==='delivered');
+   const last=t?.transportHistory?.at(-1);
+   if(!t||!o||!last||p.date<last.date||p.sourceVersion!==t.version||duplicate(t.id)||lotTrace(s,c.farmId,o.lotId)?.held!==false)return no('INVALID_TRANSPORT_PROOF');
+   row={kind,targetId:t.id,sourceVersion:t.version,orderId:o.id,lotId:o.lotId,quantity:deliveredQuantity(o),unit:'g',note:p.note.trim()};
+  }else if(kind==='batchEvidence'){
+   const b=own('batches').find(x=>x.id===p.targetId),trace=b&&lotTrace(s,c.farmId,b.lotId);
+   if(!b||!trace||p.date<b.date||b.version!==p.sourceVersion||own(k).some(x=>x.kind===kind&&x.targetId===b.id&&x.sourceVersion===b.version))return no('INVALID_BATCH_EVIDENCE');
+   const cold=own('coldEvents').filter(x=>x.batchId===b.id&&x.date<=p.date).sort((a,b)=>b.date.localeCompare(a.date))[0];
+   row={kind,targetId:b.id,sourceVersion:b.version,lotId:b.lotId,inputG:b.inputG,quantity:b.outputG,unit:'g',lossG:b.inputG-b.outputG,quality:trace.held?'held_by_recall':b.quality,coldId:cold?.id??null,note:p.note.trim()};
+  }else if(kind==='environmentMeasure'){
+   const units={water:'ml',energy:'Wh',waste:'g',fuel:'ml'};
+   if(!cy||p.date<cy.start||(cy.end&&p.date>cy.end)||!Object.hasOwn(units,p.metric)||!Number.isSafeInteger(p.quantity)||p.quantity<0||!['measured_declared','estimated'].includes(p.source))return no('INVALID_ENVIRONMENT_MEASURE');
+   row={kind,cycleId:cy.id,metric:p.metric,quantity:p.quantity,unit:units[p.metric],source:p.source,note:p.note.trim()};
+  }else if(kind==='financeReview'){
+   const value=cy&&cycleCostSummary(s,c.farmId,cy.id);
+   if(!value||p.date<cy.start)return no('INVALID_FINANCE_REVIEW');
+   row={kind,cycleId:cy.id,summary:value,note:p.note.trim(),posted:false,paymentVerified:false};
+  }else if(kind==='studyEvidence'){
+   const plan=own('studyPlans').find(x=>x.id===p.targetId&&x.completedDate);
+   if(!cy||!plan||p.date<plan.completedDate||p.date<cy.start||!own('planAttempts').some(x=>x.planId===plan.id&&x.correct)||duplicate(plan.id))return no('INVALID_STUDY_EVIDENCE');
+   row={kind,cycleId:cy.id,targetId:plan.id,note:p.note.trim(),topic:plan.topic,credential:false};
+  }else if(kind==='coachReview'){
+   const link=own('coachLinks').find(x=>x.id===p.targetId&&x.cycleId===cy?.id),project=link&&(s.coach??[]).find(x=>x.id===link.projectId&&x.farmId==='personal');
+   if(!cy||!link||!project||p.date<link.date||p.date<cy.start)return no('INVALID_COACH_REVIEW');
+   row={kind,cycleId:cy.id,targetId:link.id,stage:project.stage,summary:cycleCostSummary(s,c.farmId,cy.id),note:p.note.trim(),automaticAdvance:false};
+  }else{
+   const e=own('experiments').find(x=>x.id===p.targetId&&x.status==='closed'&&x.cycleId===cy?.id);
+   const m=own('measurements').filter(x=>x.experimentId===e?.id);
+   if(!cy||!e||!e.closedDate||p.date<e.closedDate||!['control','variant'].every(a=>m.filter(x=>x.arm===a).length>=2)||duplicate(e.id))return no('INVALID_LAB_REVIEW');
+   row={kind,cycleId:cy.id,targetId:e.id,controlCount:m.filter(x=>x.arm==='control').length,variantCount:m.filter(x=>x.arm==='variant').length,note:p.note.trim(),scientificValidation:false,productionEffect:false};
+  }
  }else if(c.kind==='production.careEvidence'){
   k='healthLinks';const x=own('cases').find(x=>x.id===p.caseId&&x.status==='open'),e=own('careEvents').find(e=>e.id===p.observationId&&e.caseId===x?.id);
   if(!x||!e||p.date<e.date||!label(p.note)||p.confirm!==true||own(k).some(y=>y.kind==='careEvidence'&&y.targetId===e.id))return no('INVALID_CARE_EVIDENCE');
