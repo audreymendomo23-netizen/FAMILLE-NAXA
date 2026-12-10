@@ -1210,3 +1210,8 @@ Campagne 48249873289 déclenchée et constatée ; job f01-fixed-rpc 148117325086
 ### 10/12/2026 — Passe de finition simultanée des quatre applications
 Campagne 48249873289 sur c3dfe0a5 : 6/6 jobs terminal SUCCESS, dont f01-fixed-rpc, contrats, Web, Android et android-device. F01 transport HTTP local et ACL qualifiés dans le périmètre exact; F02/F03, transport Edge Deno hébergé, B2B/My NAXA et recette paiement restent ouverts. Ne pas rejouer N0 sans delta.
 Aucun déploiement, migration production, paiement réel, compte ou secret modifié. NO GO global tant que les preuves résiduelles ne sont pas acquises.
+
+
+### 10/12/2026 — Exécution parallèle de finition, passe 2
+Commit 8065cee18b701e924efdc58d14439bc606bfa3a1 : gate de release exige désormais f01-fixed-rpc lié au SHA/run/tentative exacte. Test ajouté au fichier policy.test.mjs exécuté par le workflow existant ; refuse absence, SHA étranger, doublon, failure ; ne confère jamais autorisation publication. Campagne 48584242584 QUEUED au relevé. F02/F03, transport hébergé et intégrations restent ouverts.
+Aucun déploiement, migration hébergée, paiement réel ou compte réel. Maintenir NO GO commercial jusqu'à qualification terminale des critères exacts.
