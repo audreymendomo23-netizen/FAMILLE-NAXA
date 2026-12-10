@@ -43,3 +43,11 @@ export function openDuoTaskLab({filename,resolveSource,resolveStaff,resolveCompl
  close(){db.close()}
  };
 }
+
+// Explicit lab host adapter. Select a verified role only; never accept browser-supplied actor or scope.
+export function createDuoTaskDashboardLabSource(lab,{clock=Date.now}={}){
+ return a=>{const s=a?.scope,permission=s?.appId==='naxa-hotel'?'hotel.tasks.read':'campus.tasks.read',roles=a?.eligible.get(permission)?.roles??[];if(!s||!Object.hasOwn(kinds,s.appId)||a.session.expiresAt<=clock()||!roles.length)throw Error('SCOPE');
+ const role=[...leads[s.appId],...Object.values(kinds[s.appId]).flat()].find(r=>roles.includes(r));if(!role)throw Error('SCOPE');
+ return {...lab.dashboard({scope:s,actor:{...s,id:a.session.userId,role,verified:true}}),scope:{...s}};
+ };
+}
