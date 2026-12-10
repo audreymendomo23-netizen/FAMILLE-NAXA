@@ -26,7 +26,12 @@ export function mountSupply(host,s,commit,enabled){
  for(const h of s.events.filter(x=>x.type==='harvest')){const p=passport(s,h.farmId,h.id);if(!p)continue;const cardEl=el('section');cardEl.className='panel';cardEl.append(el('h2','Passeport local · '+(p.crop??'Récolte')),el('p','Non certifié · aucune identité ni position précise publiée'));const b=el('button','Exporter le passeport JSON');b.type='button';b.onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(p,null,2)],{type:'application/json'})),a=el('a');a.href=url;a.download='lot-'+p.lotId+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};cardEl.append(b);d.append(cardEl)}
  d=section('Équipements et maintenance');
  form(d,'Ajouter un équipement',[['farmId','Exploitation',farms],['name','Nom de l’équipement'],['reference','Référence']],v=>create('equipment.create',v));
- for(const e of n.equipment)card(d,e.name,e.status+' · '+(e.rateXaf===undefined?'Tarif non renseigné':e.rateXaf+' FCFA / réservation'));
+ for(const e of n.equipment){
+  const equipmentCard=el('section');equipmentCard.className='panel';equipmentCard.dataset.equipmentId=e.id;
+  const state=el('p',e.status==='maintenance'?'En maintenance':'Disponible');state.dataset.equipmentStatus=e.status;
+  equipmentCard.append(el('h2',e.name),state,el('p',e.rateXaf===undefined?'Tarif non renseigné':e.rateXaf+' FCFA / réservation'));
+  d.append(equipmentCard);
+ }
  const rateable=n.equipment.filter(x=>x.status==='available');if(rateable.length)form(d,'Définir le tarif de location',[['target','Équipement',opts(rateable,x=>x.name)],num('rateXaf','Tarif fixe FCFA par réservation'),['reference','Référence tarifaire']],v=>{const e=rateable.find(x=>x.id===v.target);return send('equipment.rate',e.farmId,e.id,{...v,rateXaf:Number(v.rateXaf)},e.version)});
  const available=n.equipment.filter(x=>x.status==='available');if(available.length)form(d,'Réserver un équipement',[['equipmentId','Équipement',opts(available,x=>x.name)],day('start','Début'),day('end','Fin'),['alias','Alias demandeur']],v=>{const e=available.find(x=>x.id===v.equipmentId);return create('equipment.reserve',{...v,farmId:e.farmId})});
  for(const b of n.bookings)card(d,'Réservation',b.start+' → '+b.end+' · '+b.status+' · '+(b.quotedXaf===undefined?'Tarif non renseigné':b.quotedXaf+' FCFA déclarés')+' · paiement non vérifié');
@@ -35,7 +40,7 @@ export function mountSupply(host,s,commit,enabled){
   const choices=priced.map(e=>{const l=el('label',e.name+' · '+e.rateXaf+' FCFA'),i=el('input');i.type='checkbox';l.append(i);group.append(l);return [e.id,i]});
   form(group,'Préparer le devis groupé',[day('start','Début'),day('end','Fin'),['alias','Alias demandeur'],['reference','Référence devis'],['confirm','Confirmer le brouillon',[['no','Non'],['yes','Oui']]]],v=>create('equipment.groupQuote',{...v,farmId:f.id,equipmentIds:choices.filter(x=>x[1].checked).map(x=>x[0]),confirm:v.confirm==='yes'}));d.append(group);
  }}
- for(const q of s.equipmentQuotes??[])card(d,'Devis groupé',q.reference+' · '+q.lines.length+' équipements · '+q.totalXaf+' FCFA · brouillon non réservé');
+ for(const q of s.equipmentQuotes??[]){const quoteCard=el('section');quoteCard.className='panel';quoteCard.dataset.equipmentQuoteId=q.id;quoteCard.append(el('h2','Devis groupé'),el('p',q.reference+' · '+q.lines.length+' équipements · '+q.totalXaf+' FCFA · brouillon non réservé'));for(const line of q.lines)quoteCard.append(el('p',(n.equipment.find(e=>e.id===line.equipmentId&&e.farmId===q.farmId)?.name??line.equipmentId)+' · '+line.rateXaf+' FCFA'));d.append(quoteCard)}
  const reserved=n.bookings.filter(x=>x.status==='reserved');for(const [kind,title] of [['equipment.cancel','Annuler la réservation'],['equipment.complete','Déclarer le retour']])if(reserved.length)form(d,title,[['target','Réservation',opts(reserved,x=>x.alias+' '+x.start)],['reference','Référence']],v=>{const x=reserved.find(x=>x.id===v.target);return send(kind,x.farmId,x.id,v,x.version)});
  for(const [kind,title,list] of [['equipment.hold','Mettre en maintenance',available],['equipment.release','Déclarer la fin de maintenance',n.equipment.filter(x=>x.status==='maintenance')]])if(list.length)form(d,title,[['target','Équipement',opts(list,x=>x.name)],['reference','Référence de contrôle']],v=>{const x=list.find(x=>x.id===v.target);return send(kind,x.farmId,x.id,v,x.version)});
 }
