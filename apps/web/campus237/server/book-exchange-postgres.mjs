@@ -3,8 +3,8 @@ import {openBookExchangeLab} from './book-exchange-lab.mjs';
 import {verifySupabaseClaims} from '../../../../packages/core-web/src/operations/duo-postgres-http.mjs';
 import {resolveIdentity} from '../../../../packages/core-web/src/operations/duo-identity-postgres.mjs';
 const id=x=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(x);
-const schema='campus_books_candidate.',actions=['catalogue','browse','mine','publish','propose','transition','withdraw','subscribe','unsubscribe','alerts','sendMessage','conversation','reportExchange','stagePhoto','photosForOffer','removePhoto'];
-const moderationActions=['moderationQueue','reviewExchangeReport','reviewPhoto'];
+const schema='campus_books_candidate.',actions=['catalogue','browse','mine','publish','propose','transition','withdraw','subscribe','unsubscribe','alerts','sendMessage','conversation','reportExchange','stagePhoto','photosForOffer','photoContent','removePhoto'];
+const moderationActions=['moderationQueue','reviewExchangeReport','reviewPhoto','moderationPhotoContent'];
 const deny=reason=>({status:'rejected',reason});
 const setScope=(db,schools)=>db.query("SELECT set_config('campus.books.schools',$1,true)",[schools.join(',')]);
 const key=x=>JSON.stringify([x.school,x.kind,x.id??x.event,x.recipient??'']);
@@ -53,11 +53,28 @@ export function createBookExchangePostgres({pool,authorize,authorizeModerator,cl
     const resolveNetwork=s=>{const x=schoolRows.find(v=>v.school_id===s);return x?.network_enabled&&id(x.network_id)?{verified:true,enabled:true,schoolId:s,networkId:x.network_id,schoolIds:x.peers.filter(k=>allowed.includes(k))}:null};
     const resolveYears=s=>years.filter(y=>y.school_id===s).map(y=>({schoolId:s,id:y.year_id,label:y.label,approved:y.approved}));
     const resolveCatalogue=(s,y)=>books.filter(b=>b.school_id===s&&b.year_id===y).map(b=>({id:b.id,schoolId:s,yearId:y,title:b.title,grade:b.grade,subject:b.subject,edition:b.edition,isbn:b.isbn,approved:b.approved,exchangeKey:b.exchange_key,equivalenceApproved:b.equivalence_approved}));
-    lab=openBookExchangeLab({filename:':memory:',initialRecords:prior,resolveParent,resolveNetwork,resolveYears,resolveCatalogue,clock});
+    lab=openBookExchangeLab({filename:':memory:',initialRecords:prior,hdPhotos:true,resolveParent,resolveNetwork,resolveYears,resolveCatalogue,clock});
     const result=lab[action]({...args,schoolId:a.schoolId,actorId:a.actorId,...(moderate?{actor:{id:a.actorId,schoolId:a.schoolId,verified:true,role:'moderator'}}:{})});
     if(result.status==='rejected'){await db.query('ROLLBACK');begun=false;return result}
     if(!valid(a,moderate)||!moderate&&Number(grant.expires_ms)<=clock())throw Error('SESSION_EXPIRED');
-    const old=new Map(prior.map(x=>[key(x),x])),next=new Map(lab.exportRecords().map(x=>[key(x),x]));
+    const old=new Map(prior.map(x=>[key(x),x])),records=lab.exportRecords();
+    // Detach new image bytes in the same transaction. Do not load binary data into ordinary ledger snapshots.
+    for(const row of records.filter(x=>x.kind==='photos')){
+      const p=JSON.parse(row.body),previous=old.get(key(row)),before=previous&&JSON.parse(previous.body);
+      if(p.base64&&(!before||before.base64!==p.base64)){
+        const bytes=Buffer.from(p.base64,'base64');if(createHash('sha256').update(bytes).digest('hex')!==p.sha256)throw Error('PHOTO_DIGEST');
+        await db.query('INSERT INTO '+schema+'photo_bytes(school_id,photo_id,sha256,bytes) VALUES($1,$2,$3,$4)',[row.school,p.id,p.sha256,bytes]);delete p.base64;p.hasBlob=true;row.body=JSON.stringify(p);
+      }
+      if(before?.hasBlob&&!p.hasBlob)await db.query('DELETE FROM '+schema+'photo_bytes WHERE school_id=$1 AND photo_id=$2',[row.school,p.id]);
+    }
+    const next=new Map(records.map(x=>[key(x),x]));
+    if(['photoContent','moderationPhotoContent'].includes(action)&&result.photo?.hasBlob){
+      const school=moderate?a.schoolId:(args.offerSchoolId??a.schoolId);
+      const b=(await db.query('SELECT sha256,bytes FROM '+schema+'photo_bytes WHERE school_id=$1 AND photo_id=$2',[school,result.photo.id])).rows[0];
+      const metadata=next.get(key({school,kind:'photos',id:result.photo.id}));
+      if(!b||!metadata||b.sha256!==JSON.parse(metadata.body).sha256||createHash('sha256').update(b.bytes).digest('hex')!==b.sha256)throw Error('PHOTO_INTEGRITY');
+      result.photo.base64=b.bytes.toString('base64');
+    }
     if(next.size>50000)throw Error('LEDGER_PAGE_REQUIRED');
     for(const [k,x] of old)if(!next.has(k)){if(x.kind!=='notices')throw Error('IMMUTABLE_RECORD');await db.query('DELETE FROM '+schema+'ledger WHERE school_id=$1 AND kind=$2 AND record_id=$3 AND recipient=$4',toDb(x).slice(0,4))}
     for(const [k,x] of next){if(!allowed.includes(x.school))throw Error('WRITE_SCOPE');const p=old.get(k);if(!p)await db.query('INSERT INTO '+schema+'ledger(school_id,kind,record_id,recipient,digest,body) VALUES($1,$2,$3,$4,$5,$6)',toDb(x));else if(p.body!==x.body||p.digest!==x.digest){if(['events','notices','messages'].includes(x.kind))throw Error('IMMUTABLE_RECORD');const q=await db.query('UPDATE '+schema+'ledger SET digest=$5,body=$6 WHERE school_id=$1 AND kind=$2 AND record_id=$3 AND recipient=$4',toDb(x));if(q.rowCount!==1)throw Error('STALE_RECORD')}}
