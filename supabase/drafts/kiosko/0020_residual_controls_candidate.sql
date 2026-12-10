@@ -377,4 +377,54 @@ begin
 end $body$;
 revoke all on function kiosko_private.support_send_message(uuid,uuid,uuid,uuid,uuid,text,text,text),kiosko_private.support_messages_snapshot(uuid,uuid,uuid,uuid),kiosko_private.support_attachment(uuid,uuid,uuid,uuid,uuid) from public,anon,authenticated;
 grant execute on function kiosko_private.support_send_message(uuid,uuid,uuid,uuid,uuid,text,text,text),kiosko_private.support_messages_snapshot(uuid,uuid,uuid,uuid),kiosko_private.support_attachment(uuid,uuid,uuid,uuid,uuid) to authenticated;
+
+-- Canonical SECURITY import: read-only donor tables; explicit binding and verified compatibility.
+-- Source: docs/naxa-security/contracts/gateway-ingest-candidate.sql blob 65b696e73e032039122654bb813f213ddce19432.
+-- No application client is allowed to invoke the import or to provision mappings.
+do $role$ begin
+ if not exists(select 1 from pg_roles where rolname='kiosko_security_reader') then create role kiosko_security_reader nologin noinherit;end if;
+ if exists(select 1 from pg_roles where rolname='kiosko_security_reader' and (rolsuper or rolcreaterole or rolcreatedb or rolreplication or rolbypassrls or rolcanlogin or rolinherit)) then raise exception 'SECURITY_WORKER_ROLE_DRIFT';end if;
+end $role$;
+create table kiosko_private.security_device_links(
+ org_id uuid not null,app_id uuid not null,site_id uuid not null,kind text not null default 'naxa_security' check(kind='naxa_security'),
+ source_org uuid not null,source_site uuid not null,device_id uuid not null,verified_at timestamptz not null,valid_until timestamptz not null,enabled boolean not null default false,
+ primary key(org_id,app_id,site_id,device_id),foreign key(org_id,app_id,site_id,kind) references kiosko_private.connector_registry(org_id,app_id,site_id,kind),
+ check(valid_until>verified_at));
+alter table kiosko_private.security_device_links enable row level security;
+revoke all on kiosko_private.security_device_links from public,anon,authenticated,kiosko_security_reader;
+create function kiosko_private.refresh_security_camera(p_org uuid,p_app uuid,p_site uuid,p_device uuid) returns jsonb
+language plpgsql security definer set search_path=pg_catalog as $body$
+declare link kiosko_private.security_device_links%rowtype;expires timestamptz;obs record;
+begin
+ -- This function is executable only by a separately provisioned worker. All source identifiers derive from an admin-bound mapping.
+ select * into link from kiosko_private.security_device_links where org_id=p_org and app_id=p_app and site_id=p_site and device_id=p_device and enabled and verified_at<=now() and valid_until>now() for update;
+ if not found then raise exception 'binding_denied' using errcode='42501';end if;
+ select least(r.valid_until,link.valid_until,now()+interval '120 seconds') into expires from kiosko_private.connector_registry r join famille_core.applications a on a.id=r.remote_app join famille_core.organization_apps oa on oa.organization_id=r.org_id and oa.app_id=r.remote_app where r.org_id=p_org and r.app_id=p_app and r.site_id=p_site and r.kind='naxa_security' and r.enabled and r.verified_at<=now() and r.valid_until>now() and a.code='naxa_security' and a.status='active' and oa.status='active';
+ if not found then raise exception 'connector_denied' using errcode='42501';end if;
+ if to_regclass('public.sec_devices') is null or to_regclass('public.sec_device_observations') is null or to_regclass('sec_private.gateway_receipts') is null or to_regclass('sec_private.gateway_bindings') is null or to_regclass('public.sec_sites') is null or to_regclass('public.sec_organizations') is null then raise exception 'canonical_source_unavailable' using errcode='55000';end if;
+ -- Dynamic only because the KIOSKO laboratory deliberately excludes donor migrations. Identifiers are constant and parameters bound.
+ execute $query$
+ select o.id,o.observed_at,o.status from public.sec_device_observations o
+ join public.sec_devices d on d.id=o.device_id and d.organization_id=o.organization_id and d.site_id=o.site_id and d.kind='camera'
+ join public.sec_sites s on s.id=d.site_id and s.organization_id=d.organization_id and s.active
+ join public.sec_organizations so on so.id=s.organization_id and so.active
+ join sec_private.gateway_receipts r on r.event_id=o.source_event_id and r.organization_id=o.organization_id and r.site_id=o.site_id and r.device_id=o.device_id
+ join sec_private.gateway_bindings b on b.gateway_id=r.gateway_id and b.organization_id=o.organization_id and b.site_id=o.site_id and b.device_id=o.device_id and b.enabled
+ join public.sec_devices g on g.id=b.gateway_id and g.organization_id=b.organization_id and g.site_id=b.site_id and g.kind='gateway'
+ where o.organization_id=$1 and o.site_id=$2 and o.device_id=$3 and o.observed_at<=now() and o.observed_at>=now()-interval '24 hours' and o.status in ('online','offline','fault')
+ and r.receipt->>'observation_id'=o.id::text and r.receipt->>'event_id'=o.source_event_id::text and r.receipt->>'organization_id'=o.organization_id::text and r.receipt->>'site_id'=o.site_id::text and r.receipt->>'device_id'=o.device_id::text and r.receipt->>'gateway_id'=r.gateway_id::text and r.receipt->>'state'='recorded' and r.receipt->'physical_action'='false'::jsonb
+ order by o.observed_at desc,o.id desc limit 1
+ $query$ into obs using link.source_org,link.source_site,link.device_id;
+ if obs.id is null then
+  delete from kiosko_private.security_camera_proofs where org_id=p_org and app_id=p_app and site_id=p_site and device_id=p_device;
+  return jsonb_build_object('status','no_verified_observation','device_id',p_device,'physical_action',false);
+ end if;
+ insert into kiosko_private.security_camera_proofs(org_id,app_id,site_id,device_id,source_observation_id,compatible,verified_at,valid_until,observed_at,health)
+ values(p_org,p_app,p_site,p_device,obs.id,true,now(),expires,obs.observed_at,obs.status)
+ on conflict(org_id,app_id,site_id,device_id) do update set source_observation_id=excluded.source_observation_id,compatible=true,verified_at=excluded.verified_at,valid_until=excluded.valid_until,observed_at=excluded.observed_at,health=excluded.health;
+ return jsonb_build_object('status','projected','device_id',p_device,'observation_id',obs.id,'physical_action',false);
+end $body$;
+revoke all on function kiosko_private.refresh_security_camera(uuid,uuid,uuid,uuid) from public,anon,authenticated;
+grant usage on schema kiosko_private to kiosko_security_reader;
+grant execute on function kiosko_private.refresh_security_camera(uuid,uuid,uuid,uuid) to kiosko_security_reader;
 commit;
