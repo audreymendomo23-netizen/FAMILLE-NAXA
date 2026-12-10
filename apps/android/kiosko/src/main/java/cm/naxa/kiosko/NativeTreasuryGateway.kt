@@ -16,7 +16,7 @@ class NativeTreasuryGateway(origin:String,private val publishableKey:String,priv
   endpoint=URL(u,"/rest/v1/rpc/kiosko_gateway")
  }
  private suspend fun call(op:String,args:JSONObject,actor:String?):JSONObject{
-  require(op in setOf("workspace_context","read_treasury","post_manual","close_with_reason","workspace_records","service_reminder_center","mark_service_contacted","support_snapshot","service_financial_summary","billing_snapshot","billing_history","billing_claim_snapshot","declare_billing_claim","acknowledge_billing_match")||op in NativeBusinessWritePolicy.fields)
+  require(op in setOf("workspace_context","read_treasury","post_manual","close_with_reason","workspace_records","service_reminder_center","mark_service_contacted","support_snapshot","support_timeline","close_support_ticket","advisor_snapshot","service_financial_summary","billing_snapshot","billing_history","billing_claim_snapshot","declare_billing_claim","acknowledge_billing_match")||op in NativeBusinessWritePolicy.fields)
   val access=token();require(access.length>=20&&access.none{it.isWhitespace()})
   val body=JSONObject().put("p_operation",op).put("p_args",args).put("p_actor",actor?:JSONObject.NULL).toString().toByteArray(Charsets.UTF_8)
   return withContext(Dispatchers.IO){
@@ -73,6 +73,23 @@ class NativeTreasuryGateway(origin:String,private val publishableKey:String,priv
  }
  suspend fun acknowledgeBillingClaim(s:NativeBillingScope,id:String){
   require(NativeBillingPolicy.validId(id));val j=scopedBilling(s,call("acknowledge_billing_match",billingArgs(s).put("p_id",id).put("p_claim",id),s.userId));val r=j.keys().asSequence().associateWith{if(j.isNull(it))null else j.get(it)};check(NativeBillingPolicy.acceptsAcknowledgement(s,id,r))
+ }
+ suspend fun advisory(s:TreasuryScope):List<String>{
+  val j=call("advisor_snapshot",args(s),s.userId)
+  check(j.getString("org_id")==s.orgId&&j.getString("app_id")==s.appId&&j.getString("site_id")==s.siteId&&j.getString("actor")==s.userId&&j.getString("basis")=="declared_unverified"&&j.getString("mode")=="deterministic_read_only"&&listOf("payment_authority","balance_authority","rights_authority","external_model").all{j.get(it)==false})
+  val from=java.time.LocalDate.parse(j.getString("period_from"));val to=java.time.LocalDate.parse(j.getString("period_to"));check(!from.isAfter(to))
+  val arr=j.getJSONArray("signals");val codes=(0 until arr.length()).map{arr.getString(it)}
+  return NativeAdvisoryPolicy.explain(codes)
+ }
+ suspend fun supportTimeline(s:TreasuryScope,ticket:String):List<String>{
+  require(NativeBillingPolicy.validId(ticket));val j=call("support_timeline",args(s).put("p_ticket",ticket),s.userId)
+  check(j.getString("org_id")==s.orgId&&j.getString("app_id")==s.appId&&j.getString("site_id")==s.siteId&&j.getString("actor")==s.userId&&j.getString("ticket_id")==ticket)
+  val rows=j.getJSONArray("rows");check(rows.length()<=100)
+  return (0 until rows.length()).map{i->val x=rows.getJSONObject(i);val from=x.getString("previous_status");val to=x.getString("status");check(NativeSupportPolicy.permitted(from,to)&&NativeBillingPolicy.validId(x.getString("event_id")));val reason=x.getString("reason");check(reason.length in 3..500);NativeSupportPolicy.label(from)+" → "+NativeSupportPolicy.label(to)+" : "+reason}
+ }
+ suspend fun closeSupport(s:TreasuryScope,ticket:String){
+  require(NativeBillingPolicy.validId(ticket));val j=call("close_support_ticket",args(s).put("p_id",ticket),s.userId)
+  check(j.getString("org_id")==s.orgId&&j.getString("app_id")==s.appId&&j.getString("site_id")==s.siteId&&j.getString("actor")==s.userId&&j.getString("event_id")==ticket&&j.getString("status")=="closed");java.time.OffsetDateTime.parse(j.getString("updated_at"))
  }
  suspend fun supportTickets(s:TreasuryScope):List<Map<String,String>>{
   val j=call("support_snapshot",args(s),s.userId);check(j.getString("org_id")==s.orgId&&j.getString("app_id")==s.appId&&j.getString("site_id")==s.siteId)
