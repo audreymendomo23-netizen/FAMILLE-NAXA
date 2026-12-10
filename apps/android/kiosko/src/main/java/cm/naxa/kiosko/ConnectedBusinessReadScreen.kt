@@ -11,6 +11,8 @@ import kotlinx.coroutines.launch
 import java.util.UUID
 
 @Composable fun ConnectedBusinessReadScreen(scope:TreasuryScope,gateway:NativeTreasuryGateway,canWrite:Boolean,onBack:()->Unit){
+ var supportTicket by remember(scope){mutableStateOf("")}
+ var cameraRows by remember(scope){mutableStateOf<Pair<Boolean,List<String>>?>(null)}
  var supportRows by remember(scope){mutableStateOf<List<Map<String,String>>>(emptyList())}
  var supportHistory by remember(scope){mutableStateOf<List<String>>(emptyList())}
  var advice by remember(scope){mutableStateOf<List<String>>(emptyList())}
@@ -45,8 +47,12 @@ import java.util.UUID
   advice.forEach{Text(it)}
   Text("Suivi de mes tickets",style=MaterialTheme.typography.titleMedium)
   OutlinedButton(enabled=ready&&!busy&&pending==null,onClick={busy=true;coroutine.launch{try{supportRows=gateway.supportTickets(scope,false);supportHistory=emptyList()}catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception){supportRows=emptyList();supportHistory=emptyList();status="Tickets indisponibles"}finally{busy=false}}}){Text("Consulter mes tickets")}
-  supportRows.forEach{r->val ticket=r.getValue("event_id");Text(r.getValue("name")+" · "+NativeSupportPolicy.label(r.getValue("status")));OutlinedButton(enabled=ready&&!busy&&pending==null,onClick={busy=true;coroutine.launch{try{supportHistory=emptyList();supportHistory=gateway.supportTimeline(scope,ticket)}catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception){status="Historique indisponible"}finally{busy=false}}}){Text("Historique du ticket")};if(r["status"]=="resolved")OutlinedButton(enabled=ready&&!busy&&pending==null,onClick={busy=true;coroutine.launch{try{gateway.closeSupport(scope,ticket);supportRows=gateway.supportTickets(scope,false);status="Ticket fermé"}catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception){status="Fermeture non confirmée"}finally{busy=false}}}){Text("Fermer le ticket résolu")}}
+  supportRows.forEach{r->val ticket=r.getValue("event_id");Text(r.getValue("name")+" · "+NativeSupportPolicy.label(r.getValue("status")));OutlinedButton(enabled=ready&&!busy&&pending==null,onClick={supportTicket=ticket}){Text("Ouvrir la conversation")};OutlinedButton(enabled=ready&&!busy&&pending==null,onClick={busy=true;coroutine.launch{try{supportHistory=emptyList();supportHistory=gateway.supportTimeline(scope,ticket)}catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception){status="Historique indisponible"}finally{busy=false}}}){Text("Historique du ticket")};if(r["status"]=="resolved")OutlinedButton(enabled=ready&&!busy&&pending==null,onClick={busy=true;coroutine.launch{try{gateway.closeSupport(scope,ticket);supportRows=gateway.supportTickets(scope,false);status="Ticket fermé"}catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception){status="Fermeture non confirmée"}finally{busy=false}}}){Text("Fermer le ticket résolu")}}
+  supportRows.find{it["event_id"]==supportTicket}?.let{r->key(supportTicket){NativeSupportConversation(scope,gateway,supportTicket,r.getValue("status"),!ready||busy||pending!=null)}}
   supportHistory.forEach{Text(it)}
+  Text("NAXA SECURITY — état des caméras",style=MaterialTheme.typography.titleMedium)
+  OutlinedButton(enabled=ready&&!busy&&pending==null,onClick={busy=true;coroutine.launch{try{cameraRows=null;cameraRows=gateway.cameraHealth(scope)}catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception){status="Caméras indisponibles"}finally{busy=false}}}){Text("Consulter les équipements compatibles")}
+  cameraRows?.let{r->Text(if(r.first)"Configuration vérifiée" else "Connecteur non vérifié");if(r.second.isEmpty())Text("Aucun équipement compatible attesté.");r.second.forEach{Text(it)};Text("Aucun direct vidéo, audio ou alerte générée.")}
   Text("Ne communiquez jamais de PIN, OTP, mot de passe ou SMS brut dans un ticket.")
   Text("Relances CRM : "+reminders.count{!it.contacted})
   if(reminderError)Text("Relances indisponibles pour ce compte")
