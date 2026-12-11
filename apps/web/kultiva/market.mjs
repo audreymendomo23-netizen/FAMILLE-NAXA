@@ -17,7 +17,7 @@ export function lotAvailability(s,farmId,lotId){
  const allocated=offers.filter(x=>x.farmId===farmId&&x.lotId===lotId).reduce((n,x)=>n+(x.state==='open'?BigInt(x.quantityG):x.state==='closed'?(s.orders??[]).filter(o=>o.farmId===farmId&&o.offerId===x.id).reduce((a,o)=>a+BigInt(deliveredQuantity(o)),0n):0n),0n);
  const transformed=(s.batches??[]).filter(x=>x.farmId===farmId&&x.lotId===lotId).reduce((n,x)=>n+BigInt(x.inputG),0n);
  const stored=(s.foodStorage??[]).filter(x=>x.farmId===farmId&&x.sourceKind==='harvest'&&x.sourceId===lotId).reduce((n,x)=>n+BigInt(x.remainingG)+BigInt(x.lossG??0),0n);
- const collected=(s.collectionRoutes??[]).flatMap(x=>x.stops).filter(x=>x.sourceFarmId===farmId&&x.lotId===lotId).reduce((n,x)=>n+BigInt(x.collectedG??0),0n);
+ const collected=(s.collectionRoutes??[]).flatMap(x=>x.stops).filter(x=>x.sourceFarmId===farmId&&x.lotId===lotId).reduce((n,x)=>n+BigInt(x.collectedG??0)-BigInt(x.returnedG??0),0n);
  const free=BigInt(harvest.quantity)-allocated-transformed-stored-collected;
  if(free<0n)return null;
  return {lotId,farmId,harvestG:harvest.quantity,availableG:lotHeld(s,farmId,lotId)?0:Number(free),held:lotHeld(s,farmId,lotId),cycleId:harvest.cycleId};

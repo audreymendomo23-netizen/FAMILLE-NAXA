@@ -9,6 +9,7 @@ const no=reason=>({ok:false,reason});
 export const supplyState=s=>({boundaries:s.boundaries??[],batches:s.batches??[],coldEvents:s.coldEvents??[],equipment:s.equipment??[],bookings:s.bookings??[]});
 // Food store is a reservation of canonical harvest/output, not another receipt or sale.
 export function foodStorageStatus(s,row){
+ if(row.sourceKind==='collection'||row.quarantine===true)return {blocked:true,quality:lotHeld(s,row.originFarmId??row.farmId,row.originLotId??row.sourceId)?'held_by_recall':'receipt_quarantine_declared'};
  const batch=row.sourceKind==='batch'?(s.batches??[]).find(x=>x.id===row.sourceId&&x.farmId===row.farmId):null;
  const held=lotHeld(s,row.farmId,batch?.lotId??row.sourceId);
  return {blocked:held||row.sourceKind==='batch'&&batch?.quality!=='released_declared',quality:held?'held_by_recall':batch?.quality??'not_certified'};

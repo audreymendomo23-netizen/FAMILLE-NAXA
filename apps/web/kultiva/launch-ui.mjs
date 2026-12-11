@@ -17,6 +17,15 @@ function mountCollectionRoutes(host,s,commit,enabled){
   if(r.status==='planned'&&r.stops.length>=3)form('Suggérer un ordre de proximité (pas un itinéraire routier)',common,v=>action('launch.routeOptimize',v));
   if(r.status==='planned')form('Décision de tournée',[['to','Action',[['started','Démarrer'],['cancelled','Annuler']]],...common],v=>action('launch.routeStep',v));
   if(r.status==='started')for(const stop of r.stops.filter(x=>x.status==='visited')){if(stop.collectedG===undefined)form('Déclarer une prise en charge · '+stop.lotId,[['quantityG','Quantité chargée (g)','number'],['handoverBy','Alias remettant'],['custodian','Alias transporteur responsable'],...common],v=>action('launch.routePickup',{...v,stopId:stop.id,quantityG:Number(v.quantityG)}));else if(stop.custody==='in_transit')form('Déclarer la remise intégrale · '+stop.lotId,[['recipient','Alias destinataire'],...common],v=>action('launch.routeHandover',{...v,stopId:stop.id,quantityG:stop.collectedG}));}
+  for(const stop of r.stops){
+   if(r.status==='started'&&stop.custody==='in_transit')form('Isoler en quarantaine · '+stop.lotId,[['reason','Motif'],...common],v=>action('launch.routeQuarantine',{...v,stopId:stop.id}));
+   const returning=r.status==='started'&&['in_transit','quarantined_transit'].includes(stop.custody);
+   const receiving=['started','closed'].includes(r.status)&&stop.custody==='handed_over_declared';
+   if(returning||receiving){const warehouses=(s.foodWarehouses??[]).filter(w=>!returning||w.farmId===stop.sourceFarmId).map(w=>[w.id,(s.farms.find(f=>f.id===w.farmId)?.name??w.farmId)+' · '+w.name]);
+    if(warehouses.length)form((returning?'Retour au magasin d’origine':'Réception au magasin destinataire')+' · '+stop.lotId,[['warehouseId','Magasin déclaré',warehouses],['recipient','Alias réceptionnaire'],['reason','Motif ou référence de réception'],...common],v=>{const w=s.foodWarehouses.find(x=>x.id===v.warehouseId);return action(returning?'launch.routeReturn':'launch.routeReceive',{...v,stopId:stop.id,quantityG:stop.collectedG,destinationFarmId:w.farmId})});
+    else panel.append(el('p','Déclarer un magasin alimentaire avant réception.'));
+   }
+  }
   if(r.status==='started'){const next=r.stops.find(x=>x.status==='planned');if(next){form('Étape suivante',[['to','Résultat',[['visited','Visité'],['skipped','Non visité']]],['reason','Motif ou référence de visite'],...common],v=>action('launch.routeVisit',{...v,stopId:next.id}));}else form('Clôturer la tournée',common,v=>action('launch.routeStep',{...v,to:'closed'}));}
  }
  host.append(panel);

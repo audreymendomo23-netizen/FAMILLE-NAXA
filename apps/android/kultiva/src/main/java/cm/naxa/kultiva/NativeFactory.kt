@@ -3,7 +3,7 @@ import kotlinx.serialization.Serializable
 @Serializable data class NativeBatch(val id:String,val farmId:String,val lotId:String,val product:String,val inputG:Long,val outputG:Long,val date:String,val reference:String,val quality:String="held",val version:Int=1,val reviewReference:String?=null,val reviewDate:String?=null)
 @Serializable data class NativeCold(val id:String,val farmId:String,val batchId:String,val date:String,val temperatureDeciC:Long,val reference:String)
 @Serializable data class NativeFoodStorageHistory(val type:String,val date:String,val reference:String,val quantityG:Long,val expectedG:Long?=null,val differenceG:Long?=null,val countReference:String?=null,val reason:String?=null,val lossReference:String?=null,val ledgerId:String?=null,val amountXaf:Long?=null)
-@Serializable data class NativeFoodStorage(val id:String,val farmId:String,val sourceKind:String,val sourceId:String,val location:String,val initialG:Long,val remainingG:Long,val date:String,val lastDate:String,val reference:String,val version:Int=1,val history:List<NativeFoodStorageHistory> = emptyList(),val lossG:Long=0)
+@Serializable data class NativeFoodStorage(val id:String,val farmId:String,val sourceKind:String,val sourceId:String,val location:String,val initialG:Long,val remainingG:Long,val date:String,val lastDate:String,val reference:String,val version:Int=1,val history:List<NativeFoodStorageHistory> = emptyList(),val lossG:Long=0,val originFarmId:String?=null,val originLotId:String?=null,val collectionRouteId:String?=null,val collectionStopId:String?=null,val quarantine:Boolean=false)
 @Serializable data class NativeFoodWarehouseHistory(val capacityG:Long,val date:String,val reference:String)
 @Serializable data class NativeFoodWarehouse(val id:String,val farmId:String,val name:String,val capacityG:Long,val date:String,val reference:String,val version:Int=1,val history:List<NativeFoodWarehouseHistory> = emptyList())
 object NativeFactory{
@@ -28,6 +28,7 @@ object NativeFactory{
   return if(entries.any{it.id==link.ledgerId}&&entries.none{it.reversalOf==link.ledgerId})"linked_declared" else "reversed_or_missing"
  }
  fun storageBlocked(s:FarmState,x:NativeFoodStorage):Boolean{
+  if(x.sourceKind=="collection"||x.quarantine)return true
   val b=if(x.sourceKind=="batch")s.nativeBatches.find{it.id==x.sourceId&&it.farmId==x.farmId}else null
   return NativeRecall.held(s,x.farmId,b?.lotId?:x.sourceId)||(x.sourceKind=="batch"&&b?.quality!="released_declared")
  }

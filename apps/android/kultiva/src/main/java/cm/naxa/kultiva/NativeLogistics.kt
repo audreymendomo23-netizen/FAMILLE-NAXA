@@ -3,8 +3,8 @@ import kotlinx.serialization.Serializable
 @Serializable data class NativeTransportStep(val date:String,val status:String,val reference:String)
 @Serializable data class NativeTransportReassignment(val previousCarrier:String,val previousDate:String,val previousCapacityG:Long,val carrier:String,val plannedDate:String,val capacityG:Long,val date:String,val reference:String)
 @Serializable data class NativeTransport(val id:String,val farmId:String,val orderId:String,val carrierAlias:String,val plannedDate:String,val capacityG:Long,val reference:String,val status:String="planned",val version:Int=1,val history:List<NativeTransportStep> = emptyList(),val reassignments:List<NativeTransportReassignment> = emptyList())
-@Serializable data class NativeCollectionStop(val id:String,val sourceFarmId:String,val lotId:String,val quantityG:Long,val latitudeE6:Long,val longitudeE6:Long,val source:String,val consentReference:String,val status:String="planned",val accuracyM:Long?=null,val collectedG:Long?=null,val custody:String?=null)
-@Serializable data class NativeCollectionEvent(val type:String,val date:String,val reference:String,val stopId:String?=null,val status:String?=null,val reason:String?=null,val stopIds:List<String> = emptyList(),val quantityG:Long?=null,val handoverBy:String?=null,val custodian:String?=null,val recipient:String?=null)
+@Serializable data class NativeCollectionStop(val id:String,val sourceFarmId:String,val lotId:String,val quantityG:Long,val latitudeE6:Long,val longitudeE6:Long,val source:String,val consentReference:String,val status:String="planned",val accuracyM:Long?=null,val collectedG:Long?=null,val custody:String?=null,val returnedG:Long=0,val receiptStorageId:String?=null)
+@Serializable data class NativeCollectionEvent(val type:String,val date:String,val reference:String,val stopId:String?=null,val status:String?=null,val reason:String?=null,val stopIds:List<String> = emptyList(),val quantityG:Long?=null,val handoverBy:String?=null,val custodian:String?=null,val recipient:String?=null,val destinationFarmId:String?=null,val warehouseId:String?=null,val storageId:String?=null)
 @Serializable data class NativeCollectionRoute(val id:String,val farmId:String,val carrier:String,val capacityG:Long,val plannedDate:String,val date:String,val lastDate:String,val reference:String,val status:String="planned",val version:Int=1,val stops:List<NativeCollectionStop> = emptyList(),val history:List<NativeCollectionEvent> = emptyList())
 object NativeLogistics {
  private fun ready(s:FarmState,x:NativeCollectionStop)=(Commerce.availableLot(s,x.sourceFarmId,x.lotId)?:0)>=x.quantityG
@@ -19,6 +19,7 @@ object NativeLogistics {
   fun no()=FarmResult(null,"INVALID_COLLECTION_ROUTE")
   val rows=s.nativeCollectionRoutes;val r=rows.find{it.id==c.entityId&&it.farmId==c.farmId}
   if(c.structure!="confirmed")return no()
+  var storage=s.nativeFoodStorage
   val next=if(c.kind=="logistics.route.create"){
    if(c.expectedVersion!=0||rows.any{it.id==c.entityId}||!label(c.name)||!Agriculture.date(c.crop)||c.crop<c.date||c.studioValue !in 1..9007199254740991L)return no()
    rows+NativeCollectionRoute(c.entityId,c.farmId,c.name.trim(),c.studioValue,c.crop,c.date,c.date,c.reference.trim())
@@ -41,13 +42,32 @@ object NativeLogistics {
      if(status!="started"||stop.status!="visited"||stop.collectedG!=null||q !in 1..stop.quantityG||!label(c.name)||!label(c.buyerAlias)||(Commerce.availableLot(s,stop.sourceFarmId,stop.lotId)?:0)<q)return no()
      stops=stops.map{if(it.id==stop.id)it.copy(collectedG=q,custody="in_transit")else it};NativeCollectionEvent("pickup",c.date,c.reference.trim(),stopId=stop.id,quantityG=q,handoverBy=c.name.trim(),custodian=c.buyerAlias.trim())
     }
+    "logistics.route.quarantine"->{
+     val stop=stops.find{it.id==c.offerId}?:return no()
+     if(status!="started"||stop.custody!="in_transit"||!label(c.name))return no()
+     stops=stops.map{if(it.id==stop.id)it.copy(custody="quarantined_transit")else it};NativeCollectionEvent("quarantine",c.date,c.reference.trim(),stopId=stop.id,reason=c.name.trim())
+    }
+    "logistics.route.return","logistics.route.receive"->{
+     val stop=stops.find{it.id==c.offerId}?:return no();val q=stop.collectedG?:return no();val returning=c.kind=="logistics.route.return"
+     if(q<=0||c.quantity!=q||!label(c.name)||!label(c.buyerAlias))return no()
+     val hand=r.history.find{it.type=="handover"&&it.stopId==stop.id}
+     val targetFarm=if(returning)stop.sourceFarmId else c.plotId
+     if(if(returning)status!="started"||stop.custody !in setOf("in_transit","quarantined_transit") else status !in setOf("started","closed")||stop.custody!="handed_over_declared"||hand?.recipient!=c.name.trim())return no()
+     val w=s.nativeFoodWarehouses.find{it.farmId==targetFarm&&it.id==c.lotId}?:return no()
+     if(s.farms.none{it.id==targetFarm}||c.date<w.date||storage.any{it.id==c.id||it.farmId==targetFarm&&(it.lastDate>c.date||it.reference.equals(c.reference.trim(),ignoreCase=true)||it.history.any{h->h.reference.equals(c.reference.trim(),ignoreCase=true)})})return no()
+     if(NativeFactory.warehouseUsed(s,targetFarm,w.name)+java.math.BigInteger.valueOf(q)>java.math.BigInteger.valueOf(w.capacityG))return no()
+     val quarantine=!returning||stop.custody=="quarantined_transit"||NativeRecall.held(s,stop.sourceFarmId,stop.lotId)
+     storage=storage+NativeFoodStorage(c.id,targetFarm,if(returning)"harvest" else "collection",if(returning)stop.lotId else stop.id,w.name,q,q,c.date,c.date,c.reference.trim(),originFarmId=stop.sourceFarmId,originLotId=stop.lotId,collectionRouteId=r.id,collectionStopId=stop.id,quarantine=quarantine)
+     stops=stops.map{if(it.id==stop.id)it.copy(custody=if(returning)"returned_declared" else "received_declared",returnedG=if(returning)q else it.returnedG,receiptStorageId=c.id)else it}
+     NativeCollectionEvent(if(returning)"return" else "receipt",c.date,c.reference.trim(),stopId=stop.id,quantityG=q,recipient=c.name.trim(),reason=c.buyerAlias.trim(),destinationFarmId=targetFarm,warehouseId=w.id,storageId=c.id)
+    }
     "logistics.route.handover"->{
      val stop=stops.find{it.id==c.offerId}?:return no()
      if(status!="started"||stop.custody!="in_transit"||!label(c.name)||c.quantity!=stop.collectedG||NativeRecall.held(s,stop.sourceFarmId,stop.lotId))return no()
      stops=stops.map{if(it.id==stop.id)it.copy(custody="handed_over_declared")else it};NativeCollectionEvent("handover",c.date,c.reference.trim(),stopId=stop.id,quantityG=stop.collectedG,recipient=c.name.trim())
     }
     "logistics.route.step"->{
-     status=when{c.type=="started"&&status=="planned"&&stops.isNotEmpty()&&c.date>=r.plannedDate&&stops.all{ready(s,it)}->"started";c.type=="cancelled"&&status=="planned"->"cancelled";c.type=="closed"&&status=="started"&&stops.all{it.status!="planned"&&it.custody!="in_transit"}->"closed";else->return no()}
+     status=when{c.type=="started"&&status=="planned"&&stops.isNotEmpty()&&c.date>=r.plannedDate&&stops.all{ready(s,it)}->"started";c.type=="cancelled"&&status=="planned"->"cancelled";c.type=="closed"&&status=="started"&&stops.all{it.status!="planned"&&it.custody !in setOf("in_transit","quarantined_transit")}->"closed";else->return no()}
      NativeCollectionEvent("route_step",c.date,c.reference.trim(),status=status)
     }
     "logistics.route.visit"->{
@@ -59,7 +79,7 @@ object NativeLogistics {
    }
    rows.map{if(it.id==r.id)it.copy(stops=stops,status=status,lastDate=c.date,version=r.version+1,history=r.history+entry)else it}
   }
-  return FarmResult(s.copy(nativeCollectionRoutes=next,outbox=s.outbox+c))
+  return FarmResult(s.copy(nativeCollectionRoutes=next,nativeFoodStorage=storage,outbox=s.outbox+c))
  }
  private fun label(v:String)=v.trim().isNotEmpty()&&v.trim().length<=120
  fun apply(s:FarmState,c:FarmCommand):FarmResult{
