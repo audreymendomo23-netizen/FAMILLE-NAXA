@@ -31,7 +31,7 @@ export function createBookNoticeWorker({pool,authorizeSchool,authorizeNotice,tra
   let receipt=null;
   // Recheck before handing the generic notification to the configured provider.
   const gate=await tx(s,async db=>({status:await eligible(db,s,e,u)?'eligible':'revoked'}));
-  if(gate.status==='eligible')try{const reply=await transport({idempotencyKey:dedupeKey,recipientRef:u,message});if(reply?.idempotencyKey===dedupeKey&&reply.status==='delivered'&&typeof reply.receiptRef==='string'&&reply.receiptRef.length>0&&reply.receiptRef.length<=240&&await verifyReceipt(reply)===true)receipt=reply.receiptRef}catch{}
+  if(gate.status==='eligible')try{const reply=await transport({idempotencyKey:dedupeKey,recipientRef:u,schoolId:s,message});if(reply?.idempotencyKey===dedupeKey&&reply.status==='delivered'&&typeof reply.receiptRef==='string'&&reply.receiptRef.length>0&&reply.receiptRef.length<=240&&await verifyReceipt(reply)===true)receipt=reply.receiptRef}catch{}
   return tx(s,async db=>{
    const row=(await db.query('SELECT * FROM '+schema+'delivery_attempts WHERE school_id=$1 AND event_id=$2 AND recipient=$3 FOR UPDATE',[s,e,u])).rows[0];if(!row||row.lease_token!==token||row.state!=='sending')return {status:'review_required',deliveryConfirmed:false};
    const valid=await eligible(db,s,e,u),state=!valid?'revoked':receipt?'delivered':claim.attempts>=5?'review_required':'pending';
