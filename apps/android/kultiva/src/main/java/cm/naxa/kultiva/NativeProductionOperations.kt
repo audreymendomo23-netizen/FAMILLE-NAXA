@@ -50,7 +50,7 @@ object NativeProductionOperations{
    }
    "production.outputEvent"->{
     val x=s.nativeProductiveOutputs.find{it.id==c.lotId&&it.farmId==c.farmId}?:return no();val events=s.nativeOutputEvents.filter{it.farmId==c.farmId&&it.outputId==x.id};val bal=balance(s,x)
-    if(!label(c.name)||c.date<x.date||events.any{it.date>c.date}||c.studioSecond!=events.size.toLong()||bal.quantity<=0||commerceView(s,x).reserved>0||s.nativeOutputEvents.any{it.id==c.entityId||it.farmId==c.farmId&&it.reference.equals(c.reference.trim(),true)})return no()
+    if(!label(c.name)||c.date<x.date||events.any{it.date>c.date}||c.studioSecond!=events.size.toLong()||bal.quantity<=0||commerceView(s,x).reserved>0||commerceView(s,x).last?.let{it.date>c.date}==true||s.nativeOutputEvents.any{it.id==c.entityId||it.farmId==c.farmId&&it.reference.equals(c.reference.trim(),true)})return no()
     val base=NativeOutputEvent(c.entityId,c.farmId,c.date,c.reference.trim(),x.id,c.type,c.name.trim(),x.unit)
     val event=when(c.type){
      "count"->{if(c.studioValue !in 0..9007199254740991L)return no();base.copy(quantity=c.studioValue,expectedQuantity=bal.quantity)}
@@ -80,6 +80,13 @@ object NativeProductionOperations{
    else->null
   }
  }
+ private fun reviewStillCurrent(s:FarmState,x:NativeProductiveOutput,review:NativeProductiveCommerce):Boolean{
+  if(x.sourceKind !in setOf("eggs","milk"))return true
+  val product=s.animalProducts.find{it.id==x.sourceId&&it.farmId==x.farmId}?:return false
+  val i=s.outbox.indexOfFirst{it.kind=="production.outputCommerce"&&it.entityId==review.id&&it.farmId==x.farmId};if(i<0)return false
+  val holdIds=s.healthHolds.filter{it.farmId==x.farmId&&it.herdId==product.herdId}.map{it.id}.toSet()
+  return s.outbox.drop(i+1).none{it.farmId==x.farmId&&(it.kind=="health.hold"&&it.plotId==product.herdId||it.kind=="health.release"&&it.entityId in holdIds)}
+ }
  private fun commercial(s:FarmState,c:FarmCommand):FarmResult{
   fun no()=FarmResult(null,"INVALID_PRODUCTIVE_COMMERCIAL_OPERATION")
   val x=s.nativeProductiveOutputs.find{it.farmId==c.farmId&&it.id==c.lotId}?:return no()
@@ -97,7 +104,7 @@ object NativeProductionOperations{
    "hold"->base
    "cancel"->{val r=v.active.find{it.id==c.offerId}?:return no();base.copy(reservationId=r.id)}
    "reserve","dispatch"->{
-    val review=v.review?:return no();if(review.action!="review"||evidence==null||review.evidenceId!=evidence||review.physicalVersion!=bal.version||!label(c.buyerAlias)||c.buyerAlias.trim().equals(review.actor,true))return no()
+    val review=v.review?:return no();if(review.action!="review"||evidence==null||review.evidenceId!=evidence||review.physicalVersion!=bal.version||!reviewStillCurrent(s,x,review)||!label(c.buyerAlias)||c.buyerAlias.trim().equals(review.actor,true))return no()
     if(c.type=="reserve"){if(c.studioValue !in 1..(bal.quantity-v.reserved)||c.priceXafPerKg !in 1..9007199254740991L||!label(c.crop))return no();base.copy(quantity=c.studioValue,amountXaf=c.priceXafPerKg,buyerAlias=c.crop.trim(),actor=c.buyerAlias.trim(),reviewId=review.id)}
     else{val r=v.active.find{it.id==c.offerId}?:return no();val q=r.quantity?:return no();if(r.reviewId!=review.id||q>bal.quantity||!label(c.crop))return no();base.copy(reservationId=r.id,quantity=q,amountXaf=r.amountXaf,actor=c.buyerAlias.trim(),externalReference=c.crop.trim(),reviewId=review.id)}
    }

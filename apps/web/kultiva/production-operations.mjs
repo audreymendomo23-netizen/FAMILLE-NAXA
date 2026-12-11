@@ -62,7 +62,7 @@ function productionFollowthrough(s,c,p){
  }else if(kind==='production.outputEvent'){
   const x=(s.productiveOutputs??[]).find(x=>x.id===p.outputId&&x.farmId===c.farmId),events=rows.filter(r=>r.farmId===c.farmId&&r.outputId===p.outputId);
   if(!x||!label(p.note)||p.date<x.date||events.some(e=>e.date>p.date)||p.version!==events.length)return no();
-  const bal=outputBalance(s,x);if(!['count','loss','transfer'].includes(p.action)||bal.quantity<=0||commerceView(s,x).reserved>0)return no();
+  const bal=outputBalance(s,x);if(!['count','loss','transfer'].includes(p.action)||bal.quantity<=0||commerceView(s,x).reserved>0||commerceView(s,x).last?.date>p.date)return no();
   if(p.action==='transfer'){if(!label(p.location)||p.location.trim().toUpperCase()===bal.location.toUpperCase())return no();row={location:p.location.trim()}}
   else if(p.action==='count'){if(!Number.isSafeInteger(p.quantity)||p.quantity<0)return no();row={quantity:p.quantity,expectedQuantity:bal.quantity}}
   else {const count=events.at(-1);if(!count||count.action!=='count'||count.expectedQuantity!==bal.quantity||count.quantity>=bal.quantity||p.countReference!==count.reference||p.quantity!==bal.quantity-count.quantity)return no();row={quantity:p.quantity,countReference:count.reference}}
@@ -92,6 +92,13 @@ export function outputEvidence(s,x,date){
  if(x.sourceKind==='capture'){const q=own(s,'captureCold',x.farmId).filter(r=>r.captureId===x.sourceId).at(-1);return q&&q.date<=date?q.id:null;}
  return null;
 }
+function reviewStillCurrent(s,x,review){
+ if(!['eggs','milk'].includes(x.sourceKind))return true;
+ const product=own(s,'animalProducts',x.farmId).find(r=>r.id===x.sourceId),i=s.outbox.findIndex(r=>r.command.kind==='production.outputCommerce'&&r.command.entityId===review.id&&r.command.farmId===x.farmId);
+ if(!product||i<0)return false;
+ const holdIds=new Set(own(s,'healthHolds',x.farmId).filter(r=>r.herdId===product.herdId).map(r=>r.id));
+ return !s.outbox.slice(i+1).some(r=>r.command.farmId===x.farmId&&((r.command.kind==='health.hold'&&r.command.payload.herdId===product.herdId)||(r.command.kind==='health.release'&&holdIds.has(r.command.entityId))));
+}
 function commercialOperation(s,c,p){
  const no=()=>({ok:false,reason:'INVALID_PRODUCTIVE_COMMERCIAL_OPERATION'}),x=own(s,'productiveOutputs',c.farmId).find(r=>r.id===p.outputId),cost=c.kind==='production.outputCost',key=cost?'productiveCostAllocations':'productiveCommerce',rows=s[key]??[];
  if(!x||p.confirm!==true||p.date<x.date||rows.some(r=>r.id===c.entityId||r.farmId===c.farmId&&r.reference.toUpperCase()===p.reference.trim().toUpperCase()))return no();
@@ -104,7 +111,7 @@ function commercialOperation(s,c,p){
   else if(p.action==='hold'){row={reason:p.note.trim()};}
   else if(p.action==='cancel'){const r=v.active.find(r=>r.id===p.reservationId);if(!r)return no();row={reservationId:r.id};}
   else{
-   const review=v.review;if(!review||review.action!=='review'||!evidence||review.evidenceId!==evidence||review.physicalVersion!==bal.version||!label(p.actor)||p.actor.trim().toUpperCase()===review.actor.toUpperCase())return no();
+   const review=v.review;if(!review||review.action!=='review'||!evidence||review.evidenceId!==evidence||review.physicalVersion!==bal.version||!reviewStillCurrent(s,x,review)||!label(p.actor)||p.actor.trim().toUpperCase()===review.actor.toUpperCase())return no();
    if(p.action==='reserve'){if(!Number.isSafeInteger(p.quantity)||p.quantity<=0||p.quantity>bal.quantity-v.reserved||!Number.isSafeInteger(p.amountXaf)||p.amountXaf<=0||!label(p.buyerAlias))return no();row={quantity:p.quantity,amountXaf:p.amountXaf,buyerAlias:p.buyerAlias.trim(),actor:p.actor.trim(),reviewId:review.id};}
    else if(p.action==='dispatch'){const r=v.active.find(r=>r.id===p.reservationId);if(!r||r.reviewId!==review.id||r.quantity>bal.quantity||!label(p.externalReference))return no();row={reservationId:r.id,quantity:r.quantity,amountXaf:r.amountXaf,actor:p.actor.trim(),externalReference:p.externalReference.trim(),reviewId:review.id};}
    else return no();
