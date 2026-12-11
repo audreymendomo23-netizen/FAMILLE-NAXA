@@ -37,7 +37,7 @@ CREATE TABLE duo_tasks_candidate.task_index(
 CREATE INDEX task_index_open_page ON duo_tasks_candidate.task_index(app_id,organization_id,site_id,id) WHERE state<>'completed';
 CREATE INDEX task_index_assignee_page ON duo_tasks_candidate.task_index(app_id,organization_id,site_id,assignee_id,id) WHERE state<>'completed';
 CREATE INDEX task_index_kind_page ON duo_tasks_candidate.task_index(app_id,organization_id,site_id,kind,id) WHERE state<>'completed';
-DO $
+DO $$
 DECLARE t text;
 BEGIN
  FOREACH t IN ARRAY ARRAY['ledgers','references','task_index'] LOOP
