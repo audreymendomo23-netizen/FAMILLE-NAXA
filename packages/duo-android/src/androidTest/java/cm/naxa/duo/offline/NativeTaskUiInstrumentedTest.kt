@@ -26,10 +26,13 @@ class NativeTaskUiInstrumentedTest {
   var rows=listOf(first)
   val commands=mutableListOf<NativeTaskCommand>()
   var deny=false
+  var paged=false
+  val second=first.copy(id=id(78),options=emptyList())
   override suspend fun refresh(){}
   override suspend fun references(scope:OutboxScope)=emptyList<CommandV2>()
   override suspend fun send(command:CommandV2):CommandV2Receipt?=null
-  override suspend fun taskActions(scope:OutboxScope)=NativeTaskCatalogue(scope,rows)
+  override suspend fun taskActions(scope:OutboxScope)=NativeTaskCatalogue(scope,rows,if(paged)first.id else null)
+  override suspend fun taskActionsPage(scope:OutboxScope,cursor:String?)=if(cursor==null)taskActions(scope) else if(paged&&cursor==first.id)NativeTaskCatalogue(scope,listOf(second)) else null
   override suspend fun executeTask(scope:OutboxScope,command:NativeTaskCommand):NativeTaskReceipt?{
    commands.add(command)
    if(deny)return null
@@ -47,6 +50,14 @@ class NativeTaskUiInstrumentedTest {
   click("assign",id(76));click("start");click("complete",id(77))
   rule.onNodeWithText("Action confirmed by server").assertExists()
   rule.runOnIdle{assertEquals(listOf("assign","start","complete"),h.commands.map{it.action});assertEquals(listOf(0L,1L,2L),h.commands.map{it.expectedVersion});assertEquals(id(77),h.commands.last().referenceId)}
+ }
+ @Test fun interactivePagination(){
+  val h=Host();h.paged=true;mount(h)
+  rule.onNodeWithText("Page suivante").performScrollTo().performClick();rule.waitForIdle()
+  rule.onNodeWithText(h.second.id.takeLast(8),substring=true).assertExists()
+  rule.onNodeWithTag(tag("assign",id(76))).assertDoesNotExist()
+  rule.onNodeWithText("Première page").performScrollTo().performClick();rule.waitForIdle()
+  rule.onNodeWithTag(tag("assign",id(76))).assertExists()
  }
  @Test fun rejectedActionAndRevocationRemoveControls(){
   val h=Host();h.deny=true;mount(h);click("assign",id(76))
