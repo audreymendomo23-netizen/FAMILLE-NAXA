@@ -46,8 +46,9 @@ class NativeTaskUiInstrumentedTest {
  private fun click(a:String,ref:String=""){rule.onNodeWithTag(tag(a,ref)).performScrollTo().performClick();rule.waitForIdle()}
  @Test fun interactiveAssignStartComplete(){
   val h=Host();mount(h)
-  rule.onNodeWithText("English").performClick();rule.onNodeWithText("Operational actions").assertExists()
-  click("assign",id(76));click("start");click("complete",id(77))
+  rule.onNodeWithText("À affecter").assertExists();rule.onNodeWithText("Échéance :",substring=true).assertExists()
+  rule.onNodeWithText("English").performClick();rule.onNodeWithText("Operational actions").assertExists();rule.onNodeWithText("Unassigned").assertExists();rule.onNodeWithText("Due:",substring=true).assertExists()
+  click("assign",id(76));rule.onNodeWithText("Assigned").assertExists();click("start");rule.onNodeWithText("In progress").assertExists();click("complete",id(77));rule.onNodeWithText("No open tasks").assertExists()
   rule.onNodeWithText("Action confirmed by server").assertExists()
   rule.runOnIdle{assertEquals(listOf("assign","start","complete"),h.commands.map{it.action});assertEquals(listOf(0L,1L,2L),h.commands.map{it.expectedVersion});assertEquals(id(77),h.commands.last().referenceId)}
  }
