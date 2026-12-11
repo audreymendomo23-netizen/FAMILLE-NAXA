@@ -15,8 +15,12 @@ export function createDuoTaskDelivery({pool,endpoint,secret,fetchImpl=fetch,cloc
   const r=await fn(db,k);await db.query('COMMIT');begun=false;return r
  }catch(e){if(begun)try{await db.query('ROLLBACK')}catch{broken=true;db.release(e)}throw e}finally{if(!broken)db.release()}};
  async function eligible(db,k,n){
-  const t=(await db.query('SELECT kind,state,version::text,due_at::text,assignee_id::text FROM '+schema+'task_index WHERE '+where+' AND id=$4',[...k,n.task_id])).rows[0];
+  const t=(await db.query('SELECT kind,state,version::text,due_at::text,assignee_id::text,record FROM '+schema+'task_index WHERE '+where+' AND id=$4',[...k,n.task_id])).rows[0];
   if(!t||t.state==='completed'||Number(t.version)!==Number(n.task_version)||t.assignee_id!==n.recipient_id||Number(t.due_at)>clock())return false;
+  const task=JSON.parse(t.record.body);
+  if(!uuid(task.sourceId))return false;
+  const source=(await db.query('SELECT body FROM '+schema+"references WHERE "+where+" AND kind='source' AND id=$4",[...k,task.sourceId])).rows[0]?.body;
+  if(source?.verified!==true||source.id!==task.sourceId||source.kind!==t.kind||source.state!=='requires_action')return false;
   const staff=(await db.query('SELECT body FROM '+schema+"references WHERE "+where+" AND kind='staff' AND id=$4",[...k,n.recipient_id])).rows[0]?.body;
   return staff?.verified===true&&staff.active===true&&staff.id===n.recipient_id&&roles[t.kind]?.includes(staff.role);
  }
