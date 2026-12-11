@@ -2,6 +2,8 @@ package cm.naxa.campus237
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import cm.naxa.duo.offline.NativeWorkspaceSession
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
@@ -52,13 +54,13 @@ internal fun BookNativeModeration(host:BookExchangeNativeHost,session:NativeWork
         }
     }
     Text(t("Recours litiges","Transaction appeals"))
-    OutlinedButton(enabled=!busy,onClick={run{exchangeAppeals=call("exchangeAppealQueue")}}){Text(t("Consulter","Review"))}
+    OutlinedButton(modifier=Modifier.testTag("director-transaction-appeals"),enabled=!busy,onClick={run{exchangeAppeals=call("exchangeAppealQueue")}}){Text(t("Consulter","Review"))}
     for(v in bookRows(exchangeAppeals,"appeals")){
         Text(bookLabel(v.optString("reason"),fr)+" — "+bookLabel(v.optString("transactionState"),fr))
         for((outcome,label) in listOf("upheld" to "Maintenir / Uphold","reopened" to "Rouvrir / Reopen"))OutlinedButton(enabled=!busy,onClick={run{call("reviewExchangeAppeal",bookArgs("reportId" to v.optString("id"),"expectedVersion" to v.optInt("version"),"outcome" to outcome,"reviewRef" to BookNativePolicy.newId()));exchangeAppeals=call("exchangeAppealQueue")}}){Text(bookLabel(outcome,fr))}
     }
     Text(t("Annonces et recours","Listings and appeals"))
-    OutlinedButton(enabled=!busy,onClick={run{listings=call("offerReviewQueue")}}){Text(t("Consulter","Review"))}
+    OutlinedButton(modifier=Modifier.testTag("director-listings"),enabled=!busy,onClick={run{listings=call("offerReviewQueue")}}){Text(t("Consulter","Review"))}
     for(v in bookRows(listings,"reports")){
         Text(bookLabel(v.optString("reason"),fr)+" — "+bookLabel(v.optString("offerState"),fr))
         for((outcome,label) in listOf("dismissed" to "Rejeter / Dismiss","suspended" to "Suspendre / Suspend"))OutlinedButton(enabled=!busy&&(outcome!="suspended"||v.optString("offerState")=="published"),onClick={run{call("reviewOfferReport",bookArgs("reportId" to v.optString("id"),"expectedVersion" to v.optInt("version"),"offerVersion" to v.optInt("offerVersion"),"outcome" to outcome,"reviewRef" to BookNativePolicy.newId()));listings=call("offerReviewQueue")}}){Text(bookLabel(outcome,fr))}
@@ -68,7 +70,7 @@ internal fun BookNativeModeration(host:BookExchangeNativeHost,session:NativeWork
         for((outcome,label) in listOf("upheld" to "Maintenir / Uphold","restored" to "Rétablir / Restore"))OutlinedButton(enabled=!busy,onClick={run{call("reviewOfferAppeal",bookArgs("offerId" to v.optString("id"),"expectedVersion" to v.optInt("version"),"outcome" to outcome,"reviewRef" to BookNativePolicy.newId()));listings=call("offerReviewQueue")}}){Text(bookLabel(outcome,fr))}
     }
     Text(t("Conventions révoquées","Revoked agreements"))
-    OutlinedButton(enabled=!busy,onClick={run{holds=call("networkHoldQueue")}}){Text(t("Dossiers bloqués","Blocked cases"))}
+    OutlinedButton(modifier=Modifier.testTag("director-network-holds"),enabled=!busy,onClick={run{holds=call("networkHoldQueue")}}){Text(t("Dossiers bloqués","Blocked cases"))}
     for(v in bookRows(holds,"holds")){
         Text(bookLabel(v.optString("kind"),fr)+" — "+bookLabel(v.optString("state"),fr)+" — "+bookLabel(v.optString("mediation"),fr))
         if(v.optString("mediation")!="coordination_required")OutlinedButton(enabled=!busy,onClick={run{call("reviewNetworkHold",bookArgs("kind" to v.optString("kind"),"referenceId" to v.optString("id"),"eventId" to BookNativePolicy.newId(),"expectedVersion" to v.optInt("version"),"reviewRef" to BookNativePolicy.newId()));holds=call("networkHoldQueue")}}){Text(t("Demander coordination","Request coordination"))}
