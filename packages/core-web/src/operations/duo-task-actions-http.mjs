@@ -44,10 +44,11 @@ export function createDuoTaskActionsHttp({appId,origin,directory,taskActions,clo
     if(!cmd||!uuid(cmd.taskId)||!uuid(cmd.eventId)||!Number.isSafeInteger(cmd.expectedVersion)||cmd.expectedVersion<0||!['assign','start','complete'].includes(cmd.action)||keys!==(cmd.action==='start'?'action,eventId,expectedVersion,taskId':'action,eventId,expectedVersion,referenceId,taskId')||(cmd.action!=='start'&&!uuid(cmd.referenceId)))return json({status:'invalid'},400);
    }
    if(page&&typeof taskActions.listPage!=='function')return json({status:'unavailable'},503);
-   const result=cmd&&typeof taskActions.getActionRow==='function'?await taskActions.getActionRow(a,cmd.taskId):page?await taskActions.listPage(a,page):await taskActions.list(a),current=await directory.access(req);if(!same(a,current))return json({status:'session_required'},401);
+   const selectedPage=page??(!cmd&&typeof taskActions.listPage==='function'?{limit:50,cursor:null}:null);
+   const result=cmd&&typeof taskActions.getActionRow==='function'?await taskActions.getActionRow(a,cmd.taskId):selectedPage?await taskActions.listPage(a,selectedPage):await taskActions.list(a),current=await directory.access(req);if(!same(a,current))return json({status:'session_required'},401);
    const rows=project(result,current);
    const binding=native?{appId:current.scope.appId,organizationId:current.scope.organizationId,actorId:current.session.userId,deviceId:current.session.deviceId}:{};
-   if(!cmd){if(page&&result.nextCursor!==null&&!uuid(result.nextCursor))return json({status:'unavailable'},503);return json({siteId:current.scope.siteId,rows,...binding,...(page?{nextCursor:result.nextCursor}:{})})}
+   if(!cmd){if(selectedPage&&result.nextCursor!==null&&!uuid(result.nextCursor))return json({status:'unavailable'},503);return json({siteId:current.scope.siteId,rows,...binding,...(selectedPage?{nextCursor:result.nextCursor}:{})})}
    const t=rows.find(x=>x.id===cmd.taskId&&x.version===cmd.expectedVersion&&x.options.some(o=>o.action===cmd.action&&o.referenceId===cmd.referenceId));
    if(!t)return json({status:'review_required'},422);
    const r=await taskActions.execute(current,cmd),after=await directory.access(req);
