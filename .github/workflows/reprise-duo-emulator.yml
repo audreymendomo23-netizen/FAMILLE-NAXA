@@ -93,6 +93,10 @@ jobs:
           assert len(task_ui)==2 and {x.get("name") for x in task_ui}=={"interactiveAssignStartComplete","rejectedActionAndRevocationRemoveControls"}
           assert all(not any(x.find(tag) is not None for tag in ("failure","error","skipped")) for x in task_ui)
           print("NATIVE_TASK_UI 2/2 PASS")
+          endurance=[x for p in root.rglob("*.xml") for x in ET.parse(p).iter("testcase") if x.get("classname","").endswith("NativeOfflineEnduranceInstrumentedTest")]
+          assert len(endurance)==1 and endurance[0].get("name")=="accelerated72hPersistenceAndVerifiedReconnect"
+          assert not any(endurance[0].find(tag) is not None for tag in ("failure","error","skipped"))
+          print("OFFLINE_72H_ACCELERATED 1/1 PASS")
           if "${{ matrix.app }}"=="campus237":
               vault=[x for p in root.rglob("*.xml") for x in ET.parse(p).iter("testcase") if x.get("classname","").endswith("BookDraftVaultInstrumentedTest")]
               assert len(vault)==1, f"expected 1 encrypted draft test, got {len(vault)}"
