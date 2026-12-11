@@ -1,5 +1,9 @@
 name: LOYABLE — isolated Marketplace responsive review
 on:
+  pull_request:
+    branches: [review/loyable-marketplace-qa-base-20261202]
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
   push:
     branches: [review/loyable-marketplace-decisions-20261202]
     paths:
@@ -12,7 +16,7 @@ permissions:
 jobs:
   marketplace-review:
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
