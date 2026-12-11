@@ -140,7 +140,7 @@ export function openBookExchangeLab({filename,resolveParent,resolveCatalogue,ini
  },
  moderationQueue({schoolId:k,actor}={}){
   if(!id(k)||!id(actor?.id)||actor.verified!==true||actor.schoolId!==k||actor.role!=='moderator')return deny('MODERATION_SCOPE');
-  return {status:'available',reports:rows('reports',k).filter(v=>{const x=read('exchanges',k,v.exchangeId);return v.state==='pending'&&x&&![x.proposer,x.recipient].includes(actor.id)}).slice(0,50).map(v=>{const x=read('exchanges',k,v.exchangeId),m=v.messageId?read('messages',k,v.messageId):null;return {...reportView(v),transactionState:x.state,reportedMessage:m?.exchangeId===v.exchangeId?m.text:null}}),photos:rows('photos',k).filter(p=>p.state==='pending'&&p.ownerId!==actor.id).slice(0,20).map(p=>({id:p.id,offerId:p.offerId,version:p.version,mime:p.mime,width:p.width,height:p.height,hasBlob:p.hasBlob===true,base64:p.base64}))};
+  return {status:'available',reports:rows('reports',k).filter(v=>{const x=v.exchangeId&&read('exchanges',k,v.exchangeId);return v.state==='pending'&&x&&![x.proposer,x.recipient].includes(actor.id)}).slice(0,50).map(v=>{const x=read('exchanges',k,v.exchangeId),m=v.messageId?read('messages',k,v.messageId):null;return {...reportView(v),transactionState:x.state,reportedMessage:m?.exchangeId===v.exchangeId?m.text:null}}),photos:rows('photos',k).filter(p=>p.state==='pending'&&p.ownerId!==actor.id).slice(0,20).map(p=>({id:p.id,offerId:p.offerId,version:p.version,mime:p.mime,width:p.width,height:p.height,hasBlob:p.hasBlob===true,base64:p.base64}))};
  },
  reviewPhoto({schoolId:k,actor,photoId,expectedVersion,outcome,reviewRef}={}){
   if(!id(k)||!id(actor?.id)||actor.verified!==true||actor.schoolId!==k||actor.role!=='moderator'||!id(photoId)||!id(reviewRef)||!['approved','rejected'].includes(outcome))return deny('MODERATION_SCOPE');
@@ -153,7 +153,7 @@ export function openBookExchangeLab({filename,resolveParent,resolveCatalogue,ini
   const other=otherParticipant(s,actorId,k,x);if(!parent(other.school,other.id))return deny('MEETING_SCOPE');
   return {status:'available',meeting:x.meeting?{...x.meeting,proposedByMe:x.meeting.proposerId===actorId&&x.meeting.proposerSchool===s,proposerId:undefined,proposerSchool:undefined}:null,exchangeVersion:x.version,canPlan:x.state==='accepted'&&!openDispute(k,x)};
  },
- planMeeting({schoolId:s,actorId,exchangeSchoolId:k=s,exchangeId,eventId,expectedVersion,action,at,venue}={}){
+ planMeeting({schoolId:s,actorId,exchangeSchoolId:k=s,exchangeId,eventId,expectedVersion,meetingAction:action,at,venue}={}){
   if(![k,exchangeId,eventId].every(id)||!Number.isSafeInteger(expectedVersion)||!['propose','accept','decline','cancel'].includes(action))return deny('MEETING_FORMAT');
   if(action==='propose'&&(!Number.isSafeInteger(at)||!['school_authorized','public_place'].includes(venue)))return deny('MEETING_FORMAT');
   if(action!=='propose'&&(at!==undefined||venue!==undefined))return deny('MEETING_FORMAT');
@@ -203,7 +203,7 @@ export function openBookExchangeLab({filename,resolveParent,resolveCatalogue,ini
  // Internal moderation adapter: only server-resolved moderator, never a parent endpoint.
  reviewExchangeReport({schoolId:k,actor,reportId,expectedVersion,outcome,reviewRef}={}){
   if(!id(k)||!id(actor?.id)||actor.verified!==true||actor.schoolId!==k||actor.role!=='moderator'||!id(reportId)||!id(reviewRef)||!['dismissed','resolved','escalated'].includes(outcome))return deny('MODERATION_SCOPE');
-  return atomic(()=>{const v=read('reports',k,reportId),x=v&&read('exchanges',k,v.exchangeId);if(!v||!x||v.state!=='pending'||v.version!==expectedVersion||[x.proposer,x.recipient].includes(actor.id))return deny('MODERATION_SCOPE');
+  return atomic(()=>{const v=read('reports',k,reportId),x=v?.exchangeId&&read('exchanges',k,v.exchangeId);if(!v||!x||v.state!=='pending'||v.version!==expectedVersion||[x.proposer,x.recipient].includes(actor.id))return deny('MODERATION_SCOPE');
    v.state=outcome==='escalated'?'pending':'closed';v.outcome=outcome;v.version++;v.reviewRef=reviewRef;v.reviewerId=actor.id;v.reviewedAt=clock();save('reports',k,v);return {status:'committed',report:reportView(v)};
   });
  },
