@@ -1,15 +1,20 @@
 package cm.naxa.naxaservices
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import cm.naxa.naxaservices.auth.AuthSession
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 import java.time.Instant
@@ -21,15 +26,17 @@ import java.util.UUID
 
 private fun JSONArray.meetingRows() = (0 until length()).mapNotNull { optJSONObject(it) }
 private fun JSONObject.optional(key:String):String?=if(isNull(key))null else optString(key).takeIf{it.isNotBlank()}
+private data class PendingCalendarExport(val meetingId: String, val revision: Int, val accessToken: String, val wasHost: Boolean, val document: String)
 private val meetingDateFormat=DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")
 private fun meetingDate(s:String)=runCatching{OffsetDateTime.parse(s).atZoneSameInstant(ZoneOffset.ofHours(1)).format(meetingDateFormat)}.getOrDefault("—")
 private fun meetingInstant(s:String)=LocalDateTime.parse(s,meetingDateFormat).toInstant(ZoneOffset.ofHours(1)).toString()
 @Composable
 internal fun InternalMeetingsCard(session:AuthSession,siteId:String){
  if(!BuildConfig.MEETINGS_ENABLED||!rosterAvailable(session.account.businessMode)||siteId.isBlank()||session.requirePasswordChange)return
- key(session.account.organizationId,session.account.memberId,session.deviceId,siteId){
+ key(session.account.organizationId,session.account.memberId,session.account.roleCode,session.deviceId,siteId){
   val latest by rememberUpdatedState(session)
   val scope=rememberCoroutineScope()
+  val context=LocalContext.current
   fun tr(fr:String,en:String,ff:String)=when(session.account.defaultLocale){"en"->en;"ff-CM"->ff;else->fr}
   var meetings by remember{mutableStateOf<List<JSONObject>>(emptyList())}
   var invites by remember{mutableStateOf<List<JSONObject>>(emptyList())}
@@ -42,6 +49,37 @@ internal fun InternalMeetingsCard(session:AuthSession,siteId:String){
   var pendingCreation by remember{mutableStateOf<Pair<String,JSONObject>?>(null)}
   var seriesToCancel by remember{mutableStateOf<String?>(null)}
   var busy by remember{mutableStateOf(false)};var loaded by remember{mutableStateOf(false)};var error by remember{mutableStateOf(false)};var reload by remember{mutableIntStateOf(0)}
+  var calendarExport by remember { mutableStateOf<PendingCalendarExport?>(null) }
+  var calendarSaved by remember { mutableStateOf(false) }
+  val calendarLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/calendar")) { uri ->
+   val pending = calendarExport
+   calendarExport = null
+   if (uri != null && pending != null) {
+    val meeting = meetings.firstOrNull { it.optString("id") == pending.meetingId }
+    val accepted = invites.any { it.optString("meeting_id") == pending.meetingId &&
+        it.optString("member_id") == latest.account.memberId && it.optString("response") == "accepted" }
+    val stillAllowed = if (pending.wasHost) meeting?.optString("host_member_id") == latest.account.memberId else accepted
+    if (!loaded || latest.requirePasswordChange || latest.accessToken != pending.accessToken ||
+        meeting?.optInt("revision") != pending.revision || !stillAllowed) {
+     error = true
+    } else {
+     scope.launch {
+      try {
+       withContext(Dispatchers.IO) {
+        context.contentResolver.openOutputStream(uri, "wt")?.use {
+         it.write(pending.document.toByteArray(Charsets.UTF_8))
+        } ?: error("CALENDAR_EXPORT_UNAVAILABLE")
+       }
+       calendarSaved = true
+      } catch (cancelled: CancellationException) {
+       throw cancelled
+      } catch (_: Exception) {
+       error = true
+      }
+     }
+    }
+   }
+  }
   val languages=linkedMapOf("original" to "Original","fr" to "Français","en" to "English","ff-CM" to "Fulfulde","es" to "Español","it" to "Italiano","zh-CN" to "中文")
   fun status(s:String)=when(s){
    "scheduled"->tr("Programmée","Scheduled","Feewnaama");"open"->tr("Ouverte","Open","Udditaama");"closed"->tr("Terminée","Ended","Timmi");"cancelled"->tr("Annulée","Cancelled","Haaytaama");"accepted"->tr("Acceptée","Accepted","Jaɓaama");"declined"->tr("Refusée","Declined","Salaama");"tentative"->tr("Provisoire","Tentative","Haa jooni");else->tr("En attente","Pending","E fadade")
@@ -75,6 +113,7 @@ internal fun InternalMeetingsCard(session:AuthSession,siteId:String){
     Text(tr("Heure de Douala. Appel audio/vidéo non disponible.","Douala time. Audio/video calling unavailable.","Sahaa Duwaala. Noddaango daande e natal heɓotaako."))
     OutlinedButton(onClick={reload++},enabled=!busy){Text(tr("Actualiser","Refresh","Hesɗitin"))}
     if(error)Text(tr("Réunion ou modification indisponible.","Meeting or change unavailable.","Dental walla baylugol heɓotaako."),color=MaterialTheme.colorScheme.error)
+    if (calendarSaved) Text(tr("Fichier calendrier enregistré.", "Calendar file saved.", "Fiilde kalandiriye danndaama."))
     if(loaded&&(targets.isNotEmpty()||edited!=null)){
      Text(if(edited==null)tr("Programmer","Schedule","Feewnu") else tr("Modifier","Edit","Waylu"))
      if(edited==null){
@@ -108,6 +147,22 @@ internal fun InternalMeetingsCard(session:AuthSession,siteId:String){
      HorizontalDivider()
      val id=m.getString("id");val state=m.getString("status");val host=m.getString("host_member_id")==session.account.memberId;val own=invites.firstOrNull{it.getString("meeting_id")==id&&it.getString("member_id")==session.account.memberId}
      Text(m.getString("title"),fontWeight=FontWeight.Bold);Text(meetingDate(m.getString("scheduled_at"))+" · "+m.optInt("duration_minutes",30)+" min · "+status(state));m.optional("agenda")?.let{Text(it)};if(m.optInt("series_occurrence",0)>0)Text(tr("Réunion récurrente","Recurring meeting","Dental yaltindetee")+" · "+m.optInt("series_occurrence"))
+     if ((host || own?.optString("response") == "accepted") && state in listOf("scheduled", "cancelled")) {
+      OutlinedButton(enabled = loaded && !busy && calendarExport == null, onClick = {
+       try {
+        calendarSaved = false
+        error = false
+        val revision = m.getInt("revision")
+        val document = meetingCalendarFile(id, m.getString("title"), OffsetDateTime.parse(m.getString("scheduled_at")).toInstant(),
+            m.getInt("duration_minutes"), revision, cancelled = state == "cancelled")
+        calendarExport = PendingCalendarExport(id, revision, latest.accessToken, host, document)
+        calendarLauncher.launch("naxa-meeting-$id.ics")
+       } catch (_: Exception) {
+        calendarExport = null
+        error = true
+       }
+      }) { Text(tr("Exporter au calendrier", "Export to calendar", "Yaltin e kalandiriye")) }
+     }
      if(host&&state=="scheduled"){
       OutlinedButton(onClick={edited=m;post=m.optional("workstation_id")?:"";selected=invites.filter{it.getString("meeting_id")==id&&it.getString("member_id")!=session.account.memberId&&targets.any{t->t.getString("member_id")==it.getString("member_id")&&(t.optional("workstation_id")?:"")==post}}.map{it.getString("member_id")}.toSet();title=m.getString("title");whenAt=meetingDate(m.getString("scheduled_at"));agenda=m.optString("agenda");duration=m.optInt("duration_minutes",30).toString()},enabled=!busy){Text(tr("Modifier","Edit","Waylu"))}
       Button(onClick={transition(m,"open")},enabled=!busy){Text(tr("Ouvrir (sans appel)","Open (no call)","Uddit dental"))}
