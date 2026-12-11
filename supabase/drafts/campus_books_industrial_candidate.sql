@@ -109,4 +109,18 @@ CREATE INDEX books_photo_offer ON campus_books_candidate.ledger(school_id,(body:
 CREATE INDEX books_notice_watch ON campus_books_candidate.ledger(school_id,recipient,(body::jsonb->>'watchId')) WHERE kind='notices';
 CREATE INDEX books_notice_offer ON campus_books_candidate.ledger(school_id,(body::jsonb->>'offerSchoolId'),(body::jsonb->>'offerId')) WHERE kind='notices';
 CREATE INDEX books_notice_recipient ON campus_books_candidate.ledger(school_id,recipient,record_id) WHERE kind='notices';
+
+-- Supabase may install explicit default privileges for API roles. Do not rely only on PUBLIC.
+DO $ DECLARE api_role text; BEGIN
+ FOREACH api_role IN ARRAY ARRAY['anon','authenticated','service_role'] LOOP
+  IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname=api_role) THEN
+   EXECUTE format('REVOKE ALL ON SCHEMA campus_books_candidate FROM %I',api_role);
+   EXECUTE format('REVOKE ALL ON ALL TABLES IN SCHEMA campus_books_candidate FROM %I',api_role);
+   EXECUTE format('REVOKE ALL ON ALL FUNCTIONS IN SCHEMA campus_books_candidate FROM %I',api_role);
+   IF has_schema_privilege(api_role,'campus_books_candidate','USAGE') OR EXISTS(SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='campus_books_candidate' AND c.relkind='r' AND has_table_privilege(api_role,c.oid,'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER')) OR has_function_privilege(api_role,'campus_books_candidate.in_scope(uuid)','EXECUTE') THEN
+    RAISE EXCEPTION 'CAMPUS_BOOKS_INHERITED_API_GRANT: %',api_role;
+   END IF;
+  END IF;
+ END LOOP;
+END $;
 COMMIT;
