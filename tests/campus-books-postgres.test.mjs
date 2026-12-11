@@ -240,6 +240,26 @@ test('PostgreSQL authoritative ledger: default deny, approved catalogue, cross-s
   assert.equal((await go(B,'planMeeting',{exchangeId:mExchange,eventId:id(3310),expectedVersion:3,meetingAction:'cancel'})).meetingState,'cancelled');
   assert.equal((await inspect(b,'offers',mOffer)).state,'reserved');
   console.log('BOOKS_LISTING_MEETING PASS local suspension, independent appeal, bilateral meeting, replay, no release');
+  // Partial barter: exact subset and explicit counterparty consent, never implicit release.
+  const second=id(3320),third=id(3321),left=id(3322),right=id(3323),partialExchange=id(3324);
+  await pool.query("INSERT INTO campus_books_candidate.catalogue(school_id,year_id,id,title,grade,subject,edition,approved) VALUES($1,$2,$3,'Livre complémentaire','4e','math','2026',true),($1,$2,$4,'Livre restant','4e','math','2026',true)",[b,year,second,third]);
+  const item=k=>({catalogueId:k,condition:'good',annotated:false,missingPages:false});
+  assert.equal((await go(B2,'publish',{offer:{id:left,yearId:year,mode:'barter',allowPartial:true,items:[item(second),item(third)],wanted:[bookB]}})).status,'committed');
+  assert.equal((await go(B,'publish',{offer:{id:right,yearId:year,mode:'barter',allowPartial:true,items:[item(bookB)],wanted:[second]}})).status,'committed');
+  const selection={own:[second],other:[bookB]},partialArgs={exchangeId:partialExchange,ownOfferId:left,otherOfferId:right,partial:selection};
+  assert.equal((await go(B2,'propose',{...partialArgs,partial:{own:[third],other:[bookB]}})).status,'rejected');
+  assert.equal((await go(B2,'propose',partialArgs)).exchange.partial.own[0],second);
+  assert.equal((await go(B2,'propose',partialArgs)).replayed,true);
+  const acceptPartial={exchangeId:partialExchange,event:{id:id(3325),action:'accept',expectedVersion:0}};
+  assert.equal((await go(B,'transition',acceptPartial)).status,'rejected');
+  assert.equal((await go(B,'transition',{...acceptPartial,event:{...acceptPartial.event,partialConsent:selection}})).exchange.state,'accepted');
+  assert.equal((await inspect(b,'offers',left)).state,'reserved');
+  assert.equal((await go(B2,'transition',{exchangeId:partialExchange,event:{id:id(3326),action:'confirm_handover',expectedVersion:1}})).status,'committed');
+  assert.equal((await go(B,'transition',{exchangeId:partialExchange,event:{id:id(3327),action:'confirm_handover',expectedVersion:2}})).exchange.state,'completed');
+  const disposition=(await inspect(b,'offers',left)).partialDisposition;
+  assert.deepEqual(disposition,{transferred:[second],remaining:[third],relistRequired:true});
+  assert.equal((await inspect(b,'offers',left)).state,'exchanged');
+  console.log('BOOKS_PARTIAL_BARTER PASS explicit subset, bilateral consent, reservation, handover and remainder');
   // End-to-end operational composition on isolated PostgreSQL only.
   const keyId=id(3100),keypair=generateKeyPairSync('ed25519'),now=Date.now();
   const sourceDoc={purpose:'campus237.books.approved-source.v1',schoolId:c,sourceRef,keyId,organizationId:org,issuedAt:now-1000,expiresAt:now+600000,snapshot:{complete:true,sourceRef,revision:3,school:{schoolId:c,organizationId:org,networkEnabled:false,peers:[]},parents:[buyer,seller].map(actorId=>({schoolId:c,actorId,childRef:id(21),active:true,adultVerified:true,expiresAt:now+600000})),years:[{schoolId:c,id:year,label:'2026/2027',approved:true}],books:[{schoolId:c,yearId:year,id:bookA,title:'Manuel',grade:'4e',subject:'math',edition:'2026',author:'Auteur test',publisher:'Éditeur test',approved:true,equivalenceApproved:false}]}};
