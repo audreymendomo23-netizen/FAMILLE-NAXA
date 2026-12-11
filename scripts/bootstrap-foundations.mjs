@@ -8,6 +8,15 @@ if (existsSync(join(process.cwd(), "apps/android/zipple/src/main/java/cm/naxa/zi
 }
 
 
+// Only the historical disposable preview uses the proven API 35 / Gradle 8.7 profile.
+const legacyCi = process.env.GITHUB_ACTIONS === "true" && process.argv.includes("--legacy-ci-preview");
+const androidProfile = legacyCi ? {
+ sdk:35,gradle:"8.7",sha:"544c35d6bd849ae8a5ed0bcea39ba677dc40f49df7d1835561582da2009b961d",
+ agp:"8.6.1",kotlin:"2.0.20",compose:"2024.10.01",activity:"1.9.3",room:"2.6.1",work:"2.9.1",datastore:"1.1.1"
+} : {
+ sdk:37,gradle:"9.5.0",sha:"553c78f50dafcd54d65b9a444649057857469edf836431389695608536d6b746",
+ agp:"9.3.1",kotlin:"2.4.21",compose:"2026.09.00",activity:"1.13.0",room:"2.8.5",work:"2.12.0",datastore:"1.2.0"
+};
 const apps = [
   ["kiosko", "Kiosko", "K"], ["bootik", "Bootik", "B"], ["zipple", "Zipple", "Z"],
   ["naxa-services", "NAXA Services", "NS"], ["cotiz", "CotiZ", "C"],
@@ -53,23 +62,21 @@ put("gradle.properties", lines([
   "org.gradle.caching=true",
   "android.useAndroidX=true",
   "kotlin.code.style=official",
-  "# AGP 9.3 enables built-in Kotlin; this transitional baseline uses KGP 2.4.21 explicitly.",
-  "android.builtInKotlin=false",
-  "android.newDsl=false",
+  ...(!legacyCi ? ["# AGP 9.3 uses explicit Kotlin in this template.", "android.builtInKotlin=false", "android.newDsl=false"] : []),
 ]));
 put("gradle/libs.versions.toml", lines([
   "[versions]",
-  'agp = "9.3.1"',
-  'kotlin = "2.4.21"',
-  'compose-bom = "2026.09.00"',
-  'activity-compose = "1.13.0"',
-  'room = "2.8.5"',
-  'work-manager = "2.12.0"',
+  'agp = "' + androidProfile.agp + '",
+  'kotlin = "' + androidProfile.kotlin + '",
+  'compose-bom = "' + androidProfile.compose + '",
+  'activity-compose = "' + androidProfile.activity + '",
+  'room = "' + androidProfile.room + '",
+  'work-manager = "' + androidProfile.work + '",
   'core-ktx = "1.15.0"',
   'biometric = "1.1.0"',
   'fragment-ktx = "1.8.5"',
   'security-crypto = "1.1.0-alpha06"',
-  'datastore = "1.2.0"',
+  'datastore = "' + androidProfile.datastore + '",
   'junit = "4.13.2"',
   'androidx-junit = "1.2.1"',
   'espresso = "3.6.1"',
@@ -119,8 +126,8 @@ put("gradle/libs.versions.toml", lines([
 put("gradle/wrapper/gradle-wrapper.properties", lines([
   "distributionBase=GRADLE_USER_HOME",
   "distributionPath=wrapper/dists",
-  "distributionUrl=https\\://services.gradle.org/distributions/gradle-9.5.0-bin.zip",
-  "distributionSha256Sum=553c78f50dafcd54d65b9a444649057857469edf836431389695608536d6b746",
+  "distributionUrl=https\\://services.gradle.org/distributions/gradle-" + androidProfile.gradle + "-bin.zip",
+  "distributionSha256Sum=" + androidProfile.sha,
   "networkTimeout=10000",
   "validateDistributionUrl=true",
   "zipStoreBase=GRADLE_USER_HOME",
@@ -186,7 +193,7 @@ put("packages/core-android/build.gradle.kts", lines([
   "plugins { alias(libs.plugins.android.library); alias(libs.plugins.kotlin.android) }",
   "android {",
   '    namespace = "cm.naxa.core"',
-  "    compileSdk = 37",
+  "    compileSdk = " + androidProfile.sdk,
   "    defaultConfig { minSdk = 26 }",
   "    compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }",
   '    kotlinOptions { jvmTarget = "17" }',
@@ -307,11 +314,11 @@ for (const [id, label, acronym] of apps) {
     "}",
     "android {",
     '    namespace = "' + ns + '"',
-    "    compileSdk = 37",
+    "    compileSdk = " + androidProfile.sdk,
     "    defaultConfig {",
     '        applicationId = "' + ns + '"',
     "        minSdk = 26",
-    "        targetSdk = 37",
+    "        targetSdk = " + androidProfile.sdk,
     "        versionCode = 1",
     '        versionName = "0.1.0"',
     '        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"',
