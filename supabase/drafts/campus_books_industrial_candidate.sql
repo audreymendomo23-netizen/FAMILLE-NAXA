@@ -97,4 +97,16 @@ CREATE INDEX books_grants_active ON campus_books_candidate.parent_grants
  (school_id,actor_id,expires_at) WHERE active AND adult_verified;
 CREATE INDEX books_catalogue_approved ON campus_books_candidate.catalogue
  (school_id,year_id,id) WHERE approved;
+
+-- Targeted transaction dependencies; indexes are restricted to the relevant ledger kinds.
+CREATE INDEX books_offer_owner ON campus_books_candidate.ledger(school_id,(body::jsonb->>'ownerId'),record_id) WHERE kind='offers';
+CREATE INDEX books_watch_year ON campus_books_candidate.ledger(school_id,(body::jsonb->>'yearId'),record_id) WHERE kind='watches' AND body::jsonb->>'active'='true';
+CREATE INDEX books_watch_actor ON campus_books_candidate.ledger(school_id,(body::jsonb->>'actorId'),record_id) WHERE kind='watches' AND body::jsonb->>'active'='true';
+CREATE INDEX books_exchange_proposer ON campus_books_candidate.ledger(school_id,(body::jsonb->>'proposer')) WHERE kind='exchanges';
+CREATE INDEX books_exchange_recipient ON campus_books_candidate.ledger(school_id,(body::jsonb->>'recipient')) WHERE kind='exchanges';
+CREATE INDEX books_exchange_related ON campus_books_candidate.ledger(school_id,kind,(body::jsonb->>'exchangeId')) WHERE kind IN ('messages','reports');
+CREATE INDEX books_photo_offer ON campus_books_candidate.ledger(school_id,(body::jsonb->>'offerId')) WHERE kind='photos';
+CREATE INDEX books_notice_watch ON campus_books_candidate.ledger(school_id,recipient,(body::jsonb->>'watchId')) WHERE kind='notices';
+CREATE INDEX books_notice_offer ON campus_books_candidate.ledger(school_id,(body::jsonb->>'offerSchoolId'),(body::jsonb->>'offerId')) WHERE kind='notices';
+CREATE INDEX books_notice_recipient ON campus_books_candidate.ledger(school_id,recipient,record_id) WHERE kind='notices';
 COMMIT;
