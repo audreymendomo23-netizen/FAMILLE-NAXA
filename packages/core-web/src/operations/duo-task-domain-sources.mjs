@@ -1,3 +1,4 @@
+import {createDuoEpisodeReaders} from './duo-task-episode-postgres.mjs';
 import {createDuoTaskReferenceProvider} from './duo-task-reference-provider.mjs';
 const uuid=x=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(x);
 const same=(s,x)=>['appId','organizationId','siteId'].every(k=>s[k]===x?.[k]);
@@ -34,7 +35,7 @@ export function createDuoDomainSourceReader({readers,readStaff,readEvidence,dead
    if(!r)continue;
    if(!same(scope,r)||r.id!==id||r.domain!==domain||r.committed!==true||r.verified!==true||!Number.isSafeInteger(r.sourceVersion)||r.sourceVersion<0||!r.record||typeof r.record!=='object')throw Error('SOURCE_SCOPE');
    const open=isOpen(r.record),closed=r.closed===true;if(open===closed)throw Error('SOURCE_STATE');
-   const dueAt=domain==='library_return'?r.record.dueAt:await deadline({scope,domain,id,record:r.record});
+   const dueAt=domain==='library_return'?r.record.dueAt:r.dueAt!==undefined?r.dueAt:await deadline({scope,domain,id,record:r.record});
    if(!Number.isSafeInteger(dueAt)||dueAt<0)throw Error('DEADLINE_CONFIGURATION');
    candidates.push({...scope,id,kind:domain,verified:true,committed:true,sourceVersion:r.sourceVersion,state:open?'requires_action':'withdrawn',dueAt});
   }
@@ -74,8 +75,8 @@ export function createDuoCommittedCoreReaders(){
  }}
  };
 }
-export function createDuoOperationalTaskProvider({pool,readers={},readStaff,readEvidence,deadline}={}){
- const core=createDuoCommittedCoreReaders();
- const merged=Object.fromEntries(Object.keys(rules).map(app=>[app,{...core[app],...readers[app]}]));
+export function createDuoOperationalTaskProvider({pool,readers={},enableEpisodeProjection=false,readStaff,readEvidence,deadline}={}){
+ const core=createDuoCommittedCoreReaders(),episodes=enableEpisodeProjection?createDuoEpisodeReaders():{};
+ const merged=Object.fromEntries(Object.keys(rules).map(app=>[app,{...core[app],...episodes[app],...readers[app]}]));
  return createDuoTaskReferenceProvider({pool,readVerifiedReference:createDuoDomainSourceReader({readers:merged,readStaff,readEvidence,deadline})});
 }
