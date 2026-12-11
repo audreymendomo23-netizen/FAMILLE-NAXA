@@ -1,3 +1,7 @@
+# MANDAT DIRECTEUR ACTIF — ANDROID NATIF UNIQUEMENT (11/12/2026)
+
+Le mandat propriétaire du 11/12/2026 exclut définitivement Web/PWA des travaux et recettes futurs sauf nouveau mandat explicite. Les exigences métier, sécurité, science, données, accessibilité FR/EN et endurance restent applicables à Android; les passages historiques Web/PWA sont conservés comme archive et ne créent aucune obligation active. Navigation validée : Accueil, Exploitation, Marché, Assistant; boutons d'options, menus Bento et écran dédié; quatre actions rapides raccordées. La matrice CL02 v2 fait foi pour le périmètre de qualification Android seul (76 exigences, 684 emplacements de preuve, aucun vert automatique).
+
 # AGRICOLTE (anciennement KULTIVA) — Cahier des charges directeur 360° v0.5
 Date : 2026-12-09. Branche dédiée : work/kultiva. Nom commercial AGRICOLTE validé par le propriétaire le 09/12/2026. KULTIVA est l'ancien nom de travail; identifiants techniques conservés provisoirement. Source : CDC 360 v0.1 (16 pages, 09/12/2026) et direction UX explicite du propriétaire. [V] validé par demande, [P] proposition à qualifier, [O] ouvert. Ce texte fixe les exigences, pas leur état de livraison.
 

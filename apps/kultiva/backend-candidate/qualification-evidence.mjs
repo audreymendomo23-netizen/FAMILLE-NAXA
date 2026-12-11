@@ -25,22 +25,24 @@ const scenarios=['nominal','negative','boundary','role'];
 const evidenceOK=(x,sha)=>x?.sha===sha&&x?.verdict==='pass'&&hex(x?.artifactSha256,64)&&label(x?.reference)&&label(x?.reviewer)&&x?.independentReview===true;
 export function individualQualificationStructure({sha,matrix,evidence=[]}={}){
  if(!hex(sha,40)||!Array.isArray(matrix?.requirements)||matrix.requirements.length!==76||new Set(matrix.requirements.map(x=>x?.id)).size!==76||matrix.requirements.some(x=>!label(x?.id)||!label(x?.closureReview?.criteriaToDemonstrate))||!Array.isArray(evidence))throw Error('INVALID_CL02_INVENTORY');
+ const platforms=matrix.activePlatforms===undefined?['web','android']:matrix.activePlatforms;
+ if(!Array.isArray(platforms)||platforms.join(',')!=='android'&&platforms.join(',')!=='web,android'||matrix.activePlatforms!==undefined&&matrix.version!==2)throw Error('INVALID_CL02_PLATFORM_SCOPE');
  const rows=matrix.requirements.map(req=>{
  const missing=[];
  for(const gate of gates){
  const entries=evidence.filter(x=>x?.id===req.id&&x?.gate===gate);
  if(gate==='G1'){
- for(const platform of ['web','android'])for(const scenario of scenarios){
+ for(const platform of platforms)for(const scenario of scenarios){
  const found=entries.filter(x=>x.platform===platform&&x.scenario===scenario);
  if(found.length!==1||!evidenceOK(found[0],sha)||found[0].allContractSubcriteriaReviewed!==true)missing.push(gate+':'+platform+':'+scenario);
  }
  }else if(gate==='G2'){
- for(const platform of ['web','android']){
+ for(const platform of platforms){
  const found=entries.filter(x=>x.platform===platform);
  if(found.length!==1||!evidenceOK(found[0],sha)||found[0].report?.platform!==platform||offlineEnduranceStructure(sha,found[0].report).missing.length)missing.push(gate+':'+platform);
  }
  }else if(gate==='G3'){
- for(const platform of ['web','android']){
+ for(const platform of platforms){
  const found=entries.filter(x=>x.platform===platform);
  if(found.length!==1||!evidenceOK(found[0],sha)||found[0].languages?.includes('FR')!==true||found[0].languages?.includes('EN')!==true||found[0].accessibilityVerified!==true||found[0].text200Verified!==true||found[0].businessUIVerified!==true)missing.push(gate+':'+platform);
  }

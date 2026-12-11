@@ -33,6 +33,8 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -162,14 +164,14 @@ class MainActivity : ComponentActivity() {
                 if(enlargedText) Column(Modifier.navigationBarsPadding()) {
                     labels.indices.chunked(2).forEach { group ->
                         NavigationBar(windowInsets=WindowInsets(0,0,0,0)) {
-                            group.forEach { index -> NavigationBarItem(selected == index, { selected = index }, { Icon(icons[index], null) }, label = { Text(labels[index]) }) }
+                            group.forEach { index -> NavigationBarItem(selected == index, { selected = index }, { Icon(icons[index], null) }, modifier=Modifier.semantics{contentDescription="Onglet "+labels[index]}, label = { Text(labels[index]) }) }
                         }
                     }
-                } else NavigationBar { labels.forEachIndexed { index, label -> NavigationBarItem(selected == index, { selected = index }, { Icon(icons[index], null) }, label = { Text(label) }) } }
+                } else NavigationBar { labels.forEachIndexed { index, label -> NavigationBarItem(selected == index, { selected = index }, { Icon(icons[index], null) }, modifier=Modifier.semantics{contentDescription="Onglet "+label}, label = { Text(label) }) } }
             } }
         ) { padding ->
             Row(Modifier.fillMaxSize().padding(padding)) {
-                if (wide) NavigationRail { labels.forEachIndexed { index, label -> NavigationRailItem(selected == index, { selected = index }, { Icon(icons[index], null) }, label = { Text(label) }) } }
+                if (wide) NavigationRail { labels.forEachIndexed { index, label -> NavigationRailItem(selected == index, { selected = index }, { Icon(icons[index], null) }, modifier=Modifier.semantics{contentDescription="Onglet "+label}, label = { Text(label) }) } }
                 Box(Modifier.weight(1f).fillMaxHeight()) {
                     holder.SaveableStateProvider(selected) {
                         NavDisplay(backStack = stack, onBack = { if (stack.size > 1) stack.removeAt(stack.lastIndex) },

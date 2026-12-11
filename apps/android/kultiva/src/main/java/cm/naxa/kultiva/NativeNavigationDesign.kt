@@ -1,6 +1,20 @@
 package cm.naxa.kultiva
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.runtime.produceState
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import android.graphics.BitmapFactory
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -71,9 +85,10 @@ object AgrNavigation {
             options.chunked(columns).forEach{line->
                 Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(10.dp)){
                     line.forEach{o->
-                        Card(onClick={open(o.route)},modifier=Modifier.weight(1f).heightIn(min=126.dp),shape=RoundedCornerShape(22.dp),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.surface),border=androidx.compose.foundation.BorderStroke(1.dp,MaterialTheme.colorScheme.outlineVariant)){
+                        Card(onClick={open(o.route)},modifier=Modifier.weight(1f).heightIn(min=126.dp).semantics{contentDescription="Ouvrir "+o.title},shape=RoundedCornerShape(22.dp),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.surface),border=androidx.compose.foundation.BorderStroke(1.dp,MaterialTheme.colorScheme.outlineVariant)){
                             Column(Modifier.fillMaxWidth().padding(14.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
-                                Box(Modifier.size(44.dp).background(o.tint.copy(alpha=.13f),RoundedCornerShape(14.dp)),contentAlignment=Alignment.Center){Icon(o.icon,null,tint=o.tint,modifier=Modifier.size(24.dp))}
+                                val tint=if(isSystemInDarkTheme())lerp(o.tint,Color.White,.55f) else o.tint
+                                Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=Alignment.CenterVertically){Box(Modifier.size(44.dp).background(tint.copy(alpha=.15f),RoundedCornerShape(14.dp)),contentAlignment=Alignment.Center){Icon(o.icon,null,tint=tint,modifier=Modifier.size(24.dp))};Icon(Icons.Default.KeyboardArrowRight,null,tint=MaterialTheme.colorScheme.onSurfaceVariant)}
                                 Text(o.title,style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold)
                                 Text(o.subtitle,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
                             }
@@ -92,8 +107,17 @@ object AgrNavigation {
     }
 }
 @Composable fun AgrHero(){
-    Box(Modifier.fillMaxWidth().background(Brush.linearGradient(listOf(Color(0xFF123D2B),Color(0xFF28764C),Color(0xFF74A85D))),RoundedCornerShape(28.dp)).padding(22.dp)){
-        Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
+    val context=LocalContext.current
+    val photo=produceState<ImageBitmap?>(null,context){
+        value=withContext(Dispatchers.IO){
+            try{context.assets.open("agricolte_hero.jpg").use{input->BitmapFactory.decodeStream(input,null,BitmapFactory.Options().apply{inSampleSize=2})?.asImageBitmap()}}
+            catch(_:java.io.IOException){null}
+        }
+    }
+    Box(Modifier.fillMaxWidth().heightIn(min=204.dp).clip(RoundedCornerShape(28.dp)).background(Brush.linearGradient(listOf(Color(0xFF123D2B),Color(0xFF28764C),Color(0xFF74A85D))))){
+        photo.value?.let{Image(bitmap=it,contentDescription="Photo agricole",contentScale=ContentScale.Crop,modifier=Modifier.matchParentSize())}
+        Box(Modifier.matchParentSize().background(Brush.verticalGradient(listOf(Color(0x99102E20),Color(0xE6102E20)))))
+        Column(Modifier.fillMaxWidth().padding(22.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
             Text("AGRICOLTE",style=MaterialTheme.typography.labelLarge,color=Color(0xFFCCEDCB))
             Text("Mon agriculture,\nmon avenir.",style=MaterialTheme.typography.headlineMedium,fontWeight=FontWeight.Bold,color=Color.White)
             Text("Pilotez votre activité agricole.",color=Color(0xFFE8F3E4),style=MaterialTheme.typography.bodyMedium)

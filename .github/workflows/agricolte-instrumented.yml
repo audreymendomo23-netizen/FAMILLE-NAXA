@@ -217,7 +217,7 @@ jobs:
           adb_bounded 600s shell am instrument -w -r cm.naxa.kultiva.test/androidx.test.runner.AndroidJUnitRunner | tee /tmp/agricolte-instrumentation.txt
           count="$(sed -nE 's/^OK \(([0-9]+) tests?\).*/\1/p' /tmp/agricolte-instrumentation.txt | tail -n 1)"
           # Three Room recipes and one enlarged-text accessibility-tree recipe must execute.
-          if ! [[ "$count" =~ ^[0-9]+$ ]] || (( count < 4 )); then echo "Insufficient completed tests: $count"; exit 1; fi
+          if ! [[ "$count" =~ ^[0-9]+$ ]] || (( count < 5 )); then echo "Insufficient completed tests: $count"; exit 1; fi
           if grep -Eq 'FAILURES!!!|INSTRUMENTATION_FAILED|INSTRUMENTATION_ABORTED|shortMsg=' /tmp/agricolte-instrumentation.txt; then exit 1; fi
           # A numerical count alone cannot establish that every named recipe ran.
           python3 - /tmp/agricolte-instrumentation.txt <<'PY'
@@ -229,6 +229,7 @@ jobs:
               ("cm.naxa.kultiva.RoomFarmRepositoryTest", "hundredPersistedCommandsReopenConflictAndBackup"),
               ("cm.naxa.kultiva.RoomFarmRepositoryTest", "migrationPersistenceScopeAndStaleWrite"),
               ("cm.naxa.kultiva.LargeTextNavigationTest", "navigationAt200PercentThroughAccessibilityTree"),
+              ("cm.naxa.kultiva.LargeTextNavigationTest", "visualMenusAndBackNavigation"),
           }
           fields = {}
           passed = set()
@@ -254,12 +255,18 @@ jobs:
           PY
           # Never repair connectivity after a test run: any drift invalidates it.
           assert_offline after-tests
+          for shot in agricolte-home agricolte-doctor-menu; do
+            adb_bounded 20s exec-out run-as cm.naxa.kultiva cat "files/$shot.png" > "/tmp/$shot.png"
+            test -s "/tmp/$shot.png"
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: agricolte-instrumented-reports
           path: |
             /tmp/agricolte-instrumentation.txt
+            /tmp/agricolte-home.png
+            /tmp/agricolte-doctor-menu.png
             /tmp/agricolte-emulator.log
             /tmp/agricolte-logcat.txt
             /tmp/agricolte-connectivity.txt

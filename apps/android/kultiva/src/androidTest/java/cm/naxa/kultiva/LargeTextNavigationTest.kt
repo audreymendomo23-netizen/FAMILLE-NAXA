@@ -1,6 +1,8 @@
 package cm.naxa.kultiva
 
 import android.content.Intent
+import android.graphics.Bitmap
+import java.io.File
 import android.os.ParcelFileDescriptor
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityNodeInfo
@@ -60,14 +62,14 @@ class LargeTextNavigationTest {
                 val limit=SystemClock.elapsedRealtime()+10000
                 while(activity.resources.configuration.fontScale<1.99f && SystemClock.elapsedRealtime()<limit)SystemClock.sleep(200)
                 assertTrue("Activity did not receive 200% font setting",activity.resources.configuration.fontScale>=1.99f)
-                waitFor("Aujourd’hui")
-                waitFor("Exploitation")
-                waitFor("Marché")
-                waitFor("Assistant")
-                activate("Exploitation");waitFor("Mon exploitation")
-                activate("Marché");waitFor("Marché agricole")
-                activate("Assistant");waitFor("AGRICOLTE — Assistant")
-                activate("Aujourd’hui");waitFor("Bonjour, cultivateur")
+                waitFor("Onglet Accueil")
+                waitFor("Onglet Exploitation")
+                waitFor("Onglet Marché")
+                waitFor("Onglet Assistant")
+                activate("Onglet Exploitation");waitFor("Mon exploitation")
+                activate("Onglet Marché");waitFor("Marché agricole")
+                activate("Onglet Assistant");waitFor("Assistant agricole")
+                activate("Onglet Accueil");waitFor("Mon agriculture, mon avenir.")
             }finally{instrumentation.runOnMainSync{activity.finish()}}
         }finally{
             val scale=original.toFloatOrNull()
@@ -75,4 +77,47 @@ class LargeTextNavigationTest {
             else shell("settings delete system font_scale")
         }
     }
+    private fun screenshot(name:String){
+        val bitmap=automation.takeScreenshot()?:throw AssertionError("Screenshot unavailable")
+        val ctx=instrumentation.targetContext
+        File(ctx.filesDir,name+".png").outputStream().use{assertTrue(bitmap.compress(Bitmap.CompressFormat.PNG,100,it))}
+        bitmap.recycle()
+    }
+    @Test fun visualMenusAndBackNavigation(){
+        val original=shell("settings get system font_scale")
+        val ctx=instrumentation.targetContext
+        try{
+            shell("settings put system font_scale 1.0")
+            val activity=instrumentation.startActivitySync(Intent(ctx,MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+            try{
+                waitFor("Mon agriculture, mon avenir.")
+                // The packaged asset must be decodable, not a decorative placeholder.
+                ctx.assets.open("agricolte_hero.jpg").use{input->
+                    val o=android.graphics.BitmapFactory.Options().apply{inJustDecodeBounds=true}
+                    android.graphics.BitmapFactory.decodeStream(input,null,o)
+                    assertTrue("HD hero required",o.outWidth>=1280&&o.outHeight>=720)
+                }
+                waitFor("Photo agricole")
+                screenshot("agricolte-home")
+                activate("Onglet Assistant");waitFor("Assistant agricole")
+                activate("Ouvrir Doctor IA");waitFor("Ouvrir Observations")
+                screenshot("agricolte-doctor-menu")
+                activate("Ouvrir Observations");waitFor("Choisir le cycle")
+                activate("Retour");waitFor("Ouvrir Observations")
+                activate("Retour");waitFor("Assistant agricole")
+                activate("Onglet Exploitation");waitFor("Mon exploitation")
+                activate("Ouvrir Parcelles & cultures");waitFor("Créer une exploitation")
+                activate("Retour");waitFor("Mon exploitation")
+                activate("Onglet Marché");waitFor("Marché agricole")
+                activate("Ouvrir Vendre");waitFor("Lots disponibles")
+                activate("Retour");waitFor("Marché agricole")
+                activate("Onglet Accueil");waitFor("Mon agriculture, mon avenir.")
+            }finally{instrumentation.runOnMainSync{activity.finish()}}
+        }finally{
+            val scale=original.toFloatOrNull()
+            if(scale!=null&&scale.isFinite()&&scale>0f)shell("settings put system font_scale "+scale)
+            else shell("settings delete system font_scale")
+        }
+    }
+
 }
