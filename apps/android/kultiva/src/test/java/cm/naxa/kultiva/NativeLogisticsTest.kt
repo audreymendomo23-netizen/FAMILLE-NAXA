@@ -17,6 +17,7 @@ class NativeLogisticsTest {
  val receive=go.copy(id="receive",type="received",expectedVersion=2,date="2026-12-03")
  assertNull(Agriculture.apply(s,receive).state)
  s=s.copy(orders=s.orders.map{it.copy(state="delivered")})
+ val held=s.copy(nativeRecalls=listOf(NativeRecallRecord("hold","f","h","2026-12-03","H","Contrôle")));assertNull(Agriculture.apply(held,receive).state);assertEquals("dispatched",held.nativeTransports.first().status)
  s=Agriculture.apply(s,receive).state!!;assertEquals("received",s.nativeTransports.first().status)
  assertEquals(s,Json.decodeFromString<FarmState>(Json.encodeToString(s)))
  }

@@ -19,6 +19,7 @@ class NativeDeliveryRecallTest{
   assertEquals(mapOf("RECEIVABLE" to "1000","SALES" to "-1000"),NativeLedger.balances(s,"f"))
   val recall=FarmCommand("r","recall.hold","f","r",lotId="h",date="2026-12-03",name="Contrôle qualité",reference="R")
   assertNull(Agriculture.apply(s,recall.copy(farmId="g")).state);add(recall)
+  val twin=checkNotNull(Commerce.twin(s,"f"));assertEquals(1,twin.blockedReservedOrders);assertEquals("Examiner les commandes bloquées par un rappel",twin.next);assertEquals(0,Commerce.twin(s,"g")!!.blockedReservedOrders)
   assertEquals(0L,Commerce.availableLot(s,"f","h"));assertEquals(0L,Commerce.availableOffer(s,s.offers.first()))
   assertNull(Agriculture.apply(s,FarmCommand("d2","order.partial","f","b",quantity=4000,reference="D2",expectedVersion=2)).state)
   assertNull(Agriculture.apply(s,FarmCommand("batch","factory.batch.create","f","batch",lotId="h",name="Farine",date="2026-12-03",reference="B",studioValue=100,studioSecond=90)).state)

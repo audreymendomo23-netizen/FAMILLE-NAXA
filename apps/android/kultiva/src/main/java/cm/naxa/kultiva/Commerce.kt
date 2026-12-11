@@ -9,7 +9,7 @@ import java.math.BigInteger
 @Serializable data class NativeDeliveryPart(val quantityG:Long,val amountXaf:Long,val reference:String)
 data class TwinEnvironment(val metric:String,val unit:String,val source:String,val count:Int,val declaredTotal:String)
 data class TwinCrossWave(val counts:Map<String,Int>,val environment:List<TwinEnvironment>,val verified:Boolean=false)
-data class FarmTwinSnapshot(val plots:Int,val activeCycles:Int,val unallocatedHarvestG:String,val reservedOrders:Int,val deliveredOrders:Int,val deliveredValueXaf:String,val next:String,val crossWave:TwinCrossWave=TwinCrossWave(emptyMap(),emptyList()))
+data class FarmTwinSnapshot(val plots:Int,val activeCycles:Int,val unallocatedHarvestG:String,val reservedOrders:Int,val deliveredOrders:Int,val deliveredValueXaf:String,val next:String,val crossWave:TwinCrossWave=TwinCrossWave(emptyMap(),emptyList()),val blockedReservedOrders:Int=0)
 object Commerce {
     private val max=BigInteger.valueOf(9007199254740991L)
     private val thousand=BigInteger.valueOf(1000)
@@ -128,7 +128,8 @@ object Commerce {
         val available=sum(harvests.mapNotNull{availableLot(s,farmId,it.id)})
         val reserved=s.orders.count{it.farmId==farmId&&it.state in setOf("reserved","partial")}
         val delivered=s.orders.filter{it.farmId==farmId&&deliveredG(it)>0}
-        val next=when{plots==0->"Créer une parcelle";active==0&&harvests.isEmpty()->"Ouvrir un cycle";reserved>0->"Préparer la livraison réservée";available.signum()>0->"Préparer une offre de récolte";else->"Mettre à jour le journal agricole"}
-        return FarmTwinSnapshot(plots,active,available.toString(),reserved,delivered.size,sum(delivered.map{deliveredXaf(it)}).toString(),next,crossWaveSummary(s,farmId))
+        val blocked=s.orders.count{it.farmId==farmId&&it.state in setOf("reserved","partial")&&NativeRecall.held(s,farmId,it.lotId)}
+        val next=when{blocked>0->"Examiner les commandes bloquées par un rappel";plots==0->"Créer une parcelle";active==0&&harvests.isEmpty()->"Ouvrir un cycle";reserved>0->"Préparer la livraison réservée";available.signum()>0->"Préparer une offre de récolte";else->"Mettre à jour le journal agricole"}
+        return FarmTwinSnapshot(plots,active,available.toString(),reserved,delivered.size,sum(delivered.map{deliveredXaf(it)}).toString(),next,crossWaveSummary(s,farmId),blocked)
     }
 }

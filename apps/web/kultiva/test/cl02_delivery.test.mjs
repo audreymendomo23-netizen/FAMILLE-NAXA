@@ -12,3 +12,10 @@ test('CL02 harvest to partial delivery to balanced local journal, no replay or c
  add(cmd('order.partial','delivery2',{quantityG:4000,reference:'D2'},2,'f','b'));add(post('E2',1));
  assert.deepEqual(ledgerBalances(s,'f').map(x=>x.netDebitXaf),['3000','-3000']);assert.equal(s.orders[0].paymentState,'unverified');assert.equal(verifyLocalSnapshot(s),true);
 });
+
+import {farmTwin} from '../twin.mjs';
+test('AI-04 Farm Twin does not recommend delivering a recalled reserved order',()=>{
+ let s=initial();const add=(kind,id,payload,expectedVersion=0,entityId=id,farmId='f')=>{const r=reduceLocal(s,{kind,id,entityId,farmId,expectedVersion,payload});assert.equal(r.ok,true,r.reason);s=r.state};
+ add('farm.create','f',{name:'F',structure:'individual'});add('farm.create','g',{name:'G',structure:'individual'},0,'g','g');add('plot.create','p',{name:'P',areaM2:100});add('cycle.create','c',{plotId:'p',crop:'Maïs',start:'2026-12-01'});add('event.record','h',{cycleId:'c',date:'2026-12-02',note:'Récolte',type:'harvest',quantity:1000,unit:'g'});add('offer.create','o',{lotId:'h',title:'Maïs',quantityG:1000,priceXafPerKg:500});add('order.reserve','b',{offerId:'o',buyerAlias:'A',quantityG:1000},1);
+ add('launch.create','hold',{domain:'recall',fields:{f0:'h',f1:'Contrôle',f2:'2026-12-03',f3:'H'}});add('launch.transition','review',{domain:'recall',to:'reviewed_local',reference:'H'},1,'hold');const before=JSON.stringify(s);assert.equal(farmTwin(s,'f').blockedReservedOrders,1);assert.equal(farmTwin(s,'f').advice.next,'Examiner les commandes bloquées par un rappel');assert.equal(farmTwin(s,'g').blockedReservedOrders,0);assert.equal(JSON.stringify(s),before);assert.equal(verifyLocalSnapshot(s),true);
+});

@@ -20,7 +20,7 @@ object NativeLogistics {
     val allowed=when(x.status){"planned"->setOf("dispatched","cancelled");"dispatched"->setOf("received","returned");else->emptySet()}
     if(x.version!=c.expectedVersion||x.version==Int.MAX_VALUE||c.type !in allowed||c.date<x.plannedDate||x.history.any{it.date>c.date})return no()
     if(c.type=="dispatched"&&(NativeRecall.held(s,c.farmId,o.lotId)||o.state !in setOf("reserved","partial")||x.capacityG<o.quantityG-Commerce.deliveredG(o)||s.nativeTransports.any{it.id!=x.id&&it.farmId==c.farmId&&it.orderId==o.id&&it.status=="dispatched"}))return no()
-    if(c.type=="received"&&o.state!="delivered")return no()
+    if(c.type=="received"&&(o.state!="delivered"||NativeRecall.held(s,c.farmId,o.lotId)))return no()
     s.copy(nativeTransports=s.nativeTransports.map{if(it.id==x.id&&it.farmId==x.farmId)it.copy(status=c.type,version=x.version+1,history=it.history+NativeTransportStep(c.date,c.type,c.reference.trim()))else it})
    }
    else->return no()

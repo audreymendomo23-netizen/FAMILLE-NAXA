@@ -1,6 +1,6 @@
 // JOBLY Career OS adaptation: projection only; one source of truth; no autonomous action.
 import {farmSummary} from './farm.mjs';
-import {marketState,lotAvailability,deliveredAmount,deliveredQuantity} from './market.mjs';
+import {marketState,lotAvailability,deliveredAmount,deliveredQuantity,lotHeld} from './market.mjs';
 // Only count journal evidence, not verified real-world activity. Never combine unlike units or measured and estimated quantities.
 export function crossWaveSummary(state,farmId){
  const links=(state.crossWaveLinks??[]).filter(x=>x.farmId===farmId),counts=Object.fromEntries(['transportProof','batchEvidence','environmentMeasure','financeReview','studyEvidence','coachReview','labReview'].map(k=>[k,links.filter(x=>x.kind===k).length]));
@@ -19,6 +19,7 @@ export function farmTwin(state,farmId){
  // Match Android: include partial deliveries and delivered portions of cancelled remainders.
  const delivered=scoped.filter(x=>deliveredQuantity(x)>0);
  const deliveredValue=scoped.reduce((n,x)=>n+BigInt(deliveredAmount(x)),0n);
- const next=!base.plots?'Créer une parcelle':!base.activeCycles&&!base.harvestG?'Ouvrir un cycle':reserved.length?'Préparer la livraison réservée':available>0n?'Préparer une offre de récolte':'Mettre à jour le journal agricole';
- return {sourceOfTruth:'local_agricultural_journal',farmId,...base,unallocatedHarvestG:available.toString(),reservedOrders:reserved.length,deliveredOrders:delivered.length,deliveredValueXaf:deliveredValue.toString(),verifiedRevenueXaf:null,forecast:null,crossWave:crossWaveSummary(state,farmId),advice:{next,requiresHumanDecision:true,autonomousExternalAction:false},unavailable:['paiements vérifiés','prévisions satellite','diagnostic IA']};
+ const blocked=reserved.filter(x=>lotHeld(state,farmId,x.lotId));
+ const next=blocked.length?'Examiner les commandes bloquées par un rappel':!base.plots?'Créer une parcelle':!base.activeCycles&&!base.harvestG?'Ouvrir un cycle':reserved.length?'Préparer la livraison réservée':available>0n?'Préparer une offre de récolte':'Mettre à jour le journal agricole';
+ return {sourceOfTruth:'local_agricultural_journal',farmId,...base,unallocatedHarvestG:available.toString(),reservedOrders:reserved.length,blockedReservedOrders:blocked.length,deliveredOrders:delivered.length,deliveredValueXaf:deliveredValue.toString(),verifiedRevenueXaf:null,forecast:null,crossWave:crossWaveSummary(state,farmId),advice:{next,requiresHumanDecision:true,autonomousExternalAction:false},unavailable:['paiements vérifiés','prévisions satellite','diagnostic IA']};
 }

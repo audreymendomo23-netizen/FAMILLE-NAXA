@@ -1,3 +1,4 @@
+import {deliveredQuantity,lotHeld} from './market.mjs';
 // Initial structured, local-only business dossiers. No fake publication, payment, qualification or remote access.
 export const launchDomains=[
   {"key":"staff","title":"Collaborateurs — registre local","tab":"farm","ids":[],"fields":[{"key":"f0","label":"Alias du collaborateur","type":"text"},{"key":"f1","label":"Fonction locale","type":"choice","values":["supervisor","field_worker","stock","finance","logistics","technician"]},{"key":"f2","label":"Date d’entrée","type":"date"},{"key":"f3","label":"Consentement","type":"yes"}]},
@@ -1915,8 +1916,8 @@ export function applyLaunch(s,c){
   if(d.key==='animalProduct'&&(v.f1==='eggs'?v.f3!=='piece':v.f3!=='ml'))return reject('UNIT_MISMATCH');
   if(d.key==='soil'&&v.f3>1400||d.key==='remote'&&(v.f3>100||Math.abs(v.f5)>1000)||d.key==='vote'&&v.f3>v.f2||d.key==='forecast'&&(v.f1==='yield'&&v.f5!=='g'||v.f1==='price'&&v.f5!=='XAF_per_kg'||v.f1==='demand'&&v.f5!=='g_demand'||v.f2>v.f3||v.f3>v.f4)||d.key==='sensor'&&(v.f2==='temperature'&&v.f4!=='deciC'||v.f2==='moisture'&&(v.f4!=='percent'||v.f3<0||v.f3>100)||v.f2==='water'&&(v.f4!=='ml'||v.f3<0)))return reject('INVALID_RANGE');
   if(d.key==='quote'){const demand=candidates(s,c.farmId,'demand').find(x=>x.id===v.f0);if(v.f1>demand.fields.f1||BigInt(v.f1)*BigInt(v.f2)%1000n!==0n||BigInt(v.f1)*BigInt(v.f2)/1000n>BigInt(Number.MAX_SAFE_INTEGER))return reject('INVALID_QUOTE')}
-  if(d.key==='payment'||d.key==='transport'){const order=candidates(s,c.farmId,'order').find(x=>x.id===v.f0);if(order.state==='cancelled'||d.key==='payment'&&v.f1!==order.totalXaf||d.key==='transport'&&v.f3<order.quantityG)return reject('ORDER_MISMATCH')}
-  if(d.key==='warehouse'){const lot=candidates(s,c.farmId,'harvest').find(x=>x.id===v.f0);if(v.f3>lot.quantity)return reject('QUANTITY_EXCEEDS_LOT')}
+  if(d.key==='payment'||d.key==='transport'){const order=candidates(s,c.farmId,'order').find(x=>x.id===v.f0);if(order.state==='cancelled'||d.key==='payment'&&v.f1!==order.totalXaf||d.key==='transport'&&(v.f3<order.quantityG-deliveredQuantity(order)||lotHeld(s,c.farmId,order.lotId)))return reject('ORDER_MISMATCH')}
+  if(d.key==='warehouse'){const lot=candidates(s,c.farmId,'harvest').find(x=>x.id===v.f0);if(v.f3>lot.quantity||lotHeld(s,c.farmId,lot.id))return reject('QUANTITY_EXCEEDS_LOT_OR_HELD')}
   if(d.key==='journal'||d.key==='payment'){const ref=(d.key==='journal'?v.f3:v.f2).trim().toLowerCase();if(rows.some(x=>x.farmId===c.farmId&&x.domain===d.key&&x.fields[d.key==='journal'?'f3':'f2'].trim().toLowerCase()===ref&&x.status!=='cancelled'))return reject('DUPLICATE_REFERENCE')}
   if(d.key==='harvestGrade'){const lot=candidates(s,c.farmId,'harvest').find(x=>x.id===v.f0);if(v.f2>lot.quantity||v.f3>v.f2)return reject('INVALID_GRADE')}
   if(d.key==='animalCare'&&v.f4<v.f3||d.key==='pondWater'&&v.f2>1400||d.key==='assessment'&&v.f1>100)return reject('INVALID_RANGE');
@@ -1929,6 +1930,7 @@ export function applyLaunch(s,c){
   if(x?.domain==='vote'&&x.closedLocal)return reject('VOTE_CLOSED');
   if(x?.domain==='ballot'&&rows.some(v=>v.domain==='vote'&&v.id===x.fields.f0&&v.farmId===c.farmId&&v.closedLocal))return reject('VOTE_CLOSED');
   if(!x||x.version!==c.expectedVersion||!label(p.reference)||!['reviewed_local','cancelled'].includes(p.to)||x.status!=='draft_local')return reject('INVALID_TRANSITION');
+  if(d.key==='warehouse'&&p.to==='reviewed_local'&&lotHeld(s,c.farmId,x.fields.f0))return reject('WAREHOUSE_LOT_HELD');
   next=rows.map(y=>y.id===x.id?{...y,status:p.to,reference:p.reference.trim(),version:y.version+1}:y);
  }else if(c.kind==='launch.decide'){
   const x=rows.find(x=>x.id===c.entityId&&x.farmId===c.farmId&&x.domain===d.key);
@@ -1972,7 +1974,7 @@ export function applyLaunch(s,c){
   if(!allowed[previous]?.includes(p.to)||(x.transportHistory??[]).some(y=>y.date>p.date))return reject('INVALID_TRANSPORT_TRANSITION');
   const order=candidates(s,c.farmId,'order').find(y=>y.id===x.fields.f0);
   const held=order&&rows.some(y=>y.farmId===c.farmId&&y.domain==='recall'&&y.status==='reviewed_local'&&y.fields.f0===order.lotId);
-  if(!order||p.to==='dispatched'&&(!['reserved','partial'].includes(order.state)||held||rows.some(y=>y.id!==x.id&&y.farmId===c.farmId&&y.domain==='transport'&&y.fields.f0===order.id&&y.transportStatus==='dispatched'))||p.to==='received'&&(order.state!=='delivered'||held))return reject('TRANSPORT_ORDER_NOT_READY');
+  if(!order||p.to==='dispatched'&&(!['reserved','partial'].includes(order.state)||held||!Number.isSafeInteger(x.fields.f3)||x.fields.f3<order.quantityG-deliveredQuantity(order)||rows.some(y=>y.id!==x.id&&y.farmId===c.farmId&&y.domain==='transport'&&y.fields.f0===order.id&&y.transportStatus==='dispatched'))||p.to==='received'&&(order.state!=='delivered'||held))return reject('TRANSPORT_ORDER_NOT_READY');
   next=rows.map(y=>y.id===x.id?{...y,transportStatus:p.to,transportHistory:[...(x.transportHistory??[]),{date:p.date,status:p.to,reference:p.reference.trim()}],version:y.version+1}:y);
  }else if(c.kind==='launch.closeVote'){
   const x=rows.find(x=>x.id===c.entityId&&x.farmId===c.farmId&&x.domain==='vote');
