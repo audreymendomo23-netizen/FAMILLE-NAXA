@@ -39,6 +39,19 @@ export function openDuoTaskLab({filename,resolveSource,resolveStaff,resolveCompl
    if(event.action==='complete'){if(t.state!=='in_progress'||!uuid(event.evidenceId))return deny('STATE');const proof=resolveCompletion(s,event.evidenceId);if(!same(s,proof)||proof.verified!==true||proof.id!==event.evidenceId||proof.taskId!==taskId||proof.sourceId!==t.sourceId||proof.state!=='completed')return deny('EVIDENCE');next.state='completed'}
    db.prepare('UPDATE tasks SET body=? WHERE app=? AND org=? AND site=? AND id=?').run(JSON.stringify(next),...key(s),taskId);const result={status:'committed',task:project(next)};db.prepare('INSERT INTO events VALUES(?,?,?,?,?,?)').run(...key(s),event.id,h,JSON.stringify(result));return result});
  },
+ actionOptions({scope:s,actor,staffRefs=[],evidenceRefs=[]}={}){
+  if(!actorOK(s,actor)||(!lead(s,actor)&&!activeStaff(s,actor)))return deny('SCOPE');
+  if(!Array.isArray(staffRefs)||!Array.isArray(evidenceRefs)||staffRefs.length>200||evidenceRefs.length>200)return deny('REFERENCES');
+  const rows=visible(s,actor).filter(t=>t.state!=='completed').map(t=>{
+   const options=[];
+   if(kindOK(s,actor,t.kind)&&['open','assigned'].includes(t.state))for(const ref of new Set(staffRefs)){if(!uuid(ref))continue;const x=resolveStaff(s,ref);if(same(s,x)&&x.verified===true&&x.active===true&&x.id===ref&&kinds[s.appId][t.kind].includes(x.role))options.push({action:'assign',referenceId:ref})}
+   if(owns(s,actor,t)&&t.state==='assigned')options.push({action:'start'});
+   if(owns(s,actor,t)&&t.state==='in_progress')for(const ref of new Set(evidenceRefs)){if(!uuid(ref))continue;const x=resolveCompletion(s,ref);if(same(s,x)&&x.verified===true&&x.id===ref&&x.taskId===t.id&&x.sourceId===t.sourceId&&x.state==='completed')options.push({action:'complete',referenceId:ref})}
+   return {id:t.id,kind:t.kind,state:t.state,version:t.version,dueAt:t.dueAt,options};
+  });
+  if(rows.length>200||rows.some(t=>t.options.length>200))return deny('LIMIT');
+  return {status:'available',rows};
+ },
  dashboard({scope:s,actor}={}){if(!actorOK(s,actor)||(!lead(s,actor)&&!activeStaff(s,actor)))return deny('SCOPE');const rows=visible(s,actor);return {status:'available',metrics:summarize(rows,clock()),tasks:rows.map(project)}},
  queueReminders({scope:s,actor}={}){if(!lead(s,actor))return deny('SCOPE');return atomic(()=>{let queued=0;const now=clock();for(const t of all(s)){if(!kindOK(s,actor,t.kind)||!t.assigneeId||t.state==='completed'||t.dueAt>now)continue;const staff=resolveStaff(s,t.assigneeId);if(!same(s,staff)||staff.verified!==true||staff.active!==true||staff.id!==t.assigneeId||!kinds[s.appId][t.kind].includes(staff.role))continue;const notice={taskId:t.id,recipientId:t.assigneeId,kind:'overdue',status:'queued',deliveryConfirmed:false};queued+=db.prepare('INSERT OR IGNORE INTO reminders VALUES(?,?,?,?,?,?,?)').run(...key(s),t.id,t.version,'overdue',JSON.stringify(notice)).changes}return {status:'committed',queued,deliveryConfirmed:false}})},
  prepareBriefing({scope:s,actor,businessDate,slot}={}){if(!lead(s,actor)||actor.role==='academic_supervisor'||!date(businessDate)||!['morning','evening'].includes(slot))return deny('SCOPE');return atomic(()=>{const now=clock();const prior=db.prepare('SELECT body FROM briefings WHERE app=? AND org=? AND site=? AND day=? AND slot=?').get(...key(s),businessDate,slot);if(prior)return {status:'committed',report:JSON.parse(prior.body),replayed:true};const report={businessDate,slot,asOf:now,metrics:summarize(all(s),now),deliveryConfirmed:false};db.prepare('INSERT INTO briefings VALUES(?,?,?,?,?,?)').run(...key(s),businessDate,slot,JSON.stringify(report));return {status:'committed',report}})},
@@ -53,3 +66,12 @@ export function createDuoTaskDashboardLabSource(lab,{clock=Date.now}={}){
  return {...lab.dashboard({scope:s,actor:{...s,id:a.session.userId,role,verified:true}}),scope:{...s}};
  };
 }
+
+ // Explicit lab-only port. The caller supplies references from trusted scoped repositories, never client identity.
+ export function createDuoTaskActionsLab(lab,{listStaff=()=>[],listEvidence=()=>[],clock=Date.now}={}){
+  const context=a=>{const s=a?.scope,p=s?.appId==='naxa-hotel'?'hotel.tasks.read':'campus.tasks.read',roles=a?.eligible.get(p)?.roles??[];if(!s||!Object.hasOwn(kinds,s.appId)||a.session.expiresAt<=clock())throw Error('SCOPE');const role=[...leads[s.appId],...Object.values(kinds[s.appId]).flat()].find(r=>roles.includes(r));if(!role)throw Error('SCOPE');return {scope:s,actor:{...s,id:a.session.userId,role,verified:true}}};
+  return {
+   async list(a){const ctx=context(a);const staffRefs=await listStaff(ctx),evidenceRefs=await listEvidence(ctx);if(a.session.expiresAt<=clock())throw Error('SCOPE');return {...lab.actionOptions({...ctx,staffRefs,evidenceRefs}),scope:{...ctx.scope}}},
+   execute(a,{taskId,eventId,action,expectedVersion,referenceId}){const ctx=context(a);return lab.transition({...ctx,taskId,event:{id:eventId,action,expectedVersion,...(action==='assign'?{assigneeId:referenceId}:action==='complete'?{evidenceId:referenceId}:{})}})}
+  };
+ }
