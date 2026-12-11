@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createHmac} from 'node:crypto';
+import {createHmac,createHash} from 'node:crypto';
 import {createDuoTaskDelivery,runDuoScheduledTasks} from '../packages/core-web/src/operations/duo-task-delivery-postgres.mjs';
 import {createRequire} from 'node:module';
 import {createDuoTaskPostgres} from '../packages/core-web/src/operations/duo-task-postgres.mjs';
@@ -115,4 +115,31 @@ test('existing candidate repositories to task provider on actual PostgreSQL sche
  await pool.query("UPDATE duo_business_candidate.records SET version=4,body=jsonb_set(jsonb_set(body,'{version}','4'),' {status}'::text[],to_jsonb('vacant_clean'::text)) WHERE app_id=$1 AND organization_id=$2 AND site_id=$3 AND id=$4".replace("' {status}'","'{status}'"),[...k(hotel),aggregate]);
  assert.equal((await provider.publish({scope:hotel,kind:'source',id:event})).status,'committed');
  const row=(await pool.query('SELECT body FROM '+schema+'references WHERE app_id=$1 AND organization_id=$2 AND site_id=$3 AND id=$4',[...k(hotel),event])).rows[0].body;assert.equal(row.state,'withdrawn');
+});
+
+import {createServer as createTlsServer} from 'node:https';
+import {readFileSync as readTlsFile} from 'node:fs';
+test('actual HTTPS signed notification and durable receipt with trusted disposable certificate',async()=>{
+ const scope={appId:'naxa-hotel',organizationId:id(1400),siteId:id(1401)},k=[scope.appId,scope.organizationId,scope.siteId],source=id(1402),task=id(1403),staff=id(1404),secret=Buffer.alloc(32,29);
+ const record={id:task,sourceId:source,kind:'cleaning',state:'assigned',version:1,assigneeId:staff,dueAt:100};
+ const refs=[['source',source,{...scope,id:source,kind:'cleaning',state:'requires_action',dueAt:100,verified:true,sourceVersion:1}],['staff',staff,{...scope,id:staff,role:'housekeeping',active:true,verified:true,sourceVersion:1}]];
+ for(const [kind,ref,body] of refs)await pool.query('INSERT INTO '+schema+'references(app_id,organization_id,site_id,kind,id,body) VALUES($1,$2,$3,$4,$5,$6)',[...k,kind,ref,JSON.stringify(body)]);
+ await pool.query('INSERT INTO '+schema+'task_index(app_id,organization_id,site_id,id,kind,state,assignee_id,version,due_at,record) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)',[...k,task,record.kind,record.state,staff,1,100,JSON.stringify({app:scope.appId,org:scope.organizationId,site:scope.siteId,id:task,source,body:JSON.stringify(record)})]);
+ let deliveries=0;
+ const server=createTlsServer({key:readTlsFile(process.env.DUO_TLS_KEY),cert:readTlsFile(process.env.DUO_TLS_CERT)},async(req,res)=>{
+  try{let parts=[];for await(const chunk of req)parts.push(chunk);const raw=Buffer.concat(parts),b=JSON.parse(raw);
+   assert.equal(req.method,'POST');assert.equal(req.headers['x-duo-signature'],createHmac('sha256',secret).update(raw).digest('hex'));assert.equal(b.recipientRef,staff);assert.equal(req.headers['idempotency-key'],b.idempotencyKey);deliveries++;
+   const response=JSON.stringify({idempotencyKey:b.idempotencyKey,status:'delivered',receiptRef:'tls-lab-receipt'});
+   res.writeHead(200,{'content-type':'application/json','x-duo-signature':createHmac('sha256',secret).update(response).digest('hex')});res.end(response)
+  }catch{res.writeHead(400);res.end()}
+ });
+ await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve)});
+ try{
+  const delivery=createDuoTaskDelivery({pool,endpoint:'https://127.0.0.1:'+server.address().port+'/notify',secret,clock:()=>200});
+  const dedupeKey=createHash('sha256').update(JSON.stringify([...k,task,1,'overdue'])).digest('hex');
+  assert.equal((await delivery.enqueue({...scope,taskId:task,version:1,recipientId:staff,dedupeKey,template:'task_overdue',deliveryConfirmed:false})).status,'queued');
+  const r=await delivery.dispatch(scope,dedupeKey);assert.equal(r.deliveryConfirmed,true);assert.equal(r.humanReadConfirmed,false);assert.equal(deliveries,1);
+  assert.equal((await delivery.dispatch(scope,dedupeKey)).replayed,true);assert.equal(deliveries,1);
+  const row=(await pool.query('SELECT state,receipt FROM '+schema+'notifications WHERE app_id=$1 AND organization_id=$2 AND site_id=$3 AND dedupe_key=$4',[...k,dedupeKey])).rows[0];assert.deepEqual(row,{state:'delivered',receipt:'tls-lab-receipt'});
+ }finally{server.closeAllConnections();await new Promise(resolve=>server.close(resolve))}
 });
