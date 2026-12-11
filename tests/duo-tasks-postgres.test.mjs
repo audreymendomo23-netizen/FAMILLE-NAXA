@@ -66,3 +66,27 @@ for(const [appId,leadRole,kind,offset] of [['naxa-hotel','manager','cleaning',20
   const foreign={...a,scope:{...scope,siteId:id(999)}};assert.deepEqual((await service.listPage(foreign)).rows,[]);
  });
 }
+
+import {createDuoDomainSourceReader,createDuoCommittedCoreReaders} from '../packages/core-web/src/operations/duo-task-domain-sources.mjs';
+test('all eight domain adapters publish only committed actionable scoped records',async()=>{
+ const fixture={
+  'naxa-hotel':{cleaning:{status:'vacant_dirty'},maintenance:{status:'out_of_service'},booking_conflict:{state:'needs_replacement',confirmed:false},cash_review:{state:'open',reviewRequired:true}},
+  campus237:{lesson_recovery:{state:'not_delivered',remainingMinutes:45},admission_conflict:{needsNewProposal:true,confirmed:false},library_return:{status:'on_loan',loanId:id(900),dueAt:200},administrative_followup:{state:'returned',requiresFollowup:true}}
+ };
+ let sequence=1000;
+ for(const [appId,records] of Object.entries(fixture)){
+  const scope={appId,organizationId:id(sequence++),siteId:id(sequence++)};const rows=new Map(Object.entries(records).map(([domain,record])=>[domain,{...scope,id:id(sequence++),domain,record,sourceVersion:1,committed:true,verified:true}]));
+  const readers={[appId]:Object.fromEntries([...rows].map(([kind,r])=>[kind,async(db,{id})=>r.id===id?r:null]))};
+  const provider=createDuoTaskReferenceProvider({pool,readVerifiedReference:createDuoDomainSourceReader({readers,deadline:()=>200})});
+  for(const [domain,r] of rows){assert.equal((await provider.publish({scope,kind:'source',id:r.id})).status,'committed');assert.equal((await provider.publish({scope,kind:'source',id:r.id})).replayed,true);r.committed=false;await assert.rejects(provider.publish({scope,kind:'source',id:r.id}),/SOURCE_SCOPE/);r.committed=true}
+  const actual=(await pool.query('SELECT body FROM '+schema+"references WHERE app_id=$1 AND organization_id=$2 AND site_id=$3 AND kind='source'",[appId,scope.organizationId,scope.siteId])).rows.map(r=>r.body.kind).sort();assert.deepEqual(actual,Object.keys(records).sort());
+ }
+});
+test('direct committed repository readers bind checkout and cancelled lesson to exact aggregate revisions',async()=>{
+ const core=createDuoCommittedCoreReaders(),hotel={appId:'naxa-hotel',organizationId:id(1101),siteId:id(1102)},school={...hotel,appId:'campus237'},event=id(1103),aggregate=id(1104);
+ let version=3;
+ const hdb={query:async sql=>({rows:sql.includes('commits')?[{body:{command:{...hotel,id:event,action:'checkout',roomId:aggregate},roomVersion:3}}]:sql.includes('records')?[{version:String(version),body:{...hotel,id:aggregate,version,status:'vacant_dirty'}}]:[]})};
+ assert.equal((await core['naxa-hotel'].cleaning(hdb,{scope:hotel,id:event})).closed,false);version=4;assert.equal((await core['naxa-hotel'].cleaning(hdb,{scope:hotel,id:event})).closed,true);
+ const cdb={query:async sql=>({rows:sql.includes('committed_commands')?[{aggregate_id:aggregate,version:'2'}]:[{version:'2',body:{...school,id:aggregate,kind:'lesson',version:2,data:{id:aggregate,schoolId:school.siteId,version:2,state:'not_delivered',durationMinutes:45}}}]})};
+ assert.equal((await core.campus237.lesson_recovery(cdb,{scope:school,id:event})).record.remainingMinutes,45);
+});
