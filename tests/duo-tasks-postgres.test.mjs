@@ -143,3 +143,62 @@ test('actual HTTPS signed notification and durable receipt with trusted disposab
   const row=(await pool.query('SELECT state,receipt FROM '+schema+'notifications WHERE app_id=$1 AND organization_id=$2 AND site_id=$3 AND dedupe_key=$4',[...k,dedupeKey])).rows[0];assert.deepEqual(row,{state:'delivered',receipt:'tls-lab-receipt'});
  }finally{server.closeAllConnections();await new Promise(resolve=>server.close(resolve))}
 });
+
+import {createDuoEpisodeWriter,createDuoEpisodeReaders} from '../packages/core-web/src/operations/duo-task-episode-postgres.mjs';
+import {createDuoOperationalTaskProvider} from '../packages/core-web/src/operations/duo-task-domain-sources.mjs';
+for(const [appId,leadRole,offset,scenarios] of [
+ ['naxa-hotel','manager',2000,[
+  ['maintenance',{status:'out_of_service'},{status:'repaired'}],
+  ['booking_conflict',{state:'needs_replacement',confirmed:false},{state:'confirmed',confirmed:true}],
+  ['cash_review',{state:'open',reviewRequired:true,registerVerified:true},{state:'resolved',reviewRequired:false}]
+ ]],
+ ['campus237','director',3000,[
+  ['admission_conflict',{needsNewProposal:true,confirmed:false},{needsNewProposal:false,confirmed:false}],
+  ['library_return',{status:'on_loan'},{status:'returned'}],
+  ['administrative_followup',{state:'returned',requiresFollowup:true},{state:'resolved',requiresFollowup:false}]
+ ]]
+]){
+ test(appId+' three residual domain episodes, atomic source projection, durable read and withdrawal',async()=>{
+  const scope={appId,organizationId:id(offset),siteId:id(offset+1)},k=[appId,scope.organizationId,scope.siteId],userId=id(offset+2),deviceId=id(offset+3);
+  const permission=appId==='naxa-hotel'?'hotel.tasks.read':'campus.tasks.read';
+  const access={scope,session:{userId,deviceId,expiresAt:1000},eligible:new Map([[permission,{roles:[leadRole]}]])};
+  const service=createDuoTaskPostgres({pool,clock:()=>100,authorize:async()=>({userId,deviceId,roles:[leadRole],expiresAt:1000})});
+  const provider=createDuoOperationalTaskProvider({pool,enableEpisodeProjection:true,deadline:()=>{throw Error('PERSISTED_DEADLINE_REQUIRED')}});
+  // Fixture domain event store exists only in this test connection. The source event and
+  // episode projection commit (or roll back) together. Production upstream ports are not simulated as deployed.
+  const db=await pool.connect();let sequence=offset+10;
+  try{
+   await db.query('CREATE TEMP TABLE fixture_committed_domain(event_id uuid PRIMARY KEY,body jsonb NOT NULL)');
+   const writer=createDuoEpisodeWriter({readCommittedEvent:async(tx,{scope,domain,eventId})=>(await tx.query('SELECT body FROM fixture_committed_domain WHERE event_id=$1',[eventId])).rows[0]?.body});
+   const persist=async(e,{rollback=false}={})=>{await db.query('BEGIN');try{await db.query('INSERT INTO fixture_committed_domain VALUES($1,$2)',[e.eventId,JSON.stringify(e)]);const r=await writer(db,{scope,domain:e.domain,eventId:e.eventId});assert.equal(r.status,'projected');assert.equal((await writer(db,{scope,domain:e.domain,eventId:e.eventId})).replayed,true);await db.query(rollback?'ROLLBACK':'COMMIT')}catch(err){await db.query('ROLLBACK');throw err}};
+   const opened=[];
+   for(const [domain,first,last] of scenarios){
+    const episodeId=id(sequence++),aggregateId=id(sequence++),eventId=id(sequence++),dueAt=200;
+    const extra=domain==='library_return'?{loanId:episodeId,dueAt}:{};
+    const e={...scope,domain,episodeId,aggregateId,eventId,sourceVersion:1,closed:false,dueAt,record:{...first,...extra,privateField:'must-not-project'},committed:true,verified:true};
+    await persist(e);opened.push({e,last:{...last,...extra}});
+    assert.equal((await provider.publish({scope,kind:'source',id:episodeId})).status,'committed');
+    assert.equal((await provider.publish({scope,kind:'source',id:episodeId})).replayed,true);
+    const projection=(await pool.query('SELECT record FROM duo_episode_candidate.events WHERE app_id=$1 AND organization_id=$2 AND site_id=$3 AND episode_id=$4',[...k,episodeId])).rows[0].record;assert.equal(projection.privateField,undefined);
+    assert.equal((await provider.publish({scope:{...scope,siteId:id(9999)},kind:'source',id:episodeId})).status,'rejected');
+   }
+   const cycle={businessDate:'2026-12-11',slot:'morning',enqueueNotice:async n=>({status:'queued',dedupeKey:n.dedupeKey})};
+   assert.equal((await service.cycle(access,cycle)).ingested,3);
+   assert.deepEqual((await service.list(access)).rows.map(x=>x.kind).sort(),scenarios.map(x=>x[0]).sort());
+   const {e}=opened[0],aborted={...e,episodeId:id(sequence++),eventId:id(sequence++)};
+   await persist(aborted,{rollback:true});
+   assert.equal((await provider.publish({scope,kind:'source',id:aborted.episodeId})).status,'rejected');
+   for(const {e,last} of opened){
+    const closed={...e,eventId:id(sequence++),sourceVersion:2,closed:true,record:last};await persist(closed);
+    assert.equal((await provider.publish({scope,kind:'source',id:e.episodeId})).status,'committed');
+    const body=(await pool.query('SELECT body FROM '+schema+"references WHERE app_id=$1 AND organization_id=$2 AND site_id=$3 AND kind='source' AND id=$4",[...k,e.episodeId])).rows[0].body;assert.equal(body.state,'withdrawn');assert.equal(body.dueAt,200);
+    await assert.rejects(persist({...e,eventId:id(sequence++),sourceVersion:3}),/STALE_OR_CLOSED/);
+   }
+   await db.query('BEGIN');await db.query('SET LOCAL ROLE duo_episode_reader');
+   assert.equal((await db.query('SELECT * FROM duo_episode_candidate.events')).rowCount,0);
+   await db.query("SELECT set_config('duo.episode.app',$1,true),set_config('duo.episode.org',$2,true),set_config('duo.episode.site',$3,true)",k);
+   assert.equal((await db.query('SELECT * FROM duo_episode_candidate.events')).rowCount,6);
+   await assert.rejects(db.query('DELETE FROM duo_episode_candidate.events'),/permission denied/);await db.query('ROLLBACK');
+  }finally{await db.query('DROP TABLE IF EXISTS fixture_committed_domain');db.release()}
+ });
+}
