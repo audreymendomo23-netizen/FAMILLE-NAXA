@@ -42,6 +42,13 @@ export function openEnrolmentP04Lab({filename,clock=Date.now,resolveIdentity,res
     db.prepare('UPDATE enrolments SET body=? WHERE school=? AND id=?').run(JSON.stringify(next),schoolId,recordId);db.prepare('INSERT INTO enrolment_events VALUES(?,?,?,?)').run(schoolId,event.id,recordId,JSON.stringify(decision));return {status:'committed',state:next.state,version:next.version};
    });
   },
+  // Financial review queue is a read-only projection of committed ENR-07/08 records.
+  // The authenticated host supplies the actor. No raw proof or receipt is disclosed.
+  paymentReviewQueue({schoolId,actor,limit=50,after=null}={}){
+   if(!scope(actor,schoolId)||actor.role!=='finance'||!Number.isSafeInteger(limit)||limit<1||limit>100||after!==null&&!id(after))return reject('SCOPE_OR_PAGE');
+   const rows=db.prepare("SELECT id,body FROM enrolments WHERE school=? AND id>? AND json_extract(body,'$.state') IN ('ENR-07','ENR-08') ORDER BY id LIMIT ?").all(schoolId,after??'',limit+1);
+   return {status:'available',rows:rows.slice(0,limit).map(x=>{const r=JSON.parse(x.body);return {recordId:r.id,yearId:r.yearId,feeStatementId:r.feeStatementId,version:r.version,state:r.state,settlementConfirmed:false}}),nextCursor:rows.length>limit?rows[limit-1].id:null};
+  },
   inspect(school){return {records:db.prepare('SELECT body FROM enrolments WHERE school=?').all(school).map(x=>JSON.parse(x.body)),events:db.prepare('SELECT body FROM enrolment_events WHERE school=?').all(school).map(x=>JSON.parse(x.body))}},
   close(){db.close()}
  }
