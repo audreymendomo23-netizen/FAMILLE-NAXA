@@ -1,4 +1,5 @@
 import {scenario} from './lab.mjs';
+import {applySurveillance} from './surveillance.mjs';
 import {coachReply,symptomOrientation,references,assessAcademy,retrieveKnowledge,doctorIntake,validateResearchPack} from './knowledge.mjs';
 import {physicalScenario,photoAdmission} from './advanced.mjs';
 // Experimental and care workflows share the local journal but never mutate production from a simulation.
@@ -51,6 +52,7 @@ export function applyStudio(s,c){
  const prior=s.outbox.find(x=>x.id===c.id);if(prior)return JSON.stringify(canonical(prior.command))===JSON.stringify(canonical(c))?{ok:true,state:s,duplicate:true}:fail('EVENT_ID_COLLISION');
  const n=studioState(s),p=c.payload??{},global=['coach.create','coach.advance','resource.add','study.complete','resource.review','coach.ask','resource.batch','study.quiz','study.knowledge','study.researchPack'].includes(c.kind);
  if(global?c.farmId!=='personal':!s.farms.some(f=>f.id===c.farmId))return fail('UNKNOWN_SCOPE');
+ if(c.kind==='care.surveillance')return applySurveillance(s,c);
  const get=(k,eid=c.entityId)=>n[k].find(x=>x.id===eid&&x.farmId===c.farmId);
  const fresh=k=>c.expectedVersion===0&&!n[k].some(x=>x.id===c.entityId);
  const add=(k,v)=>{n[k]=[...n[k],{id:c.entityId,farmId:c.farmId,version:1,...v}]};

@@ -733,6 +733,36 @@
           "file": "NativeDoctorContextTest.kt",
           "kind": "related_test_candidate_partial_scope",
           "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/surveillance.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeSurveillance.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/studio-ui.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeCareFlowPanel.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/test/cl02_surveillance.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeSurveillanceTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
         }
       ],
       "gates": {
@@ -796,6 +826,36 @@
           "file": "advanced.test.mjs",
           "kind": "related_test_candidate_partial_scope",
           "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/surveillance.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeSurveillance.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/studio-ui.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeCareFlowPanel.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/test/cl02_surveillance.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeSurveillanceTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
         }
       ],
       "gates": {
@@ -855,6 +915,36 @@
         {
           "file": "NativeCareTest.kt",
           "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/surveillance.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeSurveillance.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/studio-ui.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeCareFlowPanel.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/test/cl02_surveillance.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeSurveillanceTest.kt",
+          "kind": "implementation_or_test_candidate",
           "verified": false
         }
       ],
@@ -987,6 +1077,36 @@
           "file": "studio.test.mjs",
           "kind": "related_test_candidate_partial_scope",
           "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/surveillance.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeSurveillance.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/studio-ui.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeCareFlowPanel.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/test/cl02_surveillance.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeSurveillanceTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
         }
       ],
       "gates": {
@@ -1046,6 +1166,36 @@
         {
           "file": "studio.test.mjs",
           "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/surveillance.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeSurveillance.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/studio-ui.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeCareFlowPanel.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/test/cl02_surveillance.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeSurveillanceTest.kt",
+          "kind": "implementation_or_test_candidate",
           "verified": false
         }
       ],

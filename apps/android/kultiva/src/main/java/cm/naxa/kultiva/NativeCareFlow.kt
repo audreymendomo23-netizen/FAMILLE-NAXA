@@ -5,6 +5,7 @@ import kotlinx.serialization.Serializable
 object NativeCareFlow{
  private fun label(v:String)=v.trim().length in 1..120
  fun apply(s:FarmState,c:FarmCommand):FarmResult{
+  if(c.kind=="careflow.surveillance")return NativeSurveillance.apply(s,c)
   fun no()=FarmResult(null,"INVALID_CARE_FOLLOWUP")
   val x=s.nativeCare.find{it.id==c.plotId&&it.farmId==c.farmId}?:return no()
   val rows=s.nativeCareFollowups.filter{it.farmId==c.farmId&&it.caseId==x.id}
