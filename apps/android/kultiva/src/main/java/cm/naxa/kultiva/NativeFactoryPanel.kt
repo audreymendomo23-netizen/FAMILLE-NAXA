@@ -10,7 +10,7 @@ private fun factoryId()=UUID.randomUUID().toString()
  var product by rememberSaveable{mutableStateOf("")};var input by rememberSaveable{mutableStateOf("")};var output by rememberSaveable{mutableStateOf("")};var reference by rememberSaveable{mutableStateOf("")}
  var date by rememberSaveable{mutableStateOf(java.text.SimpleDateFormat("yyyy-MM-dd",java.util.Locale.US).format(java.util.Date()))}
  var location by rememberSaveable{mutableStateOf("")};var storageQty by rememberSaveable{mutableStateOf("")};var confirmStorage by rememberSaveable{mutableStateOf(false)}
- var temp by rememberSaveable{mutableStateOf("")}
+ var lossReason by rememberSaveable{mutableStateOf("")};var temp by rememberSaveable{mutableStateOf("")}
  Column(verticalArrangement=Arrangement.spacedBy(4.dp)){
   Text("Transformation et chaîne du froid",style=MaterialTheme.typography.titleLarge);Text("Contrôles déclaratifs locaux, sans certification sanitaire.")
   OutlinedTextField(product,{product=it.take(120)},label={Text("Produit transformé")})
@@ -22,12 +22,22 @@ private fun factoryId()=UUID.randomUUID().toString()
   Text("Entreposage local · capacité physique non vérifiée")
   OutlinedTextField(location,{location=it.take(120)},label={Text("Emplacement déclaré")});OutlinedTextField(storageQty,{storageQty=it.take(16)},label={Text("Quantité à entreposer ou compter (g)")})
   Row{Checkbox(checked=confirmStorage,onCheckedChange={confirmStorage=it});Text("Confirmer le mouvement ou comptage")}
+  OutlinedTextField(lossReason,{lossReason=it.take(120)},label={Text("Motif de perte")})
+  fun warehouse(kind:String,id:String,version:Int){submit(FarmCommand(factoryId(),kind,farmId,id,name=location,date=date,reference=reference,studioValue=storageQty.toLongOrNull()?:-1,structure="confirmed",expectedVersion=version));confirmStorage=false}
+  OutlinedButton(enabled=enabled&&confirmStorage,onClick={warehouse("factory.warehouse.create",factoryId(),0)}){Text("Déclarer un magasin alimentaire et sa capacité")}
+  s.nativeFoodWarehouses.filter{it.farmId==farmId}.forEach{w->val used=NativeFactory.warehouseUsed(s,farmId,w.name);Text(w.name+" · "+used+"/"+w.capacityG+" g");OutlinedButton(enabled=enabled&&confirmStorage,onClick={warehouse("factory.warehouse.resize",w.id,w.version)}){Text("Modifier capacité "+w.name)}}
   fun store(kind:String,source:String){submit(FarmCommand(factoryId(),"factory.storage.in",farmId,factoryId(),type=kind,lotId=source,name=location,date=date,reference=reference,studioValue=storageQty.toLongOrNull()?:-1,structure="confirmed"));confirmStorage=false}
   s.events.filter{it.farmId==farmId&&it.type=="harvest"&&(Commerce.availableLot(s,farmId,it.id)?:0)>0}.forEach{h->OutlinedButton(enabled=enabled&&confirmStorage,onClick={store("harvest",h.id)}){Text("Entreposer "+h.note)}}
   s.nativeBatches.filter{it.farmId==farmId}.forEach{b->OutlinedButton(enabled=enabled&&confirmStorage,onClick={store("batch",b.id)}){Text("Entreposer "+b.product)}}
   s.nativeFoodStorage.filter{it.farmId==farmId}.forEach{x->
    val blocked=NativeFactory.storageBlocked(s,x);Text(x.location+" · "+x.remainingG+" g · "+(if(blocked)"sortie bloquée" else "sortie possible"))
    x.history.filter{it.type=="count"}.forEach{Text(it.date+" · comptage "+it.quantityG+" g · écart "+it.differenceG+" g · "+it.reference)}
+   val last=x.history.lastOrNull()
+   if(last?.type=="count"&&(last.differenceG?:0)<0)OutlinedButton(enabled=enabled&&confirmStorage,onClick={submit(FarmCommand(factoryId(),"factory.storage.approveLoss",farmId,x.id,name=lossReason,offerId=last.reference,date=date,reference=reference,structure="confirmed",expectedVersion=x.version));confirmStorage=false}){Text("Approuver la perte déclarée")}
+   if(last?.type=="count"&&(last.differenceG?:0)>0)Text("Surplus à investiguer : aucune création de stock.")
+   x.history.filter{it.type=="loss"}.forEach{loss->val status=NativeFactory.lossLedgerStatus(s,x,loss);Text("Perte "+loss.quantityG+" g · "+status)
+    if(status=="unvalued")s.ledgerEntries.filter{e->e.farmId==farmId&&e.reversalOf==null&&e.date>=loss.date&&s.outbox.any{it.kind=="ledger.post"&&it.farmId==farmId&&it.entityId==e.id}&&s.ledgerEntries.none{it.farmId==farmId&&it.reversalOf==e.id}&&s.nativeFoodStorage.none{r->r.farmId==farmId&&r.history.any{h->h.type=="loss_link"&&h.ledgerId==e.id}}}.forEach{e->OutlinedButton(enabled=enabled&&confirmStorage,onClick={submit(FarmCommand(factoryId(),"factory.storage.linkLoss",farmId,x.id,plotId=e.id,offerId=loss.reference,date=date,reference=reference,structure="confirmed",expectedVersion=x.version));confirmStorage=false}){Text("Rapprocher "+e.reference+" · "+e.amountXaf+" FCFA")}}
+   }
    fun record(kind:String){submit(FarmCommand(factoryId(),kind,farmId,x.id,date=date,reference=reference,studioValue=storageQty.toLongOrNull()?:-1,structure="confirmed",expectedVersion=x.version));confirmStorage=false}
    OutlinedButton(enabled=enabled&&confirmStorage,onClick={record("factory.storage.count")}){Text("Consigner un inventaire sans correction")}
    if(!blocked&&x.remainingG>0)OutlinedButton(enabled=enabled&&confirmStorage,onClick={record("factory.storage.out")}){Text("Sortir vers stock disponible")}

@@ -1,4 +1,4 @@
-import {supplyState,passport,foodStorageStatus} from './supply.mjs';
+import {supplyState,passport,foodStorageStatus,foodWarehouseUsed,foodLossLedgerStatus} from './supply.mjs';
 import {lotAvailability} from './market.mjs';
 const el=(tag,value)=>{const x=document.createElement(tag);if(value!==undefined)x.textContent=value;return x};
 const opened=new Set();
@@ -27,11 +27,21 @@ export function mountSupply(host,s,commit,enabled){
  d=section('Entreposage des récoltes et produits transformés');
  d.append(el('p','Stock réservé localement ; emplacement déclaré, capacité physique non vérifiée. Les inventaires ne corrigent pas automatiquement les quantités.'));
  for(const farm of s.farms){
+  form(d,'Déclarer un magasin alimentaire · '+farm.name,[['name','Nom'],num('capacityG','Capacité déclarée (g)'),day('date','Date'),['reference','Référence'],['confirm','Confirmer',[['no','Non'],['yes','Oui']]]],v=>send('batch.warehouseCreate',farm.id,crypto.randomUUID(),{...v,capacityG:Number(v.capacityG),confirm:v.confirm==='yes'}));
+  for(const w of (s.foodWarehouses??[]).filter(x=>x.farmId===farm.id)){const used=foodWarehouseUsed(s,farm.id,w.name);card(d,w.name,used+'/'+w.capacityG+' g · disponible '+(BigInt(w.capacityG)-used)+' g');form(d,'Modifier capacité · '+w.name,[num('capacityG','Capacité (g)'),day('date','Date'),['reference','Référence'],['confirm','Confirmer',[['no','Non'],['yes','Oui']]]],v=>send('batch.warehouseResize',farm.id,w.id,{...v,capacityG:Number(v.capacityG),confirm:v.confirm==='yes'},w.version));}
   const sources=[...s.events.filter(x=>x.farmId===farm.id&&x.type==='harvest'&&(lotAvailability(s,farm.id,x.id)?.availableG??0)>0).map(x=>({id:'harvest:'+x.id,label:x.note+' · récolte'})),...n.batches.filter(x=>x.farmId===farm.id).map(x=>({id:'batch:'+x.id,label:x.product+' · transformé'}))];
   if(sources.length)form(d,'Entreposer · '+farm.name,[['source','Source',opts(sources,x=>x.label)],['location','Emplacement déclaré'],num('quantityG','Quantité (g)'),day('date','Date'),['reference','Référence'],['confirm','Confirmer',[['no','Non'],['yes','Oui']]]],v=>{const [sourceKind,sourceId]=v.source.split(':');return send('batch.storageIn',farm.id,crypto.randomUUID(),{sourceKind,sourceId,location:v.location,quantityG:Number(v.quantityG),date:v.date,reference:v.reference,confirm:v.confirm==='yes'})});
   for(const row of (s.foodStorage??[]).filter(x=>x.farmId===farm.id)){
    const status=foodStorageStatus(s,row);card(d,row.location,row.sourceKind+' · '+row.remainingG+' g réservés · '+(status.blocked?'sortie bloquée':'sortie possible')+' · '+status.quality);
    for(const h of row.history)if(h.type==='count')d.append(el('p',h.date+' · comptage '+h.observedG+' g · écart '+h.differenceG+' g · '+h.reference));
+   const last=row.history.at(-1);
+   if(last?.type==='count'&&last.differenceG<0)form(d,'Approuver la perte déclarée · '+(-last.differenceG)+' g',[['reason','Motif'],day('date','Date'),['reference','Référence décision'],['confirm','Confirmer',[['no','Non'],['yes','Oui']]]],v=>send('batch.storageApproveLoss',farm.id,row.id,{...v,countReference:last.reference,confirm:v.confirm==='yes'},row.version));
+   if(last?.type==='count'&&last.differenceG>0)d.append(el('p','Surplus à investiguer : aucune création de stock.'));
+   for(const loss of row.history.filter(h=>h.type==='loss')){
+    const status=foodLossLedgerStatus(s,row,loss);d.append(el('p','Perte '+loss.quantityG+' g · '+loss.reference+' · '+status));
+    const entries=(s.ledgerEntries??[]).filter(e=>e.farmId===farm.id&&!e.reversalOf&&e.date>=loss.date&&s.outbox.some(z=>z.command?.kind==='ledger.post'&&z.command.farmId===farm.id&&z.command.entityId===e.id)&&!(s.ledgerEntries??[]).some(z=>z.farmId===farm.id&&z.reversalOf===e.id)&&!(s.foodStorage??[]).some(r=>r.farmId===farm.id&&r.history.some(h=>h.type==='loss_link'&&h.ledgerId===e.id)));
+    if(status==='unvalued'&&entries.length)form(d,'Rapprocher une écriture existante · '+loss.reference,[['ledgerId','Écriture',opts(entries,e=>e.reference+' · '+e.amountXaf+' FCFA')],day('date','Date'),['reference','Référence rapprochement'],['confirm','Confirmer',[['no','Non'],['yes','Oui']]]],v=>send('batch.storageLinkLoss',farm.id,row.id,{...v,lossReference:loss.reference,confirm:v.confirm==='yes'},row.version));
+   }
    for(const [kind,title] of [['batch.storageOut','Sortir vers stock disponible'],['batch.storageCount','Consigner un inventaire']]){
     if(kind==='batch.storageOut'&&(status.blocked||row.remainingG===0))continue;
     form(d,title+' · '+row.location,[num('quantityG','Quantité (g)'),day('date','Date'),['reference','Référence'],['confirm','Confirmer',[['no','Non'],['yes','Oui']]]],v=>send(kind,farm.id,row.id,{quantityG:Number(v.quantityG),date:v.date,reference:v.reference,confirm:v.confirm==='yes'},row.version));
