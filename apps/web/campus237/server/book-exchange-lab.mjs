@@ -55,8 +55,8 @@ export function openBookExchangeLab({filename,resolveParent,resolveCatalogue,ini
  const otherParticipant=(s,u,k,x)=>x.proposer===u&&(x.proposerSchool??k)===s?{school:x.recipientSchool??k,id:x.recipient}:{school:x.proposerSchool??k,id:x.proposer};
  const safeText=v=>typeof v==='string'&&v.trim().length>0&&v.length<=1000&&!/[\u0000-\u0008\u000b-\u001f\u007f]/.test(v)&&!/(https?:\/\/|www\.|\S+@\S+|(?:\+?\d[ .()-]*){8,})/i.test(v);
  const reportReasons=['book_condition','wrong_edition','non_delivery','payment_disagreement','inappropriate_message','privacy','fraud','other'];
- const reportView=x=>({id:x.id,exchangeId:x.exchangeId,state:x.state,reason:x.reason,version:x.version,outcome:x.outcome??null});
- const openDispute=(k,x)=>rows('reports',k).some(v=>v.exchangeId===x.id&&v.state==='pending');
+ const reportView=x=>({id:x.id,exchangeId:x.exchangeId,state:x.state,reason:x.reason,version:x.version,outcome:x.outcome??null,...(x.appeal?{appeal:x.appeal.state}:{})});
+ const openDispute=(k,x)=>rows('reports',k).some(v=>v.exchangeId===x.id&&(v.state==='pending'||v.appeal?.state==='pending'));
 
  const moderator=(k,actor)=>id(k)&&id(actor?.id)&&actor.verified===true&&actor.schoolId===k&&actor.role==='moderator';
  const networkHold=(k,kind,x)=>{
@@ -215,6 +215,27 @@ export function openBookExchangeLab({filename,resolveParent,resolveCatalogue,ini
   if(!id(k)||!id(actor?.id)||actor.verified!==true||actor.schoolId!==k||actor.role!=='moderator'||!id(reportId)||!id(reviewRef)||!['dismissed','resolved','escalated'].includes(outcome))return deny('MODERATION_SCOPE');
   return atomic(()=>{const v=read('reports',k,reportId),x=v?.exchangeId&&read('exchanges',k,v.exchangeId);if(!v||!x||v.state!=='pending'||v.version!==expectedVersion||[x.proposer,x.recipient].includes(actor.id))return deny('MODERATION_SCOPE');
    v.state=outcome==='escalated'?'pending':'closed';v.outcome=outcome;v.version++;v.reviewRef=reviewRef;v.reviewerId=actor.id;v.reviewedAt=clock();save('reports',k,v);return {status:'committed',report:reportView(v)};
+  });
+ },
+ // A single appeal of a closed transaction report, only by an active participant.
+ // Reopening never changes a handover or financial declaration.
+ appealExchangeReport({schoolId:s,actorId,exchangeSchoolId:k=s,exchangeId,reportId,eventId,expectedVersion}={}){
+  if(![k,exchangeId,reportId,eventId].every(id)||!Number.isSafeInteger(expectedVersion))return deny('APPEAL_SCOPE');
+  return atomic(()=>{const v=read('reports',k,reportId),x=read('exchanges',k,exchangeId);if(!v||v.exchangeId!==exchangeId||!participant(s,actorId,k,x))return deny('APPEAL_SCOPE');
+   const d=hash(['exchange_appeal',s,actorId,exchangeId,reportId,expectedVersion]),old=replay(k,eventId,d);if(old)return old;
+   if(v.state!=='closed'||v.version!==expectedVersion||v.appeal!=null||!id(v.reviewerId))return deny('APPEAL_STATE');
+   v.appeal={state:'pending',actorId,actorSchool:s,at:clock(),initialOutcome:v.outcome,initialReviewerId:v.reviewerId};v.version++;save('reports',k,v);return record(k,eventId,d,{status:'committed',report:reportView(v)});
+  });
+ },
+ exchangeAppealQueue({schoolId:k,actor}={}){
+  if(!moderator(k,actor))return deny('MODERATION_SCOPE');
+  const appeals=rows('reports',k).filter(v=>v.exchangeId&&v.appeal?.state==='pending'&&v.appeal.initialReviewerId!==actor.id).flatMap(v=>{const x=read('exchanges',k,v.exchangeId);return x&&![x.proposer,x.recipient].includes(actor.id)?[{...reportView(v),transactionState:x.state}]:[]});
+  return {status:'available',appeals:appeals.slice(0,50),hasMore:appeals.length>50};
+ },
+ reviewExchangeAppeal({schoolId:k,actor,reportId,expectedVersion,outcome,reviewRef}={}){
+  if(!moderator(k,actor)||![reportId,reviewRef].every(id)||!['upheld','reopened'].includes(outcome))return deny('MODERATION_SCOPE');
+  return atomic(()=>{const v=read('reports',k,reportId),x=v?.exchangeId&&read('exchanges',k,v.exchangeId);if(!x||v.appeal?.state!=='pending'||v.version!==expectedVersion||[x.proposer,x.recipient,v.appeal.initialReviewerId].includes(actor.id))return deny('MODERATION_SCOPE');
+   v.appeal={...v.appeal,state:outcome,reviewRef,reviewerId:actor.id,reviewedAt:clock()};v.version++;if(outcome==='reopened')v.state='pending';save('reports',k,v);return {status:'committed',report:reportView(v),reservationReleased:false,paymentVerified:false};
   });
  },
  catalogue({schoolId:s,actorId,yearId}={}){
