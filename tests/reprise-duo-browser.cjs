@@ -4,8 +4,9 @@ async function qualifyBooks(page,base){
  const {openBookExchangeLab}=await import('../apps/web/campus237/server/book-exchange-lab.mjs');
  const {createBookExchangeHttp}=await import('../apps/web/campus237/server/book-exchange-http.mjs');
  const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0'),a=id(901),b=id(902),year=id(903),p=id(904),q=id(905),book=id(906),remote=id(907),key=id(908),origin='https://campus.lab';
- const books=[{id:book,schoolId:a},{id:remote,schoolId:b}].map(x=>({...x,yearId:year,title:'Manuel mathématiques 4e',grade:'4e',subject:'math',edition:'2026',approved:true,equivalenceApproved:true,exchangeKey:key}));
- const lab=openBookExchangeLab({filename:':memory:',clock:()=>100,resolveYears:s=>[{id:year,schoolId:s,label:'2026/2027',approved:true}],resolveCatalogue:s=>books.filter(x=>x.schoolId===s),resolveNetwork:s=>({verified:true,enabled:true,schoolId:s,networkId:id(909),schoolIds:[a,b]}),resolveParent:(s,u)=>({verified:true,actorId:u,role:'parent',child:{id:id(910),schoolId:s},context:{level:2,appId:'campus237',status:'active',expiresAt:200,subscriptionActive:false,grants:[{childId:id(910),schoolId:s,active:u===p&&s===a||u===q&&s===b,permissions:['book_exchange']}]}})});
+ const extraA=id(920),extraB=id(921),localSeller=id(922);
+ const books=[{id:book,schoolId:a},{id:remote,schoolId:b}].map(x=>({...x,yearId:year,title:'Manuel mathématiques 4e',grade:'4e',subject:'math',edition:'2026',approved:true,equivalenceApproved:true,exchangeKey:key}));books.push({...books[0],id:extraA,title:'Manuel complémentaire',exchangeKey:id(923)},{...books[1],id:extraB,title:'Manuel complémentaire',exchangeKey:id(923)});
+ const lab=openBookExchangeLab({filename:':memory:',clock:()=>100,resolveYears:s=>[{id:year,schoolId:s,label:'2026/2027',approved:true}],resolveCatalogue:s=>books.filter(x=>x.schoolId===s),resolveNetwork:s=>({verified:true,enabled:true,schoolId:s,networkId:id(909),schoolIds:[a,b]}),resolveParent:(s,u)=>({verified:true,actorId:u,role:'parent',child:{id:id(910),schoolId:s},context:{level:2,appId:'campus237',status:'active',expiresAt:200,subscriptionActive:false,grants:[{childId:id(910),schoolId:s,active:(u===p||u===localSeller)&&s===a||u===q&&s===b,permissions:['book_exchange']}]}})});
  const seller={schoolId:b,actorId:q},saleId=id(911);assert.equal(lab.publish({...seller,offer:{id:saleId,yearId:year,mode:'sale',priceXaf:1500,visibility:'network',items:[{catalogueId:remote,condition:'good',annotated:false,missingPages:false}],wanted:[]}}).status,'committed');
  let session={appId:'campus237',role:'parent',verified:true,actorId:p,schoolId:a,deviceId:id(912),expiresAt:200};
  let draftTimeOffset=0;
@@ -38,6 +39,32 @@ async function qualifyBooks(page,base){
  await page.unroute(modUrl);
  await page.goto(new URL('?workspace=books',base).href);await loc('books-year').waitFor();
  console.log('CAMPUS_BOOKS_MODERATION PASS: private message, report, director review, revocation');
+ // Dedicated V10/V11 Web scenarios through the same real SQLite HTTP gateway.
+ assert.equal(lab.transition({...seller,exchangeSchoolId:a,exchangeId:ex.id,event:{id:id(924),action:'accept',expectedVersion:0,agreementAmountXaf:1500,agreementPayer:'proposer'}}).status,'committed');
+ await page.getByRole('button',{name:'Actualiser',exact:true}).click();
+ await page.getByRole('button',{name:'Rendez-vous de remise',exact:true}).click();
+ await page.locator('input[type=datetime-local]').fill('1970-01-02T12:00');
+ await page.getByRole('button',{name:'Proposer le rendez-vous',exact:true}).click();
+ await page.waitForFunction(()=>document.querySelector('[data-testid="books-connected-result"]')?.textContent?.includes('enregistrée'));
+ assert.equal(lab.meeting({schoolId:a,actorId:p,exchangeId:ex.id}).meeting.state,'proposed');
+ const lm=lab.meeting({...seller,exchangeSchoolId:a,exchangeId:ex.id});
+ assert.equal(lab.planMeeting({...seller,exchangeSchoolId:a,exchangeId:ex.id,eventId:id(925),expectedVersion:lm.exchangeVersion,meetingAction:'accept'}).meetingState,'confirmed');
+ const listing=id(926);const item=k=>({catalogueId:k,condition:'good',annotated:false,missingPages:false});
+ assert.equal(lab.publish({schoolId:a,actorId:localSeller,offer:{id:listing,yearId:year,mode:'donation',items:[item(book)],wanted:[]}}).status,'committed');
+ await loc('books-filter').selectOption('donation');await loc('books-network').uncheck();await loc('books-search').click();
+ await loc('books-offer').getByRole('button',{name:'Signaler l’annonce',exact:true}).click();await page.getByText('Signalement enregistré',{exact:true}).waitFor();
+ assert.equal(lab.offerReviewQueue({schoolId:a,actor:moderator}).reports.some(v=>v.offerId===listing),true);
+ const own=id(927),other=id(928);
+ assert.equal(lab.publish({schoolId:a,actorId:p,offer:{id:own,yearId:year,mode:'barter',visibility:'network',allowPartial:true,items:[item(book),item(extraA)],wanted:[book]}}).status,'committed');
+ assert.equal(lab.publish({...seller,offer:{id:other,yearId:year,mode:'barter',visibility:'network',allowPartial:true,items:[item(remote)],wanted:[remote]}}).status,'committed');
+ await page.getByRole('button',{name:'Actualiser',exact:true}).click();await loc('books-own-lot').selectOption(own);
+ await loc('books-partial-own-'+book).check();await loc('books-filter').selectOption('barter');await loc('books-network').check();await loc('books-search').click();
+ await loc('books-partial-other-'+other+'-'+remote).check();
+ await page.getByRole('button',{name:'Proposer un troc partiel',exact:true}).click();
+ await page.getByText(/Troc partiel — livres remis \/ reçus/).waitFor();
+ const partial=lab.mine({schoolId:a,actorId:p}).exchanges.find(x=>x.partial);assert.deepEqual(partial.partial,{own:[book],other:[remote]});
+ console.log('CAMPUS_BOOKS_V11_UI PASS meeting, listing report, cross-school partial proposal and selected books');
+
  await loc('books-mode').selectOption('sale');await loc('books-price').waitFor();await loc('books-mode').selectOption('donation');await loc('books-price').waitFor({state:'detached'});
  await page.getByRole('button',{name:'Enregistrer le brouillon local',exact:true}).click();
  await page.getByText('Brouillon local enregistré ou restauré. Aucun envoi.',{exact:true}).waitFor();
