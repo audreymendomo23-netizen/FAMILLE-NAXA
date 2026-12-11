@@ -6870,7 +6870,15 @@
       "unpaywall": "email_required",
       "core": "authorization_and_key_required",
       "faostat": "token_required",
-      "scienceValidated": false
+      "scienceValidated": false,
+      "openalexActivation": {
+        "secretName": "AGRICOLTE_OPENALEX_API_KEY",
+        "ownerReportedConfigured": true,
+        "freeOnly": true,
+        "searchRequestCap": 6,
+        "status": "pending_ci",
+        "scienceValidated": false
+      }
     }
   }
 }

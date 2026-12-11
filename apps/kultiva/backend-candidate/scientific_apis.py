@@ -1,6 +1,7 @@
 """Bounded read-only provider adapters. Metadata/observations never become approved scientific evidence."""
 import argparse,json,os,re,hashlib,time,urllib.parse,urllib.request,urllib.error
 from pathlib import Path
+from decimal import Decimal, InvalidOperation
 from corpus_catalog import atomic
 from corpus_sources import doi_value,topic
 from corpus_industrial import DOMAINS
@@ -28,11 +29,28 @@ def rows(d,key,limit):
     if not isinstance(v,list) or len(v)>limit or any(not isinstance(x,dict) for x in v):raise Blocked("unexpected response schema")
     return v
 def text(v,n=500):return v[:n] if isinstance(v,str) else None
+def openalex_budget(key,opener=None):
+    # Do not persist the response: it can contain the API key.
+    try:
+        b=request("api.openalex.org","/rate-limit",{"api_key":key},opener=opener)["rate_limit"]
+        nums={k:Decimal(str(b[k])) for k in ("daily_budget_usd","daily_used_usd","daily_remaining_usd","prepaid_balance_usd")}
+        cost=Decimal(str(b["endpoint_costs_usd"]["search"]))
+        if any(not n.is_finite() or n<0 for n in [*nums.values(),cost]):raise ValueError("invalid budget")
+    except (KeyError,TypeError,ValueError,InvalidOperation):
+        raise Blocked("OpenAlex budget contract unavailable") from None
+    # Fail closed on paid/unknown plans, prepaid balances and changed prices.
+    if nums["daily_budget_usd"]!=Decimal("1") or nums["prepaid_balance_usd"]!=0 or not Decimal("0")<cost<=Decimal("0.001"):
+        raise Blocked("OpenAlex free-only policy not satisfied")
+    if nums["daily_remaining_usd"]<cost+Decimal("0.01") or nums["daily_used_usd"]+cost>Decimal("0.99"):
+        raise Blocked("OpenAlex free budget reserve reached")
+    return {"dailyBudgetUsd":str(nums["daily_budget_usd"]),"dailyRemainingUsd":str(nums["daily_remaining_usd"]),"dailyUsedUsd":str(nums["daily_used_usd"]),"searchCostUsd":str(cost),"freeOnly":True}
 def openalex(query,opener=None):
-    # Anonymous metadata only. No metered key/content download until explicit free-only configuration.
-    d=request("api.openalex.org","/works",{"search":query,"filter":"is_oa:true,is_retracted:false","per_page":10,"select":"id,doi,title,publication_year,open_access,best_oa_location"},opener=opener)
+    key=os.environ.get("AGRICOLTE_OPENALEX_API_KEY","").strip()
+    if not key:raise Blocked("OpenAlex API key required")
+    openalex_budget(key,opener)
+    d=request("api.openalex.org","/works",{"api_key":key,"search":query,"filter":"is_oa:true,is_retracted:false","per_page":25,"select":"id,doi,title,publication_year,open_access,best_oa_location"},opener=opener)
     result=[]
-    for r in rows(d,"results",10):
+    for r in rows(d,"results",25):
         doi=doi_value(r.get("doi"));title=text(r.get("title"))
         if doi and title and topic(title):
             loc=r.get("best_oa_location") or {}
@@ -88,8 +106,14 @@ def main():
         except (Blocked,ValueError,KeyError,TypeError) as e:records=[];state="blocked:"+type(e).__name__+":"+str(e)[:120]
         atomic(x.out/(name+".json"),{"provider":name,"records":records,"status":state,"scientificValidation":False,"adviceAuthorized":False})
         status[name]={"status":state,"records":len(records)};return records
+    # Stop the entire provider batch on first HTTP/rate/budget failure; no blind retry.
+    openalex_stopped=False
     for domain,terms in DOMAINS.items():
-        metadata.extend(run("openalex-"+domain,lambda t=terms:openalex(t[1][0])))
+        name="openalex-"+domain
+        if openalex_stopped:
+            status[name]={"status":"deferred_after_provider_block","records":0};continue
+        metadata.extend(run(name,lambda t=terms:openalex(t[1][0])))
+        if status[name]["status"].startswith("blocked:"):openalex_stopped=True
         time.sleep(1)
     for q,lang in (("manioc","fr"),("cassava","en"),("irrigation","fr"),("aquaculture","en")):
         run("agrovoc-"+q+"-"+lang,lambda q=q,l=lang:agrovoc(q,l));time.sleep(1)
@@ -101,6 +125,6 @@ def main():
         r=recover(metadata,seen,4,attempt_cap=8);atomic(x.out/"openalex-recovered.json",r)
         status["openalex-recovered"]={"accepted":r["articles"],"target":4}
     except Exception as e:status["openalex-recovered"]={"accepted":0,"target":4,"status":"blocked:"+type(e).__name__}
-    summary={"archiveArticles":archive["articles"],"archiveFragments":archive["fragments"],"providers":status,"scientificValidation":False,"adviceAuthorized":False,"paidRequestsAuthorized":False}
+    summary={"openalexFreeOnly":True,"openalexSearchRequestCap":6,"archiveArticles":archive["articles"],"archiveFragments":archive["fragments"],"providers":status,"scientificValidation":False,"adviceAuthorized":False,"paidRequestsAuthorized":False}
     atomic(x.out/"summary.json",summary);print(json.dumps(summary,ensure_ascii=False))
 if __name__=="__main__":main()
