@@ -1,14 +1,16 @@
+import {createDuoTaskActionsHttp} from './duo-task-actions-http.mjs';
 import {createConflictCenterHttp} from './duo-workspace-conflicts.mjs';
 import {projectP04Status} from './duo-p04-status.mjs';
 import {createWorkspaceHttp} from './duo-workspace-http.mjs';
 import {createWorkspaceDirectory} from './duo-workspace-directory.mjs';
 import {identityBusinessAuthorizer} from './duo-business-postgres.mjs';
 // Host factory: cookie resolver and pools are deliberately not provisioned by this module.
-export function createProfessionalHttp({appId,origin,authClient,issuer,pool,businessPool,readCredential,commandHandler,executeBusiness,loadP04Status,loadConflictCenter,ackConflict,loadTaskDashboard,clock=Date.now}={}){
- const directory=createWorkspaceDirectory({appId,authClient,issuer,pool,businessPool,readCredential,enableP04Status:typeof loadP04Status==='function',enableConflictCenter:typeof loadConflictCenter==='function',enableConflictAck:typeof ackConflict==='function',enableTaskDashboard:typeof loadTaskDashboard==='function',clock});
+export function createProfessionalHttp({appId,origin,authClient,issuer,pool,businessPool,readCredential,commandHandler,executeBusiness,loadP04Status,loadConflictCenter,ackConflict,loadTaskDashboard,taskActions,clock=Date.now}={}){
+ const directory=createWorkspaceDirectory({appId,authClient,issuer,pool,businessPool,readCredential,enableP04Status:typeof loadP04Status==='function',enableConflictCenter:typeof loadConflictCenter==='function',enableConflictAck:typeof ackConflict==='function',enableTaskDashboard:typeof loadTaskDashboard==='function'||typeof taskActions?.list==='function'&&typeof taskActions?.execute==='function',clock});
  const json=(x,status=200)=>new Response(JSON.stringify(x),{status,headers:{'content-type':'application/json','cache-control':'no-store, private','x-content-type-options':'nosniff'}});
  return async req=>{
   const url=new URL(req.url);
+  if(url.pathname==='/api/duo/task-actions')return createDuoTaskActionsHttp({appId,origin,directory,taskActions,clock})(req);
   if(url.pathname==='/api/duo/tasks'){
    if(url.origin!==new URL(origin).origin||url.protocol!=='https:'||url.search||req.method!=='GET'||req.headers.get('sec-fetch-site')==='cross-site'||req.headers.get('origin')&&req.headers.get('origin')!==url.origin)return json({status:'denied'},403);
    try{const action=appId==='naxa-hotel'?'hotel.tasks.read':'campus.tasks.read',a=await directory.access(req);if(!a||!a.eligible.has(action))return json({status:'session_required'},401);
