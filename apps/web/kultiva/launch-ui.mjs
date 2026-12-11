@@ -1,7 +1,25 @@
 import {preflightFinanceLocal} from './finance-replica.mjs';
-import {launchDomains,candidates,dossiers,financialDraftSummary,financePeriod,localBallotSummary,commercialReconciliation} from './launch.mjs';
+import {launchDomains,candidates,dossiers,routePlannedG,financialDraftSummary,financePeriod,localBallotSummary,commercialReconciliation} from './launch.mjs';
 const opened=new Set(),el=(tag,text)=>{const x=document.createElement(tag);if(text!==undefined)x.textContent=text;return x};
+function mountCollectionRoutes(host,s,commit,enabled){
+ const panel=el('section');panel.className='panel';panel.append(el('h2','Tournées de collecte locales'),el('p','Coordonnées privées déclarées avec consentement. Aucun suivi temps réel, enlèvement, notification ni stock confirmé.'));
+ const form=(title,fields,send)=>{const f=el('form'),controls={};f.append(el('h3',title));for(const [key,name,type] of fields){const l=el('label',name),x=el(Array.isArray(type)?'select':'input');if(Array.isArray(type)){for(const [v,t] of type){const o=el('option',t);o.value=v;x.append(o)}}else{x.type=type??'text';if(type==='date')x.value=new Date().toISOString().slice(0,10);if(type==='number')x.step='any'}x.required=true;x.setAttribute('aria-label',name);controls[key]=x;l.append(x);f.append(l)}const b=el('button','Enregistrer');b.type='submit';b.disabled=!enabled;f.append(b);f.onsubmit=async e=>{e.preventDefault();b.disabled=true;try{await send(Object.fromEntries(Object.entries(controls).map(([k,v])=>[k,v.value])))}finally{b.disabled=!enabled}};panel.append(f)};
+ const common=[['date','Date','date'],['reference','Référence'],['confirm','Confirmer',[['no','Non'],['yes','Oui']]]];
+ const send=(kind,farmId,entityId,expectedVersion,v)=>commit({kind,id:crypto.randomUUID(),farmId,entityId,expectedVersion,payload:{...v,confirm:v.confirm==='yes'}});
+ const farms=s.farms.map(x=>[x.id,x.name]);if(farms.length)form('Planifier une tournée',[['farmId','Exploitation organisatrice',farms],['carrier','Transporteur'],['capacityG','Capacité (g)','number'],['plannedDate','Date prévue','date'],...common],v=>send('launch.routeCreate',v.farmId,crypto.randomUUID(),0,{...v,capacityG:Number(v.capacityG)}));
+ for(const r of s.collectionRoutes??[]){
+  panel.append(el('h3',r.carrier+' · '+r.status),el('p',routePlannedG(r)+'/'+r.capacityG+' g prévus · '+r.plannedDate));
+  for(const x of r.stops)panel.append(el('p',(s.farms.find(f=>f.id===x.sourceFarmId)?.name??x.sourceFarmId)+' · '+x.quantityG+' g · '+x.status+' · '+(x.latitudeE6/1e6)+', '+(x.longitudeE6/1e6)));
+  const action=(kind,v)=>send(kind,r.farmId,r.id,r.version,v);
+  const harvests=s.events.filter(x=>x.type==='harvest'&&x.unit==='g').map(x=>[x.farmId+':'+x.id,(s.farms.find(f=>f.id===x.farmId)?.name??'')+' · '+x.note+' · '+x.quantity+' g']);
+  if(r.status==='planned'&&harvests.length)form('Ajouter un point de collecte',[['sourceLot','Lot et exploitation',harvests],['quantityG','Quantité prévue (g)','number'],['lat','Latitude décimale','number'],['lon','Longitude décimale','number'],['source','Origine',[['manual','Manuelle'],['gps_declared','GPS déclaré']]],['consentReference','Référence du consentement'],['consent','Consentement du site déclaré',[['no','Non'],['yes','Oui']]],...common],v=>{const [sourceFarmId,lotId]=v.sourceLot.split(':');return action('launch.routeAddStop',{...v,sourceFarmId,lotId,quantityG:Number(v.quantityG),latitudeE6:Math.round(Number(v.lat)*1e6),longitudeE6:Math.round(Number(v.lon)*1e6),consent:v.consent==='yes'})});
+  if(r.status==='planned')form('Décision de tournée',[['to','Action',[['started','Démarrer'],['cancelled','Annuler']]],...common],v=>action('launch.routeStep',v));
+  if(r.status==='started'){const next=r.stops.find(x=>x.status==='planned');if(next){form('Étape suivante',[['to','Résultat',[['visited','Visité'],['skipped','Non visité']]],['reason','Motif ou référence de visite'],...common],v=>action('launch.routeVisit',{...v,stopId:next.id}));}else form('Clôturer la tournée',common,v=>action('launch.routeStep',{...v,to:'closed'}));}
+ }
+ host.append(panel);
+}
 export function mountLaunch(host,s,commit,enabled,tab){
+ if(tab==='market')mountCollectionRoutes(host,s,commit,enabled);
  const outer=el('section');outer.className='panel';outer.append(el('h2','Autres univers AGRICOLTE'),el('p','Premières fonctions métier locales. Aucun envoi, encaissement, droit distant, certificat ou résultat scientifique confirmé.'));host.append(outer);
  const farms=s.farms??[];
  for(const d of launchDomains.filter(x=>x.tab===tab)){

@@ -1,4 +1,4 @@
-import {deliveredQuantity,lotHeld} from './market.mjs';
+import {deliveredQuantity,lotHeld,lotAvailability} from './market.mjs';
 // Initial structured, local-only business dossiers. No fake publication, payment, qualification or remote access.
 export const launchDomains=[
   {"key":"staff","title":"Collaborateurs — registre local","tab":"farm","ids":[],"fields":[{"key":"f0","label":"Alias du collaborateur","type":"text"},{"key":"f1","label":"Fonction locale","type":"choice","values":["supervisor","field_worker","stock","finance","logistics","technician"]},{"key":"f2","label":"Date d’entrée","type":"date"},{"key":"f3","label":"Consentement","type":"yes"}]},
@@ -1902,10 +1902,48 @@ function validateField(s,farmId,f,v){
  default:return id(v)&&candidates(s,farmId,f.type).some(x=>x.id===v);
  }
 }
+// A route is local scheduling only. Coordinates are private declarations, not verified GPS.
+const routePos=n=>Number.isSafeInteger(n)&&n>0;
+const routeLabel=x=>label(x)&&x.trim().length<=120;
+const routeActive=r=>['planned','started'].includes(r.status);
+const routeSourceReady=(s,stop)=>(lotAvailability(s,stop.sourceFarmId,stop.lotId)?.availableG??0)>=stop.quantityG;
+export function routePlannedG(r){return r.stops.reduce((n,x)=>n+BigInt(x.quantityG),0n)}
+function applyCollectionRoute(s,c,p){
+ const rows=s.collectionRoutes??[],r=rows.find(x=>x.farmId===c.farmId&&x.id===c.entityId);
+ if(!s.farms.some(x=>x.id===c.farmId)||!day(p.date)||!routeLabel(p.reference)||p.confirm!==true)return reject('INVALID_ROUTE');
+ let next;
+ if(c.kind==='launch.routeCreate'){
+  if(c.expectedVersion!==0||rows.some(x=>x.id===c.entityId)||!routeLabel(p.carrier)||!day(p.plannedDate)||p.plannedDate<p.date||!routePos(p.capacityG))return reject('INVALID_ROUTE');
+  next=[...rows,{id:c.entityId,farmId:c.farmId,carrier:p.carrier.trim(),capacityG:p.capacityG,plannedDate:p.plannedDate,date:p.date,lastDate:p.date,reference:p.reference.trim(),status:'planned',version:1,stops:[],history:[]}];
+ }else{
+  if(!r||r.version!==c.expectedVersion||!Number.isSafeInteger(r.version+1)||p.date<r.lastDate||r.reference.toUpperCase()===p.reference.trim().toUpperCase()||r.history.some(x=>x.reference.toUpperCase()===p.reference.trim().toUpperCase()))return reject('ROUTE_VERSION_OR_DATE');
+  let stops=r.stops,status=r.status,entry;
+  if(c.kind==='launch.routeAddStop'){
+   if(status!=='planned'||stops.length>=50||!id(p.sourceFarmId)||!id(p.lotId)||!s.farms.some(x=>x.id===p.sourceFarmId)||!routePos(p.quantityG)||!routeLabel(p.consentReference)||p.consent!==true||!['manual','gps_declared'].includes(p.source)||!Number.isSafeInteger(p.latitudeE6)||Math.abs(p.latitudeE6)>90000000||!Number.isSafeInteger(p.longitudeE6)||Math.abs(p.longitudeE6)>180000000||routePlannedG(r)+BigInt(p.quantityG)>BigInt(r.capacityG))return reject('INVALID_STOP');
+   const stop={id:c.id,sourceFarmId:p.sourceFarmId,lotId:p.lotId,quantityG:p.quantityG,latitudeE6:p.latitudeE6,longitudeE6:p.longitudeE6,source:p.source,consentReference:p.consentReference.trim(),status:'planned'};
+   const harvest=s.events.find(x=>x.id===stop.lotId&&x.farmId===stop.sourceFarmId&&x.type==='harvest'&&x.unit==='g');
+   if(!harvest||harvest.date>r.plannedDate||!routeSourceReady(s,stop)||rows.some(t=>routeActive(t)&&t.stops.some(x=>x.sourceFarmId===stop.sourceFarmId&&x.lotId===stop.lotId)))return reject('STOP_SOURCE_UNAVAILABLE');
+   stops=[...stops,stop];entry={type:'add_stop',stopId:stop.id};
+  }else if(c.kind==='launch.routeStep'){
+   if(p.to==='started'&&status==='planned'&&stops.length>0&&p.date>=r.plannedDate&&stops.every(x=>routeSourceReady(s,x)))status='started';
+   else if(p.to==='cancelled'&&status==='planned')status='cancelled';
+   else if(p.to==='closed'&&status==='started'&&stops.every(x=>x.status!=='planned'))status='closed';
+   else return reject('INVALID_ROUTE_TRANSITION');
+   entry={type:'route_step',status};
+  }else if(c.kind==='launch.routeVisit'){
+   const stop=stops.find(x=>x.status==='planned');
+   if(status!=='started'||!stop||stop.id!==p.stopId||!['visited','skipped'].includes(p.to)||p.to==='visited'&&!routeSourceReady(s,stop)||p.to==='skipped'&&!routeLabel(p.reason))return reject('INVALID_STOP_VISIT');
+   stops=stops.map(x=>x.id===stop.id?{...x,status:p.to}:x);entry={type:'stop_step',stopId:stop.id,status:p.to,...(p.to==='skipped'?{reason:p.reason.trim()}:{})};
+  }else return reject('UNKNOWN_ROUTE_KIND');
+  next=rows.map(x=>x.id===r.id?{...x,status,stops,lastDate:p.date,version:x.version+1,history:[...r.history,{...entry,date:p.date,reference:p.reference.trim()}]}:x);
+ }
+ return {ok:true,state:{...s,collectionRoutes:next,outbox:[...s.outbox,{id:c.id,command:JSON.parse(JSON.stringify(c)),state:'local_only'}]}};
+}
 export function applyLaunch(s,c){
  if(!s||s.schema!==1||!c||!['id','farmId','entityId'].every(k=>id(c[k]))||!Number.isSafeInteger(c.expectedVersion)||c.expectedVersion<0)return reject('INVALID_COMMAND');
  const old=s.outbox.find(e=>e.id===c.id);if(old)return JSON.stringify(canon(old.command))===JSON.stringify(canon(c))?{ok:true,state:s,duplicate:true}:reject('EVENT_ID_COLLISION');
- const p=c.payload??{},rows=dossiers(s),d=launchDomains.find(x=>x.key===p.domain);
+ const p=c.payload??{};if(['launch.routeCreate','launch.routeAddStop','launch.routeStep','launch.routeVisit'].includes(c.kind))return applyCollectionRoute(s,c,p);
+ const rows=dossiers(s),d=launchDomains.find(x=>x.key===p.domain);
  if(!d||!(['profile','landSearch','notification','privacy'].includes(d.key)?c.farmId==='personal':s.farms.some(x=>x.id===c.farmId)))return reject('INVALID_SCOPE');
  let next;
  if(c.kind==='launch.create'){
