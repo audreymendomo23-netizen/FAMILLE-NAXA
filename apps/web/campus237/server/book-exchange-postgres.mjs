@@ -5,7 +5,7 @@ import {verifySupabaseClaims} from '../../../../packages/core-web/src/operations
 import {resolveIdentity} from '../../../../packages/core-web/src/operations/duo-identity-postgres.mjs';
 const id=x=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(x);
 const schema='campus_books_candidate.',actions=['catalogue','browse','mine','publish','propose','transition','withdraw','subscribe','unsubscribe','alerts','sendMessage','conversation','reportExchange','stagePhoto','photosForOffer','photoContent','removePhoto'];
-const moderationActions=['moderationQueue','reviewExchangeReport','reviewPhoto','moderationPhotoContent'];
+const moderationActions=['networkHoldQueue','reviewNetworkHold','moderationQueue','reviewExchangeReport','reviewPhoto','moderationPhotoContent'];
 const deny=reason=>({status:'rejected',reason});
 const setScope=(db,schools)=>db.query("SELECT set_config('campus.books.schools',$1,true)",[schools.join(',')]);
 const key=x=>JSON.stringify([x.school,x.kind,x.id??x.event,x.recipient??'']);
