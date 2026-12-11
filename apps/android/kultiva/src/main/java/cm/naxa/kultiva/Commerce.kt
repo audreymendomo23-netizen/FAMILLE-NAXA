@@ -29,7 +29,7 @@ object Commerce {
     fun availableLot(s:FarmState,farmId:String,lotId:String):Long? {
         val h=s.events.find{it.id==lotId&&it.farmId==farmId&&it.type=="harvest"&&it.unit=="g"}?:return null
         val quantity=h.quantity?:return null
-        val free=BigInteger.valueOf(quantity)-sum(s.offers.filter{it.farmId==farmId&&it.lotId==lotId&&it.state=="open"}.map{it.quantityG})-sum(s.orders.filter{it.farmId==farmId&&it.lotId==lotId&&s.offers.any{o->o.id==it.offerId&&o.farmId==farmId&&o.state=="closed"}}.map{deliveredG(it)})-sum(s.nativeBatches.filter{it.farmId==farmId&&it.lotId==lotId}.map{it.inputG})
+        val free=BigInteger.valueOf(quantity)-sum(s.offers.filter{it.farmId==farmId&&it.lotId==lotId&&it.state=="open"}.map{it.quantityG})-sum(s.orders.filter{it.farmId==farmId&&it.lotId==lotId&&s.offers.any{o->o.id==it.offerId&&o.farmId==farmId&&o.state=="closed"}}.map{deliveredG(it)})-sum(s.nativeBatches.filter{it.farmId==farmId&&it.lotId==lotId}.map{it.inputG})-sum(s.nativeFoodStorage.filter{it.farmId==farmId&&it.sourceKind=="harvest"&&it.sourceId==lotId}.map{it.remainingG})
         return if(free.signum()<0)null else if(NativeRecall.held(s,farmId,lotId))0L else free.toLong()
     }
     fun availableOffer(s:FarmState,o:OfferRecord):Long? {

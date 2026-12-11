@@ -1,4 +1,4 @@
-import {supplyState,passport} from './supply.mjs';
+import {supplyState,passport,foodStorageStatus} from './supply.mjs';
 import {lotAvailability} from './market.mjs';
 const el=(tag,value)=>{const x=document.createElement(tag);if(value!==undefined)x.textContent=value;return x};
 const opened=new Set();
@@ -24,6 +24,20 @@ export function mountSupply(host,s,commit,enabled){
  if(n.batches.length)form(d,'Relevé de température',[['batchId','Lot transformé',opts(n.batches,x=>x.product)],day('date','Date'),num('temperatureDeciC','Température en dixièmes de °C'),['reference','Référence de mesure']],v=>{const b=n.batches.find(x=>x.id===v.batchId);return create('cold.record',{...v,farmId:b.farmId,temperatureDeciC:Number(v.temperatureDeciC)})});
  for(const x of n.coldEvents)card(d,'Relevé déclaré',(x.temperatureDeciC/10)+' °C · conformité non évaluée');
  for(const h of s.events.filter(x=>x.type==='harvest')){const p=passport(s,h.farmId,h.id);if(!p)continue;const cardEl=el('section');cardEl.className='panel';cardEl.append(el('h2','Passeport local · '+(p.crop??'Récolte')),el('p','Non certifié · aucune identité ni position précise publiée'));const b=el('button','Exporter le passeport JSON');b.type='button';b.onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(p,null,2)],{type:'application/json'})),a=el('a');a.href=url;a.download='lot-'+p.lotId+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};cardEl.append(b);d.append(cardEl)}
+ d=section('Entreposage des récoltes et produits transformés');
+ d.append(el('p','Stock réservé localement ; emplacement déclaré, capacité physique non vérifiée. Les inventaires ne corrigent pas automatiquement les quantités.'));
+ for(const farm of s.farms){
+  const sources=[...s.events.filter(x=>x.farmId===farm.id&&x.type==='harvest'&&(lotAvailability(s,farm.id,x.id)?.availableG??0)>0).map(x=>({id:'harvest:'+x.id,label:x.note+' · récolte'})),...n.batches.filter(x=>x.farmId===farm.id).map(x=>({id:'batch:'+x.id,label:x.product+' · transformé'}))];
+  if(sources.length)form(d,'Entreposer · '+farm.name,[['source','Source',opts(sources,x=>x.label)],['location','Emplacement déclaré'],num('quantityG','Quantité (g)'),day('date','Date'),['reference','Référence'],['confirm','Confirmer',[['no','Non'],['yes','Oui']]]],v=>{const [sourceKind,sourceId]=v.source.split(':');return send('batch.storageIn',farm.id,crypto.randomUUID(),{sourceKind,sourceId,location:v.location,quantityG:Number(v.quantityG),date:v.date,reference:v.reference,confirm:v.confirm==='yes'})});
+  for(const row of (s.foodStorage??[]).filter(x=>x.farmId===farm.id)){
+   const status=foodStorageStatus(s,row);card(d,row.location,row.sourceKind+' · '+row.remainingG+' g réservés · '+(status.blocked?'sortie bloquée':'sortie possible')+' · '+status.quality);
+   for(const h of row.history)if(h.type==='count')d.append(el('p',h.date+' · comptage '+h.observedG+' g · écart '+h.differenceG+' g · '+h.reference));
+   for(const [kind,title] of [['batch.storageOut','Sortir vers stock disponible'],['batch.storageCount','Consigner un inventaire']]){
+    if(kind==='batch.storageOut'&&(status.blocked||row.remainingG===0))continue;
+    form(d,title+' · '+row.location,[num('quantityG','Quantité (g)'),day('date','Date'),['reference','Référence'],['confirm','Confirmer',[['no','Non'],['yes','Oui']]]],v=>send(kind,farm.id,row.id,{quantityG:Number(v.quantityG),date:v.date,reference:v.reference,confirm:v.confirm==='yes'},row.version));
+   }
+  }
+ }
  d=section('Équipements et maintenance');
  form(d,'Ajouter un équipement',[['farmId','Exploitation',farms],['name','Nom de l’équipement'],['reference','Référence']],v=>create('equipment.create',v));
  for(const e of n.equipment){

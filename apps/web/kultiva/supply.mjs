@@ -7,11 +7,43 @@ const day=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite
 const canon=x=>Array.isArray(x)?x.map(canon):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canon(x[k])])):x;
 const no=reason=>({ok:false,reason});
 export const supplyState=s=>({boundaries:s.boundaries??[],batches:s.batches??[],coldEvents:s.coldEvents??[],equipment:s.equipment??[],bookings:s.bookings??[]});
+// Food store is a reservation of canonical harvest/output, not another receipt or sale.
+export function foodStorageStatus(s,row){
+ const batch=row.sourceKind==='batch'?(s.batches??[]).find(x=>x.id===row.sourceId&&x.farmId===row.farmId):null;
+ const held=lotHeld(s,row.farmId,batch?.lotId??row.sourceId);
+ return {blocked:held||row.sourceKind==='batch'&&batch?.quality!=='released_declared',quality:held?'held_by_recall':batch?.quality??'not_certified'};
+}
+function applyFoodStorage(s,c,p){
+ const rows=s.foodStorage??[],x=rows.find(r=>r.id===c.entityId&&r.farmId===c.farmId);
+ if(!day(p.date)||!label(p.reference)||p.confirm!==true||rows.some(r=>r.farmId===c.farmId&&(r.reference.toUpperCase()===p.reference.trim().toUpperCase()||r.history.some(h=>h.reference.toUpperCase()===p.reference.trim().toUpperCase()))))return no('INVALID_STORAGE');
+ let next;
+ if(c.kind==='batch.storageIn'){
+  if(c.expectedVersion!==0||rows.some(r=>r.id===c.entityId)||!['harvest','batch'].includes(p.sourceKind)||!label(p.location)||!pos(p.quantityG))return no('INVALID_STORAGE_IN');
+  const source=p.sourceKind==='harvest'?s.events.find(r=>r.id===p.sourceId&&r.farmId===c.farmId&&r.type==='harvest'&&r.unit==='g'):(s.batches??[]).find(r=>r.id===p.sourceId&&r.farmId===c.farmId);
+  if(!source||p.date<source.date||rows.some(r=>r.farmId===c.farmId&&r.sourceKind===p.sourceKind&&r.sourceId===p.sourceId&&r.lastDate>p.date))return no('STORAGE_SOURCE');
+  const available=p.sourceKind==='harvest'?BigInt(lotAvailability(s,c.farmId,source.id)?.availableG??0):BigInt(source.outputG)-rows.filter(r=>r.farmId===c.farmId&&r.sourceKind==='batch'&&r.sourceId===source.id).reduce((n,r)=>n+BigInt(r.remainingG),0n);
+  if(BigInt(p.quantityG)>available)return no('STORAGE_QUANTITY');
+  next=[...rows,{id:c.entityId,farmId:c.farmId,sourceKind:p.sourceKind,sourceId:source.id,location:p.location.trim(),initialG:p.quantityG,remainingG:p.quantityG,date:p.date,lastDate:p.date,reference:p.reference.trim(),version:1,history:[]}];
+ }else{
+  if(!x||x.version!==c.expectedVersion||!Number.isSafeInteger(x.version+1)||p.date<x.lastDate||rows.some(r=>r.farmId===c.farmId&&r.sourceKind===x.sourceKind&&r.sourceId===x.sourceId&&r.lastDate>p.date))return no('STORAGE_VERSION_OR_DATE');
+  let remainingG=x.remainingG,entry;
+  if(c.kind==='batch.storageOut'){
+   if(!pos(p.quantityG)||p.quantityG>x.remainingG||foodStorageStatus(s,x).blocked)return no('STORAGE_OUT_BLOCKED');
+   remainingG-=p.quantityG;entry={type:'out',quantityG:p.quantityG};
+  }else if(c.kind==='batch.storageCount'){
+   if(!Number.isSafeInteger(p.quantityG)||p.quantityG<0)return no('INVALID_COUNT');
+   entry={type:'count',observedG:p.quantityG,expectedG:x.remainingG,differenceG:p.quantityG-x.remainingG};
+  }else return no('INVALID_STORAGE');
+  next=rows.map(r=>r.id===x.id?{...r,remainingG,lastDate:p.date,version:r.version+1,history:[...r.history,{...entry,date:p.date,reference:p.reference.trim()}]}:r);
+ }
+ return {ok:true,state:{...s,foodStorage:next,outbox:[...s.outbox,{id:c.id,command:JSON.parse(JSON.stringify(c)),state:'local_only'}]}};
+}
 export function applySupply(s,c){
  if(!s||s.schema!==1||!c||!['id','farmId','entityId'].every(k=>id(c[k]))||!Number.isSafeInteger(c.expectedVersion)||c.expectedVersion<0)return no('INVALID_COMMAND');
  const prior=s.outbox.find(x=>x.id===c.id);if(prior)return JSON.stringify(canon(prior.command))===JSON.stringify(canon(c))?{ok:true,state:s,duplicate:true}:no('EVENT_ID_COLLISION');
  if(!s.farms.some(x=>x.id===c.farmId))return no('UNKNOWN_FARM');
- const p=c.payload??{},n=supplyState(s);
+ const p=c.payload??{};if(['batch.storageIn','batch.storageOut','batch.storageCount'].includes(c.kind))return applyFoodStorage(s,c,p);
+ const n=supplyState(s);
  const get=(k,eid=c.entityId)=>n[k].find(x=>x.id===eid&&x.farmId===c.farmId);
  const fresh=k=>c.expectedVersion===0&&!n[k].some(x=>x.id===c.entityId);
  const add=(k,v)=>{n[k]=[...n[k],{id:c.entityId,farmId:c.farmId,version:1,...v}]};
