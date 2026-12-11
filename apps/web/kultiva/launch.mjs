@@ -1967,11 +1967,19 @@ export function applyLaunch(s,c){
   if(p.to==='suspended'&&(s.workAssignments??[]).some(y=>y.farmId===c.farmId&&y.staffId===x.id&&y.status==='planned'))return reject('ACTIVE_ASSIGNMENT');
   if(p.to==='suspended'&&rows.some(y=>y.farmId===c.farmId&&y.domain==='staffWork'&&y.fields.f0===x.id&&y.status!=='cancelled'&&!y.decision&&y.fields.f2>=p.date))return reject('ACTIVE_ASSIGNMENT');
   next=rows.map(y=>y.id===x.id?{...y,staffStatus:p.to,staffStatusDate:p.date,staffStatusReference:p.reference.trim(),version:y.version+1}:y);
+ }else if(c.kind==='launch.transportReassign'){
+  const x=rows.find(y=>y.id===c.entityId&&y.farmId===c.farmId&&y.domain==='transport');
+  const o=x&&candidates(s,c.farmId,'order').find(y=>y.id===x.fields.f0);
+  if(d.key!=='transport'||!x||!o||x.status!=='reviewed_local'||(x.transportStatus??'planned')!=='planned'||x.version!==c.expectedVersion||!Number.isSafeInteger(x.version+1)||!['reserved','partial'].includes(o.state)||lotHeld(s,c.farmId,o.lotId)||!day(p.date)||!day(p.plannedDate)||p.plannedDate<p.date||!label(p.carrier)||!label(p.reference)||p.confirm!==true||!Number.isSafeInteger(p.capacityG)||p.capacityG<=0||p.capacityG<o.quantityG-deliveredQuantity(o)||(x.reassignments??[]).some(y=>y.date>p.date||y.reference.toLowerCase()===p.reference.trim().toLowerCase())||rows.some(y=>y.id!==x.id&&y.farmId===c.farmId&&y.domain==='transport'&&y.fields.f0===o.id&&y.transportStatus==='dispatched'))return reject('INVALID_TRANSPORT_REASSIGNMENT');
+  const previous={carrier:x.fields.f1,plannedDate:x.fields.f2,capacityG:x.fields.f3};
+  const replacement={carrier:p.carrier.trim(),plannedDate:p.plannedDate,capacityG:p.capacityG};
+  if(JSON.stringify(previous)===JSON.stringify(replacement))return reject('UNCHANGED_TRANSPORT');
+  next=rows.map(y=>y.id===x.id?{...y,fields:{...y.fields,f1:replacement.carrier,f2:replacement.plannedDate,f3:replacement.capacityG},reassignments:[...(x.reassignments??[]),{previous,replacement,date:p.date,reference:p.reference.trim()}],version:y.version+1}:y);
  }else if(c.kind==='launch.transportStep'){
   const x=rows.find(y=>y.id===c.entityId&&y.farmId===c.farmId&&y.domain==='transport');
   if(d.key!=='transport'||!x||x.version!==c.expectedVersion||x.status!=='reviewed_local'||!day(p.date)||p.date<x.fields.f2||!label(p.reference)||p.confirm!==true)return reject('INVALID_TRANSPORT_STEP');
   const previous=x.transportStatus??'planned',allowed={planned:['dispatched','cancelled'],dispatched:['received','returned']};
-  if(!allowed[previous]?.includes(p.to)||(x.transportHistory??[]).some(y=>y.date>p.date))return reject('INVALID_TRANSPORT_TRANSITION');
+  if(!allowed[previous]?.includes(p.to)||(x.transportHistory??[]).some(y=>y.date>p.date)||(x.reassignments??[]).some(y=>y.date>p.date))return reject('INVALID_TRANSPORT_TRANSITION');
   const order=candidates(s,c.farmId,'order').find(y=>y.id===x.fields.f0);
   const held=order&&rows.some(y=>y.farmId===c.farmId&&y.domain==='recall'&&y.status==='reviewed_local'&&y.fields.f0===order.lotId);
   if(!order||p.to==='dispatched'&&(!['reserved','partial'].includes(order.state)||held||!Number.isSafeInteger(x.fields.f3)||x.fields.f3<order.quantityG-deliveredQuantity(order)||rows.some(y=>y.id!==x.id&&y.farmId===c.farmId&&y.domain==='transport'&&y.fields.f0===order.id&&y.transportStatus==='dispatched'))||p.to==='received'&&(order.state!=='delivered'||held))return reject('TRANSPORT_ORDER_NOT_READY');

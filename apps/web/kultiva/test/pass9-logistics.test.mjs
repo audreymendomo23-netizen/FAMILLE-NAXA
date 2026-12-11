@@ -20,3 +20,12 @@ test('LOG-03 warehouse declarations cannot be reviewed after a recall and never 
  s=step(applyLaunch,s,wh);const recall={id:'hold',farmId:'f',domain:'recall',status:'reviewed_local',fields:{f0:'l'}};
  s={...s,launchDossiers:[...s.launchDossiers,recall]};const review=c('launch.transition','review','wh',{domain:'warehouse',to:'reviewed_local',reference:'R'},1);assert.equal(applyLaunch(s,review).ok,false);assert.equal(applyLaunch(s,{...wh,id:'wh2',entityId:'wh2'}).ok,false);assert.equal(s.events[0].quantity,1000);
 });
+
+test('LOG-02 versioned transport reassignment retains previous carrier and rejects stale or dispatched change',()=>{
+ let s=base();const create=c('launch.create','new','t',{domain:'transport',fields:{f0:'o',f1:'T',f2:'2026-12-01',f3:1000,f4:'R'}});
+ s=step(applyLaunch,s,create);s=step(applyLaunch,s,c('launch.transition','review','t',{domain:'transport',to:'reviewed_local',reference:'R'},1));
+ const change=c('launch.transportReassign','change','t',{domain:'transport',carrier:'T2',capacityG:1200,date:'2026-12-02',plannedDate:'2026-12-03',reference:'REASSIGN',confirm:true},2);
+ for(const patch of [{capacityG:999},{confirm:false},{plannedDate:'2026-12-01'}])assert.equal(applyLaunch(s,{...change,payload:{...change.payload,...patch}}).ok,false);
+ const orders=JSON.stringify(s.orders);s=step(applyLaunch,s,change);assert.equal(s.launchDossiers[0].fields.f1,'T2');assert.equal(s.launchDossiers[0].reassignments[0].previous.carrier,'T');assert.equal(JSON.stringify(s.orders),orders);assert.equal(applyLaunch(s,change).duplicate,true);assert.equal(applyLaunch(s,{...change,id:'stale'}).ok,false);
+ s=step(applyLaunch,s,c('launch.transportStep','go','t',{domain:'transport',to:'dispatched',date:'2026-12-03',reference:'GO',confirm:true},3));assert.equal(applyLaunch(s,{...change,id:'late',expectedVersion:4}).ok,false);
+});

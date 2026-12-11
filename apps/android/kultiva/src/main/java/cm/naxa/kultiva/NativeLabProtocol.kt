@@ -2,7 +2,17 @@ package cm.naxa.kultiva
 import kotlinx.serialization.Serializable
 @Serializable data class NativeLabMeasure(val id:String,val arm:String,val sample:String,val date:String,val value:Long,val reference:String)
 @Serializable data class NativeLabProtocol(val id:String,val farmId:String,val cycleId:String,val title:String,val metric:String,val unit:String,val date:String,val reference:String,val status:String="draft",val version:Int=1,val statusDate:String?=null,val measures:List<NativeLabMeasure> = emptyList())
+@Serializable data class NativeLabArmReport(val arm:String,val count:Int,val sum:String,val meanMilli:String?,val min:String?,val max:String?)
+@Serializable data class NativeLabReport(val schema:String="agricolte.native-lab-report.v1",val protocolId:String,val metric:String,val unit:String,val status:String,val arms:List<NativeLabArmReport>,val measures:List<NativeLabMeasure>,val scientificValidation:Boolean=false,val productionEffect:Boolean=false)
 object NativeLabProtocolFlow{
+ fun report(s:FarmState,farmId:String,protocolId:String):NativeLabReport?{
+  val p=s.nativeProtocols.find{it.farmId==farmId&&it.id==protocolId}?:return null
+  val arms=listOf("control","variant").map{arm->
+   val rows=p.measures.filter{it.arm==arm};val sum=rows.fold(java.math.BigInteger.ZERO){n,x->n+java.math.BigInteger.valueOf(x.value)}
+   NativeLabArmReport(arm,rows.size,sum.toString(),if(rows.isEmpty())null else (sum*java.math.BigInteger.valueOf(1000)/java.math.BigInteger.valueOf(rows.size.toLong())).toString(),rows.minOfOrNull{it.value}?.toString(),rows.maxOfOrNull{it.value}?.toString())
+  }
+  return NativeLabReport(protocolId=p.id,metric=p.metric,unit=p.unit,status=p.status,arms=arms,measures=p.measures)
+ }
  private fun label(x:String)=x.trim().length in 1..120
  fun apply(s:FarmState,c:FarmCommand):FarmResult{
   fun no()=FarmResult(null,"INVALID_LAB_PROTOCOL")

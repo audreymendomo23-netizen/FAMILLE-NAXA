@@ -1,5 +1,5 @@
 import {nasaRequest,fetchNasaHistory,climateWindow} from './intelligence.mjs';
-import {fieldState,fieldTrialSummary,pondTrend} from './field.mjs';
+import {fieldState,fieldTrialSummary,fieldTrialReport,pondTrend} from './field.mjs';
 const el=(t,v)=>{const x=document.createElement(t);if(v!==undefined)x.textContent=v;return x};
 const opened=new Set();
 export function mountField(host,s,commit,enabled,tab){
@@ -25,7 +25,12 @@ export function mountField(host,s,commit,enabled,tab){
  const coverage=climateWindow(s,f,new Date().toISOString().slice(0,10),7);if(coverage)section.append(el('p','Couverture historique 7 jours : '+coverage.observed+'/7 · '+coverage.conflicts+' conflits exclus · aucune prévision.'));for(const x of n.climateDays.filter(x=>x.farmId===f))section.append(el('p',x.rows.length+' journées historiques importées · '+x.missing+' manquantes · origine déclarée'));
  }else{
  const experiments=(s.experiments??[]).filter(x=>x.farmId===f&&x.status==='running');if(experiments.length)form('Consigner une mesure expérimentale réelle',f,'field.trial',[['experimentId','Essai',opts(experiments,x=>x.title)],['arm','Bras',[['control','Témoin'],['variant','Variante']]],['sample','Identifiant échantillon'],number('quantityG','Masse mesurée (g)'),number('areaM2','Surface (m²)'),date,ref],v=>nums(v,'quantityG','areaM2'));
- for(const x of (s.experiments??[]).filter(x=>x.farmId===f))for(const a of fieldTrialSummary(s,f,x.id))if(a.count)section.append(el('p',x.title+' · '+a.arm+' · '+a.count+' mesures · '+a.gPerM2+' g/m² déclarés, non validés'));
+ for(const x of (s.experiments??[]).filter(x=>x.farmId===f)){
+ for(const a of fieldTrialSummary(s,f,x.id))if(a.count)section.append(el('p',x.title+' · '+a.arm+' · '+a.count+' mesures · '+a.gPerM2+' g/m² déclarés, non validés'));
+ const report=fieldTrialReport(s,f,x.id);if(!report?.measures.length)continue;
+ for(const a of report.arms)if(a.count)section.append(el('p',a.arm+' · moyenne pondérée '+a.weightedMilliGPerM2+' mg/m² · min '+a.minMilliGPerM2+' · max '+a.maxMilliGPerM2+' mg/m²'));
+ const b=el('button','Exporter le rapport expérimental local');b.type='button';b.onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));const a=el('a');a.href=url;a.download='agricolte-rapport-experimental.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};section.append(el('p','Rapport descriptif non validé, données privées non chiffrées.'),b);
+ }
  }
  }
 }

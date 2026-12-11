@@ -28,6 +28,19 @@ export function fieldTrialSummary(s,farmId,experimentId){
  const rows=fieldState(s).fieldTrials.filter(x=>x.farmId===farmId&&x.experimentId===experimentId);
  return ['control','variant'].map(arm=>{const a=rows.filter(x=>x.arm===arm);const measured=a.reduce((n,x)=>n+BigInt(x.quantityG),0n);const area=a.reduce((n,x)=>n+BigInt(x.areaM2),0n);return {arm,count:a.length,quantityG:measured.toString(),areaM2:area.toString(),gPerM2:area?(measured/area).toString():null,scientificValidation:false}});
 }
+// Descriptive report of measured field mass/area only; no simulations, inference or scientific approval.
+export function fieldTrialReport(s,farmId,experimentId){
+ const e=(s.experiments??[]).find(x=>x.farmId===farmId&&x.id===experimentId);
+ if(!e)return null;
+ const rows=fieldState(s).fieldTrials.filter(x=>x.farmId===farmId&&x.experimentId===experimentId&&x.mode==='declared_measurement');
+ const ratio=(n,d)=>d===0n?null:((n*1000n)/d).toString();
+ const arms=['control','variant'].map(arm=>{
+ const a=rows.filter(x=>x.arm===arm);const mass=a.reduce((n,x)=>n+BigInt(x.quantityG),0n),area=a.reduce((n,x)=>n+BigInt(x.areaM2),0n);
+ const values=a.map(x=>BigInt(ratio(BigInt(x.quantityG),BigInt(x.areaM2)))).sort((x,y)=>x<y?-1:x>y?1:0);
+ return {arm,count:a.length,massG:mass.toString(),areaM2:area.toString(),weightedMilliGPerM2:ratio(mass,area),minMilliGPerM2:values.length?values[0].toString():null,maxMilliGPerM2:values.length?values.at(-1).toString():null};
+ });
+ return {schema:'agricolte.field-report.v1',experimentId,unit:'milli_g_per_m2',status:e.status,arms,measures:rows.map(x=>({arm:x.arm,sample:x.sample,date:x.date,quantityG:x.quantityG,areaM2:x.areaM2,reference:x.reference})),scientificValidation:false,productionEffect:false};
+}
 export function applyField(s,c){
  if(!s||s.schema!==1||!c||!['id','farmId','entityId'].every(k=>id(c[k]))||!int(c.expectedVersion))return no('INVALID_COMMAND');
  const prior=s.outbox.find(x=>x.id===c.id);if(prior)return JSON.stringify(canon(prior.command))===JSON.stringify(canon(c))?{ok:true,state:s,duplicate:true}:no('EVENT_ID_COLLISION');

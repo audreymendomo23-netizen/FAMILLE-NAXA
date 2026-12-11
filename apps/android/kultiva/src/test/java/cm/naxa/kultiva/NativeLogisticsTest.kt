@@ -5,6 +5,16 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.decodeFromString
 class NativeLogisticsTest {
+ @Test fun versionedReassignment(){
+ var s=FarmState(farms=listOf(FarmRecord("f","F","individual")),orders=listOf(OrderRecord("o","f","offer","h","A",1000,500)))
+ fun add(c:FarmCommand){s=checkNotNull(Agriculture.apply(s,c).state)}
+ add(FarmCommand("new","logistics.create","f","t",plotId="o",name="T",date="2026-12-01",studioValue=1000,reference="R"))
+ val change=FarmCommand("change","logistics.reassign","f","t",name="T2",studioValue=1200,date="2026-12-02",crop="2026-12-03",reference="R2",structure="confirmed",expectedVersion=1)
+ assertNull(Agriculture.apply(s,change.copy(studioValue=999)).state);assertNull(Agriculture.apply(s,change.copy(structure="")).state)
+ val orders=s.orders;add(change);assertEquals(orders,s.orders);assertEquals("T",s.nativeTransports.single().reassignments.single().previousCarrier);assertEquals("T2",s.nativeTransports.single().carrierAlias);assertTrue(Agriculture.apply(s,change).duplicate);assertNull(Agriculture.apply(s,change.copy(id="stale")).state)
+ add(FarmCommand("go","logistics.step","f","t",date="2026-12-03",type="dispatched",reference="GO",expectedVersion=2));assertNull(Agriculture.apply(s,change.copy(id="late",expectedVersion=3)).state)
+ assertEquals(s,Json.decodeFromString<FarmState>(Json.encodeToString(s)))
+ }
  @Test fun transportLifecycle(){
  var s=FarmState(farms=listOf(FarmRecord("f","F","individual"),FarmRecord("g","G","individual")),orders=listOf(OrderRecord("o","f","offer","h","A",1000,500)))
  val c=FarmCommand("c","logistics.create","f","t",plotId="o",name="T",date="2026-12-01",studioValue=1000,reference="R")

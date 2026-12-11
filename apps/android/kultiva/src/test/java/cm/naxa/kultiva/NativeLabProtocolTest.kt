@@ -16,6 +16,6 @@ class NativeLabProtocolTest{
   assertNull(Agriculture.apply(s,cmd("dup","measure",5,"control","a")).state)
   assertNull(Agriculture.apply(s,cmd("early","close",5)).state)
   add(cmd("m2","measure",5,"control","B"));add(cmd("m3","measure",6,"variant","A"));add(cmd("m4","measure",7,"variant","B"))
-  add(cmd("close","close",8));assertEquals("closed",s.nativeProtocols.first().status);assertTrue(NativeLocalRecovery.verify(s))
+  add(cmd("close","close",8));assertEquals("closed",s.nativeProtocols.first().status);assertTrue(NativeLocalRecovery.verify(s));val report=checkNotNull(NativeLabProtocolFlow.report(s,"f","lab"));assertEquals(2,report.arms.first().count);assertEquals("10000",report.arms.first().meanMilli);assertEquals("10",report.arms.first().min);assertEquals(false,report.scientificValidation);assertNull(NativeLabProtocolFlow.report(s,"other","lab"))
  }
 }
