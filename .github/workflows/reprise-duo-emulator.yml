@@ -89,6 +89,10 @@ jobs:
           for case in sorted(task,key=lambda x:x.get("name","")):
               print("NATIVE_TASK_ACTION "+case.get("name")+" PASS")
           print("NATIVE_TASK_ACTION 3/3 PASS")
+          task_ui=[x for p in root.rglob("*.xml") for x in ET.parse(p).iter("testcase") if x.get("classname","").endswith("NativeTaskUiInstrumentedTest")]
+          assert len(task_ui)==2 and {x.get("name") for x in task_ui}=={"interactiveAssignStartComplete","rejectedActionAndRevocationRemoveControls"}
+          assert all(not any(x.find(tag) is not None for tag in ("failure","error","skipped")) for x in task_ui)
+          print("NATIVE_TASK_UI 2/2 PASS")
           if "${{ matrix.app }}"=="campus237":
               vault=[x for p in root.rglob("*.xml") for x in ET.parse(p).iter("testcase") if x.get("classname","").endswith("BookDraftVaultInstrumentedTest")]
               assert len(vault)==1, f"expected 1 encrypted draft test, got {len(vault)}"
