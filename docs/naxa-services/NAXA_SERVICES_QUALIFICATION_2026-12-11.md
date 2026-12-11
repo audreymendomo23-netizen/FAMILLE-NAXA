@@ -1,0 +1,29 @@
+# NAXA SERVICES — Qualification de clôture du 11 décembre 2026
+
+Ce relevé complète le [document de continuité](NAXA_SERVICES_CONTINUITY_2026-11-21.md). La campagne de référence [48782204443](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48782204443) qualifie 10 critères sur 43. Les 33 écarts comprennent 7 développements, 10 preuves partielles, 14 dépendances externes et 2 contrôles en échec. Les résultats restent rattachés à leur SHA.
+
+## Réunions Android
+
+Le candidat [c91bf7482](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/commit/c91bf74828be42a2dbc48f97d3a24e76d36bf6c0) conserve en mémoire la mutation et l’identifiant d’origine après un résultat incertain. Le bouton de reprise effectue la même action. Une nouvelle mutation reste bloquée pendant cette reprise. L’export ICS est accessible aux hôtes et invités acceptés pour une réunion programmée ou annulée. Le fichier est privé, utilise le même UID pour chaque révision et passe par le sélecteur Android. Les formulaires et les brouillons métier restent en mémoire.
+
+Les deux tests JUnit exécutés avec Kotlin 2.0.20 vérifient l’UUID de rejeu, l’interdiction d’une mutation concurrente, la stabilité de l’UID, l’annulation et le pliage UTF-8/échappement des champs ICS. Le stockage durable du rejeu après redémarrage, la remise réelle des rappels et la recette physique du parcours restent à qualifier pour B2-01. La [campagne des 43 critères](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48785869584) et le [socle Android et Auth](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48785869496) rejouent la qualification sur ce SHA.
+
+## Parité Edge hébergée (B5-01)
+
+Comparaison en lecture seule des sources actives et de la branche candidate. Les cinq points d’entrée diffèrent. Le contrat d’étendue Auth et le contrat Notifications diffèrent aussi. Le module de session partagé et les interfaces de rapprochement, comptabilité, parrainage et promotions comparées correspondent.
+
+| Passerelle | Version active | Fichiers divergents |
+| --- | ---: | --- |
+| Auth | 50 | index.ts, scope_contract.ts |
+| Accounting | 43 | index.ts |
+| Referrals | 41 | index.ts |
+| Customer promotions | 42 | index.ts |
+| Notifications | 61 | index.ts, notification_contract.ts |
+
+La comparaison établit une divergence de sources. Une recette authentifiée hébergée et un déploiement autorisé restent nécessaires pour lever l’écart. Le contrôle [B5-08](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48785869521) requiert aussi l’alignement de l’URL stable Cloudflare sur le candidat exact.
+
+## Signature Android (B6-06 et B6-07)
+
+Le [contrôle de signature](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48785869593) trouve le certificat du coffre et bloque sur la valeur indépendante `NAXA_SERVICES_APPROVED_SIGNER_SHA256`. Une ancienne distribution commerciale signée ou le registre de remise de la clé permet d’établir cette référence. La valeur affichée par le contrôle du coffre est diagnostique. La création d’une nouvelle clé de production dépend de l’historique de distribution. Une clé destinée à une première distribution doit être approuvée et conservée avant l’émission de l’APK.
+
+Les critères matériels, financiers et réglementaires restent ouverts dans la matrice. Aucun déploiement commercial, changement de clé, signature d’APK commercial ou migration de production n’a été effectué pendant cette passe.
