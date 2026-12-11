@@ -2,9 +2,6 @@ name: NAXA SERVICES — B1 real native Auth reboot
 on:
   push:
     branches: [work/naxa-services-completion-20261120]
-    paths:
-      - .github/workflows/naxa-services-b1-hosted-reboot.yml
-      - scripts/naxa-services/b1-hosted-reboot-recipe.sh
 permissions:
   contents: read
 concurrency:

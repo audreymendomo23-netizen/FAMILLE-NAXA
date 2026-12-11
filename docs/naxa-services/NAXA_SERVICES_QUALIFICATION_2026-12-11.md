@@ -27,3 +27,11 @@ La comparaison établit une divergence de sources. Une recette authentifiée hé
 Le [contrôle de signature](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48785869593) trouve le certificat du coffre et bloque sur la valeur indépendante `NAXA_SERVICES_APPROVED_SIGNER_SHA256`. Une ancienne distribution commerciale signée ou le registre de remise de la clé permet d’établir cette référence. La valeur affichée par le contrôle du coffre est diagnostique. La création d’une nouvelle clé de production dépend de l’historique de distribution. Une clé destinée à une première distribution doit être approuvée et conservée avant l’émission de l’APK.
 
 Les critères matériels, financiers et réglementaires restent ouverts dans la matrice. Aucun déploiement commercial, changement de clé, signature d’APK commercial ou migration de production n’a été effectué pendant cette passe.
+
+## Suite de qualification B1 et signature
+
+La matrice B1-03 exige maintenant, sur le même candidat, la persistance et le refus de l’ancien journal après reboot, puis une nouvelle session validée par le serveur et une nouvelle capture locale. Les preuves de chaque phase sont obligatoires dans le script d’instrumentation. La recette n’écrit aucune présence sur la cible hébergée.
+
+Le propriétaire a confirmé qu’aucun APK commercial signé n’a été distribué. Il a approuvé le certificat déjà stocké comme référence initiale, empreinte publique SHA-256 `5bf74d33cb29f20540c5424b59698d02b9375f6497f7514dd01eb294f072df61`. L’empreinte correspond à celle du coffre. La variable de dépôt reste à enregistrer dans GitHub Actions avec une session administrateur. Le contrôle automatisé et le canal commercial restent bloqués tant que cette opération puis leur qualification ne sont pas effectuées.
+
+B1-06 : aucune tâche de nettoyage du pointage n’a été trouvée dans le catalogue cron hébergé au relevé. La fonction dédiée est active. La recette sur cible jetable et la programmation autorisée restent requises.

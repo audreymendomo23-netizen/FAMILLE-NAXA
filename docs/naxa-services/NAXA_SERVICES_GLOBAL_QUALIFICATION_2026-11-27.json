@@ -41,8 +41,8 @@
       "bulk": "B1",
       "title": "Cache chiffré et reprise Android après redémarrage",
       "workflow": "independent-reserves",
-      "status": "partial",
-      "acceptance": "Redémarrage OS émulateur ; journal intact, preuve ancienne rejetée ; reprise autorisée après preuve temps/session fiable reste à tester."
+      "status": "replay",
+      "acceptance": "Redémarrage réel de l’OS sur émulateur, journal chiffré intact et ancien événement refusé. Une nouvelle capture locale exige une nouvelle authentification serveur et une heure cohérente avec le jeton validé. Les deux recettes sont requises au SHA candidat. Aucune écriture de pointage hébergée."
     },
     {
       "id": "B1-04",

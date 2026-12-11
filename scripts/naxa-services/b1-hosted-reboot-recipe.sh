@@ -17,7 +17,14 @@ run_phase() (
   adb shell run-as cm.naxa.naxaservices rm -f files/ns-b1-input.json
   grep -q 'OK (1 test)' "$log" || { echo "B1_NATIVE_TEST_FAILED $phase"; return 1; }
   if grep -qE 'FAILURES!!!|INSTRUMENTATION_FAILED|shortMsg=' "$log"; then echo "B1_NATIVE_TEST_FAILED $phase"; return 1; fi
-  grep -E '^B1_HOSTED_[A-Z_]+$' "$log" || true
+  local marker
+  case "$phase" in
+    prepare) marker=B1_HOSTED_PREBOOT_NATIVE_AUTH_PASS ;;
+    verify) marker=B1_HOSTED_POSTBOOT_NEW_SERVER_SESSION_LOCAL_CAPTURE_PASS_NO_ATTENDANCE_WRITE ;;
+    *) return 1 ;;
+  esac
+  grep -F "$marker" "$log" >/dev/null || { echo "B1_NATIVE_PROOF_MISSING $phase"; return 1; }
+  echo "$marker"
 )
 adb shell svc wifi enable
 adb shell svc data enable

@@ -45,6 +45,10 @@ const jobs={
     "workflow": "naxa-services-independent-reserves.yml",
     "name": "actual-emulator-reboot"
   },
+  "hostedReboot": {
+    "workflow": "naxa-services-b1-hosted-reboot.yml",
+    "name": "native-reboot"
+  },
   "pwa": {
     "workflow": "naxa-services-independent-reserves.yml",
     "name": "hosted-pwa"
@@ -97,7 +101,15 @@ const evidence={
   "B1-03": [
     {
       "job": "reboot",
-      "markers": []
+      "markers": ["PASS real emulator OS reboot, encrypted capture preserved, old boot replay rejected"]
+    },
+    {
+      "job": "hostedReboot",
+      "markers": [
+        "B1_HOSTED_PREBOOT_NATIVE_AUTH_PASS",
+        "B1_HOSTED_POSTBOOT_NEW_SERVER_SESSION_LOCAL_CAPTURE_PASS_NO_ATTENDANCE_WRITE",
+        "B1_NATIVE_REAL_REBOOT_FRESH_AUTH_LOCAL_CAPTURE_PASS_NO_ATTENDANCE_WRITE"
+      ]
     }
   ],
   "B1-04": [
