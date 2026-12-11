@@ -1,5 +1,6 @@
 // Pure catalogue comparison; no identity or availability decision on the client.
 export const bookConditions=['new','very_good','good','acceptable','damaged'];
+const bib=x=>typeof x==='string'&&x.trim().length>0&&x.length<=160&&!/[\u0000-\u001f\u007f]/.test(x);
 const ref=x=>typeof x==='string'&&/^[A-Za-z0-9_.:-]{1,128}$/.test(x);
 export function validateBookLot({items,wanted,catalogue,schoolId,yearId,allowEmptyWanted=false}={}){
  if(!ref(schoolId)||!ref(yearId)||!Array.isArray(items)||!items.length||items.length>40||!Array.isArray(wanted)||(!allowEmptyWanted&&!wanted.length)||wanted.length>40||!Array.isArray(catalogue)||catalogue.length>5000)return null;
@@ -7,7 +8,7 @@ export function validateBookLot({items,wanted,catalogue,schoolId,yearId,allowEmp
  const get=id=>{const rows=valid.filter(x=>x.id===id);return rows.length===1?rows[0]:null};
  const seen=new Set(),normalized=[];
  for(const x of items){const c=get(x?.catalogueId);if(!c||seen.has(c.id)||!bookConditions.includes(x.condition)||typeof x.missingPages!=='boolean'||typeof x.annotated!=='boolean'||x.missingPages&&x.condition!=='damaged')return null;
- seen.add(c.id);normalized.push({catalogueId:c.id,title:c.title,grade:c.grade,subject:c.subject,edition:c.edition,isbn:typeof c.isbn==='string'?c.isbn:null,condition:x.condition,missingPages:x.missingPages,annotated:x.annotated})}
+ seen.add(c.id);normalized.push({catalogueId:c.id,title:c.title,grade:c.grade,subject:c.subject,edition:c.edition,...(bib(c.author)?{author:c.author}:{}),...(bib(c.publisher)?{publisher:c.publisher}:{}),isbn:typeof c.isbn==='string'?c.isbn:null,condition:x.condition,missingPages:x.missingPages,annotated:x.annotated})}
  if(new Set(wanted).size!==wanted.length||wanted.some(x=>!get(x)))return null;
  return {items:normalized,wanted:[...wanted].sort()};
 }
