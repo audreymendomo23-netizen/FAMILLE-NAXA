@@ -1,0 +1,67 @@
+{
+  "articles": 166,
+  "fragments": 8725,
+  "graphLinks": 7433,
+  "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+  "buildMs": 472.82,
+  "bilingualSmoke": [
+    {
+      "fr": "manioc sécheresse",
+      "en": "cassava drought",
+      "frHits": 6,
+      "enHits": 6,
+      "commonDois": 3
+    },
+    {
+      "fr": "maïs rendement",
+      "en": "maize yield",
+      "frHits": 6,
+      "enHits": 6,
+      "commonDois": 1
+    },
+    {
+      "fr": "volaille alimentation animale",
+      "en": "poultry feed",
+      "frHits": 6,
+      "enHits": 6,
+      "commonDois": 3
+    },
+    {
+      "fr": "pisciculture",
+      "en": "aquaculture",
+      "frHits": 6,
+      "enHits": 6,
+      "commonDois": 0
+    },
+    {
+      "fr": "sol irrigation",
+      "en": "soil irrigation",
+      "frHits": 6,
+      "enHits": 6,
+      "commonDois": 3
+    },
+    {
+      "fr": "stockage aflatoxine",
+      "en": "storage aflatoxin",
+      "frHits": 6,
+      "enHits": 6,
+      "commonDois": 3
+    }
+  ],
+  "consumerContracts": [
+    "academy",
+    "coach_ia",
+    "doctor_ia",
+    "experts",
+    "farm_twin",
+    "laboratory",
+    "library"
+  ],
+  "reviewQueue": 61,
+  "potentiallyDivergentPairs": 11,
+  "confirmedContradictions": 0,
+  "independentReviewCompleted": 0,
+  "scientificAccuracyEstablished": false,
+  "generationEnabled": false,
+  "adviceAuthorized": false
+}

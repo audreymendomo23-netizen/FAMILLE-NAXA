@@ -1,0 +1,1823 @@
+{
+  "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+  "reviews": [
+    {
+      "reviewId": "1588f43535bf0a92b0d5808cb913f703abcd328dbbce12c4cf1eec934e153c62",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1016/j.gfs.2020.100488:463cf49722bedf3cd39dc32c9b0257e9545514f2dc2e19d4dad7e53fc63f571e",
+      "textSha256": "463cf49722bedf3cd39dc32c9b0257e9545514f2dc2e19d4dad7e53fc63f571e",
+      "doi": "10.1016/j.gfs.2020.100488",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "7a002c2ab67536b53064ce7344236b9f1b39ad76e4922259daf6dbe86f6742bf",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "54e39bfc39d7afefed22cd40cdf6f465d7c291b5cce26603add21ab97555fcdd",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1080/21645698.2024.2423987:4fdbbc07f87ae484d20e25ecbbb3ac3723fb2a5b758f862da724564ba5cfd78d",
+      "textSha256": "4fdbbc07f87ae484d20e25ecbbb3ac3723fb2a5b758f862da724564ba5cfd78d",
+      "doi": "10.1080/21645698.2024.2423987",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "6b5aaed205a4480653f89d764d8a815c53aa12567308c54faf994050ef946f05",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1080/21645698.2024.2423987:df2311ebc3d16d6e90f98b498d5bf02e9088ca4103824b2b7f41dfed76459431",
+      "textSha256": "df2311ebc3d16d6e90f98b498d5bf02e9088ca4103824b2b7f41dfed76459431",
+      "doi": "10.1080/21645698.2024.2423987",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "ae8643b4cfda2b5bf55b8b61251b75eea9798777a89af878ca19a8bcc20acc22",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1371/journal.pone.0296254:07d1c7955af30e459a9bdcc0f521ddb1de5659f752b3338861f69bd53a90d503",
+      "textSha256": "07d1c7955af30e459a9bdcc0f521ddb1de5659f752b3338861f69bd53a90d503",
+      "doi": "10.1371/journal.pone.0296254",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "7bd342ed5edec662e30f65aea377e11ef844642595336ea6d5e9684e4fb30ed8",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "d9313166d95acfeb9fb0cbe49f7f069439526cbbd42c9375a6312ef895190fc4",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1371/journal.pone.0296254:1ceed31197c16b35b00db40d36d526c7f195be44af53d19d03ab8bb3511857ec",
+      "textSha256": "1ceed31197c16b35b00db40d36d526c7f195be44af53d19d03ab8bb3511857ec",
+      "doi": "10.1371/journal.pone.0296254",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "7bd342ed5edec662e30f65aea377e11ef844642595336ea6d5e9684e4fb30ed8",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "4336c5e1a5782015a86aca23a4da0e986c7f928edf717ffca2fbd99903b5efc1",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.3389/fpls.2026.1744272:ed1c1215694ee8ae90e66e5c919ea394c97c7aa061e0e27a7936833c7eb8059a",
+      "textSha256": "ed1c1215694ee8ae90e66e5c919ea394c97c7aa061e0e27a7936833c7eb8059a",
+      "doi": "10.3389/fpls.2026.1744272",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "22a026db25b08df0a1647b7b51ae66d8cad2dda2e33bd9810eeb2ed978ef2efc",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "7a01fafc7a912ff96c0ab1d64125519f1b67b9a7a51eb0f70f0ae9d07f29099d",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1371/journal.pone.0296254:712ffa949dc027b947e4a9c5499b93002bf386109e4ed466c2b823b008045278",
+      "textSha256": "712ffa949dc027b947e4a9c5499b93002bf386109e4ed466c2b823b008045278",
+      "doi": "10.1371/journal.pone.0296254",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "7bd342ed5edec662e30f65aea377e11ef844642595336ea6d5e9684e4fb30ed8",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "b91b911b7daa2cb815fb322d8a90d3add51411890d96e5bdf1920ef31fe79177",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1371/journal.pone.0156362:0931abbfee27dc1a11ac289842b3707cf5e249ad816f36dc3200dd1509682bbc",
+      "textSha256": "0931abbfee27dc1a11ac289842b3707cf5e249ad816f36dc3200dd1509682bbc",
+      "doi": "10.1371/journal.pone.0156362",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "4c3a35d1737083c3d1b6dfc56b887cb020377576ffdeef33b7da0e274e269b91",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "be0121b9dc063a48ed39313b2adae5d14e642535ad02890e000d925f7d2b6d61",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1002/pei3.70252:1069b635e7b995701baae9aef34dc97ee1fc11a6f5d86071cd34ab61c6e7ae0d",
+      "textSha256": "1069b635e7b995701baae9aef34dc97ee1fc11a6f5d86071cd34ab61c6e7ae0d",
+      "doi": "10.1002/pei3.70252",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "64b5a17fa15193aa01dfdfda225e6e31cae02b6c612a975b3bf85e9b089c2f30",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1007/s42770-026-02167-5:1aced8eaa3b948ed94720cba08ac71b5d31744fe3e39e6d5f441ec3bcc16e6f9",
+      "textSha256": "1aced8eaa3b948ed94720cba08ac71b5d31744fe3e39e6d5f441ec3bcc16e6f9",
+      "doi": "10.1007/s42770-026-02167-5",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "0accd8dc388578f819365ec817b9e60bac39bc584f6097bce9d8cb97fa9ec172",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1007/s42770-026-02167-5:3cf1ace0853fce1b58e84071107bac56ac6fb6d7fe1d009544a601c1daa8e261",
+      "textSha256": "3cf1ace0853fce1b58e84071107bac56ac6fb6d7fe1d009544a601c1daa8e261",
+      "doi": "10.1007/s42770-026-02167-5",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "14319e9da5d546a63aca018f90a8f3418465205e7162a81c48bfdf498f0f3899",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1016/j.gfs.2020.100488:ba50c43c17cff3fca0f08782e8fbb0e6f2f874658d73a4177fd3dae277cb8dca",
+      "textSha256": "ba50c43c17cff3fca0f08782e8fbb0e6f2f874658d73a4177fd3dae277cb8dca",
+      "doi": "10.1016/j.gfs.2020.100488",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "7a002c2ab67536b53064ce7344236b9f1b39ad76e4922259daf6dbe86f6742bf",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "5699bbfc1dbbc7fa2d9f44539f7ebf517465ffcaeb5ac2e03b33db560ba6fac7",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1016/j.gfs.2020.100488:d2761a45787b92d164e0617b61e1f50d97882d5a8e2b3b04a4e0b544ba0a2439",
+      "textSha256": "d2761a45787b92d164e0617b61e1f50d97882d5a8e2b3b04a4e0b544ba0a2439",
+      "doi": "10.1016/j.gfs.2020.100488",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "7a002c2ab67536b53064ce7344236b9f1b39ad76e4922259daf6dbe86f6742bf",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "ab40e70b59fbbeb88cc3925a177eda6554d2bc9c3ea64031fc9f15ef29b36b48",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1038/s41598-019-40081-z:07a5655dfd9c227107fca22dfd3d42c2e5e41e1b5540226f1fa93ddb49401d72",
+      "textSha256": "07a5655dfd9c227107fca22dfd3d42c2e5e41e1b5540226f1fa93ddb49401d72",
+      "doi": "10.1038/s41598-019-40081-z",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "4d125875179b7c4ed4ae352e343598bce8d51c894b6a30028e9a8ba354d01a0a",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "555f73f0a906629115f85a2dab5f8efd5408ead12c97e013c05ede67371cc1a8",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.3389/fpls.2026.1995508:c3f0de174b06f3311df4423de0ddc11c855df6c35d9225794e63f5577de106a4",
+      "textSha256": "c3f0de174b06f3311df4423de0ddc11c855df6c35d9225794e63f5577de106a4",
+      "doi": "10.3389/fpls.2026.1995508",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "ccd6610c9abf10b7b8a2fa50c9382e3f9b693cd9f37b10edb212e425be394255",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1038/s41598-019-40081-z:828159faeae77c40c61d305f75fb5987911662579a337417431635f705de03d7",
+      "textSha256": "828159faeae77c40c61d305f75fb5987911662579a337417431635f705de03d7",
+      "doi": "10.1038/s41598-019-40081-z",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "4d125875179b7c4ed4ae352e343598bce8d51c894b6a30028e9a8ba354d01a0a",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "12c1f37093b77cebbedcfcd54209205bf6858c3173eeac8a3c022308f67e76b5",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.3389/fpls.2026.1995508:805d12985f52f03bd5221afd85f1072020ca38ef88a1128fb8097f7b6e2f4b31",
+      "textSha256": "805d12985f52f03bd5221afd85f1072020ca38ef88a1128fb8097f7b6e2f4b31",
+      "doi": "10.3389/fpls.2026.1995508",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "82fad8d20dd022a80211a1faad39e450fd27db60fb62e3045b8afb7715d8f9c4",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1371/journal.pone.0336785:7c76bdd45929e7d73cc6255f020ec84df5bdf7db614d4642a23351bf53588143",
+      "textSha256": "7c76bdd45929e7d73cc6255f020ec84df5bdf7db614d4642a23351bf53588143",
+      "doi": "10.1371/journal.pone.0336785",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "c9470dd68eb6b4c0cdbc5626f09e20c29e6b6adce88dbb35876df44d8e1cee40",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "ad38a8f3a2739a8e60b1d7ffa1cf5399536e1625a32206e270a5274bc2658cdb",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1038/s41598-019-40081-z:9f63f625ae3a733c37b6f5b962946b7692b161534022b2112d1a8fecb4c7fd0b",
+      "textSha256": "9f63f625ae3a733c37b6f5b962946b7692b161534022b2112d1a8fecb4c7fd0b",
+      "doi": "10.1038/s41598-019-40081-z",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "4d125875179b7c4ed4ae352e343598bce8d51c894b6a30028e9a8ba354d01a0a",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "6bb81b25ae5c50571fd76842f6ad7e1b56c1039bbe41ca962fd3fbcdc0cf8735",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1371/journal.pone.0257736:55bb1fdd6b59429055fb7a1c7e2b9b9071a0033b1bdb266c92f4537a6e12afec",
+      "textSha256": "55bb1fdd6b59429055fb7a1c7e2b9b9071a0033b1bdb266c92f4537a6e12afec",
+      "doi": "10.1371/journal.pone.0257736",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "7a8002484ec623fc4c47b45bb85e24afcc554b4f248501b8d54c08ad5013debc",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1016/j.gfs.2020.100488:167d2da5c102cf08cf4e8978cf238753bb89c291a452593a4463255a03f1aab2",
+      "textSha256": "167d2da5c102cf08cf4e8978cf238753bb89c291a452593a4463255a03f1aab2",
+      "doi": "10.1016/j.gfs.2020.100488",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "7a002c2ab67536b53064ce7344236b9f1b39ad76e4922259daf6dbe86f6742bf",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "6d16c3958db18e61b8c9d8cbf318e0a963fe3b58faca99d289fe4608424e4b82",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1016/j.gfs.2020.100488:3d1a2eb8ea001ea8d14ac9e19d3b9d2c67fdd165912b7c9695e8b62fa3127220",
+      "textSha256": "3d1a2eb8ea001ea8d14ac9e19d3b9d2c67fdd165912b7c9695e8b62fa3127220",
+      "doi": "10.1016/j.gfs.2020.100488",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "7a002c2ab67536b53064ce7344236b9f1b39ad76e4922259daf6dbe86f6742bf",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "772c3a268fe17a93995bb839f86adcec9c699f34abaf162f00089382c1a72890",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1093/af/vfy034:e92a11a51a90bbb6754428df0316cf6f2f3afc635afe81cd2c58a3927b1ac119",
+      "textSha256": "e92a11a51a90bbb6754428df0316cf6f2f3afc635afe81cd2c58a3927b1ac119",
+      "doi": "10.1093/af/vfy034",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "fdb88c4de919000676be92a167a080519512d0394d1ac544cf02d859b2a5f354",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "4ebfa24d294fbbaa7fbaaccf522217f56184a75acbba471b72cc0e713189f52d",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1155/anu/4306893:154dd5d04b3e7f8d468c251d8fc9ee91f28804a13889042d81613eb3148e3646",
+      "textSha256": "154dd5d04b3e7f8d468c251d8fc9ee91f28804a13889042d81613eb3148e3646",
+      "doi": "10.1155/anu/4306893",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "ddfd72c9362f9f43fe64fdb15b9f3cd92cd4c92872e72554ece04c5024a7b876",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1186/s12917-026-05926-6:3050d0320ce2ffaac18e112c43202c63a739f1081ba118a8e853870f16b6c5f1",
+      "textSha256": "3050d0320ce2ffaac18e112c43202c63a739f1081ba118a8e853870f16b6c5f1",
+      "doi": "10.1186/s12917-026-05926-6",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "275a679c451b17afb020fd5ab6399dbf8c3c7e7ef20f7215d39195a26275ba70",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1371/journal.pone.0364321:0298bf5fd4772901a3132b211602a45f494c3a469ef24d818fe9fe43f65428c1",
+      "textSha256": "0298bf5fd4772901a3132b211602a45f494c3a469ef24d818fe9fe43f65428c1",
+      "doi": "10.1371/journal.pone.0364321",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "08a60bda860726b6e9517b7c335a2f48a18c8f31016fdcdd84777969c3b293c0",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "8386a0d6c455e6e1fcb6f92c588e32d2274c0bd475d16836cfe011124ebdbf1b",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1371/journal.pone.0364321:cf73957dfdffb8fd2438d179b961040d412d691e49977904ba0b7522210edfe2",
+      "textSha256": "cf73957dfdffb8fd2438d179b961040d412d691e49977904ba0b7522210edfe2",
+      "doi": "10.1371/journal.pone.0364321",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "08a60bda860726b6e9517b7c335a2f48a18c8f31016fdcdd84777969c3b293c0",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "dcb4fad743d9984f957efb03fa6ce0dc0293f778bb8198bc412acf0335f96ab2",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1371/journal.pone.0364321:dae614c1c1f9ae8293fc8b7c850dfc9c838cf61d98d98b7e3b5f132de1068d73",
+      "textSha256": "dae614c1c1f9ae8293fc8b7c850dfc9c838cf61d98d98b7e3b5f132de1068d73",
+      "doi": "10.1371/journal.pone.0364321",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "08a60bda860726b6e9517b7c335a2f48a18c8f31016fdcdd84777969c3b293c0",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "07be3bdafa847d7b3ae9d06c8da8e6022edc131af09b6e86d7077f3116febfde",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1371/journal.ppat.1013672:108db722ff152e35361bec230730cdb8b062532418203cc4eafcc409941fd9e5",
+      "textSha256": "108db722ff152e35361bec230730cdb8b062532418203cc4eafcc409941fd9e5",
+      "doi": "10.1371/journal.ppat.1013672",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "51a8b355300f1392a92f1c81d7db99c3ecd187f6afcabfd81c4729ad1d4c98fb",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1002/ece3.74830:008c0b162228ecea4f1a91d7750ace049cc08eccf6f170faa33a964f8bf7d6f3",
+      "textSha256": "008c0b162228ecea4f1a91d7750ace049cc08eccf6f170faa33a964f8bf7d6f3",
+      "doi": "10.1002/ece3.74830",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "72782c1e3248efc8225ac717803bcc094c9c72118f5ee7e4a2792b34fc9fa41d",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1002/ece3.74830:037aba14019b0c8492f778012b1a9acbed9e433e230e681b2babdd03629bbca3",
+      "textSha256": "037aba14019b0c8492f778012b1a9acbed9e433e230e681b2babdd03629bbca3",
+      "doi": "10.1002/ece3.74830",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "5eb8ed7d128c5bd541908db95ca11b4af3f203f37064398aae1b3e135170554f",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1007/s10646-026-03196-4:07903420da9c548d3913380e1e76cef314b26f082825760af439b03e90d127a8",
+      "textSha256": "07903420da9c548d3913380e1e76cef314b26f082825760af439b03e90d127a8",
+      "doi": "10.1007/s10646-026-03196-4",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "df75ec4a673b0fd991a49ef0f03bec1686040ff972406f9b8cec66fd05a6a6cc",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1007/s10646-026-03196-4:09c8db3d0b23af6e3cca38def9dfd7a938a83e026fb3f88b21c22785d2a044d9",
+      "textSha256": "09c8db3d0b23af6e3cca38def9dfd7a938a83e026fb3f88b21c22785d2a044d9",
+      "doi": "10.1007/s10646-026-03196-4",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "6b51abf32167f59434daef1b89fe7de9f6cc5fb283c88adfe467e793b5bb4d02",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1007/s11230-026-10315-6:04522f0d6a093acaf684c47363a789c758dfb9dd941e3e99fdabdef152ef0e01",
+      "textSha256": "04522f0d6a093acaf684c47363a789c758dfb9dd941e3e99fdabdef152ef0e01",
+      "doi": "10.1007/s11230-026-10315-6",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "5e6fce6e1dd56b56edd0d3d34c3f249dd3bd6ec7977dc0c1bcc9459435f24ebb",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1007/s11230-026-10315-6:0ea0be87cf4aa0a76af14b947eace27a6971cb0a11e0dfc2327db955c43b1550",
+      "textSha256": "0ea0be87cf4aa0a76af14b947eace27a6971cb0a11e0dfc2327db955c43b1550",
+      "doi": "10.1007/s11230-026-10315-6",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "b89327adda30d013939bd7c5ab21d79eaa432db1c851c83db022c0aa018971ed",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.3390/foods13152448:d6b342df76b5d1e0a62703df6de6102e54dafc874a209273ca7eeccd15dc1114",
+      "textSha256": "d6b342df76b5d1e0a62703df6de6102e54dafc874a209273ca7eeccd15dc1114",
+      "doi": "10.3390/foods13152448",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "3335fa27e21f4a5da4f43d7c0871f6f192c7eef40ef51d93fd8c173516519237",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.7717/peerj.22006:170a50ed90eb755cacedf436d1b8d8b285ebcb062d9a29fc4b91a5c2faf2a741",
+      "textSha256": "170a50ed90eb755cacedf436d1b8d8b285ebcb062d9a29fc4b91a5c2faf2a741",
+      "doi": "10.7717/peerj.22006",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "f43b84597b4ade19fbc503fcf2abed3d11f6af2f00685d1b41aae18ba4f5d5d0",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1371/journal.pone.0042724:0b0eb667165e8bbdff1dfd393203258e7919faca7c5e95cbec5df2634327b4b4",
+      "textSha256": "0b0eb667165e8bbdff1dfd393203258e7919faca7c5e95cbec5df2634327b4b4",
+      "doi": "10.1371/journal.pone.0042724",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "9a35a0bf152d629168d3858755ba212491047d5dde6aba92fd24dbfc4681d2b1",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.7717/peerj.22006:68396f02007e0fbe8c7e065c6c7ea58b37ba48e2a3f44cde107f17cb73ce3b99",
+      "textSha256": "68396f02007e0fbe8c7e065c6c7ea58b37ba48e2a3f44cde107f17cb73ce3b99",
+      "doi": "10.7717/peerj.22006",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "5dd75d04e6de1cf5b3f91863c4d26263ac99446ee235bb0434217337c5b0ef2e",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.3390/foods13152448:f62acf94b652fad641df5ec354d28ed0d4cc6e5623ba5952e89e073ed36bbe66",
+      "textSha256": "f62acf94b652fad641df5ec354d28ed0d4cc6e5623ba5952e89e073ed36bbe66",
+      "doi": "10.3390/foods13152448",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "9dec70f0613a5fa6c967ce400c5c202c2d01cc1c39d10db5f4f6b2abbfce37f4",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1371/journal.pone.0042724:6e5e39360e9bbb0bb24d1f542cccb6ac8a91291303972513d12c624506d26fa3",
+      "textSha256": "6e5e39360e9bbb0bb24d1f542cccb6ac8a91291303972513d12c624506d26fa3",
+      "doi": "10.1371/journal.pone.0042724",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "4c6bea1ef600857f5c75b124990329a761e7b6a90cba3a78464adf617225ae80",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1371/journal.pone.0204570:343d0f894a11992e2a68f15332713cdd2ec946cc12854261ce1992c0d8d5a787",
+      "textSha256": "343d0f894a11992e2a68f15332713cdd2ec946cc12854261ce1992c0d8d5a787",
+      "doi": "10.1371/journal.pone.0204570",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "186b7697f819c9ef091becee09455ae521d7a32013b6fdbf20ea7f64b1e5682e",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1371/journal.pone.0322846:a9e6ed117e79d9a359867b3cccc24f33d465db826165a777984612155c6cad1b",
+      "textSha256": "a9e6ed117e79d9a359867b3cccc24f33d465db826165a777984612155c6cad1b",
+      "doi": "10.1371/journal.pone.0322846",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "b75bf7d5f295d7366cff8409e14dbbebd96f833569f7669e64ac211a0b2ea724",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1371/journal.pone.0204570:e84f3ade602309e20957109dadfcd7ed00ecea984132a8062a0d8f5d689c8bba",
+      "textSha256": "e84f3ade602309e20957109dadfcd7ed00ecea984132a8062a0d8f5d689c8bba",
+      "doi": "10.1371/journal.pone.0204570",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "45cb79181fde9292f0011c24bcab86c40863552445fcd428dacc0ccf8b85e6c6",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1371/journal.pone.0254227:e7bfaa9faddd68bfb9065fdb8a270833e6f241c507b95aa75a2cae2bd2e28bd9",
+      "textSha256": "e7bfaa9faddd68bfb9065fdb8a270833e6f241c507b95aa75a2cae2bd2e28bd9",
+      "doi": "10.1371/journal.pone.0254227",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "384606680f1c346fc86bc8335c4a1fc3ab39c2bd99e02d3eab2e091aca8d1b94",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1371/journal.pone.0322846:02463a3942949d2f37f575952b81fdc58b4391bc81a39e8e4841838dc425dd5c",
+      "textSha256": "02463a3942949d2f37f575952b81fdc58b4391bc81a39e8e4841838dc425dd5c",
+      "doi": "10.1371/journal.pone.0322846",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "4f55ff9854eb4113a4664ebfed419ad2254288552a2ea0aff052bdc2dfc82904",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1371/journal.pone.0254227:7c4f08fcfc1db23456898b1bb977fdf1b5223976defdbe679d08cb9a94e416f2",
+      "textSha256": "7c4f08fcfc1db23456898b1bb977fdf1b5223976defdbe679d08cb9a94e416f2",
+      "doi": "10.1371/journal.pone.0254227",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "35fa671e4ffc1cc1563c58b6be01df5c22fbfbaafc3d1304ab0e79938b05f021",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1371/journal.pone.0204570:af6906fba3b17461381a9cbefa051ad5a3415ea98effc88012963f35875bbf9d",
+      "textSha256": "af6906fba3b17461381a9cbefa051ad5a3415ea98effc88012963f35875bbf9d",
+      "doi": "10.1371/journal.pone.0204570",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "f4adfff8a6be7429a6e63e705c2e58f3ed456d42900377b5e72700638128c48f",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1371/journal.pone.0204570:6efc5aac177924e3ebc8a544efa092b6d515d63cf370f8d046664b72f0b1f502",
+      "textSha256": "6efc5aac177924e3ebc8a544efa092b6d515d63cf370f8d046664b72f0b1f502",
+      "doi": "10.1371/journal.pone.0204570",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "937ca8ce5847860e59e5997af74f001997bf18252b830aa90cfe1be157bf32eb",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1371/journal.pone.0254227:db877d7c9fc950e31a16961cbaa5c22467ebd5b45d2e8bb2b33952bf1fcff248",
+      "textSha256": "db877d7c9fc950e31a16961cbaa5c22467ebd5b45d2e8bb2b33952bf1fcff248",
+      "doi": "10.1371/journal.pone.0254227",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "f3997b240b0c44c6bf3c57b31a4cd70754c37c77ace2d9add171ac3220969555",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1002/pei3.70252:389150794359b9b1e5c0848b939ddc939b84e9060cc3b5740755f32a221b4a24",
+      "textSha256": "389150794359b9b1e5c0848b939ddc939b84e9060cc3b5740755f32a221b4a24",
+      "doi": "10.1002/pei3.70252",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "d4a7d45a059d12b67556b99415fa943e24f87ed3ad8e1be797fe99c4ced826f4",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1002/pei3.70252:5dac2418d19ef6e968349febcc07e003523073b5133411da3dcdf3172af1a3d0",
+      "textSha256": "5dac2418d19ef6e968349febcc07e003523073b5133411da3dcdf3172af1a3d0",
+      "doi": "10.1002/pei3.70252",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "b680ceccb265705b7dc6f7119bf525bb463a162338d2762e113e2139caf1a114",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1007/s12550-026-00691-9:1be7ecb7d0fe87a3d707124bfbddeabfa4a216ae30c47e7a81de9869094b2655",
+      "textSha256": "1be7ecb7d0fe87a3d707124bfbddeabfa4a216ae30c47e7a81de9869094b2655",
+      "doi": "10.1007/s12550-026-00691-9",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "4690c4b9d33111a1fda5a8cac05c29364322d4a5db04f8abbd44a23fbd993a31",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1007/s12550-026-00691-9:361589173fd5d9381d39511fc070a01fb477172ccbdcc13c744c5dd81d25254d",
+      "textSha256": "361589173fd5d9381d39511fc070a01fb477172ccbdcc13c744c5dd81d25254d",
+      "doi": "10.1007/s12550-026-00691-9",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "ede732968f0e4c4d01add6e82e52b16cb3f2c722743e30e603e2d195ef65a6a7",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1016/j.gfs.2020.100488:6395459a682b0268ad4c710e0b6ada7947000de6fef89b24ac85793c4d855671",
+      "textSha256": "6395459a682b0268ad4c710e0b6ada7947000de6fef89b24ac85793c4d855671",
+      "doi": "10.1016/j.gfs.2020.100488",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "7a002c2ab67536b53064ce7344236b9f1b39ad76e4922259daf6dbe86f6742bf",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "03c5dd4d6661cff24c9c1931e88b2674cbba7574cbb0799cc51bc98117bf26de",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1371/journal.pone.0316457:7e9b25c9958ff69263ebae11e3c4d898e4eef897933f18c6a37fc89f4817bc5f",
+      "textSha256": "7e9b25c9958ff69263ebae11e3c4d898e4eef897933f18c6a37fc89f4817bc5f",
+      "doi": "10.1371/journal.pone.0316457",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "7fff610b781cc91439da875c340e6be54c7cd3c5d1f98d157a5a499dd4c671da",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1007/s12550-026-00691-9:db59f5bd951088c07ab289649aba838d002069be5b4a6e212b41974aff7733c3",
+      "textSha256": "db59f5bd951088c07ab289649aba838d002069be5b4a6e212b41974aff7733c3",
+      "doi": "10.1007/s12550-026-00691-9",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "38c350411a169ca7cabff6bf317905b4f11de6571d3215663361e33424d03402",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1002/pei3.70252:aba126e3b684887c353e519b839fd5609b5c4ef266403541cd642227a6c873bf",
+      "textSha256": "aba126e3b684887c353e519b839fd5609b5c4ef266403541cd642227a6c873bf",
+      "doi": "10.1002/pei3.70252",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "656cf5c1c3e321f0b2f9bb8891626aea4d110b46d6ad230303bdb185ac61cab2",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1002/pei3.70252:f19b70802adbeff70dc19cda9109d8c1c9df44d54b38c4f5c7413e80537f2947",
+      "textSha256": "f19b70802adbeff70dc19cda9109d8c1c9df44d54b38c4f5c7413e80537f2947",
+      "doi": "10.1002/pei3.70252",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "7eb7a825d662e256eae0c09b5cf03495d186419338f8cf0ad22017c7fcdaf633",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.3390/molecules31224211:0df13e0e884a633db590b899096171b06b4cf8478a6577f221ffe227f2215f34",
+      "textSha256": "0df13e0e884a633db590b899096171b06b4cf8478a6577f221ffe227f2215f34",
+      "doi": "10.3390/molecules31224211",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "47cd30c28e7733d0f63defaaaed464c9896484e702122ae84c25d1c50f953a5a",
+      "indexRevision": "1e7fb92c2af33fe922fdc8d813a70017f4269a14b92f7e51299badf1585fea76",
+      "fragmentId": "10.1007/s12550-026-00691-9:929ebda74567910ad31518fcb7be2ea6dcbe9e4f4f89d1cf7e133fbcc5cfa4aa",
+      "textSha256": "929ebda74567910ad31518fcb7be2ea6dcbe9e4f4f89d1cf7e133fbcc5cfa4aa",
+      "doi": "10.1007/s12550-026-00691-9",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+      "status": "pending_independent_review",
+      "reviewerId": null,
+      "reviewReference": null,
+      "criteria": {
+        "identity": null,
+        "rights": null,
+        "relevance": null,
+        "methodology": null,
+        "applicability": null,
+        "limitations": null,
+        "contradictory_evidence": null
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ],
+  "candidatePairs": [
+    {
+      "reviewId": "6e430ceeee491a086630572370be8aab071e54ff854146af7d51f593b69848fa",
+      "fragmentIds": [
+        "10.1080/21645698.2024.2423987:4fdbbc07f87ae484d20e25ecbbb3ac3723fb2a5b758f862da724564ba5cfd78d",
+        "10.1186/s12870-026-09975-9:f5babac1b2c68494fd7afc7257a7e27d5b5e6162d431182ba10624e7947b79f2"
+      ],
+      "textHashes": [
+        "4fdbbc07f87ae484d20e25ecbbb3ac3723fb2a5b758f862da724564ba5cfd78d",
+        "f5babac1b2c68494fd7afc7257a7e27d5b5e6162d431182ba10624e7947b79f2"
+      ],
+      "dois": [
+        "10.1080/21645698.2024.2423987",
+        "10.1186/s12870-026-09975-9"
+      ],
+      "lexicalSignals": [
+        "positive",
+        "negative"
+      ],
+      "sharedConceptUris": [
+        "http://aims.fao.org/aos/agrovoc/c_2391"
+      ],
+      "status": "requires_independent_review",
+      "comparisonFieldsRequired": [
+        "species",
+        "intervention",
+        "comparator",
+        "outcome",
+        "study_design",
+        "geography",
+        "climate",
+        "sample_size",
+        "uncertainty",
+        "limitations"
+      ],
+      "confirmedContradiction": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "a5fffcf69ffa54f63405eb8895fb19857e58da4c6130873a36c83eb39d023d83",
+      "fragmentIds": [
+        "10.1038/s41598-019-40081-z:9f63f625ae3a733c37b6f5b962946b7692b161534022b2112d1a8fecb4c7fd0b",
+        "10.1371/journal.pone.0336785:8187b54546b9d47cc4197341f00f1b68db5307bf47e508ad8ef66af5c0054831"
+      ],
+      "textHashes": [
+        "9f63f625ae3a733c37b6f5b962946b7692b161534022b2112d1a8fecb4c7fd0b",
+        "8187b54546b9d47cc4197341f00f1b68db5307bf47e508ad8ef66af5c0054831"
+      ],
+      "dois": [
+        "10.1038/s41598-019-40081-z",
+        "10.1371/journal.pone.0336785"
+      ],
+      "lexicalSignals": [
+        "positive",
+        "negative"
+      ],
+      "sharedConceptUris": [
+        "http://aims.fao.org/aos/agrovoc/c_10176",
+        "http://aims.fao.org/aos/agrovoc/c_12332"
+      ],
+      "status": "requires_independent_review",
+      "comparisonFieldsRequired": [
+        "species",
+        "intervention",
+        "comparator",
+        "outcome",
+        "study_design",
+        "geography",
+        "climate",
+        "sample_size",
+        "uncertainty",
+        "limitations"
+      ],
+      "confirmedContradiction": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "2f404d74f09006f90fe9b8f0528d8449600b5b587b3dae3cd5063e27d225225e",
+      "fragmentIds": [
+        "10.1016/j.gfs.2020.100488:3d1a2eb8ea001ea8d14ac9e19d3b9d2c67fdd165912b7c9695e8b62fa3127220",
+        "10.3389/fmicb.2026.2004601:3010d1736d20d154ce54594955eff68b7a922e0d6299a11690a4c552441ba672"
+      ],
+      "textHashes": [
+        "3d1a2eb8ea001ea8d14ac9e19d3b9d2c67fdd165912b7c9695e8b62fa3127220",
+        "3010d1736d20d154ce54594955eff68b7a922e0d6299a11690a4c552441ba672"
+      ],
+      "dois": [
+        "10.1016/j.gfs.2020.100488",
+        "10.3389/fmicb.2026.2004601"
+      ],
+      "lexicalSignals": [
+        "positive",
+        "negative"
+      ],
+      "sharedConceptUris": [
+        "http://aims.fao.org/aos/agrovoc/c_2843",
+        "http://aims.fao.org/aos/agrovoc/c_6145"
+      ],
+      "status": "requires_independent_review",
+      "comparisonFieldsRequired": [
+        "species",
+        "intervention",
+        "comparator",
+        "outcome",
+        "study_design",
+        "geography",
+        "climate",
+        "sample_size",
+        "uncertainty",
+        "limitations"
+      ],
+      "confirmedContradiction": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "f437846f13a639d159b7f615c2b04850459dc63c18f89430fe63bfa799e8d668",
+      "fragmentIds": [
+        "10.1016/j.gfs.2020.100488:3d1a2eb8ea001ea8d14ac9e19d3b9d2c67fdd165912b7c9695e8b62fa3127220",
+        "10.3390/metabo16110815:ea6970f2b6dffd8749ac54161ebed7e9d5c22841c78dac1cbb959ec0709c8508"
+      ],
+      "textHashes": [
+        "3d1a2eb8ea001ea8d14ac9e19d3b9d2c67fdd165912b7c9695e8b62fa3127220",
+        "ea6970f2b6dffd8749ac54161ebed7e9d5c22841c78dac1cbb959ec0709c8508"
+      ],
+      "dois": [
+        "10.1016/j.gfs.2020.100488",
+        "10.3390/metabo16110815"
+      ],
+      "lexicalSignals": [
+        "positive",
+        "negative"
+      ],
+      "sharedConceptUris": [
+        "http://aims.fao.org/aos/agrovoc/c_2843",
+        "http://aims.fao.org/aos/agrovoc/c_6145"
+      ],
+      "status": "requires_independent_review",
+      "comparisonFieldsRequired": [
+        "species",
+        "intervention",
+        "comparator",
+        "outcome",
+        "study_design",
+        "geography",
+        "climate",
+        "sample_size",
+        "uncertainty",
+        "limitations"
+      ],
+      "confirmedContradiction": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "ad374fab82ced3c0d96fc7fd033cb904b99d51344555c4df125d0e5ff8a1605f",
+      "fragmentIds": [
+        "10.1002/ece3.74830:008c0b162228ecea4f1a91d7750ace049cc08eccf6f170faa33a964f8bf7d6f3",
+        "10.1007/s10646-026-03196-4:09c8db3d0b23af6e3cca38def9dfd7a938a83e026fb3f88b21c22785d2a044d9"
+      ],
+      "textHashes": [
+        "008c0b162228ecea4f1a91d7750ace049cc08eccf6f170faa33a964f8bf7d6f3",
+        "09c8db3d0b23af6e3cca38def9dfd7a938a83e026fb3f88b21c22785d2a044d9"
+      ],
+      "dois": [
+        "10.1002/ece3.74830",
+        "10.1007/s10646-026-03196-4"
+      ],
+      "lexicalSignals": [
+        "positive",
+        "negative"
+      ],
+      "sharedConceptUris": [
+        "http://aims.fao.org/aos/agrovoc/c_550"
+      ],
+      "status": "requires_independent_review",
+      "comparisonFieldsRequired": [
+        "species",
+        "intervention",
+        "comparator",
+        "outcome",
+        "study_design",
+        "geography",
+        "climate",
+        "sample_size",
+        "uncertainty",
+        "limitations"
+      ],
+      "confirmedContradiction": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "7ec954ad5d9fab09269efe605804eb7f8f1a172092ccd4280fb116251c64c5a6",
+      "fragmentIds": [
+        "10.1002/ece3.74830:037aba14019b0c8492f778012b1a9acbed9e433e230e681b2babdd03629bbca3",
+        "10.1038/s41467-021-25655-8:009363d73628760ad441717e7d0c8655ef19a62c060a621c2f15a1ed8e7e2e3d"
+      ],
+      "textHashes": [
+        "037aba14019b0c8492f778012b1a9acbed9e433e230e681b2babdd03629bbca3",
+        "009363d73628760ad441717e7d0c8655ef19a62c060a621c2f15a1ed8e7e2e3d"
+      ],
+      "dois": [
+        "10.1002/ece3.74830",
+        "10.1038/s41467-021-25655-8"
+      ],
+      "lexicalSignals": [
+        "negative",
+        "positive"
+      ],
+      "sharedConceptUris": [
+        "http://aims.fao.org/aos/agrovoc/c_550"
+      ],
+      "status": "requires_independent_review",
+      "comparisonFieldsRequired": [
+        "species",
+        "intervention",
+        "comparator",
+        "outcome",
+        "study_design",
+        "geography",
+        "climate",
+        "sample_size",
+        "uncertainty",
+        "limitations"
+      ],
+      "confirmedContradiction": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "feb7bf6195e58de8659684b5b72328e691cff595837e1d6cd58ea271af0aa3bc",
+      "fragmentIds": [
+        "10.1007/s10646-026-03196-4:09c8db3d0b23af6e3cca38def9dfd7a938a83e026fb3f88b21c22785d2a044d9",
+        "10.1038/s41467-021-25655-8:009363d73628760ad441717e7d0c8655ef19a62c060a621c2f15a1ed8e7e2e3d"
+      ],
+      "textHashes": [
+        "09c8db3d0b23af6e3cca38def9dfd7a938a83e026fb3f88b21c22785d2a044d9",
+        "009363d73628760ad441717e7d0c8655ef19a62c060a621c2f15a1ed8e7e2e3d"
+      ],
+      "dois": [
+        "10.1007/s10646-026-03196-4",
+        "10.1038/s41467-021-25655-8"
+      ],
+      "lexicalSignals": [
+        "negative",
+        "positive"
+      ],
+      "sharedConceptUris": [
+        "http://aims.fao.org/aos/agrovoc/c_550"
+      ],
+      "status": "requires_independent_review",
+      "comparisonFieldsRequired": [
+        "species",
+        "intervention",
+        "comparator",
+        "outcome",
+        "study_design",
+        "geography",
+        "climate",
+        "sample_size",
+        "uncertainty",
+        "limitations"
+      ],
+      "confirmedContradiction": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "4287b2526f4effcb4af07c1bd4ba52ba51b844bfaeabb7389770203f5a792e4a",
+      "fragmentIds": [
+        "10.1371/journal.pone.0042724:0b0eb667165e8bbdff1dfd393203258e7919faca7c5e95cbec5df2634327b4b4",
+        "10.1002/ece3.74830:c25aecf9050a34def0626f1701eb12bb60a65ca7178714d4a4d5d73768acc8ae"
+      ],
+      "textHashes": [
+        "0b0eb667165e8bbdff1dfd393203258e7919faca7c5e95cbec5df2634327b4b4",
+        "c25aecf9050a34def0626f1701eb12bb60a65ca7178714d4a4d5d73768acc8ae"
+      ],
+      "dois": [
+        "10.1371/journal.pone.0042724",
+        "10.1002/ece3.74830"
+      ],
+      "lexicalSignals": [
+        "positive",
+        "negative"
+      ],
+      "sharedConceptUris": [
+        "http://aims.fao.org/aos/agrovoc/c_550"
+      ],
+      "status": "requires_independent_review",
+      "comparisonFieldsRequired": [
+        "species",
+        "intervention",
+        "comparator",
+        "outcome",
+        "study_design",
+        "geography",
+        "climate",
+        "sample_size",
+        "uncertainty",
+        "limitations"
+      ],
+      "confirmedContradiction": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "1d08d50a614dbd3f0fbeb9a46f8c3eb0d85ec8c07b2b4d151e2a6d4148015d18",
+      "fragmentIds": [
+        "10.1371/journal.pone.0042724:0b0eb667165e8bbdff1dfd393203258e7919faca7c5e95cbec5df2634327b4b4",
+        "10.1002/ece3.74830:b7553a6982368f312ee13e48559d2e47e811a50ff98ea7d878abc93e0a024d09"
+      ],
+      "textHashes": [
+        "0b0eb667165e8bbdff1dfd393203258e7919faca7c5e95cbec5df2634327b4b4",
+        "b7553a6982368f312ee13e48559d2e47e811a50ff98ea7d878abc93e0a024d09"
+      ],
+      "dois": [
+        "10.1371/journal.pone.0042724",
+        "10.1002/ece3.74830"
+      ],
+      "lexicalSignals": [
+        "positive",
+        "negative"
+      ],
+      "sharedConceptUris": [
+        "http://aims.fao.org/aos/agrovoc/c_550"
+      ],
+      "status": "requires_independent_review",
+      "comparisonFieldsRequired": [
+        "species",
+        "intervention",
+        "comparator",
+        "outcome",
+        "study_design",
+        "geography",
+        "climate",
+        "sample_size",
+        "uncertainty",
+        "limitations"
+      ],
+      "confirmedContradiction": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "d828eab1703176f35daf6b29904e371d7db96e5f64b95c4936b58c35022d3093",
+      "fragmentIds": [
+        "10.1371/journal.pone.0322846:a9e6ed117e79d9a359867b3cccc24f33d465db826165a777984612155c6cad1b",
+        "10.1371/journal.pone.0254227:db877d7c9fc950e31a16961cbaa5c22467ebd5b45d2e8bb2b33952bf1fcff248"
+      ],
+      "textHashes": [
+        "a9e6ed117e79d9a359867b3cccc24f33d465db826165a777984612155c6cad1b",
+        "db877d7c9fc950e31a16961cbaa5c22467ebd5b45d2e8bb2b33952bf1fcff248"
+      ],
+      "dois": [
+        "10.1371/journal.pone.0322846",
+        "10.1371/journal.pone.0254227"
+      ],
+      "lexicalSignals": [
+        "negative",
+        "positive"
+      ],
+      "sharedConceptUris": [
+        "http://aims.fao.org/aos/agrovoc/c_3954",
+        "http://aims.fao.org/aos/agrovoc/c_7156"
+      ],
+      "status": "requires_independent_review",
+      "comparisonFieldsRequired": [
+        "species",
+        "intervention",
+        "comparator",
+        "outcome",
+        "study_design",
+        "geography",
+        "climate",
+        "sample_size",
+        "uncertainty",
+        "limitations"
+      ],
+      "confirmedContradiction": false,
+      "adviceAuthorized": false
+    },
+    {
+      "reviewId": "5056afb47bf5a59ac8cedff46b14ad18bfb4610551f5579fb2251fb2a7084d5e",
+      "fragmentIds": [
+        "10.1371/journal.pone.0254227:db877d7c9fc950e31a16961cbaa5c22467ebd5b45d2e8bb2b33952bf1fcff248",
+        "10.3389/fpls.2026.2005220:8d13b1eaf0f553ca1c50e353b4819c935e0156673ed0e4f1b7d1545516109144"
+      ],
+      "textHashes": [
+        "db877d7c9fc950e31a16961cbaa5c22467ebd5b45d2e8bb2b33952bf1fcff248",
+        "8d13b1eaf0f553ca1c50e353b4819c935e0156673ed0e4f1b7d1545516109144"
+      ],
+      "dois": [
+        "10.1371/journal.pone.0254227",
+        "10.3389/fpls.2026.2005220"
+      ],
+      "lexicalSignals": [
+        "positive",
+        "negative"
+      ],
+      "sharedConceptUris": [
+        "http://aims.fao.org/aos/agrovoc/c_3954",
+        "http://aims.fao.org/aos/agrovoc/c_7156"
+      ],
+      "status": "requires_independent_review",
+      "comparisonFieldsRequired": [
+        "species",
+        "intervention",
+        "comparator",
+        "outcome",
+        "study_design",
+        "geography",
+        "climate",
+        "sample_size",
+        "uncertainty",
+        "limitations"
+      ],
+      "confirmedContradiction": false,
+      "adviceAuthorized": false
+    }
+  ],
+  "confirmedContradictions": 0
+}

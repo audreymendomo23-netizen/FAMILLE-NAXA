@@ -1,0 +1,11 @@
+{
+  "archiveManifestSha256": "49bbb37dac41c6904290655f39139d1fd2351d1475a2dbb8ad9b4f68b4ad82a6",
+  "articles": 166,
+  "fragments": 8725,
+  "technicalAuditPassed": true,
+  "scientificValidation": false,
+  "adviceAuthorized": false,
+  "pendingHumanReviews": 166,
+  "verifiedHumanReviews": 0,
+  "reviewerRegistryEnrolled": 0
+}
