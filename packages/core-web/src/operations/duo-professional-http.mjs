@@ -10,7 +10,7 @@ export function createProfessionalHttp({appId,origin,authClient,issuer,pool,busi
  // Explicit opt-in; never fall back to a synthetic ledger when the configured database fails.
  if(taskPool){const service=createDuoTaskPostgres({pool:taskPool,clock});taskActions=service;loadTaskDashboard=service.dashboard}
  const credentialReader=async(req,app)=>{
-  if(new URL(req.url).pathname!=='/api/duo/task-actions'||req.headers.get('x-duo-native')!=='1')return readCredential(req,app);
+  if(!['/api/duo/task-actions','/api/duo/native-task-session'].includes(new URL(req.url).pathname)||req.headers.get('x-duo-native')!=='1')return readCredential(req,app);
   if(!allowNativeTaskActions)return null;
   const token=/^Bearer ([A-Za-z0-9._-]{20,8192})$/.exec(req.headers.get('authorization')??'')?.[1],organizationId=req.headers.get('x-duo-organization'),siteId=req.headers.get('x-duo-site');
   if(!token)return null;return {token,organizationId,siteId};
@@ -19,6 +19,15 @@ export function createProfessionalHttp({appId,origin,authClient,issuer,pool,busi
  const json=(x,status=200)=>new Response(JSON.stringify(x),{status,headers:{'content-type':'application/json','cache-control':'no-store, private','x-content-type-options':'nosniff'}});
  return async req=>{
   const url=new URL(req.url);
+  if(url.pathname==='/api/duo/native-task-session'){
+   if(!allowNativeTaskActions||req.headers.get('x-duo-native')!=='1'||url.origin!==new URL(origin).origin||url.protocol!=='https:'||url.search||req.method!=='GET'||req.headers.get('origin')!==url.origin||req.headers.get('sec-fetch-site')==='cross-site')return json({status:'denied'},403);
+   try{const a=await directory.access(req),p=appId==='naxa-hotel'?'hotel.tasks.read':'campus.tasks.read';
+    if(!a||!a.eligible.has(p)||a.session.expiresAt<=clock()||req.headers.get('x-duo-organization')!==a.scope.organizationId||req.headers.get('x-duo-site')!==a.scope.siteId)return json({status:'session_required'},401);
+    const current=await directory.access(req);
+    if(!current||!current.eligible.has(p)||current.session.expiresAt<=clock()||JSON.stringify(a.scope)!==JSON.stringify(current.scope)||a.session.userId!==current.session.userId||a.session.deviceId!==current.session.deviceId)return json({status:'session_required'},401);
+    return json({appId,organizationId:current.scope.organizationId,siteId:current.scope.siteId,actorId:current.session.userId,deviceId:current.session.deviceId,permissions:[p],expiresAt:current.session.expiresAt});
+   }catch{return json({status:'unavailable'},503)}
+  }
   if(url.pathname==='/api/duo/task-actions')return createDuoTaskActionsHttp({appId,origin,directory,taskActions,clock})(req);
   if(url.pathname==='/api/duo/tasks'){
    if(url.origin!==new URL(origin).origin||url.protocol!=='https:'||url.search||req.method!=='GET'||req.headers.get('sec-fetch-site')==='cross-site'||req.headers.get('origin')&&req.headers.get('origin')!==url.origin)return json({status:'denied'},403);
