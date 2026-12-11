@@ -104,6 +104,33 @@ export function openBookExchangeLab({filename,resolveParent,resolveCatalogue,ini
   if(!id(k)||!id(actor?.id)||actor.verified!==true||actor.schoolId!==k||actor.role!=='moderator'||!id(photoId)||!id(reviewRef)||!['approved','rejected'].includes(outcome))return deny('MODERATION_SCOPE');
   return atomic(()=>{const p=read('photos',k,photoId),o=p&&read('offers',k,p.offerId);if(!p||!o||o.state!=='published'||p.ownerId===actor.id||p.state!=='pending'||p.version!==expectedVersion)return deny('MODERATION_SCOPE');p.state=outcome;p.version++;p.reviewRef=reviewRef;p.reviewerId=actor.id;p.reviewedAt=clock();if(outcome==='rejected'){delete p.base64;delete p.hasBlob;}save('photos',k,p);return {status:'committed',photoId,state:p.state,version:p.version}});
  },
+ // Meeting planning is private and does not confirm a handover or payment.
+ meeting({schoolId:s,actorId,exchangeSchoolId:k=s,exchangeId}={}){
+  const x=id(k)&&id(exchangeId)?read('exchanges',k,exchangeId):null;
+  if(!participant(s,actorId,k,x))return deny('MEETING_SCOPE');
+  const other=otherParticipant(s,actorId,k,x);if(!parent(other.school,other.id))return deny('MEETING_SCOPE');
+  return {status:'available',meeting:x.meeting?{...x.meeting,proposedByMe:x.meeting.proposerId===actorId&&x.meeting.proposerSchool===s,proposerId:undefined,proposerSchool:undefined}:null,exchangeVersion:x.version,canPlan:x.state==='accepted'&&!openDispute(k,x)};
+ },
+ planMeeting({schoolId:s,actorId,exchangeSchoolId:k=s,exchangeId,eventId,expectedVersion,action,at,venue}={}){
+  if(![k,exchangeId,eventId].every(id)||!Number.isSafeInteger(expectedVersion)||!['propose','accept','decline','cancel'].includes(action))return deny('MEETING_FORMAT');
+  if(action==='propose'&&(!Number.isSafeInteger(at)||!['school_authorized','public_place'].includes(venue)))return deny('MEETING_FORMAT');
+  if(action!=='propose'&&(at!==undefined||venue!==undefined))return deny('MEETING_FORMAT');
+  return atomic(()=>{const x=read('exchanges',k,exchangeId);if(!participant(s,actorId,k,x))return deny('MEETING_SCOPE');
+   const other=otherParticipant(s,actorId,k,x);if(!parent(other.school,other.id))return deny('MEETING_SCOPE');
+   const d=hash(['meeting',s,actorId,exchangeId,eventId,expectedVersion,action,at??null,venue??null]),old=replay(k,eventId,d);if(old)return old;
+   if(x.state!=='accepted'||x.version!==expectedVersion||openDispute(k,x)||x.confirmed.length||x.cancelled.length)return deny('MEETING_STATE');
+   const m=x.meeting,byMe=m?.proposerId===actorId&&m.proposerSchool===s;
+   if(action==='propose'){
+    if(at<=clock()||at>clock()+30*86400000||m?.state==='confirmed')return deny('MEETING_TIME');
+    x.meeting={state:'proposed',at,venue,proposerId:actorId,proposerSchool:s};
+   }else{
+    if(!m||!['proposed','confirmed'].includes(m.state))return deny('MEETING_STATE');
+    if(action==='accept'||action==='decline'){if(m.state!=='proposed'||byMe||m.at<=clock())return deny('MEETING_STATE');m.state=action==='accept'?'confirmed':'declined'}
+    else m.state='cancelled';
+   }
+   x.version++;save('exchanges',k,x);return record(k,eventId,d,{status:'committed',exchangeVersion:x.version,meetingState:x.meeting.state,reservationReleased:false,paymentVerified:false});
+  });
+ },
  sendMessage({schoolId:s,actorId,exchangeSchoolId:s0=s,exchangeId,messageId,text}={}){
   if(![s0,exchangeId,messageId].every(id)||!safeText(text))return deny('MESSAGE_CONTENT');
   return atomic(()=>{const x=read('exchanges',s0,exchangeId);if(!participant(s,actorId,s0,x)||!['proposed','accepted'].includes(x.state)||openDispute(s0,x))return deny('CONVERSATION_SCOPE');
