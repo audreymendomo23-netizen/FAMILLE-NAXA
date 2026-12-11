@@ -86,4 +86,15 @@ ALTER TABLE campus_books_candidate.photo_bytes FORCE ROW LEVEL SECURITY;
 CREATE POLICY runtime_photo ON campus_books_candidate.photo_bytes TO campus_books_runtime USING(campus_books_candidate.in_scope(school_id)) WITH CHECK(campus_books_candidate.in_scope(school_id));
 GRANT SELECT,INSERT,DELETE ON campus_books_candidate.photo_bytes TO campus_books_runtime;
 REVOKE ALL ON campus_books_candidate.photo_bytes FROM PUBLIC;
+
+-- Partial indexes keep unrelated history out of read paths; schema remains private.
+CREATE INDEX books_live_offer_page ON campus_books_candidate.ledger
+ (school_id,(body::jsonb->>'yearId'),record_id COLLATE "C")
+ WHERE kind='offers' AND body::jsonb->>'state'='published';
+CREATE INDEX books_notice_due ON campus_books_candidate.delivery_attempts
+ (school_id,lease_until,event_id,recipient) WHERE state IN ('pending','sending');
+CREATE INDEX books_grants_active ON campus_books_candidate.parent_grants
+ (school_id,actor_id,expires_at) WHERE active AND adult_verified;
+CREATE INDEX books_catalogue_approved ON campus_books_candidate.catalogue
+ (school_id,year_id,id) WHERE approved;
 COMMIT;
