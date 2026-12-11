@@ -1,0 +1,33 @@
+name: AGRICOLTE — publish Alpha APK
+on:
+  push:
+    branches: ['work/kultiva']
+    paths: ['.github/workflows/agricolte-alpha-download.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48795074110
+          name: agricolte-exact-sha-apks
+          path: /tmp/apks
+      - name: Verify exact debug artifact
+        run: |
+          cd /tmp/apks
+          grep -Fx 'sha=ace7a7f78a07205b3bd837bcf82b395ea02c335d' build-scope.txt
+          grep -Fx 'kind=debug-only' build-scope.txt
+          sha256sum -c SHA256SUMS
+          mv app.apk AGRICOLTE-Alpha-0.1.0.apk
+          sha256sum AGRICOLTE-Alpha-0.1.0.apk > AGRICOLTE-Alpha-0.1.0.sha256
+      - name: Publish dedicated prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create agricolte-alpha-0.1.0 /tmp/apks/AGRICOLTE-Alpha-0.1.0.apk /tmp/apks/AGRICOLTE-Alpha-0.1.0.sha256 --target ace7a7f78a07205b3bd837bcf82b395ea02c335d --prerelease --latest=false --title "AGRICOLTE Alpha 0.1.0 — Android test" --notes "APK debug pour tests de rendu uniquement. Non commercial. Corpus scientifique non validé par des experts. Aucun conseil automatique autorisé."
+          gh release view agricolte-alpha-0.1.0 --json url,assets,isPrerelease
