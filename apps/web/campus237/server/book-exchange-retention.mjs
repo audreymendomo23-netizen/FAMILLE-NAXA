@@ -26,7 +26,9 @@ export function createBookRetention({pool,authorizeSchool,readPolicy,canErase,cl
    await db.query('RESET ROLE');
    for(const n of notices)if(await canErase(db,{schoolId:s,kind:'notice',recordId:n.record_id,recipient:n.recipient,policyRevision:policy.revision})===true)eligible.push({kind:'notice',...n});
    for(const p of photos)if(await canErase(db,{schoolId:s,kind:'photo',recordId:p.record_id,offerId:JSON.parse(p.body).offerId,policyRevision:policy.revision})===true)eligible.push({kind:'photo',...p});
-   if(auth.expiresAt<=clock())return await finish(reject('RETENTION_AUTH'));
+   const current=await readPolicy(db,s);
+   if(auth.expiresAt<=clock()||current?.approved!==true||current.schoolId!==s||current.revision!==policy.revision||current.noticeDays!==policy.noticeDays||current.photoDays!==policy.photoDays)return await finish(reject('RETENTION_AUTH'));
+   // Retention authorization must still be valid immediately before any deletion.
    await db.query('SET LOCAL ROLE campus_books_runtime');await db.query("SELECT set_config('campus.books.schools',$1,true)",[s]);
    let erased=0;
    if(!dryRun)for(const p of eligible){
