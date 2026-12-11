@@ -38,6 +38,12 @@ for(const [appId,kind,leadRole,staffRole,offset] of [['naxa-hotel','cleaning','m
  const delivery=createDuoTaskDelivery({pool,endpoint:'https://fixture.invalid/notify',secret,clock:()=>now,fetchImpl:async(url,init)=>{sent++;const b=JSON.parse(init.body);assert.equal(b.recipientRef,staff);assert.equal(init.headers['x-duo-signature'],createHmac('sha256',secret).update(init.body).digest('hex'));assert.ok(!init.body.includes(t.id));const raw=JSON.stringify({idempotencyKey:b.idempotencyKey,status:'delivered',receiptRef:'fixture-receipt'});return new Response(raw,{headers:{'x-duo-signature':validAck?createHmac('sha256',secret).update(raw).digest('hex'):'0'.repeat(64)}})}});
  const scheduled=await runDuoScheduledTasks({service,delivery,listAccess:()=>[L],businessDate:'2026-12-11',slot:'morning'});assert.equal(scheduled[0].cycle.handedOff,1);assert.equal(scheduled[0].handoff.results[0].deliveryConfirmed,false);assert.equal(sent,1);
  validAck=true;const retried=await delivery.drain(scope);assert.equal(retried.results[0].deliveryConfirmed,true);assert.equal(retried.results[0].humanReadConfirmed,false);assert.equal(sent,2);assert.equal((await delivery.drain(scope)).results.length,0);
+ await write('source',source,{verified:true,state:'withdrawn',kind,dueAt:120});
+ assert.equal((await service.list(S)).rows[0].options.length,0);
+ assert.equal((await service.execute(S,{taskId:t.id,eventId:id(57),action:'start',expectedVersion:1})).reason,'SOURCE_WITHDRAWN');
+ assert.equal((await service.cycle(L,cycle)).handedOff,0);
+ await write('source',source,{verified:true,state:'requires_action',kind,dueAt:120});
+
 
  assert.equal((await service.execute(S,{taskId:t.id,eventId:id(47),action:'start',expectedVersion:1})).task.state,'in_progress');
  const complete={taskId:t.id,eventId:id(48),action:'complete',expectedVersion:2,referenceId:proof};
@@ -89,4 +95,19 @@ test('direct committed repository readers bind checkout and cancelled lesson to 
  assert.equal((await core['naxa-hotel'].cleaning(hdb,{scope:hotel,id:event})).closed,false);version=4;assert.equal((await core['naxa-hotel'].cleaning(hdb,{scope:hotel,id:event})).closed,true);
  const cdb={query:async sql=>({rows:sql.includes('committed_commands')?[{aggregate_id:aggregate,version:'2'}]:[{version:'2',body:{...school,id:aggregate,kind:'lesson',version:2,data:{id:aggregate,schoolId:school.siteId,version:2,state:'not_delivered',durationMinutes:45}}}]})};
  assert.equal((await core.campus237.lesson_recovery(cdb,{scope:school,id:event})).record.remainingMinutes,45);
+});
+
+test('existing candidate repositories to task provider on actual PostgreSQL schemas',async()=>{
+ const hotel={appId:'naxa-hotel',organizationId:id(1200),siteId:id(1201)},campus={...hotel,appId:'campus237'},event=id(1202),aggregate=id(1203),actor=id(1204),device=id(1205);
+ const k=s=>[s.appId,s.organizationId,s.siteId];
+ await pool.query("INSERT INTO duo_business_candidate.records(app_id,organization_id,site_id,kind,id,version,body) VALUES($1,$2,$3,'room',$4,3,$5)",[...k(hotel),aggregate,JSON.stringify({...hotel,id:aggregate,version:3,status:'vacant_dirty'})]);
+ await pool.query("INSERT INTO duo_business_candidate.commits(app_id,organization_id,site_id,command_id,actor_id,device_id,operation,body) VALUES($1,$2,$3,$4,$5,$6,'reception',$7)",[...k(hotel),event,actor,device,JSON.stringify({command:{...hotel,id:event,action:'checkout',roomId:aggregate},roomVersion:3})]);
+ await pool.query("INSERT INTO duo_command_candidate.aggregate_versions(app_id,organization_id,site_id,aggregate_id,body,version) VALUES($1,$2,$3,$4,$5,2)",[...k(campus),aggregate,JSON.stringify({...campus,id:aggregate,kind:'lesson',version:2,data:{id:aggregate,schoolId:campus.siteId,version:2,state:'not_delivered',durationMinutes:45}})]);
+ await pool.query("INSERT INTO duo_command_candidate.committed_commands(app_id,organization_id,site_id,command_id,aggregate_id,actor_id,device_id,action,expected_version,committed_version) VALUES($1,$2,$3,$4,$5,$6,$7,'teacher.transition',1,2)",[...k(campus),event,aggregate,actor,device]);
+ const provider=createDuoTaskReferenceProvider({pool,readVerifiedReference:createDuoDomainSourceReader({readers:createDuoCommittedCoreReaders(),deadline:()=>1000})});
+ for(const scope of [hotel,campus]){assert.equal((await provider.publish({scope,kind:'source',id:event})).status,'committed');assert.equal((await provider.publish({scope,kind:'source',id:event})).replayed,true);const row=(await pool.query('SELECT body FROM '+schema+'references WHERE app_id=$1 AND organization_id=$2 AND site_id=$3 AND id=$4',[...k(scope),event])).rows[0].body;assert.equal(row.kind,scope.appId==='naxa-hotel'?'cleaning':'lesson_recovery')}
+ assert.equal((await provider.publish({scope:{...hotel,siteId:id(1299)},kind:'source',id:event})).status,'rejected');
+ await pool.query("UPDATE duo_business_candidate.records SET version=4,body=jsonb_set(jsonb_set(body,'{version}','4'),' {status}'::text[],to_jsonb('vacant_clean'::text)) WHERE app_id=$1 AND organization_id=$2 AND site_id=$3 AND id=$4".replace("' {status}'","'{status}'"),[...k(hotel),aggregate]);
+ assert.equal((await provider.publish({scope:hotel,kind:'source',id:event})).status,'committed');
+ const row=(await pool.query('SELECT body FROM '+schema+'references WHERE app_id=$1 AND organization_id=$2 AND site_id=$3 AND id=$4',[...k(hotel),event])).rows[0].body;assert.equal(row.state,'withdrawn');
 });
