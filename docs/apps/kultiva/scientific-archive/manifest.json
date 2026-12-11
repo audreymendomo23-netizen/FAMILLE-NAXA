@@ -1,13 +1,13 @@
 {
   "schema": 2,
   "origin": {
-    "run": "48738981848",
-    "sha": "7ebf14ee2cd97b7db6543acc65ad0b59b6daba6a",
-    "priorArchiveArticles": 92
+    "run": "48779553217",
+    "sha": "16a11517bbdab3dd9e1d7bcfc94033fb19086d38",
+    "priorArchiveArticles": 141
   },
-  "articles": 141,
-  "indexedArticles": 141,
-  "fragments": 7390,
+  "articles": 142,
+  "indexedArticles": 142,
+  "fragments": 7459,
   "scienceValidated": false,
   "adviceAuthorized": false,
   "records": [
@@ -58,6 +58,12 @@
       "file": "77287d17e9c31689072d7fd55c836989a9ee33b62812ea4f0de4acf31f6c639f.json",
       "sha256": "30d00b14f78b22fc8584c860b31bb49319cf3728394b0879cd74ccd578c7d6f1",
       "fragments": 39
+    },
+    {
+      "doi": "10.1002/pld3.52",
+      "file": "29c1588bcb03f00ccd94febd4528d992b12b2dccae7addc72c67b5af6701de41.json",
+      "sha256": "de3fc0d36d7cdc5eda923d881efdfc620f5050a9cbdd2bed46cbc7cced23a0f1",
+      "fragments": 69
     },
     {
       "doi": "10.1002/pld3.70221",
