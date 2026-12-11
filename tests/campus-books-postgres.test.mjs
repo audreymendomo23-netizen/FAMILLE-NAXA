@@ -182,7 +182,7 @@ test('PostgreSQL authoritative ledger: default deny, approved catalogue, cross-s
   assert.equal((await go(B,'publish',{offer:{id:crashOffer,yearId:year,mode:'donation',visibility:'network',items:[{catalogueId:bookB,condition:'good',annotated:false,missingPages:false}],wanted:[]}})).status,'committed');
   assert.equal((await go(A2,'propose',{exchangeId:crashExchange,targetSchoolId:b,otherOfferId:crashOffer})).status,'committed');
   let killed=false;
-  const crashPool={async connect(){const db=await pool.connect();const pid=db.processID;return {async query(q,...rest){const result=await db.query(q,...rest);if(!killed&&typeof q==='string'&&q.startsWith('UPDATE campus_books_candidate.ledger SET')&&rest[0]?.[1]==='offers'){killed=true;assert.equal((await pool.query('SELECT pg_terminate_backend($1) AS ok',[pid])).rows[0].ok,true);throw Error('TEST_CONNECTION_INTERRUPTED')}return result},release(e){db.release(e||true)}}}};
+  const crashPool={async connect(){const db=await pool.connect();const pid=db.processID;db.on('error',()=>{});return {async query(q,...rest){const result=await db.query(q,...rest);if(!killed&&typeof q==='string'&&q.startsWith('UPDATE campus_books_candidate.ledger SET')&&rest[0]?.[1]==='offers'){killed=true;assert.equal((await pool.query('SELECT pg_terminate_backend($1) AS ok',[pid])).rows[0].ok,true);throw Error('TEST_CONNECTION_INTERRUPTED')}return result},release(e){db.release(e||true)}}}};
   const interrupted=createBookExchangePostgres({pool:crashPool,authorize:async(db,req)=>req.session});
   const acceptCrash={exchangeSchoolId:a,exchangeId:crashExchange,event:{id:crashEvent,action:'accept',expectedVersion:0}};
   await assert.rejects(interrupted.execute({session:B},'transition',acceptCrash));assert.equal(killed,true);
