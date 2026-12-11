@@ -73,3 +73,40 @@ assert agricultural_title("Vegetable farming pest management")
 assert not agricultural_title("Community management of nocturnal polyuria")
 assert not agricultural_title("Maize extract in diabetic nephropathy")
 print("Conservative agricultural title triage PASS")
+
+# Reject irrelevant discovery titles before allocating an XML attempt; missing metadata
+# remains eligible but real XML extraction still enforces title and attribution.
+assert select_candidates({"resultList":{"result":[dict(row("PMC301","10.1234/301"),title="Clinical trial in patients"),dict(row("PMC302","10.1234/302"),title="Maize crop yield")]}})==[("PMC302","10.1234/302")]
+
+def recovery(req,timeout):
+    if "europepmc" in req.full_url:raise urllib.error.HTTPError(req.full_url,503,"fixture",None,None)
+    q=parse_qs(urlparse(req.full_url).query)
+    if "esearch" in req.full_url:
+        offset=int(q["retstart"][0]);return Response({"esearchresult":{"idlist":[str(i) for i in range(201+offset,226+offset)]}})
+    ids=q["id"][0].split(",")
+    return Response({"result":{i:{"title":"Maize crop yield" if int(i)%5<4 else "Clinical trial in patients","articleids":[{"idtype":"doi","value":"10.1234/"+i}]} for i in ids}})
+with tempfile.TemporaryDirectory() as d:
+    out=Path(d)/"recovery.json"
+    seen=[]
+    def recover_fetch(p,d):
+        seen.append(p)
+        return [] if len(seen)<=8 else fetch(p,d)
+    discover(out,recovery,recover_fetch,lambda _:None)
+    report=json.loads(out.read_text())
+    assert report["articles"]==4 and report["requestedArticles"]==12 and len(set(seen))==12
+    assert all(int(p[3:])%5<4 for p in seen)
+print("Metadata triage and bounded recovery beyond eight attempts PASS (synthetic)")
+
+# One accepted article still missing: try remaining candidates on the last page.
+def last_page(req,timeout):
+    if "europepmc" in req.full_url:raise urllib.error.HTTPError(req.full_url,503,"fixture",None,None)
+    q=parse_qs(urlparse(req.full_url).query)
+    if "esearch" in req.full_url:
+        off=int(q["retstart"][0]);ids=range(401,426) if off==0 else range(426,430)
+        return Response({"esearchresult":{"idlist":[str(i) for i in ids]}})
+    return Response({"result":{i:{"title":"Maize crop yield","articleids":[{"idtype":"doi","value":"10.1234/"+i}]} for i in q["id"][0].split(",")}})
+with tempfile.TemporaryDirectory() as d:
+    out=Path(d)/"last.json"
+    discover(out,last_page,lambda p,d: [] if p in ("PMC404","PMC426") else fetch(p,d),lambda _:None)
+    report=json.loads(out.read_text());assert report["articles"]==4 and report["requestedArticles"]==6
+print("Last-page refill after rejection PASS (synthetic)")

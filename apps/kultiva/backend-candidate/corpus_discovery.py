@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from corpus_ingest import fetch_article,SEEDS
 QUERY='OPEN_ACCESS:Y AND (LICENSE:"CC BY" OR LICENSE:"CC0") AND (TITLE_ABS:maize OR TITLE_ABS:cassava OR TITLE_ABS:plantain) AND (TITLE_ABS:agriculture OR TITLE_ABS:crop OR TITLE_ABS:disease)'
+MAX_ATTEMPTS=12
 NCBI_QUERY='(maize[Title/Abstract] OR cassava[Title/Abstract] OR plantain[Title/Abstract] OR crop[Title/Abstract] OR farming[Title/Abstract]) AND (agriculture[Title/Abstract] OR crop[Title/Abstract] OR farming[Title/Abstract] OR plant disease[Title/Abstract]) AND open access[filter] AND "cc by license"[filter]'
 # Conservative title triage, not scientific validation. Uncertain titles require review outside automatic acquisition.
 def agricultural_title(title):
@@ -17,6 +18,9 @@ def select_candidates(data,limit=4,excluded=()):
         if not isinstance(r,dict):continue
         pmc=r.get("pmcid",""); doi=r.get("doi","")
         if not isinstance(pmc,str) or not re.fullmatch(r"PMC[0-9]+",pmc) or not isinstance(doi,str) or not re.fullmatch(r"10\.\d{4,9}/[^\s]+",doi) or r.get("isOpenAccess")!="Y" or pmc in seen or doi.lower() in dois: continue
+        # Discovery titles only triage; the XML title is checked again after retrieval.
+        title=r.get('title')
+        if title is not None and not agricultural_title(title):continue
         seen.add(pmc);dois.add(doi.lower());result.append((pmc,doi))
         if len(result)==limit: break
     return result
@@ -44,12 +48,12 @@ def ncbi_candidates(opener,sleep,excluded=(),offset=0):
         item=summary.get(uid,{})
         doi=next((x.get("value","") for x in item.get("articleids",[]) if x.get("idtype")=="doi"),"")
         # Search filter is only discovery metadata; fetch_article independently checks XML rights.
-        rows.append({"pmcid":"PMC"+uid,"doi":doi,"isOpenAccess":"Y"})
+        rows.append({"pmcid":"PMC"+uid,"doi":doi,"isOpenAccess":"Y","title":item.get("title")})
     return select_candidates({"resultList":{"result":rows}},excluded=excluded),len(ids)==25
 def discover(out,opener=urllib.request.urlopen,fetcher=fetch_article,sleep=time.sleep,excluded=()):
     base="https://www.ebi.ac.uk/europepmc/webservices/rest/search?"
     chunks=[];failures=[];attempted=set();dois=set();providers=[];manifest=[];attempted_pairs=[]
-    def acquire(candidates,cap=8):
+    def acquire(candidates,cap=MAX_ATTEMPTS):
         selected=[]
         for pmc,doi in candidates:
             if pmc in attempted or doi.lower() in dois or len(attempted)>=cap:continue
@@ -85,11 +89,14 @@ def discover(out,opener=urllib.request.urlopen,fetcher=fetch_article,sleep=time.
         except Exception as e:
             providers.append({"provider":"EuropePMC","status":"failed","reason":str(e)});break
     for page in range(8):
-        if checkpoint()>=4 or len(attempted)>=8:break
+        if checkpoint()>=4 or len(attempted)>=MAX_ATTEMPTS:break
         try:
             candidates,more=ncbi_candidates(opener,sleep,excluded=[*excluded,*attempted_pairs],offset=page*25)
             providers.append({"provider":"NCBI PMC","status":"searched","page":page+1})
-            acquire(candidates[:4-len(manifest)])
+            # Refill from unused candidates on this page if early XML admissions fail.
+            while candidates and len(manifest)<4 and len(attempted)<MAX_ATTEMPTS:
+                count=min(4-len(manifest),MAX_ATTEMPTS-len(attempted))
+                acquire(candidates[:count]);candidates=candidates[count:]
             if not more:break
         except Exception as e:
             providers.append({"provider":"NCBI PMC","status":"failed","reason":str(e)});break

@@ -6789,18 +6789,17 @@
     "latestCumulativePartialRun": 48672590705,
     "latestCumulativePartialStatus": "5/6 success; instrumented SDK setup failed",
     "latestPartialRun": {
-      "sha": "3cd82e8fb6ae3670283ab2736c0b2240e520fb72",
-      "run": 48687440260,
+      "sha": "0e68600cce0ecc585f64ecbf2dda10b709d0e5a6",
+      "run": 48731760633,
       "status": "failure",
-      "web": 234,
-      "webJob": 149653783085,
-      "androidJob": 149653783307,
-      "instrumentedJob": 149655687223,
-      "corpusJob": 149653782995,
-      "cause": "Europe PMC HTTP 503"
+      "webJob": 149802522376,
+      "androidJob": 149802522620,
+      "instrumentedJob": 149803915885,
+      "corpusJob": 149802522415,
+      "cause": "Europe PMC HTTP 503; each lot admitted 3/4 verified articles; candidate catalog 16, persisted baseline 10"
     },
-    "latestPartialSha": "3cd82e8fb6ae3670283ab2736c0b2240e520fb72",
-    "latestPartialStatus": "5/6; Europe PMC HTTP 503",
+    "latestPartialSha": "0e68600cce0ecc585f64ecbf2dda10b709d0e5a6",
+    "latestPartialStatus": "5/6; two scientific lots incomplete",
     "individualEvidenceSlots": 1140,
     "openSlotInventory": {
       "G1": 608,
