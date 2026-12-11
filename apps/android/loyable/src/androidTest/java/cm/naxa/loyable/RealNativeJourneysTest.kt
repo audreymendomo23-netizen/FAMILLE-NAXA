@@ -449,6 +449,17 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
     val tag=listOf("","tenant-home-card","tenant-rent-card","tenant-services-card","tenant-account-card")[destination]
     rule.onNodeWithTag(tag).assertExists()
     captureLivingPng(listOf("","tenant-home.png","tenant-rent.png","tenant-services.png","tenant-account.png")[destination])
+    if(destination==2){
+     rule.onNodeWithTag("tenant-rent-documents").assertIsDisplayed().assertIsSelected()
+     rule.onNodeWithTag("tenant-rent-documents-panel").assertExists()
+     rule.onNodeWithTag("tenant-rent-declarations-panel").assertDoesNotExist()
+     rule.onNodeWithTag("tenant-rent-declarations").assertIsDisplayed().performClick().assertIsSelected()
+     rule.onNodeWithTag("tenant-rent-declarations-panel").assertExists()
+     rule.onNodeWithTag("tenant-rent-documents-panel").assertDoesNotExist()
+     captureLivingPng("tenant-rent-declarations.png")
+     rule.onNodeWithTag("tenant-rent-documents").performClick().assertIsSelected()
+     rule.onNodeWithTag("tenant-rent-documents-panel").assertExists()
+    }
    }
    if(role=="tenant"&&destination==3)rule.onNodeWithText("Signalements et interventions").performScrollTo().assertIsDisplayed()
    if(role=="tenant"&&destination==1)rule.onNodeWithText("Signalements et interventions").assertIsNotDisplayed()

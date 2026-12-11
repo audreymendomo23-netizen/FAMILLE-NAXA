@@ -16,7 +16,7 @@ if test -s living-evidence/loyable-theme-motion.mp4; then
 else
   result=1
 fi
-for name in login-owner.png login-day.png login-night.png dashboard-owner.png dashboard-tenant.png subscription-offers.png subscription-payment.png tenant-home.png tenant-rent.png tenant-services.png tenant-account.png direct-owner-faq.png direct-owner-notifications.png direct-owner-archive.png direct-owner-support.png direct-owner-backup.png direct-owner-security.png direct-owner-subscription.png direct-owner-collaborators.png direct-tenant-faq.png direct-tenant-notifications.png direct-tenant-archive.png direct-tenant-support.png shortcut-owner.png shortcut-tenant.png; do
+for name in login-owner.png login-day.png login-night.png dashboard-owner.png dashboard-tenant.png subscription-offers.png subscription-payment.png tenant-home.png tenant-rent.png tenant-rent-declarations.png tenant-services.png tenant-account.png direct-owner-faq.png direct-owner-notifications.png direct-owner-archive.png direct-owner-support.png direct-owner-backup.png direct-owner-security.png direct-owner-subscription.png direct-owner-collaborators.png direct-tenant-faq.png direct-tenant-notifications.png direct-tenant-archive.png direct-tenant-support.png shortcut-owner.png shortcut-tenant.png; do
   file=$(find apps/android/loyable/build/outputs/connected_android_test_additional_output -type f -name "$name" -print -quit 2>/dev/null || true)
   if test -n "$file" && test -s "$file"; then
     cp "$file" "living-evidence/$name" || result=1

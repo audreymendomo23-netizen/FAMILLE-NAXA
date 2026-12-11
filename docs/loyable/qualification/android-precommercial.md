@@ -1,0 +1,8 @@
+# LOYABLE Android : qualification précommerciale
+
+## Reprise du 12 décembre 2026
+- Base consolidée : `977cb542cb1bd689b5e29f7dc1a0056adca2aa48`. [Qualification Android](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48781982026) : compilation et 10/10 tests sur émulateur, aucun saut. [Qualification des composants](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48781982004) et [build connecté](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48781982011) réussis sur la base uniquement.
+- Les captures du candidat montrent des introductions redondantes et les opérations avancées avant les justificatifs. Les tests historiques ne qualifient pas la hiérarchie d’écran à eux seuls.
+- Sur la branche précommerciale : raccourcis métier avant les résumés, accès direct au contenu des onglets et séparation Quittances/Déclarations pour le locataire. Les modules, les autorisations et les contrats serveur sont inchangés. La campagne native vérifie le sélecteur, l'affichage exclusif des deux panneaux et le retour aux quittances, en plus des recettes précédentes.
+- Réception ouverte : contrôler le run du nouveau candidat et les captures correspondantes, puis vérifier le rendu des deux rôles, les transitions, le petit écran, la grande police, le mode sombre et la réduction des animations. Achever la qualification métier (connexion/récupération, loyers/quittances/QR, abonnement/rapprochement), la recette hébergée et l’APK exact avant toute décision de lancement.
+- Pas de livraison partielle présentée comme finale. Pas de modification Web/PWA, backend ou production. Pas de déploiement ni de diffusion publique d’APK au titre de cette qualification.

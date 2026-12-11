@@ -455,15 +455,16 @@ class MainActivity:ComponentActivity(){
     LoyableRoleHero(s.role,locale,f.getValue(s.role),selectedNav==0){bitmap,description->
      if(roleNav&&selectedNav==0&&!drawerState.isOpen&&!assistantOpen)dashboardPhoto=bitmap to description
     }
-    if(owner)LoyableModule{OwnerRentPhoto(propertyState.data.value,locale,propertyState.busy.value)} else LoyableModule{TenantDossierSummary(tenantState,locale)}
     LoyableModule{LivingQuickActions(owner,locale,active=selectedNav==0&&activeDirect==null,onNavigate={route,id->if(rootNavigation.selected==0&&rootNavigation.directStack.isEmpty())navigateLiving(route,id)})}
+    if(owner)LoyableModule{OwnerRentPhoto(propertyState.data.value,locale,propertyState.busy.value)} else LoyableModule{TenantDossierSummary(tenantState,locale)}
     
    }
   }
   LivingRootDestination.PROPERTY->key("living-property:"+localScope(s),lockGeneration){
    Column(Modifier.fillMaxWidth().livingRouteSemantics(1,selectedNav),verticalArrangement=Arrangement.spacedBy(12.dp)){
-    LivingSectionTitle(labels[1],modifier=Modifier.testTag("living-route-heading-1"))
-    if(!owner)LivingOfferCard(labels[1],when(locale){"en"->"Your rental records, leases and documents.";"ar"->"ملفات الإيجار والعقود والمستندات.";"ff-CM"->"Fiilde e konnguɗi suudu maa.";else->"Retrouvez vos dossiers locatifs, vos baux et vos documents."},Modifier.fillMaxWidth().testTag("tenant-home-card"),emphasized=true)
+    Box(if(owner)Modifier else Modifier.testTag("tenant-home-card")){
+     LivingSectionTitle(labels[1],modifier=Modifier.testTag("living-route-heading-1"))
+    }
     if(owner){
      LoyableModule{PropertyWorkspace(api,s,locale,propertyState,LivingSections.propertyWorkspace,false,false,selectedNav in 0..2,secondaryRequest.takeIf{selectedNav==1},loadEpoch=selectedNav,draft=propertyDraft)}
      LoyableModule{TenantAccounts(api,s,legacyLocale,active=selectedNav==1)}
@@ -481,18 +482,42 @@ class MainActivity:ComponentActivity(){
   LivingRootDestination.FINANCE->key("living-finance:"+localScope(s),lockGeneration){
    Column(Modifier.fillMaxWidth().livingRouteSemantics(2,selectedNav),verticalArrangement=Arrangement.spacedBy(12.dp)){
     LivingSectionTitle(labels[2],modifier=Modifier.testTag("living-route-heading-2"))
-    if(!owner)LivingOfferCard(labels[2],when(locale){"en"->"View rent declarations, receipts and rental records.";"ar"->"اطلع على تصريحات الإيجار والإيصالات.";"ff-CM"->"Ƴeewto hollirde njoɓdi e seedeeji.";else->"Retrouvez vos déclarations de loyer et vos justificatifs."},Modifier.fillMaxWidth().testTag("tenant-rent-card"),emphasized=true)
     if(owner)LoyableModule{PropertyWorkspace(api,s,locale,propertyState,LivingSections.financeWorkspace,false,true,false,secondaryRequest.takeIf{selectedNav==2},draft=financeDraft)}
     if(owner)LoyableModule{OfflineSummaryPanel(api,s,locale)}
-    LoyableModule{PropertyAdvanced(api,s,legacyLocale,LivingSections.financeAdvanced,draft=financeAdvancedDraft)}
-    LoyableModule{ReceiptArchive(api,s,legacyLocale)}
-    LivingFocusedModule("rent",secondaryRequest.takeIf{selectedNav==2}){ReceiptHistory(api,s,legacyLocale)}
+    if(owner){
+     LoyableModule{PropertyAdvanced(api,s,legacyLocale,LivingSections.financeAdvanced,draft=financeAdvancedDraft)}
+     LoyableModule{ReceiptArchive(api,s,legacyLocale)}
+     LivingFocusedModule("rent",secondaryRequest.takeIf{selectedNav==2}){ReceiptHistory(api,s,legacyLocale)}
+    }else{
+     val rentShortcut=secondaryRequest.takeIf{selectedNav==2}
+     var showDeclarations by remember { mutableStateOf(false) }
+     LaunchedEffect(rentShortcut){ if(rentShortcut!=null)showDeclarations=false }
+     val documentsLabel=when(locale){"en"->"Receipts";"ar"->"الإيصالات";"ff-CM"->"Seedeeji";else->"Quittances"}
+     val declarationsLabel=when(locale){"en"->"Declarations";"ar"->"التصريحات";"ff-CM"->"Hollirde";else->"Déclarations"}
+     TabRow(selectedTabIndex=if(showDeclarations)1 else 0,modifier=Modifier.testTag("tenant-rent-card")){
+      Tab(selected=!showDeclarations,onClick={showDeclarations=false},text={Text(documentsLabel)},modifier=Modifier.testTag("tenant-rent-documents"))
+      Tab(selected=showDeclarations,onClick={showDeclarations=true},text={Text(declarationsLabel)},modifier=Modifier.testTag("tenant-rent-declarations"))
+     }
+     if(showDeclarations){
+      Box(Modifier.testTag("tenant-rent-declarations-panel")){
+       LoyableModule{PropertyAdvanced(api,s,legacyLocale,LivingSections.financeAdvanced,draft=financeAdvancedDraft)}
+      }
+     }else{
+      Box(Modifier.testTag("tenant-rent-documents-panel")){
+       Column(verticalArrangement=Arrangement.spacedBy(12.dp)){
+        LivingFocusedModule("rent",rentShortcut){ReceiptHistory(api,s,legacyLocale)}
+        LoyableModule{ReceiptArchive(api,s,legacyLocale)}
+       }
+      }
+     }
+    }
    }
   }
   LivingRootDestination.SERVICES->key("living-services:"+localScope(s),lockGeneration){
    Column(Modifier.fillMaxWidth().livingRouteSemantics(3,selectedNav),verticalArrangement=Arrangement.spacedBy(12.dp)){
-    LivingSectionTitle(labels[3],modifier=Modifier.testTag("living-route-heading-3"))
-    if(!owner)LivingOfferCard(labels[3],when(locale){"en"->"Report a problem and follow its progress.";"ar"->"أبلغ عن مشكلة وتابع تقدمها.";"ff-CM"->"Hollu caɗeele tee rewindo majje.";else->"Signalez un problème et suivez vos interventions."},Modifier.fillMaxWidth().testTag("tenant-services-card"),emphasized=true)
+    Box(if(owner)Modifier else Modifier.testTag("tenant-services-card")){
+     LivingSectionTitle(labels[3],modifier=Modifier.testTag("living-route-heading-3"))
+    }
     if(!owner)LivingFocusedModule("maintenance",null){TenantDossiers(api,s,locale,tenantState,showSummary=false,autoLoad=false,draft=tenantMaintenanceDraft,focusRequest=secondaryRequest.takeIf{selectedNav==3})}
     LoyableModule{B5Pages(api,s,locale,LivingSections.servicePages,memory=serviceB5Memory)}
     
@@ -500,9 +525,10 @@ class MainActivity:ComponentActivity(){
   }
   LivingRootDestination.ACCOUNT->key("living-profile:"+localScope(s),lockGeneration){
    Column(Modifier.fillMaxWidth().livingRouteSemantics(4,selectedNav),verticalArrangement=Arrangement.spacedBy(12.dp)){
-    LivingSectionTitle(labels[4],modifier=Modifier.testTag("living-route-heading-4"))
+    Box(if(owner)Modifier else Modifier.testTag("tenant-account-card")){
+     LivingSectionTitle(labels[4],modifier=Modifier.testTag("living-route-heading-4"))
+    }
     if(selectedNav==4)key(localScope(s),lockGeneration){LoyableModule{LivingProfilePhoto(api,s,locale,ownProfile){canNavigate()&&rootNavigation.selected==4&&rootNavigation.directStack.isEmpty()&&session==s}}}
-    if(!owner)LivingOfferCard(labels[4],when(locale){"en"->"Your preferences and account assistance.";"ar"->"تفضيلات الحساب والمساعدة.";"ff-CM"->"Cuɓe e ballal konte maa.";else->"Vos préférences et l’assistance de votre compte."},Modifier.fillMaxWidth().testTag("tenant-account-card"),emphasized=true)
     
     LoyableModule{
      Text(when(locale){"en"->"Appearance follows your wallpaper on Android 12 and later.";"ar"->"يتبع المظهر خلفية جهازك في Android 12 والإصدارات الأحدث.";"ff-CM"->"Noone natal kaɓirgol e Android 12 e ɓuri." ;else->"L’apparence suit les couleurs de votre fond d’écran à partir d’Android 12."},style=MaterialTheme.typography.bodySmall)
