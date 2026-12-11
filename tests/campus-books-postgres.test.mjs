@@ -307,6 +307,12 @@ test('PostgreSQL authoritative ledger: default deny, approved catalogue, cross-s
   assert.equal((await pool.query("SELECT 1 FROM campus_books_candidate.photo_bytes WHERE school_id=$1 AND photo_id=$2",[b,retPhoto])).rowCount,0);
   assert.equal((await pool.query("SELECT 1 FROM campus_books_candidate.photo_bytes WHERE school_id=$1 AND photo_id=$2",[b,heldPhoto])).rowCount,1);
   assert.equal((await retention.run({schoolId:b,dryRun:false})).erased,0);
+  let policyReads=0;
+  const revokedPolicy=createBookRetention({pool,authorizeSchool:async(db,s)=>({verified:true,schoolId:s,expiresAt:Date.now()+600000}),readPolicy:async(db,s)=>({approved:++policyReads===1,schoolId:s,revision:id(3423),noticeDays:30,photoDays:30}),canErase:async()=>true});
+  assert.equal((await revokedPolicy.run({schoolId:b,dryRun:false})).reason,'RETENTION_AUTH');
+  assert.equal((await pool.query("SELECT 1 FROM campus_books_candidate.photo_bytes WHERE school_id=$1 AND photo_id=$2",[b,heldPhoto])).rowCount,1);
+  console.log('BOOKS_RETENTION_REVOKED_POLICY PASS fail closed before erasure');
+
   console.log('BOOKS_RETENTION PASS dry-run, school deny, photo bytes erased, legal hold preserved and replay tombstone');
   // Durable notification delivery tombstone survives removal of its old message body.
   const oldNotice='retention-fixture-'+id(3424);
