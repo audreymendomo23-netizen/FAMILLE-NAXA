@@ -225,9 +225,9 @@ test('P04 campus stale proposal is visible only to authorized parties and can be
 import {openDuoTaskLab} from '../../src/operations/duo-workspace-task-lab.mjs';
 for(const [appId,kind,leadRole,staffRole] of [['naxa-hotel','cleaning','manager','housekeeping'],['campus237','lesson_recovery','director','teacher']]){
  test('P04 '+appId+' operational tasks persist assignment, isolate staff, verify completion and deduplicate reminders and briefings',()=>{
- const scope={appId,organizationId:org,siteId:site},lead={...scope,id:id(801),verified:true,role:leadRole},staff={...scope,id:id(802),verified:true,active:true,role:staffRole},foreign={...staff,siteId:id(99)},sourceId=id(803),taskId=id(804),evidenceId=id(805);let now=100,verified=false;
+ const scope={appId,organizationId:org,siteId:site},lead={...scope,id:id(801),verified:true,role:leadRole},staff={...scope,id:id(802),verified:true,active:true,role:staffRole},foreign={...staff,siteId:id(99)},sourceId=id(803),taskId=id(804),evidenceId=id(805);let now=100,verified=false,staffActive=true;
  const dir=mkdtempSync(join(tmpdir(),'duo-tasks-')),filename=join(dir,'tasks.db');
- const options={filename,clock:()=>now,resolveSource:(s,ref)=>({...scope,id:ref,verified:true,state:'requires_action',kind,dueAt:150}),resolveStaff:(s,ref)=>ref===staff.id?staff:foreign,resolveCompletion:(s,ref)=>({...scope,id:ref,verified,taskId,sourceId,state:'completed'})};
+ const options={filename,clock:()=>now,resolveSource:(s,ref)=>({...scope,id:ref,verified:true,state:'requires_action',kind,dueAt:150}),resolveStaff:(s,ref)=>ref===staff.id?{...staff,active:staffActive}:foreign,resolveCompletion:(s,ref)=>({...scope,id:ref,verified,taskId,sourceId,state:'completed'})};
  let q=openDuoTaskLab(options);try{
  const base={scope,actor:lead,taskId};const ingest={...base,sourceId};
  assert.equal(q.ingest(ingest).status,'committed');assert.equal(q.ingest(ingest).replayed,true);assert.equal(q.ingest({...ingest,taskId:id(806)}).reason,'SOURCE_ALREADY_LINKED');
@@ -242,12 +242,13 @@ for(const [appId,kind,leadRole,staffRole] of [['naxa-hotel','cleaning','manager'
  const morning=q.prepareBriefing({scope,actor:lead,businessDate:'2026-12-10',slot:'morning'});assert.equal(morning.report.metrics.overdue,1);
  q.close();q=openDuoTaskLab(options);
  const worker={scope,actor:staff,taskId};
+ staffActive=false;assert.equal(q.dashboard({scope,actor:staff}).status,'rejected');assert.equal(q.transition({...worker,event:{id:id(809),action:'start',expectedVersion:1}}).reason,'PERMISSION');assert.equal(q.queueReminders({scope,actor:lead}).queued,0);staffActive=true;
  assert.equal(q.transition({...worker,event:{id:id(809),action:'start',expectedVersion:0}}).reason,'VERSION');
  assert.equal(q.transition({...worker,event:{id:id(809),action:'start',expectedVersion:1}}).task.state,'in_progress');
  const complete={id:id(810),action:'complete',expectedVersion:2,evidenceId};
  assert.equal(q.transition({...worker,event:complete}).reason,'EVIDENCE');verified=true;
  assert.equal(q.transition({...worker,event:complete}).task.state,'completed');
- assert.equal(q.transition({...worker,event:complete}).replayed,true);assert.equal(q.queueReminders({scope,actor:lead}).queued,0);
+ assert.equal(q.transition({...worker,event:complete}).replayed,true);staffActive=false;assert.equal(q.transition({...worker,event:complete}).reason,'PERMISSION');assert.equal(q.dashboard({scope,actor:staff}).status,'rejected');staffActive=true;assert.equal(q.queueReminders({scope,actor:lead}).queued,0);
  assert.equal(q.prepareBriefing({scope,actor:lead,businessDate:'2026-12-10',slot:'morning'}).report.metrics.overdue,1);
  assert.equal(q.prepareBriefing({scope,actor:lead,businessDate:'2026-12-10',slot:'evening'}).report.metrics.completed,1);
  }finally{q.close();rmSync(dir,{recursive:true,force:true})}
