@@ -18,7 +18,13 @@ export function createBookNoticeAuthorization({clock=Date.now}={}){
    for(const k of allowed)await db.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',['campus-books:'+k]);
    const parents=(await db.query('SELECT school_id,actor_id,child_ref,floor(extract(epoch from expires_at)*1000)::text AS expires_ms FROM '+schema+'parent_grants WHERE school_id=ANY($1::uuid[]) AND active AND adult_verified AND expires_at>clock_timestamp() LIMIT 20001',[allowed])).rows;
    const books=(await db.query('SELECT c.* FROM '+schema+'catalogue c JOIN '+schema+'years y USING(school_id,year_id) WHERE c.school_id=ANY($1::uuid[]) AND c.approved AND y.approved LIMIT 25001',[allowed])).rows;
-   const records=(await db.query("SELECT school_id,kind,record_id,recipient,digest,body FROM "+schema+"ledger WHERE school_id=ANY($1::uuid[]) AND (kind IN ('offers','exchanges','events','watches') OR (kind='notices' AND school_id=$2 AND record_id=$3 AND recipient=$4)) LIMIT 50001",[allowed,s,eventId,u])).rows;
+   const select='SELECT school_id,kind,record_id,recipient,digest,body FROM '+schema+'ledger WHERE ';
+   const records=(await db.query(select+"school_id=$1 AND kind='notices' AND record_id=$2 AND recipient=$3",[s,eventId,u])).rows;
+   if(records.length!==1)return false;
+   const n=JSON.parse(records[0].body);
+   const exact=async(k,kind,ref)=>{if(!allowed.includes(k)||!id(ref))return null;const row=(await db.query(select+'school_id=$1 AND kind=$2 AND record_id=$3',[k,kind,ref])).rows[0];if(!row)return null;records.push(row);return JSON.parse(row.body)};
+   if(n.template==='book_exchange_match'){await exact(s,'watches',n.watchId);await exact(n.offerSchoolId,'offers',n.offerId)}
+   else{const [k,e,...tail]=eventId.split(':');if(tail.length||!id(k)||!id(e))return false;const ex=n.template==='book_exchange_proposed'?e:(await exact(k,'events',e))?.exchange?.id;await exact(k,'exchanges',ex)}
    if(parents.length>20000||books.length>25000||records.length>50000)throw Error('NOTICE_SCOPE_CAPACITY');
    const initialRecords=records.map(x=>({school:x.school_id,kind:x.kind,...(x.kind==='notices'?{event:x.record_id,recipient:x.recipient}:{id:x.record_id}),...(x.kind==='events'?{digest:x.digest}:{}),body:x.body}));
    const resolveParent=(school,actor)=>{const p=parents.find(x=>x.school_id===school&&x.actor_id===actor),expiresAt=Number(p?.expires_ms);if(!p||!Number.isSafeInteger(expiresAt)||expiresAt<=clock())return null;return {verified:true,actorId:actor,role:'parent',child:{id:p.child_ref,schoolId:school},context:{level:2,appId:'campus237',status:'active',expiresAt,grants:[{childId:p.child_ref,schoolId:school,active:true,permissions:['book_exchange']}]}}};
