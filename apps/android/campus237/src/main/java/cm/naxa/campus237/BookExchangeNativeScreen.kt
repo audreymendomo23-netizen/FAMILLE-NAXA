@@ -69,12 +69,12 @@ private fun BookNativeContent(host:BookExchangeNativeHost,session:NativeWorkspac
     var status by remember{mutableStateOf("")}
     var online by remember{mutableStateOf(false)}
     var serverExpiry by remember{mutableLongStateOf(session.expiresAt)}
-    LaunchedEffect(serverExpiry){delay((serverExpiry-System.currentTimeMillis()).coerceAtLeast(0));catalogue=null;mine=null;results=emptyList();nextCursor=null;searchArgs=null;alerts=emptyList();online=false;status=t("Session expirée. Actualisez.","Session expired. Refresh.") }
+    LaunchedEffect(serverExpiry){delay((serverExpiry-System.currentTimeMillis()).coerceAtLeast(0));catalogue=null;mine=null;historyCursors=emptyMap();results=emptyList();nextCursor=null;searchArgs=null;alerts=emptyList();online=false;items=emptySet();details=emptyMap();wanted=emptySet();own="";ownSelection=emptySet();status=t("Session expirée. Actualisez.","Session expired. Refresh.") }
     fun live()=host.session.value?.let{it.scope==scope&&it.expiresAt==session.expiresAt&&it.expiresAt>System.currentTimeMillis()&&"campus.books.access" in it.permissions}==true
     suspend fun call(action:String,args:JSONObject=JSONObject()):JSONObject{
         check(live());val r=host.bookRequest(scope,action,args)?:error("UNAVAILABLE")
         check(live()&&r.optString("status") in setOf("available","committed"))
-        val expiry=r.optLong("sessionExpiresAt",session.expiresAt)
+        val expiry=r.optLong("sessionExpiresAt",0)
         check(expiry>System.currentTimeMillis());serverExpiry=minOf(session.expiresAt,expiry);return r
     }
     suspend fun reload(){
@@ -85,7 +85,7 @@ private fun BookNativeContent(host:BookExchangeNativeHost,session:NativeWorkspac
     fun run(block:suspend ()->Unit){
         if(busy)return
         busy=true;status=""
-        coroutine.launch{try{block();status=t("Opération enregistrée","Operation recorded")}catch(e:CancellationException){throw e}catch(_:Exception){online=false;catalogue=null;mine=null;results=emptyList();alerts=emptyList();status=t("Non confirmé. Brouillon uniquement.","Not confirmed. Draft only.")}finally{busy=false}}
+        coroutine.launch{try{block();status=t("Opération enregistrée","Operation recorded")}catch(e:CancellationException){throw e}catch(_:Exception){online=false;catalogue=null;mine=null;historyCursors=emptyMap();results=emptyList();nextCursor=null;searchArgs=null;alerts=emptyList();status=t("Non confirmé. Brouillon uniquement.","Not confirmed. Draft only.")}finally{busy=false}}
     }
     fun draft()=JSONObject().args("yearId" to selectedYear,"mode" to mode,"price" to price,"items" to JSONArray(items.sorted().map{(details[it]?:BookItemCondition()).json(it)}),"allowPartial" to (mode=="barter"&&allowPartial),"wanted" to JSONArray(wanted.toList()),"network" to network)
     LaunchedEffect(Unit){
@@ -94,7 +94,7 @@ private fun BookNativeContent(host:BookExchangeNativeHost,session:NativeWorkspac
             mode=d.optString("mode").takeIf{it in BookNativePolicy.modes}?:"barter"
             price=d.optString("price").take(16);allowPartial=d.optBoolean("allowPartial")
             fun refs(k:String):Set<String>{val a=d.optJSONArray(k)?:return emptySet();return (0 until minOf(a.length(),40)).map{a.optString(it)}.filter(BookNativePolicy::reference).toSet()}
-            val saved=bookRows(d,"items");items=saved.map{it.optString("catalogueId")}.filter(BookNativePolicy::reference).toSet();details=saved.associate{it.optString("catalogueId") to BookItemCondition.from(it)};wanted=refs("wanted");network=d.optBoolean("network")
+            val saved=bookRows(d,"items");items=if(saved.isEmpty())refs("items") else saved.map{it.optString("catalogueId")}.filter(BookNativePolicy::reference).toSet();details=runCatching{saved.associate{it.optString("catalogueId") to BookItemCondition.from(it)}}.getOrDefault(emptyMap());wanted=refs("wanted");network=d.optBoolean("network")
         }
         try{reload()}catch(e:CancellationException){throw e}catch(_:Exception){online=false;catalogue=null;mine=null}
     }
