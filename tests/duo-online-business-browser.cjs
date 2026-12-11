@@ -31,6 +31,7 @@ async function qualifyConflicts(page,base,app){
  await loc('conflict-row').waitFor();assert.equal(await loc('conflict-row').count(),1);
  if(hotel){await loc('conflict-ack').click();await page.waitForFunction(()=>document.querySelector('[data-testid="conflict-result"]')?.getAttribute('data-state')==='review');valid=true;await loc('conflict-ack').click();await page.waitForFunction(()=>document.querySelector('[data-testid="conflict-result"]')?.getAttribute('data-state')==='acknowledged');await loc('conflict-ack').waitFor({state:'detached'});assert.equal(posts,2)}else{assert.equal(await loc('conflict-ack').count(),0);assert.equal(posts,0)}
  s.permissions=[];await loc('workspace-refresh').click();await loc('conflict-center').waitFor({state:'detached'});await loc('task-dashboard').waitFor({state:'detached'});
+ s.permissions=[hotel?'hotel.tasks.read':'campus.tasks.read'];s.expiresAt=Date.now()+5000;await loc('workspace-refresh').click();await loc('task-metric-total').waitFor();await loc('task-dashboard').waitFor({state:'detached',timeout:10000});assert.equal(await loc('task-metric-total').count(),0);console.log(app,'TASK_SESSION_EXPIRY PASS');
  await page.unroute('**/api/duo/workspace');await page.unroute('**/api/duo/business');await page.unroute('**/api/duo/conflicts');await page.unroute('**/api/duo/tasks');
  console.log(app,'conflict center PASS');
 }
