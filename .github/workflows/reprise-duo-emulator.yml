@@ -90,9 +90,9 @@ jobs:
               print("NATIVE_TASK_ACTION "+case.get("name")+" PASS")
           print("NATIVE_TASK_ACTION 3/3 PASS")
           task_ui=[x for p in root.rglob("*.xml") for x in ET.parse(p).iter("testcase") if x.get("classname","").endswith("NativeTaskUiInstrumentedTest")]
-          assert len(task_ui)==2 and {x.get("name") for x in task_ui}=={"interactiveAssignStartComplete","rejectedActionAndRevocationRemoveControls"}
+          assert len(task_ui)==3 and {x.get("name") for x in task_ui}=={"interactiveAssignStartComplete","rejectedActionAndRevocationRemoveControls","interactivePagination"}
           assert all(not any(x.find(tag) is not None for tag in ("failure","error","skipped")) for x in task_ui)
-          print("NATIVE_TASK_UI 2/2 PASS")
+          print("NATIVE_TASK_UI 3/3 PASS")
           endurance=[x for p in root.rglob("*.xml") for x in ET.parse(p).iter("testcase") if x.get("classname","").endswith("NativeOfflineEnduranceInstrumentedTest")]
           assert len(endurance)==1 and endurance[0].get("name")=="accelerated72hPersistenceAndVerifiedReconnect"
           assert not any(endurance[0].find(tag) is not None for tag in ("failure","error","skipped"))
