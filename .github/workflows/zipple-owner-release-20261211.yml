@@ -1,0 +1,138 @@
+name: ZIPPLE — owner-authorized current Web production release 20261211
+on:
+  push:
+    branches: [work/zipple-refonte-experiences-metier-20261208]
+    paths: [".github/workflows/zipple-owner-release-20261211.yml"]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: zipple-production-publication
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    env:
+      SOURCE_SHA: bdd1f5825abdf482b727d79e8568f9e37c13a47f
+      PROJECT: naxa-zipple
+      LIVE: https://naxa-zipple.pages.dev
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          persist-credentials: false
+      - name: Verify exact owner-authorized source and disclose known qualification gaps
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          for run in 48792069833 48792069857 48792069909 48792070053; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq '[.head_sha,.status,.conclusion]|@tsv' | tee "$RUNNER_TEMP/zipple-run-$run.txt"
+            cut -f1,2 "$RUNNER_TEMP/zipple-run-$run.txt" | grep -Fx "$(printf '%s\tcompleted' "$SOURCE_SHA")"
+          done
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48792069833" --jq '.conclusion' | grep -Fx success
+          echo "::warning::Owner explicitly authorized current imperfect version on 2026-12-11. Business 11/13, Android Alpha Maven HTTP 429, guest studio quantity assertion; not a certified release."
+      - name: Read exact Pages project and current production before publication
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.ZIPPLE_CLOUDFLARE_API_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ] || [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::ZIPPLE Pages credentials missing: check ZIPPLE_CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID"
+            exit 1
+          fi
+          curl --fail --silent --show-error --max-time 30 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PROJECT" > "$RUNNER_TEMP/zipple-pages-before.json"
+          jq -e --arg project "$PROJECT" '.success and .result.name==$project and .result.subdomain==($project+".pages.dev") and (.result.production_branch|type=="string" and length>0) and (.result.canonical_deployment.environment=="production")' "$RUNNER_TEMP/zipple-pages-before.json" >/dev/null
+          jq -e --arg repo "$GITHUB_REPOSITORY" '.result.source.config | ((.owner + "/" + .repo_name)|ascii_downcase)==($repo|ascii_downcase)' "$RUNNER_TEMP/zipple-pages-before.json" >/dev/null
+          branch=$(jq -r '.result.production_branch' "$RUNNER_TEMP/zipple-pages-before.json")
+          old=$(jq -r '.result.canonical_deployment.deployment_trigger.metadata.commit_hash // empty' "$RUNNER_TEMP/zipple-pages-before.json")
+          [[ "$old" =~ ^[0-9a-f]{7,40}$ ]]
+          git check-ref-format --branch "$branch" >/dev/null
+          compare=$(gh api "repos/$GITHUB_REPOSITORY/compare/$old...$SOURCE_SHA" --jq '.status')
+          [[ "$compare" == ahead || "$compare" == identical ]] || { echo "::error::Production commit is not an ancestor of the candidate; reconcile before deployment"; exit 1; }
+          printf 'PRODUCTION_BRANCH=%s\n' "$branch" >> "$GITHUB_ENV"
+          echo "ZIPPLE_PAGES_PREFLIGHT_PASS current=$old candidate=$SOURCE_SHA"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Build only ZIPPLE using the existing Pages recipe
+        env:
+          VITE_ZIPPLE_API_URL: https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-n1
+          VITE_ZIPPLE_BUSINESS_API_URL: https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-business
+        run: |
+          set -euo pipefail
+          node docs/apps/zipple/n1/prepare-ci-npm.mjs web
+          node --test scripts/zipple/cloudflare-pages-build.test.mjs
+          bash docs/apps/zipple/n1/ci-npm-install.sh workspace @famille/zipple-web
+          node scripts/zipple/cloudflare-pages-build.mjs
+          test -s apps/web/zipple/dist/index.html
+          test -s apps/web/zipple/dist/_worker.js
+          grep -R -l -F "$VITE_ZIPPLE_API_URL" apps/web/zipple/dist/assets >/dev/null
+          grep -R -l -F "$VITE_ZIPPLE_BUSINESS_API_URL" apps/web/zipple/dist/assets >/dev/null
+          (cd apps/web/zipple/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$RUNNER_TEMP/zipple-release-sha256.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zipple-owner-release-pages-20261211
+          path: |
+            apps/web/zipple/dist/
+            ${{ runner.temp }}/zipple-release-sha256.txt
+          if-no-files-found: error
+          retention-days: 14
+      - name: Publish only ZIPPLE to existing production branch
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.ZIPPLE_CLOUDFLARE_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --max-time 30 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PROJECT" > "$RUNNER_TEMP/zipple-pages-recheck.json"
+          before=$(jq -r '.result.canonical_deployment.id' "$RUNNER_TEMP/zipple-pages-before.json")
+          after=$(jq -r '.result.canonical_deployment.id' "$RUNNER_TEMP/zipple-pages-recheck.json")
+          test "$before" = "$after"
+          test "$(jq -r '.result.production_branch' "$RUNNER_TEMP/zipple-pages-recheck.json")" = "$PRODUCTION_BRANCH"
+          npm exec --yes --package=wrangler@4.50.0 -- wrangler pages deploy apps/web/zipple/dist --project-name="$PROJECT" --branch="$PRODUCTION_BRANCH" --commit-hash="$SOURCE_SHA" --commit-dirty=true
+      - name: Verify public assets and deployment SHA
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.ZIPPLE_CLOUDFLARE_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3 4 5 6; do
+            curl --fail --silent --show-error --max-time 30 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PROJECT" > "$RUNNER_TEMP/zipple-pages-after.json"
+            if jq -e --arg sha "$SOURCE_SHA" '.success and .result.canonical_deployment.environment=="production" and .result.canonical_deployment.deployment_trigger.metadata.commit_hash==$sha and .result.canonical_deployment.latest_stage.status=="success"' "$RUNNER_TEMP/zipple-pages-after.json" >/dev/null; then break; fi
+            sleep 5
+          done
+          jq -e --arg sha "$SOURCE_SHA" '.success and .result.canonical_deployment.environment=="production" and .result.canonical_deployment.deployment_trigger.metadata.commit_hash==$sha and .result.canonical_deployment.latest_stage.status=="success"' "$RUNNER_TEMP/zipple-pages-after.json" >/dev/null
+          curl --fail --silent --show-error --max-time 30 "$LIVE/?qa=$SOURCE_SHA" > "$RUNNER_TEMP/zipple-live-index.html"
+          python3 - <<'PY'
+          import pathlib,re,os
+          dist=pathlib.Path("apps/web/zipple/dist")
+          local=(dist/"index.html").read_text()
+          live=(pathlib.Path(os.environ["RUNNER_TEMP"])/"zipple-live-index.html").read_text()
+          assets=set(re.findall(r'(?:src|href)="(/assets/[^"]+\.(?:js|css))"',local))
+          assert assets and all(a in live for a in assets), "live assets differ from candidate"
+          print("ZIPPLE_LIVE_CANDIDATE_ASSETS_PASS",len(assets))
+          PY
+          python3 - <<'PY'
+          import hashlib,pathlib,re,subprocess,time,os
+          root=pathlib.Path("apps/web/zipple/dist")
+          names=re.findall(r'(?:src|href)="(/assets/[^"]+\.(?:js|css))"',(root/"index.html").read_text())
+          assert names
+          for name in names:
+              expected=hashlib.sha256((root/name.lstrip("/")).read_bytes()).hexdigest()
+              for attempt in range(12):
+                  data=subprocess.check_output(["curl","--fail","--silent","--show-error","--max-time","30","-H","Accept-Encoding: identity","-H","Cache-Control: no-cache",os.environ["LIVE"]+name+"?qa="+os.environ["SOURCE_SHA"]+"-"+str(attempt)])
+                  if hashlib.sha256(data).hexdigest()==expected: break
+                  time.sleep(5)
+              else: raise AssertionError("Public bytes differ: "+name)
+              print("ZIPPLE_PUBLIC_HASH_PASS",name,expected)
+          PY
+          echo "ZIPPLE_PRODUCTION_SHA_PASS $SOURCE_SHA"
+      - name: Reuse hosted smoke on the newly published candidate
+        run: |
+          bash docs/apps/zipple/n1/ci-npm-install.sh tools playwright@1.51.1
+          node "$RUNNER_TEMP/zipple-ci-tools/node_modules/playwright/cli.js" install --with-deps chromium
+          node --test docs/apps/zipple/n1/hosted/pages-live.test.mjs
