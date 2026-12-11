@@ -1,6 +1,6 @@
 # DUO — Registre exécutoire de fermeture intégrale (11/12/2026)
 
-Périmètre HOTEL et CAMPUS237 uniquement. Baseline 258 lignes : 103 vert laboratoire, 56 partiel, 99 à qualifier. Les 155 lignes non vertes sont affectées exactement une fois à un lot primaire ; les dépendances transverses ne sont pas comptées deux fois. La stratégie ne remplace pas les preuves du registre P04. Aucun vert hébergé ni physique déduit d'un test laboratoire. Pas de déploiement partiel.
+Périmètre HOTEL et CAMPUS237 uniquement. Baseline 258 lignes : 105 vert laboratoire, 54 partiel, 99 à qualifier. Les 153 lignes non vertes sont affectées exactement une fois à un lot primaire ; les dépendances transverses ne sont pas comptées deux fois. La stratégie ne remplace pas les preuves du registre P04. Aucun vert hébergé ni physique déduit d'un test laboratoire. Pas de déploiement partiel.
 
 | Lot | Domaine | Réserves assignées |
 |---|---|---:|
@@ -9,7 +9,7 @@ Périmètre HOTEL et CAMPUS237 uniquement. Baseline 258 lignes : 103 vert labora
 | B03 | Raccordements, identités, autorisations et isolation | 33 |
 | B04 | Parcours Web/Android et parité fonctionnelle | 30 |
 | B05 | UI/UX, visibilité des états, accessibilité et bilinguisme | 17 |
-| B06 | Sécurité, abonnements, notifications, connecteurs et obligations externes | 59 |
+| B06 | Sécurité, abonnements, notifications, connecteurs et obligations externes | 57 |
 | B07 | Offline, résilience, CI, endurance et terrain | 6 |
 | B08 | Contre-audit intégral (toutes les 258 exigences et V01–V09) | 258 à contre-auditer |
 
@@ -164,7 +164,6 @@ B01 et B06 : aucune ressource payante ; quota Supabase confirmé, fournisseur et
 | C32-81 | Un prestataire ne peut pas activer une connexion sans vérification, contrat et autorisation explicite de l'établissement concerné. | À QUALIFIER — connect-projection, connector-certification, connect-revocation, connect-p04-lab ; contrat, vraie identité, API et exploitation à prouver |
 | C32-82 | Chaque identifiant API est dédié à un prestataire et à un périmètre d'établissement ; les scopes sont testés en autorisation et en refus. | À QUALIFIER — connect-projection, connector-certification, connect-revocation, connect-p04-lab ; contrat, vraie identité, API et exploitation à prouver |
 | C32-83 | Aucun secret API n'est embarqué dans l'application mobile parent ou transmis au terminal de l'élève. | À QUALIFIER — connect-projection, connector-certification, connect-revocation, connect-p04-lab ; contrat, vraie identité, API et exploitation à prouver |
-| C32-84 | Un événement de synchronisation invalide, non authentifié, dupliqué ou rejoué est rejeté ou traité de façon idempotente. | PARTIEL — [P04 17–18 et 35](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48737324084) : HMAC falsifié, événement non publié et saut de version refusés, rejeu identique idempotent ; format malformé/expiration et endpoint réel à qualifier |
 | C32-85 | Une mise à jour reçue conserve la source, l'identifiant externe, la date d'émission, la date de réception et l'historique de version. | À QUALIFIER — connect-projection, connector-certification, connect-revocation, connect-p04-lab ; contrat, vraie identité, API et exploitation à prouver |
 | C32-92 | La révocation d'un connecteur coupe les nouveaux accès et flux ; le traitement des données déjà reçues suit la politique de conservation et les obligations applicables. | PARTIEL — [P04 17–18 et 35](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48737324084) : révocation de grant coupe ingestion et consultation dans le laboratoire ; invalidation des clés/tokens externes et conservation approuvée restantes |
 | C32-93 | La fin d'un contrat, un incident sécurité ou une demande de retrait est traçable et déclenche les procédures prévues. | À QUALIFIER — connect-projection, connector-certification, connect-revocation, connect-p04-lab ; contrat, vraie identité, API et exploitation à prouver |
@@ -183,7 +182,6 @@ B01 et B06 : aucune ressource payante ; quota Supabase confirmé, fournisseur et
 | C47-35 | Les données médicales individuelles ne sont jamais publiées dans le forum. | PARTIEL — P04 8 : données médicales structurées interdites dans le menu ; modération forum complète à prouver |
 | C49-01 | Un prestataire tiers vérifié peut obtenir un accès sandbox et intégrer l'API selon la documentation. | À QUALIFIER — connect-p04-lab, connector-certification, connect-revocation, parent-access ; périmètre quatre catégories, sandbox/API/contrats, intégration multi-source, audit et rétention réels à prouver |
 | C49-02 | Une connexion de production exige un contrat valide et l'autorisation de l'établissement concerné. | À QUALIFIER — connect-p04-lab, connector-certification, connect-revocation, parent-access ; périmètre quatre catégories, sandbox/API/contrats, intégration multi-source, audit et rétention réels à prouver |
-| C49-10 | Un webhook non authentifié, expiré, rejoué ou mal formé est rejeté ou mis en quarantaine. | PARTIEL — P04 17–18 : HMAC, fraîcheur et rejeu sur quatre catégories ; endpoint et quarantaine opérationnels à prouver |
 | C49-16 | Les accès, exportations, erreurs et révocations sont enregistrés dans le journal d'audit. | À QUALIFIER — connect-p04-lab, connector-certification, connect-revocation, parent-access ; périmètre quatre catégories, sandbox/API/contrats, intégration multi-source, audit et rétention réels à prouver |
 | C49-17 | Aucune donnée médicale détaillée, discipline confidentielle, message privé ou image de surveillance n'est partagée par défaut. | PARTIEL — Campus 47 et P04 17–18 : champs inconnus et catégories non autorisées rejetés ; périmètre quatre catégories |
 | C49-19 | La donnée source et la donnée affichée peuvent être rapprochées à partir de leurs identifiants et de leur historique. | PARTIEL — P04 17 : identifiant source et versions conservés ; rapprochement source réel à prouver |
@@ -207,3 +205,5 @@ B01 et B06 : aucune ressource payante ; quota Supabase confirmé, fournisseur et
 
 ## Critères de sortie
 Chaque ID doit être rapproché d'une assertion précise, d'un commit et d'une campagne réussie. Une preuve négative est obligatoire pour toute exigence d'autorisation, de confidentialité ou de transaction. Le changement de statut est effectué dans P04, puis ce registre est recalculé ou annoté. Le lot B08 est interdit avant la vérification de toutes les exigences et des verrous physiques/hébergés.
+
+11/12/2026 — C32-84 et C49-10 retirés des réserves B06 après réussite P04 83. B03 33, B06 57, total 90 réserves prioritaires. Les preuves hébergées restent obligatoires.
