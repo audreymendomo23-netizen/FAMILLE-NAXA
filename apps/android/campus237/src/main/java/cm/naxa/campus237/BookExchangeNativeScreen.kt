@@ -7,6 +7,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import cm.naxa.duo.offline.NativeWorkspaceSession
 import kotlinx.coroutines.*
@@ -110,8 +111,8 @@ private fun BookNativeContent(host:BookExchangeNativeHost,session:NativeWorkspac
     val available=catalogue?.rows("books").orEmpty()
     for(b in available){val id=b.optString("id");if(!BookNativePolicy.reference(id))continue
         Text(listOf(b.optString("title"),b.optString("edition"),b.optString("author"),b.optString("publisher")).filter{it.isNotBlank()&&it!="null"}.joinToString(" — "))
-        Row{Checkbox(checked=id in items,onCheckedChange={items=if(it)items+id else items-id;details=if(it)details+(id to BookItemCondition()) else details-id});Text(t("Proposer","Offer"))}
-        if(id in items){val d=details[id]?:BookItemCondition();BookNativeChoice(t("État du manuel","Book condition"),d.condition,BookNativePolicy.conditions.map{it to bookConditionLabel(it,fr)},!busy){v->details=details+(id to d.copy(condition=v,missingPages=d.missingPages&&v=="damaged"))};Row{Checkbox(checked=d.annotated,onCheckedChange={details=details+(id to d.copy(annotated=it))});Text(t("Annotations","Annotations"))};Row{Checkbox(checked=d.missingPages,enabled=d.condition=="damaged",onCheckedChange={details=details+(id to d.copy(missingPages=it))});Text(t("Pages manquantes","Missing pages"))}}
+        Row{Checkbox(modifier=Modifier.testTag("book-offer-"+id),checked=id in items,onCheckedChange={items=if(it)items+id else items-id;details=if(it)details+(id to BookItemCondition()) else details-id});Text(t("Proposer","Offer"))}
+        if(id in items){val d=details[id]?:BookItemCondition();BookNativeChoice(t("État du manuel","Book condition"),d.condition,BookNativePolicy.conditions.map{it to bookConditionLabel(it,fr)},!busy){v->details=details+(id to d.copy(condition=v,missingPages=d.missingPages&&v=="damaged"))};Row{Checkbox(modifier=Modifier.testTag("book-annotated-"+id),checked=d.annotated,onCheckedChange={details=details+(id to d.copy(annotated=it))});Text(t("Annotations","Annotations"))};Row{Checkbox(modifier=Modifier.testTag("book-missing-"+id),checked=d.missingPages,enabled=d.condition=="damaged",onCheckedChange={details=details+(id to d.copy(missingPages=it))});Text(t("Pages manquantes","Missing pages"))}}
         if(mode in setOf("barter","compensation"))Row{Checkbox(checked=id in wanted,onCheckedChange={wanted=if(it)wanted+id else wanted-id});Text(t("Rechercher","Want"))}
     }
     if(!online)Text(t("Références du brouillon : ","Draft references: ")+items.size+" / "+wanted.size)
@@ -132,7 +133,7 @@ private fun BookNativeContent(host:BookExchangeNativeHost,session:NativeWorkspac
         if(ownLot?.optBoolean("allowPartial")==true)for(i in ownLot.rows("items")){val ref=i.optString("catalogueId");Row{Checkbox(checked=ref in ownSelection,onCheckedChange={ownSelection=if(it)ownSelection+ref else ownSelection-ref});Text(i.optString("title"))}}
         fun resetSearch(){results=emptyList();nextCursor=null;searchArgs=null}
         BookNativeChoice(t("Mode","Mode"),filterMode,listOf("" to t("Tous","All"))+BookNativePolicy.modes.map{it to bookLabel(it,fr)},!busy){filterMode=it;resetSearch()}
-        for((field,label) in listOf("grade" to t("Classe","Grade"),"subject" to t("Matière","Subject"),"edition" to t("Édition","Edition"))){val current=when(field){"grade"->filterGrade;"subject"->filterSubject;else->filterEdition};BookNativeChoice(label,current,listOf("" to t("Toutes","All"))+available.map{it.optString(field)}.filter{it.isNotBlank()}.distinct().sorted().map{it to it},!busy){v->when(field){"grade"->filterGrade=v;"subject"->filterSubject=v;else->filterEdition=v};resetSearch()}}
+        for((field,label) in listOf("grade" to t("Classe","Grade"),"subject" to t("Matière","Subject"),"edition" to t("Édition","Edition"))){val current=when(field){"grade"->filterGrade;"subject"->filterSubject;else->filterEdition};BookNativeChoice(label,current,listOf("" to t("Toutes","All"))+available.map{it.optString(field)}.filter{it.isNotBlank()}.distinct().sorted().map{it to it},!busy,"filter-"+field){v->when(field){"grade"->filterGrade=v;"subject"->filterSubject=v;else->filterEdition=v};resetSearch()}}
         BookNativeChoice(t("État","Condition"),filterCondition,listOf("" to t("Tous","All"))+BookNativePolicy.conditions.map{it to bookConditionLabel(it,fr)},!busy){filterCondition=it;resetSearch()}
         OutlinedTextField(value=maxPrice,onValueChange={maxPrice=it.filter(Char::isDigit).take(15);resetSearch()},label={Text(t("Prix maximal FCFA","Maximum price XAF"))})
         Button(enabled=!busy&&(maxPrice.isEmpty()||maxPrice.toLongOrNull()!=null),onClick={run{
