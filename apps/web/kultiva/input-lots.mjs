@@ -34,15 +34,48 @@ export function lotLocation(s,lot){const rows=lotLocations(s,lot);return rows.le
 export function locationWithdrawalAllowed(s,lot,quantity,selected,origin){
  const rows=lotLocations(s,lot);return selected?rows.some(x=>x.location===origin&&x.quantity>=quantity):rows.length===1&&rows[0].quantity>=quantity;
 }
+// Capacity is a declared limit for tracked intrants, never a claim about physical volume or untracked stock.
+const units=['g','ml','piece'];
+const warehouseKey=x=>x.trim().toUpperCase();
+export function warehouseOccupancy(s,farmId,unit,name){
+ let occupied=0n;for(const lot of (s.inputLots??[]).filter(x=>x.farmId===farmId)){
+  const item=(s.inputs??[]).find(x=>x.id===lot.inputId&&x.farmId===farmId);if(item?.unit!==unit)continue;
+  const positions=lotLocations(s,lot);if(!positions.length)return null;
+  for(const p of positions)if(p.location!==null&&warehouseKey(p.location)===warehouseKey(name))occupied+=BigInt(p.quantity);
+ }return occupied;
+}
+export function warehouseCapacity(s,w){
+ const used=warehouseOccupancy(s,w.farmId,w.unit,w.name);return {used:used?.toString()??null,free:used===null?null:(BigInt(w.capacity)-used).toString(),verified:false};
+}
+function applyWarehouse(s,c,p){
+ const rows=s.inputWarehouses??[],w=rows.find(x=>x.id===c.entityId&&x.farmId===c.farmId);
+ if(!s.farms.some(x=>x.id===c.farmId)||!day(p.date)||!label(p.reference)||p.confirm!==true||!positive(p.capacity))return no('INVALID_WAREHOUSE');
+ const latest=(s.inputLotMoves??[]).filter(x=>x.farmId===c.farmId).some(x=>x.date>p.date);
+ if(latest||rows.some(x=>x.farmId===c.farmId&&x.reference.toUpperCase()===p.reference.trim().toUpperCase()))return no('WAREHOUSE_DATE_OR_REFERENCE');
+ let next;
+ if(c.kind==='inputlot.warehouseCreate'){
+  if(c.expectedVersion!==0||rows.some(x=>x.id===c.entityId)||!label(p.name)||!units.includes(p.unit)||rows.some(x=>x.farmId===c.farmId&&x.unit===p.unit&&warehouseKey(x.name)===warehouseKey(p.name)))return no('INVALID_WAREHOUSE');
+  const used=warehouseOccupancy(s,c.farmId,p.unit,p.name);if(used===null||used>BigInt(p.capacity))return no('WAREHOUSE_CAPACITY');
+  next=[...rows,{id:c.entityId,farmId:c.farmId,name:p.name.trim(),unit:p.unit,capacity:p.capacity,version:1,date:p.date,reference:p.reference.trim(),history:[]}];
+ }else{
+  if(!w||w.version!==c.expectedVersion||!Number.isSafeInteger(w.version+1)||p.date<w.date||p.capacity===w.capacity||w.history.some(h=>h.reference.toUpperCase()===p.reference.trim().toUpperCase()))return no('INVALID_WAREHOUSE');
+  const used=warehouseOccupancy(s,w.farmId,w.unit,w.name);if(used===null||used>BigInt(p.capacity))return no('WAREHOUSE_CAPACITY');
+  next=rows.map(x=>x.id===w.id?{...x,capacity:p.capacity,version:w.version+1,date:p.date,reference:p.reference.trim(),history:[...w.history,{capacity:w.capacity,date:w.date,reference:w.reference}]}:x);
+ }
+ return {ok:true,state:{...s,inputWarehouses:next,outbox:[...s.outbox,{id:c.id,command:JSON.parse(JSON.stringify(c)),state:'local_only'}]}};
+}
 export function applyInputLots(s,c){
  if(s?.schema!==1||![c?.id,c?.entityId,c?.farmId].every(id))return no('INVALID_COMMAND');
  const prior=s.outbox.find(x=>x.id===c.id);if(prior)return JSON.stringify(stable(prior.command))===JSON.stringify(stable(c))?{ok:true,state:s,duplicate:true}:no('EVENT_ID_COLLISION');
- const p=c.payload??{},item=(s.inputs??[]).find(x=>x.id===p.inputId&&x.farmId===c.farmId),lots=s.inputLots??[],moves=s.inputLotMoves??[];
+ const p=c.payload??{};if(['inputlot.warehouseCreate','inputlot.warehouseResize'].includes(c.kind))return applyWarehouse(s,c,p);
+ const item=(s.inputs??[]).find(x=>x.id===p.inputId&&x.farmId===c.farmId),lots=s.inputLots??[],moves=s.inputLotMoves??[];
  if(!item||item.version!==c.expectedVersion||!Number.isSafeInteger(item.version+1)||!day(p.date)||!positive(p.quantity)||!label(p.reference)||moves.some(x=>x.farmId===c.farmId&&x.inputId===item.id&&(x.date>p.date||x.reference.toUpperCase()===p.reference.trim().toUpperCase())))return no('INVALID_LOT_MOVEMENT');
  if(['inputlot.relocate','inputlot.transfer'].includes(c.kind)){
   const lot=lots.find(x=>x.id===c.entityId&&x.farmId===c.farmId&&x.inputId===item.id),origin=p.origin;
   if(!lot||p.date<lot.received||(c.kind==='inputlot.relocate'&&p.quantity!==lot.remaining)||p.quantity>item.quantity||!label(p.destination)||p.confirm!==true||!locationWithdrawalAllowed(s,lot,p.quantity,true,origin)||(origin!==null&&origin.toUpperCase()===p.destination.trim().toUpperCase()))return no('INVALID_LOT_RELOCATION');
-  const destination=lotLocations(s,lot).find(x=>x.location!==null&&x.location.toUpperCase()===p.destination.trim().toUpperCase())?.location??p.destination.trim();
+  const registered=(s.inputWarehouses??[]).filter(x=>x.farmId===c.farmId&&x.unit===item.unit);const target=registered.find(x=>warehouseKey(x.name)===warehouseKey(p.destination));
+  if(registered.length){if(!target||p.date<target.date)return no('WAREHOUSE_DESTINATION_REQUIRED');const used=warehouseOccupancy(s,c.farmId,item.unit,target.name);if(used===null||used+BigInt(p.quantity)>BigInt(target.capacity))return no('WAREHOUSE_CAPACITY');}
+  const destination=target?.name??lotLocations(s,lot).find(x=>x.location!==null&&x.location.toUpperCase()===p.destination.trim().toUpperCase())?.location??p.destination.trim();
   const movement={id:c.id,farmId:c.farmId,inputId:item.id,lotId:lot.id,type:c.kind==='inputlot.relocate'?'relocation':'transfer',quantity:p.quantity,unit:item.unit,date:p.date,reference:p.reference.trim(),origin,destination};
   return {ok:true,state:{...s,inputs:s.inputs.map(x=>x.id===item.id?{...x,version:x.version+1}:x),inputLotMoves:[...moves,movement],outbox:[...s.outbox,{id:c.id,command:JSON.parse(JSON.stringify(c)),state:'local_only'}]}};
  }
