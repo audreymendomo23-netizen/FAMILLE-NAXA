@@ -1,0 +1,68 @@
+name: AGRICOLTE — APK Alpha GitHub release
+on:
+  push:
+    branches: ['work/kultiva']
+    paths: ['.github/workflows/agricolte-alpha-release.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: agricolte-alpha-release-ace7a7f7
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: audreymendomo23-netizen/FAMILLE-NAXA
+      SOURCE_SHA: ace7a7f78a07205b3bd837bcf82b395ea02c335d
+      SOURCE_RUN: '48795074110'
+      SOURCE_ARTIFACT: '16526269268'
+      TAG: agricolte-alpha-0.1.0-ace7a7f7
+      APK: AGRICOLTE-Alpha-0.1.0.apk
+      APK_SHA256: fa7d65f3d9a8cb9b5dc56521a659e43197673f21e088e1144516afbf537efe16
+    steps:
+      - name: Check successful exact-revision build and artifact
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = "$GH_REPO"
+          test "$GITHUB_REF" = refs/heads/work/kultiva
+          gh api "repos/$GH_REPO/actions/runs/$SOURCE_RUN" | jq -e --arg sha "$SOURCE_SHA" '.head_sha==$sha and .conclusion=="success"' >/dev/null
+          gh api "repos/$GH_REPO/actions/artifacts/$SOURCE_ARTIFACT" | jq -e --argjson run "$SOURCE_RUN" --arg sha "$SOURCE_SHA" '.expired==false and .name=="agricolte-exact-sha-apks" and .workflow_run.id==$run and .workflow_run.head_sha==$sha' >/dev/null
+      - uses: actions/download-artifact@v4
+        with:
+          name: agricolte-exact-sha-apks
+          run-id: 48795074110
+          github-token: ${{ github.token }}
+          path: /tmp/agricolte-original
+      - name: Verify APK and prepare single installable asset
+        run: |
+          set -euo pipefail
+          cd /tmp/agricolte-original
+          grep -Fx "sha=$SOURCE_SHA" build-scope.txt
+          grep -Fx 'kind=debug-only' build-scope.txt
+          grep -Fx 'productionAuthorized=false' build-scope.txt
+          sha256sum -c SHA256SUMS
+          printf '%s  app.apk\n' "$APK_SHA256" | sha256sum -c -
+          grep -Fx 'Verifies' app-signature.txt
+          mkdir -p /tmp/agricolte-release
+          cp app.apk "/tmp/agricolte-release/$APK"
+          cd /tmp/agricolte-release
+          sha256sum "$APK" > SHA256SUMS.txt
+      - name: Publish test prerelease (not latest)
+        run: |
+          set -euo pipefail
+          cd /tmp/agricolte-release
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" "$APK" SHA256SUMS.txt --target "$SOURCE_SHA" --title 'AGRICOLTE Alpha 0.1.0 — test Android' --notes "APK debug signé, pour test uniquement. Commit $SOURCE_SHA, qualification $SOURCE_RUN (6/6 jobs). Android 7.0+. Aucune version commerciale, aucune validation scientifique humaine. Télécharger l’APK et autoriser temporairement l’installation depuis la source de téléchargement." --draft --prerelease --latest=false
+          fi
+          # Verify immutable target and uploaded assets before publishing.
+          gh release view "$TAG" --json tagName,targetCommitish,isPrerelease,assets | jq -e --arg tag "$TAG" --arg sha "$SOURCE_SHA" --arg apk "$APK" '.tagName==$tag and .targetCommitish==$sha and .isPrerelease and ([.assets[].name]|sort)==([$apk,"SHA256SUMS.txt"]|sort)' >/dev/null
+          mkdir -p /tmp/agricolte-verify
+          gh release download "$TAG" --pattern "$APK" --dir /tmp/agricolte-verify
+          cmp "$APK" "/tmp/agricolte-verify/$APK"
+          gh release edit "$TAG" --draft=false --prerelease --latest=false
+          gh release view "$TAG" --json url,isDraft,isPrerelease,assets | jq -e '.isDraft==false and .isPrerelease==true'
+          echo "APK_RELEASE_PUBLISHED https://github.com/$GH_REPO/releases/tag/$TAG"
