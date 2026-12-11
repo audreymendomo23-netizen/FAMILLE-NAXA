@@ -8,6 +8,7 @@ import {rosterApiOrigin} from "./staff-roster";
 type Participant={member_id:string;display_name:string;hand_raised_at:string|null;screen_allowed:boolean;chat_allowed:boolean;mic_muted_by_host:boolean};
 type Chat={id:string;member_id:string;message:string;created_at:string};
 type Reaction={id:string;member_id:string;reaction:string};
+type PendingMeetingAction={key:string;id:string;action:string;value:string|null;target?:string};
 type Recording={id:string;status:string;display_name:string};
 type Props={account:WebAuthAccount;meetingId:string;host:boolean;authEndpoint:string;anonKey:string;getToken:()=>Promise<string>;onUnavailable:()=>void};
 const reactions:Record<string,string>={like:"👍",clap:"👏",heart:"❤️",laugh:"😄",agree:"✅",celebrate:"🎉"};
@@ -21,7 +22,7 @@ function ScopedMeetingCollaboration({account,meetingId,host,authEndpoint,anonKey
  const [text,setText]=useState(""),[busy,setBusy]=useState(false),[ready,setReady]=useState(false),[error,setError]=useState(false);
  const token=useRef(getToken);token.current=getToken;const unavailable=useRef(onUnavailable);unavailable.current=onUnavailable;
  const active=useRef(false),controller=useRef<AbortController|null>(null),running=useRef(false),writing=useRef(false);
- const pendingAction=useRef<{key:string;id:string}|null>(null);
+ const pendingAction=useRef<PendingMeetingAction|null>(null);
  async function req<T>(path:string,body?:Record<string,unknown>):Promise<T>{
   const scope=controller.current;
   if(!anonKey)throw Error("SESSION_CHANGED");
@@ -57,20 +58,24 @@ function ScopedMeetingCollaboration({account,meetingId,host,authEndpoint,anonKey
   if(!pending){setError(true);return;}
   writing.current=true;setBusy(true);
   const event=pending.id;
-  pendingAction.current=pending;
-  try{await req(target?"rpc/ns_moderate_meeting":"rpc/ns_meeting_action",target?{p_id:meetingId,p_event:event,p_target:target,p_action:action}:{p_id:meetingId,p_event:event,p_action:action,p_value:value});if(current()){pendingAction.current=null;if(action==="chat"&&!target)setText("");await refresh();}}catch{if(current())setError(true);}finally{writing.current=false;if(current())setBusy(false);}
+  pendingAction.current={...pending,action,value,target};
+  try{await req(target?"rpc/ns_moderate_meeting":"rpc/ns_meeting_action",target?{p_id:meetingId,p_event:event,p_target:target,p_action:action}:{p_id:meetingId,p_event:event,p_action:action,p_value:value});if(current()){pendingAction.current=null;if(action==="chat"&&!target)setText(draft=>draft===value?"":draft);await refresh();}}catch{if(current())setError(true);}finally{writing.current=false;if(current())setBusy(false);}
  }
  async function requestRecording(id:string,action:"start"|"stop"){
   if(writing.current||!ready||!host)return;writing.current=true;setBusy(true);
   const scope=controller.current;const current=()=>active.current&&controller.current===scope&&Boolean(scope&&!scope.signal.aborted)&&document.visibilityState!=="hidden";
   try{await req("rpc/ns_request_meeting_recording",{p_id:meetingId,p_request:id,p_action:action});if(current())await refresh();}catch{if(current())setError(true);}finally{writing.current=false;if(current())setBusy(false);}
  }
+ const retryAction=pendingAction.current;
  const currentRecording=recordings.find(r=>["requested","recording","stop_requested"].includes(r.status));
  const own=people.find(p=>p.member_id===account.member_id);
  const name=(id:string)=>people.find(p=>p.member_id===id)?.display_name??tr("Participant","Participant","Jeyaaɗo");
  return <section className="module-main-card"><h3>{tr("Échanges de réunion","Meeting discussion","Jeewte dental")}</h3>
  <p>{tr("Actualisation toutes les 3 secondes. Les commandes micro/écran sont des autorisations, pas un contrôle audio/vidéo actif.","Refresh every 3 seconds. Mic/screen settings are permissions, not active media controls.","Hesɗitinal kala 3 seconde. Yamirooje daande e ekran tan, wonaa noddaango.")}</p>
- {error&&pendingAction.current&&<p role="alert">{tr("Résultat incertain : répétez la même action avant toute autre modification.","Uncertain result: retry the same action before making another change.","Jaltol tabbitinaaki: etito golle goote.")}</p>}
+ {ready&&!busy&&retryAction&&<div>
+  <p role="alert">{tr("Le résultat de la dernière action est incertain.","The result of the last action is uncertain.","Jaltol gollal sakkitiingal tabbitinaaki.")}</p>
+  <button className="btn secondary" type="button" onClick={()=>void act(retryAction.action,retryAction.value,retryAction.target)}>{tr("Réessayer la dernière action","Retry last action","Etito gollal sakkitiingal")}</button>
+ </div>}
  {error&&<p role="alert">{tr("Échanges indisponibles.","Discussion unavailable.","Jeewte heɓotaake.")}</p>}
  {ready&&own&&<>{MEDIA_CANDIDATE_ENABLED&&<MeetingMediaPanel meetingId={meetingId} authEndpoint={authEndpoint} anonKey={anonKey} getToken={getToken} micAllowed={!own.mic_muted_by_host} screenAllowed={host||own.screen_allowed} tr={tr}/>}<button className="btn secondary" disabled={busy} onClick={()=>void act(own.hand_raised_at?"lower_hand":"raise_hand")}>{own.hand_raised_at?tr("Baisser la main","Lower hand","Lesɗin junngo"):tr("Lever la main","Raise hand","Ɓamtu junngo")}</button>
  <div>{Object.entries(reactions).map(([k,v])=><button key={k} aria-label={k} className="btn secondary" disabled={busy} onClick={()=>void act("reaction",k)}>{v}</button>)}</div>
