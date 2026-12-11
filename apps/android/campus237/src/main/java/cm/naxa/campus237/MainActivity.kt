@@ -25,7 +25,7 @@ class MainActivity: ComponentActivity() {
         setContent { MaterialTheme {
             var connected by remember { mutableStateOf(false) }
             var books by remember { mutableStateOf(false) }
-            if(books) BookExchangeNativeScreen((application as? NativeWorkspaceHostProvider)?.workspaceHost("campus237") as? BookExchangeNativeHost) {books=false}
+            if(books) BookExchangeNativeScreen(remember { resolveBookNativeHost(application) }) {books=false}
             else if(connected) NativeBusinessWorkspaceScreen("campus237",(application as? NativeWorkspaceHostProvider)?.workspaceHost("campus237")) { connected=false }
             else {
             var count by remember { mutableIntStateOf(0) }
