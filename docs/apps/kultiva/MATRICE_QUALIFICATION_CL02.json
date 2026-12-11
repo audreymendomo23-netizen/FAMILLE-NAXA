@@ -6920,6 +6920,16 @@
       "status": "pending_ci",
       "dailyScheduleActive": false,
       "scienceValidated": false
+    },
+    "scientificEvidence": {
+      "base": "1be0617d79baa8434769a3b40a5d661867587181",
+      "branch": "work/agricolte-scientific-evidence",
+      "baselineArticles": 142,
+      "baselineFragments": 7459,
+      "baselineMapped": 5109,
+      "status": "pending_ci",
+      "scientificAccuracyEstablished": false,
+      "adviceAuthorized": false
     }
   }
 }
